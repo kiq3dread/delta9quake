@@ -8,6 +8,7 @@ const SERVERS = [
   { address: '181.43.46.49:27961', label: 'Bot Training' },
 ];
 
+const CLAN_TAG = /Δ9|∆9|THC|delta\s*9/i;
 const clean = (s) => String(s || '').replace(/\^\d/g, '').replace(/[░█]/g, '').trim();
 
 module.exports = async (req, res) => {
@@ -31,7 +32,7 @@ module.exports = async (req, res) => {
     const s = found.get(cfg.address);
     const info = (s && s.info) || {};
     const players = ((s && s.players) || [])
-      .map((p) => ({ name: clean(p.name), score: p.score ?? 0, time: p.totalConnected || null }))
+      .map((p) => ({ name: clean(p.name), score: p.score ?? 0, time: p.totalConnected || null, member: CLAN_TAG.test(clean(p.name)) }))
       .filter((p) => p.name);
     return {
       address: cfg.address,
