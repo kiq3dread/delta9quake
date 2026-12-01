@@ -13,9 +13,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0a0b0d;--card:#15181d;--line:#23272e;--fg:#ecebe7;--muted:#8b919b;--accent:#de3424;--accent2:#ffb020;
+  :root{--bg:#0a0b0d;--card:#15181d;--line:#23272e;--fg:#ecebe7;--muted:#8b919b;--accent:#de3424;--accent2:#ffb020;--green:#4ade6b;
         --display:'Chakra Petch',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:hidden}
   body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
   a{color:inherit;text-decoration:none}
   .top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.6rem}
@@ -28,7 +29,10 @@
   .hero{position:relative;text-align:center;padding:0 1.5rem 3rem}
   .banner{position:relative;margin:0 -1.5rem;height:min(33.4vw,78vh);min-height:260px;background:url(img/banner-thc.webp) center/cover no-repeat}
   .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.65) 0%,transparent 22%,transparent 70%,var(--bg) 100%)}
+  .hero .smoke{position:absolute;left:-10%;right:-10%;top:calc(min(33.4vw,78vh) - 170px);height:300px;background:url(img/smoke.svg) center/100% 100% no-repeat;opacity:.35;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%) scaleY(1.15)}}
   .hero .intro{position:relative;z-index:1;margin-top:-1.5rem;display:flex;flex-direction:column;align-items:center}
+  .line{height:1px;width:min(520px,80%);margin:2.2rem auto 0;background:linear-gradient(90deg,transparent,var(--green),var(--accent),transparent)}
   .tag{font:700 .75rem var(--display);letter-spacing:.24em;text-transform:uppercase;color:#fff;background:var(--accent);padding:.3rem .8rem;border-radius:3px}
   h1{font:700 clamp(2.4rem,6vw,4.2rem)/1 var(--display);letter-spacing:.06em;text-transform:uppercase;margin:1rem 0 .6rem;text-shadow:0 4px 24px rgba(0,0,0,.8)}
   h1 span{color:var(--accent)}
@@ -41,29 +45,36 @@
   .wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:0;position:relative;z-index:2}
   .card{position:relative;min-height:340px;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:1.4rem;isolation:isolate;transition:transform .25s}
-  .card:hover{transform:translateY(-4px)}
+  .card:hover{transform:translateY(-4px);border-color:rgba(74,222,107,.45);box-shadow:0 0 0 1px rgba(74,222,107,.2),0 18px 40px -18px rgba(74,222,107,.35)}
   .card .art{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform .5s}
   .card:hover .art{transform:scale(1.06)}
   .card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,11,13,.1),rgba(10,11,13,.6) 50%,rgba(10,11,13,.95))}
   .card .badge{position:absolute;top:1rem;right:1rem;height:42px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.8))}
   .card h3{font:700 1.3rem var(--display);letter-spacing:.08em;text-transform:uppercase}
   .card p{color:#b9b7b2;font-size:.9rem;margin-top:.3rem}
-  .card .go{margin-top:1rem;font:700 .75rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}
+  .card .go{margin-top:1rem;font:700 .75rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
 
   .band{position:relative;margin:5rem 0 0;padding:6rem 1.5rem;text-align:center;overflow:hidden}
   .band::before{content:"";position:absolute;inset:0;background:url(img/bg-doom.webp) center 40%/cover}
   .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(10,11,13,.45) 30%,rgba(10,11,13,.6) 70%,var(--bg))}
   .band>*{position:relative;z-index:1}
+  .band .leaf{position:absolute;z-index:1;width:300px;opacity:.13;pointer-events:none}
+  .band .leaf.l{left:4%;top:16%;transform:rotate(-22deg)}
+  .band .leaf.r{right:4%;bottom:10%;transform:rotate(24deg)}
+  .band .smoke{position:absolute;left:-10%;right:-10%;bottom:0;height:320px;z-index:1;background:url(img/smoke.svg) center/100% 100% no-repeat;opacity:.3;pointer-events:none;animation:drift 30s ease-in-out infinite alternate-reverse}
+  .mol{display:block;width:240px;margin:1.6rem auto .3rem;opacity:.55}
+  .mol-cap{font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--green);opacity:.8}
   .band img.icon{width:180px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.9))}
   .band h2{font:700 clamp(1.8rem,4vw,2.8rem) var(--display);letter-spacing:.06em;text-transform:uppercase;margin:1rem 0 .5rem;text-shadow:0 3px 16px rgba(0,0,0,.9)}
   .band p{color:#d0cec9;text-shadow:0 2px 10px rgba(0,0,0,.9)}
   .modes{display:flex;gap:.5rem;justify-content:center;margin:1.4rem 0 0;flex-wrap:wrap}
   .modes span{font:700 .75rem var(--display);letter-spacing:.12em;padding:.35rem .8rem;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(10,11,13,.6)}
 
-  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:2.5rem 1rem;border-top:1px solid var(--line)}
+  footer{position:relative;text-align:center;color:var(--muted);font-size:.8rem;padding:2.5rem 1rem;border-top:1px solid var(--line)}
   footer img{height:56px;margin-bottom:.5rem}
+  footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.6}
   footer b{color:var(--fg)}
-  @media(max-width:860px){.cards{grid-template-columns:1fr}.nav{display:none}.card{min-height:260px}}
+  @media(max-width:860px){.band .leaf{width:160px;opacity:.1}.cards{grid-template-columns:1fr}.nav{display:none}.card{min-height:260px}}
 </style>
 </head>
 <body>
@@ -74,6 +85,7 @@
 
 <section class="hero">
   <div class="banner" role="img" aria-label="Arena de combate del clan THC Δ9"></div>
+  <div class="smoke" aria-hidden="true"></div>
   <div class="intro">
   <span class="tag">Clan THC Δ9 · Quake Live</span>
   <h1>Delta<span>9</span> Quake</h1>
@@ -82,6 +94,7 @@
     <a class="btn primary" href="stats.html">Ver estadísticas</a>
     <a class="btn" href="steam://connect/delta9quake.com:27960">▶ Entrar al servidor</a>
   </div>
+  <div class="line"></div>
   </div>
 </section>
 
@@ -100,11 +113,16 @@
 </main>
 
 <section class="band">
+  <div class="smoke" aria-hidden="true"></div>
+  <img class="leaf l" src="img/leaf.svg" alt="" aria-hidden="true">
+  <img class="leaf r" src="img/leaf.svg" alt="" aria-hidden="true">
   <img class="icon" src="img/thc-icon.png" alt="Clan THC Δ9">
   <h2>Únete a la arena</h2>
   <p>Servidor THC Multi-Mod · delta9quake.com:27960</p>
   <div class="modes"><span>CA</span><span>FFA</span><span>TDM</span><span>CTF</span></div>
   <div class="cta"><a class="btn primary" href="steam://connect/delta9quake.com:27960">▶ Entrar con Steam</a></div>
+  <img class="mol" src="img/thc-molecule.svg" alt="Molécula Δ9-THC">
+  <p class="mol-cap">Δ9-THC · C₂₁H₃₀O₂</p>
 </section>
 
 <footer>
