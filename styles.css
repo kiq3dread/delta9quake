@@ -108,7 +108,7 @@ tr:nth-child(1) .pos{color:var(--accent2)} tr:nth-child(2) .pos{color:#c8ccd4} t
 .mode.ca{color:var(--accent)} .mode.ffa{color:var(--accent2)} .mode.tdm{color:var(--blue)} .mode.ctf{color:var(--win)}
 .team{font-size:.8rem;color:var(--muted)} .team.red{text-align:right}
 .score{font:700 1.4rem var(--mono);display:flex;gap:.6rem} .score .r{color:var(--loss)} .score .b{color:var(--blue)}
-.mmeta{text-align:right;font-size:.75rem;color:var(--dim)} .mmeta b{display:block;color:var(--fg);font-family:var(--mono);font-weight:500}
+.mmeta{text-align:right;font-size:.72rem;color:var(--dim);max-width:220px;white-space:normal} .mmeta b{display:block;color:var(--fg);font-family:var(--mono);font-weight:500}
 .mdetail{grid-column:1/-1;display:none;grid-template-columns:1fr 1fr;gap:1rem;padding-top:.6rem}
 .match.open .mdetail{display:grid}
 .mdetail table td,.mdetail table th{padding:.4rem .6rem;font-size:.78rem}

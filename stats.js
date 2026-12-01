@@ -35,15 +35,15 @@
 
   function header() {
     const s = D.server;
-    $('#server').innerHTML = `<span class="dot ${s.online ? '' : 'off'}"></span>
-      <span>${s.online ? `${s.players}/${s.maxPlayers} jugando · <b>${esc(s.map)}</b>` : 'Servidor offline'}</span>
+    $('#server').innerHTML = (s.online == null ? '' : `<span class="dot ${s.online ? '' : 'off'}"></span>
+      <span>${s.online ? `${s.players}/${s.maxPlayers} jugando · <b>${esc(s.map)}</b>` : 'Servidor offline'}</span>`) + `
       <span class="addr">${esc(s.address)}</span>
       <a class="btn" href="${esc(s.steamUrl)}">▶ Entrar</a>`;
-    $('#season').textContent = `${D.season.name} · en vivo`;
+    $('#season').textContent = D.sample ? `${D.season.name} · en vivo` : D.season.name;
     $('#updated').textContent = `${D.server.name} · actualizado ${fmtDate(D.updated)}`;
 
     const P = D.players, M = D.matches;
-    const rounds = P.reduce((a, p) => a + p.rounds, 0);
+    const rounds = M.reduce((a, m) => a + (m.scoreRed || 0) + (m.scoreBlue || 0), 0);
     $('#kpis').innerHTML = [
       ['Jugadores', P.length], ['Partidas', M.length], ['Rondas', nf(rounds)], ['Miembros', D.members.length]
     ].map(([k, v]) => `<div class="kpi"><small>${k}</small><strong>${v}</strong></div>`).join('');
@@ -53,7 +53,7 @@
     const dmg = P.reduce((a, p) => p.dmgPerRound > a.dmgPerRound ? p : a);
     const kd = P.reduce((a, p) => p.kills / p.deaths > a.kills / a.deaths ? p : a);
     const items = [
-      ['#1 del ranking', top.name, nf(top.elo) + ' ELO'],
+      ['#1 del ranking', top.name, nf(top.elo) + (D.sample ? ' ELO' : ' rating')],
       ['Mejor LG', best('lg').name, best('lg').weapons.lg.acc + '%'],
       ['Mejor rail', best('rg').name, best('rg').weapons.rg.acc + '%'],
       ['Mejor rocket', best('rl').name, best('rl').weapons.rl.acc + '%'],
@@ -62,7 +62,8 @@
       ['Última partida', M[0].map, MODES[M[0].mode]],
     ].map(([k, n, v]) => `<span><img src="img/thc-icon-160.png" alt=""><b>${k}</b> <i>${esc(clean(n))}</i> ${esc(v)}</span>`).join('');
     $('#ticker').innerHTML = items + items;
-    $('#sampleNote').textContent = D.sample ? '⚠ Datos de ejemplo. Se reemplazan automáticamente cuando el servidor/bot actualice stats.json.' : '';
+    $('#sampleNote').innerHTML = D.sample ? '⚠ Datos de ejemplo. Se reemplazan automáticamente cuando el servidor/bot actualice stats.json.'
+      : D.source ? `Fuente: <a href="${esc(D.source.url)}" target="_blank" rel="noopener" style="color:var(--green)">${esc(D.source.name)}</a> · ${esc(D.source.note || '')}` : '';
   }
 
   function filters(show) {
@@ -74,23 +75,23 @@
   function ranking() {
     filters(false);
     const min = D.season.minRounds || 0;
-    const rows = D.players.filter(p => p.rounds >= min).sort((a, b) => b.elo - a.elo);
+    const rows = D.players.filter(p => p.rounds >= min).sort((a, b) => (b.elo || 0) - (a.elo || 0));
     const shown = rows.map((p, i) => ({ p, i })).filter(({ p }) => match(p.name));
     if (!shown.length) return empty();
     return `<table><thead><tr><th>#</th><th>Jugador</th><th>G–P</th><th class="hide-sm">% Ganados</th>
-      <th class="hide-sm">Últimos 5</th><th class="hide-sm">K/D</th><th>Daño/ronda</th><th>ELO</th></tr></thead><tbody>${
+      <th class="hide-sm">Últimos 5</th><th class="hide-sm">K/D</th><th>Daño/ronda</th><th>${D.sample ? 'ELO' : 'Rating'}</th></tr></thead><tbody>${
       shown.map(({ p, i }) => {
         const g = p.wins + p.losses, diff = i ? rows[i - 1].elo - p.elo : 0;
         const delta = p.eloDelta ? `<span class="${p.eloDelta > 0 ? 'up' : 'down'}">${p.eloDelta > 0 ? '▲' : '▼'}${Math.abs(p.eloDelta)}</span>` : '';
         return `<tr data-player="${p.id}">
           <td class="pos">${i + 1}</td>
-          <td><div class="pl">${avatar(p.name)}<div><b>${esc(clean(p.name))}</b>${memberNames.has(p.name) ? '<img class="clanbadge" src="img/thc-icon-160.png" alt="THC" title="Miembro THC Δ9">' : ''}<span class="flag">${esc(p.country)}</span> ${delta}<small>Jugó ${ago(p.lastPlayed)}</small></div></div></td>
+          <td><div class="pl">${avatar(p.name)}<div><b>${esc(clean(p.name))}</b>${memberNames.has(p.name) ? '<img class="clanbadge" src="img/thc-icon-160.png" alt="THC" title="Miembro THC Δ9">' : ''}${p.country ? `<span class="flag">${esc(p.country)}</span>` : ''} ${delta}<small>Jugó ${ago(p.lastPlayed)}</small></div></div></td>
           <td><span class="w">${p.wins}</span>–<span class="l">${p.losses}</span></td>
           <td class="hide-sm">${pct(p.wins, g)}%</td>
           <td class="hide-sm"><span class="l5">${p.last5.map(r => `<i class="${r}"></i>`).join('')}</span></td>
           <td class="hide-sm">${(p.kills / p.deaths).toFixed(2)}</td>
           <td>${p.dmgPerRound}</td>
-          <td><div class="elo">${nf(p.elo)}<small>${i ? (diff ? '−' + diff + ' del #' + i : 'igual al #' + i) : 'el primero'}</small></div></td>
+          <td><div class="elo">${p.elo ? nf(p.elo) : '—'}<small>${i ? (diff ? '−' + diff + ' del #' + i : 'igual al #' + i) : 'el primero'}</small></div></td>
         </tr>`; }).join('')}</tbody></table>`;
   }
 
@@ -111,9 +112,9 @@
         <span class="team red">${ffa ? 'Ganador: ' + esc(clean(m.red[0].name)) : names(m.red)}</span>
         <span class="score">${ffa ? `<span class="r">${m.scoreRed}</span>` : `<span class="r">${m.scoreRed}</span><span style="color:var(--dim)">:</span><span class="b">${m.scoreBlue}</span>`}</span>
         <span class="team">${ffa ? m.red.length + ' jugadores' : names(m.blue)}</span>
-        <span class="mmeta"><b>${esc(m.map)}</b>${fmtDate(m.date)} · ${Math.round(m.duration / 60)} min</span>
+        <span class="mmeta"><b>${esc(m.map)}</b>${fmtDate(m.date)}${m.duration ? ' · ' + Math.round(m.duration / 60) + ' min' : ''}${m.server ? '<br>' + esc(m.server) : ''}</span>
         <div class="mdetail">${ffa ? tbl(m.red, 'Clasificación', '') : tbl(m.red, 'Rojo', 'l') + tbl(m.blue, 'Azul', '')}
-          <p style="grid-column:1/-1;font-size:.78rem;color:var(--muted)">MVP: <b style="color:var(--accent2)">${esc(clean(m.mvp))}</b></p></div>
+          <p style="grid-column:1/-1;font-size:.78rem;color:var(--muted)">MVP: <b style="color:var(--accent2)">${esc(clean(m.mvp))}</b>${m.url ? ` · <a href="${esc(m.url)}" target="_blank" rel="noopener" style="color:var(--green)">Ver en QLStats ↗</a>` : ''}</p></div>
       </div>`; }).join('')}</div>`;
   }
 
@@ -184,10 +185,10 @@
     const recent = D.matches.filter(x => [...x.red, ...x.blue].some(y => y.name === p.name)).slice(0, 5);
     $('#playerBody').innerHTML = `
       <div class="pp-head">${avatar(p.name)}<div><h2>${esc(clean(p.name))}</h2>
-        <span class="sub">${m ? `Nivel ${m.level} · ${esc(m.levelName)} · ` : ''}Jugó ${ago(p.lastPlayed)} · <span class="flag">${esc(p.country)}</span></span></div>
+        <span class="sub">${m ? `Nivel ${m.level} · ${esc(m.levelName)} · ` : ''}Jugó ${ago(p.lastPlayed)}${p.rankCA ? ` · #${p.rankCA} CA en su región` : ''}${p.qlstats ? ` · <a href="${esc(p.qlstats)}" target="_blank" rel="noopener" style="color:var(--green)">QLStats ↗</a>` : ''}</span></div>
         <button class="x" aria-label="Cerrar">✕</button></div>
       <div class="pp-stats">
-        <div><small>ELO</small><strong>${nf(p.elo)}</strong></div>
+        <div><small>${D.sample ? 'ELO' : 'Rating'}</small><strong>${p.elo ? nf(p.elo) : '—'}</strong></div>
         <div><small>Ganados</small><strong>${pct(p.wins, g)}%</strong></div>
         <div><small>K/D</small><strong>${(p.kills / p.deaths).toFixed(2)}</strong></div>
         <div><small>Daño/ronda</small><strong>${p.dmgPerRound}</strong></div></div>
@@ -199,8 +200,7 @@
           return `<div class="wrow"><span class="n"><span class="mode ${x.mode}" style="padding:.1rem .35rem;margin-right:.4rem">${MODES[x.mode]}</span>${esc(x.map)}</span><span class="v">${me.kills}/${me.deaths}</span></div>`; }).join('')
           : '<p class="sub">Sin partidas recientes</p>'}
           <h4 style="margin-top:1rem">Totales</h4>
-          <div class="wrow"><span class="n">Partidas</span><span class="v">${g}</span></div>
-          <div class="wrow"><span class="n">Rondas</span><span class="v">${nf(p.rounds)}</span></div>
+          <div class="wrow"><span class="n">Partidas</span><span class="v">${nf(g)}</span></div>
           <div class="wrow"><span class="n">Kills</span><span class="v">${nf(p.kills)}</span></div></div>
       </div>`;
     $('#player').showModal();
