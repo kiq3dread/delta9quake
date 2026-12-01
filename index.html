@@ -130,12 +130,68 @@
   .srv-ip{font:inherit;cursor:pointer}
   .srv-ok{font:700 .62rem 'Chakra Petch',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--green);padding-left:.5rem;border-left:1px solid rgba(74,222,107,.35)}
   .srv-ip.done{background:rgba(74,222,107,.22)}
+
+  .qc{display:grid;grid-template-columns:minmax(0,1fr) 260px;margin-top:1.8rem;text-align:left;border-radius:16px;overflow:hidden;border:1px solid rgba(222,52,36,.55);box-shadow:0 18px 50px -20px rgba(222,52,36,.45)}
+  .qc-main{padding:2rem;display:flex;flex-direction:column;gap:.6rem;background:linear-gradient(135deg,rgba(222,52,36,.16),rgba(15,17,21,.95) 55%)}
+  .qc-main h3{font:700 clamp(2rem,4vw,2.8rem)/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+  .qc-main p{color:#c9c7c2;max-width:40rem}
+  .qc .ftag,.ioql .ftag{font:700 .68rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}
+  .qc-side{padding:1.6rem;background:#0f1115;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:.9rem;justify-content:center}
+  .qc-side small{font:700 .66rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .qc-num b{display:block;font:700 2rem/1 'JetBrains Mono',monospace;color:var(--accent2)}
+  .qc-num span{font-size:.78rem;color:var(--muted)}
+  .qc-side a{font:700 .72rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .flinks{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
+  .flinks a{font:700 .72rem var(--display);letter-spacing:.12em;text-transform:uppercase;padding:.55rem .95rem;border-radius:6px;border:1px solid var(--line);color:#fff;background:rgba(10,11,13,.4)}
+  .flinks a.main{background:var(--accent);border-color:var(--accent)}
+  .flinks a:hover{filter:brightness(1.15)}
+  .ioql{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.2rem;align-items:center;margin-top:1rem;padding:1.2rem 1.4rem;text-align:left;border-radius:14px;border:1px solid rgba(64,115,255,.4);background:linear-gradient(135deg,rgba(64,115,255,.12),#0f1115 60%)}
+  .ioql .ftag{color:#7d9dff}
+  .ioql h3{font:700 1.3rem var(--display);letter-spacing:.06em;text-transform:uppercase}
+  .ioql p{color:#b9b7b2;font-size:.88rem}
+  .ioql .flinks{margin-top:0}
+  .ioql .flinks a.main{background:#4073FF;border-color:#4073FF}
+  @media(max-width:860px){.qc{grid-template-columns:1fr}.qc-side{border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center}.ioql{grid-template-columns:auto minmax(0,1fr)}.ioql .flinks{grid-column:1/-1}}
+
+  .ioql{grid-template-columns:auto minmax(0,1fr)}
+  .ioql .dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+  .dlb{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.75rem;border-radius:10px;background:#4073FF;color:#fff;box-shadow:0 8px 22px -10px rgba(64,115,255,.8)}
+  .dlb b{font:700 .95rem var(--display);letter-spacing:.12em;text-transform:uppercase}
+  .dlb b::before{content:"⬇ "}
+  .dlb span{font-size:.72rem;opacity:.85}
+  .dlb:hover{filter:brightness(1.12)}
+  .dl-more{grid-column:1/-1;font-size:.76rem;color:var(--muted);text-align:center}
+  .dl-more a{color:#9db4ff}.dl-more a:hover{text-decoration:underline}
+  @media(max-width:560px){.ioql .dl{grid-template-columns:1fr}}
+
+  .ioql-logo{display:block;width:88px;height:88px;border-radius:16px;overflow:hidden;position:relative;background:#000;box-shadow:0 8px 24px -8px rgba(64,115,255,.6)}
+  .ioql-logo img{position:absolute;height:352px;width:auto;max-width:none;left:50%;top:50%;transform:translate(-50%,-50%)}
+
+  .scrollnav{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;gap:.5rem;align-items:center}
+  .scrollnav button{display:none;align-items:center;justify-content:center;gap:.15rem;flex-direction:column;width:46px;min-height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(15,17,21,.85);backdrop-filter:blur(6px);color:#fff;cursor:pointer;box-shadow:0 8px 24px -8px rgba(0,0,0,.8)}
+  .scrollnav button.on{display:flex}
+  .scrollnav button:hover{border-color:#de3424;background:#de3424}
+  .scrollnav #irAbajo{border-radius:23px;padding:.45rem 0;background:#de3424;border-color:#de3424}
+  .scrollnav #irAbajo span{font:700 .55rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+  @media (prefers-reduced-motion:no-preference){.scrollnav #irAbajo.on svg{animation:bajar 1.6s ease-in-out infinite}}
+  @keyframes bajar{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+
+  /* menos espacio entre ioquakelive y los servidores */
+  .band{margin-top:2rem;padding-top:2.5rem}
+  .band img.icon{width:120px}
+
+  /* fondo de Quake Live (arte de la biblioteca de Steam) en ioquakelive, se ve a la derecha y se difumina hacia la izquierda */
+  .ioql{position:relative;isolation:isolate;overflow:hidden;background:#0f1115}
+  .ioql::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/ql-hero.jpg) 70% 30%/cover no-repeat}
+  .ioql::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f1115 0%,rgba(15,17,21,.95) 32%,rgba(15,17,21,.65) 58%,rgba(15,17,21,.25) 100%),linear-gradient(0deg,rgba(15,17,21,.75),transparent 55%)}
+  .ioql p,.ioql h3,.dl-more{text-shadow:0 2px 10px rgba(0,0,0,.9)}
+  .qc-main{background:linear-gradient(135deg,rgba(222,52,36,.16),rgba(15,17,21,.95) 55%)}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="index.html"><img src="img/thc-icon-160.png" alt="THC Δ9"><span>DELTA<b>9</b> QUAKE</span></a>
-  <nav class="nav"><a href="stats.html">Ranking</a><a href="#comunidades">Comunidades</a><a href="#servidores">Servidores</a><a href="stats.html#miembros">Miembros</a></nav>
+  <nav class="nav"><a href="stats.html">Ranking</a><a href="#quakeclub">Quake Club</a><a href="#servidores">Servidores</a><a href="stats.html#miembros">Miembros</a></nav>
 </header>
 
 <section class="hero">
@@ -167,22 +223,36 @@
 </main>
 
 
-<section class="friends" id="comunidades">
-  <h2>Comunidades amigas</h2>
-  <p>Comunidades y proyectos de Quake Live que apoyamos</p>
-  <div class="fgrid">
-    <div class="fcard">
-      <span class="ftag">Comunidad competitiva · Chile</span>
+<section class="friends" id="quakeclub">
+  <h2>Somos parte de Quake Club</h2>
+  <p>Pertenecemos a la Comunidad QuakeClub, la casa del Quake Live competitivo en Chile.</p>
+  <div class="qc">
+    <div class="qc-main">
+      <span class="ftag">Nuestra comunidad</span>
       <h3>Quake Club</h3>
-      <p>La comunidad competitiva de Quake Live en Chile: servidores de Clan Arena y duelo, navegador de servidores y Discord.</p>
-      <div class="flinks"><a class="main" href="https://quakeclub.com" target="_blank" rel="noopener">Visitar sitio ↗</a><a href="https://quakeclub.com/browser" target="_blank" rel="noopener">Servidores ↗</a><a href="https://quakeclub.com/discord" target="_blank" rel="noopener">Discord ↗</a></div>
+      <p>Servidores de Clan Arena y duelo, ranking ELO de toda la comunidad, ladder de clanes, navegador de servidores y Discord. El ELO que ves en nuestras estadísticas viene de ahí.</p>
+      <div class="flinks"><a class="main" href="https://quakeclub.com" target="_blank" rel="noopener">Visitar Quake Club ↗</a><a href="https://quakeclub.com/rankings" target="_blank" rel="noopener">Ranking ↗</a><a href="https://quakeclub.com/browser" target="_blank" rel="noopener">Servidores ↗</a><a href="https://quakeclub.com/discord" target="_blank" rel="noopener">Discord ↗</a></div>
     </div>
-    <div class="fcard">
-      <span class="ftag">Proyecto de código abierto · por Forest</span>
+    <div class="qc-side" id="qcClan">
+      <small>Clan THC Δ9 en Quake Club</small>
+      <div class="qc-num"><b id="qcMiembros">—</b><span>miembros</span></div>
+      <div class="qc-num"><b id="qcElo">—</b><span>ELO CA promedio</span></div>
+      <a href="stats.html#miembros">Ver miembros →</a>
+    </div>
+  </div>
+  <div class="ioql">
+    <span class="ioql-logo"><img src="img/ioquakelive-banner.gif" alt="ioquakelive"></span>
+    <div class="ioql-t">
+      <span class="ftag">El cliente que usamos · por Forest y el equipo de Quake Club</span>
       <h3>ioquakelive</h3>
-      <p>Implementación de código abierto de Quake Live (build 1069) sobre el motor ioquake3, desarrollada por foressssst y el equipo de Quake Club. Usa tu copia de Quake Live de Steam, con Vulkan u OpenGL, para Windows, Linux y macOS.</p>
-      <div class="flinks"><a class="main" href="https://github.com/foressssst/ioquakelive/releases/latest" target="_blank" rel="noopener">Descargar ↗</a><a href="https://github.com/foressssst/ioquakelive" target="_blank" rel="noopener">GitHub ↗</a><a href="https://discord.gg/JKDWykm2Jy" target="_blank" rel="noopener">Discord ↗</a></div>
+      <p>Quake Live de código abierto (build 1069) sobre ioquake3. Usa tu copia de Quake Live de Steam, con Vulkan u OpenGL, en Windows, Linux y macOS.</p>
     </div>
+    <div class="dl">
+      <a class="dlb" href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-windows-x64.exe"><b>Windows</b><span>64 bits · .exe</span></a>
+      <a class="dlb" href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-macos.zip"><b>macOS</b><span>Apple Silicon · .zip</span></a>
+      <a class="dlb" href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-linux-x86_64.tar.gz"><b>Linux</b><span>x86_64 · .tar.gz</span></a>
+    </div>
+    <p class="dl-more"><span id="ioqlVer">Última versión</span> · Otras: <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-windows-arm64.exe">Windows ARM</a> · <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-macos-x86_64.zip">macOS Intel</a> · <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-linux-arm64.tar.gz">Linux ARM</a> · <a href="https://github.com/foressssst/ioquakelive" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://discord.gg/JKDWykm2Jy" target="_blank" rel="noopener">Discord ↗</a></p>
   </div>
 </section>
 
@@ -200,6 +270,39 @@
   <p><b>Clan THC Δ9</b> · Delta 9 Tetrahidrocannabinol</p>
   <p>© 2026 delta9quake.com</p>
 </footer>
+<script>
+fetch('stats.json').then(r => r.json()).then(d => {
+  const m = d.members || [], e = m.map(x => x.elo).filter(x => typeof x === 'number');
+  document.getElementById('qcMiembros').textContent = m.length || '—';
+  document.getElementById('qcElo').textContent = e.length ? Math.round(e.reduce((a,b) => a + b, 0) / e.length).toLocaleString('es-CL') : '—';
+}).catch(() => {});
+fetch('https://api.github.com/repos/foressssst/ioquakelive/releases/latest').then(r => r.json()).then(d => {
+  if (d.tag_name) document.getElementById('ioqlVer').textContent = 'Versión ' + d.tag_name;
+}).catch(() => {});
+</script>
+<nav class="scrollnav" aria-label="Moverse por la página">
+  <button type="button" id="irArriba" title="Volver arriba" aria-label="Volver arriba"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="irAbajo" title="Ver más abajo" aria-label="Ver más abajo"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Más</span></button>
+</nav>
+<script>
+(() => {   // flechas para subir y bajar: avisan que hay más contenido más abajo
+  const up = document.getElementById('irArriba'), down = document.getElementById('irAbajo');
+  const partes = () => [...document.querySelectorAll('main.wrap, #quakeclub, #servidores, footer')].filter(e => e.offsetHeight > 0);
+  function estado() {
+    const y = scrollY, fin = y + innerHeight >= document.documentElement.scrollHeight - 40;
+    up.classList.toggle('on', y > 300);
+    down.classList.toggle('on', !fin);
+  }
+  down.onclick = () => {
+    const sig = partes().find(e => e.getBoundingClientRect().top > 90);
+    if (sig) scrollTo({ top: scrollY + sig.getBoundingClientRect().top - 70, behavior: 'smooth' });
+    else scrollBy({ top: innerHeight * 0.8, behavior: 'smooth' });
+  };
+  up.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  addEventListener('scroll', estado, { passive: true }); addEventListener('resize', estado);
+  setTimeout(estado, 300); estado();
+})();
+</script>
 <script src="live.js?v=7"></script>
 </body>
 </html>
