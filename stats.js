@@ -35,7 +35,7 @@
 
   function header() {
     const s = D.server;
-    $('#server').innerHTML = (s.online == null ? '' : `<span class="dot ${s.online ? '' : 'off'}"></span>
+    if (!$('#server').dataset.live) $('#server').innerHTML = (s.online == null ? '' : `<span class="dot ${s.online ? '' : 'off'}"></span>
       <span>${s.online ? `${s.players}/${s.maxPlayers} jugando · <b>${esc(s.map)}</b>` : 'Servidor offline'}</span>`) + `
       <span class="addr">${esc(s.address)}</span>
       <a class="btn" href="${esc(s.steamUrl)}">▶ Entrar</a>`;

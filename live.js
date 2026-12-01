@@ -1,0 +1,49 @@
+/* Servidores Δ9-THC en vivo (lee /api/servers). Usado en portada y estadísticas. */
+(() => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cards = document.getElementById('liveServers');
+  const pill = document.getElementById('server');
+
+  function renderCards(data) {
+    if (!cards) return;
+    cards.innerHTML = data.servers.map(s => {
+      const pct = s.maxPlayers ? Math.round(s.players / s.maxPlayers * 100) : 0;
+      const names = s.list.slice(0, 6).map(p => `<li>${esc(p.name)}<span>${p.score}</span></li>`).join('');
+      return `<div class="srv ${s.online ? '' : 'off'} ${s.main ? 'main' : ''}">
+        <div class="srv-top"><span class="srv-dot"></span><b>${esc(s.label)}</b>${s.mode ? `<span class="srv-mode">${esc(s.mode)}</span>` : ''}</div>
+        <p class="srv-name">${esc(s.name)}</p>
+        <div class="srv-meta"><span>${s.online ? `Mapa <b>${esc(s.map || '—')}</b>` : 'Sin respuesta'}</span><span>${s.online ? `<b>${s.players}</b>/${s.maxPlayers ?? '?'} jugando` : ''}</span></div>
+        <div class="srv-bar"><i style="width:${pct}%"></i></div>
+        ${names ? `<ul class="srv-list">${names}</ul>` : `<p class="srv-empty">${s.online ? (s.bots ? `Solo bots (${s.bots}) · ¡entra a jugar!` : 'Vacío · ¡sé el primero!') : 'El servidor no aparece en el listado ahora.'}</p>`}
+        <div class="srv-foot"><code>${esc(s.address)}</code><a class="srv-btn" href="${esc(s.connect)}">▶ Entrar</a></div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderPill(data) {
+    if (!pill) return;
+    const main = data.servers.find(s => s.main) || data.servers[0];
+    const total = data.servers.reduce((a, s) => a + s.players, 0);
+    const anyOn = data.servers.some(s => s.online);
+    pill.dataset.live = '1';
+    pill.innerHTML = `<span class="dot ${anyOn ? '' : 'off'}"></span>
+      <span>${anyOn ? `<b>${total}</b> jugando en ${data.servers.filter(s => s.online).length} servidores${main.online ? ` · ${esc(main.label)}: <b>${esc(main.map)}</b>` : ''}` : 'Servidores sin respuesta'}</span>
+      <span class="addr">${esc(main.address)}</span>
+      <a class="btn" href="${esc(main.connect)}">▶ Entrar</a>`;
+  }
+
+  async function load() {
+    try {
+      const r = await fetch('/api/servers', { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const data = await r.json();
+      renderCards(data); renderPill(data);
+      const up = document.getElementById('liveUpdated');
+      if (up) up.textContent = 'Actualizado ' + new Date(data.updated).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      if (cards && !cards.children.length) cards.innerHTML = '<p class="srv-empty">No se pudo consultar el estado de los servidores.</p>';
+    }
+  }
+  load();
+  setInterval(load, 60000);
+})();

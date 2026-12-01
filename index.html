@@ -56,9 +56,6 @@
   .band::before{content:"";position:absolute;inset:0;background:url(img/bg-doom.webp) center 40%/cover}
   .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(10,11,13,.45) 30%,rgba(10,11,13,.6) 70%,var(--bg))}
   .band>*{position:relative;z-index:1}
-  .band .plant{position:absolute;z-index:1;bottom:0;height:92%;opacity:.55;pointer-events:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
-  .band .plant.l{left:3%;transform:scaleX(-1)}
-  .band .plant.r{right:3%}
   .mol{display:block;width:240px;margin:1.6rem auto .3rem;opacity:.55}
   .mol-cap{font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--green);opacity:.8}
   .band img.icon{width:180px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.9))}
@@ -67,11 +64,30 @@
   .modes{display:flex;gap:.5rem;justify-content:center;margin:1.4rem 0 0;flex-wrap:wrap}
   .modes span{font:700 .75rem var(--display);letter-spacing:.12em;padding:.35rem .8rem;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(10,11,13,.6)}
 
+  .live-up{font-size:.78rem;color:var(--green);margin-left:.3rem}
+  .servers{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1180px;margin:2rem auto 0;text-align:left}
+  .srv{position:relative;background:rgba(15,17,21,.86);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:1.2rem;display:flex;flex-direction:column;gap:.6rem}
+  .srv.main{border-color:rgba(74,222,107,.45);box-shadow:0 0 0 1px rgba(74,222,107,.15),0 18px 40px -20px rgba(74,222,107,.4)}
+  .srv-top{display:flex;align-items:center;gap:.5rem;font:700 1rem var(--display);letter-spacing:.06em;text-transform:uppercase}
+  .srv-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  .srv.off .srv-dot{background:#ff4d5e;box-shadow:none}
+  .srv-mode{margin-left:auto;font:700 .68rem 'JetBrains Mono',monospace;color:var(--accent);border:1px solid rgba(222,52,36,.5);border-radius:4px;padding:.1rem .4rem}
+  .srv-name{font-size:.78rem;color:var(--muted);line-height:1.35}
+  .srv-meta{display:flex;justify-content:space-between;font-size:.85rem;color:#c9c7c2}
+  .srv-meta b{color:#fff}
+  .srv-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+  .srv-bar i{display:block;height:100%;background:linear-gradient(90deg,#2f9e4f,var(--green))}
+  .srv-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.2rem .8rem;font-size:.8rem}
+  .srv-list li{display:flex;justify-content:space-between;color:#d6d4cf}.srv-list span{color:var(--muted);font-family:'JetBrains Mono',monospace}
+  .srv-empty{font-size:.82rem;color:var(--muted)}
+  .srv-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:.6rem;border-top:1px solid var(--line)}
+  .srv-foot code{font:500 .75rem 'JetBrains Mono',monospace;color:var(--muted)}
+  .srv-btn{font:700 .75rem var(--display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#fff;padding:.5rem .9rem;border-radius:6px}
   footer{position:relative;text-align:center;color:var(--muted);font-size:.8rem;padding:2.5rem 1rem;border-top:1px solid var(--line)}
   footer img{height:56px;margin-bottom:.5rem}
   footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.6}
   footer b{color:var(--fg)}
-  @media(max-width:860px){.band .plant{height:60%;opacity:.25}.cards{grid-template-columns:1fr}.nav{display:none}.card{min-height:260px}}
+  @media(max-width:860px){.servers{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.nav{display:none}.card{min-height:260px}}
 </style>
 </head>
 <body>
@@ -88,7 +104,7 @@
   <p class="lead">Comunidad y servidores de Quake Live. Clan Arena, FFA, TDM y CTF. Ranking ELO, estadísticas y niveles con nuestro bot de IA.</p>
   <div class="cta">
     <a class="btn primary" href="stats.html">Ver estadísticas</a>
-    <a class="btn" href="steam://connect/delta9quake.com:27960">▶ Entrar al servidor</a>
+    <a class="btn" href="steam://connect/181.43.46.49:27962">▶ Entrar al servidor</a>
   </div>
   <div class="line"></div>
   </div>
@@ -109,13 +125,10 @@
 </main>
 
 <section class="band">
-  <img class="plant l" src="img/plant.svg" alt="" aria-hidden="true">
-  <img class="plant r" src="img/plant.svg" alt="" aria-hidden="true">
   <img class="icon" src="img/thc-icon.png" alt="Clan THC Δ9">
   <h2>Únete a la arena</h2>
-  <p>Servidor THC Multi-Mod · delta9quake.com:27960</p>
-  <div class="modes"><span>CA</span><span>FFA</span><span>TDM</span><span>CTF</span></div>
-  <div class="cta"><a class="btn primary" href="steam://connect/delta9quake.com:27960">▶ Entrar con Steam</a></div>
+  <p>Nuestros servidores en Chile · estado en vivo <span id="liveUpdated" class="live-up"></span></p>
+  <div class="servers" id="liveServers"><p class="srv-empty">Consultando servidores…</p></div>
   <img class="mol" src="img/thc-molecule.svg" alt="Molécula Δ9-THC">
   <p class="mol-cap">Δ9-THC · C₂₁H₃₀O₂</p>
 </section>
@@ -125,5 +138,6 @@
   <p><b>Clan THC Δ9</b> · Delta 9 Tetrahidrocannabinol</p>
   <p>© 2026 delta9quake.com</p>
 </footer>
+<script src="live.js"></script>
 </body>
 </html>

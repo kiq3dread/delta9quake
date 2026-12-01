@@ -7,9 +7,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:hidden}
 body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--body);min-height:100vh;position:relative}
-.bg-art::before,.bg-art::after{content:"";position:absolute;bottom:0;height:88vh;aspect-ratio:600/900;background:url(img/plant.svg) bottom/contain no-repeat;opacity:.22;pointer-events:none}
-.bg-art::before{left:-90px;transform:scaleX(-1) rotate(-4deg);transform-origin:bottom}
-.bg-art::after{right:-90px;transform:rotate(-4deg);transform-origin:bottom}
 .bg-art{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 420px at 15% 0%,rgba(222,52,36,.13),transparent 65%),radial-gradient(900px 500px at 90% 10%,rgba(74,222,107,.08),transparent 65%),var(--bg)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -188,6 +185,5 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
   h1{font-size:2.3rem}
   .tabs-icon{display:none}
   .hero-art .mol{right:-40px;top:auto;bottom:10px;transform:none;width:220px}
-  .bg-art::before,.bg-art::after{height:55vh;opacity:.14}
   .top{padding:.7rem 1rem}
 }
