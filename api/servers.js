@@ -1,0 +1,55 @@
+// Vercel Serverless Function: estado en vivo de los servidores Δ9-THC.
+// Consulta el listado público de ql.syncore.org y devuelve solo nuestros servidores.
+// Para agregar/quitar servidores, edita la lista SERVERS.
+
+const SERVERS = [
+  { address: '181.43.46.49:27962', label: 'Multi-Mod', main: true },
+  { address: '181.43.46.49:27960', label: 'Rocket Arena 3 · Público' },
+  { address: '181.43.46.49:27961', label: 'Bot Training' },
+];
+
+const clean = (s) => String(s || '').replace(/\^\d/g, '').replace(/[░█]/g, '').trim();
+
+module.exports = async (req, res) => {
+  const wanted = new Set(SERVERS.map((s) => s.address));
+  let found = new Map();
+  let error = null;
+
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 8000);
+    const r = await fetch('https://ql.syncore.org/api/servers', { signal: ctrl.signal, headers: { 'User-Agent': 'delta9quake.com' } });
+    clearTimeout(t);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    for (const s of j.servers || j) if (wanted.has(s.address)) found.set(s.address, s);
+  } catch (e) {
+    error = String(e.message || e);
+  }
+
+  const servers = SERVERS.map((cfg) => {
+    const s = found.get(cfg.address);
+    const info = (s && s.info) || {};
+    const players = ((s && s.players) || [])
+      .map((p) => ({ name: clean(p.name), score: p.score ?? 0, time: p.totalConnected || null }))
+      .filter((p) => p.name);
+    return {
+      address: cfg.address,
+      label: cfg.label,
+      main: !!cfg.main,
+      online: !!s,
+      name: clean(info.serverName) || cfg.label,
+      map: info.map || null,
+      mode: info.gameTypeShort || null,
+      players: s ? Math.max(0, (info.players || 0) - (info.bots || 0)) : 0,
+      bots: info.bots || 0,
+      maxPlayers: info.maxPlayers || null,
+      list: players,
+      connect: 'steam://connect/' + cfg.address,
+    };
+  });
+
+  res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=120');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.status(200).json({ updated: new Date().toISOString(), source: 'ql.syncore.org', error, servers });
+};
