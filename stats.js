@@ -9,7 +9,7 @@
   const MODES = { all: 'Todos', ca: 'CA', ffa: 'FFA', tdm: 'TDM', ctf: 'CTF' };
   const COLORS = ['#ff5a1f','#4ea1ff','#3ecf8e','#ffb020','#b06cff','#ff4d8d','#20c5c5','#8f9cff'];
 
-  let D, tab = 'ranking', mode = 'all', q = '';
+  let D, tab = 'ranking', mode = 'all', q = '', memberNames = new Set();
 
   const color = name => { let h = 0; for (const c of clean(name)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
   const avatar = name => `<span class="av" style="background:${color(name)}">${esc(clean(name).replace(/[^\p{L}\p{N}]/gu,'').slice(0,2).toUpperCase() || '?')}</span>`;
@@ -26,8 +26,9 @@
     try {
       const r = await fetch('stats.json?v=' + Date.now());
       D = await r.json();
+      memberNames = new Set(D.members.map(m => m.name));
     } catch (e) {
-      $('#panel').innerHTML = '<div class="empty">No se pudo cargar stats.json</div>'; return;
+      $('#panel').innerHTML = empty().replace('Sin resultados', 'No se pudo cargar stats.json'); return;
     }
     header(); render();
   }
@@ -59,7 +60,7 @@
       ['Más daño por ronda', dmg.name, dmg.dmgPerRound],
       ['Mejor K/D', kd.name, (kd.kills / kd.deaths).toFixed(2)],
       ['Última partida', M[0].map, MODES[M[0].mode]],
-    ].map(([k, n, v]) => `<span><b>${k}</b> <i>${esc(clean(n))}</i> ${esc(v)}</span>`).join('');
+    ].map(([k, n, v]) => `<span><img src="img/thc-icon-160.png" alt=""><b>${k}</b> <i>${esc(clean(n))}</i> ${esc(v)}</span>`).join('');
     $('#ticker').innerHTML = items + items;
     $('#sampleNote').textContent = D.sample ? '⚠ Datos de ejemplo. Se reemplazan automáticamente cuando el servidor/bot actualice stats.json.' : '';
   }
@@ -83,7 +84,7 @@
         const delta = p.eloDelta ? `<span class="${p.eloDelta > 0 ? 'up' : 'down'}">${p.eloDelta > 0 ? '▲' : '▼'}${Math.abs(p.eloDelta)}</span>` : '';
         return `<tr data-player="${p.id}">
           <td class="pos">${i + 1}</td>
-          <td><div class="pl">${avatar(p.name)}<div><b>${esc(clean(p.name))}</b><span class="flag">${esc(p.country)}</span> ${delta}<small>Jugó ${ago(p.lastPlayed)}</small></div></div></td>
+          <td><div class="pl">${avatar(p.name)}<div><b>${esc(clean(p.name))}</b>${memberNames.has(p.name) ? '<img class="clanbadge" src="img/thc-icon-160.png" alt="THC" title="Miembro THC Δ9">' : ''}<span class="flag">${esc(p.country)}</span> ${delta}<small>Jugó ${ago(p.lastPlayed)}</small></div></div></td>
           <td><span class="w">${p.wins}</span>–<span class="l">${p.losses}</span></td>
           <td class="hide-sm">${pct(p.wins, g)}%</td>
           <td class="hide-sm"><span class="l5">${p.last5.map(r => `<i class="${r}"></i>`).join('')}</span></td>
@@ -141,7 +142,7 @@
       const prog = m.xpNext ? pct(m.xp - m.xpLevelStart, span) : 100;
       const p = D.players.find(x => x.name === m.name);
       return `<div class="mcard" ${p ? `data-player="${p.id}"` : ''}>
-        <div class="mtop">${avatar(m.name)}<div><b>${esc(clean(m.name))}</b>
+        <div class="mtop">${avatar(m.name)}<div><b>${esc(clean(m.name))}</b><img class="clanbadge" src="img/thc-icon-160.png" alt="THC" title="Miembro THC Δ9">
           <div style="display:flex;gap:.3rem;margin-top:.25rem"><span class="tag role">${esc(m.role)}</span>${m.verified ? '<span class="tag ok">Verificado</span>' : '<span class="tag">Pendiente</span>'}</div></div>
           <div class="lvl">${m.level}<small>${esc(m.levelName)}</small></div></div>
         <div class="xp"><i style="width:${prog}%"></i></div>
@@ -172,7 +173,7 @@
       </div></div>`;
   }
 
-  const empty = () => '<div class="empty">Sin resultados</div>';
+  const empty = () => '<div class="empty"><img src="img/thc-icon-160.png" alt="">Sin resultados</div>';
   const VIEWS = { ranking, partidas, armas, miembros, niveles };
   function render() { $('#panel').innerHTML = VIEWS[tab](); }
 
