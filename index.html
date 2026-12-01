@@ -56,9 +56,6 @@
   .band::before{content:"";position:absolute;inset:0;background:url(img/bg-doom.webp) center 40%/cover}
   .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(10,11,13,.45) 30%,rgba(10,11,13,.6) 70%,var(--bg))}
   .band>*{position:relative;z-index:1}
-  .band .side{position:absolute;top:0;bottom:0;width:27%;z-index:1;background-size:cover;background-repeat:no-repeat;opacity:.85;pointer-events:none}
-  .band .side.l{left:0;background-image:url(https://cdn.cloudflare.steamstatic.com/steam/apps/282440/library_hero.jpg);background-position:28% center;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent),linear-gradient(0deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 45%,transparent),linear-gradient(0deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
-  .band .side.r{right:0;background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/282440/ss_8e373017aa4c196d03de4ad628d3347a938481ce.1920x1080.jpg);background-position:22% center;-webkit-mask-image:linear-gradient(270deg,#000 45%,transparent),linear-gradient(0deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,#000 45%,transparent),linear-gradient(0deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
 
   .mol{display:block;width:240px;margin:1.6rem auto .3rem;opacity:.55}
   .mol-cap{font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--green);opacity:.8}
@@ -87,17 +84,30 @@
   .srv-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:.6rem;border-top:1px solid var(--line)}
   .srv-foot code{font:500 .75rem 'JetBrains Mono',monospace;color:var(--muted)}
   .srv-btn{font:700 .75rem var(--display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#fff;padding:.5rem .9rem;border-radius:6px}
+  .friends{max-width:1180px;margin:5rem auto 0;padding:0 1.5rem;text-align:center}
+  .friends h2{font:700 clamp(1.6rem,3.5vw,2.3rem) var(--display);letter-spacing:.06em;text-transform:uppercase}
+  .friends>p{color:var(--muted);margin-top:.3rem}
+  .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.8rem;text-align:left}
+  .fcard{position:relative;display:flex;flex-direction:column;gap:.5rem;padding:1.5rem;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,#15181d,#0f1115);transition:transform .25s,border-color .25s}
+  .fcard:hover{transform:translateY(-3px);border-color:rgba(74,222,107,.45)}
+  .fcard .ftag{font:700 .68rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+  .fcard h3{font:700 1.5rem var(--display);letter-spacing:.06em;text-transform:uppercase}
+  .fcard p{color:#b9b7b2;font-size:.92rem}
+  .fcard .flinks{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
+  .fcard .flinks a{font:700 .72rem var(--display);letter-spacing:.12em;text-transform:uppercase;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--line);color:#fff}
+  .fcard .flinks a.main{background:var(--accent);border-color:var(--accent)}
+  .fcard .flinks a:hover{filter:brightness(1.15)}
   footer{position:relative;text-align:center;color:var(--muted);font-size:.8rem;padding:2.5rem 1rem;border-top:1px solid var(--line)}
   footer img{height:56px;margin-bottom:.5rem}
   footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.6}
   footer b{color:var(--fg)}
-  @media(max-width:860px){.band .side{width:40%;opacity:.35}.servers{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.nav{display:none}.card{min-height:260px}}
+  @media(max-width:860px){.fgrid{grid-template-columns:1fr}.servers{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.nav{display:none}.card{min-height:260px}}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="index.html"><img src="img/thc-icon-160.png" alt="THC Δ9"><span>DELTA<b>9</b> QUAKE</span></a>
-  <nav class="nav"><a href="stats.html">Ranking</a><a href="stats.html#partidas">Partidas</a><a href="stats.html#miembros">Miembros</a></nav>
+  <nav class="nav"><a href="stats.html">Ranking</a><a href="#comunidades">Comunidades</a><a href="stats.html#partidas">Partidas</a><a href="stats.html#miembros">Miembros</a></nav>
 </header>
 
 <section class="hero">
@@ -128,9 +138,26 @@
   </div>
 </main>
 
+<section class="friends" id="comunidades">
+  <h2>Comunidades amigas</h2>
+  <p>Comunidades de Quake Live en Chile con las que compartimos la arena</p>
+  <div class="fgrid">
+    <div class="fcard">
+      <span class="ftag">Comunidad competitiva · Chile</span>
+      <h3>Quake Club</h3>
+      <p>La comunidad competitiva de Quake Live en Chile: servidores de Clan Arena y duelo, navegador de servidores y Discord.</p>
+      <div class="flinks"><a class="main" href="https://quakeclub.com" target="_blank" rel="noopener">Visitar sitio ↗</a><a href="https://quakeclub.com/browser" target="_blank" rel="noopener">Servidores ↗</a><a href="https://quakeclub.com/discord" target="_blank" rel="noopener">Discord ↗</a></div>
+    </div>
+    <div class="fcard">
+      <span class="ftag">Clan multigaming · desde 1998</span>
+      <h3>Inferno Clan</h3>
+      <p>Clan multigaming chileno activo desde 1998, hoy compitiendo en Quake Live Clan Arena, con ranking y estadísticas de temporada.</p>
+      <div class="flinks"><a class="main" href="https://infernoclan.com" target="_blank" rel="noopener">Visitar sitio ↗</a><a href="https://infernoclan.com/stats" target="_blank" rel="noopener">Ranking ↗</a></div>
+    </div>
+  </div>
+</section>
+
 <section class="band">
-  <div class="side l" aria-hidden="true"></div>
-  <div class="side r" aria-hidden="true"></div>
   <img class="icon" src="img/thc-icon.png" alt="Clan THC Δ9">
   <h2>Únete a la arena</h2>
   <p>Nuestros servidores en Chile · estado en vivo <span id="liveUpdated" class="live-up"></span></p>

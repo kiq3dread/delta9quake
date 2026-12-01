@@ -41,12 +41,23 @@
       `<a href="${esc(p.connect)}" class="lm"><img src="img/thc-icon-160.png" alt="">${esc(p.name)}<small>${esc(p.server)}</small></a>`).join('') : '';
   }
 
+  function renderSum(data) {
+    const el = document.getElementById('srvSum');
+    if (!el) return;
+    const on = data.servers.filter(s => s.online);
+    const players = data.servers.reduce((a, s) => a + s.players, 0);
+    const slots = on.reduce((a, s) => a + (s.maxPlayers || 0), 0);
+    const bots = data.servers.reduce((a, s) => a + (s.bots || 0), 0);
+    const maps = [...new Set(on.map(s => s.map).filter(Boolean))];
+    el.innerHTML = `<span>En línea <b>${on.length}/${data.servers.length}</b></span><span>Jugadores <b>${players}</b> de <b>${slots}</b> cupos</span><span>Bots <b>${bots}</b></span><span>Mapas <b>${maps.map(esc).join(', ') || '—'}</b></span>`;
+  }
+
   async function load() {
     try {
       const r = await fetch('/api/servers', { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
-      renderCards(data); renderPill(data); renderMembers(data);
+      renderCards(data); renderPill(data); renderMembers(data); renderSum(data);
       const up = document.getElementById('liveUpdated');
       if (up) up.textContent = 'Actualizado ' + new Date(data.updated).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
