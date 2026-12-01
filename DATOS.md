@@ -1,9 +1,9 @@
 # Datos de estadísticas · delta9quake.com
 
 La página `stats.html` lee todo desde **`stats.json`** (en la raíz de este repo).
-Para actualizar la web, el servidor (plugin minqlx) o el bot de IA solo tienen que **reemplazar `stats.json`** y hacer commit. Vercel publica el cambio en segundos.
+Para actualizar la web basta con **reemplazar `stats.json`** y hacer commit. Vercel publica el cambio en segundos.
 
-Mientras `"sample": true`, la página muestra el aviso de "datos de ejemplo". Ponlo en `false` cuando sean datos reales.
+**Solo datos de los servidores Delta 9.** Mientras `players`, `matches` o `members` estén vacíos, cada pestaña muestra "en preparación" (no se rellenan con datos de otras páginas). Nunca poner Steam ID ni nada del anticheat: el repo es público.
 
 ## Estructura de `stats.json`
 
@@ -19,7 +19,7 @@ Mientras `"sample": true`, la página muestra el aviso de "datos de ejemplo". Po
     "steamUrl": "steam://connect/delta9quake.com:27960"
   },
   "season": { "name": "Temporada 1", "start": "2026-11-01", "minRounds": 50 },  // minRounds = rondas para entrar al ranking
-  "levels": [ { "level": 1, "name": "Recluta", "minXp": 0 } ],                 // escalera de niveles del bot
+  "levels": [ { "level": 1, "name": "Recluta", "minXp": 0 } ],                 // escalera de niveles
   "weaponNames": { "lg": "Lightning Gun", "rg": "Railgun", "rl": "Rocket Launcher", "sg": "Shotgun", "gl": "Grenade Launcher", "pg": "Plasma Gun", "mg": "Machine Gun" },
 
   "players": [{
@@ -40,19 +40,20 @@ Mientras `"sample": true`, la página muestra el aviso de "datos de ejemplo". Po
     "mvp": "kikedread"
   }],
 
-  "members": [{                                   // miembros inscritos por el bot
+  "members": [{                                   // miembros del clan
     "name": "kikedread", "discord": "kikedread", "joined": "2026-03-20T00:00:00Z",
     "level": 6, "levelName": "Capitán", "xp": 15277, "xpLevelStart": 12000, "xpNext": 20000,
     "role": "Admin", "verified": true,
-    "aiTier": "Táctico"                            // estilo de juego que asigna la IA
+    "aiTier": "Táctico"                            // estilo de juego calculado con sus estadísticas
   }]
 }
 ```
 
 Los nombres pueden traer colores de Quake (`^1`, `^7`…): la página los limpia sola.
 
-## Cómo conectarlo (siguiente paso)
+## Cómo se va a llenar (plan acordado con yisus, 2026-12-01)
 
-1. **Servidor:** un plugin de minqlx (o un script que lea la base de datos/Redis de minqlx) arma el JSON al terminar cada partida.
-2. **Bot de IA:** agrega la lista `members` (inscritos, XP, nivel, estilo) al mismo archivo.
-3. **Publicar:** el script hace commit de `stats.json` en este repo (con un token de GitHub o la API de GitHub). Vercel lo despliega automáticamente.
+1. **Servidor:** el módulo `estadisticas` de yisus guarda cada match en `baseq3/estadisticas/partidas.jsonl` (por Steam ID, sin bots).
+2. **`armar_web.py`** (aparte, fuera del servidor del juego) lee ese archivo, arma `stats.json` con este formato **sin Steam ID** y lo sube a este repo.
+3. **Tres tablas con los mismos jugadores de Delta 9:** ranking Delta 9 (de `partidas.jsonl`, fórmula pública de QuakeClub, sin partidas contra bots), ELO de QuakeClub y QLStats.
+4. Nivel y estilo de cada miembro, calculados con sus datos reales.

@@ -21,11 +21,19 @@
   };
   const fmtDate = iso => new Date(iso).toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
   const match = name => !q || clean(name).toLowerCase().includes(q);
+  // K/D sin dividir por cero: con 0 muertes el K/D son las kills.
+  const kdr = p => (p.deaths ? p.kills / p.deaths : (p.kills || 0));
+  const kdText = p => kdr(p).toFixed(2);
+  // Precisión de un arma; null si el jugador no trae datos de esa arma.
+  const acc = (p, w) => { const a = p.weapons && p.weapons[w] && p.weapons[w].acc; return typeof a === 'number' ? a : null; };
+  const hasAcc = w => p => acc(p, w) !== null;
 
   async function load() {
     try {
       const r = await fetch('stats.json?v=' + Date.now());
       D = await r.json();
+      ['players', 'matches', 'members'].forEach(k => { if (!Array.isArray(D[k])) D[k] = []; });
+      D.season = D.season || {}; D.weaponNames = D.weaponNames || {}; D.server = D.server || {};
       memberNames = new Set(D.members.map(m => m.name));
     } catch (e) {
       $('#panel').innerHTML = empty().replace('Sin resultados', 'No se pudo cargar stats.json'); return;
@@ -39,31 +47,34 @@
       <span>${s.online ? `${s.players}/${s.maxPlayers} jugando · <b>${esc(s.map)}</b>` : 'Servidor offline'}</span>`) + `
       <span class="addr">${esc(s.address)}</span>
       <a class="btn" href="${esc(s.steamUrl)}">▶ Entrar</a>`;
-    $('#season').textContent = D.sample ? `${D.season.name} · en vivo` : D.season.name;
-    $('#updated').textContent = `${D.server.name} · actualizado ${fmtDate(D.updated)}`;
+    $('#season').textContent = D.season.name || '';
+    $('#updated').textContent = D.players.length ? `${D.server.name || 'Delta 9'} · actualizado ${fmtDate(D.updated)}` : 'Servidores Delta 9 en Chile';
 
     const P = D.players, M = D.matches;
+    if (!P.length) {           // todavía no hay datos propios del clan
+      $('#kpis').innerHTML = '';
+      $('#ticker').closest('.ticker').hidden = true;
+      $('#sampleNote').innerHTML = '';
+      return;
+    }
     const rounds = M.reduce((a, m) => a + (m.scoreRed || 0) + (m.scoreBlue || 0), 0);
     $('#kpis').innerHTML = [
       ['Jugadores', P.length], ['Partidas', M.length], ['Rondas', nf(rounds)], ['Miembros', D.members.length]
     ].map(([k, v]) => `<div class="kpi"><small>${k}</small><strong>${v}</strong></div>`).join('');
 
-    const top = P[0];
-    const best = (w) => P.reduce((a, p) => p.weapons[w].acc > a.weapons[w].acc ? p : a);
-    const dmg = P.reduce((a, p) => p.dmgPerRound > a.dmgPerRound ? p : a);
-    const kd = P.reduce((a, p) => p.kills / p.deaths > a.kills / a.deaths ? p : a);
+    const best = w => { const c = P.filter(hasAcc(w)); return c.length ? c.reduce((a, p) => acc(p, w) > acc(a, w) ? p : a) : null; };
+    const top = [...P].sort((a, b) => (b.elo || 0) - (a.elo || 0))[0];
+    const dmg = P.reduce((a, p) => (p.dmgPerRound || 0) > (a.dmgPerRound || 0) ? p : a);
+    const kd = P.reduce((a, p) => kdr(p) > kdr(a) ? p : a);
     const items = [
-      ['#1 del ranking', top.name, nf(top.elo) + (D.sample ? ' ELO' : ' rating')],
-      ['Mejor LG', best('lg').name, best('lg').weapons.lg.acc + '%'],
-      ['Mejor rail', best('rg').name, best('rg').weapons.rg.acc + '%'],
-      ['Mejor rocket', best('rl').name, best('rl').weapons.rl.acc + '%'],
-      ['Más daño por ronda', dmg.name, dmg.dmgPerRound],
-      ['Mejor K/D', kd.name, (kd.kills / kd.deaths).toFixed(2)],
-      ['Última partida', M[0].map, MODES[M[0].mode]],
-    ].map(([k, n, v]) => `<span><img src="img/thc-icon-160.png" alt=""><b>${k}</b> <i>${esc(clean(n))}</i> ${esc(v)}</span>`).join('');
+      top.elo ? ['#1 del ranking', top.name, nf(top.elo) + ' rating'] : null,
+      ...[['lg', 'Mejor LG'], ['rg', 'Mejor rail'], ['rl', 'Mejor rocket']].map(([w, k]) => { const b = best(w); return b ? [k, b.name, acc(b, w).toFixed(1) + '%'] : null; }),
+      ['Más daño por ronda', dmg.name, dmg.dmgPerRound || 0],
+      ['Mejor K/D', kd.name, kdText(kd)],
+      M.length ? ['Última partida', M[0].map, MODES[M[0].mode] || M[0].mode] : null,
+    ].filter(Boolean).map(([k, n, v]) => `<span><img src="img/thc-icon-160.png" alt=""><b>${k}</b> <i>${esc(clean(n))}</i> ${esc(v)}</span>`).join('');
     $('#ticker').innerHTML = items + items;
-    $('#sampleNote').innerHTML = D.sample ? '⚠ Datos de ejemplo. Se reemplazan automáticamente cuando el servidor/bot actualice stats.json.'
-      : D.source ? `Fuente: <a href="${esc(D.source.url)}" target="_blank" rel="noopener" style="color:var(--green)">${esc(D.source.name)}</a> · ${esc(D.source.note || '')}` : '';
+    $('#sampleNote').innerHTML = D.source ? `Fuente: <a href="${esc(D.source.url)}" target="_blank" rel="noopener" style="color:var(--green)">${esc(D.source.name)}</a> · ${esc(D.source.note || '')}` : '';
   }
 
   function filters(show) {
@@ -74,29 +85,31 @@
   /* ---------- Ranking ---------- */
   function ranking() {
     filters(false);
+    if (!D.players.length) return pending('El ranking del clan', 'Se calculará solo con las partidas jugadas en los servidores Delta 9 (sin partidas contra bots).');
     const min = D.season.minRounds || 0;
-    const rows = D.players.filter(p => p.rounds >= min).sort((a, b) => (b.elo || 0) - (a.elo || 0));
+    const rows = D.players.filter(p => (p.rounds || 0) >= min).sort((a, b) => (b.elo || 0) - (a.elo || 0));
     const shown = rows.map((p, i) => ({ p, i })).filter(({ p }) => match(p.name));
     if (!shown.length) return empty();
     return `<table><thead><tr><th>#</th><th>Jugador</th><th>G–P</th><th class="hide-sm">% Ganados</th>
-      <th class="hide-sm">Últimos 5</th><th class="hide-sm">K/D</th><th>Daño/ronda</th><th>${D.sample ? 'ELO' : 'Rating'}</th></tr></thead><tbody>${
+      <th class="hide-sm">Últimos 5</th><th class="hide-sm">K/D</th><th>Daño/ronda</th><th>Rating</th></tr></thead><tbody>${
       shown.map(({ p, i }) => {
-        const g = p.wins + p.losses, diff = i ? rows[i - 1].elo - p.elo : 0;
+        const g = (p.wins || 0) + (p.losses || 0), diff = i ? (rows[i - 1].elo || 0) - (p.elo || 0) : 0;
         const delta = p.eloDelta ? `<span class="${p.eloDelta > 0 ? 'up' : 'down'}">${p.eloDelta > 0 ? '▲' : '▼'}${Math.abs(p.eloDelta)}</span>` : '';
         return `<tr data-player="${p.id}">
           <td class="pos">${i + 1}</td>
           <td><div class="pl">${avatar(p.name)}<div><b>${esc(clean(p.name))}</b>${memberNames.has(p.name) ? '<img class="clanbadge" src="img/thc-icon-160.png" alt="THC" title="Miembro THC Δ9">' : ''}${p.country ? `<span class="flag">${esc(p.country)}</span>` : ''} ${delta}<small>Jugó ${ago(p.lastPlayed)}</small></div></div></td>
           <td><span class="w">${p.wins}</span>–<span class="l">${p.losses}</span></td>
           <td class="hide-sm">${pct(p.wins, g)}%</td>
-          <td class="hide-sm"><span class="l5">${p.last5.map(r => `<i class="${r}"></i>`).join('')}</span></td>
-          <td class="hide-sm">${(p.kills / p.deaths).toFixed(2)}</td>
-          <td>${p.dmgPerRound}</td>
+          <td class="hide-sm"><span class="l5">${(p.last5 || []).map(r => `<i class="${r === 'W' ? 'W' : 'L'}"></i>`).join('')}</span></td>
+          <td class="hide-sm">${kdText(p)}</td>
+          <td>${p.dmgPerRound || 0}</td>
           <td><div class="elo">${p.elo ? nf(p.elo) : '—'}<small>${i ? (diff ? '−' + diff + ' del #' + i : 'igual al #' + i) : 'el primero'}</small></div></td>
         </tr>`; }).join('')}</tbody></table>`;
   }
 
   /* ---------- Partidas ---------- */
   function partidas() {
+    if (!D.matches.length) { filters(false); return pending('Las partidas', 'Aquí saldrán los resultados de CA, FFA, TDM y CTF jugados en los servidores Delta 9, con el detalle de cada jugador.'); }
     filters(true);
     const list = D.matches.filter(m => (mode === 'all' || m.mode === mode) &&
       (!q || [...m.red, ...m.blue].some(x => match(x.name))));
@@ -121,21 +134,25 @@
   /* ---------- Armas ---------- */
   function armas() {
     filters(false);
+    if (!D.players.length) return pending('La precisión por arma', 'Se medirá con las partidas de los servidores Delta 9.');
     const P = D.players.filter(p => match(p.name));
     if (!P.length) return empty();
     return `<div class="grid-cards">${Object.entries(D.weaponNames).map(([w, label]) => {
-      const top = [...P].sort((a, b) => b.weapons[w].acc - a.weapons[w].acc).slice(0, 6);
-      const avg = (P.reduce((a, p) => a + p.weapons[w].acc, 0) / P.length).toFixed(1);
+      const W = P.filter(hasAcc(w));
+      if (!W.length) return '';
+      const top = [...W].sort((a, b) => acc(b, w) - acc(a, w)).slice(0, 6);
+      const avg = (W.reduce((a, p) => a + acc(p, w), 0) / W.length).toFixed(1);
       return `<div class="wcard"><h3>${label}<span>${w.toUpperCase()}</span></h3>
         ${top.map((p, i) => `<div class="wrow"><span class="n">${i + 1}. ${esc(clean(p.name))}</span>
-          <span class="v"><span class="bar"><i style="width:${Math.min(100, p.weapons[w].acc * 1.6)}%"></i></span>${p.weapons[w].acc.toFixed(1)}%</span></div>`).join('')}
+          <span class="v"><span class="bar"><i style="width:${Math.min(100, acc(p, w) * 1.6)}%"></i></span>${acc(p, w).toFixed(1)}%</span></div>`).join('')}
         <div class="wrow" style="border-top:1px solid var(--line);margin-top:.4rem;padding-top:.6rem"><span class="n">Promedio servidor</span><span class="v">${avg}%</span></div>
       </div>`; }).join('')}</div>`;
   }
 
-  /* ---------- Miembros (bot) ---------- */
+  /* ---------- Miembros ---------- */
   function miembros() {
     filters(false);
+    if (!D.members.length) return pending('Los miembros del clan', 'Cada miembro tendrá su nivel y su estilo de juego calculados con sus partidas reales en los servidores Delta 9.');
     const list = D.members.filter(m => match(m.name));
     if (!list.length) return empty();
     return `<div class="mem">${list.map(m => {
@@ -151,57 +168,39 @@
       </div>`; }).join('')}</div>`;
   }
 
-  /* ---------- Niveles (IA) ---------- */
-  function niveles() {
-    filters(false);
-    const M = D.members, L = D.levels;
-    const count = l => M.filter(m => m.level === l).length;
-    const tiers = {};
-    M.forEach(m => tiers[m.aiTier] = (tiers[m.aiTier] || 0) + 1);
-    const maxT = Math.max(...Object.values(tiers));
-    const avgLvl = (M.reduce((a, m) => a + m.level, 0) / M.length).toFixed(1);
-    const verified = M.filter(m => m.verified).length;
-    return `<div class="levels">
-      <div class="lcol"><h3>Escalera de niveles</h3><div class="ladder">${[...L].reverse().map(l =>
-        `<div class="rung"><span class="n">${l.level}</span><span>${esc(l.name)}</span><span class="c">${nf(l.minXp)} XP</span><span class="cnt">${count(l.level)}</span></div>`).join('')}</div></div>
-      <div class="lcol"><h3>Perfil de juego (bot IA)</h3><div class="dist">${Object.entries(tiers).sort((a, b) => b[1] - a[1]).map(([t, n]) =>
-        `<div class="drow"><span>${esc(t)}</span><span class="track"><i style="width:${n / maxT * 100}%"></i></span><span>${n}</span></div>`).join('')}</div>
-        <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-top:1.4rem">
-          <div class="kpi"><small>Inscritos</small><strong>${M.length}</strong></div>
-          <div class="kpi"><small>Verificados</small><strong>${verified}</strong></div>
-          <div class="kpi"><small>Nivel prom.</small><strong>${avgLvl}</strong></div></div>
-        <div class="aibox"><b>Cómo funciona:</b> el bot de IA suma XP por partidas jugadas, rondas ganadas y precisión, y clasifica el estilo de cada miembro (Precisión, Agresivo, Táctico…) según sus estadísticas. Los miembros se inscriben a través del bot.</div>
-      </div></div>`;
-  }
-
   const empty = () => '<div class="empty"><img src="img/thc-icon-160.png" alt="">Sin resultados</div>';
-  const VIEWS = { ranking, partidas, armas, miembros, niveles };
+  // Aviso mientras no hay datos propios de los servidores Delta 9.
+  const pending = (what, how) => `<div class="empty pending"><img src="img/thc-icon-160.png" alt="">
+    <b>${esc(what)}: en preparación</b>
+    <p>Estamos juntando las estadísticas de nuestros propios servidores. ${esc(how)}</p>
+    <p>Mientras tanto, mira quién está jugando ahora en <a href="#liveServers">Nuestros servidores</a>.</p></div>`;
+  const VIEWS = { ranking, partidas, armas, miembros };
   function render() { $('#panel').innerHTML = VIEWS[tab](); }
 
   /* ---------- Perfil ---------- */
   function profile(id) {
     const p = D.players.find(x => x.id === +id); if (!p) return;
-    const g = p.wins + p.losses, m = D.members.find(x => x.name === p.name);
+    const g = (p.wins || 0) + (p.losses || 0), m = D.members.find(x => x.name === p.name);
     const recent = D.matches.filter(x => [...x.red, ...x.blue].some(y => y.name === p.name)).slice(0, 5);
     $('#playerBody').innerHTML = `
       <div class="pp-head">${avatar(p.name)}<div><h2>${esc(clean(p.name))}</h2>
         <span class="sub">${m ? `Nivel ${m.level} · ${esc(m.levelName)} · ` : ''}Jugó ${ago(p.lastPlayed)}${p.rankCA ? ` · #${p.rankCA} CA en su región` : ''}${p.qlstats ? ` · <a href="${esc(p.qlstats)}" target="_blank" rel="noopener" style="color:var(--green)">QLStats ↗</a>` : ''}</span></div>
         <button class="x" aria-label="Cerrar">✕</button></div>
       <div class="pp-stats">
-        <div><small>${D.sample ? 'ELO' : 'Rating'}</small><strong>${p.elo ? nf(p.elo) : '—'}</strong></div>
-        <div><small>Ganados</small><strong>${pct(p.wins, g)}%</strong></div>
-        <div><small>K/D</small><strong>${(p.kills / p.deaths).toFixed(2)}</strong></div>
-        <div><small>Daño/ronda</small><strong>${p.dmgPerRound}</strong></div></div>
+        <div><small>Rating</small><strong>${p.elo ? nf(p.elo) : '—'}</strong></div>
+        <div><small>Ganados</small><strong>${pct(p.wins || 0, g)}%</strong></div>
+        <div><small>K/D</small><strong>${kdText(p)}</strong></div>
+        <div><small>Daño/ronda</small><strong>${p.dmgPerRound || 0}</strong></div></div>
       <div class="pp-body">
-        <div><h4>Precisión por arma</h4>${Object.entries(p.weapons).map(([w, v]) =>
-          `<div class="wrow"><span class="n">${D.weaponNames[w]}</span><span class="v"><span class="bar"><i style="width:${Math.min(100, v.acc * 1.6)}%"></i></span>${v.acc.toFixed(1)}%</span></div>`).join('')}</div>
+        <div><h4>Precisión por arma</h4>${Object.keys(p.weapons || {}).filter(w => acc(p, w) !== null).map(w =>
+          `<div class="wrow"><span class="n">${esc(D.weaponNames[w] || w.toUpperCase())}</span><span class="v"><span class="bar"><i style="width:${Math.min(100, acc(p, w) * 1.6)}%"></i></span>${acc(p, w).toFixed(1)}%</span></div>`).join('')}</div>
         <div><h4>Últimas partidas</h4>${recent.length ? recent.map(x => {
           const me = [...x.red, ...x.blue].find(y => y.name === p.name);
-          return `<div class="wrow"><span class="n"><span class="mode ${x.mode}" style="padding:.1rem .35rem;margin-right:.4rem">${MODES[x.mode]}</span>${esc(x.map)}</span><span class="v">${me.kills}/${me.deaths}</span></div>`; }).join('')
+          return `<div class="wrow"><span class="n"><span class="mode ${esc(x.mode)}" style="padding:.1rem .35rem;margin-right:.4rem">${esc(MODES[x.mode] || x.mode)}</span>${esc(x.map)}</span><span class="v">${me.kills}/${me.deaths}</span></div>`; }).join('')
           : '<p class="sub">Sin partidas recientes</p>'}
           <h4 style="margin-top:1rem">Totales</h4>
           <div class="wrow"><span class="n">Partidas</span><span class="v">${nf(g)}</span></div>
-          <div class="wrow"><span class="n">Kills</span><span class="v">${nf(p.kills)}</span></div></div>
+          <div class="wrow"><span class="n">Kills</span><span class="v">${nf(p.kills || 0)}</span></div></div>
       </div>`;
     $('#player').showModal();
   }
