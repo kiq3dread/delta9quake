@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T21:24:36Z",
+ "updated": "2026-12-01T21:37:03Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -31,19 +31,7 @@
  },
  "players": [
   {
-   "id": 1,
-   "name": "++El Pastor++",
-   "country": "ar",
-   "clan": null,
-   "elo": 1580,
-   "eloDelta": 0,
-   "ratings": {
-    "quakeclub": {
-     "ca": 1580,
-     "games": 1285
-    },
-    "bot": null
-   },
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -57,11 +45,58 @@
    "dmgTaken": 0,
    "acc": null,
    "medals": {},
-   "lastPlayed": "2026-11-18T23:42:00Z",
    "weapons": {},
+   "id": 1,
+   "name": "++El Pastor++",
+   "country": "ar",
+   "clan": null,
+   "elo": 1580,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1580,
+     "games": 1285
+    },
+    "bot": null
+   },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 0,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 1,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1580,
+     "qcGames": 1285
+    }
+   },
+   "lastPlayed": "2026-11-18T23:42:00Z",
    "favMode": "ca"
   },
   {
+   "matches": 0,
+   "wins": 0,
+   "losses": 0,
+   "last5": [],
+   "dmgPerRound": null,
+   "kills": 0,
+   "deaths": 0,
+   "rounds": 0,
+   "dmg": 0,
+   "dmgTaken": 0,
+   "acc": null,
+   "medals": {},
+   "weapons": {},
    "id": 2,
    "name": ".:|^3Fire^1Hawk^7|:.",
    "country": "bo",
@@ -75,35 +110,30 @@
     },
     "bot": null
    },
-   "wins": 0,
-   "losses": 0,
-   "last5": [],
-   "dmgPerRound": null,
-   "kills": 0,
-   "deaths": 0,
-   "rounds": 0,
-   "dmg": 0,
-   "dmgTaken": 0,
-   "acc": null,
-   "medals": {},
+   "modes": {
+    "ca": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1634,
+     "qcGames": 2029
+    }
+   },
    "lastPlayed": null,
-   "weapons": {},
    "favMode": null
   },
   {
-   "id": 3,
-   "name": "unK!",
-   "country": "cl",
-   "clan": null,
-   "elo": 1590,
-   "eloDelta": 0,
-   "ratings": {
-    "quakeclub": {
-     "ca": 1590,
-     "games": 720
-    },
-    "bot": null
-   },
+   "matches": 7,
    "wins": 3,
    "losses": 4,
    "last5": [
@@ -130,7 +160,6 @@
     "HEADSHOT": 4,
     "FIRSTFRAG": 1
    },
-   "lastPlayed": "2026-11-30T00:32:00Z",
    "weapons": {
     "gl": {
      "acc": 11.4,
@@ -157,22 +186,83 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 4,
-   "name": "L G N D",
+   "id": 3,
+   "name": "unK!",
    "country": "cl",
-   "clan": "^7wsR^3.^5-",
-   "elo": 1862,
+   "clan": null,
+   "elo": 1590,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1862,
-     "games": 636
+     "ca": 1590,
+     "games": 720
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 7,
+     "wins": 3,
+     "losses": 4,
+     "last5": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 204,
+     "kills": 54,
+     "deaths": 72,
+     "rounds": 110,
+     "dmg": 22416,
+     "dmgTaken": 25938,
+     "acc": 26.7,
+     "medals": {
+      "COMBOKILL": 5,
+      "IMPRESSIVE": 13,
+      "PERFORATED": 1,
+      "EXCELLENT": 2,
+      "MIDAIR": 3,
+      "REVENGE": 2,
+      "HEADSHOT": 4,
+      "FIRSTFRAG": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 11.4,
+       "kills": 4
+      },
+      "lg": {
+       "acc": 28.2,
+       "kills": 7
+      },
+      "rg": {
+       "acc": 38.7,
+       "kills": 11
+      },
+      "rl": {
+       "acc": 27.7,
+       "kills": 15
+      },
+      "sg": {
+       "acc": 29.8,
+       "kills": 9
+      },
+      "pg": {
+       "acc": 0.0,
+       "kills": 0
+      }
+     },
+     "elo": 1590,
+     "qcGames": 720
+    }
+   },
+   "lastPlayed": "2026-11-30T00:32:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 9,
    "wins": 7,
    "losses": 2,
    "last5": [
@@ -199,7 +289,6 @@
     "HEADSHOT": 3,
     "FIRSTFRAG": 1
    },
-   "lastPlayed": "2026-11-18T23:33:00Z",
    "weapons": {
     "gl": {
      "acc": 15.5,
@@ -226,22 +315,83 @@
      "kills": 6
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 5,
-   "name": "^7_mara^1d^7ona_",
-   "country": "ar",
-   "clan": "^5SkF ^1乂",
-   "elo": 1620,
+   "id": 4,
+   "name": "L G N D",
+   "country": "cl",
+   "clan": "^7wsR^3.^5-",
+   "elo": 1862,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1620,
-     "games": 1481
+     "ca": 1862,
+     "games": 636
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 9,
+     "wins": 7,
+     "losses": 2,
+     "last5": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 277,
+     "kills": 81,
+     "deaths": 80,
+     "rounds": 147,
+     "dmg": 40695,
+     "dmgTaken": 35156,
+     "acc": 39.9,
+     "medals": {
+      "IMPRESSIVE": 42,
+      "MIDAIR": 5,
+      "PERFECT": 5,
+      "REVENGE": 6,
+      "ACCURACY": 1,
+      "COMBOKILL": 1,
+      "HEADSHOT": 3,
+      "FIRSTFRAG": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 15.5,
+       "kills": 2
+      },
+      "lg": {
+       "acc": 42.9,
+       "kills": 23
+      },
+      "pg": {
+       "acc": 22.1,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 45.8,
+       "kills": 37
+      },
+      "rl": {
+       "acc": 35.3,
+       "kills": 11
+      },
+      "sg": {
+       "acc": 16.9,
+       "kills": 6
+      }
+     },
+     "elo": 1862,
+     "qcGames": 636
+    }
+   },
+   "lastPlayed": "2026-11-18T23:33:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 2,
    "losses": 0,
    "last5": [
@@ -260,7 +410,6 @@
     "IMPRESSIVE": 12,
     "EXCELLENT": 1
    },
-   "lastPlayed": "2026-11-25T02:06:00Z",
    "weapons": {
     "lg": {
      "acc": 34.4,
@@ -283,22 +432,71 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 6,
-   "name": "abslt",
-   "country": "cl",
-   "clan": "^5gs^7",
-   "elo": 1904,
+   "id": 5,
+   "name": "^7_mara^1d^7ona_",
+   "country": "ar",
+   "clan": "^5SkF ^1乂",
+   "elo": 1620,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1904,
-     "games": 940
+     "ca": 1620,
+     "games": 1481
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 2,
+     "losses": 0,
+     "last5": [
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 299,
+     "kills": 20,
+     "deaths": 19,
+     "rounds": 32,
+     "dmg": 9576,
+     "dmgTaken": 7954,
+     "acc": 34.9,
+     "medals": {
+      "HEADSHOT": 1,
+      "IMPRESSIVE": 12,
+      "EXCELLENT": 1
+     },
+     "weapons": {
+      "lg": {
+       "acc": 34.4,
+       "kills": 7
+      },
+      "rg": {
+       "acc": 48.2,
+       "kills": 10
+      },
+      "rl": {
+       "acc": 38.5,
+       "kills": 3
+      },
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "sg": {
+       "acc": 5.0,
+       "kills": 0
+      }
+     },
+     "elo": 1620,
+     "qcGames": 1481
+    }
+   },
+   "lastPlayed": "2026-11-25T02:06:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 2,
    "losses": 0,
    "last5": [
@@ -319,7 +517,6 @@
     "COMBOKILL": 1,
     "FIRSTFRAG": 1
    },
-   "lastPlayed": "2026-12-01T01:53:00Z",
    "weapons": {
     "gl": {
      "acc": 0.0,
@@ -342,22 +539,73 @@
      "kills": 6
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 7,
-   "name": "Abuelita de EPM",
+   "id": 6,
+   "name": "abslt",
    "country": "cl",
-   "clan": "^1w4r |",
-   "elo": 1800,
+   "clan": "^5gs^7",
+   "elo": 1904,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1800,
-     "games": 1293
+     "ca": 1904,
+     "games": 940
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 2,
+     "losses": 0,
+     "last5": [
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 335,
+     "kills": 15,
+     "deaths": 9,
+     "rounds": 23,
+     "dmg": 7702,
+     "dmgTaken": 5759,
+     "acc": 47.1,
+     "medals": {
+      "ACCURACY": 3,
+      "HEADSHOT": 2,
+      "IMPRESSIVE": 5,
+      "COMBOKILL": 1,
+      "FIRSTFRAG": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 44.3,
+       "kills": 2
+      },
+      "pg": {
+       "acc": 36.8,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 53.3,
+       "kills": 7
+      },
+      "rl": {
+       "acc": 61.1,
+       "kills": 6
+      }
+     },
+     "elo": 1904,
+     "qcGames": 940
+    }
+   },
+   "lastPlayed": "2026-12-01T01:53:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -375,7 +623,6 @@
     "MIDAIR": 1,
     "REVENGE": 1
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
    "weapons": {
     "gl": {
      "acc": 0.0,
@@ -394,22 +641,66 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 8,
-   "name": "adolf",
+   "id": 7,
+   "name": "Abuelita de EPM",
    "country": "cl",
-   "clan": null,
-   "elo": 1691,
+   "clan": "^1w4r |",
+   "elo": 1800,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1691,
-     "games": 152
+     "ca": 1800,
+     "games": 1293
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 193,
+     "kills": 2,
+     "deaths": 12,
+     "rounds": 12,
+     "dmg": 2317,
+     "dmgTaken": 3588,
+     "acc": 36.2,
+     "medals": {
+      "IMPRESSIVE": 3,
+      "MIDAIR": 1,
+      "REVENGE": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 33.6,
+       "kills": 1
+      },
+      "rg": {
+       "acc": 60.0,
+       "kills": 1
+      },
+      "rl": {
+       "acc": 41.1,
+       "kills": 0
+      }
+     },
+     "elo": 1800,
+     "qcGames": 1293
+    }
+   },
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -426,24 +717,49 @@
     "FIRSTFRAG": 1,
     "REVENGE": 2
    },
-   "lastPlayed": "2026-11-16T16:58:00Z",
    "weapons": {},
-   "favMode": "ca"
-  },
-  {
-   "id": 9,
-   "name": "agr3sor",
+   "id": 8,
+   "name": "adolf",
    "country": "cl",
    "clan": null,
-   "elo": 1848,
+   "elo": 1691,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1848,
-     "games": 74
+     "ca": 1691,
+     "games": 152
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 0,
+     "kills": 0,
+     "deaths": 1,
+     "rounds": 15,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {
+      "FIRSTFRAG": 1,
+      "REVENGE": 2
+     },
+     "weapons": {},
+     "elo": 1691,
+     "qcGames": 152
+    }
+   },
+   "lastPlayed": "2026-11-16T16:58:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 3,
    "wins": 3,
    "losses": 0,
    "last5": [
@@ -465,7 +781,6 @@
     "FIRSTFRAG": 1,
     "HEADSHOT": 1
    },
-   "lastPlayed": "2026-12-01T03:02:00Z",
    "weapons": {
     "gl": {
      "acc": 6.3,
@@ -488,22 +803,74 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 10,
-   "name": "Al4x",
+   "id": 9,
+   "name": "agr3sor",
    "country": "cl",
    "clan": null,
-   "elo": 1454,
+   "elo": 1848,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1454,
-     "games": 135
+     "ca": 1848,
+     "games": 74
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 3,
+     "wins": 3,
+     "losses": 0,
+     "last5": [
+      "W",
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 274,
+     "kills": 31,
+     "deaths": 21,
+     "rounds": 39,
+     "dmg": 10679,
+     "dmgTaken": 8842,
+     "acc": 35.2,
+     "medals": {
+      "ACCURACY": 1,
+      "COMBOKILL": 2,
+      "IMPRESSIVE": 6,
+      "FIRSTFRAG": 1,
+      "HEADSHOT": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 6.3,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 37.2,
+       "kills": 4
+      },
+      "rg": {
+       "acc": 35.6,
+       "kills": 10
+      },
+      "rl": {
+       "acc": 31.7,
+       "kills": 17
+      },
+      "pg": {
+       "acc": 0.0,
+       "kills": 0
+      }
+     },
+     "elo": 1848,
+     "qcGames": 74
+    }
+   },
+   "lastPlayed": "2026-12-01T03:02:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 0,
    "losses": 2,
    "last5": [
@@ -521,7 +888,6 @@
     "COMBOKILL": 1,
     "FIRSTFRAG": 1
    },
-   "lastPlayed": "2026-11-18T19:19:00Z",
    "weapons": {
     "gl": {
      "acc": 9.1,
@@ -540,22 +906,66 @@
      "kills": 4
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 11,
-   "name": "Ar3Z",
+   "id": 10,
+   "name": "Al4x",
    "country": "cl",
-   "clan": "^5SkF ^1乂",
-   "elo": 1689,
+   "clan": null,
+   "elo": 1454,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1689,
-     "games": 535
+     "ca": 1454,
+     "games": 135
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 0,
+     "losses": 2,
+     "last5": [
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 86,
+     "kills": 5,
+     "deaths": 13,
+     "rounds": 31,
+     "dmg": 2681,
+     "dmgTaken": 4354,
+     "acc": 14.2,
+     "medals": {
+      "COMBOKILL": 1,
+      "FIRSTFRAG": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 9.1,
+       "kills": 0
+      },
+      "pg": {
+       "acc": 5.5,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 33.3,
+       "kills": 1
+      },
+      "rl": {
+       "acc": 22.6,
+       "kills": 4
+      }
+     },
+     "elo": 1454,
+     "qcGames": 135
+    }
+   },
+   "lastPlayed": "2026-11-18T19:19:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 9,
    "wins": 7,
    "losses": 2,
    "last5": [
@@ -583,7 +993,6 @@
     "ACCURACY": 3,
     "REVENGE": 1
    },
-   "lastPlayed": "2026-11-25T02:22:00Z",
    "weapons": {
     "lg": {
      "acc": 30.9,
@@ -606,22 +1015,80 @@
      "kills": 5
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 12,
-   "name": "Atreyu",
+   "id": 11,
+   "name": "Ar3Z",
    "country": "cl",
-   "clan": null,
-   "elo": 1792,
+   "clan": "^5SkF ^1乂",
+   "elo": 1689,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1792,
-     "games": 183
+     "ca": 1689,
+     "games": 535
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 9,
+     "wins": 7,
+     "losses": 2,
+     "last5": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 260,
+     "kills": 103,
+     "deaths": 97,
+     "rounds": 146,
+     "dmg": 37938,
+     "dmgTaken": 36259,
+     "acc": 32.1,
+     "medals": {
+      "COMBOKILL": 4,
+      "EXCELLENT": 11,
+      "IMPRESSIVE": 26,
+      "HEADSHOT": 2,
+      "MIDAIR": 3,
+      "PERFECT": 2,
+      "FIRSTFRAG": 1,
+      "ACCURACY": 3,
+      "REVENGE": 1
+     },
+     "weapons": {
+      "lg": {
+       "acc": 30.9,
+       "kills": 36
+      },
+      "rg": {
+       "acc": 39.7,
+       "kills": 24
+      },
+      "rl": {
+       "acc": 43.8,
+       "kills": 37
+      },
+      "gl": {
+       "acc": 13.6,
+       "kills": 0
+      },
+      "sg": {
+       "acc": 14.2,
+       "kills": 5
+      }
+     },
+     "elo": 1689,
+     "qcGames": 535
+    }
+   },
+   "lastPlayed": "2026-11-25T02:22:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -637,7 +1104,6 @@
    "medals": {
     "COMBOKILL": 1
    },
-   "lastPlayed": "2026-11-09T23:55:00Z",
    "weapons": {
     "lg": {
      "acc": 28.4,
@@ -656,22 +1122,64 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 13,
-   "name": "Arm +",
+   "id": 12,
+   "name": "Atreyu",
    "country": "cl",
-   "clan": "^6vzx.",
-   "elo": 1430,
+   "clan": null,
+   "elo": 1792,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1430,
-     "games": 2157
+     "ca": 1792,
+     "games": 183
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 50,
+     "kills": 2,
+     "deaths": 2,
+     "rounds": 17,
+     "dmg": 844,
+     "dmgTaken": 333,
+     "acc": 28.0,
+     "medals": {
+      "COMBOKILL": 1
+     },
+     "weapons": {
+      "lg": {
+       "acc": 28.4,
+       "kills": 1
+      },
+      "pg": {
+       "acc": 12.0,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 100.0,
+       "kills": 1
+      },
+      "rl": {
+       "acc": 100.0,
+       "kills": 0
+      }
+     },
+     "elo": 1792,
+     "qcGames": 183
+    }
+   },
+   "lastPlayed": "2026-11-09T23:55:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 10,
    "wins": 4,
    "losses": 6,
    "last5": [
@@ -698,7 +1206,6 @@
     "REVENGE": 6,
     "FIRSTFRAG": 4
    },
-   "lastPlayed": "2026-11-20T21:01:00Z",
    "weapons": {
     "lg": {
      "acc": 44.9,
@@ -725,22 +1232,83 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 14,
-   "name": "BIZHOPT",
+   "id": 13,
+   "name": "Arm +",
    "country": "cl",
-   "clan": "^2idm",
-   "elo": 1981,
+   "clan": "^6vzx.",
+   "elo": 1430,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1981,
-     "games": 1198
+     "ca": 1430,
+     "games": 2157
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 10,
+     "wins": 4,
+     "losses": 6,
+     "last5": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 271,
+     "kills": 84,
+     "deaths": 105,
+     "rounds": 159,
+     "dmg": 43069,
+     "dmgTaken": 42869,
+     "acc": 44.0,
+     "medals": {
+      "IMPRESSIVE": 29,
+      "MIDAIR": 3,
+      "COMBOKILL": 6,
+      "HEADSHOT": 1,
+      "PERFECT": 2,
+      "ACCURACY": 9,
+      "REVENGE": 6,
+      "FIRSTFRAG": 4
+     },
+     "weapons": {
+      "lg": {
+       "acc": 44.9,
+       "kills": 41
+      },
+      "rg": {
+       "acc": 43.1,
+       "kills": 29
+      },
+      "rl": {
+       "acc": 48.5,
+       "kills": 10
+      },
+      "sg": {
+       "acc": 12.3,
+       "kills": 3
+      },
+      "pg": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "gl": {
+       "acc": 16.7,
+       "kills": 0
+      }
+     },
+     "elo": 1430,
+     "qcGames": 2157
+    }
+   },
+   "lastPlayed": "2026-11-20T21:01:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 5,
    "wins": 4,
    "losses": 1,
    "last5": [
@@ -767,7 +1335,6 @@
     "PERFECT": 1,
     "REVENGE": 3
    },
-   "lastPlayed": "2026-11-18T19:19:00Z",
    "weapons": {
     "gl": {
      "acc": 23.1,
@@ -794,22 +1361,83 @@
      "kills": 3
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 15,
-   "name": "noghost",
-   "country": "ar",
-   "clan": "^5gs^7",
-   "elo": 1753,
+   "id": 14,
+   "name": "BIZHOPT",
+   "country": "cl",
+   "clan": "^2idm",
+   "elo": 1981,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1753,
-     "games": 1373
+     "ca": 1981,
+     "games": 1198
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 5,
+     "wins": 4,
+     "losses": 1,
+     "last5": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 269,
+     "kills": 59,
+     "deaths": 36,
+     "rounds": 80,
+     "dmg": 21482,
+     "dmgTaken": 15912,
+     "acc": 40.8,
+     "medals": {
+      "COMBOKILL": 3,
+      "EXCELLENT": 3,
+      "IMPRESSIVE": 26,
+      "HUMILIATION": 1,
+      "HEADSHOT": 1,
+      "MIDAIR": 2,
+      "PERFECT": 1,
+      "REVENGE": 3
+     },
+     "weapons": {
+      "gl": {
+       "acc": 23.1,
+       "kills": 4
+      },
+      "lg": {
+       "acc": 41.0,
+       "kills": 9
+      },
+      "pg": {
+       "acc": 15.7,
+       "kills": 1
+      },
+      "rg": {
+       "acc": 55.7,
+       "kills": 29
+      },
+      "rl": {
+       "acc": 40.2,
+       "kills": 12
+      },
+      "sg": {
+       "acc": 42.5,
+       "kills": 3
+      }
+     },
+     "elo": 1981,
+     "qcGames": 1198
+    }
+   },
+   "lastPlayed": "2026-11-18T19:19:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 4,
    "wins": 3,
    "losses": 1,
    "last5": [
@@ -834,7 +1462,6 @@
     "MIDAIR": 1,
     "PERFECT": 2
    },
-   "lastPlayed": "2026-11-18T19:56:00Z",
    "weapons": {
     "lg": {
      "acc": 43.4,
@@ -861,22 +1488,81 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 16,
-   "name": "Cldr.",
+   "id": 15,
+   "name": "noghost",
    "country": "ar",
    "clan": "^5gs^7",
-   "elo": 2464,
+   "elo": 1753,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2464,
-     "games": 1579
+     "ca": 1753,
+     "games": 1373
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 4,
+     "wins": 3,
+     "losses": 1,
+     "last5": [
+      "W",
+      "W",
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 331,
+     "kills": 44,
+     "deaths": 44,
+     "rounds": 65,
+     "dmg": 21486,
+     "dmgTaken": 16877,
+     "acc": 44.3,
+     "medals": {
+      "EXCELLENT": 2,
+      "FIRSTFRAG": 1,
+      "IMPRESSIVE": 47,
+      "REVENGE": 2,
+      "HEADSHOT": 2,
+      "MIDAIR": 1,
+      "PERFECT": 2
+     },
+     "weapons": {
+      "lg": {
+       "acc": 43.4,
+       "kills": 11
+      },
+      "rg": {
+       "acc": 61.8,
+       "kills": 25
+      },
+      "rl": {
+       "acc": 45.5,
+       "kills": 6
+      },
+      "gl": {
+       "acc": 6.2,
+       "kills": 0
+      },
+      "sg": {
+       "acc": 26.7,
+       "kills": 2
+      },
+      "pg": {
+       "acc": 0.0,
+       "kills": 0
+      }
+     },
+     "elo": 1753,
+     "qcGames": 1373
+    }
+   },
+   "lastPlayed": "2026-11-18T19:56:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 1,
    "losses": 0,
    "last5": [
@@ -894,7 +1580,6 @@
     "EXCELLENT": 1,
     "IMPRESSIVE": 5
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
    "weapons": {
     "gl": {
      "acc": 0.0,
@@ -917,22 +1602,70 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 17,
-   "name": "dromee",
-   "country": "cl",
-   "clan": "^7wsR^3.^5-",
-   "elo": 2333,
+   "id": 16,
+   "name": "Cldr.",
+   "country": "ar",
+   "clan": "^5gs^7",
+   "elo": 2464,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2333,
-     "games": 2557
+     "ca": 2464,
+     "games": 1579
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 1,
+     "losses": 0,
+     "last5": [
+      "W"
+     ],
+     "dmgPerRound": 265,
+     "kills": 11,
+     "deaths": 4,
+     "rounds": 12,
+     "dmg": 3175,
+     "dmgTaken": 2088,
+     "acc": 38.0,
+     "medals": {
+      "COMBOKILL": 1,
+      "EXCELLENT": 1,
+      "IMPRESSIVE": 5
+     },
+     "weapons": {
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 39.7,
+       "kills": 5
+      },
+      "rg": {
+       "acc": 62.1,
+       "kills": 5
+      },
+      "rl": {
+       "acc": 18.2,
+       "kills": 1
+      },
+      "sg": {
+       "acc": 0.0,
+       "kills": 0
+      }
+     },
+     "elo": 2464,
+     "qcGames": 1579
+    }
+   },
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 4,
    "wins": 2,
    "losses": 2,
    "last5": [
@@ -956,7 +1689,6 @@
     "COMBOKILL": 1,
     "MIDAIR": 1
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
    "weapons": {
     "lg": {
      "acc": 40.6,
@@ -983,22 +1715,80 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 18,
-   "name": "forxak",
+   "id": 17,
+   "name": "dromee",
    "country": "cl",
    "clan": "^7wsR^3.^5-",
-   "elo": 2504,
+   "elo": 2333,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2504,
-     "games": 985
+     "ca": 2333,
+     "games": 2557
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 4,
+     "wins": 2,
+     "losses": 2,
+     "last5": [
+      "L",
+      "W",
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 249,
+     "kills": 37,
+     "deaths": 24,
+     "rounds": 55,
+     "dmg": 13713,
+     "dmgTaken": 10860,
+     "acc": 40.6,
+     "medals": {
+      "IMPRESSIVE": 19,
+      "EXCELLENT": 4,
+      "HEADSHOT": 1,
+      "REVENGE": 3,
+      "COMBOKILL": 1,
+      "MIDAIR": 1
+     },
+     "weapons": {
+      "lg": {
+       "acc": 40.6,
+       "kills": 9
+      },
+      "rg": {
+       "acc": 50.4,
+       "kills": 20
+      },
+      "rl": {
+       "acc": 49.0,
+       "kills": 6
+      },
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "pg": {
+       "acc": 10.3,
+       "kills": 1
+      },
+      "sg": {
+       "acc": 35.0,
+       "kills": 1
+      }
+     },
+     "elo": 2333,
+     "qcGames": 2557
+    }
+   },
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 7,
    "wins": 4,
    "losses": 3,
    "last5": [
@@ -1025,7 +1815,6 @@
     "FIRSTFRAG": 2,
     "PERFORATED": 1
    },
-   "lastPlayed": "2026-11-17T18:25:00Z",
    "weapons": {
     "gl": {
      "acc": 0.0,
@@ -1048,22 +1837,79 @@
      "kills": 5
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 19,
-   "name": "G̷u̷i̷C̷o",
+   "id": 18,
+   "name": "forxak",
    "country": "cl",
-   "clan": null,
-   "elo": 1737,
+   "clan": "^7wsR^3.^5-",
+   "elo": 2504,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1737,
-     "games": 681
+     "ca": 2504,
+     "games": 985
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 7,
+     "wins": 4,
+     "losses": 3,
+     "last5": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 318,
+     "kills": 86,
+     "deaths": 53,
+     "rounds": 114,
+     "dmg": 36261,
+     "dmgTaken": 27995,
+     "acc": 51.1,
+     "medals": {
+      "EXCELLENT": 10,
+      "IMPRESSIVE": 17,
+      "REVENGE": 5,
+      "MIDAIR": 2,
+      "ACCURACY": 10,
+      "COMBOKILL": 3,
+      "FIRSTFRAG": 2,
+      "PERFORATED": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 50.0,
+       "kills": 29
+      },
+      "rg": {
+       "acc": 43.9,
+       "kills": 36
+      },
+      "rl": {
+       "acc": 57.7,
+       "kills": 15
+      },
+      "sg": {
+       "acc": 56.2,
+       "kills": 5
+      }
+     },
+     "elo": 2504,
+     "qcGames": 985
+    }
+   },
+   "lastPlayed": "2026-11-17T18:25:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 10,
    "wins": 6,
    "losses": 4,
    "last5": [
@@ -1091,7 +1937,6 @@
     "MIDAIR": 2,
     "ACCURACY": 1
    },
-   "lastPlayed": "2026-12-01T03:15:00Z",
    "weapons": {
     "lg": {
      "acc": 39.7,
@@ -1118,22 +1963,84 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 20,
-   "name": "^1Hito^7kiri",
+   "id": 19,
+   "name": "G̷u̷i̷C̷o",
    "country": "cl",
-   "clan": "^2『^0Δ9^2』",
-   "elo": 1509,
+   "clan": null,
+   "elo": 1737,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1509,
-     "games": 1246
+     "ca": 1737,
+     "games": 681
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 10,
+     "wins": 6,
+     "losses": 4,
+     "last5": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 257,
+     "kills": 96,
+     "deaths": 72,
+     "rounds": 142,
+     "dmg": 36545,
+     "dmgTaken": 30892,
+     "acc": 40.1,
+     "medals": {
+      "IMPRESSIVE": 35,
+      "COMBOKILL": 3,
+      "FIRSTFRAG": 4,
+      "HEADSHOT": 2,
+      "PERFECT": 2,
+      "REVENGE": 3,
+      "EXCELLENT": 4,
+      "MIDAIR": 2,
+      "ACCURACY": 1
+     },
+     "weapons": {
+      "lg": {
+       "acc": 39.7,
+       "kills": 28
+      },
+      "rg": {
+       "acc": 48.6,
+       "kills": 36
+      },
+      "rl": {
+       "acc": 41.7,
+       "kills": 30
+      },
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "pg": {
+       "acc": 18.2,
+       "kills": 0
+      },
+      "sg": {
+       "acc": 23.3,
+       "kills": 1
+      }
+     },
+     "elo": 1737,
+     "qcGames": 681
+    }
+   },
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 14,
    "wins": 2,
    "losses": 12,
    "last5": [
@@ -1162,7 +2069,6 @@
     "HUMILIATION": 2,
     "ACCURACY": 2
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
    "weapons": {
     "lg": {
      "acc": 35.2,
@@ -1189,22 +2095,85 @@
      "kills": 4
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 21,
-   "name": "HUNTER7777",
-   "country": "br",
-   "clan": null,
-   "elo": 1470,
+   "id": 20,
+   "name": "^1Hito^7kiri",
+   "country": "cl",
+   "clan": "^2『^0Δ9^2』",
+   "elo": 1509,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1470,
-     "games": 1
+     "ca": 1509,
+     "games": 1246
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 14,
+     "wins": 2,
+     "losses": 12,
+     "last5": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 228,
+     "kills": 91,
+     "deaths": 125,
+     "rounds": 204,
+     "dmg": 46539,
+     "dmgTaken": 49183,
+     "acc": 33.7,
+     "medals": {
+      "IMPRESSIVE": 21,
+      "PERFECT": 3,
+      "REVENGE": 6,
+      "COMBOKILL": 4,
+      "EXCELLENT": 2,
+      "FIRSTFRAG": 4,
+      "MIDAIR": 5,
+      "HEADSHOT": 3,
+      "HUMILIATION": 2,
+      "ACCURACY": 2
+     },
+     "weapons": {
+      "lg": {
+       "acc": 35.2,
+       "kills": 25
+      },
+      "pg": {
+       "acc": 14.7,
+       "kills": 3
+      },
+      "rg": {
+       "acc": 30.5,
+       "kills": 32
+      },
+      "rl": {
+       "acc": 36.0,
+       "kills": 25
+      },
+      "gl": {
+       "acc": 4.0,
+       "kills": 0
+      },
+      "sg": {
+       "acc": 15.5,
+       "kills": 4
+      }
+     },
+     "elo": 1509,
+     "qcGames": 1246
+    }
+   },
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -1218,29 +2187,56 @@
    "dmgTaken": 42,
    "acc": 3.8,
    "medals": {},
-   "lastPlayed": "2026-11-17T01:00:00Z",
    "weapons": {
     "pg": {
      "acc": 3.8,
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 22,
-   "name": "Jackdan",
-   "country": "ar",
-   "clan": "^1INF ^7†",
-   "elo": 1805,
+   "id": 21,
+   "name": "HUNTER7777",
+   "country": "br",
+   "clan": null,
+   "elo": 1470,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1805,
-     "games": 374
+     "ca": 1470,
+     "games": 1
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 2,
+     "kills": 0,
+     "deaths": 1,
+     "rounds": 18,
+     "dmg": 40,
+     "dmgTaken": 42,
+     "acc": 3.8,
+     "medals": {},
+     "weapons": {
+      "pg": {
+       "acc": 3.8,
+       "kills": 0
+      }
+     },
+     "elo": 1470,
+     "qcGames": 1
+    }
+   },
+   "lastPlayed": "2026-11-17T01:00:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 6,
    "wins": 3,
    "losses": 3,
    "last5": [
@@ -1269,7 +2265,6 @@
     "HEADSHOT": 2,
     "MIDAIR": 1
    },
-   "lastPlayed": "2026-11-18T19:05:00Z",
    "weapons": {
     "gl": {
      "acc": 8.6,
@@ -1296,22 +2291,85 @@
      "kills": 2
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 23,
-   "name": "JohnWilliams",
-   "country": "cl",
-   "clan": null,
-   "elo": 1500,
+   "id": 22,
+   "name": "Jackdan",
+   "country": "ar",
+   "clan": "^1INF ^7†",
+   "elo": 1805,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1500,
-     "games": 2
+     "ca": 1805,
+     "games": 374
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 6,
+     "wins": 3,
+     "losses": 3,
+     "last5": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 269,
+     "kills": 62,
+     "deaths": 65,
+     "rounds": 93,
+     "dmg": 25041,
+     "dmgTaken": 25036,
+     "acc": 36.0,
+     "medals": {
+      "ACCURACY": 2,
+      "EXCELLENT": 5,
+      "IMPRESSIVE": 35,
+      "PERFECT": 2,
+      "REVENGE": 2,
+      "PERFORATED": 1,
+      "COMBOKILL": 5,
+      "FIRSTFRAG": 1,
+      "HEADSHOT": 2,
+      "MIDAIR": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 8.6,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 40.1,
+       "kills": 18
+      },
+      "rg": {
+       "acc": 48.8,
+       "kills": 24
+      },
+      "rl": {
+       "acc": 31.6,
+       "kills": 10
+      },
+      "pg": {
+       "acc": 16.8,
+       "kills": 1
+      },
+      "sg": {
+       "acc": 9.2,
+       "kills": 2
+      }
+     },
+     "elo": 1805,
+     "qcGames": 374
+    }
+   },
+   "lastPlayed": "2026-11-18T19:05:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -1330,7 +2388,6 @@
     "PERFECT": 2,
     "REVENGE": 1
    },
-   "lastPlayed": "2026-11-24T00:59:00Z",
    "weapons": {
     "gl": {
      "acc": 0.0,
@@ -1353,22 +2410,71 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 24,
-   "name": "JL",
+   "id": 23,
+   "name": "JohnWilliams",
    "country": "cl",
    "clan": null,
-   "elo": 1739,
+   "elo": 1500,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1739,
-     "games": 486
+     "ca": 1500,
+     "games": 2
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 132,
+     "kills": 2,
+     "deaths": 10,
+     "rounds": 13,
+     "dmg": 1716,
+     "dmgTaken": 3140,
+     "acc": 18.0,
+     "medals": {
+      "ACCURACY": 1,
+      "IMPRESSIVE": 1,
+      "PERFECT": 2,
+      "REVENGE": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 21.6,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 26.7,
+       "kills": 0
+      },
+      "rl": {
+       "acc": 25.0,
+       "kills": 0
+      },
+      "sg": {
+       "acc": 12.5,
+       "kills": 0
+      }
+     },
+     "elo": 1500,
+     "qcGames": 2
+    }
+   },
+   "lastPlayed": "2026-11-24T00:59:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 0,
    "losses": 2,
    "last5": [
@@ -1387,7 +2493,6 @@
     "IMPRESSIVE": 2,
     "MIDAIR": 1
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
    "weapons": {
     "gl": {
      "acc": 10.5,
@@ -1406,22 +2511,67 @@
      "kills": 4
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 25,
-   "name": "Kainen",
+   "id": 24,
+   "name": "JL",
    "country": "cl",
-   "clan": "^7「Ɍ^0ʂ^7」",
-   "elo": 1895,
+   "clan": null,
+   "elo": 1739,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1895,
-     "games": 2189
+     "ca": 1739,
+     "games": 486
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 0,
+     "losses": 2,
+     "last5": [
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 151,
+     "kills": 8,
+     "deaths": 17,
+     "rounds": 28,
+     "dmg": 4236,
+     "dmgTaken": 5521,
+     "acc": 32.1,
+     "medals": {
+      "REVENGE": 2,
+      "IMPRESSIVE": 2,
+      "MIDAIR": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 10.5,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 33.1,
+       "kills": 2
+      },
+      "rg": {
+       "acc": 40.9,
+       "kills": 2
+      },
+      "rl": {
+       "acc": 31.3,
+       "kills": 4
+      }
+     },
+     "elo": 1739,
+     "qcGames": 486
+    }
+   },
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 3,
    "wins": 1,
    "losses": 2,
    "last5": [
@@ -1442,7 +2592,6 @@
     "MIDAIR": 1,
     "EXCELLENT": 1
    },
-   "lastPlayed": "2026-12-01T03:15:00Z",
    "weapons": {
     "gl": {
      "acc": 0.0,
@@ -1461,22 +2610,69 @@
      "kills": 2
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 26,
-   "name": "KAKAROTTO",
+   "id": 25,
+   "name": "Kainen",
    "country": "cl",
-   "clan": "^2『^0Δ9^2』",
-   "elo": 1805,
+   "clan": "^7「Ɍ^0ʂ^7」",
+   "elo": 1895,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1805,
-     "games": 2033
+     "ca": 1895,
+     "games": 2189
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 3,
+     "wins": 1,
+     "losses": 2,
+     "last5": [
+      "W",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 308,
+     "kills": 23,
+     "deaths": 31,
+     "rounds": 38,
+     "dmg": 11720,
+     "dmgTaken": 10676,
+     "acc": 39.4,
+     "medals": {
+      "HEADSHOT": 3,
+      "IMPRESSIVE": 23,
+      "MIDAIR": 1,
+      "EXCELLENT": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 39.8,
+       "kills": 7
+      },
+      "rg": {
+       "acc": 48.1,
+       "kills": 14
+      },
+      "rl": {
+       "acc": 27.6,
+       "kills": 2
+      }
+     },
+     "elo": 1895,
+     "qcGames": 2189
+    }
+   },
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 32,
    "wins": 12,
    "losses": 20,
    "last5": [
@@ -1505,7 +2701,6 @@
     "PERFORATED": 2,
     "HEADSHOT": 4
    },
-   "lastPlayed": "2026-12-01T03:02:00Z",
    "weapons": {
     "lg": {
      "acc": 35.5,
@@ -1532,22 +2727,85 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 27,
-   "name": "kikedread",
+   "id": 26,
+   "name": "KAKAROTTO",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
-   "elo": 1610,
+   "elo": 1805,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1610,
-     "games": 316
+     "ca": 1805,
+     "games": 2033
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 32,
+     "wins": 12,
+     "losses": 20,
+     "last5": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 275,
+     "kills": 303,
+     "deaths": 315,
+     "rounds": 473,
+     "dmg": 130118,
+     "dmgTaken": 124303,
+     "acc": 35.7,
+     "medals": {
+      "IMPRESSIVE": 41,
+      "MIDAIR": 10,
+      "ACCURACY": 21,
+      "COMBOKILL": 7,
+      "EXCELLENT": 18,
+      "REVENGE": 25,
+      "FIRSTFRAG": 8,
+      "PERFECT": 4,
+      "PERFORATED": 2,
+      "HEADSHOT": 4
+     },
+     "weapons": {
+      "lg": {
+       "acc": 35.5,
+       "kills": 166
+      },
+      "rg": {
+       "acc": 38.5,
+       "kills": 83
+      },
+      "rl": {
+       "acc": 43.3,
+       "kills": 45
+      },
+      "sg": {
+       "acc": 22.2,
+       "kills": 8
+      },
+      "gl": {
+       "acc": 17.4,
+       "kills": 1
+      },
+      "pg": {
+       "acc": 0.0,
+       "kills": 0
+      }
+     },
+     "elo": 1805,
+     "qcGames": 2033
+    }
+   },
+   "lastPlayed": "2026-12-01T03:02:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 49,
    "wins": 13,
    "losses": 36,
    "last5": [
@@ -1579,7 +2837,6 @@
     "PERFORATED": 1,
     "HEADSHOT": 4
    },
-   "lastPlayed": "2026-12-01T03:02:00Z",
    "weapons": {
     "gl": {
      "acc": 7.3,
@@ -1610,22 +2867,118 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 28,
-   "name": "kim jong el 1",
+   "id": 27,
+   "name": "kikedread",
    "country": "cl",
-   "clan": "^7rT^1!",
-   "elo": 2185,
+   "clan": "^2『^0Δ9^2』",
+   "elo": 1610,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2185,
-     "games": 1001
+     "ca": 1610,
+     "games": 316
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 48,
+     "wins": 12,
+     "losses": 36,
+     "last5": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 209,
+     "kills": 265,
+     "deaths": 405,
+     "rounds": 653,
+     "dmg": 136208,
+     "dmgTaken": 153579,
+     "acc": 34.2,
+     "medals": {
+      "ACCURACY": 39,
+      "COMBOKILL": 15,
+      "FIRSTFRAG": 13,
+      "REVENGE": 33,
+      "EXCELLENT": 8,
+      "IMPRESSIVE": 28,
+      "PERFECT": 4,
+      "MIDAIR": 5,
+      "PERFORATED": 1,
+      "HEADSHOT": 4
+     },
+     "weapons": {
+      "gl": {
+       "acc": 7.3,
+       "kills": 9
+      },
+      "lg": {
+       "acc": 34.0,
+       "kills": 110
+      },
+      "rg": {
+       "acc": 36.6,
+       "kills": 56
+      },
+      "rl": {
+       "acc": 43.1,
+       "kills": 74
+      },
+      "sg": {
+       "acc": 18.4,
+       "kills": 2
+      },
+      "mg": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "pg": {
+       "acc": 19.3,
+       "kills": 1
+      }
+     },
+     "elo": 1610,
+     "qcGames": 316
+    },
+    "otro": {
+     "matches": 1,
+     "wins": 1,
+     "losses": 0,
+     "last5": [
+      "W"
+     ],
+     "dmgPerRound": 2310,
+     "kills": 14,
+     "deaths": 17,
+     "rounds": 1,
+     "dmg": 2310,
+     "dmgTaken": 2714,
+     "acc": 45.8,
+     "medals": {
+      "ASSISTS": 1,
+      "CAPTURES": 5,
+      "FIRSTFRAG": 1,
+      "HUMILIATION": 4,
+      "IMPRESSIVE": 5,
+      "REVENGE": 2
+     },
+     "weapons": {
+      "rg": {
+       "acc": 45.8,
+       "kills": 10
+      }
+     }
+    }
+   },
+   "lastPlayed": "2026-12-01T03:02:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 4,
    "wins": 2,
    "losses": 2,
    "last5": [
@@ -1649,7 +3002,6 @@
     "MIDAIR": 2,
     "HUMILIATION": 1
    },
-   "lastPlayed": "2026-11-18T18:51:00Z",
    "weapons": {
     "lg": {
      "acc": 41.7,
@@ -1664,22 +3016,68 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 29,
-   "name": "Krozev",
-   "country": "ar",
-   "clan": "^5gs^7",
-   "elo": 2343,
+   "id": 28,
+   "name": "kim jong el 1",
+   "country": "cl",
+   "clan": "^7rT^1!",
+   "elo": 2185,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2343,
-     "games": 237
+     "ca": 2185,
+     "games": 1001
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 4,
+     "wins": 2,
+     "losses": 2,
+     "last5": [
+      "L",
+      "L",
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 163,
+     "kills": 27,
+     "deaths": 13,
+     "rounds": 59,
+     "dmg": 9595,
+     "dmgTaken": 6926,
+     "acc": 43.2,
+     "medals": {
+      "ACCURACY": 9,
+      "EXCELLENT": 3,
+      "IMPRESSIVE": 7,
+      "COMBOKILL": 1,
+      "MIDAIR": 2,
+      "HUMILIATION": 1
+     },
+     "weapons": {
+      "lg": {
+       "acc": 41.7,
+       "kills": 14
+      },
+      "rg": {
+       "acc": 53.7,
+       "kills": 12
+      },
+      "rl": {
+       "acc": 71.0,
+       "kills": 0
+      }
+     },
+     "elo": 2185,
+     "qcGames": 1001
+    }
+   },
+   "lastPlayed": "2026-11-18T18:51:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 5,
    "wins": 4,
    "losses": 1,
    "last5": [
@@ -1706,7 +3104,6 @@
     "REVENGE": 1,
     "MIDAIR": 1
    },
-   "lastPlayed": "2026-12-01T03:15:00Z",
    "weapons": {
     "lg": {
      "acc": 46.2,
@@ -1729,22 +3126,79 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 30,
-   "name": "Krudo",
-   "country": "cl",
-   "clan": null,
-   "elo": 1648,
+   "id": 29,
+   "name": "Krozev",
+   "country": "ar",
+   "clan": "^5gs^7",
+   "elo": 2343,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1648,
-     "games": 4112
+     "ca": 2343,
+     "games": 237
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 5,
+     "wins": 4,
+     "losses": 1,
+     "last5": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 400,
+     "kills": 78,
+     "deaths": 35,
+     "rounds": 63,
+     "dmg": 25206,
+     "dmgTaken": 16480,
+     "acc": 46.8,
+     "medals": {
+      "ACCURACY": 2,
+      "COMBOKILL": 3,
+      "FIRSTFRAG": 3,
+      "HEADSHOT": 2,
+      "IMPRESSIVE": 36,
+      "EXCELLENT": 6,
+      "REVENGE": 1,
+      "MIDAIR": 1
+     },
+     "weapons": {
+      "lg": {
+       "acc": 46.2,
+       "kills": 30
+      },
+      "rg": {
+       "acc": 60.3,
+       "kills": 35
+      },
+      "rl": {
+       "acc": 44.7,
+       "kills": 12
+      },
+      "gl": {
+       "acc": 22.2,
+       "kills": 0
+      },
+      "sg": {
+       "acc": 80.0,
+       "kills": 0
+      }
+     },
+     "elo": 2343,
+     "qcGames": 237
+    }
+   },
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 1,
    "losses": 1,
    "last5": [
@@ -1762,7 +3216,6 @@
     "HEADSHOT": 1,
     "COMBOKILL": 1
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
    "weapons": {
     "gl": {
      "acc": 16.0,
@@ -1781,22 +3234,66 @@
      "kills": 4
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 31,
-   "name": "LASD9",
-   "country": "ar",
+   "id": 30,
+   "name": "Krudo",
+   "country": "cl",
    "clan": null,
-   "elo": 1434,
+   "elo": 1648,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1434,
-     "games": 3
+     "ca": 1648,
+     "games": 4112
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 1,
+     "losses": 1,
+     "last5": [
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 217,
+     "kills": 7,
+     "deaths": 23,
+     "rounds": 25,
+     "dmg": 5423,
+     "dmgTaken": 7061,
+     "acc": 33.7,
+     "medals": {
+      "HEADSHOT": 1,
+      "COMBOKILL": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 16.0,
+       "kills": 1
+      },
+      "lg": {
+       "acc": 30.7,
+       "kills": 2
+      },
+      "rg": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "rl": {
+       "acc": 45.8,
+       "kills": 4
+      }
+     },
+     "elo": 1648,
+     "qcGames": 4112
+    }
+   },
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 0,
    "losses": 2,
    "last5": [
@@ -1814,7 +3311,6 @@
     "IMPRESSIVE": 2,
     "REVENGE": 1
    },
-   "lastPlayed": "2026-12-01T02:31:00Z",
    "weapons": {
     "gl": {
      "acc": 30.8,
@@ -1845,28 +3341,78 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 32,
-   "name": "Lucifer",
-   "country": "cl",
+   "id": 31,
+   "name": "LASD9",
+   "country": "ar",
    "clan": null,
-   "elo": 1833,
+   "elo": 1434,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1833,
-     "games": 1523
+     "ca": 1434,
+     "games": 3
     },
-    "bot": {
-     "elo": 830.380126506045,
-     "rango": 0,
-     "partidas": 2,
-     "ganadas": 1,
-     "nivelMax": 5
+    "bot": null
+   },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 0,
+     "losses": 2,
+     "last5": [
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 87,
+     "kills": 8,
+     "deaths": 14,
+     "rounds": 32,
+     "dmg": 2770,
+     "dmgTaken": 5409,
+     "acc": 22.4,
+     "medals": {
+      "IMPRESSIVE": 2,
+      "REVENGE": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 30.8,
+       "kills": 1
+      },
+      "lg": {
+       "acc": 19.8,
+       "kills": 4
+      },
+      "mg": {
+       "acc": 22.4,
+       "kills": 0
+      },
+      "pg": {
+       "acc": 6.8,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 35.7,
+       "kills": 0
+      },
+      "rl": {
+       "acc": 41.2,
+       "kills": 3
+      },
+      "sg": {
+       "acc": 36.7,
+       "kills": 0
+      }
+     },
+     "elo": 1434,
+     "qcGames": 3
     }
    },
+   "lastPlayed": "2026-12-01T02:31:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 19,
    "wins": 9,
    "losses": 10,
    "last5": [
@@ -1895,7 +3441,6 @@
     "FIRSTFRAG": 6,
     "PERFORATED": 1
    },
-   "lastPlayed": "2026-12-01T14:59:00Z",
    "weapons": {
     "gl": {
      "acc": 5.6,
@@ -1922,22 +3467,91 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 33,
-   "name": "Palta tomateシ",
+   "id": 32,
+   "name": "Lucifer",
    "country": "cl",
-   "clan": "^6gR",
-   "elo": 2012,
+   "clan": null,
+   "elo": 1833,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2012,
-     "games": 535
+     "ca": 1833,
+     "games": 1523
     },
-    "bot": null
+    "bot": {
+     "elo": 830.380126506045,
+     "rango": 0,
+     "partidas": 2,
+     "ganadas": 1,
+     "nivelMax": 5
+    }
    },
+   "modes": {
+    "ca": {
+     "matches": 19,
+     "wins": 9,
+     "losses": 10,
+     "last5": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "W"
+     ],
+     "dmgPerRound": 284,
+     "kills": 222,
+     "deaths": 151,
+     "rounds": 300,
+     "dmg": 85130,
+     "dmgTaken": 69943,
+     "acc": 38.5,
+     "medals": {
+      "EXCELLENT": 14,
+      "IMPRESSIVE": 88,
+      "ACCURACY": 26,
+      "HEADSHOT": 10,
+      "REVENGE": 11,
+      "COMBOKILL": 14,
+      "MIDAIR": 5,
+      "PERFECT": 1,
+      "FIRSTFRAG": 6,
+      "PERFORATED": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 5.6,
+       "kills": 1
+      },
+      "lg": {
+       "acc": 38.3,
+       "kills": 59
+      },
+      "rg": {
+       "acc": 55.7,
+       "kills": 101
+      },
+      "rl": {
+       "acc": 44.2,
+       "kills": 48
+      },
+      "sg": {
+       "acc": 19.2,
+       "kills": 11
+      },
+      "pg": {
+       "acc": 7.2,
+       "kills": 1
+      }
+     },
+     "elo": 1833,
+     "qcGames": 1523
+    }
+   },
+   "lastPlayed": "2026-12-01T14:59:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 1,
    "losses": 1,
    "last5": [
@@ -1959,7 +3573,6 @@
     "ACCURACY": 1,
     "PERFORATED": 1
    },
-   "lastPlayed": "2026-11-17T01:00:00Z",
    "weapons": {
     "gl": {
      "acc": 0.0,
@@ -1982,22 +3595,74 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 34,
-   "name": "mcpu",
-   "country": null,
-   "clan": null,
-   "elo": null,
+   "id": 33,
+   "name": "Palta tomateシ",
+   "country": "cl",
+   "clan": "^6gR",
+   "elo": 2012,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": null,
-     "games": null
+     "ca": 2012,
+     "games": 535
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 1,
+     "losses": 1,
+     "last5": [
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 325,
+     "kills": 25,
+     "deaths": 20,
+     "rounds": 37,
+     "dmg": 12020,
+     "dmgTaken": 9365,
+     "acc": 38.4,
+     "medals": {
+      "COMBOKILL": 1,
+      "EXCELLENT": 1,
+      "IMPRESSIVE": 12,
+      "REVENGE": 2,
+      "ACCURACY": 1,
+      "PERFORATED": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 37.6,
+       "kills": 8
+      },
+      "rg": {
+       "acc": 50.5,
+       "kills": 11
+      },
+      "rl": {
+       "acc": 48.3,
+       "kills": 4
+      },
+      "sg": {
+       "acc": 30.0,
+       "kills": 1
+      }
+     },
+     "elo": 2012,
+     "qcGames": 535
+    }
+   },
+   "lastPlayed": "2026-11-17T01:00:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -2013,7 +3678,6 @@
    "medals": {
     "FIRSTFRAG": 1
    },
-   "lastPlayed": "2026-11-10T00:21:00Z",
    "weapons": {
     "rg": {
      "acc": 50.0,
@@ -2028,22 +3692,58 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 35,
-   "name": "MikeDaniels",
-   "country": "cl",
-   "clan": "^2『^0Δ9^2』",
-   "elo": 1418,
+   "id": 34,
+   "name": "mcpu",
+   "country": null,
+   "clan": null,
+   "elo": null,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1418,
-     "games": 1069
+     "ca": null,
+     "games": null
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 10,
+     "kills": 0,
+     "deaths": 1,
+     "rounds": 10,
+     "dmg": 95,
+     "dmgTaken": 300,
+     "acc": 8.0,
+     "medals": {
+      "FIRSTFRAG": 1
+     },
+     "weapons": {
+      "rg": {
+       "acc": 50.0,
+       "kills": 0
+      },
+      "rl": {
+       "acc": 33.3,
+       "kills": 0
+      },
+      "sg": {
+       "acc": 0.0,
+       "kills": 0
+      }
+     }
+    }
+   },
+   "lastPlayed": "2026-11-10T00:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 62,
    "wins": 35,
    "losses": 27,
    "last5": [
@@ -2072,7 +3772,6 @@
     "PERFORATED": 4,
     "HEADSHOT": 12
    },
-   "lastPlayed": "2026-12-01T03:02:00Z",
    "weapons": {
     "gl": {
      "acc": 9.7,
@@ -2099,22 +3798,85 @@
      "kills": 48
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 36,
-   "name": "monohaki",
+   "id": 35,
+   "name": "MikeDaniels",
    "country": "cl",
-   "clan": null,
-   "elo": 1801,
+   "clan": "^2『^0Δ9^2』",
+   "elo": 1418,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1801,
-     "games": 1076
+     "ca": 1418,
+     "games": 1069
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 62,
+     "wins": 35,
+     "losses": 27,
+     "last5": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 236,
+     "kills": 442,
+     "deaths": 559,
+     "rounds": 903,
+     "dmg": 212808,
+     "dmgTaken": 228207,
+     "acc": 31.5,
+     "medals": {
+      "IMPRESSIVE": 108,
+      "PERFECT": 18,
+      "REVENGE": 45,
+      "FIRSTFRAG": 16,
+      "EXCELLENT": 15,
+      "ACCURACY": 46,
+      "COMBOKILL": 26,
+      "MIDAIR": 13,
+      "PERFORATED": 4,
+      "HEADSHOT": 12
+     },
+     "weapons": {
+      "gl": {
+       "acc": 9.7,
+       "kills": 10
+      },
+      "lg": {
+       "acc": 32.2,
+       "kills": 93
+      },
+      "pg": {
+       "acc": 17.1,
+       "kills": 6
+      },
+      "rg": {
+       "acc": 35.5,
+       "kills": 145
+      },
+      "rl": {
+       "acc": 41.9,
+       "kills": 132
+      },
+      "sg": {
+       "acc": 18.5,
+       "kills": 48
+      }
+     },
+     "elo": 1418,
+     "qcGames": 1069
+    }
+   },
+   "lastPlayed": "2026-12-01T03:02:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 13,
    "wins": 4,
    "losses": 9,
    "last5": [
@@ -2143,7 +3905,6 @@
     "ACCURACY": 22,
     "REVENGE": 8
    },
-   "lastPlayed": "2026-11-20T21:01:00Z",
    "weapons": {
     "gl": {
      "acc": 14.9,
@@ -2170,22 +3931,85 @@
      "kills": 7
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 37,
-   "name": "Mr33",
+   "id": 36,
+   "name": "monohaki",
    "country": "cl",
-   "clan": "^7rT^1!",
-   "elo": 1882,
+   "clan": null,
+   "elo": 1801,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1882,
-     "games": 578
+     "ca": 1801,
+     "games": 1076
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 13,
+     "wins": 4,
+     "losses": 9,
+     "last5": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 286,
+     "kills": 135,
+     "deaths": 140,
+     "rounds": 206,
+     "dmg": 58826,
+     "dmgTaken": 55761,
+     "acc": 37.8,
+     "medals": {
+      "HEADSHOT": 4,
+      "IMPRESSIVE": 48,
+      "MIDAIR": 4,
+      "PERFECT": 3,
+      "COMBOKILL": 10,
+      "FIRSTFRAG": 2,
+      "EXCELLENT": 5,
+      "HUMILIATION": 1,
+      "ACCURACY": 22,
+      "REVENGE": 8
+     },
+     "weapons": {
+      "gl": {
+       "acc": 14.9,
+       "kills": 6
+      },
+      "lg": {
+       "acc": 38.4,
+       "kills": 31
+      },
+      "rg": {
+       "acc": 47.5,
+       "kills": 61
+      },
+      "rl": {
+       "acc": 40.5,
+       "kills": 29
+      },
+      "pg": {
+       "acc": 9.1,
+       "kills": 0
+      },
+      "sg": {
+       "acc": 17.9,
+       "kills": 7
+      }
+     },
+     "elo": 1801,
+     "qcGames": 1076
+    }
+   },
+   "lastPlayed": "2026-11-20T21:01:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -2199,24 +4023,46 @@
    "dmgTaken": 0,
    "acc": null,
    "medals": {},
-   "lastPlayed": "2026-11-13T20:52:00Z",
    "weapons": {},
-   "favMode": "ca"
-  },
-  {
-   "id": 38,
-   "name": "Myto",
-   "country": "ar",
-   "clan": "^6vzx.",
-   "elo": 2629,
+   "id": 37,
+   "name": "Mr33",
+   "country": "cl",
+   "clan": "^7rT^1!",
+   "elo": 1882,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2629,
-     "games": 1623
+     "ca": 1882,
+     "games": 578
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 0,
+     "kills": 0,
+     "deaths": 1,
+     "rounds": 14,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1882,
+     "qcGames": 578
+    }
+   },
+   "lastPlayed": "2026-11-13T20:52:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 17,
    "wins": 11,
    "losses": 6,
    "last5": [
@@ -2245,7 +4091,6 @@
     "HEADSHOT": 5,
     "PERFECT": 1
    },
-   "lastPlayed": "2026-11-20T21:38:00Z",
    "weapons": {
     "gl": {
      "acc": 7.1,
@@ -2272,22 +4117,85 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 39,
-   "name": "N1okz",
-   "country": "us",
-   "clan": null,
-   "elo": 1654,
+   "id": 38,
+   "name": "Myto",
+   "country": "ar",
+   "clan": "^6vzx.",
+   "elo": 2629,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1654,
-     "games": 334
+     "ca": 2629,
+     "games": 1623
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 17,
+     "wins": 11,
+     "losses": 6,
+     "last5": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 328,
+     "kills": 228,
+     "deaths": 164,
+     "rounds": 274,
+     "dmg": 89813,
+     "dmgTaken": 69401,
+     "acc": 41.9,
+     "medals": {
+      "ACCURACY": 11,
+      "EXCELLENT": 14,
+      "FIRSTFRAG": 6,
+      "IMPRESSIVE": 121,
+      "MIDAIR": 4,
+      "REVENGE": 13,
+      "PERFORATED": 3,
+      "COMBOKILL": 13,
+      "HEADSHOT": 5,
+      "PERFECT": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 7.1,
+       "kills": 2
+      },
+      "lg": {
+       "acc": 42.0,
+       "kills": 72
+      },
+      "pg": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 48.4,
+       "kills": 125
+      },
+      "rl": {
+       "acc": 41.5,
+       "kills": 26
+      },
+      "sg": {
+       "acc": 30.0,
+       "kills": 1
+      }
+     },
+     "elo": 2629,
+     "qcGames": 1623
+    }
+   },
+   "lastPlayed": "2026-11-20T21:38:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -2305,7 +4213,6 @@
     "MIDAIR": 1,
     "REVENGE": 1
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
    "weapons": {
     "gl": {
      "acc": 16.7,
@@ -2324,22 +4231,66 @@
      "kills": 4
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 40,
-   "name": "naked",
-   "country": "cl",
-   "clan": "^7rT^1!",
-   "elo": 1726,
+   "id": 39,
+   "name": "N1okz",
+   "country": "us",
+   "clan": null,
+   "elo": 1654,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1726,
-     "games": 989
+     "ca": 1654,
+     "games": 334
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 218,
+     "kills": 7,
+     "deaths": 8,
+     "rounds": 12,
+     "dmg": 2622,
+     "dmgTaken": 2581,
+     "acc": 31.5,
+     "medals": {
+      "IMPRESSIVE": 4,
+      "MIDAIR": 1,
+      "REVENGE": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 16.7,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 32.7,
+       "kills": 1
+      },
+      "rg": {
+       "acc": 41.7,
+       "kills": 2
+      },
+      "rl": {
+       "acc": 25.0,
+       "kills": 4
+      }
+     },
+     "elo": 1654,
+     "qcGames": 334
+    }
+   },
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 7,
    "wins": 4,
    "losses": 3,
    "last5": [
@@ -2366,7 +4317,6 @@
     "REVENGE": 4,
     "HEADSHOT": 1
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
    "weapons": {
     "lg": {
      "acc": 34.2,
@@ -2381,22 +4331,71 @@
      "kills": 13
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 41,
-   "name": "paltafari",
+   "id": 40,
+   "name": "naked",
    "country": "cl",
-   "clan": null,
-   "elo": 1444,
+   "clan": "^7rT^1!",
+   "elo": 1726,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1444,
-     "games": 328
+     "ca": 1726,
+     "games": 989
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 7,
+     "wins": 4,
+     "losses": 3,
+     "last5": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 215,
+     "kills": 60,
+     "deaths": 43,
+     "rounds": 99,
+     "dmg": 21333,
+     "dmgTaken": 18836,
+     "acc": 37.3,
+     "medals": {
+      "ACCURACY": 8,
+      "IMPRESSIVE": 28,
+      "COMBOKILL": 2,
+      "EXCELLENT": 1,
+      "MIDAIR": 4,
+      "PERFORATED": 1,
+      "REVENGE": 4,
+      "HEADSHOT": 1
+     },
+     "weapons": {
+      "lg": {
+       "acc": 34.2,
+       "kills": 11
+      },
+      "rg": {
+       "acc": 47.2,
+       "kills": 34
+      },
+      "rl": {
+       "acc": 48.5,
+       "kills": 13
+      }
+     },
+     "elo": 1726,
+     "qcGames": 989
+    }
+   },
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 1,
    "losses": 0,
    "last5": [
@@ -2415,7 +4414,6 @@
     "HEADSHOT": 1,
     "IMPRESSIVE": 2
    },
-   "lastPlayed": "2026-11-19T04:10:00Z",
    "weapons": {
     "gl": {
      "acc": 3.8,
@@ -2442,22 +4440,75 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 42,
-   "name": "Parkarasyte",
-   "country": "ar",
-   "clan": "^1INF ^7†",
-   "elo": 2224,
+   "id": 41,
+   "name": "paltafari",
+   "country": "cl",
+   "clan": null,
+   "elo": 1444,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2224,
-     "games": 1521
+     "ca": 1444,
+     "games": 328
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 1,
+     "losses": 0,
+     "last5": [
+      "W"
+     ],
+     "dmgPerRound": 267,
+     "kills": 10,
+     "deaths": 6,
+     "rounds": 16,
+     "dmg": 4274,
+     "dmgTaken": 4121,
+     "acc": 32.8,
+     "medals": {
+      "ACCURACY": 2,
+      "FIRSTFRAG": 1,
+      "HEADSHOT": 1,
+      "IMPRESSIVE": 2
+     },
+     "weapons": {
+      "gl": {
+       "acc": 3.8,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 32.5,
+       "kills": 1
+      },
+      "pg": {
+       "acc": 4.2,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 44.4,
+       "kills": 4
+      },
+      "rl": {
+       "acc": 54.0,
+       "kills": 4
+      },
+      "sg": {
+       "acc": 10.0,
+       "kills": 1
+      }
+     },
+     "elo": 1444,
+     "qcGames": 328
+    }
+   },
+   "lastPlayed": "2026-11-19T04:10:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 0,
    "losses": 2,
    "last5": [
@@ -2479,7 +4530,6 @@
     "HEADSHOT": 2,
     "MIDAIR": 1
    },
-   "lastPlayed": "2026-11-25T00:27:00Z",
    "weapons": {
     "gl": {
      "acc": 5.3,
@@ -2506,22 +4556,78 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 43,
-   "name": "Polluelo",
-   "country": "cl",
-   "clan": null,
-   "elo": null,
+   "id": 42,
+   "name": "Parkarasyte",
+   "country": "ar",
+   "clan": "^1INF ^7†",
+   "elo": 2224,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": null,
-     "games": null
+     "ca": 2224,
+     "games": 1521
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 0,
+     "losses": 2,
+     "last5": [
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 241,
+     "kills": 17,
+     "deaths": 16,
+     "rounds": 33,
+     "dmg": 7962,
+     "dmgTaken": 5742,
+     "acc": 46.9,
+     "medals": {
+      "EXCELLENT": 1,
+      "FIRSTFRAG": 2,
+      "IMPRESSIVE": 17,
+      "REVENGE": 1,
+      "HEADSHOT": 2,
+      "MIDAIR": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 5.3,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 46.6,
+       "kills": 6
+      },
+      "rg": {
+       "acc": 55.7,
+       "kills": 8
+      },
+      "rl": {
+       "acc": 29.7,
+       "kills": 1
+      },
+      "sg": {
+       "acc": 57.8,
+       "kills": 1
+      },
+      "pg": {
+       "acc": 25.0,
+       "kills": 0
+      }
+     },
+     "elo": 2224,
+     "qcGames": 1521
+    }
+   },
+   "lastPlayed": "2026-11-25T00:27:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -2539,7 +4645,6 @@
     "IMPRESSIVE": 4,
     "REVENGE": 2
    },
-   "lastPlayed": "2026-11-30T00:48:00Z",
    "weapons": {
     "gl": {
      "acc": 0.0,
@@ -2558,22 +4663,64 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 44,
-   "name": "r0n1n",
-   "country": "ar",
+   "id": 43,
+   "name": "Polluelo",
+   "country": "cl",
    "clan": null,
-   "elo": 1849,
+   "elo": null,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1849,
-     "games": 784
+     "ca": null,
+     "games": null
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 229,
+     "kills": 3,
+     "deaths": 10,
+     "rounds": 13,
+     "dmg": 2983,
+     "dmgTaken": 3612,
+     "acc": 26.7,
+     "medals": {
+      "FIRSTFRAG": 1,
+      "IMPRESSIVE": 4,
+      "REVENGE": 2
+     },
+     "weapons": {
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 26.0,
+       "kills": 1
+      },
+      "rg": {
+       "acc": 34.1,
+       "kills": 1
+      },
+      "rl": {
+       "acc": 28.3,
+       "kills": 1
+      }
+     }
+    }
+   },
+   "lastPlayed": "2026-11-30T00:48:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 1,
    "losses": 0,
    "last5": [
@@ -2590,7 +4737,6 @@
     "COMBOKILL": 1,
     "IMPRESSIVE": 6
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
    "weapons": {
     "gl": {
      "acc": 7.4,
@@ -2617,22 +4763,73 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 45,
-   "name": "Re1Ko",
+   "id": 44,
+   "name": "r0n1n",
    "country": "ar",
-   "clan": "^5gs^7",
-   "elo": 1889,
+   "clan": null,
+   "elo": 1849,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1889,
-     "games": 1153
+     "ca": 1849,
+     "games": 784
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 1,
+     "losses": 0,
+     "last5": [
+      "W"
+     ],
+     "dmgPerRound": 278,
+     "kills": 8,
+     "deaths": 7,
+     "rounds": 12,
+     "dmg": 3336,
+     "dmgTaken": 3268,
+     "acc": 26.2,
+     "medals": {
+      "COMBOKILL": 1,
+      "IMPRESSIVE": 6
+     },
+     "weapons": {
+      "gl": {
+       "acc": 7.4,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 24.5,
+       "kills": 2
+      },
+      "pg": {
+       "acc": 15.0,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 55.3,
+       "kills": 3
+      },
+      "rl": {
+       "acc": 30.6,
+       "kills": 2
+      },
+      "sg": {
+       "acc": 10.0,
+       "kills": 1
+      }
+     },
+     "elo": 1849,
+     "qcGames": 784
+    }
+   },
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 10,
    "wins": 7,
    "losses": 3,
    "last5": [
@@ -2659,7 +4856,6 @@
     "PERFECT": 2,
     "REVENGE": 4
    },
-   "lastPlayed": "2026-12-01T03:15:00Z",
    "weapons": {
     "gl": {
      "acc": 13.8,
@@ -2686,9 +4882,95 @@
      "kills": 0
     }
    },
+   "id": 45,
+   "name": "Re1Ko",
+   "country": "ar",
+   "clan": "^5gs^7",
+   "elo": 1889,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1889,
+     "games": 1153
+    },
+    "bot": null
+   },
+   "modes": {
+    "ca": {
+     "matches": 10,
+     "wins": 7,
+     "losses": 3,
+     "last5": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 319,
+     "kills": 124,
+     "deaths": 77,
+     "rounds": 139,
+     "dmg": 44379,
+     "dmgTaken": 33801,
+     "acc": 39.4,
+     "medals": {
+      "EXCELLENT": 13,
+      "HEADSHOT": 5,
+      "IMPRESSIVE": 47,
+      "COMBOKILL": 4,
+      "ACCURACY": 2,
+      "FIRSTFRAG": 3,
+      "PERFECT": 2,
+      "REVENGE": 4
+     },
+     "weapons": {
+      "gl": {
+       "acc": 13.8,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 39.4,
+       "kills": 45
+      },
+      "rg": {
+       "acc": 50.7,
+       "kills": 54
+      },
+      "rl": {
+       "acc": 40.2,
+       "kills": 22
+      },
+      "sg": {
+       "acc": 26.7,
+       "kills": 3
+      },
+      "pg": {
+       "acc": 10.2,
+       "kills": 0
+      }
+     },
+     "elo": 1889,
+     "qcGames": 1153
+    }
+   },
+   "lastPlayed": "2026-12-01T03:15:00Z",
    "favMode": "ca"
   },
   {
+   "matches": 0,
+   "wins": 0,
+   "losses": 0,
+   "last5": [],
+   "dmgPerRound": null,
+   "kills": 0,
+   "deaths": 0,
+   "rounds": 0,
+   "dmg": 0,
+   "dmgTaken": 0,
+   "acc": null,
+   "medals": {},
+   "weapons": {},
    "id": 46,
    "name": "RickySkull",
    "country": "cl",
@@ -2702,35 +4984,30 @@
     },
     "bot": null
    },
-   "wins": 0,
-   "losses": 0,
-   "last5": [],
-   "dmgPerRound": null,
-   "kills": 0,
-   "deaths": 0,
-   "rounds": 0,
-   "dmg": 0,
-   "dmgTaken": 0,
-   "acc": null,
-   "medals": {},
+   "modes": {
+    "ca": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1433,
+     "qcGames": 22
+    }
+   },
    "lastPlayed": null,
-   "weapons": {},
    "favMode": null
   },
   {
-   "id": 47,
-   "name": "^3Rodri.",
-   "country": "cl",
-   "clan": "^1w4r |",
-   "elo": 2153,
-   "eloDelta": 0,
-   "ratings": {
-    "quakeclub": {
-     "ca": 2153,
-     "games": 1121
-    },
-    "bot": null
-   },
+   "matches": 2,
    "wins": 0,
    "losses": 2,
    "last5": [
@@ -2749,7 +5026,6 @@
     "HEADSHOT": 1,
     "IMPRESSIVE": 5
    },
-   "lastPlayed": "2026-11-18T19:56:00Z",
    "weapons": {
     "gl": {
      "acc": 6.2,
@@ -2772,22 +5048,71 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 48,
-   "name": "RoTaiKo",
-   "country": "ar",
-   "clan": "^1INF ^7†",
-   "elo": 1921,
+   "id": 47,
+   "name": "^3Rodri.",
+   "country": "cl",
+   "clan": "^1w4r |",
+   "elo": 2153,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1921,
-     "games": 95
+     "ca": 2153,
+     "games": 1121
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 0,
+     "losses": 2,
+     "last5": [
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 124,
+     "kills": 9,
+     "deaths": 11,
+     "rounds": 32,
+     "dmg": 3981,
+     "dmgTaken": 4101,
+     "acc": 27.1,
+     "medals": {
+      "EXCELLENT": 1,
+      "HEADSHOT": 1,
+      "IMPRESSIVE": 5
+     },
+     "weapons": {
+      "gl": {
+       "acc": 6.2,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 28.6,
+       "kills": 1
+      },
+      "rg": {
+       "acc": 38.8,
+       "kills": 4
+      },
+      "rl": {
+       "acc": 19.0,
+       "kills": 4
+      },
+      "sg": {
+       "acc": 10.0,
+       "kills": 0
+      }
+     },
+     "elo": 2153,
+     "qcGames": 1121
+    }
+   },
+   "lastPlayed": "2026-11-18T19:56:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 5,
    "wins": 1,
    "losses": 4,
    "last5": [
@@ -2811,7 +5136,6 @@
     "HEADSHOT": 3,
     "MIDAIR": 2
    },
-   "lastPlayed": "2026-11-18T20:13:00Z",
    "weapons": {
     "lg": {
      "acc": 34.5,
@@ -2838,22 +5162,80 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 49,
-   "name": "ser",
-   "country": "cl",
-   "clan": null,
-   "elo": 1583,
+   "id": 48,
+   "name": "RoTaiKo",
+   "country": "ar",
+   "clan": "^1INF ^7†",
+   "elo": 1921,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1583,
-     "games": 2381
+     "ca": 1921,
+     "games": 95
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 5,
+     "wins": 1,
+     "losses": 4,
+     "last5": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 236,
+     "kills": 42,
+     "deaths": 50,
+     "rounds": 81,
+     "dmg": 19118,
+     "dmgTaken": 19166,
+     "acc": 35.8,
+     "medals": {
+      "FIRSTFRAG": 3,
+      "IMPRESSIVE": 41,
+      "REVENGE": 3,
+      "HEADSHOT": 3,
+      "MIDAIR": 2
+     },
+     "weapons": {
+      "lg": {
+       "acc": 34.5,
+       "kills": 8
+      },
+      "rg": {
+       "acc": 50.2,
+       "kills": 31
+      },
+      "rl": {
+       "acc": 35.1,
+       "kills": 3
+      },
+      "gl": {
+       "acc": 7.1,
+       "kills": 0
+      },
+      "sg": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "pg": {
+       "acc": 0.0,
+       "kills": 0
+      }
+     },
+     "elo": 1921,
+     "qcGames": 95
+    }
+   },
+   "lastPlayed": "2026-11-18T20:13:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 14,
    "wins": 3,
    "losses": 11,
    "last5": [
@@ -2880,7 +5262,6 @@
     "HEADSHOT": 3,
     "MIDAIR": 1
    },
-   "lastPlayed": "2026-12-01T03:15:00Z",
    "weapons": {
     "gl": {
      "acc": 9.9,
@@ -2907,22 +5288,83 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 50,
-   "name": "talvezmato",
+   "id": 49,
+   "name": "ser",
    "country": "cl",
-   "clan": "^6vzx.",
-   "elo": 2199,
+   "clan": null,
+   "elo": 1583,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2199,
-     "games": 2302
+     "ca": 1583,
+     "games": 2381
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 14,
+     "wins": 3,
+     "losses": 11,
+     "last5": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 215,
+     "kills": 76,
+     "deaths": 139,
+     "rounds": 191,
+     "dmg": 40994,
+     "dmgTaken": 50340,
+     "acc": 32.3,
+     "medals": {
+      "COMBOKILL": 2,
+      "FIRSTFRAG": 4,
+      "REVENGE": 7,
+      "IMPRESSIVE": 13,
+      "ACCURACY": 2,
+      "PERFECT": 2,
+      "HEADSHOT": 3,
+      "MIDAIR": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 9.9,
+       "kills": 3
+      },
+      "lg": {
+       "acc": 33.5,
+       "kills": 25
+      },
+      "rg": {
+       "acc": 37.6,
+       "kills": 21
+      },
+      "rl": {
+       "acc": 34.2,
+       "kills": 17
+      },
+      "sg": {
+       "acc": 30.7,
+       "kills": 8
+      },
+      "pg": {
+       "acc": 17.9,
+       "kills": 0
+      }
+     },
+     "elo": 1583,
+     "qcGames": 2381
+    }
+   },
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 18,
    "wins": 17,
    "losses": 1,
    "last5": [
@@ -2951,7 +5393,6 @@
     "REVENGE": 1,
     "HUMILIATION": 1
    },
-   "lastPlayed": "2026-11-23T20:59:00Z",
    "weapons": {
     "gl": {
      "acc": 7.2,
@@ -2978,22 +5419,85 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 51,
-   "name": "Sheep1",
+   "id": 50,
+   "name": "talvezmato",
    "country": "cl",
-   "clan": null,
-   "elo": 1479,
+   "clan": "^6vzx.",
+   "elo": 2199,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1479,
-     "games": 1
+     "ca": 2199,
+     "games": 2302
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 18,
+     "wins": 17,
+     "losses": 1,
+     "last5": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 323,
+     "kills": 225,
+     "deaths": 73,
+     "rounds": 240,
+     "dmg": 77525,
+     "dmgTaken": 48420,
+     "acc": 43.7,
+     "medals": {
+      "ACCURACY": 25,
+      "EXCELLENT": 16,
+      "IMPRESSIVE": 60,
+      "FIRSTFRAG": 6,
+      "COMBOKILL": 13,
+      "MIDAIR": 4,
+      "PERFECT": 4,
+      "HEADSHOT": 2,
+      "REVENGE": 1,
+      "HUMILIATION": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 7.2,
+       "kills": 4
+      },
+      "lg": {
+       "acc": 44.2,
+       "kills": 72
+      },
+      "rg": {
+       "acc": 56.2,
+       "kills": 78
+      },
+      "rl": {
+       "acc": 57.7,
+       "kills": 40
+      },
+      "sg": {
+       "acc": 28.4,
+       "kills": 21
+      },
+      "pg": {
+       "acc": 28.6,
+       "kills": 0
+      }
+     },
+     "elo": 2199,
+     "qcGames": 2302
+    }
+   },
+   "lastPlayed": "2026-11-23T20:59:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 3,
    "wins": 0,
    "losses": 3,
    "last5": [
@@ -3015,7 +5519,6 @@
     "REVENGE": 2,
     "COMBOKILL": 1
    },
-   "lastPlayed": "2026-11-18T01:31:00Z",
    "weapons": {
     "lg": {
      "acc": 20.4,
@@ -3034,22 +5537,70 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 52,
-   "name": "AVR4Q",
+   "id": 51,
+   "name": "Sheep1",
    "country": "cl",
    "clan": null,
-   "elo": 1818,
+   "elo": 1479,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1818,
-     "games": 939
+     "ca": 1479,
+     "games": 1
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 3,
+     "wins": 0,
+     "losses": 3,
+     "last5": [
+      "L",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 183,
+     "kills": 6,
+     "deaths": 29,
+     "rounds": 38,
+     "dmg": 6962,
+     "dmgTaken": 9741,
+     "acc": 23.8,
+     "medals": {
+      "IMPRESSIVE": 4,
+      "ACCURACY": 5,
+      "FIRSTFRAG": 1,
+      "REVENGE": 2,
+      "COMBOKILL": 1
+     },
+     "weapons": {
+      "lg": {
+       "acc": 20.4,
+       "kills": 3
+      },
+      "rg": {
+       "acc": 36.7,
+       "kills": 2
+      },
+      "rl": {
+       "acc": 38.6,
+       "kills": 1
+      },
+      "pg": {
+       "acc": 17.5,
+       "kills": 0
+      }
+     },
+     "elo": 1479,
+     "qcGames": 1
+    }
+   },
+   "lastPlayed": "2026-11-18T01:31:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 4,
    "wins": 4,
    "losses": 0,
    "last5": [
@@ -3073,7 +5624,6 @@
     "COMBOKILL": 1,
     "REVENGE": 1
    },
-   "lastPlayed": "2026-12-01T03:15:00Z",
    "weapons": {
     "lg": {
      "acc": 33.6,
@@ -3096,22 +5646,76 @@
      "kills": 2
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 53,
-   "name": "s1mato",
+   "id": 52,
+   "name": "AVR4Q",
    "country": "cl",
-   "clan": "^6vzx.",
-   "elo": 2447,
+   "clan": null,
+   "elo": 1818,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2447,
-     "games": 702
+     "ca": 1818,
+     "games": 939
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 4,
+     "wins": 4,
+     "losses": 0,
+     "last5": [
+      "W",
+      "W",
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 330,
+     "kills": 53,
+     "deaths": 29,
+     "rounds": 61,
+     "dmg": 20113,
+     "dmgTaken": 15732,
+     "acc": 35.1,
+     "medals": {
+      "EXCELLENT": 4,
+      "HEADSHOT": 2,
+      "IMPRESSIVE": 20,
+      "ACCURACY": 3,
+      "COMBOKILL": 1,
+      "REVENGE": 1
+     },
+     "weapons": {
+      "lg": {
+       "acc": 33.6,
+       "kills": 17
+      },
+      "rg": {
+       "acc": 46.2,
+       "kills": 26
+      },
+      "rl": {
+       "acc": 40.7,
+       "kills": 8
+      },
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "sg": {
+       "acc": 12.5,
+       "kills": 2
+      }
+     },
+     "elo": 1818,
+     "qcGames": 939
+    }
+   },
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 1,
    "losses": 1,
    "last5": [
@@ -3131,7 +5735,6 @@
     "IMPRESSIVE": 21,
     "COMBOKILL": 1
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
    "weapons": {
     "gl": {
      "acc": 20.0,
@@ -3150,22 +5753,68 @@
      "kills": 6
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 54,
-   "name": "ArTiLLeRo!",
+   "id": 53,
+   "name": "s1mato",
    "country": "cl",
-   "clan": null,
-   "elo": 1364,
+   "clan": "^6vzx.",
+   "elo": 2447,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1364,
-     "games": 234
+     "ca": 2447,
+     "games": 702
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 1,
+     "losses": 1,
+     "last5": [
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 437,
+     "kills": 26,
+     "deaths": 14,
+     "rounds": 25,
+     "dmg": 10929,
+     "dmgTaken": 6704,
+     "acc": 55.1,
+     "medals": {
+      "EXCELLENT": 6,
+      "HEADSHOT": 1,
+      "IMPRESSIVE": 21,
+      "COMBOKILL": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 20.0,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 53.8,
+       "kills": 4
+      },
+      "rg": {
+       "acc": 58.8,
+       "kills": 16
+      },
+      "rl": {
+       "acc": 56.2,
+       "kills": 6
+      }
+     },
+     "elo": 2447,
+     "qcGames": 702
+    }
+   },
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 1,
    "losses": 0,
    "last5": [
@@ -3183,7 +5832,6 @@
     "IMPRESSIVE": 1,
     "REVENGE": 1
    },
-   "lastPlayed": "2026-11-18T20:13:00Z",
    "weapons": {
     "gl": {
      "acc": 25.0,
@@ -3206,22 +5854,70 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 55,
-   "name": "stk.",
+   "id": 54,
+   "name": "ArTiLLeRo!",
    "country": "cl",
-   "clan": "^6vzx.",
-   "elo": 1738,
+   "clan": null,
+   "elo": 1364,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1738,
-     "games": 1306
+     "ca": 1364,
+     "games": 234
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 1,
+     "losses": 0,
+     "last5": [
+      "W"
+     ],
+     "dmgPerRound": 216,
+     "kills": 5,
+     "deaths": 11,
+     "rounds": 14,
+     "dmg": 3023,
+     "dmgTaken": 3762,
+     "acc": 21.2,
+     "medals": {
+      "HEADSHOT": 1,
+      "IMPRESSIVE": 1,
+      "REVENGE": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 25.0,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 21.1,
+       "kills": 2
+      },
+      "pg": {
+       "acc": 9.3,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 37.5,
+       "kills": 3
+      },
+      "rl": {
+       "acc": 28.6,
+       "kills": 0
+      }
+     },
+     "elo": 1364,
+     "qcGames": 234
+    }
+   },
+   "lastPlayed": "2026-11-18T20:13:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 5,
    "wins": 4,
    "losses": 1,
    "last5": [
@@ -3247,7 +5943,6 @@
     "IMPRESSIVE": 4,
     "REVENGE": 2
    },
-   "lastPlayed": "2026-11-20T20:40:00Z",
    "weapons": {
     "gl": {
      "acc": 14.8,
@@ -3274,22 +5969,82 @@
      "kills": 2
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 56,
-   "name": "t-800",
+   "id": 55,
+   "name": "stk.",
    "country": "cl",
-   "clan": "^2<^6x^2))<",
-   "elo": 2448,
+   "clan": "^6vzx.",
+   "elo": 1738,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2448,
-     "games": 1494
+     "ca": 1738,
+     "games": 1306
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 5,
+     "wins": 4,
+     "losses": 1,
+     "last5": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ],
+     "dmgPerRound": 225,
+     "kills": 42,
+     "deaths": 37,
+     "rounds": 80,
+     "dmg": 18039,
+     "dmgTaken": 16438,
+     "acc": 50.1,
+     "medals": {
+      "ACCURACY": 10,
+      "COMBOKILL": 7,
+      "EXCELLENT": 2,
+      "FIRSTFRAG": 1,
+      "HUMILIATION": 1,
+      "IMPRESSIVE": 4,
+      "REVENGE": 2
+     },
+     "weapons": {
+      "gl": {
+       "acc": 14.8,
+       "kills": 2
+      },
+      "lg": {
+       "acc": 53.7,
+       "kills": 6
+      },
+      "pg": {
+       "acc": 18.1,
+       "kills": 1
+      },
+      "rg": {
+       "acc": 54.1,
+       "kills": 15
+      },
+      "rl": {
+       "acc": 52.4,
+       "kills": 15
+      },
+      "sg": {
+       "acc": 18.8,
+       "kills": 2
+      }
+     },
+     "elo": 1738,
+     "qcGames": 1306
+    }
+   },
+   "lastPlayed": "2026-11-20T20:40:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 5,
    "wins": 2,
    "losses": 3,
    "last5": [
@@ -3316,7 +6071,6 @@
     "REVENGE": 3,
     "COMBOKILL": 3
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
    "weapons": {
     "gl": {
      "acc": 6.5,
@@ -3343,22 +6097,83 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 57,
-   "name": "ᵘᶻⁱ",
+   "id": 56,
+   "name": "t-800",
    "country": "cl",
-   "clan": "^7rT^1!",
-   "elo": 1519,
+   "clan": "^2<^6x^2))<",
+   "elo": 2448,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1519,
-     "games": 2272
+     "ca": 2448,
+     "games": 1494
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 5,
+     "wins": 2,
+     "losses": 3,
+     "last5": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 331,
+     "kills": 71,
+     "deaths": 46,
+     "rounds": 74,
+     "dmg": 24492,
+     "dmgTaken": 18750,
+     "acc": 36.7,
+     "medals": {
+      "FIRSTFRAG": 2,
+      "HEADSHOT": 2,
+      "MIDAIR": 2,
+      "EXCELLENT": 6,
+      "IMPRESSIVE": 17,
+      "PERFORATED": 1,
+      "REVENGE": 3,
+      "COMBOKILL": 3
+     },
+     "weapons": {
+      "gl": {
+       "acc": 6.5,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 37.8,
+       "kills": 40
+      },
+      "rg": {
+       "acc": 47.6,
+       "kills": 16
+      },
+      "rl": {
+       "acc": 36.4,
+       "kills": 10
+      },
+      "sg": {
+       "acc": 29.4,
+       "kills": 2
+      },
+      "pg": {
+       "acc": 3.5,
+       "kills": 0
+      }
+     },
+     "elo": 2448,
+     "qcGames": 1494
+    }
+   },
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 2,
    "losses": 0,
    "last5": [
@@ -3379,7 +6194,6 @@
     "HEADSHOT": 1,
     "IMPRESSIVE": 4
    },
-   "lastPlayed": "2026-12-01T03:02:00Z",
    "weapons": {
     "gl": {
      "acc": 7.0,
@@ -3402,22 +6216,73 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 58,
-   "name": "Varkov",
+   "id": 57,
+   "name": "ᵘᶻⁱ",
    "country": "cl",
-   "clan": null,
-   "elo": 1536,
+   "clan": "^7rT^1!",
+   "elo": 1519,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1536,
-     "games": 1789
+     "ca": 1519,
+     "games": 2272
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 2,
+     "losses": 0,
+     "last5": [
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 207,
+     "kills": 16,
+     "deaths": 14,
+     "rounds": 25,
+     "dmg": 5165,
+     "dmgTaken": 5888,
+     "acc": 27.4,
+     "medals": {
+      "EXCELLENT": 1,
+      "COMBOKILL": 1,
+      "FIRSTFRAG": 1,
+      "HEADSHOT": 1,
+      "IMPRESSIVE": 4
+     },
+     "weapons": {
+      "gl": {
+       "acc": 7.0,
+       "kills": 1
+      },
+      "lg": {
+       "acc": 28.5,
+       "kills": 8
+      },
+      "rg": {
+       "acc": 38.8,
+       "kills": 4
+      },
+      "rl": {
+       "acc": 23.1,
+       "kills": 3
+      },
+      "sg": {
+       "acc": 27.5,
+       "kills": 0
+      }
+     },
+     "elo": 1519,
+     "qcGames": 2272
+    }
+   },
+   "lastPlayed": "2026-12-01T03:02:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 4,
    "wins": 3,
    "losses": 1,
    "last5": [
@@ -3442,7 +6307,6 @@
     "MIDAIR": 1,
     "REVENGE": 1
    },
-   "lastPlayed": "2026-11-30T00:21:00Z",
    "weapons": {
     "gl": {
      "acc": 16.7,
@@ -3465,22 +6329,77 @@
      "kills": 2
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 59,
-   "name": "Y n s t",
+   "id": 58,
+   "name": "Varkov",
    "country": "cl",
-   "clan": "^7rT^1!",
-   "elo": 1807,
+   "clan": null,
+   "elo": 1536,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1807,
-     "games": 1334
+     "ca": 1536,
+     "games": 1789
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 4,
+     "wins": 3,
+     "losses": 1,
+     "last5": [
+      "W",
+      "W",
+      "L",
+      "W"
+     ],
+     "dmgPerRound": 209,
+     "kills": 34,
+     "deaths": 16,
+     "rounds": 62,
+     "dmg": 12934,
+     "dmgTaken": 9696,
+     "acc": 30.4,
+     "medals": {
+      "ACCURACY": 2,
+      "IMPRESSIVE": 11,
+      "PERFECT": 2,
+      "COMBOKILL": 1,
+      "FIRSTFRAG": 1,
+      "MIDAIR": 1,
+      "REVENGE": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 16.7,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 35.9,
+       "kills": 6
+      },
+      "rg": {
+       "acc": 35.3,
+       "kills": 11
+      },
+      "rl": {
+       "acc": 31.8,
+       "kills": 14
+      },
+      "sg": {
+       "acc": 8.1,
+       "kills": 2
+      }
+     },
+     "elo": 1536,
+     "qcGames": 1789
+    }
+   },
+   "lastPlayed": "2026-11-30T00:21:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 2,
    "losses": 0,
    "last5": [
@@ -3501,7 +6420,6 @@
     "IMPRESSIVE": 5,
     "MIDAIR": 2
    },
-   "lastPlayed": "2026-11-13T20:52:00Z",
    "weapons": {
     "lg": {
      "acc": 42.3,
@@ -3516,22 +6434,65 @@
      "kills": 3
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 60,
-   "name": "yisus",
+   "id": 59,
+   "name": "Y n s t",
    "country": "cl",
-   "clan": "^2『^0Δ9^2』",
-   "elo": 1549,
+   "clan": "^7rT^1!",
+   "elo": 1807,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1549,
-     "games": 810
+     "ca": 1807,
+     "games": 1334
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 2,
+     "losses": 0,
+     "last5": [
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 305,
+     "kills": 25,
+     "deaths": 10,
+     "rounds": 27,
+     "dmg": 8222,
+     "dmgTaken": 5608,
+     "acc": 42.8,
+     "medals": {
+      "ACCURACY": 8,
+      "COMBOKILL": 2,
+      "EXCELLENT": 3,
+      "IMPRESSIVE": 5,
+      "MIDAIR": 2
+     },
+     "weapons": {
+      "lg": {
+       "acc": 42.3,
+       "kills": 15
+      },
+      "rg": {
+       "acc": 58.1,
+       "kills": 7
+      },
+      "rl": {
+       "acc": 46.5,
+       "kills": 3
+      }
+     },
+     "elo": 1807,
+     "qcGames": 1334
+    }
+   },
+   "lastPlayed": "2026-11-13T20:52:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 39,
    "wins": 6,
    "losses": 33,
    "last5": [
@@ -3563,7 +6524,6 @@
     "PERFECT": 1,
     "PERFORATED": 2
    },
-   "lastPlayed": "2026-12-01T14:29:00Z",
    "weapons": {
     "gl": {
      "acc": 11.4,
@@ -3594,22 +6554,121 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 61,
-   "name": "z4kr--",
+   "id": 60,
+   "name": "yisus",
    "country": "cl",
-   "clan": null,
-   "elo": 1900,
+   "clan": "^2『^0Δ9^2』",
+   "elo": 1549,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1900,
-     "games": 43
+     "ca": 1549,
+     "games": 810
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 38,
+     "wins": 6,
+     "losses": 32,
+     "last5": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 218,
+     "kills": 237,
+     "deaths": 386,
+     "rounds": 555,
+     "dmg": 120727,
+     "dmgTaken": 140898,
+     "acc": 34.8,
+     "medals": {
+      "ACCURACY": 19,
+      "COMBOKILL": 9,
+      "HEADSHOT": 9,
+      "IMPRESSIVE": 53,
+      "MIDAIR": 8,
+      "EXCELLENT": 18,
+      "REVENGE": 21,
+      "FIRSTFRAG": 8,
+      "PERFECT": 1,
+      "PERFORATED": 2
+     },
+     "weapons": {
+      "gl": {
+       "acc": 11.4,
+       "kills": 3
+      },
+      "lg": {
+       "acc": 34.2,
+       "kills": 64
+      },
+      "rg": {
+       "acc": 41.0,
+       "kills": 89
+      },
+      "rl": {
+       "acc": 48.7,
+       "kills": 64
+      },
+      "sg": {
+       "acc": 22.3,
+       "kills": 15
+      },
+      "pg": {
+       "acc": 21.8,
+       "kills": 0
+      },
+      "mg": {
+       "acc": 20.0,
+       "kills": 0
+      }
+     },
+     "elo": 1549,
+     "qcGames": 810
+    },
+    "otro": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 3230,
+     "kills": 17,
+     "deaths": 14,
+     "rounds": 1,
+     "dmg": 3230,
+     "dmgTaken": 1976,
+     "acc": 33.9,
+     "medals": {
+      "ASSISTS": 1,
+      "CAPTURES": 4,
+      "HUMILIATION": 1,
+      "IMPRESSIVE": 10,
+      "REVENGE": 1
+     },
+     "weapons": {
+      "mg": {
+       "acc": 32.6,
+       "kills": 1
+      },
+      "rg": {
+       "acc": 36.4,
+       "kills": 15
+      }
+     }
+    }
+   },
+   "lastPlayed": "2026-12-01T14:29:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -3625,7 +6684,6 @@
    "medals": {
     "IMPRESSIVE": 1
    },
-   "lastPlayed": "2026-11-13T21:01:00Z",
    "weapons": {
     "gl": {
      "acc": 66.7,
@@ -3644,22 +6702,64 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 62,
-   "name": "zthink",
+   "id": 61,
+   "name": "z4kr--",
    "country": "cl",
-   "clan": "^5SkF ^1乂",
-   "elo": 1534,
+   "clan": null,
+   "elo": 1900,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1534,
-     "games": 1137
+     "ca": 1900,
+     "games": 43
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 96,
+     "kills": 3,
+     "deaths": 6,
+     "rounds": 16,
+     "dmg": 1538,
+     "dmgTaken": 1920,
+     "acc": 38.0,
+     "medals": {
+      "IMPRESSIVE": 1
+     },
+     "weapons": {
+      "gl": {
+       "acc": 66.7,
+       "kills": 1
+      },
+      "lg": {
+       "acc": 37.4,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 42.9,
+       "kills": 1
+      },
+      "rl": {
+       "acc": 40.0,
+       "kills": 1
+      }
+     },
+     "elo": 1900,
+     "qcGames": 43
+    }
+   },
+   "lastPlayed": "2026-11-13T21:01:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 4,
    "wins": 4,
    "losses": 0,
    "last5": [
@@ -3684,7 +6784,6 @@
     "HEADSHOT": 1,
     "ACCURACY": 2
    },
-   "lastPlayed": "2026-11-25T02:22:00Z",
    "weapons": {
     "gl": {
      "acc": 28.0,
@@ -3707,22 +6806,77 @@
      "kills": 0
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 63,
-   "name": "FiL0ﾒ",
+   "id": 62,
+   "name": "zthink",
    "country": "cl",
-   "clan": "^1«^7M^1g^7L^1»",
-   "elo": 1648,
+   "clan": "^5SkF ^1乂",
+   "elo": 1534,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1648,
-     "games": 1634
+     "ca": 1534,
+     "games": 1137
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 4,
+     "wins": 4,
+     "losses": 0,
+     "last5": [
+      "W",
+      "W",
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 274,
+     "kills": 46,
+     "deaths": 42,
+     "rounds": 67,
+     "dmg": 18342,
+     "dmgTaken": 17647,
+     "acc": 33.3,
+     "medals": {
+      "EXCELLENT": 8,
+      "IMPRESSIVE": 10,
+      "MIDAIR": 2,
+      "PERFECT": 1,
+      "REVENGE": 3,
+      "HEADSHOT": 1,
+      "ACCURACY": 2
+     },
+     "weapons": {
+      "gl": {
+       "acc": 28.0,
+       "kills": 4
+      },
+      "lg": {
+       "acc": 32.7,
+       "kills": 10
+      },
+      "rg": {
+       "acc": 43.0,
+       "kills": 13
+      },
+      "rl": {
+       "acc": 40.1,
+       "kills": 16
+      },
+      "sg": {
+       "acc": 8.3,
+       "kills": 0
+      }
+     },
+     "elo": 1534,
+     "qcGames": 1137
+    }
+   },
+   "lastPlayed": "2026-11-25T02:22:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 6,
    "wins": 3,
    "losses": 3,
    "last5": [
@@ -3748,7 +6902,6 @@
     "HUMILIATION": 1,
     "FIRSTFRAG": 2
    },
-   "lastPlayed": "2026-12-01T03:15:00Z",
    "weapons": {
     "gl": {
      "acc": 11.8,
@@ -3767,22 +6920,74 @@
      "kills": 2
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 64,
-   "name": "ابراهيم Ruda",
+   "id": 63,
+   "name": "FiL0ﾒ",
    "country": "cl",
-   "clan": null,
-   "elo": 1736,
+   "clan": "^1«^7M^1g^7L^1»",
+   "elo": 1648,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1736,
-     "games": 1254
+     "ca": 1648,
+     "games": 1634
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 6,
+     "wins": 3,
+     "losses": 3,
+     "last5": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "L"
+     ],
+     "dmgPerRound": 287,
+     "kills": 57,
+     "deaths": 62,
+     "rounds": 86,
+     "dmg": 24644,
+     "dmgTaken": 22371,
+     "acc": 37.8,
+     "medals": {
+      "EXCELLENT": 3,
+      "IMPRESSIVE": 90,
+      "MIDAIR": 3,
+      "HEADSHOT": 2,
+      "COMBOKILL": 2,
+      "HUMILIATION": 1,
+      "FIRSTFRAG": 2
+     },
+     "weapons": {
+      "gl": {
+       "acc": 11.8,
+       "kills": 3
+      },
+      "rg": {
+       "acc": 68.6,
+       "kills": 47
+      },
+      "rl": {
+       "acc": 15.0,
+       "kills": 4
+      },
+      "sg": {
+       "acc": 33.5,
+       "kills": 2
+      }
+     },
+     "elo": 1648,
+     "qcGames": 1634
+    }
+   },
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -3796,7 +7001,6 @@
    "dmgTaken": 4063,
    "acc": 29.3,
    "medals": {},
-   "lastPlayed": "2026-11-18T19:05:00Z",
    "weapons": {
     "gl": {
      "acc": 7.7,
@@ -3815,22 +7019,62 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 65,
-   "name": "✠=Hakai=✠",
+   "id": 64,
+   "name": "ابراهيم Ruda",
    "country": "cl",
    "clan": null,
-   "elo": 1392,
+   "elo": 1736,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1392,
-     "games": 1227
+     "ca": 1736,
+     "games": 1254
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 143,
+     "kills": 1,
+     "deaths": 13,
+     "rounds": 15,
+     "dmg": 2151,
+     "dmgTaken": 4063,
+     "acc": 29.3,
+     "medals": {},
+     "weapons": {
+      "gl": {
+       "acc": 7.7,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 29.3,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 16.7,
+       "kills": 0
+      },
+      "rl": {
+       "acc": 33.7,
+       "kills": 1
+      }
+     },
+     "elo": 1736,
+     "qcGames": 1254
+    }
+   },
+   "lastPlayed": "2026-11-18T19:05:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 2,
    "wins": 2,
    "losses": 0,
    "last5": [
@@ -3853,7 +7097,6 @@
     "COMBOKILL": 3,
     "HEADSHOT": 2
    },
-   "lastPlayed": "2026-11-18T19:19:00Z",
    "weapons": {
     "lg": {
      "acc": 26.8,
@@ -3880,22 +7123,79 @@
      "kills": 1
     }
    },
-   "favMode": "ca"
-  },
-  {
-   "id": 66,
-   "name": "ultrail",
+   "id": 65,
+   "name": "✠=Hakai=✠",
    "country": "cl",
    "clan": null,
-   "elo": 2109,
+   "elo": 1392,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2109,
-     "games": 1087
+     "ca": 1392,
+     "games": 1227
     },
     "bot": null
    },
+   "modes": {
+    "ca": {
+     "matches": 2,
+     "wins": 2,
+     "losses": 0,
+     "last5": [
+      "W",
+      "W"
+     ],
+     "dmgPerRound": 257,
+     "kills": 19,
+     "deaths": 26,
+     "rounds": 35,
+     "dmg": 8996,
+     "dmgTaken": 9691,
+     "acc": 28.3,
+     "medals": {
+      "EXCELLENT": 1,
+      "IMPRESSIVE": 7,
+      "MIDAIR": 1,
+      "PERFECT": 1,
+      "REVENGE": 3,
+      "COMBOKILL": 3,
+      "HEADSHOT": 2
+     },
+     "weapons": {
+      "lg": {
+       "acc": 26.8,
+       "kills": 3
+      },
+      "rg": {
+       "acc": 38.2,
+       "kills": 7
+      },
+      "rl": {
+       "acc": 38.5,
+       "kills": 7
+      },
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "pg": {
+       "acc": 20.8,
+       "kills": 1
+      },
+      "sg": {
+       "acc": 7.5,
+       "kills": 1
+      }
+     },
+     "elo": 1392,
+     "qcGames": 1227
+    }
+   },
+   "lastPlayed": "2026-11-18T19:19:00Z",
+   "favMode": "ca"
+  },
+  {
+   "matches": 1,
    "wins": 0,
    "losses": 1,
    "last5": [
@@ -3909,7 +7209,6 @@
    "dmgTaken": 444,
    "acc": 41.0,
    "medals": {},
-   "lastPlayed": "2026-11-17T00:49:00Z",
    "weapons": {
     "lg": {
      "acc": 40.0,
@@ -3924,6 +7223,54 @@
      "kills": 0
     }
    },
+   "id": 66,
+   "name": "ultrail",
+   "country": "cl",
+   "clan": null,
+   "elo": 2109,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2109,
+     "games": 1087
+    },
+    "bot": null
+   },
+   "modes": {
+    "ca": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 1,
+     "last5": [
+      "L"
+     ],
+     "dmgPerRound": 27,
+     "kills": 2,
+     "deaths": 1,
+     "rounds": 19,
+     "dmg": 520,
+     "dmgTaken": 444,
+     "acc": 41.0,
+     "medals": {},
+     "weapons": {
+      "lg": {
+       "acc": 40.0,
+       "kills": 1
+      },
+      "rg": {
+       "acc": 25.0,
+       "kills": 1
+      },
+      "rl": {
+       "acc": 100.0,
+       "kills": 0
+      }
+     },
+     "elo": 2109,
+     "qcGames": 1087
+    }
+   },
+   "lastPlayed": "2026-11-17T00:49:00Z",
    "favMode": "ca"
   }
  ],
