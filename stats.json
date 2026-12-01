@@ -1,19 +1,6445 @@
 {
-  "updated": "2026-12-01T20:00:00Z",
-  "sample": false,
-  "server": {
-    "name": "Delta9 // THC Multi-Mod",
-    "address": "181.43.46.49:27962",
-    "modes": ["ca", "ffa", "tdm", "ctf"],
-    "online": null,
-    "map": null,
-    "players": null,
-    "maxPlayers": 16,
-    "steamUrl": "steam://connect/181.43.46.49:27962"
+ "updated": "2026-12-01T18:52:15Z",
+ "sample": false,
+ "server": {
+  "name": "Delta9 // THC Multi-Mod",
+  "address": "181.43.46.49:27962",
+  "modes": [
+   "ca",
+   "ffa",
+   "tdm",
+   "ctf"
+  ],
+  "online": null,
+  "map": null,
+  "players": null,
+  "maxPlayers": 16,
+  "steamUrl": "steam://connect/181.43.46.49:27962"
+ },
+ "season": {
+  "name": "Temporada 1",
+  "minRounds": 50
+ },
+ "weaponNames": {
+  "lg": "Lightning Gun",
+  "rg": "Railgun",
+  "rl": "Rocket Launcher",
+  "sg": "Shotgun",
+  "gl": "Grenade Launcher",
+  "pg": "Plasma Gun",
+  "mg": "Machine Gun"
+ },
+ "players": [
+  {
+   "id": 1,
+   "name": "++El Pastor++",
+   "country": "ar",
+   "clan": null,
+   "elo": 1574,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1574,
+     "games": 1283
+    },
+    "qlstats": {
+     "ca": 806,
+     "games": 7993
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 0,
+   "kills": 0,
+   "deaths": 0,
+   "rounds": -999,
+   "lastPlayed": "2026-11-18T23:42:00Z",
+   "weapons": {},
+   "favMode": "ca"
   },
-  "season": { "name": "Temporada 1 · en preparación", "minRounds": 50 },
-  "weaponNames": { "lg": "Lightning Gun", "rg": "Railgun", "rl": "Rocket Launcher", "sg": "Shotgun", "gl": "Grenade Launcher", "pg": "Plasma Gun", "mg": "Machine Gun" },
-  "players": [],
-  "matches": [],
-  "members": []
+  {
+   "id": 2,
+   "name": "unK!",
+   "country": "cl",
+   "clan": null,
+   "elo": 1590,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1590,
+     "games": 720
+    },
+    "qlstats": {
+     "ca": 844,
+     "games": 6985
+    },
+    "bot": null
+   },
+   "wins": 3,
+   "losses": 4,
+   "last5": [
+    "L",
+    "L",
+    "L",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 204,
+   "kills": 54,
+   "deaths": 72,
+   "rounds": 110,
+   "lastPlayed": "2026-11-30T00:32:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 11.4,
+     "kills": 4
+    },
+    "lg": {
+     "acc": 28.2,
+     "kills": 7
+    },
+    "rg": {
+     "acc": 38.7,
+     "kills": 11
+    },
+    "rl": {
+     "acc": 27.7,
+     "kills": 15
+    },
+    "sg": {
+     "acc": 29.8,
+     "kills": 9
+    },
+    "pg": {
+     "acc": 0.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 3,
+   "name": "L G N D",
+   "country": "cl",
+   "clan": "^7wsR^3.^5-",
+   "elo": 1862,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1862,
+     "games": 636
+    },
+    "qlstats": {
+     "ca": 1208,
+     "games": 5539
+    },
+    "bot": null
+   },
+   "wins": 7,
+   "losses": 2,
+   "last5": [
+    "W",
+    "L",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 277,
+   "kills": 81,
+   "deaths": 80,
+   "rounds": 147,
+   "lastPlayed": "2026-11-18T23:33:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 15.5,
+     "kills": 2
+    },
+    "lg": {
+     "acc": 42.9,
+     "kills": 23
+    },
+    "pg": {
+     "acc": 22.1,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 45.8,
+     "kills": 37
+    },
+    "rl": {
+     "acc": 35.3,
+     "kills": 11
+    },
+    "sg": {
+     "acc": 16.9,
+     "kills": 6
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 4,
+   "name": "^7_mara^1d^7ona_",
+   "country": "ar",
+   "clan": "^5SkF ^1乂",
+   "elo": 1620,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1620,
+     "games": 1481
+    },
+    "qlstats": {
+     "ca": 873,
+     "games": 11868
+    },
+    "bot": null
+   },
+   "wins": 2,
+   "losses": 0,
+   "last5": [
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 299,
+   "kills": 20,
+   "deaths": 19,
+   "rounds": 32,
+   "lastPlayed": "2026-11-25T02:06:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 34.4,
+     "kills": 7
+    },
+    "rg": {
+     "acc": 48.2,
+     "kills": 10
+    },
+    "rl": {
+     "acc": 38.5,
+     "kills": 3
+    },
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "sg": {
+     "acc": 5.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 5,
+   "name": "abslt",
+   "country": "cl",
+   "clan": "^5gs^7",
+   "elo": 1904,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1904,
+     "games": 940
+    },
+    "qlstats": {
+     "ca": 1055,
+     "games": 5688
+    },
+    "bot": null
+   },
+   "wins": 2,
+   "losses": 0,
+   "last5": [
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 335,
+   "kills": 15,
+   "deaths": 9,
+   "rounds": 23,
+   "lastPlayed": "2026-12-01T01:53:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 44.3,
+     "kills": 2
+    },
+    "pg": {
+     "acc": 36.8,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 53.3,
+     "kills": 7
+    },
+    "rl": {
+     "acc": 61.1,
+     "kills": 6
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 6,
+   "name": "Abuelita de EPM",
+   "country": "cl",
+   "clan": "^1w4r |",
+   "elo": 1818,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1818,
+     "games": 1291
+    },
+    "qlstats": {
+     "ca": 1119,
+     "games": 5935
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 193,
+   "kills": 2,
+   "deaths": 12,
+   "rounds": 12,
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 33.6,
+     "kills": 1
+    },
+    "rg": {
+     "acc": 60.0,
+     "kills": 1
+    },
+    "rl": {
+     "acc": 41.1,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 7,
+   "name": "adolf",
+   "country": "cl",
+   "clan": null,
+   "elo": 1691,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1691,
+     "games": 152
+    },
+    "qlstats": {
+     "ca": 867,
+     "games": 1040
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 0,
+   "kills": 0,
+   "deaths": 1,
+   "rounds": 15,
+   "lastPlayed": "2026-11-16T16:58:00Z",
+   "weapons": {},
+   "favMode": "ca"
+  },
+  {
+   "id": 8,
+   "name": "agr3sor",
+   "country": "cl",
+   "clan": null,
+   "elo": 1848,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1848,
+     "games": 74
+    },
+    "qlstats": {
+     "ca": 740,
+     "games": 2589
+    },
+    "bot": null
+   },
+   "wins": 3,
+   "losses": 0,
+   "last5": [
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 274,
+   "kills": 31,
+   "deaths": 21,
+   "rounds": 39,
+   "lastPlayed": "2026-12-01T03:02:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 6.3,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 37.2,
+     "kills": 4
+    },
+    "rg": {
+     "acc": 35.6,
+     "kills": 10
+    },
+    "rl": {
+     "acc": 31.7,
+     "kills": 17
+    },
+    "pg": {
+     "acc": 0.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 9,
+   "name": "Al4x",
+   "country": "cl",
+   "clan": null,
+   "elo": 1454,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1454,
+     "games": 135
+    },
+    "qlstats": {
+     "ca": 423,
+     "games": 939
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 2,
+   "last5": [
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 86,
+   "kills": 5,
+   "deaths": 13,
+   "rounds": 31,
+   "lastPlayed": "2026-11-18T19:19:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 9.1,
+     "kills": 0
+    },
+    "pg": {
+     "acc": 5.5,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 33.3,
+     "kills": 1
+    },
+    "rl": {
+     "acc": 22.6,
+     "kills": 4
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 10,
+   "name": "Ar3Z",
+   "country": "cl",
+   "clan": "^5SkF ^1乂",
+   "elo": 1689,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1689,
+     "games": 535
+    },
+    "qlstats": {
+     "ca": 961,
+     "games": 1930
+    },
+    "bot": null
+   },
+   "wins": 7,
+   "losses": 2,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 260,
+   "kills": 103,
+   "deaths": 97,
+   "rounds": 146,
+   "lastPlayed": "2026-11-25T02:22:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 30.9,
+     "kills": 36
+    },
+    "rg": {
+     "acc": 39.7,
+     "kills": 24
+    },
+    "rl": {
+     "acc": 43.8,
+     "kills": 37
+    },
+    "gl": {
+     "acc": 13.6,
+     "kills": 0
+    },
+    "sg": {
+     "acc": 14.2,
+     "kills": 5
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 11,
+   "name": "Atreyu",
+   "country": "cl",
+   "clan": null,
+   "elo": 1792,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1792,
+     "games": 183
+    },
+    "qlstats": {
+     "ca": 874,
+     "games": 48
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 50,
+   "kills": 2,
+   "deaths": 2,
+   "rounds": 17,
+   "lastPlayed": "2026-11-09T23:55:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 28.4,
+     "kills": 1
+    },
+    "pg": {
+     "acc": 12.0,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 100.0,
+     "kills": 1
+    },
+    "rl": {
+     "acc": 100.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 12,
+   "name": "Arm +",
+   "country": "cl",
+   "clan": "^6vzx.",
+   "elo": 1430,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1430,
+     "games": 2157
+    },
+    "qlstats": {
+     "ca": 1306,
+     "games": 6819
+    },
+    "bot": null
+   },
+   "wins": 4,
+   "losses": 6,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 271,
+   "kills": 84,
+   "deaths": 105,
+   "rounds": 159,
+   "lastPlayed": "2026-11-20T21:01:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 44.9,
+     "kills": 41
+    },
+    "rg": {
+     "acc": 43.1,
+     "kills": 29
+    },
+    "rl": {
+     "acc": 48.5,
+     "kills": 10
+    },
+    "sg": {
+     "acc": 12.3,
+     "kills": 3
+    },
+    "pg": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "gl": {
+     "acc": 16.7,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 13,
+   "name": "BIZHOPT",
+   "country": "cl",
+   "clan": "^2idm",
+   "elo": 1981,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1981,
+     "games": 1198
+    },
+    "qlstats": {
+     "ca": 1348,
+     "games": 2144
+    },
+    "bot": null
+   },
+   "wins": 4,
+   "losses": 1,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 269,
+   "kills": 59,
+   "deaths": 36,
+   "rounds": 80,
+   "lastPlayed": "2026-11-18T19:19:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 23.1,
+     "kills": 4
+    },
+    "lg": {
+     "acc": 41.0,
+     "kills": 9
+    },
+    "pg": {
+     "acc": 15.7,
+     "kills": 1
+    },
+    "rg": {
+     "acc": 55.7,
+     "kills": 29
+    },
+    "rl": {
+     "acc": 40.2,
+     "kills": 12
+    },
+    "sg": {
+     "acc": 42.5,
+     "kills": 3
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 14,
+   "name": "noghost",
+   "country": "ar",
+   "clan": "^5gs^7",
+   "elo": 1753,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1753,
+     "games": 1373
+    },
+    "qlstats": {
+     "ca": 1204,
+     "games": 15111
+    },
+    "bot": null
+   },
+   "wins": 3,
+   "losses": 1,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 331,
+   "kills": 44,
+   "deaths": 44,
+   "rounds": 65,
+   "lastPlayed": "2026-11-18T19:56:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 43.4,
+     "kills": 11
+    },
+    "rg": {
+     "acc": 61.8,
+     "kills": 25
+    },
+    "rl": {
+     "acc": 45.5,
+     "kills": 6
+    },
+    "gl": {
+     "acc": 6.2,
+     "kills": 0
+    },
+    "sg": {
+     "acc": 26.7,
+     "kills": 2
+    },
+    "pg": {
+     "acc": 0.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 15,
+   "name": "Cldr.",
+   "country": "ar",
+   "clan": "^5gs^7",
+   "elo": 2464,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2464,
+     "games": 1579
+    },
+    "qlstats": {
+     "ca": 1421,
+     "games": 12686
+    },
+    "bot": null
+   },
+   "wins": 1,
+   "losses": 0,
+   "last5": [
+    "W"
+   ],
+   "dmgPerRound": 265,
+   "kills": 11,
+   "deaths": 4,
+   "rounds": 12,
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 39.7,
+     "kills": 5
+    },
+    "rg": {
+     "acc": 62.1,
+     "kills": 5
+    },
+    "rl": {
+     "acc": 18.2,
+     "kills": 1
+    },
+    "sg": {
+     "acc": 0.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 16,
+   "name": "dromee",
+   "country": "cl",
+   "clan": "^7wsR^3.^5-",
+   "elo": 2333,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2333,
+     "games": 2557
+    },
+    "qlstats": {
+     "ca": 1396,
+     "games": 129
+    },
+    "bot": null
+   },
+   "wins": 2,
+   "losses": 2,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 249,
+   "kills": 37,
+   "deaths": 24,
+   "rounds": 55,
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 40.6,
+     "kills": 9
+    },
+    "rg": {
+     "acc": 50.4,
+     "kills": 20
+    },
+    "rl": {
+     "acc": 49.0,
+     "kills": 6
+    },
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "pg": {
+     "acc": 10.3,
+     "kills": 1
+    },
+    "sg": {
+     "acc": 35.0,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 17,
+   "name": "foresssst",
+   "country": "cl",
+   "clan": "^2idm",
+   "elo": 2224,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2224,
+     "games": 1604
+    },
+    "qlstats": {
+     "ca": 1308,
+     "games": 6777
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 0,
+   "last5": [],
+   "dmgPerRound": null,
+   "kills": 0,
+   "deaths": 0,
+   "rounds": 0,
+   "lastPlayed": "2026-11-17T20:09:00Z",
+   "weapons": {},
+   "favMode": null
+  },
+  {
+   "id": 18,
+   "name": "forxak",
+   "country": "cl",
+   "clan": "^7wsR^3.^5-",
+   "elo": 2504,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2504,
+     "games": 985
+    },
+    "qlstats": {
+     "ca": 1418,
+     "games": 1673
+    },
+    "bot": null
+   },
+   "wins": 4,
+   "losses": 3,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 318,
+   "kills": 86,
+   "deaths": 53,
+   "rounds": 114,
+   "lastPlayed": "2026-11-17T18:25:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 50.0,
+     "kills": 29
+    },
+    "rg": {
+     "acc": 43.9,
+     "kills": 36
+    },
+    "rl": {
+     "acc": 57.7,
+     "kills": 15
+    },
+    "sg": {
+     "acc": 56.2,
+     "kills": 5
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 19,
+   "name": "G̷u̷i̷C̷o",
+   "country": "cl",
+   "clan": null,
+   "elo": 1737,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1737,
+     "games": 681
+    },
+    "qlstats": {
+     "ca": 886,
+     "games": 14769
+    },
+    "bot": null
+   },
+   "wins": 6,
+   "losses": 4,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 257,
+   "kills": 96,
+   "deaths": 72,
+   "rounds": 142,
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 39.7,
+     "kills": 28
+    },
+    "rg": {
+     "acc": 48.6,
+     "kills": 36
+    },
+    "rl": {
+     "acc": 41.7,
+     "kills": 30
+    },
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "pg": {
+     "acc": 18.2,
+     "kills": 0
+    },
+    "sg": {
+     "acc": 23.3,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 20,
+   "name": "^1Hito^7kiri",
+   "country": "cl",
+   "clan": "^2『^0Δ9^2』",
+   "elo": 1509,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1509,
+     "games": 1246
+    },
+    "qlstats": {
+     "ca": 660,
+     "games": 442
+    },
+    "bot": null
+   },
+   "wins": 2,
+   "losses": 12,
+   "last5": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": -59,
+   "kills": 91,
+   "deaths": 125,
+   "rounds": -795,
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 35.2,
+     "kills": 25
+    },
+    "pg": {
+     "acc": 14.7,
+     "kills": 3
+    },
+    "rg": {
+     "acc": 30.5,
+     "kills": 32
+    },
+    "rl": {
+     "acc": 36.0,
+     "kills": 25
+    },
+    "gl": {
+     "acc": 4.0,
+     "kills": 0
+    },
+    "sg": {
+     "acc": 15.5,
+     "kills": 4
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 21,
+   "name": "HUNTER7777",
+   "country": "br",
+   "clan": null,
+   "elo": 1470,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1470,
+     "games": 1
+    },
+    "qlstats": {
+     "ca": 900,
+     "games": 0
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 2,
+   "kills": 0,
+   "deaths": 1,
+   "rounds": 18,
+   "lastPlayed": "2026-11-17T01:00:00Z",
+   "weapons": {
+    "pg": {
+     "acc": 3.8,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 22,
+   "name": "Jackdan",
+   "country": "ar",
+   "clan": "^1INF ^7†",
+   "elo": 1805,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1805,
+     "games": 374
+    },
+    "qlstats": {
+     "ca": 1058,
+     "games": 4838
+    },
+    "bot": null
+   },
+   "wins": 3,
+   "losses": 3,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 269,
+   "kills": 62,
+   "deaths": 65,
+   "rounds": 93,
+   "lastPlayed": "2026-11-18T19:05:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 8.6,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 40.1,
+     "kills": 18
+    },
+    "rg": {
+     "acc": 48.8,
+     "kills": 24
+    },
+    "rl": {
+     "acc": 31.6,
+     "kills": 10
+    },
+    "pg": {
+     "acc": 16.8,
+     "kills": 1
+    },
+    "sg": {
+     "acc": 9.2,
+     "kills": 2
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 23,
+   "name": "JohnWilliams",
+   "country": "cl",
+   "clan": null,
+   "elo": 1500,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1500,
+     "games": 2
+    },
+    "qlstats": {
+     "ca": 535,
+     "games": 97
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 132,
+   "kills": 2,
+   "deaths": 10,
+   "rounds": 13,
+   "lastPlayed": "2026-11-24T00:59:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 21.6,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 26.7,
+     "kills": 0
+    },
+    "rl": {
+     "acc": 25.0,
+     "kills": 0
+    },
+    "sg": {
+     "acc": 12.5,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 24,
+   "name": "JL",
+   "country": "cl",
+   "clan": null,
+   "elo": 1739,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1739,
+     "games": 486
+    },
+    "qlstats": {
+     "ca": 877,
+     "games": 4608
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 2,
+   "last5": [
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 151,
+   "kills": 8,
+   "deaths": 17,
+   "rounds": 28,
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 10.5,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 33.1,
+     "kills": 2
+    },
+    "rg": {
+     "acc": 40.9,
+     "kills": 2
+    },
+    "rl": {
+     "acc": 31.3,
+     "kills": 4
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 25,
+   "name": "Kainen",
+   "country": "cl",
+   "clan": "^7「Ɍ^0ʂ^7」",
+   "elo": 1895,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1895,
+     "games": 2189
+    },
+    "qlstats": {
+     "ca": 1277,
+     "games": 20068
+    },
+    "bot": null
+   },
+   "wins": 1,
+   "losses": 2,
+   "last5": [
+    "W",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 308,
+   "kills": 23,
+   "deaths": 31,
+   "rounds": 38,
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 39.8,
+     "kills": 7
+    },
+    "rg": {
+     "acc": 48.1,
+     "kills": 14
+    },
+    "rl": {
+     "acc": 27.6,
+     "kills": 2
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 26,
+   "name": "KAKAROTTO",
+   "country": "cl",
+   "clan": "^2『^0Δ9^2』",
+   "elo": 1805,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1805,
+     "games": 2033
+    },
+    "qlstats": {
+     "ca": 1094,
+     "games": 16103
+    },
+    "bot": null
+   },
+   "wins": 12,
+   "losses": 20,
+   "last5": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": -247,
+   "kills": 303,
+   "deaths": 315,
+   "rounds": -527,
+   "lastPlayed": "2026-12-01T03:02:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 35.5,
+     "kills": 166
+    },
+    "rg": {
+     "acc": 38.5,
+     "kills": 83
+    },
+    "rl": {
+     "acc": 43.3,
+     "kills": 45
+    },
+    "sg": {
+     "acc": 22.2,
+     "kills": 8
+    },
+    "gl": {
+     "acc": 17.4,
+     "kills": 1
+    },
+    "pg": {
+     "acc": 0.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 27,
+   "name": "kikedread",
+   "country": "cl",
+   "clan": "^2『^0Δ9^2』",
+   "elo": 1610,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1610,
+     "games": 316
+    },
+    "qlstats": {
+     "ca": 586,
+     "games": 1041
+    },
+    "bot": null
+   },
+   "wins": 13,
+   "losses": 36,
+   "last5": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": -59,
+   "kills": 279,
+   "deaths": 422,
+   "rounds": -2344,
+   "lastPlayed": "2026-12-01T03:02:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 7.3,
+     "kills": 9
+    },
+    "lg": {
+     "acc": 34.0,
+     "kills": 110
+    },
+    "rg": {
+     "acc": 37.4,
+     "kills": 66
+    },
+    "rl": {
+     "acc": 43.1,
+     "kills": 74
+    },
+    "sg": {
+     "acc": 18.4,
+     "kills": 2
+    },
+    "mg": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "pg": {
+     "acc": 19.3,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 28,
+   "name": "kim jong el 1",
+   "country": "cl",
+   "clan": "^7rT^1!",
+   "elo": 2185,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2185,
+     "games": 1001
+    },
+    "qlstats": {
+     "ca": 1440,
+     "games": 5211
+    },
+    "bot": null
+   },
+   "wins": 2,
+   "losses": 2,
+   "last5": [
+    "L",
+    "L",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 163,
+   "kills": 27,
+   "deaths": 13,
+   "rounds": 59,
+   "lastPlayed": "2026-11-18T18:51:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 41.7,
+     "kills": 14
+    },
+    "rg": {
+     "acc": 53.7,
+     "kills": 12
+    },
+    "rl": {
+     "acc": 71.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 29,
+   "name": "Krozev",
+   "country": "ar",
+   "clan": "^5gs^7",
+   "elo": 2343,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2343,
+     "games": 237
+    },
+    "qlstats": {
+     "ca": 1416,
+     "games": 5048
+    },
+    "bot": null
+   },
+   "wins": 4,
+   "losses": 1,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 400,
+   "kills": 78,
+   "deaths": 35,
+   "rounds": 63,
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 46.2,
+     "kills": 30
+    },
+    "rg": {
+     "acc": 60.3,
+     "kills": 35
+    },
+    "rl": {
+     "acc": 44.7,
+     "kills": 12
+    },
+    "gl": {
+     "acc": 22.2,
+     "kills": 0
+    },
+    "sg": {
+     "acc": 80.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 30,
+   "name": "Krudo",
+   "country": "cl",
+   "clan": null,
+   "elo": 1648,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1648,
+     "games": 4112
+    },
+    "qlstats": {
+     "ca": 733,
+     "games": 9935
+    },
+    "bot": null
+   },
+   "wins": 1,
+   "losses": 1,
+   "last5": [
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 217,
+   "kills": 7,
+   "deaths": 23,
+   "rounds": 25,
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 16.0,
+     "kills": 1
+    },
+    "lg": {
+     "acc": 30.7,
+     "kills": 2
+    },
+    "rg": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "rl": {
+     "acc": 45.8,
+     "kills": 4
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 31,
+   "name": "LASD9",
+   "country": "ar",
+   "clan": null,
+   "elo": 1434,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1434,
+     "games": 3
+    },
+    "qlstats": {
+     "ca": 900,
+     "games": 0
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 2,
+   "last5": [
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 87,
+   "kills": 8,
+   "deaths": 14,
+   "rounds": 32,
+   "lastPlayed": "2026-12-01T02:31:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 30.8,
+     "kills": 1
+    },
+    "lg": {
+     "acc": 19.8,
+     "kills": 4
+    },
+    "mg": {
+     "acc": 22.4,
+     "kills": 0
+    },
+    "pg": {
+     "acc": 6.8,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 35.7,
+     "kills": 0
+    },
+    "rl": {
+     "acc": 41.2,
+     "kills": 3
+    },
+    "sg": {
+     "acc": 36.7,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 32,
+   "name": "Lucifer",
+   "country": "cl",
+   "clan": null,
+   "elo": 1833,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1833,
+     "games": 1523
+    },
+    "qlstats": {
+     "ca": 1058,
+     "games": 8285
+    },
+    "bot": {
+     "elo": 830.380126506045,
+     "rango": 0,
+     "partidas": 2,
+     "ganadas": 1
+    }
+   },
+   "wins": 9,
+   "losses": 10,
+   "last5": [
+    "W",
+    "W",
+    "L",
+    "L",
+    "W"
+   ],
+   "dmgPerRound": 284,
+   "kills": 222,
+   "deaths": 151,
+   "rounds": 300,
+   "lastPlayed": "2026-12-01T14:59:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 5.6,
+     "kills": 1
+    },
+    "lg": {
+     "acc": 38.3,
+     "kills": 59
+    },
+    "rg": {
+     "acc": 55.7,
+     "kills": 101
+    },
+    "rl": {
+     "acc": 44.2,
+     "kills": 48
+    },
+    "sg": {
+     "acc": 19.2,
+     "kills": 11
+    },
+    "pg": {
+     "acc": 7.2,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 33,
+   "name": "Palta tomateシ",
+   "country": "cl",
+   "clan": "^6gR",
+   "elo": 2012,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2012,
+     "games": 535
+    },
+    "qlstats": {
+     "ca": 1173,
+     "games": 4613
+    },
+    "bot": null
+   },
+   "wins": 1,
+   "losses": 1,
+   "last5": [
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 325,
+   "kills": 25,
+   "deaths": 20,
+   "rounds": 37,
+   "lastPlayed": "2026-11-17T01:00:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 37.6,
+     "kills": 8
+    },
+    "rg": {
+     "acc": 50.5,
+     "kills": 11
+    },
+    "rl": {
+     "acc": 48.3,
+     "kills": 4
+    },
+    "sg": {
+     "acc": 30.0,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 34,
+   "name": "mcpu",
+   "country": null,
+   "clan": null,
+   "elo": null,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": null,
+     "games": null
+    },
+    "qlstats": {
+     "ca": 700,
+     "games": 13
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 10,
+   "kills": 0,
+   "deaths": 1,
+   "rounds": 10,
+   "lastPlayed": "2026-11-10T00:21:00Z",
+   "weapons": {
+    "rg": {
+     "acc": 50.0,
+     "kills": 0
+    },
+    "rl": {
+     "acc": 33.3,
+     "kills": 0
+    },
+    "sg": {
+     "acc": 0.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 35,
+   "name": "MikeDaniels",
+   "country": "cl",
+   "clan": "^2『^0Δ9^2』",
+   "elo": 1418,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1418,
+     "games": 1069
+    },
+    "qlstats": {
+     "ca": 510,
+     "games": 2597
+    },
+    "bot": null
+   },
+   "wins": 35,
+   "losses": 27,
+   "last5": [
+    "L",
+    "L",
+    "L",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": -69,
+   "kills": 442,
+   "deaths": 559,
+   "rounds": -3095,
+   "lastPlayed": "2026-12-01T03:02:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 9.7,
+     "kills": 10
+    },
+    "lg": {
+     "acc": 32.2,
+     "kills": 93
+    },
+    "pg": {
+     "acc": 17.1,
+     "kills": 6
+    },
+    "rg": {
+     "acc": 35.5,
+     "kills": 145
+    },
+    "rl": {
+     "acc": 41.9,
+     "kills": 132
+    },
+    "sg": {
+     "acc": 18.5,
+     "kills": 48
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 36,
+   "name": "monohaki",
+   "country": "cl",
+   "clan": null,
+   "elo": 1801,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1801,
+     "games": 1076
+    },
+    "qlstats": {
+     "ca": 1036,
+     "games": 10417
+    },
+    "bot": null
+   },
+   "wins": 4,
+   "losses": 9,
+   "last5": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 286,
+   "kills": 135,
+   "deaths": 140,
+   "rounds": 206,
+   "lastPlayed": "2026-11-20T21:01:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 14.9,
+     "kills": 6
+    },
+    "lg": {
+     "acc": 38.4,
+     "kills": 31
+    },
+    "rg": {
+     "acc": 47.5,
+     "kills": 61
+    },
+    "rl": {
+     "acc": 40.5,
+     "kills": 29
+    },
+    "pg": {
+     "acc": 9.1,
+     "kills": 0
+    },
+    "sg": {
+     "acc": 17.9,
+     "kills": 7
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 37,
+   "name": "Mr33",
+   "country": "cl",
+   "clan": "^7rT^1!",
+   "elo": 1882,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1882,
+     "games": 578
+    },
+    "qlstats": {
+     "ca": 947,
+     "games": 1654
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 0,
+   "kills": 0,
+   "deaths": 1,
+   "rounds": 14,
+   "lastPlayed": "2026-11-13T20:52:00Z",
+   "weapons": {},
+   "favMode": "ca"
+  },
+  {
+   "id": 38,
+   "name": "Myto",
+   "country": "ar",
+   "clan": "^6vzx.",
+   "elo": 2629,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2629,
+     "games": 1623
+    },
+    "qlstats": {
+     "ca": 1350,
+     "games": 12988
+    },
+    "bot": null
+   },
+   "wins": 11,
+   "losses": 6,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 328,
+   "kills": 228,
+   "deaths": 164,
+   "rounds": 274,
+   "lastPlayed": "2026-11-20T21:38:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 7.1,
+     "kills": 2
+    },
+    "lg": {
+     "acc": 42.0,
+     "kills": 72
+    },
+    "pg": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 48.4,
+     "kills": 125
+    },
+    "rl": {
+     "acc": 41.5,
+     "kills": 26
+    },
+    "sg": {
+     "acc": 30.0,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 39,
+   "name": "N1okz",
+   "country": "us",
+   "clan": null,
+   "elo": 1654,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1654,
+     "games": 334
+    },
+    "qlstats": {
+     "ca": 631,
+     "games": 4398
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 218,
+   "kills": 7,
+   "deaths": 8,
+   "rounds": 12,
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 16.7,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 32.7,
+     "kills": 1
+    },
+    "rg": {
+     "acc": 41.7,
+     "kills": 2
+    },
+    "rl": {
+     "acc": 25.0,
+     "kills": 4
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 40,
+   "name": "naked",
+   "country": "cl",
+   "clan": "^7rT^1!",
+   "elo": 1747,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1747,
+     "games": 988
+    },
+    "qlstats": {
+     "ca": 901,
+     "games": 1371
+    },
+    "bot": null
+   },
+   "wins": 4,
+   "losses": 3,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 215,
+   "kills": 60,
+   "deaths": 43,
+   "rounds": 99,
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 34.2,
+     "kills": 11
+    },
+    "rg": {
+     "acc": 47.2,
+     "kills": 34
+    },
+    "rl": {
+     "acc": 48.5,
+     "kills": 13
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 41,
+   "name": "paltafari",
+   "country": "cl",
+   "clan": null,
+   "elo": 1444,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1444,
+     "games": 328
+    },
+    "qlstats": {
+     "ca": 483,
+     "games": 1795
+    },
+    "bot": null
+   },
+   "wins": 1,
+   "losses": 0,
+   "last5": [
+    "W"
+   ],
+   "dmgPerRound": 267,
+   "kills": 10,
+   "deaths": 6,
+   "rounds": 16,
+   "lastPlayed": "2026-11-19T04:10:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 3.8,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 32.5,
+     "kills": 1
+    },
+    "pg": {
+     "acc": 4.2,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 44.4,
+     "kills": 4
+    },
+    "rl": {
+     "acc": 54.0,
+     "kills": 4
+    },
+    "sg": {
+     "acc": 10.0,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 42,
+   "name": "Parkarasyte",
+   "country": "ar",
+   "clan": "^1INF ^7†",
+   "elo": 2224,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2224,
+     "games": 1521
+    },
+    "qlstats": {
+     "ca": 1417,
+     "games": 4102
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 2,
+   "last5": [
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 241,
+   "kills": 17,
+   "deaths": 16,
+   "rounds": 33,
+   "lastPlayed": "2026-11-25T00:27:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 5.3,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 46.6,
+     "kills": 6
+    },
+    "rg": {
+     "acc": 55.7,
+     "kills": 8
+    },
+    "rl": {
+     "acc": 29.7,
+     "kills": 1
+    },
+    "sg": {
+     "acc": 57.8,
+     "kills": 1
+    },
+    "pg": {
+     "acc": 25.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 43,
+   "name": "Polluelo",
+   "country": "cl",
+   "clan": null,
+   "elo": null,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": null,
+     "games": null
+    },
+    "qlstats": {
+     "ca": 629,
+     "games": 31
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 229,
+   "kills": 3,
+   "deaths": 10,
+   "rounds": 13,
+   "lastPlayed": "2026-11-30T00:48:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 26.0,
+     "kills": 1
+    },
+    "rg": {
+     "acc": 34.1,
+     "kills": 1
+    },
+    "rl": {
+     "acc": 28.3,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 44,
+   "name": "r0n1n",
+   "country": "ar",
+   "clan": null,
+   "elo": 1849,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1849,
+     "games": 784
+    },
+    "qlstats": {
+     "ca": 1080,
+     "games": 16304
+    },
+    "bot": null
+   },
+   "wins": 1,
+   "losses": 0,
+   "last5": [
+    "W"
+   ],
+   "dmgPerRound": 278,
+   "kills": 8,
+   "deaths": 7,
+   "rounds": 12,
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 7.4,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 24.5,
+     "kills": 2
+    },
+    "pg": {
+     "acc": 15.0,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 55.3,
+     "kills": 3
+    },
+    "rl": {
+     "acc": 30.6,
+     "kills": 2
+    },
+    "sg": {
+     "acc": 10.0,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 45,
+   "name": "Re1Ko",
+   "country": "ar",
+   "clan": "^5gs^7",
+   "elo": 1889,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1889,
+     "games": 1153
+    },
+    "qlstats": {
+     "ca": 1315,
+     "games": 7409
+    },
+    "bot": null
+   },
+   "wins": 7,
+   "losses": 3,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 319,
+   "kills": 124,
+   "deaths": 77,
+   "rounds": 139,
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 13.8,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 39.4,
+     "kills": 45
+    },
+    "rg": {
+     "acc": 50.7,
+     "kills": 54
+    },
+    "rl": {
+     "acc": 40.2,
+     "kills": 22
+    },
+    "sg": {
+     "acc": 26.7,
+     "kills": 3
+    },
+    "pg": {
+     "acc": 10.2,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 46,
+   "name": "^3Rodri.",
+   "country": "cl",
+   "clan": "^1w4r |",
+   "elo": 2153,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2153,
+     "games": 1121
+    },
+    "qlstats": {
+     "ca": 1210,
+     "games": 12013
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 2,
+   "last5": [
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 124,
+   "kills": 9,
+   "deaths": 11,
+   "rounds": 32,
+   "lastPlayed": "2026-11-18T19:56:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 6.2,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 28.6,
+     "kills": 1
+    },
+    "rg": {
+     "acc": 38.8,
+     "kills": 4
+    },
+    "rl": {
+     "acc": 19.0,
+     "kills": 4
+    },
+    "sg": {
+     "acc": 10.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 47,
+   "name": "RoTaiKo",
+   "country": "ar",
+   "clan": "^1INF ^7†",
+   "elo": 1921,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1921,
+     "games": 95
+    },
+    "qlstats": {
+     "ca": 1256,
+     "games": 4892
+    },
+    "bot": null
+   },
+   "wins": 1,
+   "losses": 4,
+   "last5": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 236,
+   "kills": 42,
+   "deaths": 50,
+   "rounds": 81,
+   "lastPlayed": "2026-11-18T20:13:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 34.5,
+     "kills": 8
+    },
+    "rg": {
+     "acc": 50.2,
+     "kills": 31
+    },
+    "rl": {
+     "acc": 35.1,
+     "kills": 3
+    },
+    "gl": {
+     "acc": 7.1,
+     "kills": 0
+    },
+    "sg": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "pg": {
+     "acc": 0.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 48,
+   "name": "ser",
+   "country": "cl",
+   "clan": null,
+   "elo": 1588,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1588,
+     "games": 2379
+    },
+    "qlstats": {
+     "ca": 967,
+     "games": 14008
+    },
+    "bot": null
+   },
+   "wins": 3,
+   "losses": 11,
+   "last5": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": -51,
+   "kills": 76,
+   "deaths": 139,
+   "rounds": -809,
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 9.9,
+     "kills": 3
+    },
+    "lg": {
+     "acc": 33.5,
+     "kills": 25
+    },
+    "rg": {
+     "acc": 37.6,
+     "kills": 21
+    },
+    "rl": {
+     "acc": 34.2,
+     "kills": 17
+    },
+    "sg": {
+     "acc": 30.7,
+     "kills": 8
+    },
+    "pg": {
+     "acc": 17.9,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 49,
+   "name": "talvezmato",
+   "country": "cl",
+   "clan": "^6vzx.",
+   "elo": 2199,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2199,
+     "games": 2302
+    },
+    "qlstats": {
+     "ca": 1519,
+     "games": 8782
+    },
+    "bot": null
+   },
+   "wins": 17,
+   "losses": 1,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": -102,
+   "kills": 225,
+   "deaths": 73,
+   "rounds": -760,
+   "lastPlayed": "2026-11-23T20:59:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 7.2,
+     "kills": 4
+    },
+    "lg": {
+     "acc": 44.2,
+     "kills": 72
+    },
+    "rg": {
+     "acc": 56.2,
+     "kills": 78
+    },
+    "rl": {
+     "acc": 57.7,
+     "kills": 40
+    },
+    "sg": {
+     "acc": 28.4,
+     "kills": 21
+    },
+    "pg": {
+     "acc": 28.6,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 50,
+   "name": "Sheep1",
+   "country": "cl",
+   "clan": null,
+   "elo": 1479,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1479,
+     "games": 1
+    },
+    "qlstats": {
+     "ca": 686,
+     "games": 7
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 3,
+   "last5": [
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 183,
+   "kills": 6,
+   "deaths": 29,
+   "rounds": 38,
+   "lastPlayed": "2026-11-18T01:31:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 20.4,
+     "kills": 3
+    },
+    "rg": {
+     "acc": 36.7,
+     "kills": 2
+    },
+    "rl": {
+     "acc": 38.6,
+     "kills": 1
+    },
+    "pg": {
+     "acc": 17.5,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 51,
+   "name": "AVR4Q",
+   "country": "cl",
+   "clan": null,
+   "elo": 1818,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1818,
+     "games": 939
+    },
+    "qlstats": {
+     "ca": 1017,
+     "games": 7083
+    },
+    "bot": null
+   },
+   "wins": 4,
+   "losses": 0,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 330,
+   "kills": 53,
+   "deaths": 29,
+   "rounds": 61,
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 33.6,
+     "kills": 17
+    },
+    "rg": {
+     "acc": 46.2,
+     "kills": 26
+    },
+    "rl": {
+     "acc": 40.7,
+     "kills": 8
+    },
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "sg": {
+     "acc": 12.5,
+     "kills": 2
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 52,
+   "name": "s1mato",
+   "country": "cl",
+   "clan": "^6vzx.",
+   "elo": 2447,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2447,
+     "games": 702
+    },
+    "qlstats": {
+     "ca": 1550,
+     "games": 4113
+    },
+    "bot": null
+   },
+   "wins": 1,
+   "losses": 1,
+   "last5": [
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 437,
+   "kills": 26,
+   "deaths": 14,
+   "rounds": 25,
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 20.0,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 53.8,
+     "kills": 4
+    },
+    "rg": {
+     "acc": 58.8,
+     "kills": 16
+    },
+    "rl": {
+     "acc": 56.2,
+     "kills": 6
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 53,
+   "name": "ArTiLLeRo!",
+   "country": "cl",
+   "clan": null,
+   "elo": 1364,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1364,
+     "games": 234
+    },
+    "qlstats": {
+     "ca": 697,
+     "games": 1127
+    },
+    "bot": null
+   },
+   "wins": 1,
+   "losses": 0,
+   "last5": [
+    "W"
+   ],
+   "dmgPerRound": 216,
+   "kills": 5,
+   "deaths": 11,
+   "rounds": 14,
+   "lastPlayed": "2026-11-18T20:13:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 25.0,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 21.1,
+     "kills": 2
+    },
+    "pg": {
+     "acc": 9.3,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 37.5,
+     "kills": 3
+    },
+    "rl": {
+     "acc": 28.6,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 54,
+   "name": "stk.",
+   "country": "cl",
+   "clan": "^6vzx.",
+   "elo": 1738,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1738,
+     "games": 1306
+    },
+    "qlstats": {
+     "ca": 1226,
+     "games": 4555
+    },
+    "bot": null
+   },
+   "wins": 4,
+   "losses": 1,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 225,
+   "kills": 42,
+   "deaths": 37,
+   "rounds": 80,
+   "lastPlayed": "2026-11-20T20:40:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 14.8,
+     "kills": 2
+    },
+    "lg": {
+     "acc": 53.7,
+     "kills": 6
+    },
+    "pg": {
+     "acc": 18.1,
+     "kills": 1
+    },
+    "rg": {
+     "acc": 54.1,
+     "kills": 15
+    },
+    "rl": {
+     "acc": 52.4,
+     "kills": 15
+    },
+    "sg": {
+     "acc": 18.8,
+     "kills": 2
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 55,
+   "name": "t-800",
+   "country": "cl",
+   "clan": "^2<^6x^2))<",
+   "elo": 2448,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2448,
+     "games": 1494
+    },
+    "qlstats": {
+     "ca": 1227,
+     "games": 8405
+    },
+    "bot": null
+   },
+   "wins": 2,
+   "losses": 3,
+   "last5": [
+    "W",
+    "L",
+    "W",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 331,
+   "kills": 71,
+   "deaths": 46,
+   "rounds": 74,
+   "lastPlayed": "2026-11-30T22:21:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 6.5,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 37.8,
+     "kills": 40
+    },
+    "rg": {
+     "acc": 47.6,
+     "kills": 16
+    },
+    "rl": {
+     "acc": 36.4,
+     "kills": 10
+    },
+    "sg": {
+     "acc": 29.4,
+     "kills": 2
+    },
+    "pg": {
+     "acc": 3.5,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 56,
+   "name": "Telito",
+   "country": "cl",
+   "clan": null,
+   "elo": 1500,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1500,
+     "games": 8
+    },
+    "qlstats": {
+     "ca": 708,
+     "games": 62
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 0,
+   "last5": [],
+   "dmgPerRound": null,
+   "kills": 0,
+   "deaths": 0,
+   "rounds": 0,
+   "lastPlayed": "2026-11-25T03:00:00Z",
+   "weapons": {},
+   "favMode": null
+  },
+  {
+   "id": 57,
+   "name": "ᵘᶻⁱ",
+   "country": "cl",
+   "clan": "^7rT^1!",
+   "elo": 1519,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1519,
+     "games": 2272
+    },
+    "qlstats": {
+     "ca": 713,
+     "games": 1519
+    },
+    "bot": null
+   },
+   "wins": 2,
+   "losses": 0,
+   "last5": [
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 207,
+   "kills": 16,
+   "deaths": 14,
+   "rounds": 25,
+   "lastPlayed": "2026-12-01T03:02:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 7.0,
+     "kills": 1
+    },
+    "lg": {
+     "acc": 28.5,
+     "kills": 8
+    },
+    "rg": {
+     "acc": 38.8,
+     "kills": 4
+    },
+    "rl": {
+     "acc": 23.1,
+     "kills": 3
+    },
+    "sg": {
+     "acc": 27.5,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 58,
+   "name": "Varkov",
+   "country": "cl",
+   "clan": null,
+   "elo": 1536,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1536,
+     "games": 1789
+    },
+    "qlstats": {
+     "ca": 673,
+     "games": 3504
+    },
+    "bot": null
+   },
+   "wins": 3,
+   "losses": 1,
+   "last5": [
+    "W",
+    "W",
+    "L",
+    "W"
+   ],
+   "dmgPerRound": 209,
+   "kills": 34,
+   "deaths": 16,
+   "rounds": 62,
+   "lastPlayed": "2026-11-30T00:21:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 16.7,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 35.9,
+     "kills": 6
+    },
+    "rg": {
+     "acc": 35.3,
+     "kills": 11
+    },
+    "rl": {
+     "acc": 31.8,
+     "kills": 14
+    },
+    "sg": {
+     "acc": 8.1,
+     "kills": 2
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 59,
+   "name": "Y n s t",
+   "country": "cl",
+   "clan": "^7rT^1!",
+   "elo": 1807,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1807,
+     "games": 1334
+    },
+    "qlstats": {
+     "ca": 1154,
+     "games": 8258
+    },
+    "bot": null
+   },
+   "wins": 2,
+   "losses": 0,
+   "last5": [
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 305,
+   "kills": 25,
+   "deaths": 10,
+   "rounds": 27,
+   "lastPlayed": "2026-11-13T20:52:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 42.3,
+     "kills": 15
+    },
+    "rg": {
+     "acc": 58.1,
+     "kills": 7
+    },
+    "rl": {
+     "acc": 46.5,
+     "kills": 3
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 60,
+   "name": "yisus",
+   "country": "cl",
+   "clan": "^2『^0Δ9^2』",
+   "elo": 1549,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1549,
+     "games": 810
+    },
+    "qlstats": {
+     "ca": 748,
+     "games": 109
+    },
+    "bot": null
+   },
+   "wins": 6,
+   "losses": 33,
+   "last5": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": -280,
+   "kills": 254,
+   "deaths": 400,
+   "rounds": -443,
+   "lastPlayed": "2026-12-01T14:29:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 11.4,
+     "kills": 3
+    },
+    "lg": {
+     "acc": 34.2,
+     "kills": 64
+    },
+    "rg": {
+     "acc": 40.5,
+     "kills": 104
+    },
+    "rl": {
+     "acc": 48.7,
+     "kills": 64
+    },
+    "sg": {
+     "acc": 22.3,
+     "kills": 15
+    },
+    "mg": {
+     "acc": 32.3,
+     "kills": 1
+    },
+    "pg": {
+     "acc": 21.8,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 61,
+   "name": "z4kr--",
+   "country": "cl",
+   "clan": null,
+   "elo": 1900,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1900,
+     "games": 43
+    },
+    "qlstats": {
+     "ca": 900,
+     "games": 0
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 96,
+   "kills": 3,
+   "deaths": 6,
+   "rounds": 16,
+   "lastPlayed": "2026-11-13T21:01:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 66.7,
+     "kills": 1
+    },
+    "lg": {
+     "acc": 37.4,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 42.9,
+     "kills": 1
+    },
+    "rl": {
+     "acc": 40.0,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 62,
+   "name": "zthink",
+   "country": "cl",
+   "clan": "^5SkF ^1乂",
+   "elo": 1534,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1534,
+     "games": 1137
+    },
+    "qlstats": {
+     "ca": 908,
+     "games": 401
+    },
+    "bot": null
+   },
+   "wins": 4,
+   "losses": 0,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 274,
+   "kills": 46,
+   "deaths": 42,
+   "rounds": 67,
+   "lastPlayed": "2026-11-25T02:22:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 28.0,
+     "kills": 4
+    },
+    "lg": {
+     "acc": 32.7,
+     "kills": 10
+    },
+    "rg": {
+     "acc": 43.0,
+     "kills": 13
+    },
+    "rl": {
+     "acc": 40.1,
+     "kills": 16
+    },
+    "sg": {
+     "acc": 8.3,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 63,
+   "name": "FiL0ﾒ",
+   "country": "cl",
+   "clan": "^1«^7M^1g^7L^1»",
+   "elo": 1648,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1648,
+     "games": 1634
+    },
+    "qlstats": {
+     "ca": 932,
+     "games": 18803
+    },
+    "bot": null
+   },
+   "wins": 3,
+   "losses": 3,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 287,
+   "kills": 57,
+   "deaths": 62,
+   "rounds": 86,
+   "lastPlayed": "2026-12-01T03:15:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 11.8,
+     "kills": 3
+    },
+    "rg": {
+     "acc": 68.6,
+     "kills": 47
+    },
+    "rl": {
+     "acc": 15.0,
+     "kills": 4
+    },
+    "sg": {
+     "acc": 33.5,
+     "kills": 2
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 64,
+   "name": "ابراهيم Ruda",
+   "country": "cl",
+   "clan": null,
+   "elo": 1736,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1736,
+     "games": 1254
+    },
+    "qlstats": {
+     "ca": 597,
+     "games": 9415
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 143,
+   "kills": 1,
+   "deaths": 13,
+   "rounds": 15,
+   "lastPlayed": "2026-11-18T19:05:00Z",
+   "weapons": {
+    "gl": {
+     "acc": 7.7,
+     "kills": 0
+    },
+    "lg": {
+     "acc": 29.3,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 16.7,
+     "kills": 0
+    },
+    "rl": {
+     "acc": 33.7,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 65,
+   "name": "✠=Hakai=✠",
+   "country": "cl",
+   "clan": null,
+   "elo": 1392,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1392,
+     "games": 1227
+    },
+    "qlstats": {
+     "ca": 764,
+     "games": 2576
+    },
+    "bot": null
+   },
+   "wins": 2,
+   "losses": 0,
+   "last5": [
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 257,
+   "kills": 19,
+   "deaths": 26,
+   "rounds": 35,
+   "lastPlayed": "2026-11-18T19:19:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 26.8,
+     "kills": 3
+    },
+    "rg": {
+     "acc": 38.2,
+     "kills": 7
+    },
+    "rl": {
+     "acc": 38.5,
+     "kills": 7
+    },
+    "gl": {
+     "acc": 0.0,
+     "kills": 0
+    },
+    "pg": {
+     "acc": 20.8,
+     "kills": 1
+    },
+    "sg": {
+     "acc": 7.5,
+     "kills": 1
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 66,
+   "name": "ultrail",
+   "country": "cl",
+   "clan": null,
+   "elo": 2109,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 2109,
+     "games": 1087
+    },
+    "qlstats": {
+     "ca": 1245,
+     "games": 932
+    },
+    "bot": null
+   },
+   "wins": 0,
+   "losses": 1,
+   "last5": [
+    "L"
+   ],
+   "dmgPerRound": 27,
+   "kills": 2,
+   "deaths": 1,
+   "rounds": 19,
+   "lastPlayed": "2026-11-17T00:49:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 40.0,
+     "kills": 1
+    },
+    "rg": {
+     "acc": 25.0,
+     "kills": 1
+    },
+    "rl": {
+     "acc": 100.0,
+     "kills": 0
+    }
+   },
+   "favMode": "ca"
+  }
+ ],
+ "matches": [
+  {
+   "id": 1092,
+   "date": "2026-12-01T14:29:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 282,
+   "scoreRed": 3,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "yisus",
+     "kills": 3,
+     "deaths": 10,
+     "dmg": 2584
+    }
+   ],
+   "blue": [
+    {
+     "name": "Lucifer",
+     "kills": 10,
+     "deaths": 3,
+     "dmg": 3637
+    }
+   ],
+   "mvp": "Lucifer"
+  },
+  {
+   "id": 1091,
+   "date": "2026-12-01T03:15:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "deadandgone",
+   "duration": 428,
+   "scoreRed": 10,
+   "scoreBlue": 3,
+   "red": [
+    {
+     "name": "Re1Ko",
+     "kills": 19,
+     "deaths": 7,
+     "dmg": 4826
+    },
+    {
+     "name": "AVR4Q",
+     "kills": 13,
+     "deaths": 4,
+     "dmg": 4360
+    },
+    {
+     "name": "Kainen",
+     "kills": 7,
+     "deaths": 8,
+     "dmg": 3897
+    },
+    {
+     "name": "ser",
+     "kills": 4,
+     "deaths": 9,
+     "dmg": 2699
+    }
+   ],
+   "blue": [
+    {
+     "name": "Krozev",
+     "kills": 11,
+     "deaths": 11,
+     "dmg": 4734
+    },
+    {
+     "name": "FiL0ﾒ",
+     "kills": 6,
+     "deaths": 11,
+     "dmg": 3629
+    },
+    {
+     "name": "G̷u̷i̷C̷o",
+     "kills": 4,
+     "deaths": 11,
+     "dmg": 3051
+    },
+    {
+     "name": "yisus",
+     "kills": 7,
+     "deaths": 10,
+     "dmg": 2465
+    }
+   ],
+   "mvp": "Re1Ko"
+  },
+  {
+   "id": 1090,
+   "date": "2026-12-01T03:02:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "overkill",
+   "duration": 612,
+   "scoreRed": 10,
+   "scoreBlue": 3,
+   "red": [
+    {
+     "name": "Krozev",
+     "kills": 21,
+     "deaths": 6,
+     "dmg": 7034
+    },
+    {
+     "name": "FiL0ﾒ",
+     "kills": 10,
+     "deaths": 7,
+     "dmg": 4098
+    },
+    {
+     "name": "agr3sor",
+     "kills": 10,
+     "deaths": 7,
+     "dmg": 3525
+    },
+    {
+     "name": "G̷u̷i̷C̷o",
+     "kills": 10,
+     "deaths": 8,
+     "dmg": 3476
+    },
+    {
+     "name": "Re1Ko",
+     "kills": 8,
+     "deaths": 6,
+     "dmg": 3114
+    },
+    {
+     "name": "ᵘᶻⁱ",
+     "kills": 10,
+     "deaths": 5,
+     "dmg": 2823
+    }
+   ],
+   "blue": [
+    {
+     "name": "Kainen",
+     "kills": 8,
+     "deaths": 11,
+     "dmg": 3325
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 7,
+     "deaths": 11,
+     "dmg": 3232
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 4,
+     "deaths": 14,
+     "dmg": 3192
+    },
+    {
+     "name": "ser",
+     "kills": 5,
+     "deaths": 11,
+     "dmg": 3024
+    },
+    {
+     "name": "kikedread",
+     "kills": 10,
+     "deaths": 12,
+     "dmg": 3014
+    },
+    {
+     "name": "yisus",
+     "kills": 4,
+     "deaths": 11,
+     "dmg": 2897
+    }
+   ],
+   "mvp": "Krozev"
+  },
+  {
+   "id": 1089,
+   "date": "2026-12-01T02:46:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "campgrounds",
+   "duration": 731,
+   "scoreRed": 10,
+   "scoreBlue": 2,
+   "red": [
+    {
+     "name": "Krozev",
+     "kills": 23,
+     "deaths": 6,
+     "dmg": 5809
+    },
+    {
+     "name": "Re1Ko",
+     "kills": 12,
+     "deaths": 7,
+     "dmg": 4706
+    },
+    {
+     "name": "G̷u̷i̷C̷o",
+     "kills": 11,
+     "deaths": 6,
+     "dmg": 3994
+    },
+    {
+     "name": "FiL0ﾒ",
+     "kills": 7,
+     "deaths": 10,
+     "dmg": 3492
+    },
+    {
+     "name": "agr3sor",
+     "kills": 10,
+     "deaths": 7,
+     "dmg": 2900
+    },
+    {
+     "name": "ᵘᶻⁱ",
+     "kills": 6,
+     "deaths": 9,
+     "dmg": 2342
+    }
+   ],
+   "blue": [
+    {
+     "name": "Kainen",
+     "kills": 8,
+     "deaths": 12,
+     "dmg": 4498
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 11,
+     "deaths": 11,
+     "dmg": 3820
+    },
+    {
+     "name": "yisus",
+     "kills": 3,
+     "deaths": 11,
+     "dmg": 3232
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 8,
+     "deaths": 12,
+     "dmg": 3172
+    },
+    {
+     "name": "kikedread",
+     "kills": 12,
+     "deaths": 12,
+     "dmg": 2970
+    },
+    {
+     "name": "ser",
+     "kills": 3,
+     "deaths": 11,
+     "dmg": 2359
+    }
+   ],
+   "mvp": "Krozev"
+  },
+  {
+   "id": 1088,
+   "date": "2026-12-01T02:31:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "ra3mort1b",
+   "duration": 419,
+   "scoreRed": 10,
+   "scoreBlue": 4,
+   "red": [
+    {
+     "name": "Re1Ko",
+     "kills": 12,
+     "deaths": 6,
+     "dmg": 4973
+    },
+    {
+     "name": "Krozev",
+     "kills": 13,
+     "deaths": 7,
+     "dmg": 4256
+    },
+    {
+     "name": "agr3sor",
+     "kills": 11,
+     "deaths": 7,
+     "dmg": 4254
+    },
+    {
+     "name": "G̷u̷i̷C̷o",
+     "kills": 12,
+     "deaths": 7,
+     "dmg": 3931
+    },
+    {
+     "name": "LASD9",
+     "kills": 0,
+     "deaths": 1,
+     "dmg": 117
+    }
+   ],
+   "blue": [
+    {
+     "name": "KAKAROTTO",
+     "kills": 8,
+     "deaths": 11,
+     "dmg": 4042
+    },
+    {
+     "name": "yisus",
+     "kills": 8,
+     "deaths": 11,
+     "dmg": 3999
+    },
+    {
+     "name": "kikedread",
+     "kills": 5,
+     "deaths": 13,
+     "dmg": 3431
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 3,
+     "deaths": 11,
+     "dmg": 1841
+    },
+    {
+     "name": "ser",
+     "kills": 2,
+     "deaths": 3,
+     "dmg": 988
+    }
+   ],
+   "mvp": "Re1Ko"
+  },
+  {
+   "id": 1087,
+   "date": "2026-12-01T02:19:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "ra3magic4b",
+   "duration": 535,
+   "scoreRed": 10,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "G̷u̷i̷C̷o",
+     "kills": 20,
+     "deaths": 8,
+     "dmg": 6782
+    },
+    {
+     "name": "yisus",
+     "kills": 13,
+     "deaths": 10,
+     "dmg": 4926
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 3,
+     "deaths": 12,
+     "dmg": 2925
+    },
+    {
+     "name": "kikedread",
+     "kills": 2,
+     "deaths": 3,
+     "dmg": 612
+    }
+   ],
+   "blue": [
+    {
+     "name": "Re1Ko",
+     "kills": 13,
+     "deaths": 11,
+     "dmg": 6565
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 12,
+     "deaths": 14,
+     "dmg": 5181
+    },
+    {
+     "name": "LASD9",
+     "kills": 8,
+     "deaths": 13,
+     "dmg": 2653
+    }
+   ],
+   "mvp": "G̷u̷i̷C̷o"
+  },
+  {
+   "id": 1086,
+   "date": "2026-12-01T02:10:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 463,
+   "scoreRed": 6,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "yisus",
+     "kills": 11,
+     "deaths": 11,
+     "dmg": 4335
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 7,
+     "deaths": 13,
+     "dmg": 3709
+    },
+    {
+     "name": "kikedread",
+     "kills": 5,
+     "deaths": 9,
+     "dmg": 2850
+    }
+   ],
+   "blue": [
+    {
+     "name": "G̷u̷i̷C̷o",
+     "kills": 12,
+     "deaths": 7,
+     "dmg": 5000
+    },
+    {
+     "name": "Re1Ko",
+     "kills": 15,
+     "deaths": 9,
+     "dmg": 4945
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 4,
+     "deaths": 8,
+     "dmg": 2803
+    }
+   ],
+   "mvp": "G̷u̷i̷C̷o"
+  },
+  {
+   "id": 1085,
+   "date": "2026-12-01T01:59:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "ra3mort1a",
+   "duration": 405,
+   "scoreRed": 2,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "MikeDaniels",
+     "kills": 2,
+     "deaths": 12,
+     "dmg": 2746
+    },
+    {
+     "name": "yisus",
+     "kills": 5,
+     "deaths": 10,
+     "dmg": 2356
+    }
+   ],
+   "blue": [
+    {
+     "name": "Re1Ko",
+     "kills": 9,
+     "deaths": 4,
+     "dmg": 3861
+    },
+    {
+     "name": "G̷u̷i̷C̷o",
+     "kills": 13,
+     "deaths": 3,
+     "dmg": 3764
+    }
+   ],
+   "mvp": "Re1Ko"
+  },
+  {
+   "id": 1084,
+   "date": "2026-12-01T01:53:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "deadandgone",
+   "duration": 292,
+   "scoreRed": 1,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "kikedread",
+     "kills": 3,
+     "deaths": 10,
+     "dmg": 2789
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 6,
+     "deaths": 10,
+     "dmg": 2773
+    },
+    {
+     "name": "yisus",
+     "kills": 3,
+     "deaths": 10,
+     "dmg": 2251
+    }
+   ],
+   "blue": [
+    {
+     "name": "Re1Ko",
+     "kills": 13,
+     "deaths": 3,
+     "dmg": 3456
+    },
+    {
+     "name": "abslt",
+     "kills": 7,
+     "deaths": 4,
+     "dmg": 3450
+    },
+    {
+     "name": "Krozev",
+     "kills": 10,
+     "deaths": 5,
+     "dmg": 3373
+    }
+   ],
+   "mvp": "Re1Ko"
+  },
+  {
+   "id": 1083,
+   "date": "2026-12-01T01:28:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "deadandgone",
+   "duration": 327,
+   "scoreRed": 2,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "kikedread",
+     "kills": 6,
+     "deaths": 10,
+     "dmg": 2746
+    },
+    {
+     "name": "yisus",
+     "kills": 1,
+     "deaths": 11,
+     "dmg": 2482
+    }
+   ],
+   "blue": [
+    {
+     "name": "abslt",
+     "kills": 8,
+     "deaths": 5,
+     "dmg": 4252
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 13,
+     "deaths": 2,
+     "dmg": 3162
+    }
+   ],
+   "mvp": "abslt"
+  },
+  {
+   "id": 1082,
+   "date": "2026-11-30T22:21:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "overkill",
+   "duration": 480,
+   "scoreRed": 10,
+   "scoreBlue": 2,
+   "red": [
+    {
+     "name": "s1mato",
+     "kills": 16,
+     "deaths": 4,
+     "dmg": 6166
+    },
+    {
+     "name": "t-800",
+     "kills": 15,
+     "deaths": 5,
+     "dmg": 3846
+    },
+    {
+     "name": "r0n1n",
+     "kills": 8,
+     "deaths": 7,
+     "dmg": 3336
+    },
+    {
+     "name": "Cldr.",
+     "kills": 11,
+     "deaths": 4,
+     "dmg": 3175
+    },
+    {
+     "name": "^1Hito^7kiri",
+     "kills": 8,
+     "deaths": 4,
+     "dmg": 2707
+    },
+    {
+     "name": "Krudo",
+     "kills": 4,
+     "deaths": 10,
+     "dmg": 2640
+    }
+   ],
+   "blue": [
+    {
+     "name": "naked",
+     "kills": 10,
+     "deaths": 11,
+     "dmg": 3943
+    },
+    {
+     "name": "dromee",
+     "kills": 8,
+     "deaths": 10,
+     "dmg": 3823
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 2,
+     "deaths": 11,
+     "dmg": 3019
+    },
+    {
+     "name": "N1okz",
+     "kills": 7,
+     "deaths": 8,
+     "dmg": 2622
+    },
+    {
+     "name": "Abuelita de EPM",
+     "kills": 2,
+     "deaths": 12,
+     "dmg": 2317
+    },
+    {
+     "name": "JL",
+     "kills": 3,
+     "deaths": 11,
+     "dmg": 2315
+    }
+   ],
+   "mvp": "s1mato"
+  },
+  {
+   "id": 1081,
+   "date": "2026-11-30T22:10:00Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "campgrounds",
+   "duration": 421,
+   "scoreRed": 3,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "s1mato",
+     "kills": 10,
+     "deaths": 10,
+     "dmg": 4763
+    },
+    {
+     "name": "Krudo",
+     "kills": 3,
+     "deaths": 13,
+     "dmg": 2783
+    },
+    {
+     "name": "^1Hito^7kiri",
+     "kills": 4,
+     "deaths": 12,
+     "dmg": 2297
+    }
+   ],
+   "blue": [
+    {
+     "name": "dromee",
+     "kills": 11,
+     "deaths": 5,
+     "dmg": 4691
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 12,
+     "deaths": 7,
+     "dmg": 3812
+    },
+    {
+     "name": "naked",
+     "kills": 12,
+     "deaths": 5,
+     "dmg": 3613
+    }
+   ],
+   "mvp": "s1mato"
+  },
+  {
+   "id": 1080,
+   "date": "2026-11-29T02:37:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 468,
+   "scoreRed": 10,
+   "scoreBlue": 3,
+   "red": [
+    {
+     "name": "kikedread",
+     "kills": 10,
+     "deaths": 3,
+     "dmg": 3792
+    }
+   ],
+   "blue": [
+    {
+     "name": "Polluelo",
+     "kills": 3,
+     "deaths": 10,
+     "dmg": 2983
+    }
+   ],
+   "mvp": "kikedread"
+  },
+  {
+   "id": 1079,
+   "date": "2026-11-25T02:38:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "deadandgone",
+   "duration": 590,
+   "scoreRed": 10,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "MikeDaniels",
+     "kills": 14,
+     "deaths": 9,
+     "dmg": 5574
+    },
+    {
+     "name": "kikedread",
+     "kills": 7,
+     "deaths": 11,
+     "dmg": 4659
+    }
+   ],
+   "blue": [
+    {
+     "name": "yisus",
+     "kills": 14,
+     "deaths": 11,
+     "dmg": 5018
+    },
+    {
+     "name": "^1Hito^7kiri",
+     "kills": 6,
+     "deaths": 10,
+     "dmg": 4910
+    }
+   ],
+   "mvp": "MikeDaniels"
+  },
+  {
+   "id": 1078,
+   "date": "2026-11-25T02:22:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "hiddenfortress",
+   "duration": 498,
+   "scoreRed": 10,
+   "scoreBlue": 6,
+   "red": [
+    {
+     "name": "AVR4Q",
+     "kills": 7,
+     "deaths": 8,
+     "dmg": 5363
+    },
+    {
+     "name": "Ar3Z",
+     "kills": 15,
+     "deaths": 9,
+     "dmg": 4490
+    },
+    {
+     "name": "zthink",
+     "kills": 12,
+     "deaths": 8,
+     "dmg": 4030
+    }
+   ],
+   "blue": [
+    {
+     "name": "KAKAROTTO",
+     "kills": 10,
+     "deaths": 12,
+     "dmg": 4521
+    },
+    {
+     "name": "yisus",
+     "kills": 7,
+     "deaths": 11,
+     "dmg": 4352
+    },
+    {
+     "name": "^1Hito^7kiri",
+     "kills": 8,
+     "deaths": 11,
+     "dmg": 4313
+    }
+   ],
+   "mvp": "AVR4Q"
+  },
+  {
+   "id": 1077,
+   "date": "2026-11-25T02:06:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "campgrounds",
+   "duration": 677,
+   "scoreRed": 10,
+   "scoreBlue": 7,
+   "red": [
+    {
+     "name": "AVR4Q",
+     "kills": 18,
+     "deaths": 10,
+     "dmg": 5292
+    },
+    {
+     "name": "Ar3Z",
+     "kills": 12,
+     "deaths": 12,
+     "dmg": 5233
+    },
+    {
+     "name": "^7_mara^1d^7ona_",
+     "kills": 11,
+     "deaths": 10,
+     "dmg": 5140
+    },
+    {
+     "name": "zthink",
+     "kills": 11,
+     "deaths": 10,
+     "dmg": 4339
+    }
+   ],
+   "blue": [
+    {
+     "name": "MikeDaniels",
+     "kills": 12,
+     "deaths": 12,
+     "dmg": 5021
+    },
+    {
+     "name": "yisus",
+     "kills": 13,
+     "deaths": 13,
+     "dmg": 4849
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 7,
+     "deaths": 13,
+     "dmg": 4591
+    },
+    {
+     "name": "kikedread",
+     "kills": 7,
+     "deaths": 12,
+     "dmg": 2710
+    },
+    {
+     "name": "^1Hito^7kiri",
+     "kills": 3,
+     "deaths": 3,
+     "dmg": 1151
+    }
+   ],
+   "mvp": "AVR4Q"
+  },
+  {
+   "id": 1076,
+   "date": "2026-11-25T01:47:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "overkill",
+   "duration": 601,
+   "scoreRed": 10,
+   "scoreBlue": 5,
+   "red": [
+    {
+     "name": "AVR4Q",
+     "kills": 15,
+     "deaths": 7,
+     "dmg": 5098
+    },
+    {
+     "name": "zthink",
+     "kills": 10,
+     "deaths": 11,
+     "dmg": 4524
+    },
+    {
+     "name": "^7_mara^1d^7ona_",
+     "kills": 9,
+     "deaths": 9,
+     "dmg": 4436
+    },
+    {
+     "name": "Ar3Z",
+     "kills": 14,
+     "deaths": 9,
+     "dmg": 4270
+    }
+   ],
+   "blue": [
+    {
+     "name": "MikeDaniels",
+     "kills": 9,
+     "deaths": 10,
+     "dmg": 4186
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 9,
+     "deaths": 13,
+     "dmg": 4054
+    },
+    {
+     "name": "^1Hito^7kiri",
+     "kills": 12,
+     "deaths": 12,
+     "dmg": 3944
+    },
+    {
+     "name": "yisus",
+     "kills": 5,
+     "deaths": 14,
+     "dmg": 3883
+    }
+   ],
+   "mvp": "AVR4Q"
+  },
+  {
+   "id": 1075,
+   "date": "2026-11-23T21:47:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "tetrahydrocannabinol",
+   "duration": 240,
+   "scoreRed": -999,
+   "scoreBlue": 1,
+   "red": [
+    {
+     "name": "^1Hito^7kiri",
+     "kills": 2,
+     "deaths": 0,
+     "dmg": 600
+    }
+   ],
+   "blue": [
+    {
+     "name": "MikeDaniels",
+     "kills": 0,
+     "deaths": 2,
+     "dmg": 0
+    }
+   ],
+   "mvp": "^1Hito^7kiri"
+  },
+  {
+   "id": 1074,
+   "date": "2026-11-23T21:35:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "ra3map13b",
+   "duration": 455,
+   "scoreRed": 10,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "^1Hito^7kiri",
+     "kills": 10,
+     "deaths": 8,
+     "dmg": 4902
+    }
+   ],
+   "blue": [
+    {
+     "name": "MikeDaniels",
+     "kills": 8,
+     "deaths": 10,
+     "dmg": 4207
+    }
+   ],
+   "mvp": "^1Hito^7kiri"
+  },
+  {
+   "id": 1073,
+   "date": "2026-11-23T21:09:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 823,
+   "scoreRed": 9,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "^1Hito^7kiri",
+     "kills": 9,
+     "deaths": 9,
+     "dmg": 4914
+    }
+   ],
+   "blue": [
+    {
+     "name": "MikeDaniels",
+     "kills": 9,
+     "deaths": 9,
+     "dmg": 5163
+    }
+   ],
+   "mvp": "MikeDaniels"
+  },
+  {
+   "id": 1072,
+   "date": "2026-11-20T21:01:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "hellsgate",
+   "duration": 408,
+   "scoreRed": 10,
+   "scoreBlue": 9,
+   "red": [
+    {
+     "name": "monohaki",
+     "kills": 10,
+     "deaths": 10,
+     "dmg": 5164
+    }
+   ],
+   "blue": [
+    {
+     "name": "Arm +",
+     "kills": 8,
+     "deaths": 10,
+     "dmg": 5184
+    }
+   ],
+   "mvp": "Arm +"
+  },
+  {
+   "id": 1071,
+   "date": "2026-11-20T20:55:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 286,
+   "scoreRed": 5,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "monohaki",
+     "kills": 5,
+     "deaths": 10,
+     "dmg": 3451
+    }
+   ],
+   "blue": [
+    {
+     "name": "Arm +",
+     "kills": 10,
+     "deaths": 5,
+     "dmg": 4269
+    }
+   ],
+   "mvp": "Arm +"
+  },
+  {
+   "id": 1070,
+   "date": "2026-11-20T20:48:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "eyetoeye",
+   "duration": 239,
+   "scoreRed": 3,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "monohaki",
+     "kills": 3,
+     "deaths": 10,
+     "dmg": 2740
+    }
+   ],
+   "blue": [
+    {
+     "name": "Arm +",
+     "kills": 10,
+     "deaths": 3,
+     "dmg": 3723
+    }
+   ],
+   "mvp": "Arm +"
+  },
+  {
+   "id": 1069,
+   "date": "2026-11-20T20:40:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "electrichead",
+   "duration": 397,
+   "scoreRed": 10,
+   "scoreBlue": 7,
+   "red": [
+    {
+     "name": "Myto",
+     "kills": 15,
+     "deaths": 8,
+     "dmg": 5277
+    },
+    {
+     "name": "stk.",
+     "kills": 10,
+     "deaths": 11,
+     "dmg": 4939
+    }
+   ],
+   "blue": [
+    {
+     "name": "monohaki",
+     "kills": 11,
+     "deaths": 11,
+     "dmg": 4770
+    },
+    {
+     "name": "Arm +",
+     "kills": 8,
+     "deaths": 14,
+     "dmg": 4386
+    }
+   ],
+   "mvp": "Myto"
+  },
+  {
+   "id": 1068,
+   "date": "2026-11-20T20:31:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "hellsgate",
+   "duration": 456,
+   "scoreRed": 10,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "Myto",
+     "kills": 16,
+     "deaths": 8,
+     "dmg": 6023
+    },
+    {
+     "name": "stk.",
+     "kills": 8,
+     "deaths": 12,
+     "dmg": 4395
+    }
+   ],
+   "blue": [
+    {
+     "name": "monohaki",
+     "kills": 10,
+     "deaths": 12,
+     "dmg": 4962
+    },
+    {
+     "name": "Arm +",
+     "kills": 9,
+     "deaths": 13,
+     "dmg": 4688
+    }
+   ],
+   "mvp": "Myto"
+  },
+  {
+   "id": 1067,
+   "date": "2026-11-20T20:20:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "campgrounds",
+   "duration": 581,
+   "scoreRed": 10,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "Myto",
+     "kills": 11,
+     "deaths": 12,
+     "dmg": 5420
+    },
+    {
+     "name": "stk.",
+     "kills": 13,
+     "deaths": 10,
+     "dmg": 5172
+    }
+   ],
+   "blue": [
+    {
+     "name": "monohaki",
+     "kills": 13,
+     "deaths": 12,
+     "dmg": 5290
+    },
+    {
+     "name": "Arm +",
+     "kills": 9,
+     "deaths": 12,
+     "dmg": 4153
+    }
+   ],
+   "mvp": "Myto"
+  },
+  {
+   "id": 1066,
+   "date": "2026-11-20T20:13:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 255,
+   "scoreRed": 10,
+   "scoreBlue": 1,
+   "red": [
+    {
+     "name": "stk.",
+     "kills": 11,
+     "deaths": 3,
+     "dmg": 3533
+    },
+    {
+     "name": "Myto",
+     "kills": 10,
+     "deaths": 2,
+     "dmg": 3497
+    }
+   ],
+   "blue": [
+    {
+     "name": "monohaki",
+     "kills": 2,
+     "deaths": 11,
+     "dmg": 2441
+    },
+    {
+     "name": "Arm +",
+     "kills": 3,
+     "deaths": 10,
+     "dmg": 2255
+    }
+   ],
+   "mvp": "stk."
+  },
+  {
+   "id": 1065,
+   "date": "2026-11-19T04:10:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 468,
+   "scoreRed": 10,
+   "scoreBlue": 6,
+   "red": [
+    {
+     "name": "paltafari",
+     "kills": 10,
+     "deaths": 6,
+     "dmg": 4274
+    }
+   ],
+   "blue": [
+    {
+     "name": "kikedread",
+     "kills": 6,
+     "deaths": 10,
+     "dmg": 4226
+    }
+   ],
+   "mvp": "paltafari"
+  },
+  {
+   "id": 1064,
+   "date": "2026-11-18T23:42:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 22,
+   "scoreRed": 0,
+   "scoreBlue": -999,
+   "red": [
+    {
+     "name": "MikeDaniels",
+     "kills": 0,
+     "deaths": 0,
+     "dmg": 0
+    }
+   ],
+   "blue": [
+    {
+     "name": "++El Pastor++",
+     "kills": 0,
+     "deaths": 0,
+     "dmg": 0
+    }
+   ],
+   "mvp": "++El Pastor++"
+  },
+  {
+   "id": 1063,
+   "date": "2026-11-18T23:33:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 469,
+   "scoreRed": 5,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "MikeDaniels",
+     "kills": 5,
+     "deaths": 10,
+     "dmg": 3987
+    }
+   ],
+   "blue": [
+    {
+     "name": "L G N D",
+     "kills": 10,
+     "deaths": 5,
+     "dmg": 4173
+    }
+   ],
+   "mvp": "L G N D"
+  },
+  {
+   "id": 1062,
+   "date": "2026-11-18T23:20:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 436,
+   "scoreRed": 10,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "MikeDaniels",
+     "kills": 4,
+     "deaths": 8,
+     "dmg": 2484
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 7,
+     "deaths": 2,
+     "dmg": 2024
+    }
+   ],
+   "blue": [
+    {
+     "name": "L G N D",
+     "kills": 5,
+     "deaths": 10,
+     "dmg": 3820
+    }
+   ],
+   "mvp": "L G N D"
+  },
+  {
+   "id": 1061,
+   "date": "2026-11-18T20:13:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "quarantine",
+   "duration": 728,
+   "scoreRed": 10,
+   "scoreBlue": 4,
+   "red": [
+    {
+     "name": "Lucifer",
+     "kills": 16,
+     "deaths": 7,
+     "dmg": 4940
+    },
+    {
+     "name": "dromee",
+     "kills": 16,
+     "deaths": 8,
+     "dmg": 4613
+    },
+    {
+     "name": "RoTaiKo",
+     "kills": 15,
+     "deaths": 7,
+     "dmg": 4559
+    },
+    {
+     "name": "L G N D",
+     "kills": 3,
+     "deaths": 8,
+     "dmg": 3756
+    },
+    {
+     "name": "ArTiLLeRo!",
+     "kills": 5,
+     "deaths": 11,
+     "dmg": 3023
+    },
+    {
+     "name": "unK!",
+     "kills": 5,
+     "deaths": 6,
+     "dmg": 1442
+    }
+   ],
+   "blue": [
+    {
+     "name": "FiL0ﾒ",
+     "kills": 14,
+     "deaths": 10,
+     "dmg": 4803
+    },
+    {
+     "name": "monohaki",
+     "kills": 9,
+     "deaths": 10,
+     "dmg": 4478
+    },
+    {
+     "name": "Myto",
+     "kills": 8,
+     "deaths": 13,
+     "dmg": 4398
+    },
+    {
+     "name": "Re1Ko",
+     "kills": 7,
+     "deaths": 11,
+     "dmg": 3978
+    },
+    {
+     "name": "Arm +",
+     "kills": 8,
+     "deaths": 11,
+     "dmg": 3821
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 0,
+     "deaths": 6,
+     "dmg": 500
+    }
+   ],
+   "mvp": "Lucifer"
+  },
+  {
+   "id": 1060,
+   "date": "2026-11-18T19:56:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "overkill",
+   "duration": 749,
+   "scoreRed": 10,
+   "scoreBlue": 6,
+   "red": [
+    {
+     "name": "monohaki",
+     "kills": 18,
+     "deaths": 10,
+     "dmg": 5790
+    },
+    {
+     "name": "noghost",
+     "kills": 11,
+     "deaths": 13,
+     "dmg": 5394
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 19,
+     "deaths": 12,
+     "dmg": 5129
+    },
+    {
+     "name": "L G N D",
+     "kills": 11,
+     "deaths": 9,
+     "dmg": 4875
+    },
+    {
+     "name": "Arm +",
+     "kills": 7,
+     "deaths": 12,
+     "dmg": 4761
+    },
+    {
+     "name": "Myto",
+     "kills": 12,
+     "deaths": 9,
+     "dmg": 4703
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 10,
+     "deaths": 10,
+     "dmg": 3145
+    }
+   ],
+   "blue": [
+    {
+     "name": "RoTaiKo",
+     "kills": 13,
+     "deaths": 11,
+     "dmg": 5665
+    },
+    {
+     "name": "Lucifer",
+     "kills": 7,
+     "deaths": 13,
+     "dmg": 5049
+    },
+    {
+     "name": "FiL0ﾒ",
+     "kills": 13,
+     "deaths": 13,
+     "dmg": 4662
+    },
+    {
+     "name": "^1Hito^7kiri",
+     "kills": 7,
+     "deaths": 13,
+     "dmg": 4226
+    },
+    {
+     "name": "^3Rodri.",
+     "kills": 9,
+     "deaths": 10,
+     "dmg": 3981
+    },
+    {
+     "name": "Re1Ko",
+     "kills": 16,
+     "deaths": 13,
+     "dmg": 3955
+    },
+    {
+     "name": "unK!",
+     "kills": 5,
+     "deaths": 15,
+     "dmg": 2879
+    },
+    {
+     "name": "dromee",
+     "kills": 2,
+     "deaths": 1,
+     "dmg": 586
+    }
+   ],
+   "mvp": "monohaki"
+  },
+  {
+   "id": 1059,
+   "date": "2026-11-18T19:36:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "campgrounds",
+   "duration": 913,
+   "scoreRed": 10,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "monohaki",
+     "kills": 18,
+     "deaths": 10,
+     "dmg": 6503
+    },
+    {
+     "name": "L G N D",
+     "kills": 19,
+     "deaths": 9,
+     "dmg": 6216
+    },
+    {
+     "name": "Arm +",
+     "kills": 12,
+     "deaths": 15,
+     "dmg": 5829
+    },
+    {
+     "name": "Ar3Z",
+     "kills": 13,
+     "deaths": 13,
+     "dmg": 5120
+    },
+    {
+     "name": "FiL0ﾒ",
+     "kills": 7,
+     "deaths": 11,
+     "dmg": 3960
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 10,
+     "deaths": 13,
+     "dmg": 3461
+    }
+   ],
+   "blue": [
+    {
+     "name": "Lucifer",
+     "kills": 21,
+     "deaths": 13,
+     "dmg": 5811
+    },
+    {
+     "name": "Myto",
+     "kills": 10,
+     "deaths": 13,
+     "dmg": 5700
+    },
+    {
+     "name": "unK!",
+     "kills": 10,
+     "deaths": 13,
+     "dmg": 4712
+    },
+    {
+     "name": "RoTaiKo",
+     "kills": 6,
+     "deaths": 16,
+     "dmg": 4647
+    },
+    {
+     "name": "^1Hito^7kiri",
+     "kills": 13,
+     "deaths": 13,
+     "dmg": 4424
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 11,
+     "deaths": 11,
+     "dmg": 4299
+    }
+   ],
+   "mvp": "monohaki"
+  },
+  {
+   "id": 1058,
+   "date": "2026-11-18T19:19:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "trinity",
+   "duration": 834,
+   "scoreRed": 6,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "t-800",
+     "kills": 11,
+     "deaths": 12,
+     "dmg": 6164
+    },
+    {
+     "name": "monohaki",
+     "kills": 15,
+     "deaths": 11,
+     "dmg": 5002
+    },
+    {
+     "name": "Ar3Z",
+     "kills": 10,
+     "deaths": 13,
+     "dmg": 4414
+    },
+    {
+     "name": "G̷u̷i̷C̷o",
+     "kills": 11,
+     "deaths": 12,
+     "dmg": 4338
+    },
+    {
+     "name": "Al4x",
+     "kills": 5,
+     "deaths": 13,
+     "dmg": 2681
+    }
+   ],
+   "blue": [
+    {
+     "name": "Myto",
+     "kills": 17,
+     "deaths": 11,
+     "dmg": 6546
+    },
+    {
+     "name": "Lucifer",
+     "kills": 18,
+     "deaths": 7,
+     "dmg": 5050
+    },
+    {
+     "name": "unK!",
+     "kills": 12,
+     "deaths": 11,
+     "dmg": 4539
+    },
+    {
+     "name": "✠=Hakai=✠",
+     "kills": 8,
+     "deaths": 12,
+     "dmg": 4025
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 6,
+     "deaths": 11,
+     "dmg": 3656
+    },
+    {
+     "name": "BIZHOPT",
+     "kills": 0,
+     "deaths": 1,
+     "dmg": 178
+    }
+   ],
+   "mvp": "Myto"
+  },
+  {
+   "id": 1057,
+   "date": "2026-11-18T19:05:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "overkill",
+   "duration": 640,
+   "scoreRed": 5,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "Myto",
+     "kills": 20,
+     "deaths": 8,
+     "dmg": 5281
+    },
+    {
+     "name": "Jackdan",
+     "kills": 14,
+     "deaths": 12,
+     "dmg": 5232
+    },
+    {
+     "name": "monohaki",
+     "kills": 8,
+     "deaths": 12,
+     "dmg": 3795
+    },
+    {
+     "name": "Ar3Z",
+     "kills": 4,
+     "deaths": 15,
+     "dmg": 3676
+    },
+    {
+     "name": "G̷u̷i̷C̷o",
+     "kills": 3,
+     "deaths": 9,
+     "dmg": 2209
+    },
+    {
+     "name": "ابراهيم Ruda",
+     "kills": 1,
+     "deaths": 13,
+     "dmg": 2151
+    },
+    {
+     "name": "yisus",
+     "kills": 0,
+     "deaths": 3,
+     "dmg": 15
+    },
+    {
+     "name": "Al4x",
+     "kills": 0,
+     "deaths": 0,
+     "dmg": 0
+    }
+   ],
+   "blue": [
+    {
+     "name": "t-800",
+     "kills": 27,
+     "deaths": 7,
+     "dmg": 6436
+    },
+    {
+     "name": "BIZHOPT",
+     "kills": 10,
+     "deaths": 8,
+     "dmg": 4722
+    },
+    {
+     "name": "unK!",
+     "kills": 6,
+     "deaths": 9,
+     "dmg": 3995
+    },
+    {
+     "name": "Lucifer",
+     "kills": 10,
+     "deaths": 8,
+     "dmg": 3967
+    },
+    {
+     "name": "naked",
+     "kills": 9,
+     "deaths": 10,
+     "dmg": 3331
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 8,
+     "deaths": 10,
+     "dmg": 2660
+    }
+   ],
+   "mvp": "t-800"
+  },
+  {
+   "id": 1056,
+   "date": "2026-11-18T18:51:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "asylum",
+   "duration": 668,
+   "scoreRed": 10,
+   "scoreBlue": 6,
+   "red": [
+    {
+     "name": "BIZHOPT",
+     "kills": 20,
+     "deaths": 11,
+     "dmg": 6043
+    },
+    {
+     "name": "Jackdan",
+     "kills": 14,
+     "deaths": 10,
+     "dmg": 5486
+    },
+    {
+     "name": "noghost",
+     "kills": 8,
+     "deaths": 9,
+     "dmg": 4595
+    },
+    {
+     "name": "monohaki",
+     "kills": 13,
+     "deaths": 11,
+     "dmg": 4440
+    },
+    {
+     "name": "Ar3Z",
+     "kills": 13,
+     "deaths": 10,
+     "dmg": 3953
+    },
+    {
+     "name": "kim jong el 1",
+     "kills": 1,
+     "deaths": 1,
+     "dmg": 358
+    }
+   ],
+   "blue": [
+    {
+     "name": "t-800",
+     "kills": 16,
+     "deaths": 14,
+     "dmg": 5715
+    },
+    {
+     "name": "Myto",
+     "kills": 12,
+     "deaths": 12,
+     "dmg": 5599
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 5,
+     "deaths": 15,
+     "dmg": 3726
+    },
+    {
+     "name": "yisus",
+     "kills": 7,
+     "deaths": 15,
+     "dmg": 2522
+    },
+    {
+     "name": "naked",
+     "kills": 9,
+     "deaths": 6,
+     "dmg": 1906
+    },
+    {
+     "name": "unK!",
+     "kills": 0,
+     "deaths": 9,
+     "dmg": 309
+    }
+   ],
+   "mvp": "BIZHOPT"
+  },
+  {
+   "id": 1055,
+   "date": "2026-11-18T18:35:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "campgrounds",
+   "duration": 779,
+   "scoreRed": 10,
+   "scoreBlue": 5,
+   "red": [
+    {
+     "name": "BIZHOPT",
+     "kills": 15,
+     "deaths": 7,
+     "dmg": 5835
+    },
+    {
+     "name": "noghost",
+     "kills": 9,
+     "deaths": 9,
+     "dmg": 4915
+    },
+    {
+     "name": "unK!",
+     "kills": 16,
+     "deaths": 9,
+     "dmg": 4540
+    },
+    {
+     "name": "Ar3Z",
+     "kills": 9,
+     "deaths": 10,
+     "dmg": 3868
+    },
+    {
+     "name": "Jackdan",
+     "kills": 9,
+     "deaths": 5,
+     "dmg": 2211
+    }
+   ],
+   "blue": [
+    {
+     "name": "Myto",
+     "kills": 17,
+     "deaths": 12,
+     "dmg": 5695
+    },
+    {
+     "name": "Parkarasyte",
+     "kills": 5,
+     "deaths": 11,
+     "dmg": 4183
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 5,
+     "deaths": 12,
+     "dmg": 3489
+    },
+    {
+     "name": "yisus",
+     "kills": 7,
+     "deaths": 13,
+     "dmg": 2820
+    },
+    {
+     "name": "t-800",
+     "kills": 2,
+     "deaths": 8,
+     "dmg": 2331
+    },
+    {
+     "name": "RoTaiKo",
+     "kills": 4,
+     "deaths": 2,
+     "dmg": 619
+    },
+    {
+     "name": "Lucifer",
+     "kills": 0,
+     "deaths": 1,
+     "dmg": 0
+    }
+   ],
+   "mvp": "BIZHOPT"
+  },
+  {
+   "id": 1054,
+   "date": "2026-11-18T18:23:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "deadandgone",
+   "duration": 578,
+   "scoreRed": 8,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "noghost",
+     "kills": 16,
+     "deaths": 13,
+     "dmg": 6582
+    },
+    {
+     "name": "Parkarasyte",
+     "kills": 12,
+     "deaths": 5,
+     "dmg": 3779
+    },
+    {
+     "name": "RoTaiKo",
+     "kills": 4,
+     "deaths": 14,
+     "dmg": 3628
+    },
+    {
+     "name": "yisus",
+     "kills": 4,
+     "deaths": 12,
+     "dmg": 2679
+    }
+   ],
+   "blue": [
+    {
+     "name": "Myto",
+     "kills": 11,
+     "deaths": 10,
+     "dmg": 5119
+    },
+    {
+     "name": "BIZHOPT",
+     "kills": 14,
+     "deaths": 9,
+     "dmg": 4704
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 6,
+     "deaths": 11,
+     "dmg": 4647
+    },
+    {
+     "name": "Ar3Z",
+     "kills": 13,
+     "deaths": 6,
+     "dmg": 2914
+    }
+   ],
+   "mvp": "noghost"
+  },
+  {
+   "id": 1053,
+   "date": "2026-11-18T02:09:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "ra3map17b",
+   "duration": 166,
+   "scoreRed": -999,
+   "scoreBlue": 5,
+   "red": [
+    {
+     "name": "kikedread",
+     "kills": 2,
+     "deaths": 5,
+     "dmg": 1011
+    }
+   ],
+   "blue": [
+    {
+     "name": "MikeDaniels",
+     "kills": 4,
+     "deaths": 2,
+     "dmg": 1677
+    }
+   ],
+   "mvp": "MikeDaniels"
+  },
+  {
+   "id": 1052,
+   "date": "2026-11-18T02:00:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "caffeine",
+   "duration": 407,
+   "scoreRed": 4,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "kikedread",
+     "kills": 4,
+     "deaths": 10,
+     "dmg": 3555
+    }
+   ],
+   "blue": [
+    {
+     "name": "MikeDaniels",
+     "kills": 10,
+     "deaths": 4,
+     "dmg": 4057
+    }
+   ],
+   "mvp": "MikeDaniels"
+  },
+  {
+   "id": 1051,
+   "date": "2026-11-18T01:51:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "deadandgone",
+   "duration": 398,
+   "scoreRed": 4,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "kikedread",
+     "kills": 4,
+     "deaths": 10,
+     "dmg": 3338
+    }
+   ],
+   "blue": [
+    {
+     "name": "MikeDaniels",
+     "kills": 10,
+     "deaths": 4,
+     "dmg": 3819
+    }
+   ],
+   "mvp": "MikeDaniels"
+  },
+  {
+   "id": 1050,
+   "date": "2026-11-18T01:41:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 536,
+   "scoreRed": 10,
+   "scoreBlue": 9,
+   "red": [
+    {
+     "name": "kikedread",
+     "kills": 10,
+     "deaths": 9,
+     "dmg": 4889
+    }
+   ],
+   "blue": [
+    {
+     "name": "MikeDaniels",
+     "kills": 9,
+     "deaths": 10,
+     "dmg": 4832
+    }
+   ],
+   "mvp": "kikedread"
+  },
+  {
+   "id": 1049,
+   "date": "2026-11-18T01:25:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "ra3map15c",
+   "duration": 296,
+   "scoreRed": 10,
+   "scoreBlue": 1,
+   "red": [
+    {
+     "name": "kikedread",
+     "kills": 10,
+     "deaths": 1,
+     "dmg": 3541
+    }
+   ],
+   "blue": [
+    {
+     "name": "Sheep1",
+     "kills": 1,
+     "deaths": 10,
+     "dmg": 2316
+    }
+   ],
+   "mvp": "kikedread"
+  },
+  {
+   "id": 1048,
+   "date": "2026-11-18T01:14:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 508,
+   "scoreRed": 10,
+   "scoreBlue": 6,
+   "red": [
+    {
+     "name": "Varkov",
+     "kills": 9,
+     "deaths": 4,
+     "dmg": 3720
+    }
+   ],
+   "blue": [
+    {
+     "name": "Sheep1",
+     "kills": 4,
+     "deaths": 9,
+     "dmg": 2692
+    },
+    {
+     "name": "kikedread",
+     "kills": 2,
+     "deaths": 1,
+     "dmg": 663
+    }
+   ],
+   "mvp": "Varkov"
+  },
+  {
+   "id": 1047,
+   "date": "2026-11-18T00:51:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 350,
+   "scoreRed": 1,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "Sheep1",
+     "kills": 1,
+     "deaths": 10,
+     "dmg": 1954
+    }
+   ],
+   "blue": [
+    {
+     "name": "kikedread",
+     "kills": 10,
+     "deaths": 1,
+     "dmg": 3266
+    }
+   ],
+   "mvp": "kikedread"
+  },
+  {
+   "id": 1046,
+   "date": "2026-11-17T18:25:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "campgrounds",
+   "duration": 420,
+   "scoreRed": 7,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "forxak",
+     "kills": 7,
+     "deaths": 10,
+     "dmg": 4615
+    }
+   ],
+   "blue": [
+    {
+     "name": "Lucifer",
+     "kills": 10,
+     "deaths": 7,
+     "dmg": 4686
+    }
+   ],
+   "mvp": "Lucifer"
+  },
+  {
+   "id": 1045,
+   "date": "2026-11-17T18:18:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "ra3map18c",
+   "duration": 405,
+   "scoreRed": 10,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "forxak",
+     "kills": 12,
+     "deaths": 9,
+     "dmg": 5402
+    }
+   ],
+   "blue": [
+    {
+     "name": "Lucifer",
+     "kills": 9,
+     "deaths": 12,
+     "dmg": 5017
+    }
+   ],
+   "mvp": "forxak"
+  },
+  {
+   "id": 1044,
+   "date": "2026-11-17T18:10:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 294,
+   "scoreRed": 10,
+   "scoreBlue": 3,
+   "red": [
+    {
+     "name": "forxak",
+     "kills": 10,
+     "deaths": 3,
+     "dmg": 3926
+    }
+   ],
+   "blue": [
+    {
+     "name": "Lucifer",
+     "kills": 3,
+     "deaths": 10,
+     "dmg": 3217
+    }
+   ],
+   "mvp": "forxak"
+  },
+  {
+   "id": 1043,
+   "date": "2026-11-17T03:07:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "ra3map3c",
+   "duration": 751,
+   "scoreRed": 4,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "kikedread",
+     "kills": 4,
+     "deaths": 10,
+     "dmg": 2356
+    }
+   ],
+   "blue": [
+    {
+     "name": "Varkov",
+     "kills": 10,
+     "deaths": 4,
+     "dmg": 3887
+    }
+   ],
+   "mvp": "Varkov"
+  },
+  {
+   "id": 1042,
+   "date": "2026-11-17T01:48:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "tetrahydrocannabinol",
+   "duration": 519,
+   "scoreRed": 4,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "kikedread",
+     "kills": 9,
+     "deaths": 12,
+     "dmg": 3958
+    },
+    {
+     "name": "ser",
+     "kills": 4,
+     "deaths": 10,
+     "dmg": 2936
+    }
+   ],
+   "blue": [
+    {
+     "name": "talvezmato",
+     "kills": 19,
+     "deaths": 4,
+     "dmg": 5062
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 3,
+     "deaths": 9,
+     "dmg": 2975
+    }
+   ],
+   "mvp": "talvezmato"
+  },
+  {
+   "id": 1041,
+   "date": "2026-11-17T01:39:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "ra3map10a",
+   "duration": 427,
+   "scoreRed": 10,
+   "scoreBlue": 4,
+   "red": [
+    {
+     "name": "talvezmato",
+     "kills": 16,
+     "deaths": 3,
+     "dmg": 4591
+    },
+    {
+     "name": "kikedread",
+     "kills": 5,
+     "deaths": 7,
+     "dmg": 3444
+    }
+   ],
+   "blue": [
+    {
+     "name": "ser",
+     "kills": 8,
+     "deaths": 10,
+     "dmg": 3314
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 2,
+     "deaths": 11,
+     "dmg": 3020
+    }
+   ],
+   "mvp": "talvezmato"
+  },
+  {
+   "id": 1040,
+   "date": "2026-11-17T01:32:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "hellsgate",
+   "duration": 321,
+   "scoreRed": 1,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "ser",
+     "kills": 2,
+     "deaths": 10,
+     "dmg": 2387
+    },
+    {
+     "name": "kikedread",
+     "kills": 1,
+     "deaths": 12,
+     "dmg": 1961
+    }
+   ],
+   "blue": [
+    {
+     "name": "talvezmato",
+     "kills": 13,
+     "deaths": 1,
+     "dmg": 3916
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 7,
+     "deaths": 3,
+     "dmg": 3047
+    }
+   ],
+   "mvp": "talvezmato"
+  },
+  {
+   "id": 1039,
+   "date": "2026-11-17T01:24:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "ra3map13b",
+   "duration": 369,
+   "scoreRed": 2,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "KAKAROTTO",
+     "kills": 5,
+     "deaths": 10,
+     "dmg": 3292
+    },
+    {
+     "name": "kikedread",
+     "kills": 6,
+     "deaths": 11,
+     "dmg": 2638
+    }
+   ],
+   "blue": [
+    {
+     "name": "talvezmato",
+     "kills": 16,
+     "deaths": 2,
+     "dmg": 4626
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 5,
+     "deaths": 9,
+     "dmg": 2751
+    }
+   ],
+   "mvp": "talvezmato"
+  },
+  {
+   "id": 1038,
+   "date": "2026-11-17T01:15:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "deadandgone",
+   "duration": 463,
+   "scoreRed": 10,
+   "scoreBlue": 7,
+   "red": [
+    {
+     "name": "talvezmato",
+     "kills": 10,
+     "deaths": 8,
+     "dmg": 5346
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 12,
+     "deaths": 8,
+     "dmg": 4571
+    }
+   ],
+   "blue": [
+    {
+     "name": "KAKAROTTO",
+     "kills": 8,
+     "deaths": 11,
+     "dmg": 4206
+    },
+    {
+     "name": "ser",
+     "kills": 8,
+     "deaths": 11,
+     "dmg": 3952
+    }
+   ],
+   "mvp": "talvezmato"
+  },
+  {
+   "id": 1037,
+   "date": "2026-11-17T01:13:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "deadandgone",
+   "duration": 12,
+   "scoreRed": -999,
+   "scoreBlue": 0,
+   "red": [
+    {
+     "name": "kikedread",
+     "kills": 0,
+     "deaths": 1,
+     "dmg": 0
+    }
+   ],
+   "blue": [
+    {
+     "name": "ser",
+     "kills": 0,
+     "deaths": 0,
+     "dmg": 14
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 0,
+     "deaths": 0,
+     "dmg": 0
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 0,
+     "deaths": 0,
+     "dmg": 0
+    },
+    {
+     "name": "talvezmato",
+     "kills": 0,
+     "deaths": 0,
+     "dmg": 0
+    }
+   ],
+   "mvp": "ser"
+  },
+  {
+   "id": 1036,
+   "date": "2026-11-17T01:00:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "asylum",
+   "duration": 576,
+   "scoreRed": 10,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "Palta tomateシ",
+     "kills": 9,
+     "deaths": 8,
+     "dmg": 5521
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 17,
+     "deaths": 13,
+     "dmg": 5173
+    },
+    {
+     "name": "kikedread",
+     "kills": 15,
+     "deaths": 9,
+     "dmg": 4904
+    }
+   ],
+   "blue": [
+    {
+     "name": "talvezmato",
+     "kills": 15,
+     "deaths": 12,
+     "dmg": 6260
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 9,
+     "deaths": 13,
+     "dmg": 4233
+    },
+    {
+     "name": "ser",
+     "kills": 6,
+     "deaths": 16,
+     "dmg": 3763
+    },
+    {
+     "name": "HUNTER7777",
+     "kills": 0,
+     "deaths": 1,
+     "dmg": 40
+    }
+   ],
+   "mvp": "talvezmato"
+  },
+  {
+   "id": 1035,
+   "date": "2026-11-17T00:49:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "ra3map17c",
+   "duration": 591,
+   "scoreRed": 10,
+   "scoreBlue": 9,
+   "red": [
+    {
+     "name": "talvezmato",
+     "kills": 18,
+     "deaths": 9,
+     "dmg": 6378
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 15,
+     "deaths": 15,
+     "dmg": 5211
+    },
+    {
+     "name": "ser",
+     "kills": 5,
+     "deaths": 15,
+     "dmg": 4235
+    },
+    {
+     "name": "ultrail",
+     "kills": 2,
+     "deaths": 1,
+     "dmg": 520
+    }
+   ],
+   "blue": [
+    {
+     "name": "Palta tomateシ",
+     "kills": 16,
+     "deaths": 12,
+     "dmg": 6499
+    },
+    {
+     "name": "KAKAROTTO",
+     "kills": 13,
+     "deaths": 15,
+     "dmg": 5206
+    },
+    {
+     "name": "kikedread",
+     "kills": 10,
+     "deaths": 13,
+     "dmg": 4278
+    }
+   ],
+   "mvp": "Palta tomateシ"
+  },
+  {
+   "id": 1034,
+   "date": "2026-11-17T00:37:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "ra3map15b",
+   "duration": 394,
+   "scoreRed": 10,
+   "scoreBlue": 4,
+   "red": [
+    {
+     "name": "talvezmato",
+     "kills": 15,
+     "deaths": 4,
+     "dmg": 4869
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 5,
+     "deaths": 9,
+     "dmg": 3245
+    }
+   ],
+   "blue": [
+    {
+     "name": "KAKAROTTO",
+     "kills": 4,
+     "deaths": 10,
+     "dmg": 3641
+    },
+    {
+     "name": "ser",
+     "kills": 9,
+     "deaths": 10,
+     "dmg": 3578
+    }
+   ],
+   "mvp": "talvezmato"
+  },
+  {
+   "id": 1033,
+   "date": "2026-11-17T00:28:00Z",
+   "server": "Entrenamiento",
+   "mode": "ca",
+   "map": "ra3map9b",
+   "duration": 460,
+   "scoreRed": 10,
+   "scoreBlue": 6,
+   "red": [
+    {
+     "name": "talvezmato",
+     "kills": 16,
+     "deaths": 8,
+     "dmg": 5310
+    },
+    {
+     "name": "MikeDaniels",
+     "kills": 7,
+     "deaths": 12,
+     "dmg": 3846
+    }
+   ],
+   "blue": [
+    {
+     "name": "ser",
+     "kills": 11,
+     "deaths": 12,
+     "dmg": 4171
+    },
+    {
+     "name": "kikedread",
+     "kills": 9,
+     "deaths": 11,
+     "dmg": 3923
+    }
+   ],
+   "mvp": "talvezmato"
+  }
+ ],
+ "members": [
+  {
+   "name": "yisus",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": "^2『^0Δ9^2』"
+  },
+  {
+   "name": "KAKAROTTO",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": "^2『^0Δ9^2』"
+  },
+  {
+   "name": "kikedread",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": "^2『^0Δ9^2』"
+  },
+  {
+   "name": "Telito",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": null
+  },
+  {
+   "name": "foresssst",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": "^2idm"
+  },
+  {
+   "name": "Lucifer",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": null
+  },
+  {
+   "name": "Myto",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": "^6vzx."
+  },
+  {
+   "name": "MikeDaniels",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": "^2『^0Δ9^2』"
+  },
+  {
+   "name": "Varkov",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": null
+  },
+  {
+   "name": "abslt",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": "^5gs^7"
+  },
+  {
+   "name": "^1Hito^7kiri",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": "^2『^0Δ9^2』"
+  },
+  {
+   "name": "JohnWilliams",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": null
+  },
+  {
+   "name": "dromee",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": "^7wsR^3.^5-"
+  },
+  {
+   "name": "Polluelo",
+   "joined": null,
+   "role": "Miembro",
+   "verified": true,
+   "clan": null
+  }
+ ],
+ "ratingNames": {
+  "quakeclub": "ELO QuakeClub (CA)",
+  "qlstats": "QLStats (CA)",
+  "bot": "Rango contra el bot Delta 9"
+ },
+ "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9."
 }

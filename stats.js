@@ -91,7 +91,7 @@
     const shown = rows.map((p, i) => ({ p, i })).filter(({ p }) => match(p.name));
     if (!shown.length) return empty();
     return `<table><thead><tr><th>#</th><th>Jugador</th><th>G–P</th><th class="hide-sm">% Ganados</th>
-      <th class="hide-sm">Últimos 5</th><th class="hide-sm">K/D</th><th>Daño/ronda</th><th>Rating</th></tr></thead><tbody>${
+      <th class="hide-sm">Últimos 5</th><th class="hide-sm">K/D</th><th>Daño/ronda</th><th>Rating</th><th class="hide-sm" title="ELO CA en QLStats">QLStats</th><th class="hide-sm" title="Rango contra el bot Delta 9">Bot</th></tr></thead><tbody>${
       shown.map(({ p, i }) => {
         const g = (p.wins || 0) + (p.losses || 0), diff = i ? (rows[i - 1].elo || 0) - (p.elo || 0) : 0;
         const delta = p.eloDelta ? `<span class="${p.eloDelta > 0 ? 'up' : 'down'}">${p.eloDelta > 0 ? '▲' : '▼'}${Math.abs(p.eloDelta)}</span>` : '';
@@ -104,6 +104,8 @@
           <td class="hide-sm">${kdText(p)}</td>
           <td>${p.dmgPerRound || 0}</td>
           <td><div class="elo">${p.elo ? nf(p.elo) : '—'}<small>${i ? (diff ? '−' + diff + ' del #' + i : 'igual al #' + i) : 'el primero'}</small></div></td>
+          <td class="hide-sm">${p.ratings?.qlstats?.ca ? nf(p.ratings.qlstats.ca) : '—'}</td>
+          <td class="hide-sm">${p.ratings?.bot ? esc(String(p.ratings.bot.rango ?? p.ratings.bot.elo ?? '—')) : '—'}</td>
         </tr>`; }).join('')}</tbody></table>`;
   }
 
