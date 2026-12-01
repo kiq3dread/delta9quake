@@ -1,0 +1,3490 @@
+{
+ "updated": "2026-12-01T04:00:00Z",
+ "sample": true,
+ "server": {
+  "name": "Delta9 // THC Multi-Mod",
+  "address": "delta9quake.com:27960",
+  "modes": [
+   "ca",
+   "ffa",
+   "tdm",
+   "ctf"
+  ],
+  "online": true,
+  "map": "campgrounds",
+  "players": 7,
+  "maxPlayers": 16,
+  "steamUrl": "steam://connect/delta9quake.com:27960"
+ },
+ "season": {
+  "name": "Temporada 1",
+  "start": "2026-11-01",
+  "minRounds": 50,
+  "minTotalRounds": 250
+ },
+ "levels": [
+  {
+   "level": 1,
+   "name": "Recluta",
+   "minXp": 0
+  },
+  {
+   "level": 2,
+   "name": "Soldado",
+   "minXp": 500
+  },
+  {
+   "level": 3,
+   "name": "Cabo",
+   "minXp": 1500
+  },
+  {
+   "level": 4,
+   "name": "Sargento",
+   "minXp": 3500
+  },
+  {
+   "level": 5,
+   "name": "Teniente",
+   "minXp": 7000
+  },
+  {
+   "level": 6,
+   "name": "Capitán",
+   "minXp": 12000
+  },
+  {
+   "level": 7,
+   "name": "Comandante",
+   "minXp": 20000
+  },
+  {
+   "level": 8,
+   "name": "Leyenda Delta9",
+   "minXp": 32000
+  }
+ ],
+ "weaponNames": {
+  "lg": "Lightning Gun",
+  "rg": "Railgun",
+  "rl": "Rocket Launcher",
+  "sg": "Shotgun",
+  "gl": "Grenade Launcher",
+  "pg": "Plasma Gun",
+  "mg": "Machine Gun"
+ },
+ "players": [
+  {
+   "id": 7,
+   "name": "Krampus",
+   "country": "cl",
+   "elo": 1639,
+   "eloDelta": -2,
+   "wins": 53,
+   "losses": 22,
+   "last5": [
+    "W",
+    "L",
+    "L",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 331,
+   "kills": 4224,
+   "deaths": 2678,
+   "rounds": 750,
+   "lastPlayed": "2026-12-01T03:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 39.8,
+     "kills": 432
+    },
+    "rg": {
+     "acc": 57.6,
+     "kills": 1872
+    },
+    "rl": {
+     "acc": 49.2,
+     "kills": 432
+    },
+    "sg": {
+     "acc": 35.6,
+     "kills": 208
+    },
+    "gl": {
+     "acc": 15.1,
+     "kills": 576
+    },
+    "pg": {
+     "acc": 27.4,
+     "kills": 576
+    },
+    "mg": {
+     "acc": 40.7,
+     "kills": 128
+    }
+   },
+   "favMode": "tdm"
+  },
+  {
+   "id": 17,
+   "name": "Pebre",
+   "country": "cl",
+   "elo": 1638,
+   "eloDelta": -1,
+   "wins": 11,
+   "losses": 6,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 330,
+   "kills": 1352,
+   "deaths": 960,
+   "rounds": 136,
+   "lastPlayed": "2026-11-22T20:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 36.5,
+     "kills": 396
+    },
+    "rg": {
+     "acc": 51.9,
+     "kills": 480
+    },
+    "rl": {
+     "acc": 46.6,
+     "kills": 108
+    },
+    "sg": {
+     "acc": 29.6,
+     "kills": 124
+    },
+    "gl": {
+     "acc": 19.2,
+     "kills": 64
+    },
+    "pg": {
+     "acc": 23.3,
+     "kills": 56
+    },
+    "mg": {
+     "acc": 36.5,
+     "kills": 124
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 30,
+   "name": "Lucho.exe",
+   "country": "cl",
+   "elo": 1635,
+   "eloDelta": 0,
+   "wins": 5,
+   "losses": 3,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 336,
+   "kills": 672,
+   "deaths": 487,
+   "rounds": 104,
+   "lastPlayed": "2026-11-29T22:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 35.9,
+     "kills": 96
+    },
+    "rg": {
+     "acc": 49.7,
+     "kills": 168
+    },
+    "rl": {
+     "acc": 44.0,
+     "kills": 162
+    },
+    "sg": {
+     "acc": 31.3,
+     "kills": 80
+    },
+    "gl": {
+     "acc": 19.5,
+     "kills": 62
+    },
+    "pg": {
+     "acc": 25.7,
+     "kills": 70
+    },
+    "mg": {
+     "acc": 32.7,
+     "kills": 34
+    }
+   },
+   "favMode": "ffa"
+  },
+  {
+   "id": 18,
+   "name": "Choclo",
+   "country": "br",
+   "elo": 1634,
+   "eloDelta": -2,
+   "wins": 31,
+   "losses": 11,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 372,
+   "kills": 2295,
+   "deaths": 1679,
+   "rounds": 462,
+   "lastPlayed": "2026-12-01T02:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 39.4,
+     "kills": 297
+    },
+    "rg": {
+     "acc": 50.5,
+     "kills": 729
+    },
+    "rl": {
+     "acc": 47.7,
+     "kills": 513
+    },
+    "sg": {
+     "acc": 32.7,
+     "kills": 252
+    },
+    "gl": {
+     "acc": 17.6,
+     "kills": 81
+    },
+    "pg": {
+     "acc": 31.4,
+     "kills": 279
+    },
+    "mg": {
+     "acc": 37.2,
+     "kills": 144
+    }
+   },
+   "favMode": "ffa"
+  },
+  {
+   "id": 15,
+   "name": "Huemul",
+   "country": "uy",
+   "elo": 1625,
+   "eloDelta": 0,
+   "wins": 56,
+   "losses": 24,
+   "last5": [
+    "L",
+    "W",
+    "L",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 355,
+   "kills": 4709,
+   "deaths": 3138,
+   "rounds": 720,
+   "lastPlayed": "2026-11-27T20:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 37.3,
+     "kills": 663
+    },
+    "rg": {
+     "acc": 51.9,
+     "kills": 1530
+    },
+    "rl": {
+     "acc": 40.9,
+     "kills": 1530
+    },
+    "sg": {
+     "acc": 35.5,
+     "kills": 340
+    },
+    "gl": {
+     "acc": 17.3,
+     "kills": 119
+    },
+    "pg": {
+     "acc": 25.5,
+     "kills": 238
+    },
+    "mg": {
+     "acc": 39.7,
+     "kills": 289
+    }
+   },
+   "favMode": "ctf"
+  },
+  {
+   "id": 23,
+   "name": "Q-Bert",
+   "country": "cl",
+   "elo": 1597,
+   "eloDelta": 0,
+   "wins": 41,
+   "losses": 24,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 334,
+   "kills": 4242,
+   "deaths": 3389,
+   "rounds": 585,
+   "lastPlayed": "2026-11-30T08:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 33.9,
+     "kills": 924
+    },
+    "rg": {
+     "acc": 55.2,
+     "kills": 672
+    },
+    "rl": {
+     "acc": 45.2,
+     "kills": 1218
+    },
+    "sg": {
+     "acc": 28.8,
+     "kills": 504
+    },
+    "gl": {
+     "acc": 13.6,
+     "kills": 154
+    },
+    "pg": {
+     "acc": 28.2,
+     "kills": 406
+    },
+    "mg": {
+     "acc": 34.4,
+     "kills": 364
+    }
+   },
+   "favMode": "tdm"
+  },
+  {
+   "id": 14,
+   "name": "Condor",
+   "country": "cl",
+   "elo": 1594,
+   "eloDelta": 0,
+   "wins": 4,
+   "losses": 3,
+   "last5": [
+    "L",
+    "W",
+    "L",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 340,
+   "kills": 538,
+   "deaths": 378,
+   "rounds": 98,
+   "lastPlayed": "2026-11-30T20:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 32.8,
+     "kills": 162
+    },
+    "rg": {
+     "acc": 50.1,
+     "kills": 48
+    },
+    "rl": {
+     "acc": 41.4,
+     "kills": 180
+    },
+    "sg": {
+     "acc": 34.1,
+     "kills": 64
+    },
+    "gl": {
+     "acc": 17.1,
+     "kills": 34
+    },
+    "pg": {
+     "acc": 25.4,
+     "kills": 30
+    },
+    "mg": {
+     "acc": 38.1,
+     "kills": 20
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 32,
+   "name": "Zorro",
+   "country": "cl",
+   "elo": 1586,
+   "eloDelta": 2,
+   "wins": 16,
+   "losses": 11,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 323,
+   "kills": 1422,
+   "deaths": 1007,
+   "rounds": 270,
+   "lastPlayed": "2026-11-30T23:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 33.7,
+     "kills": 90
+    },
+    "rg": {
+     "acc": 46.7,
+     "kills": 324
+    },
+    "rl": {
+     "acc": 42.7,
+     "kills": 540
+    },
+    "sg": {
+     "acc": 29.0,
+     "kills": 48
+    },
+    "gl": {
+     "acc": 14.7,
+     "kills": 66
+    },
+    "pg": {
+     "acc": 24.3,
+     "kills": 132
+    },
+    "mg": {
+     "acc": 36.9,
+     "kills": 222
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 6,
+   "name": "^1Diablo",
+   "country": "cl",
+   "elo": 1575,
+   "eloDelta": 3,
+   "wins": 50,
+   "losses": 27,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 316,
+   "kills": 4304,
+   "deaths": 3121,
+   "rounds": 1078,
+   "lastPlayed": "2026-11-30T23:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 36.6,
+     "kills": 720
+    },
+    "rg": {
+     "acc": 50.8,
+     "kills": 1056
+    },
+    "rl": {
+     "acc": 44.1,
+     "kills": 1728
+    },
+    "sg": {
+     "acc": 29.3,
+     "kills": 128
+    },
+    "gl": {
+     "acc": 14.0,
+     "kills": 208
+    },
+    "pg": {
+     "acc": 21.9,
+     "kills": 160
+    },
+    "mg": {
+     "acc": 31.2,
+     "kills": 304
+    }
+   },
+   "favMode": "tdm"
+  },
+  {
+   "id": 25,
+   "name": "Piraña",
+   "country": "cl",
+   "elo": 1570,
+   "eloDelta": 1,
+   "wins": 14,
+   "losses": 10,
+   "last5": [
+    "L",
+    "W",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 278,
+   "kills": 1080,
+   "deaths": 946,
+   "rounds": 264,
+   "lastPlayed": "2026-11-22T20:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 31.4,
+     "kills": 165
+    },
+    "rg": {
+     "acc": 49.2,
+     "kills": 345
+    },
+    "rl": {
+     "acc": 42.5,
+     "kills": 75
+    },
+    "sg": {
+     "acc": 27.8,
+     "kills": 175
+    },
+    "gl": {
+     "acc": 18.3,
+     "kills": 75
+    },
+    "pg": {
+     "acc": 24.2,
+     "kills": 135
+    },
+    "mg": {
+     "acc": 36.9,
+     "kills": 110
+    }
+   },
+   "favMode": "ctf"
+  },
+  {
+   "id": 26,
+   "name": "Bichito",
+   "country": "cl",
+   "elo": 1555,
+   "eloDelta": 0,
+   "wins": 7,
+   "losses": 5,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "L",
+    "W"
+   ],
+   "dmgPerRound": 270,
+   "kills": 933,
+   "deaths": 746,
+   "rounds": 156,
+   "lastPlayed": "2026-11-22T20:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 32.2,
+     "kills": 216
+    },
+    "rg": {
+     "acc": 48.1,
+     "kills": 288
+    },
+    "rl": {
+     "acc": 41.1,
+     "kills": 162
+    },
+    "sg": {
+     "acc": 30.8,
+     "kills": 111
+    },
+    "gl": {
+     "acc": 12.5,
+     "kills": 33
+    },
+    "pg": {
+     "acc": 20.1,
+     "kills": 75
+    },
+    "mg": {
+     "acc": 29.0,
+     "kills": 48
+    }
+   },
+   "favMode": "ctf"
+  },
+  {
+   "id": 27,
+   "name": "Machete",
+   "country": "ar",
+   "elo": 1537,
+   "eloDelta": 1,
+   "wins": 24,
+   "losses": 24,
+   "last5": [
+    "W",
+    "L",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 280,
+   "kills": 2510,
+   "deaths": 1974,
+   "rounds": 624,
+   "lastPlayed": "2026-11-25T08:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 31.9,
+     "kills": 600
+    },
+    "rg": {
+     "acc": 43.9,
+     "kills": 240
+    },
+    "rl": {
+     "acc": 39.2,
+     "kills": 810
+    },
+    "sg": {
+     "acc": 30.2,
+     "kills": 130
+    },
+    "gl": {
+     "acc": 11.8,
+     "kills": 140
+    },
+    "pg": {
+     "acc": 23.8,
+     "kills": 340
+    },
+    "mg": {
+     "acc": 32.0,
+     "kills": 250
+    }
+   },
+   "favMode": "ffa"
+  },
+  {
+   "id": 16,
+   "name": "Trueno",
+   "country": "cl",
+   "elo": 1533,
+   "eloDelta": 3,
+   "wins": 11,
+   "losses": 7,
+   "last5": [
+    "L",
+    "W",
+    "L",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 293,
+   "kills": 1044,
+   "deaths": 952,
+   "rounds": 216,
+   "lastPlayed": "2026-11-30T20:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 34.6,
+     "kills": 252
+    },
+    "rg": {
+     "acc": 46.4,
+     "kills": 324
+    },
+    "rl": {
+     "acc": 40.7,
+     "kills": 204
+    },
+    "sg": {
+     "acc": 31.1,
+     "kills": 152
+    },
+    "gl": {
+     "acc": 14.4,
+     "kills": 44
+    },
+    "pg": {
+     "acc": 20.9,
+     "kills": 20
+    },
+    "mg": {
+     "acc": 30.0,
+     "kills": 48
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 12,
+   "name": "Pumpkin",
+   "country": "uy",
+   "elo": 1529,
+   "eloDelta": 0,
+   "wins": 6,
+   "losses": 5,
+   "last5": [
+    "L",
+    "W",
+    "L",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 303,
+   "kills": 993,
+   "deaths": 917,
+   "rounds": 88,
+   "lastPlayed": "2026-11-29T22:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 31.3,
+     "kills": 99
+    },
+    "rg": {
+     "acc": 46.8,
+     "kills": 270
+    },
+    "rl": {
+     "acc": 41.2,
+     "kills": 270
+    },
+    "sg": {
+     "acc": 27.9,
+     "kills": 111
+    },
+    "gl": {
+     "acc": 17.3,
+     "kills": 111
+    },
+    "pg": {
+     "acc": 24.3,
+     "kills": 81
+    },
+    "mg": {
+     "acc": 35.5,
+     "kills": 51
+    }
+   },
+   "favMode": "ctf"
+  },
+  {
+   "id": 2,
+   "name": "Zer0Cool",
+   "country": "cl",
+   "elo": 1524,
+   "eloDelta": 1,
+   "wins": 33,
+   "losses": 26,
+   "last5": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 246,
+   "kills": 2424,
+   "deaths": 2029,
+   "rounds": 472,
+   "lastPlayed": "2026-12-01T03:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 36.1,
+     "kills": 1080
+    },
+    "rg": {
+     "acc": 43.4,
+     "kills": 252
+    },
+    "rl": {
+     "acc": 36.4,
+     "kills": 180
+    },
+    "sg": {
+     "acc": 30.8,
+     "kills": 96
+    },
+    "gl": {
+     "acc": 16.7,
+     "kills": 432
+    },
+    "pg": {
+     "acc": 18.8,
+     "kills": 240
+    },
+    "mg": {
+     "acc": 30.2,
+     "kills": 144
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 31,
+   "name": "Pichanga",
+   "country": "cl",
+   "elo": 1515,
+   "eloDelta": 1,
+   "wins": 29,
+   "losses": 23,
+   "last5": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 282,
+   "kills": 3531,
+   "deaths": 3185,
+   "rounds": 416,
+   "lastPlayed": "2026-11-30T08:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 28.7,
+     "kills": 792
+    },
+    "rg": {
+     "acc": 42.7,
+     "kills": 561
+    },
+    "rl": {
+     "acc": 37.2,
+     "kills": 1221
+    },
+    "sg": {
+     "acc": 28.6,
+     "kills": 352
+    },
+    "gl": {
+     "acc": 13.8,
+     "kills": 429
+    },
+    "pg": {
+     "acc": 19.9,
+     "kills": 88
+    },
+    "mg": {
+     "acc": 26.7,
+     "kills": 88
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 20,
+   "name": "ElTata",
+   "country": "cl",
+   "elo": 1513,
+   "eloDelta": 0,
+   "wins": 40,
+   "losses": 34,
+   "last5": [
+    "L",
+    "L",
+    "W",
+    "L",
+    "W"
+   ],
+   "dmgPerRound": 287,
+   "kills": 5085,
+   "deaths": 4722,
+   "rounds": 962,
+   "lastPlayed": "2026-12-01T03:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 35.3,
+     "kills": 450
+    },
+    "rg": {
+     "acc": 44.3,
+     "kills": 1170
+    },
+    "rl": {
+     "acc": 35.4,
+     "kills": 1575
+    },
+    "sg": {
+     "acc": 25.0,
+     "kills": 585
+    },
+    "gl": {
+     "acc": 14.4,
+     "kills": 540
+    },
+    "pg": {
+     "acc": 23.3,
+     "kills": 585
+    },
+    "mg": {
+     "acc": 30.7,
+     "kills": 180
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 28,
+   "name": "Caleta",
+   "country": "cl",
+   "elo": 1512,
+   "eloDelta": 3,
+   "wins": 10,
+   "losses": 10,
+   "last5": [
+    "L",
+    "L",
+    "W",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 249,
+   "kills": 1445,
+   "deaths": 1204,
+   "rounds": 220,
+   "lastPlayed": "2026-11-29T22:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 30.4,
+     "kills": 510
+    },
+    "rg": {
+     "acc": 46.3,
+     "kills": 105
+    },
+    "rl": {
+     "acc": 36.0,
+     "kills": 420
+    },
+    "sg": {
+     "acc": 24.4,
+     "kills": 105
+    },
+    "gl": {
+     "acc": 13.8,
+     "kills": 105
+    },
+    "pg": {
+     "acc": 18.8,
+     "kills": 110
+    },
+    "mg": {
+     "acc": 30.5,
+     "kills": 90
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 19,
+   "name": "Fantasma",
+   "country": "cl",
+   "elo": 1508,
+   "eloDelta": -2,
+   "wins": 19,
+   "losses": 24,
+   "last5": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 283,
+   "kills": 1746,
+   "deaths": 1522,
+   "rounds": 559,
+   "lastPlayed": "2026-11-30T23:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 29.4,
+     "kills": 135
+    },
+    "rg": {
+     "acc": 42.2,
+     "kills": 297
+    },
+    "rl": {
+     "acc": 37.5,
+     "kills": 594
+    },
+    "sg": {
+     "acc": 28.9,
+     "kills": 144
+    },
+    "gl": {
+     "acc": 17.1,
+     "kills": 81
+    },
+    "pg": {
+     "acc": 21.6,
+     "kills": 216
+    },
+    "mg": {
+     "acc": 27.6,
+     "kills": 279
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 10,
+   "name": "RailQueen",
+   "country": "cl",
+   "elo": 1502,
+   "eloDelta": 2,
+   "wins": 10,
+   "losses": 12,
+   "last5": [
+    "W",
+    "L",
+    "L",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 259,
+   "kills": 1695,
+   "deaths": 1469,
+   "rounds": 220,
+   "lastPlayed": "2026-11-29T22:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 30.1,
+     "kills": 405
+    },
+    "rg": {
+     "acc": 47.1,
+     "kills": 450
+    },
+    "rl": {
+     "acc": 42.0,
+     "kills": 360
+    },
+    "sg": {
+     "acc": 31.3,
+     "kills": 55
+    },
+    "gl": {
+     "acc": 9.6,
+     "kills": 165
+    },
+    "pg": {
+     "acc": 19.5,
+     "kills": 125
+    },
+    "mg": {
+     "acc": 30.5,
+     "kills": 135
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 22,
+   "name": "Kaiser",
+   "country": "cl",
+   "elo": 1499,
+   "eloDelta": 2,
+   "wins": 14,
+   "losses": 13,
+   "last5": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "W"
+   ],
+   "dmgPerRound": 259,
+   "kills": 1476,
+   "deaths": 1701,
+   "rounds": 378,
+   "lastPlayed": "2026-12-01T01:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 28.7,
+     "kills": 162
+    },
+    "rg": {
+     "acc": 40.3,
+     "kills": 414
+    },
+    "rl": {
+     "acc": 33.8,
+     "kills": 414
+    },
+    "sg": {
+     "acc": 29.0,
+     "kills": 198
+    },
+    "gl": {
+     "acc": 14.7,
+     "kills": 90
+    },
+    "pg": {
+     "acc": 23.4,
+     "kills": 132
+    },
+    "mg": {
+     "acc": 33.0,
+     "kills": 66
+    }
+   },
+   "favMode": "ffa"
+  },
+  {
+   "id": 8,
+   "name": "LagMaster",
+   "country": "cl",
+   "elo": 1493,
+   "eloDelta": -2,
+   "wins": 7,
+   "losses": 9,
+   "last5": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "W"
+   ],
+   "dmgPerRound": 248,
+   "kills": 724,
+   "deaths": 781,
+   "rounds": 192,
+   "lastPlayed": "2026-11-30T08:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 31.0,
+     "kills": 108
+    },
+    "rg": {
+     "acc": 40.2,
+     "kills": 84
+    },
+    "rl": {
+     "acc": 38.5,
+     "kills": 192
+    },
+    "sg": {
+     "acc": 23.4,
+     "kills": 24
+    },
+    "gl": {
+     "acc": 11.6,
+     "kills": 140
+    },
+    "pg": {
+     "acc": 21.1,
+     "kills": 140
+    },
+    "mg": {
+     "acc": 25.9,
+     "kills": 36
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 11,
+   "name": "Toxik",
+   "country": "cl",
+   "elo": 1488,
+   "eloDelta": 0,
+   "wins": 33,
+   "losses": 42,
+   "last5": [
+    "L",
+    "W",
+    "L",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 272,
+   "kills": 4560,
+   "deaths": 5027,
+   "rounds": 600,
+   "lastPlayed": "2026-11-30T23:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 32.7,
+     "kills": 624
+    },
+    "rg": {
+     "acc": 46.1,
+     "kills": 480
+    },
+    "rl": {
+     "acc": 35.7,
+     "kills": 1584
+    },
+    "sg": {
+     "acc": 29.8,
+     "kills": 464
+    },
+    "gl": {
+     "acc": 10.0,
+     "kills": 624
+    },
+    "pg": {
+     "acc": 22.3,
+     "kills": 144
+    },
+    "mg": {
+     "acc": 25.2,
+     "kills": 640
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 9,
+   "name": "Shaft_God",
+   "country": "cl",
+   "elo": 1465,
+   "eloDelta": 3,
+   "wins": 14,
+   "losses": 20,
+   "last5": [
+    "W",
+    "W",
+    "L",
+    "L",
+    "W"
+   ],
+   "dmgPerRound": 215,
+   "kills": 1617,
+   "deaths": 1605,
+   "rounds": 272,
+   "lastPlayed": "2026-12-01T03:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 27.2,
+     "kills": 210
+    },
+    "rg": {
+     "acc": 40.4,
+     "kills": 126
+    },
+    "rl": {
+     "acc": 35.9,
+     "kills": 798
+    },
+    "sg": {
+     "acc": 23.0,
+     "kills": 70
+    },
+    "gl": {
+     "acc": 9.6,
+     "kills": 147
+    },
+    "pg": {
+     "acc": 21.5,
+     "kills": 119
+    },
+    "mg": {
+     "acc": 24.3,
+     "kills": 147
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 24,
+   "name": "Sombra",
+   "country": "uy",
+   "elo": 1465,
+   "eloDelta": 3,
+   "wins": 3,
+   "losses": 3,
+   "last5": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 242,
+   "kills": 412,
+   "deaths": 422,
+   "rounds": 78,
+   "lastPlayed": "2026-12-01T01:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 32.4,
+     "kills": 156
+    },
+    "rg": {
+     "acc": 39.7,
+     "kills": 54
+    },
+    "rl": {
+     "acc": 35.2,
+     "kills": 108
+    },
+    "sg": {
+     "acc": 24.1,
+     "kills": 30
+    },
+    "gl": {
+     "acc": 11.5,
+     "kills": 24
+    },
+    "pg": {
+     "acc": 16.2,
+     "kills": 28
+    },
+    "mg": {
+     "acc": 31.3,
+     "kills": 12
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 4,
+   "name": "NikoFrag",
+   "country": "cl",
+   "elo": 1461,
+   "eloDelta": 1,
+   "wins": 35,
+   "losses": 45,
+   "last5": [
+    "L",
+    "W",
+    "L",
+    "W",
+    "L"
+   ],
+   "dmgPerRound": 236,
+   "kills": 3502,
+   "deaths": 4863,
+   "rounds": 800,
+   "lastPlayed": "2026-11-27T20:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 29.2,
+     "kills": 306
+    },
+    "rg": {
+     "acc": 40.3,
+     "kills": 1326
+    },
+    "rl": {
+     "acc": 32.0,
+     "kills": 612
+    },
+    "sg": {
+     "acc": 22.9,
+     "kills": 561
+    },
+    "gl": {
+     "acc": 9.8,
+     "kills": 170
+    },
+    "pg": {
+     "acc": 17.7,
+     "kills": 391
+    },
+    "mg": {
+     "acc": 24.8,
+     "kills": 136
+    }
+   },
+   "favMode": "tdm"
+  },
+  {
+   "id": 1,
+   "name": "kikedread",
+   "country": "pe",
+   "elo": 1445,
+   "eloDelta": 0,
+   "wins": 10,
+   "losses": 13,
+   "last5": [
+    "L",
+    "W",
+    "L",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 226,
+   "kills": 1310,
+   "deaths": 2079,
+   "rounds": 207,
+   "lastPlayed": "2026-12-01T01:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 24.7,
+     "kills": 555
+    },
+    "rg": {
+     "acc": 39.0,
+     "kills": 150
+    },
+    "rl": {
+     "acc": 33.3,
+     "kills": 105
+    },
+    "sg": {
+     "acc": 25.8,
+     "kills": 75
+    },
+    "gl": {
+     "acc": 12.3,
+     "kills": 165
+    },
+    "pg": {
+     "acc": 21.6,
+     "kills": 160
+    },
+    "mg": {
+     "acc": 23.9,
+     "kills": 100
+    }
+   },
+   "favMode": "ctf"
+  },
+  {
+   "id": 3,
+   "name": "Rayo.cl",
+   "country": "cl",
+   "elo": 1425,
+   "eloDelta": 0,
+   "wins": 10,
+   "losses": 21,
+   "last5": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 228,
+   "kills": 1288,
+   "deaths": 1503,
+   "rounds": 341,
+   "lastPlayed": "2026-11-30T23:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 25.5,
+     "kills": 210
+    },
+    "rg": {
+     "acc": 40.0,
+     "kills": 294
+    },
+    "rl": {
+     "acc": 31.4,
+     "kills": 147
+    },
+    "sg": {
+     "acc": 19.8,
+     "kills": 280
+    },
+    "gl": {
+     "acc": 11.7,
+     "kills": 98
+    },
+    "pg": {
+     "acc": 19.4,
+     "kills": 49
+    },
+    "mg": {
+     "acc": 23.0,
+     "kills": 210
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 21,
+   "name": "Nitro",
+   "country": "uy",
+   "elo": 1421,
+   "eloDelta": -2,
+   "wins": 33,
+   "losses": 39,
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "L",
+    "W"
+   ],
+   "dmgPerRound": 189,
+   "kills": 4155,
+   "deaths": 6195,
+   "rounds": 1008,
+   "lastPlayed": "2026-12-01T03:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 26.7,
+     "kills": 720
+    },
+    "rg": {
+     "acc": 35.9,
+     "kills": 1125
+    },
+    "rl": {
+     "acc": 35.7,
+     "kills": 1125
+    },
+    "sg": {
+     "acc": 22.2,
+     "kills": 150
+    },
+    "gl": {
+     "acc": 13.3,
+     "kills": 375
+    },
+    "pg": {
+     "acc": 21.0,
+     "kills": 345
+    },
+    "mg": {
+     "acc": 29.4,
+     "kills": 315
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 5,
+   "name": "Vortex",
+   "country": "cl",
+   "elo": 1418,
+   "eloDelta": 2,
+   "wins": 12,
+   "losses": 15,
+   "last5": [
+    "W",
+    "W",
+    "L",
+    "L",
+    "W"
+   ],
+   "dmgPerRound": 212,
+   "kills": 1038,
+   "deaths": 1170,
+   "rounds": 351,
+   "lastPlayed": "2026-11-30T08:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 26.4,
+     "kills": 144
+    },
+    "rg": {
+     "acc": 42.4,
+     "kills": 288
+    },
+    "rl": {
+     "acc": 32.5,
+     "kills": 270
+    },
+    "sg": {
+     "acc": 27.6,
+     "kills": 84
+    },
+    "gl": {
+     "acc": 6.5,
+     "kills": 48
+    },
+    "pg": {
+     "acc": 17.3,
+     "kills": 174
+    },
+    "mg": {
+     "acc": 24.7,
+     "kills": 30
+    }
+   },
+   "favMode": "ctf"
+  },
+  {
+   "id": 29,
+   "name": "Quiltro",
+   "country": "cl",
+   "elo": 1418,
+   "eloDelta": 0,
+   "wins": 6,
+   "losses": 8,
+   "last5": [
+    "W",
+    "L",
+    "W",
+    "L",
+    "L"
+   ],
+   "dmgPerRound": 203,
+   "kills": 768,
+   "deaths": 868,
+   "rounds": 196,
+   "lastPlayed": "2026-11-29T22:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 32.1,
+     "kills": 279
+    },
+    "rg": {
+     "acc": 39.8,
+     "kills": 54
+    },
+    "rl": {
+     "acc": 36.2,
+     "kills": 144
+    },
+    "sg": {
+     "acc": 25.7,
+     "kills": 99
+    },
+    "gl": {
+     "acc": 8.4,
+     "kills": 24
+    },
+    "pg": {
+     "acc": 19.8,
+     "kills": 102
+    },
+    "mg": {
+     "acc": 24.1,
+     "kills": 66
+    }
+   },
+   "favMode": "ca"
+  },
+  {
+   "id": 13,
+   "name": "Mapache",
+   "country": "cl",
+   "elo": 1325,
+   "eloDelta": -1,
+   "wins": 4,
+   "losses": 13,
+   "last5": [
+    "W",
+    "L",
+    "L",
+    "W",
+    "W"
+   ],
+   "dmgPerRound": 158,
+   "kills": 1128,
+   "deaths": 2820,
+   "rounds": 170,
+   "lastPlayed": "2026-11-22T20:00:00Z",
+   "weapons": {
+    "lg": {
+     "acc": 23.2,
+     "kills": 420
+    },
+    "rg": {
+     "acc": 32.9,
+     "kills": 228
+    },
+    "rl": {
+     "acc": 26.5,
+     "kills": 168
+    },
+    "sg": {
+     "acc": 20.9,
+     "kills": 108
+    },
+    "gl": {
+     "acc": 8.7,
+     "kills": 32
+    },
+    "pg": {
+     "acc": 13.3,
+     "kills": 108
+    },
+    "mg": {
+     "acc": 17.3,
+     "kills": 64
+    }
+   },
+   "favMode": "ffa"
+  }
+ ],
+ "matches": [
+  {
+   "id": 1001,
+   "date": "2026-12-01T03:07:00Z",
+   "mode": "ffa",
+   "map": "overkill",
+   "duration": 1020,
+   "scoreRed": 20,
+   "scoreBlue": 0,
+   "red": [
+    {
+     "name": "RailQueen",
+     "kills": 20,
+     "deaths": 3,
+     "dmg": 2857
+    },
+    {
+     "name": "^1Diablo",
+     "kills": 18,
+     "deaths": 13,
+     "dmg": 2694
+    },
+    {
+     "name": "Pumpkin",
+     "kills": 10,
+     "deaths": 4,
+     "dmg": 1352
+    },
+    {
+     "name": "Fantasma",
+     "kills": 9,
+     "deaths": 17,
+     "dmg": 1690
+    },
+    {
+     "name": "Shaft_God",
+     "kills": 3,
+     "deaths": 12,
+     "dmg": 329
+    },
+    {
+     "name": "LagMaster",
+     "kills": 3,
+     "deaths": 5,
+     "dmg": 689
+    }
+   ],
+   "blue": [],
+   "mvp": "RailQueen"
+  },
+  {
+   "id": 1010,
+   "date": "2026-11-30T14:00:00Z",
+   "mode": "tdm",
+   "map": "aerowalk",
+   "duration": 840,
+   "scoreRed": 100,
+   "scoreBlue": 74,
+   "red": [
+    {
+     "name": "Trueno",
+     "kills": 18,
+     "deaths": 20,
+     "dmg": 2733
+    },
+    {
+     "name": "Kaiser",
+     "kills": 23,
+     "deaths": 5,
+     "dmg": 2757
+    },
+    {
+     "name": "^1Diablo",
+     "kills": 29,
+     "deaths": 7,
+     "dmg": 3144
+    },
+    {
+     "name": "Pumpkin",
+     "kills": 30,
+     "deaths": 12,
+     "dmg": 3448
+    }
+   ],
+   "blue": [
+    {
+     "name": "Toxik",
+     "kills": 26,
+     "deaths": 21,
+     "dmg": 3749
+    },
+    {
+     "name": "Pebre",
+     "kills": 9,
+     "deaths": 10,
+     "dmg": 1698
+    },
+    {
+     "name": "NikoFrag",
+     "kills": 24,
+     "deaths": 23,
+     "dmg": 3251
+    },
+    {
+     "name": "Bichito",
+     "kills": 15,
+     "deaths": 27,
+     "dmg": 2724
+    }
+   ],
+   "mvp": "Toxik"
+  },
+  {
+   "id": 1006,
+   "date": "2026-11-30T02:46:00Z",
+   "mode": "ctf",
+   "map": "hiddenfortress",
+   "duration": 1020,
+   "scoreRed": 8,
+   "scoreBlue": 6,
+   "red": [
+    {
+     "name": "NikoFrag",
+     "kills": 25,
+     "deaths": 28,
+     "dmg": 3642
+    },
+    {
+     "name": "Rayo.cl",
+     "kills": 10,
+     "deaths": 15,
+     "dmg": 1469
+    },
+    {
+     "name": "Piraña",
+     "kills": 23,
+     "deaths": 28,
+     "dmg": 2916
+    },
+    {
+     "name": "Krampus",
+     "kills": 29,
+     "deaths": 17,
+     "dmg": 4329
+    }
+   ],
+   "blue": [
+    {
+     "name": "LagMaster",
+     "kills": 29,
+     "deaths": 13,
+     "dmg": 5090
+    },
+    {
+     "name": "Lucho.exe",
+     "kills": 30,
+     "deaths": 26,
+     "dmg": 5161
+    },
+    {
+     "name": "Machete",
+     "kills": 26,
+     "deaths": 15,
+     "dmg": 4865
+    },
+    {
+     "name": "Sombra",
+     "kills": 19,
+     "deaths": 10,
+     "dmg": 2785
+    }
+   ],
+   "mvp": "Lucho.exe"
+  },
+  {
+   "id": 1009,
+   "date": "2026-11-29T23:17:00Z",
+   "mode": "ca",
+   "map": "overkill",
+   "duration": 960,
+   "scoreRed": 10,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "LagMaster",
+     "kills": 13,
+     "deaths": 4,
+     "dmg": 2418
+    },
+    {
+     "name": "Condor",
+     "kills": 6,
+     "deaths": 17,
+     "dmg": 1799
+    },
+    {
+     "name": "Choclo",
+     "kills": 17,
+     "deaths": 15,
+     "dmg": 3050
+    },
+    {
+     "name": "Trueno",
+     "kills": 23,
+     "deaths": 28,
+     "dmg": 3025
+    }
+   ],
+   "blue": [
+    {
+     "name": "RailQueen",
+     "kills": 30,
+     "deaths": 11,
+     "dmg": 3386
+    },
+    {
+     "name": "Zorro",
+     "kills": 20,
+     "deaths": 17,
+     "dmg": 2075
+    },
+    {
+     "name": "Piraña",
+     "kills": 11,
+     "deaths": 28,
+     "dmg": 1825
+    },
+    {
+     "name": "Sombra",
+     "kills": 14,
+     "deaths": 11,
+     "dmg": 1850
+    }
+   ],
+   "mvp": "RailQueen"
+  },
+  {
+   "id": 1012,
+   "date": "2026-11-29T20:04:00Z",
+   "mode": "ca",
+   "map": "sinister",
+   "duration": 600,
+   "scoreRed": 9,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "Q-Bert",
+     "kills": 29,
+     "deaths": 4,
+     "dmg": 3914
+    },
+    {
+     "name": "Pebre",
+     "kills": 10,
+     "deaths": 4,
+     "dmg": 1860
+    },
+    {
+     "name": "Pumpkin",
+     "kills": 20,
+     "deaths": 25,
+     "dmg": 2467
+    },
+    {
+     "name": "Krampus",
+     "kills": 12,
+     "deaths": 4,
+     "dmg": 2090
+    }
+   ],
+   "blue": [
+    {
+     "name": "Vortex",
+     "kills": 10,
+     "deaths": 22,
+     "dmg": 1821
+    },
+    {
+     "name": "Pichanga",
+     "kills": 15,
+     "deaths": 27,
+     "dmg": 1906
+    },
+    {
+     "name": "Zorro",
+     "kills": 12,
+     "deaths": 4,
+     "dmg": 1825
+    },
+    {
+     "name": "Kaiser",
+     "kills": 20,
+     "deaths": 7,
+     "dmg": 2815
+    }
+   ],
+   "mvp": "Q-Bert"
+  },
+  {
+   "id": 1002,
+   "date": "2026-11-29T19:40:00Z",
+   "mode": "ffa",
+   "map": "sinister",
+   "duration": 720,
+   "scoreRed": 24,
+   "scoreBlue": 0,
+   "red": [
+    {
+     "name": "Shaft_God",
+     "kills": 24,
+     "deaths": 10,
+     "dmg": 3599
+    },
+    {
+     "name": "RailQueen",
+     "kills": 19,
+     "deaths": 14,
+     "dmg": 2772
+    },
+    {
+     "name": "Krampus",
+     "kills": 18,
+     "deaths": 21,
+     "dmg": 1857
+    },
+    {
+     "name": "Pichanga",
+     "kills": 15,
+     "deaths": 27,
+     "dmg": 1774
+    },
+    {
+     "name": "Trueno",
+     "kills": 6,
+     "deaths": 26,
+     "dmg": 726
+    },
+    {
+     "name": "Lucho.exe",
+     "kills": 4,
+     "deaths": 13,
+     "dmg": 593
+    }
+   ],
+   "blue": [],
+   "mvp": "Shaft_God"
+  },
+  {
+   "id": 1005,
+   "date": "2026-11-29T11:19:00Z",
+   "mode": "ctf",
+   "map": "aerowalk",
+   "duration": 420,
+   "scoreRed": 1,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "Bichito",
+     "kills": 7,
+     "deaths": 11,
+     "dmg": 1648
+    },
+    {
+     "name": "Kaiser",
+     "kills": 3,
+     "deaths": 19,
+     "dmg": 610
+    },
+    {
+     "name": "Sombra",
+     "kills": 25,
+     "deaths": 7,
+     "dmg": 3841
+    },
+    {
+     "name": "Huemul",
+     "kills": 16,
+     "deaths": 21,
+     "dmg": 2390
+    }
+   ],
+   "blue": [
+    {
+     "name": "Krampus",
+     "kills": 4,
+     "deaths": 3,
+     "dmg": 1512
+    },
+    {
+     "name": "Shaft_God",
+     "kills": 30,
+     "deaths": 28,
+     "dmg": 3283
+    },
+    {
+     "name": "Zer0Cool",
+     "kills": 13,
+     "deaths": 21,
+     "dmg": 1946
+    },
+    {
+     "name": "Zorro",
+     "kills": 4,
+     "deaths": 25,
+     "dmg": 641
+    }
+   ],
+   "mvp": "Sombra"
+  },
+  {
+   "id": 1023,
+   "date": "2026-11-29T03:47:00Z",
+   "mode": "ctf",
+   "map": "overkill",
+   "duration": 1200,
+   "scoreRed": 0,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "Mapache",
+     "kills": 29,
+     "deaths": 28,
+     "dmg": 4577
+    },
+    {
+     "name": "Shaft_God",
+     "kills": 18,
+     "deaths": 20,
+     "dmg": 2459
+    },
+    {
+     "name": "Pumpkin",
+     "kills": 29,
+     "deaths": 3,
+     "dmg": 3306
+    },
+    {
+     "name": "Bichito",
+     "kills": 28,
+     "deaths": 12,
+     "dmg": 3650
+    }
+   ],
+   "blue": [
+    {
+     "name": "^1Diablo",
+     "kills": 25,
+     "deaths": 8,
+     "dmg": 4388
+    },
+    {
+     "name": "RailQueen",
+     "kills": 16,
+     "deaths": 17,
+     "dmg": 2630
+    },
+    {
+     "name": "Lucho.exe",
+     "kills": 8,
+     "deaths": 7,
+     "dmg": 1451
+    },
+    {
+     "name": "Nitro",
+     "kills": 12,
+     "deaths": 7,
+     "dmg": 1811
+    }
+   ],
+   "mvp": "Mapache"
+  },
+  {
+   "id": 1020,
+   "date": "2026-11-29T00:30:00Z",
+   "mode": "ctf",
+   "map": "furiousheights",
+   "duration": 1020,
+   "scoreRed": 8,
+   "scoreBlue": 5,
+   "red": [
+    {
+     "name": "Bichito",
+     "kills": 19,
+     "deaths": 23,
+     "dmg": 3331
+    },
+    {
+     "name": "Piraña",
+     "kills": 28,
+     "deaths": 28,
+     "dmg": 4656
+    },
+    {
+     "name": "Caleta",
+     "kills": 17,
+     "deaths": 20,
+     "dmg": 2105
+    },
+    {
+     "name": "Toxik",
+     "kills": 16,
+     "deaths": 14,
+     "dmg": 2315
+    }
+   ],
+   "blue": [
+    {
+     "name": "ElTata",
+     "kills": 23,
+     "deaths": 17,
+     "dmg": 3077
+    },
+    {
+     "name": "Shaft_God",
+     "kills": 10,
+     "deaths": 10,
+     "dmg": 1572
+    },
+    {
+     "name": "Kaiser",
+     "kills": 25,
+     "deaths": 28,
+     "dmg": 3716
+    },
+    {
+     "name": "Lucho.exe",
+     "kills": 8,
+     "deaths": 18,
+     "dmg": 1561
+    }
+   ],
+   "mvp": "Piraña"
+  },
+  {
+   "id": 1022,
+   "date": "2026-11-28T14:32:00Z",
+   "mode": "ca",
+   "map": "toxicity",
+   "duration": 720,
+   "scoreRed": 7,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "Mapache",
+     "kills": 26,
+     "deaths": 23,
+     "dmg": 4277
+    },
+    {
+     "name": "Piraña",
+     "kills": 4,
+     "deaths": 12,
+     "dmg": 643
+    },
+    {
+     "name": "Condor",
+     "kills": 26,
+     "deaths": 28,
+     "dmg": 2915
+    },
+    {
+     "name": "Quiltro",
+     "kills": 10,
+     "deaths": 25,
+     "dmg": 1482
+    }
+   ],
+   "blue": [
+    {
+     "name": "Krampus",
+     "kills": 21,
+     "deaths": 6,
+     "dmg": 3186
+    },
+    {
+     "name": "Vortex",
+     "kills": 21,
+     "deaths": 14,
+     "dmg": 3739
+    },
+    {
+     "name": "Zer0Cool",
+     "kills": 23,
+     "deaths": 3,
+     "dmg": 3485
+    },
+    {
+     "name": "Q-Bert",
+     "kills": 15,
+     "deaths": 17,
+     "dmg": 3039
+    }
+   ],
+   "mvp": "Mapache"
+  },
+  {
+   "id": 1018,
+   "date": "2026-11-28T13:12:00Z",
+   "mode": "ca",
+   "map": "lostworld",
+   "duration": 780,
+   "scoreRed": 4,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "Huemul",
+     "kills": 15,
+     "deaths": 14,
+     "dmg": 1667
+    },
+    {
+     "name": "Kaiser",
+     "kills": 12,
+     "deaths": 19,
+     "dmg": 1464
+    },
+    {
+     "name": "Zorro",
+     "kills": 18,
+     "deaths": 14,
+     "dmg": 1963
+    },
+    {
+     "name": "Condor",
+     "kills": 22,
+     "deaths": 22,
+     "dmg": 3624
+    }
+   ],
+   "blue": [
+    {
+     "name": "RailQueen",
+     "kills": 27,
+     "deaths": 14,
+     "dmg": 4188
+    },
+    {
+     "name": "Choclo",
+     "kills": 10,
+     "deaths": 23,
+     "dmg": 1720
+    },
+    {
+     "name": "Krampus",
+     "kills": 28,
+     "deaths": 23,
+     "dmg": 4369
+    },
+    {
+     "name": "^1Diablo",
+     "kills": 29,
+     "deaths": 26,
+     "dmg": 3626
+    }
+   ],
+   "mvp": "Krampus"
+  },
+  {
+   "id": 1011,
+   "date": "2026-11-28T09:58:00Z",
+   "mode": "ca",
+   "map": "furiousheights",
+   "duration": 480,
+   "scoreRed": 6,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "Pichanga",
+     "kills": 14,
+     "deaths": 26,
+     "dmg": 3055
+    },
+    {
+     "name": "LagMaster",
+     "kills": 25,
+     "deaths": 12,
+     "dmg": 4353
+    },
+    {
+     "name": "Quiltro",
+     "kills": 28,
+     "deaths": 6,
+     "dmg": 3518
+    },
+    {
+     "name": "Kaiser",
+     "kills": 9,
+     "deaths": 12,
+     "dmg": 1820
+    }
+   ],
+   "blue": [
+    {
+     "name": "Toxik",
+     "kills": 15,
+     "deaths": 15,
+     "dmg": 1603
+    },
+    {
+     "name": "Trueno",
+     "kills": 30,
+     "deaths": 26,
+     "dmg": 3706
+    },
+    {
+     "name": "Vortex",
+     "kills": 12,
+     "deaths": 15,
+     "dmg": 2518
+    },
+    {
+     "name": "Fantasma",
+     "kills": 17,
+     "deaths": 18,
+     "dmg": 2206
+    }
+   ],
+   "mvp": "LagMaster"
+  },
+  {
+   "id": 1016,
+   "date": "2026-11-28T08:02:00Z",
+   "mode": "ca",
+   "map": "overkill",
+   "duration": 600,
+   "scoreRed": 10,
+   "scoreBlue": 7,
+   "red": [
+    {
+     "name": "Caleta",
+     "kills": 23,
+     "deaths": 8,
+     "dmg": 2982
+    },
+    {
+     "name": "Vortex",
+     "kills": 13,
+     "deaths": 28,
+     "dmg": 2020
+    },
+    {
+     "name": "Krampus",
+     "kills": 27,
+     "deaths": 21,
+     "dmg": 3512
+    },
+    {
+     "name": "Choclo",
+     "kills": 10,
+     "deaths": 6,
+     "dmg": 2073
+    }
+   ],
+   "blue": [
+    {
+     "name": "Pebre",
+     "kills": 28,
+     "deaths": 26,
+     "dmg": 3158
+    },
+    {
+     "name": "Sombra",
+     "kills": 8,
+     "deaths": 15,
+     "dmg": 1444
+    },
+    {
+     "name": "Trueno",
+     "kills": 19,
+     "deaths": 6,
+     "dmg": 2483
+    },
+    {
+     "name": "Lucho.exe",
+     "kills": 14,
+     "deaths": 11,
+     "dmg": 2430
+    }
+   ],
+   "mvp": "Krampus"
+  },
+  {
+   "id": 1004,
+   "date": "2026-11-27T19:21:00Z",
+   "mode": "ca",
+   "map": "bloodrun",
+   "duration": 1200,
+   "scoreRed": 0,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "Q-Bert",
+     "kills": 13,
+     "deaths": 21,
+     "dmg": 1495
+    },
+    {
+     "name": "Sombra",
+     "kills": 25,
+     "deaths": 4,
+     "dmg": 2956
+    },
+    {
+     "name": "Condor",
+     "kills": 25,
+     "deaths": 23,
+     "dmg": 4271
+    },
+    {
+     "name": "Zer0Cool",
+     "kills": 20,
+     "deaths": 21,
+     "dmg": 3438
+    }
+   ],
+   "blue": [
+    {
+     "name": "Pumpkin",
+     "kills": 25,
+     "deaths": 18,
+     "dmg": 4314
+    },
+    {
+     "name": "Pebre",
+     "kills": 23,
+     "deaths": 12,
+     "dmg": 3230
+    },
+    {
+     "name": "Krampus",
+     "kills": 19,
+     "deaths": 18,
+     "dmg": 3033
+    },
+    {
+     "name": "Quiltro",
+     "kills": 7,
+     "deaths": 23,
+     "dmg": 1843
+    }
+   ],
+   "mvp": "Pumpkin"
+  },
+  {
+   "id": 1007,
+   "date": "2026-11-27T07:41:00Z",
+   "mode": "ca",
+   "map": "almostlost",
+   "duration": 1140,
+   "scoreRed": 10,
+   "scoreBlue": 9,
+   "red": [
+    {
+     "name": "Vortex",
+     "kills": 14,
+     "deaths": 3,
+     "dmg": 2336
+    },
+    {
+     "name": "^1Diablo",
+     "kills": 5,
+     "deaths": 7,
+     "dmg": 1410
+    },
+    {
+     "name": "Choclo",
+     "kills": 19,
+     "deaths": 3,
+     "dmg": 2977
+    },
+    {
+     "name": "Pebre",
+     "kills": 30,
+     "deaths": 4,
+     "dmg": 4600
+    }
+   ],
+   "blue": [
+    {
+     "name": "Trueno",
+     "kills": 27,
+     "deaths": 27,
+     "dmg": 4626
+    },
+    {
+     "name": "Fantasma",
+     "kills": 17,
+     "deaths": 10,
+     "dmg": 2504
+    },
+    {
+     "name": "Q-Bert",
+     "kills": 10,
+     "deaths": 24,
+     "dmg": 1833
+    },
+    {
+     "name": "kikedread",
+     "kills": 17,
+     "deaths": 24,
+     "dmg": 2078
+    }
+   ],
+   "mvp": "Trueno"
+  },
+  {
+   "id": 1003,
+   "date": "2026-11-27T01:25:00Z",
+   "mode": "ctf",
+   "map": "overkill",
+   "duration": 1200,
+   "scoreRed": 3,
+   "scoreBlue": 8,
+   "red": [
+    {
+     "name": "Shaft_God",
+     "kills": 30,
+     "deaths": 8,
+     "dmg": 4665
+    },
+    {
+     "name": "Quiltro",
+     "kills": 24,
+     "deaths": 21,
+     "dmg": 3013
+    },
+    {
+     "name": "Toxik",
+     "kills": 7,
+     "deaths": 18,
+     "dmg": 1561
+    },
+    {
+     "name": "Lucho.exe",
+     "kills": 14,
+     "deaths": 21,
+     "dmg": 1793
+    }
+   ],
+   "blue": [
+    {
+     "name": "Machete",
+     "kills": 26,
+     "deaths": 5,
+     "dmg": 3698
+    },
+    {
+     "name": "Choclo",
+     "kills": 3,
+     "deaths": 8,
+     "dmg": 574
+    },
+    {
+     "name": "Bichito",
+     "kills": 29,
+     "deaths": 28,
+     "dmg": 4787
+    },
+    {
+     "name": "LagMaster",
+     "kills": 3,
+     "deaths": 16,
+     "dmg": 920
+    }
+   ],
+   "mvp": "Bichito"
+  },
+  {
+   "id": 1017,
+   "date": "2026-11-26T12:36:00Z",
+   "mode": "tdm",
+   "map": "bloodrun",
+   "duration": 840,
+   "scoreRed": 59,
+   "scoreBlue": 87,
+   "red": [
+    {
+     "name": "^1Diablo",
+     "kills": 3,
+     "deaths": 7,
+     "dmg": 790
+    },
+    {
+     "name": "Caleta",
+     "kills": 20,
+     "deaths": 22,
+     "dmg": 3760
+    },
+    {
+     "name": "Kaiser",
+     "kills": 27,
+     "deaths": 21,
+     "dmg": 3865
+    },
+    {
+     "name": "Sombra",
+     "kills": 9,
+     "deaths": 7,
+     "dmg": 1981
+    }
+   ],
+   "blue": [
+    {
+     "name": "ElTata",
+     "kills": 29,
+     "deaths": 4,
+     "dmg": 5087
+    },
+    {
+     "name": "LagMaster",
+     "kills": 24,
+     "deaths": 21,
+     "dmg": 3856
+    },
+    {
+     "name": "Machete",
+     "kills": 7,
+     "deaths": 23,
+     "dmg": 988
+    },
+    {
+     "name": "Vortex",
+     "kills": 27,
+     "deaths": 4,
+     "dmg": 4397
+    }
+   ],
+   "mvp": "ElTata"
+  },
+  {
+   "id": 1019,
+   "date": "2026-11-26T04:27:00Z",
+   "mode": "ca",
+   "map": "toxicity",
+   "duration": 420,
+   "scoreRed": 10,
+   "scoreBlue": 3,
+   "red": [
+    {
+     "name": "Zer0Cool",
+     "kills": 25,
+     "deaths": 7,
+     "dmg": 3432
+    },
+    {
+     "name": "Shaft_God",
+     "kills": 13,
+     "deaths": 5,
+     "dmg": 1692
+    },
+    {
+     "name": "Fantasma",
+     "kills": 29,
+     "deaths": 18,
+     "dmg": 4955
+    },
+    {
+     "name": "Machete",
+     "kills": 21,
+     "deaths": 8,
+     "dmg": 3430
+    }
+   ],
+   "blue": [
+    {
+     "name": "Toxik",
+     "kills": 25,
+     "deaths": 13,
+     "dmg": 3192
+    },
+    {
+     "name": "Bichito",
+     "kills": 29,
+     "deaths": 15,
+     "dmg": 4846
+    },
+    {
+     "name": "Quiltro",
+     "kills": 3,
+     "deaths": 28,
+     "dmg": 1184
+    },
+    {
+     "name": "LagMaster",
+     "kills": 19,
+     "deaths": 23,
+     "dmg": 2321
+    }
+   ],
+   "mvp": "Fantasma"
+  },
+  {
+   "id": 1014,
+   "date": "2026-11-26T01:41:00Z",
+   "mode": "tdm",
+   "map": "almostlost",
+   "duration": 1200,
+   "scoreRed": 64,
+   "scoreBlue": 65,
+   "red": [
+    {
+     "name": "Q-Bert",
+     "kills": 11,
+     "deaths": 27,
+     "dmg": 2223
+    },
+    {
+     "name": "RailQueen",
+     "kills": 15,
+     "deaths": 19,
+     "dmg": 2107
+    },
+    {
+     "name": "Sombra",
+     "kills": 10,
+     "deaths": 11,
+     "dmg": 2013
+    },
+    {
+     "name": "Bichito",
+     "kills": 28,
+     "deaths": 10,
+     "dmg": 4517
+    }
+   ],
+   "blue": [
+    {
+     "name": "Rayo.cl",
+     "kills": 25,
+     "deaths": 3,
+     "dmg": 3025
+    },
+    {
+     "name": "NikoFrag",
+     "kills": 14,
+     "deaths": 10,
+     "dmg": 2506
+    },
+    {
+     "name": "Shaft_God",
+     "kills": 18,
+     "deaths": 25,
+     "dmg": 2509
+    },
+    {
+     "name": "LagMaster",
+     "kills": 8,
+     "deaths": 21,
+     "dmg": 1338
+    }
+   ],
+   "mvp": "Bichito"
+  },
+  {
+   "id": 1000,
+   "date": "2026-11-25T20:31:00Z",
+   "mode": "ca",
+   "map": "overkill",
+   "duration": 360,
+   "scoreRed": 2,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "Bichito",
+     "kills": 26,
+     "deaths": 23,
+     "dmg": 4003
+    },
+    {
+     "name": "Piraña",
+     "kills": 30,
+     "deaths": 6,
+     "dmg": 4422
+    },
+    {
+     "name": "Zorro",
+     "kills": 7,
+     "deaths": 19,
+     "dmg": 1598
+    },
+    {
+     "name": "LagMaster",
+     "kills": 3,
+     "deaths": 20,
+     "dmg": 1034
+    }
+   ],
+   "blue": [
+    {
+     "name": "ElTata",
+     "kills": 21,
+     "deaths": 4,
+     "dmg": 4160
+    },
+    {
+     "name": "Shaft_God",
+     "kills": 19,
+     "deaths": 3,
+     "dmg": 1933
+    },
+    {
+     "name": "Krampus",
+     "kills": 27,
+     "deaths": 25,
+     "dmg": 3674
+    },
+    {
+     "name": "Sombra",
+     "kills": 13,
+     "deaths": 4,
+     "dmg": 1405
+    }
+   ],
+   "mvp": "Piraña"
+  },
+  {
+   "id": 1021,
+   "date": "2026-11-25T16:49:00Z",
+   "mode": "ca",
+   "map": "almostlost",
+   "duration": 540,
+   "scoreRed": 10,
+   "scoreBlue": 5,
+   "red": [
+    {
+     "name": "Caleta",
+     "kills": 11,
+     "deaths": 20,
+     "dmg": 1920
+    },
+    {
+     "name": "Shaft_God",
+     "kills": 6,
+     "deaths": 4,
+     "dmg": 1089
+    },
+    {
+     "name": "Krampus",
+     "kills": 14,
+     "deaths": 16,
+     "dmg": 3098
+    },
+    {
+     "name": "NikoFrag",
+     "kills": 11,
+     "deaths": 7,
+     "dmg": 1860
+    }
+   ],
+   "blue": [
+    {
+     "name": "kikedread",
+     "kills": 25,
+     "deaths": 20,
+     "dmg": 4618
+    },
+    {
+     "name": "Choclo",
+     "kills": 17,
+     "deaths": 13,
+     "dmg": 2961
+    },
+    {
+     "name": "LagMaster",
+     "kills": 14,
+     "deaths": 26,
+     "dmg": 2378
+    },
+    {
+     "name": "Lucho.exe",
+     "kills": 19,
+     "deaths": 15,
+     "dmg": 2180
+    }
+   ],
+   "mvp": "kikedread"
+  },
+  {
+   "id": 1008,
+   "date": "2026-11-25T09:44:00Z",
+   "mode": "ffa",
+   "map": "overkill",
+   "duration": 660,
+   "scoreRed": 30,
+   "scoreBlue": 0,
+   "red": [
+    {
+     "name": "Kaiser",
+     "kills": 30,
+     "deaths": 12,
+     "dmg": 5100
+    },
+    {
+     "name": "RailQueen",
+     "kills": 24,
+     "deaths": 8,
+     "dmg": 3183
+    },
+    {
+     "name": "Nitro",
+     "kills": 23,
+     "deaths": 22,
+     "dmg": 2894
+    },
+    {
+     "name": "Trueno",
+     "kills": 19,
+     "deaths": 24,
+     "dmg": 3807
+    },
+    {
+     "name": "NikoFrag",
+     "kills": 15,
+     "deaths": 15,
+     "dmg": 2894
+    },
+    {
+     "name": "Pichanga",
+     "kills": 8,
+     "deaths": 4,
+     "dmg": 1290
+    }
+   ],
+   "blue": [],
+   "mvp": "Kaiser"
+  },
+  {
+   "id": 1013,
+   "date": "2026-11-25T07:33:00Z",
+   "mode": "ca",
+   "map": "sinister",
+   "duration": 360,
+   "scoreRed": 10,
+   "scoreBlue": 2,
+   "red": [
+    {
+     "name": "Machete",
+     "kills": 15,
+     "deaths": 4,
+     "dmg": 1709
+    },
+    {
+     "name": "Shaft_God",
+     "kills": 30,
+     "deaths": 18,
+     "dmg": 4790
+    },
+    {
+     "name": "Choclo",
+     "kills": 29,
+     "deaths": 13,
+     "dmg": 3425
+    },
+    {
+     "name": "Mapache",
+     "kills": 25,
+     "deaths": 22,
+     "dmg": 3888
+    }
+   ],
+   "blue": [
+    {
+     "name": "Kaiser",
+     "kills": 24,
+     "deaths": 17,
+     "dmg": 2690
+    },
+    {
+     "name": "Zer0Cool",
+     "kills": 6,
+     "deaths": 5,
+     "dmg": 1716
+    },
+    {
+     "name": "Pichanga",
+     "kills": 28,
+     "deaths": 20,
+     "dmg": 4611
+    },
+    {
+     "name": "Caleta",
+     "kills": 11,
+     "deaths": 8,
+     "dmg": 1729
+    }
+   ],
+   "mvp": "Shaft_God"
+  },
+  {
+   "id": 1015,
+   "date": "2026-11-25T04:57:00Z",
+   "mode": "ffa",
+   "map": "aerowalk",
+   "duration": 480,
+   "scoreRed": 27,
+   "scoreBlue": 0,
+   "red": [
+    {
+     "name": "Piraña",
+     "kills": 27,
+     "deaths": 15,
+     "dmg": 4695
+    },
+    {
+     "name": "kikedread",
+     "kills": 25,
+     "deaths": 14,
+     "dmg": 4443
+    },
+    {
+     "name": "Pichanga",
+     "kills": 17,
+     "deaths": 15,
+     "dmg": 2717
+    },
+    {
+     "name": "Sombra",
+     "kills": 10,
+     "deaths": 27,
+     "dmg": 1671
+    },
+    {
+     "name": "Bichito",
+     "kills": 5,
+     "deaths": 27,
+     "dmg": 1180
+    },
+    {
+     "name": "^1Diablo",
+     "kills": 5,
+     "deaths": 3,
+     "dmg": 1259
+    }
+   ],
+   "blue": [],
+   "mvp": "Piraña"
+  }
+ ],
+ "members": [
+  {
+   "name": "Sombra",
+   "discord": "sombra",
+   "joined": "2025-12-06T04:00:00Z",
+   "level": 8,
+   "levelName": "Leyenda Delta9",
+   "xp": 33955,
+   "xpLevelStart": 32000,
+   "xpNext": null,
+   "role": "Admin",
+   "verified": true,
+   "aiTier": "All-round",
+   "aiNote": ""
+  },
+  {
+   "name": "Choclo",
+   "discord": "choclo",
+   "joined": "2026-03-26T04:00:00Z",
+   "level": 8,
+   "levelName": "Leyenda Delta9",
+   "xp": 33117,
+   "xpLevelStart": 32000,
+   "xpNext": null,
+   "role": "Veterano",
+   "verified": true,
+   "aiTier": "Precisión",
+   "aiNote": ""
+  },
+  {
+   "name": "LagMaster",
+   "discord": "lagmaster",
+   "joined": "2026-06-23T04:00:00Z",
+   "level": 7,
+   "levelName": "Comandante",
+   "xp": 27996,
+   "xpLevelStart": 20000,
+   "xpNext": 32000,
+   "role": "Moderador",
+   "verified": true,
+   "aiTier": "All-round",
+   "aiNote": ""
+  },
+  {
+   "name": "RailQueen",
+   "discord": "railqueen",
+   "joined": "2026-02-18T04:00:00Z",
+   "level": 7,
+   "levelName": "Comandante",
+   "xp": 27682,
+   "xpLevelStart": 20000,
+   "xpNext": 32000,
+   "role": "Moderador",
+   "verified": false,
+   "aiTier": "Precisión",
+   "aiNote": ""
+  },
+  {
+   "name": "Trueno",
+   "discord": "trueno",
+   "joined": "2026-04-06T04:00:00Z",
+   "level": 7,
+   "levelName": "Comandante",
+   "xp": 27598,
+   "xpLevelStart": 20000,
+   "xpNext": 32000,
+   "role": "Miembro",
+   "verified": true,
+   "aiTier": "Precisión",
+   "aiNote": ""
+  },
+  {
+   "name": "Zorro",
+   "discord": "zorro",
+   "joined": "2026-09-24T04:00:00Z",
+   "level": 7,
+   "levelName": "Comandante",
+   "xp": 25654,
+   "xpLevelStart": 20000,
+   "xpNext": 32000,
+   "role": "Moderador",
+   "verified": true,
+   "aiTier": "Agresivo",
+   "aiNote": ""
+  },
+  {
+   "name": "Q-Bert",
+   "discord": "q-bert",
+   "joined": "2026-05-22T04:00:00Z",
+   "level": 7,
+   "levelName": "Comandante",
+   "xp": 24975,
+   "xpLevelStart": 20000,
+   "xpNext": 32000,
+   "role": "Miembro",
+   "verified": true,
+   "aiTier": "Soporte",
+   "aiNote": ""
+  },
+  {
+   "name": "Fantasma",
+   "discord": "fantasma",
+   "joined": "2025-11-21T04:00:00Z",
+   "level": 7,
+   "levelName": "Comandante",
+   "xp": 23175,
+   "xpLevelStart": 20000,
+   "xpNext": 32000,
+   "role": "Miembro",
+   "verified": false,
+   "aiTier": "Táctico",
+   "aiNote": ""
+  },
+  {
+   "name": "Rayo.cl",
+   "discord": "rayo_cl",
+   "joined": "2026-06-01T04:00:00Z",
+   "level": 7,
+   "levelName": "Comandante",
+   "xp": 23115,
+   "xpLevelStart": 20000,
+   "xpNext": 32000,
+   "role": "Miembro",
+   "verified": true,
+   "aiTier": "Agresivo",
+   "aiNote": ""
+  },
+  {
+   "name": "Toxik",
+   "discord": "toxik",
+   "joined": "2025-10-28T04:00:00Z",
+   "level": 7,
+   "levelName": "Comandante",
+   "xp": 22620,
+   "xpLevelStart": 20000,
+   "xpNext": 32000,
+   "role": "Moderador",
+   "verified": false,
+   "aiTier": "Táctico",
+   "aiNote": ""
+  },
+  {
+   "name": "Zer0Cool",
+   "discord": "zer0cool",
+   "joined": "2026-10-08T04:00:00Z",
+   "level": 7,
+   "levelName": "Comandante",
+   "xp": 20626,
+   "xpLevelStart": 20000,
+   "xpNext": 32000,
+   "role": "Miembro",
+   "verified": true,
+   "aiTier": "Soporte",
+   "aiNote": ""
+  },
+  {
+   "name": "Vortex",
+   "discord": "vortex",
+   "joined": "2026-01-16T04:00:00Z",
+   "level": 6,
+   "levelName": "Capitán",
+   "xp": 16711,
+   "xpLevelStart": 12000,
+   "xpNext": 20000,
+   "role": "Veterano",
+   "verified": true,
+   "aiTier": "Soporte",
+   "aiNote": ""
+  },
+  {
+   "name": "Krampus",
+   "discord": "krampus",
+   "joined": "2026-04-02T04:00:00Z",
+   "level": 6,
+   "levelName": "Capitán",
+   "xp": 15453,
+   "xpLevelStart": 12000,
+   "xpNext": 20000,
+   "role": "Miembro",
+   "verified": true,
+   "aiTier": "Agresivo",
+   "aiNote": ""
+  },
+  {
+   "name": "kikedread",
+   "discord": "kikedread",
+   "joined": "2026-03-20T04:00:00Z",
+   "level": 6,
+   "levelName": "Capitán",
+   "xp": 15277,
+   "xpLevelStart": 12000,
+   "xpNext": 20000,
+   "role": "Admin",
+   "verified": true,
+   "aiTier": "Soporte",
+   "aiNote": ""
+  },
+  {
+   "name": "Pumpkin",
+   "discord": "pumpkin",
+   "joined": "2026-11-09T04:00:00Z",
+   "level": 6,
+   "levelName": "Capitán",
+   "xp": 14446,
+   "xpLevelStart": 12000,
+   "xpNext": 20000,
+   "role": "Miembro",
+   "verified": false,
+   "aiTier": "Agresivo",
+   "aiNote": ""
+  },
+  {
+   "name": "Shaft_God",
+   "discord": "shaft_god",
+   "joined": "2026-11-12T04:00:00Z",
+   "level": 6,
+   "levelName": "Capitán",
+   "xp": 12506,
+   "xpLevelStart": 12000,
+   "xpNext": 20000,
+   "role": "Miembro",
+   "verified": true,
+   "aiTier": "Precisión",
+   "aiNote": ""
+  },
+  {
+   "name": "Mapache",
+   "discord": "mapache",
+   "joined": "2026-07-27T04:00:00Z",
+   "level": 5,
+   "levelName": "Teniente",
+   "xp": 11698,
+   "xpLevelStart": 7000,
+   "xpNext": 12000,
+   "role": "Miembro",
+   "verified": true,
+   "aiTier": "All-round",
+   "aiNote": ""
+  },
+  {
+   "name": "Bichito",
+   "discord": "bichito",
+   "joined": "2026-01-17T04:00:00Z",
+   "level": 5,
+   "levelName": "Teniente",
+   "xp": 10998,
+   "xpLevelStart": 7000,
+   "xpNext": 12000,
+   "role": "Veterano",
+   "verified": true,
+   "aiTier": "Precisión",
+   "aiNote": ""
+  },
+  {
+   "name": "ElTata",
+   "discord": "eltata",
+   "joined": "2025-12-02T04:00:00Z",
+   "level": 5,
+   "levelName": "Teniente",
+   "xp": 9573,
+   "xpLevelStart": 7000,
+   "xpNext": 12000,
+   "role": "Miembro",
+   "verified": true,
+   "aiTier": "Agresivo",
+   "aiNote": ""
+  },
+  {
+   "name": "Quiltro",
+   "discord": "quiltro",
+   "joined": "2025-12-24T04:00:00Z",
+   "level": 5,
+   "levelName": "Teniente",
+   "xp": 8339,
+   "xpLevelStart": 7000,
+   "xpNext": 12000,
+   "role": "Miembro",
+   "verified": true,
+   "aiTier": "Soporte",
+   "aiNote": ""
+  },
+  {
+   "name": "Condor",
+   "discord": "condor",
+   "joined": "2026-02-08T04:00:00Z",
+   "level": 3,
+   "levelName": "Cabo",
+   "xp": 3277,
+   "xpLevelStart": 1500,
+   "xpNext": 3500,
+   "role": "Veterano",
+   "verified": true,
+   "aiTier": "Precisión",
+   "aiNote": ""
+  },
+  {
+   "name": "Pichanga",
+   "discord": "pichanga",
+   "joined": "2026-05-23T04:00:00Z",
+   "level": 3,
+   "levelName": "Cabo",
+   "xp": 2327,
+   "xpLevelStart": 1500,
+   "xpNext": 3500,
+   "role": "Miembro",
+   "verified": true,
+   "aiTier": "All-round",
+   "aiNote": ""
+  }
+ ]
+}
