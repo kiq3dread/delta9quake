@@ -2,78 +2,682 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Estadísticas · THC Δ9 · Delta9 Quake</title>
-<meta name="description" content="Servidores en vivo y estadísticas del clan THC Δ9 en los servidores Quake Live de Delta9.">
+<meta name="description" content="Ranking, partidas, armas y miembros del clan THC Δ9 en los servidores Quake Live de Delta9.">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:title" content="Estadísticas · THC Δ9">
 <meta property="og:image" content="https://www.delta9quake.com/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Diseño: barra de secciones arriba, franja de portada con el banner del clan, y debajo una vista por sección
+   (resumen, ranking, partidas, armas, miembros) más fichas de jugador y de partida. Un solo tema oscuro, el del clan. */
+:root{
+  color-scheme:dark;
+  --bg:#0b0c0f; --bg2:#101217; --card:#14171c; --card2:#191d23; --line:#242931; --line2:#30363f;
+  --fg:#ecebe7; --muted:#8e949d; --dim:#5f656e;
+  --red:#de3424; --gold:#ffb020; --green:#4ade6b; --blue:#4ea1ff; --win:#4ade6b; --loss:#ff5d6c;
+  --display:'Chakra Petch',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.num,td.n,th.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.gut{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* barra superior */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,12,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .gut{display:flex;align-items:center;gap:1.5rem;min-height:58px}
+.brand{display:flex;align-items:center;gap:.6rem;font:700 1rem var(--display);letter-spacing:.14em;white-space:nowrap}
+.brand img{height:34px}
+.brand b{color:var(--red)}
+.nav{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:.5rem .8rem;border-radius:6px;font:600 .78rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.nav a:hover{color:var(--fg);background:var(--card)}
+.nav a.on{color:var(--fg);background:var(--card2);box-shadow:inset 0 -2px 0 var(--red)}
+.preview{margin-left:auto;font:600 .65rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,176,32,.35);padding:.2rem .5rem;border-radius:4px;white-space:nowrap}
+
+/* portada */
+.cover{position:relative;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
+.cover::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/banner-thc.webp) center/cover;opacity:.28}
+.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,12,15,.85) 15%,rgba(11,12,15,.35) 60%,rgba(11,12,15,.8)),linear-gradient(0deg,rgba(11,12,15,.6),transparent 60%)}
+.cover .gut{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-block:2rem}
+.cover-id{display:flex;align-items:center;gap:1.2rem;min-width:0}
+.cover-id img{width:96px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.8))}
+.eyebrow{font:600 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+h1{font:700 clamp(1.8rem,4.5vw,2.8rem)/1.05 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:.25rem 0;text-wrap:balance}
+.sub{color:var(--muted);font-size:.85rem;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:min(100%,520px)}
+.kpi{background:rgba(20,23,28,.92);padding:.75rem 1rem}
+.kpi small{display:block;font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi strong{font:700 1.35rem var(--mono)}
+.kpi.rec strong{color:var(--gold)} .kpi.rec span{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .kpi.rec:hover{background:rgba(25,29,35,.95)}
+
+main{padding-block:1.8rem 3rem}
+h2{font:700 1.05rem var(--display);letter-spacing:.12em;text-transform:uppercase;margin:0 0 .9rem;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+h2 small{font:500 .72rem var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+.sec{margin-bottom:2.2rem}
+.grid{display:grid;gap:.8rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px}
+
+/* líderes */
+.leaders{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.leader{padding:.9rem 1rem;display:flex;flex-direction:column;gap:.15rem}
+.leader small{font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.leader .who{font:600 1rem var(--display);letter-spacing:.03em}
+.leader .val{font:700 1.4rem var(--mono);color:var(--gold)}
+.leader .val span{font-size:.75rem;color:var(--muted);margin-left:.25rem}
+
+/* tablas */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg2);position:sticky;top:0}
+th[data-k]{cursor:pointer;user-select:none}
+th[data-k]:hover{color:var(--fg)}
+th.sorted{color:var(--gold)}
+th.n,td.n{text-align:right}
+tr:last-child td{border-bottom:0}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover td{background:var(--card2)}
+td.pos{color:var(--dim);font-family:var(--mono);width:2.5rem}
+tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} tr:nth-child(3) td.pos{color:#d08a4e}
+.pname{font-weight:600}
+.cc{display:inline-block;font:600 .6rem var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:3px;padding:0 .25rem;margin-right:.4rem;text-transform:uppercase;vertical-align:1px}
+.tag{font-family:var(--mono);font-size:.8rem;margin-left:.35rem}
+.form{display:inline-flex;gap:3px}
+.form i{width:16px;height:16px;border-radius:3px;font:700 .58rem/16px var(--mono);text-align:center;font-style:normal;color:#0b0c0f}
+.form .W{background:var(--win)} .form .L{background:var(--loss)}
+.bar{display:inline-block;width:60px;height:5px;background:var(--line2);border-radius:3px;vertical-align:middle;margin-left:.45rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.muted{color:var(--muted)} .dim{color:var(--dim)}
+.good{color:var(--win)} .bad{color:var(--loss)}
+
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}
+.search{display:flex;align-items:center;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 .7rem;flex:1 1 220px;max-width:320px}
+.search input{background:none;border:0;color:var(--fg);font:inherit;padding:.5rem 0;width:100%;outline:none}
+.chip{padding:.4rem .75rem;border:1px solid var(--line);border-radius:999px;font:600 .72rem var(--display);letter-spacing:.06em;color:var(--muted);background:var(--card)}
+.chip.on{color:var(--fg);border-color:var(--red);background:rgba(222,52,36,.12)}
+
+/* partidas */
+.matches{display:flex;flex-direction:column;gap:.5rem}
+.mrow{display:grid;grid-template-columns:7.5rem 1fr auto 6.5rem;gap:1rem;align-items:center;padding:.7rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.mrow:hover{border-color:var(--line2);background:var(--card2)}
+.mrow .when{font:500 .75rem var(--mono);color:var(--muted)}
+.mrow .map{font:600 .95rem var(--display);letter-spacing:.04em;text-transform:capitalize}
+.srv{display:inline-block;font:600 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.1rem .4rem;border-radius:3px;margin-left:.5rem;vertical-align:2px}
+.srv.ent{color:var(--blue);background:rgba(78,161,255,.12)} .srv.ra3{color:#ff7a4d;background:rgba(255,122,77,.12)} .srv.ami{color:var(--gold);background:rgba(255,176,32,.12)}
+.score{font:700 1.15rem var(--mono);display:flex;gap:.45rem;align-items:center}
+.score .r{color:#ff6b5b} .score .b{color:var(--blue)} .score .lose{opacity:.45}
+.mrow .who{font-size:.75rem;color:var(--muted);text-align:right;line-height:1.35}
+.mrow .who b{color:var(--fg);font-weight:600}
+
+/* ficha */
+.back{display:inline-flex;gap:.4rem;align-items:center;color:var(--muted);font:600 .75rem var(--display);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.back:hover{color:var(--fg)}
+.head{display:flex;gap:1.5rem;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:1.4rem}
+.head h1{font-size:clamp(1.6rem,4vw,2.3rem);text-transform:none}
+.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.stat{padding:.75rem .9rem}
+.stat small{display:block;font:600 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stat strong{font:700 1.3rem var(--mono)}
+.stat.hl{border-color:rgba(255,176,32,.4)} .stat.hl strong{color:var(--gold)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem}
+.wbars{padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.7rem}
+.wb{display:grid;grid-template-columns:8.5rem 1fr 3.6rem 3.6rem;gap:.7rem;align-items:center;font-size:.82rem}
+.wb .t{height:9px;background:var(--line);border-radius:5px;overflow:hidden;position:relative}
+.wb .t i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--green),#9be26a);border-radius:5px}
+.wb .n{text-align:right;font-family:var(--mono)}
+.scale{display:grid;grid-template-columns:8.5rem 1fr 3.6rem 3.6rem;gap:.7rem;font:500 .6rem var(--mono);color:var(--dim)}
+.scale div{display:flex;justify-content:space-between}
+.medals{padding:1rem 1.1rem;display:flex;flex-wrap:wrap;gap:.45rem}
+.medal{display:flex;gap:.4rem;align-items:baseline;padding:.35rem .6rem;border:1px solid var(--line2);border-radius:6px;background:var(--bg2);font-size:.78rem}
+.medal{align-items:center}
+.mi{display:block;flex:none}
+.mm{display:inline-flex;align-items:flex-end;margin-right:.35rem;position:relative}
+.mm i{font:700 .6rem var(--mono);font-style:normal;color:var(--gold);margin-left:-4px}
+.medal b{font-family:var(--mono);color:var(--gold)}
+.badge{display:inline-block;font:700 .58rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.08rem .35rem;border-radius:3px;margin-left:.4rem;vertical-align:1px}
+.badge.mvp{background:var(--gold);color:#0b0c0f}
+.badge.low{background:var(--line2);color:var(--muted)}
+.res{font:700 .65rem var(--mono);padding:.12rem .4rem;border-radius:3px}
+.res.W{background:rgba(74,222,107,.15);color:var(--win)} .res.L{background:rgba(255,93,108,.13);color:var(--loss)}
+.team{margin-bottom:1.2rem}
+.team h3{font:700 .85rem var(--display);letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5rem;display:flex;gap:.6rem;align-items:center}
+.team.red h3{color:#ff6b5b} .team.blue h3{color:var(--blue)}
+.wins{font:600 .6rem var(--mono);padding:.12rem .4rem;border-radius:3px;background:rgba(74,222,107,.15);color:var(--win);letter-spacing:.08em}
+.bigscore{display:flex;align-items:center;gap:1rem;font:700 2.4rem var(--mono)}
+
+/* armas */
+.weapons{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.wcard{padding:1rem 1.1rem}
+.mcards{display:flex;flex-direction:column;gap:1rem}
+.mcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mcard:hover{border-color:var(--line2)}
+.mch{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.9rem 1.1rem;background:linear-gradient(90deg,rgba(255,107,91,.10),transparent 35%,transparent 65%,rgba(78,161,255,.10));border-bottom:1px solid var(--line)}
+.mch .map{font:700 1.2rem var(--display);letter-spacing:.05em;text-transform:uppercase}
+.bigsc{display:flex;align-items:center;gap:.7rem;font:700 2rem/1 var(--mono)}
+.bigsc .r{color:#ff6b5b} .bigsc .b{color:var(--blue)} .bigsc i{font-style:normal;color:var(--dim)} .bigsc .lose{opacity:.4}
+.mcb{display:grid;grid-template-columns:1fr 1fr}
+.mcb.one{grid-template-columns:1fr}
+.sb{min-width:0;padding:.7rem .9rem;overflow-x:auto}
+.sb+.sb{border-left:1px solid var(--line)}
+.sb.red{background:linear-gradient(180deg,rgba(255,107,91,.07),transparent 60%)}
+.sb.blue{background:linear-gradient(180deg,rgba(78,161,255,.07),transparent 60%)}
+.sbh{display:flex;align-items:center;gap:.5rem;font:700 .78rem var(--display);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.3rem}
+.sb.red .sbh{color:#ff6b5b} .sb.blue .sbh{color:var(--blue)}
+.sbh em{font:600 .58rem var(--mono);font-style:normal;letter-spacing:.08em;padding:.1rem .35rem;border-radius:3px;background:rgba(74,222,107,.15);color:var(--win)}
+.sbh b{margin-left:auto;font:700 1rem var(--mono)}
+.sbt{min-width:0;width:100%;font-size:.82rem}
+.sbt th,.sbt td{padding:.3rem .4rem;border-bottom:1px solid rgba(36,41,49,.6);background:none;position:static}
+.sbt tbody tr:last-child td{border-bottom:1px solid var(--line2)}
+.sbt tfoot td{color:var(--muted);font:600 .72rem var(--mono);border-bottom:0}
+.awards{display:flex;gap:.6rem 1.6rem;flex-wrap:wrap;align-items:center;padding:.65rem 1.1rem;border-top:1px solid var(--line);background:var(--bg2);font-size:.82rem;font-weight:600}
+.awards small{display:block;font:600 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.awards .go{margin-left:auto;color:var(--green);font:700 .7rem var(--display);letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:760px){.mcb{grid-template-columns:1fr}.sb+.sb{border-left:0;border-top:1px solid var(--line)}.bigsc{font-size:1.6rem}}
+.bgfix{position:fixed;inset:-40px;z-index:-1;background:url(img/banner-thc.webp) center/cover no-repeat;filter:blur(16px) brightness(.32) saturate(1.1)}
+.bgfix::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(11,12,15,.75) 100%)}
+.crn{color:var(--gold);vertical-align:-1px}
+.champ{display:flex;align-items:center;gap:.6rem;padding:.45rem .8rem;border:1px solid rgba(255,176,32,.4);border-radius:10px;background:rgba(255,176,32,.08)}
+.champ .crn{width:30px;height:21px;filter:drop-shadow(0 0 8px rgba(255,176,32,.5))}
+.champ small{display:block;font:600 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.champ b{font:700 1rem var(--display)}
+.champ strong{font:700 1.6rem var(--mono);color:var(--gold);margin-left:.4rem}.champ strong span{font-size:.65rem;color:var(--muted);margin-left:.25rem}
+.champ.big strong{font-size:2.2rem}
+.sb.ra3{background:linear-gradient(180deg,rgba(255,122,77,.07),transparent 60%)} .sb.ra3 .sbh{color:#ff7a4d}
+.team.ra3 h3{color:#ff7a4d}
+.subnav{border-top:1px solid var(--line)}
+.subnav .gut{display:flex;align-items:center;min-height:38px}
+.modes{display:flex;gap:.2rem}
+.modes button{font:700 .7rem var(--display);letter-spacing:.14em;padding:.3rem .8rem;border-radius:5px;color:var(--muted)}
+.modes button:hover{color:var(--fg);background:var(--card)}
+.modes button.on{background:var(--red);color:#fff}
+.origin{font-size:.8rem;color:var(--muted);margin:-.6rem 0 1rem;padding:.55rem .8rem;border-left:2px solid var(--gold);background:rgba(255,176,32,.06);border-radius:0 6px 6px 0}
+.origin b{color:var(--fg);font-weight:600}
+.wi{flex:none;display:block}
+.recs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rec.neg .val{color:var(--loss)}
+@media (max-width:900px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.top5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1000px){.top5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.top5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mvpw{display:flex;justify-content:flex-start;align-items:center;gap:1.2rem;flex-wrap:wrap;padding:1.2rem 1.4rem;border-color:rgba(255,176,32,.45);
+  background:linear-gradient(110deg,rgba(255,176,32,.14),rgba(222,52,36,.08) 45%,var(--card) 75%)}
+.mvpbig{display:flex;flex-direction:column;align-items:center;gap:.2rem;font:700 clamp(2.6rem,7vw,4.2rem)/.9 var(--display);letter-spacing:.06em;color:var(--gold);text-shadow:0 0 28px rgba(255,176,32,.45),0 0 2px rgba(255,176,32,.9);padding-right:1.3rem;border-right:2px solid rgba(255,176,32,.35)}
+.crown{width:clamp(40px,6vw,58px);height:auto;filter:drop-shadow(0 0 12px rgba(255,176,32,.6))}
+.mvpw>div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.mvpw .eyebrow{color:var(--gold)}
+.mvpn{font:700 clamp(1.5rem,3.5vw,2.1rem)/1.1 var(--display);letter-spacing:.03em}
+.mvps{display:flex;gap:1.4rem}
+.mvps small{display:block;font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mvps strong{font:700 1.3rem var(--mono)}
+.wlead{position:relative;overflow:hidden}
+.wlead .wi{position:absolute;right:.9rem;top:.9rem;opacity:.9}
+.wlead::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--wc)}
+.wcard{position:relative;overflow:hidden}
+.wcard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--wc)}
+.whead{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem}
+.whead .wi{padding:.45rem;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;width:58px;height:58px}
+.wtop{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;padding:.7rem .8rem;background:var(--bg2);border:1px solid var(--line);border-radius:8px;margin-bottom:.3rem}
+.wtop small{grid-column:1/-1;font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wtop b{font:700 1rem var(--display)} .wtop strong{font:700 1.2rem var(--mono);color:var(--gold)}
+.wtop .t{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;position:relative;margin-top:.35rem}
+.wtop .t i{position:absolute;inset:0 auto 0 0;background:var(--wc);border-radius:3px}
+.wtop .t em{position:absolute;top:-3px;width:2px;height:12px;background:var(--fg);opacity:.7}
+.wcard h3{font:700 1rem var(--display);letter-spacing:.1em;text-transform:uppercase;margin:0}
+.wcard h3 span{font:600 .62rem var(--mono);color:var(--muted);letter-spacing:.08em}
+.wcard ol{list-style:none;margin:.6rem 0 0;padding:0;display:flex;flex-direction:column;gap:.35rem}
+.wcard li{display:grid;grid-template-columns:1.3rem 1fr auto auto;gap:.6rem;align-items:center;font-size:.83rem;padding:.25rem 0;border-bottom:1px dashed var(--line)}
+.wcard li:last-child{border-bottom:0}
+.wcard li .p{color:var(--dim);font-family:var(--mono);font-size:.72rem}
+.wcard li:first-child .p{color:var(--gold)}
+
+/* miembros */
+.members{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.mem{padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.mem .r{font:600 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.mem .nm{font:700 1.1rem var(--display)}
+.mem dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:0;font-size:.8rem}
+.mem dt{color:var(--muted)} .mem dd{margin:0;text-align:right;font-family:var(--mono)}
+
+.note{color:var(--dim);font-size:.75rem;margin-top:.8rem}
+.empty{padding:2rem;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:.75rem}
+footer .gut{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding-block:1.4rem}
+footer img{height:26px;opacity:.7}
+
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;width:100%}
+  .mrow{grid-template-columns:1fr auto;gap:.3rem .8rem}
+  .mrow .when{grid-column:1/-1}
+  .mrow .who{grid-column:1/-1;text-align:left}
+  .cover-id img{width:64px}
+  .wb,.scale{grid-template-columns:6.5rem 1fr 3.2rem 3rem}
+  .preview{display:none}
+}
+@media (prefers-reduced-motion:no-preference){.view{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
+</style>
 </head>
 <body>
-<div class="bg-art" aria-hidden="true"></div>
 
-<header class="top">
-  <a class="brand" href="index.html"><img src="img/thc-icon-160.png" alt="THC Δ9" class="brand-icon"><span>DELTA<b>9</b> STATS</span></a>
-  <div class="server" id="server"></div>
+<div class="bgfix" aria-hidden="true"></div>
+<header class="top"><div class="gut">
+  <a class="brand" href="index.html"><img src="img/thc-icon-160.png" alt=""><span>DELTA<b>9</b></span></a>
+  <nav class="nav" id="nav">
+    <a href="index.html">Portada</a>
+    <a href="#inicio" data-v="inicio">Resumen</a>
+    <a href="#ranking" data-v="ranking">Ranking</a>
+    <a href="#partidas" data-v="partidas">Partidas</a>
+    <a href="#armas" data-v="armas">Armas</a>
+    <a href="#miembros" data-v="miembros">Miembros</a>
+  </nav>
+</div>
+<div class="subnav"><div class="gut"><div class="modes" id="modes" role="tablist" aria-label="Modo de juego"></div></div></div>
 </header>
 
-<div class="ticker" aria-label="Destacados"><div class="ticker-track" id="ticker"></div></div>
-
-<section class="hero-art">
-  <img src="img/thc-molecule.svg" class="mol" alt="" aria-hidden="true">
-  <div class="wrap hero">
-    <div class="hero-left">
-      <img src="img/thc-icon.png" alt="Clan THC Δ9" class="hero-icon">
-      <div>
-        <p class="eyebrow" id="season"></p>
-        <h1>Estadísticas</h1>
-        <p class="sub" id="updated"></p>
-      </div>
+<section class="cover"><div class="gut">
+  <div class="cover-id">
+    <img src="img/thc-icon.png" alt="Clan THC Δ9">
+    <div>
+      <div class="eyebrow" id="season">Temporada 1</div>
+      <h1>Estadísticas Delta 9</h1>
+      <p class="sub" id="updated">Cargando datos de los servidores…</p>
     </div>
-    <div class="kpis" id="kpis"></div>
   </div>
-</section>
+  <div class="kpis" id="kpis"></div>
+</div></section>
 
-<main class="wrap">
-  <section class="srv-section">
-    <h2><img src="img/thc-icon-160.png" alt="" style="height:22px">Nuestros servidores <span id="liveUpdated" class="live-up"></span></h2>
-    <div class="srv-sum" id="srvSum"></div>
-    <div class="servers" id="liveServers"><p class="srv-empty">Consultando servidores…</p></div>
-  </section>
+<main class="gut" id="app"><div class="empty">Cargando estadísticas…</div></main>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="ranking">Ranking</button>
-    <button class="tab" data-tab="partidas">Partidas</button>
-    <button class="tab" data-tab="armas">Armas</button>
-    <button class="tab" data-tab="miembros">Miembros</button>
-    <img src="img/thc-icon-160.png" alt="" class="tabs-icon" aria-hidden="true">
-  </nav>
+<footer><div class="gut">
+  <img src="img/thc-icon-160.png" alt="">
+  <span><b>Clan THC Δ9</b> · Datos de los servidores Delta 9 (Amistosos, Entrenamiento y Rocket Arena 3). El ELO es el de QuakeClub, nuestra comunidad.</span>
+</div></footer>
 
-  <div class="toolbar">
-    <label class="search"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg>
-      <input id="q" type="search" placeholder="Buscar jugador…" autocomplete="off"></label>
-    <div class="filters" id="modeFilter"></div>
-  </div>
+<script>
+(() => {
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf = n => n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString('es-CL');
+const pct = n => n == null ? '—' : n.toFixed(1) + '%';
+const QC = {0:'#7b818a',1:'#ff4b3e',2:'#4ade6b',3:'#ffd23f',4:'#4e8dff',5:'#3fd8e0',6:'#e05be0',7:'#ecebe7'};
+const qlColor = s => {           // ^1rojo ^2verde... como en el juego
+  if (!s) return '';
+  let out = '', col = '7';
+  String(s).split(/(\^[0-9])/).forEach(p => { if (/^\^[0-9]$/.test(p)) col = p[1] > '7' ? '7' : p[1]; else if (p) out += `<span style="color:${QC[col]}">${esc(p)}</span>`; });
+  return out;
+};
+const MEDAL = {IMPRESSIVE:'Impressive',EXCELLENT:'Excellent',HEADSHOT:'Headshot',MIDAIR:'Midair',COMBOKILL:'Combo kill',
+  ACCURACY:'Accuracy',REVENGE:'Revenge',FIRSTFRAG:'First frag',PERFECT:'Perfect',PERFORATED:'Perforated',HUMILIATION:'Humiliation',
+  ASSISTS:'Assist',CAPTURES:'Captura',DEFENDS:'Defensa',QUADGOD:'Quad god',RAMPAGE:'Rampage'};
+const MIMG = {ACCURACY:'accuracy',ASSISTS:'assist',CAPTURES:'capture',COMBOKILL:'combokill',DEFENDS:'defense',EXCELLENT:'excellent',
+  FIRSTFRAG:'firstfrag',HUMILIATION:'gauntlet',GAUNTLET:'gauntlet',HEADSHOT:'headshot',IMPRESSIVE:'impressive',MIDAIR:'midair',PERFECT:'perfect',
+  PERFORATED:'perforated',QUADGOD:'quadgod',RAMPAGE:'rampage',REVENGE:'revenge',TIMING:'timing',DAMAGE:'damage'};   // íconos del juego (pak00.pk3)
+const micon = (k, size = 22) => MIMG[k] ? `<img class="mi" src="img/medalla_${MIMG[k]}.png" width="${size}" height="${size}" alt="" title="${esc(MEDAL[k]||k)}">` : '';
+const medal = (k, v) => `<span class="medal">${micon(k)}${esc(MEDAL[k]||k)} <b>${nf(v)}</b></span>`;
+const fecha = iso => { if (!iso) return '—'; const d = new Date(iso);
+  return d.toLocaleDateString('es-CL',{day:'numeric',month:'short',timeZone:'America/Santiago'}) + ' · ' + d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',timeZone:'America/Santiago'}); };
+const dur = s => s ? Math.floor(s/60) + ':' + String(s%60).padStart(2,'0') : '—';
+const kd = p => p.kills / Math.max(1, p.deaths);
+const sc = n => n == null ? '—' : n < 0 ? 'abandono' : n;   // -999 = el equipo abandonó
 
-  <section class="panel" id="panel"><div class="loading"><img src="img/thc-icon-160.png" alt=""><span>Cargando estadísticas…</span></div></section>
+const WICON = {lg:1, rl:1, rg:1, sg:1, gl:1, pg:1, mg:1};
+const WCOL = {lg:'#9fd8ff', rl:'#ff7a4d', rg:'#5ef08a', sg:'#ffcf5a', gl:'#7fd36b', pg:'#c58bff', mg:'#e0e0d8'};
+const wicon = (k, size = 22) => WICON[k] ? `<img class="wi" src="img/arma_${k}.png" width="${size}" height="${size}" alt="">` : '';   // íconos oficiales (pak00.pk3)
+const topWeapon = (k, min = 10) => PLAYERS.filter(p => p.weapons?.[k]?.kills >= min).sort((a,b) => b.weapons[k].acc - a.weapons[k].acc)[0];
+// Modos del servidor Multi-Mod: cada pestaña muestra solo lo de ese modo (ELO de QuakeClub de ese modo)
+const MODES = [['ca','CA'],['ctf','CTF'],['duel','DUEL'],['ra3','RA3']];
+let modo = 'ca', PLAYERS = [], MATCHES = [];
+try { const g = localStorage.getItem('d9modo'); if (MODES.some(x => x[0] === g)) modo = g; } catch {}
+const EMPTY = {matches:0, wins:0, losses:0, last5:[], dmgPerRound:null, kills:0, deaths:0, rounds:0, dmg:0, dmgTaken:0, acc:null, medals:{}, weapons:{}};
+function setMode(m) {
+  modo = m;
+  try { localStorage.setItem('d9modo', m); } catch {}
+  PLAYERS = D.players.map(p => { const x = (p.modes || {})[m] || {};
+    return {...p, ...EMPTY, ...x, elo: x.elo ?? null, ratings: {...p.ratings, quakeclub: {ca: x.elo ?? null, games: x.qcGames ?? null}}}; });
+  MATCHES = D.matches.filter(x => x.mode === m);
+  byName = {}; byId = {};
+  PLAYERS.forEach(p => { byName[p.name] = p; byId[p.id] = p; });
+  document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  kpis();
+}
+let D, byName = {}, byId = {}, sortKey = 'elo', sortDir = -1, query = '', onlyD9 = true;
 
-  <p class="note" id="sampleNote"></p>
-</main>
+const W = () => D.weaponNames || {};
+const plink = name => byName[name] ? `<a href="#p-${byName[name].id}" class="pname">${esc(name)}</a>` : `<span class="pname">${esc(name)}</span>`;
+const form = l => `<span class="form">${(l||[]).map(r => `<i class="${r}">${r==='W'?'G':'P'}</i>`).join('')}</span>`;
+const played = p => p.wins + p.losses > 0 || p.kills > 0;
+const dpr = p => p.rounds > 0 ? p.dmgPerRound : null;
+const bestW = p => {                // el arma con la que más mata, y su precisión
+  const b = Object.entries(p.weapons||{}).sort((a,b) => b[1].kills - a[1].kills || b[1].acc - a[1].acc)[0];
+  return b && b[1].kills ? `<span style="display:inline-flex;gap:.35rem;align-items:center;vertical-align:-3px">${wicon(b[0],16)}${esc(W()[b[0]]||b[0])}</span> <span class="muted num">${pct(b[1].acc)} · ${b[1].kills} k</span>` : '<span class="dim">—</span>';
+};
 
-<dialog id="player"><div id="playerBody"></div></dialog>
+function kpis() {
+  const P = PLAYERS.filter(played);
+  const rondas = MATCHES.reduce((a,m) => a + Math.max(0,m.scoreRed||0) + Math.max(0,m.scoreBlue||0), 0);
+  let top = null;                    // el que más daño hizo en un solo match
+  MATCHES.forEach(m => [...m.red, ...m.blue].forEach(j => { if (!top || j.dmg > top.j.dmg) top = {j, m}; }));
+  document.getElementById('kpis').innerHTML = [
+    ['Partidas', MATCHES.length], ['Jugadores', P.length], ['Rondas', rondas]
+  ].map(([k,v]) => `<div class="kpi"><small>${k}</small><strong>${nf(v)}</strong></div>`).join('') +
+  (top ? `<a class="kpi rec" href="#m-${top.m.id}" title="Ver la partida"><small>Récord de daño en un match</small><strong>${nf(top.j.dmg)}</strong><span>${esc(top.j.name)} · ${esc(top.m.map)}</span></a>` : '');
+  document.getElementById('updated').textContent = 'Actualizado ' + fecha(D.updated) + ' · partidas sin bots de nuestros servidores';
+  if (D.season?.name) document.getElementById('season').textContent = D.season.name;
+}
 
-<footer class="foot">
-  <img src="img/thc-icon-160.png" alt="THC Δ9" class="foot-icon">
-  <img src="img/thc-molecule.svg" alt="Molécula Δ9-THC" class="foot-mol">
-  <p class="mol-cap">Δ9-THC · C₂₁H₃₀O₂</p>
-  <p><b>Clan THC Δ9</b> · Delta 9 Tetrahidrocannabinol</p>
-  <p>© 2026 delta9quake.com · Datos desde <code>stats.json</code> en GitHub</p>
-</footer>
-<script src="stats.js"></script>
-<script src="live.js"></script>
+function leaderCard(title, list, val, unit) {
+  const p = list[0]; if (!p) return '';
+  return `<a class="box leader" href="#p-${p.id}"><small>${title}</small><span class="who">${esc(p.name)}</span><span class="val">${val(p)}<span>${unit}</span></span></a>`;
+}
+
+function matchRow(m) {
+  const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed;
+  const s = m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
+  return `<a class="mrow" href="#m-${m.id}">
+    <span class="when">${fecha(m.date)}</span>
+    <span><span class="map">${esc(m.map)}</span><span class="srv ${s}">${esc(m.server)}</span><br><span class="muted" style="font-size:.75rem">${esc((m.mode||'').toUpperCase())} · ${dur(m.duration)} · ${m.red.length} vs ${m.blue.length}</span></span>
+    <span class="score"><span class="r ${bw?'lose':''}">${sc(m.scoreRed)}</span><span class="dim">–</span><span class="b ${rw?'lose':''}">${sc(m.scoreBlue)}</span></span>
+    <span class="who">MVP <b>${esc(m.mvp||'—')}</b><br>Menos daño ${esc(m.leastDmg||'—')}</span>
+  </a>`;
+}
+
+function vInicio() {
+  const P = PLAYERS.filter(played);
+  const enough = P.filter(p => p.rounds >= 30);
+  const by = f => [...enough].sort((a,b) => (f(b)??-1) - (f(a)??-1));
+  const med = p => Object.values(p.medals||{}).reduce((a,b)=>a+b,0);
+  const tot = {}; P.forEach(p => Object.entries(p.medals||{}).forEach(([k,v]) => tot[k] = (tot[k]||0) + v));
+  // MVP de la semana: el que más veces fue MVP en los últimos 7 días (empate: más daño en la semana)
+  const desde = Date.now() - 7*864e5, sem = {};
+  const semana = MATCHES.filter(m => new Date(m.date) >= desde);
+  semana.forEach(m => [...m.red, ...m.blue].forEach(j => { const t = sem[j.name] ||= {name:j.name, mvp:0, n:0, dmg:0, k:0, won:0};
+    t.n++; t.dmg += j.dmg; t.k += j.kills; if (j.won) t.won++; if (j.name === m.mvp) t.mvp++; }));
+  const mvpW = Object.values(sem).sort((a,b) => b.mvp - a.mvp || b.dmg - a.dmg)[0];
+  const mvpBox = mvpW && mvpW.mvp ? `<a class="box mvpw" ${byName[mvpW.name]?`href="#p-${byName[mvpW.name].id}"`:''}>
+      <span class="mvpbig" aria-hidden="true"><svg class="crown" viewBox="0 0 64 44" width="64" height="44"><path d="M4 14l14 12L32 4l14 22 14-12-6 26H10z" fill="currentColor"/><rect x="10" y="38" width="44" height="5" rx="1.5" fill="currentColor"/><circle cx="4" cy="12" r="3.5" fill="currentColor"/><circle cx="32" cy="4" r="3.5" fill="currentColor"/><circle cx="60" cy="12" r="3.5" fill="currentColor"/></svg>MVP</span>
+      <div><span class="eyebrow">MVP de la semana · últimos 7 días</span><span class="mvpn">${esc(mvpW.name)}</span>
+        <span class="muted">${mvpW.mvp} ${mvpW.mvp>1?'veces':'vez'} MVP en ${mvpW.n} partidas · ${semana.length} partidas jugadas en la semana</span></div>
+      <div class="mvps"><div><small>Daño</small><strong>${nf(mvpW.dmg)}</strong></div><div><small>Kills</small><strong>${nf(mvpW.k)}</strong></div><div><small>Ganadas</small><strong>${mvpW.won}</strong></div></div>
+    </a>` : `<div class="box mvpw"><div><span class="eyebrow">MVP de la semana</span><span class="muted">Sin partidas en los últimos 7 días.</span></div></div>`;
+  return `
+  <section class="sec">${mvpBox}</section>
+  <section class="sec"><h2>Líderes <small>con 30 rondas o más</small></h2>
+    <div class="grid leaders top5">
+      ${leaderCard('Más daño por ronda', by(dpr), p => nf(dpr(p)), 'daño')}
+      ${leaderCard('Mejor precisión', by(p => p.acc), p => pct(p.acc), '')}
+      ${leaderCard('Más victorias', [...P].sort((a,b) => b.wins - a.wins), p => p.wins, 'ganadas')}
+      ${leaderCard('Más medallas', [...P].sort((a,b) => med(b) - med(a)), p => nf(med(p)), 'medallas')}
+      ${leaderCard('Más kills', [...P].sort((a,b) => b.kills - a.kills), p => nf(p.kills), 'kills')}
+    </div></section>
+  <section class="sec"><h2>Mejores por arma <small>las 5 armas con la precisión más alta · mínimo 10 kills con esa arma</small></h2>
+    <div class="grid leaders top5">${Object.keys(W()).map(k => [k, topWeapon(k)]).filter(x => x[1]).sort((a,b) => b[1].weapons[b[0]].acc - a[1].weapons[a[0]].acc).slice(0,5).map(([k,p]) => {
+      return `<a class="box leader wlead" href="#p-${p.id}" style="--wc:${WCOL[k]}">${wicon(k,34)}<small>${esc(W()[k])}</small><span class="who">${esc(p.name)}</span><span class="val">${pct(p.weapons[k].acc)}<span>${p.weapons[k].kills} kills</span></span></a>`; }).join('')}</div></section>
+  <section class="sec"><h2>Últimas partidas <small><a href="#partidas" class="muted">ver todas →</a></small></h2>
+    <div class="matches">${MATCHES.slice(0,5).map(m => m.mode==='ra3' ? ra3Card(m) : matchRow(m)).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()}.</div>`}</div></section>
+  <section class="sec"><h2>Medallas del clan <small>todas las partidas</small></h2>
+    <div class="box medals">${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,v]) => medal(k,v)).join('')}</div></section>`;
+}
+
+function vRanking() {
+  const cols = [
+    ['pos','#',''],['name','Jugador',''],['elo','ELO QC','n'],['qcg','Partidas QC','n'],['wl','G – P','n'],['wr','% victoria','n'],
+    ['dpr','Daño/ronda','n'],['kd','K/D','n'],['acc','Precisión','n'],['best','Mejor arma',''],['form','Forma','']];
+  const val = {elo:p=>p.elo, qcg:p=>p.ratings?.quakeclub?.games, wl:p=>p.wins, wr:p=>p.wins+p.losses ? p.wins/(p.wins+p.losses) : null,
+    dpr, kd, acc:p=>p.acc, name:p=>p.name.toLowerCase()};
+  let L = PLAYERS.filter(p => (!onlyD9 || played(p)) && p.name.toLowerCase().includes(query));
+  const f = val[sortKey] || val.elo;
+  L.sort((a,b) => { const x=f(a), y=f(b); if (x==null) return 1; if (y==null) return -1; return (x>y?1:x<y?-1:0)*sortDir; });
+  const rows = L.map((p,i) => {
+    const g = p.wins + p.losses;
+    return `<tr class="click" data-id="${p.id}">
+      <td class="pos">${i+1}</td>
+      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
+      <td class="n"><b>${nf(p.elo)}</b></td>
+      <td class="n muted">${nf(p.ratings?.quakeclub?.games)}</td>
+      <td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
+      <td class="n">${g ? Math.round(100*p.wins/g)+'%' : '—'}</td>
+      <td class="n">${nf(dpr(p))}</td>
+      <td class="n">${played(p) ? kd(p).toFixed(2) : '—'}</td>
+      <td class="n">${pct(p.acc)}${p.acc!=null?`<span class="bar"><i style="width:${Math.min(100,p.acc*2)}%"></i></span>`:''}</td>
+      <td>${bestW(p)}</td>
+      <td>${form(p.last5)}</td></tr>`; }).join('');
+  // récords en un solo match
+  const filas = MATCHES.flatMap(m => [...m.red, ...m.blue].map(j => ({j, m})));
+  const rec = (title, f, best, unit, cls='') => { const r = [...filas].sort((a,b) => best*(f(b.j)-f(a.j)))[0]; if (!r) return '';
+    return `<a class="box leader rec ${cls}" href="#m-${r.m.id}"><small>${title}</small><span class="who">${esc(r.j.name)}</span><span class="val">${nf(f(r.j))}<span>${unit}</span></span><span class="muted" style="font-size:.72rem;text-transform:capitalize">${esc(r.m.map)} · ${fecha(r.m.date)}</span></a>`; };
+  const records = `<div class="grid recs sec">
+    ${rec('Récord de kills', j => j.kills, 1, 'kills')}
+    ${rec('Récord de muertes', j => j.deaths, 1, 'muertes', 'neg')}
+    ${rec('Mayor daño', j => j.dmg, 1, 'daño')}
+    ${rec('Peor daño', j => j.dmg, -1, 'daño', 'neg')}
+  </div>`;
+  return `<section class="sec view"><h2>Ranking <small>ELO de QuakeClub · el resto, de nuestras partidas · toca una columna para ordenar</small></h2>
+    <p class="note" style="margin:-.4rem 0 .7rem">Récords en un solo match · toca uno para ver la partida</p>
+    ${records}
+    <div class="tools">
+      <label class="search"><span class="dim">⌕</span><input id="q" type="search" placeholder="Buscar jugador" value="${esc(query)}" autocomplete="off"></label>
+      <button class="chip ${onlyD9?'on':''}" id="f1">Jugaron en Delta 9</button>
+      <button class="chip ${!onlyD9?'on':''}" id="f2">Todos</button>
+    </div>
+    <div class="tw"><table><thead><tr>${cols.map(([k,t,c]) => `<th class="${c} ${k===sortKey?'sorted':''}" ${['pos','form','best'].includes(k)?'':`data-k="${k}"`}>${t}${k===sortKey?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead>
+    <tbody>${rows || `<tr><td colspan="11" class="empty">${query ? `Nadie coincide con “${esc(query)}”.` : `Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores. Toca «Todos» para ver el ELO de ${modo.toUpperCase()} en QuakeClub.`}</td></tr>`}</tbody></table></div>
+    <p class="note">Precisión: disparos acertados sobre disparos hechos, todas las armas. Mejor arma: con la que más kills hizo. Daño/ronda y K/D: solo partidas sin bots.</p></section>`;
+}
+
+const CROWN = '<svg class="crn" viewBox="0 0 64 44" width="16" height="11" aria-hidden="true"><path d="M4 14l14 12L32 4l14 22 14-12-6 26H10z" fill="currentColor"/><rect x="10" y="38" width="44" height="5" fill="currentColor"/></svg>';
+function ra3Card(m) {          // RA3: arena con cola, el que gana la ronda se queda
+  const s = 'ra3', c = m.red.find(j => j.won) || m.red[0];
+  return `<a class="mcard" href="#m-${m.id}">
+    <div class="mch">
+      <div><span class="map">${esc(m.map)}</span><span class="srv ${s}">${esc(m.server)}</span>
+        <div class="muted" style="font-size:.75rem">${fecha(m.date)} · Arena · ${dur(m.duration)} · ${m.red.length} en la cola</div></div>
+      ${c ? `<div class="champ">${CROWN}<div><small>Campeón</small><b>${esc(c.name)}</b></div><strong>${c.rounds ?? 0}<span>rondas</span></strong></div>` : ''}
+    </div>
+    <div class="mcb one"><div class="sb ra3">
+      <div class="sbh"><span>Arena</span><em style="background:rgba(255,122,77,.15);color:#ff7a4d">el que gana la ronda se queda</em></div>
+      <table class="sbt"><thead><tr><th>#</th><th>Jugador</th><th class="n">Rondas</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
+      ${m.red.map((j,i) => `<tr><td class="dim num">${i+1}</td><td>${j.won?CROWN+' ':''}${esc(j.name)}</td><td class="n"><b>${j.rounds ?? 0}</b></td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n">${nf(j.dmg)}</td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
+      </tbody></table></div></div>
+    <div class="awards"><span><small>Campeón</small>${esc(c?.name||'—')}</span><span><small>Menos daño</small>${esc(m.leastDmg||'—')}</span><span class="go">Ver detalle →</span></div></a>`;
+}
+
+function matchCard(m) {        // como el marcador del juego al terminar el match
+  if (m.mode === 'ra3') return ra3Card(m);
+  const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed, ffa = !m.blue.length;
+  const s = m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
+  const all = [...m.red, ...m.blue];
+  const acc = [...all].filter(j => j.acc != null).sort((a,b) => b.acc - a.acc)[0];
+  const side = (L, cls, name, won, score) => {
+    const t = L.reduce((a,j) => ({k:a.k+j.kills, d:a.d+j.deaths, dmg:a.dmg+j.dmg}), {k:0,d:0,dmg:0});
+    return `<div class="sb ${cls} ${won?'won':''}">
+      <div class="sbh"><span>${name}</span>${won?'<em>GANÓ</em>':''}<b>${sc(score)}</b></div>
+      <table class="sbt"><thead><tr><th>Jugador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
+      ${L.map(j => `<tr><td>${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
+      </tbody><tfoot><tr><td>Total</td><td class="n">${t.k}</td><td class="n">${t.d}</td><td class="n">${nf(t.dmg)}</td><td></td></tr></tfoot></table></div>`;
+  };
+  return `<a class="mcard" href="#m-${m.id}">
+    <div class="mch">
+      <div><span class="map">${esc(m.map)}</span><span class="srv ${s}">${esc(m.server)}</span>
+        <div class="muted" style="font-size:.75rem">${fecha(m.date)} · ${esc((m.mode||'').toUpperCase())} · ${dur(m.duration)}${ffa?'':` · ${m.red.length} vs ${m.blue.length}`}</div></div>
+      ${ffa?'':`<div class="bigsc"><span class="r ${bw?'lose':''}">${sc(m.scoreRed)}</span><i>–</i><span class="b ${rw?'lose':''}">${sc(m.scoreBlue)}</span></div>`}
+    </div>
+    <div class="mcb ${ffa?'one':''}">${side(m.red, 'red', ffa?'Jugadores':'Rojo', rw, m.scoreRed)}${ffa?'':side(m.blue, 'blue', 'Azul', bw, m.scoreBlue)}</div>
+    <div class="awards">
+      <span><small>MVP</small>${esc(m.mvp||'—')}</span>
+      ${acc?`<span><small>Mejor precisión</small>${esc(acc.name)} · ${pct(acc.acc)}</span>`:''}
+      <span><small>Menos daño</small>${esc(m.leastDmg||'—')}</span>
+      <span class="go">Ver detalle →</span>
+    </div></a>`;
+}
+
+function vPartidas() {
+  return `<section class="sec view"><h2>Partidas <small>últimas ${MATCHES.length} · toca una para ver el detalle</small></h2>
+    <div class="mcards">${MATCHES.map(matchCard).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores.</div>`}</div></section>`;
+}
+
+function teamTable(list, m, name, cls, won) {
+  const ws = W();
+  const rows = list.map(j => {
+    const best = Object.entries(j.weapons||{}).sort((a,b) => b[1].dmg - a[1].dmg)[0];
+    const meds = Object.entries(j.medals||{}).map(([k,v]) => `<span class="mm">${micon(k,20)||esc(MEDAL[k]||k)}${v>1?'<i>'+v+'</i>':''}</span>`).join('');
+    return `<tr>
+      <td>${plink(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.name===m.leastDmg?'<span class="badge low">Menos daño</span>':''}</td>
+      <td>${m.mode==='ra3' ? (j.won?`<span class="res W">${CROWN} CAMPEÓN</span>`:`<span class="num">${j.rounds ?? 0} rondas</span>`) : j.won==null?'—':`<span class="res ${j.won?'W':'L'}">${j.won?'GANÓ':'PERDIÓ'}</span>`}</td>
+      <td class="n">${j.kills}</td><td class="n">${j.deaths}</td>
+      <td class="n"><b>${nf(j.dmg)}</b></td><td class="n muted">${nf(j.dmgTaken)}</td>
+      <td class="n ${(j.dmg-(j.dmgTaken||0))>=0?'good':'bad'}">${j.dmgTaken==null?'—':((j.dmg-j.dmgTaken)>0?'+':'')+nf(j.dmg-j.dmgTaken)}</td>
+      <td class="n">${pct(j.acc)}</td>
+      <td>${best?`${esc(ws[best[0]]||best[0])} <span class="muted num">${pct(best[1].acc)}</span>`:'—'}</td>
+      <td class="muted" style="white-space:normal;min-width:12rem;font-size:.78rem">${meds||'—'}</td></tr>`; }).join('');
+  return `<div class="team ${cls}"><h3>${name}${won?'<span class="wins">GANÓ</span>':''}</h3>
+    <div class="tw"><table><thead><tr><th>Jugador</th><th>Resultado</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Neto</th><th class="n">Precisión</th><th>Mejor arma</th><th>Medallas</th></tr></thead>
+    <tbody>${rows}</tbody></table></div></div>`;
+}
+
+function vMatch(id) {
+  const m = D.matches.find(x => x.id === id);
+  if (!m) return `<div class="empty">Esa partida ya no está en las últimas ${D.matches.length}.</div>`;
+  const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed;
+  const all = [...m.red, ...m.blue];
+  const ws = W(), wt = {};
+  all.forEach(j => Object.entries(j.weapons||{}).forEach(([k,w]) => { (wt[k] ||= []).push({name:j.name, ...w}); }));
+  const bestW = Object.entries(wt).map(([k,l]) => [k, l.filter(x=>x.dmg>0).sort((a,b)=>b.acc-a.acc)[0]]).filter(x=>x[1]);
+  return `<section class="view">
+    <a class="back" href="#partidas">← Partidas</a>
+    <div class="head"><div>
+        <div class="eyebrow">${fecha(m.date)} · ${esc(m.server)} · ${esc((m.mode||'').toUpperCase())} · ${dur(m.duration)}</div>
+        <h1 style="text-transform:capitalize">${esc(m.map)}</h1></div>
+      ${m.mode==='ra3' ? (() => { const c = m.red.find(j => j.won); return c ? `<div class="champ big">${CROWN}<div><small>Campeón</small><b>${esc(c.name)}</b></div><strong>${c.rounds ?? 0}<span>rondas</span></strong></div>` : ''; })()
+        : `<div class="bigscore"><span style="color:#ff6b5b;opacity:${bw?.45:1}">${sc(m.scoreRed)}</span><span class="dim">–</span><span style="color:var(--blue);opacity:${rw?.45:1}">${sc(m.scoreBlue)}</span></div>`}
+    </div>
+    ${teamTable(m.red, m, m.mode==='ra3' ? 'Arena · el que gana la ronda se queda, el que pierde vuelve a la cola' : m.blue.length ? 'Equipo rojo' : 'Jugadores', m.mode==='ra3'?'ra3':'red', m.mode==='ra3'?false:rw)}
+    ${m.blue.length ? teamTable(m.blue, m, 'Equipo azul', 'blue', bw) : ''}
+    <section class="sec"><h2>Mejor precisión por arma <small>en esta partida</small></h2>
+      <div class="grid cards">${bestW.map(([k,b]) => `<div class="box stat"><small>${esc(ws[k]||k)}</small><strong>${pct(b.acc)}</strong><div class="muted" style="font-size:.8rem">${esc(b.name)}</div></div>`).join('')}</div></section>
+  </section>`;
+}
+
+function vPlayer(id) {
+  const p = byId[id];
+  if (!p) return `<div class="empty">No encontramos a ese jugador.</div>`;
+  const ws = W(), bot = p.ratings?.bot;
+  const g = p.wins + p.losses;
+  const weapons = Object.entries(p.weapons||{}).sort((a,b) => b[1].kills - a[1].kills);
+  const meds = Object.entries(p.medals||{}).sort((a,b) => b[1]-a[1]);
+  const mine = MATCHES.map(m => ({m, j:[...m.red,...m.blue].find(j => j.name === p.name)})).filter(x => x.j);
+  return `<section class="view">
+    <a class="back" href="#ranking">← Ranking</a>
+    <div class="head"><div>
+        <div class="eyebrow">${p.country?esc(p.country.toUpperCase())+' · ':''}${p.favMode?'Modo favorito '+esc(p.favMode.toUpperCase())+' · ':''}Última vez ${fecha(p.lastPlayed)}</div>
+        <h1>${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}</h1></div>
+      <div>${form(p.last5)}</div></div>
+    <p class="origin"><b>ELO QC</b> y <b>partidas en QuakeClub</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás (ganadas, daño, precisión, armas, medallas y partidas) es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
+    <div class="grid cards sec">
+      <div class="box stat hl"><small>ELO QuakeClub (${modo.toUpperCase()})</small><strong>${nf(p.elo)}</strong><div class="muted" style="font-size:.75rem">${nf(p.ratings?.quakeclub?.games)} partidas en QuakeClub</div></div>
+      <div class="box stat"><small>Nivel ganado al bot</small><strong>${bot?.nivelMax ?? '—'}</strong><div class="muted" style="font-size:.75rem">de 5 niveles</div></div>
+      <div class="box stat"><small>Ganadas – perdidas</small><strong><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></strong><div class="muted" style="font-size:.75rem">${g?Math.round(100*p.wins/g)+'% de victorias':'sin partidas por equipos'}</div></div>
+      <div class="box stat"><small>Kills / muertes</small><strong>${nf(p.kills)} / ${nf(p.deaths)}</strong><div class="muted" style="font-size:.75rem">K/D ${kd(p).toFixed(2)}</div></div>
+      <div class="box stat"><small>Daño hecho</small><strong>${nf(p.dmg)}</strong><div class="muted" style="font-size:.75rem">${nf(dpr(p))} por ronda</div></div>
+      <div class="box stat"><small>Daño recibido</small><strong>${nf(p.dmgTaken)}</strong><div class="muted" style="font-size:.75rem">neto <span class="${p.dmg>=p.dmgTaken?'good':'bad'}">${p.dmg>=p.dmgTaken?'+':''}${nf(p.dmg-p.dmgTaken)}</span></div></div>
+      <div class="box stat"><small>Precisión total</small><strong>${pct(p.acc)}</strong></div>
+      <div class="box stat"><small>Mejor arma</small><strong style="font-size:1rem">${bestW(p)}</strong></div>
+    </div>
+    <div class="two sec">
+      <div><h2>Precisión por arma</h2>
+        <div class="box wbars">
+          <div class="scale"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span class="n">Prec.</span><span class="n">Kills</span></div>
+          ${weapons.length ? weapons.map(([k,w]) => `<div class="wb"><span style="display:flex;gap:.4rem;align-items:center">${wicon(k,16)}${esc(ws[k]||k)}</span><span class="t"><i style="width:${w.acc}%"></i></span><span class="n">${pct(w.acc)}</span><span class="n muted">${w.kills}</span></div>`).join('') : '<p class="muted">Sin disparos registrados.</p>'}
+        </div></div>
+      <div><h2>Medallas</h2>
+        <div class="box medals">${meds.length ? meds.map(([k,v]) => medal(k,v)).join('') : '<span class="muted">Todavía ninguna.</span>'}</div></div>
+    </div>
+    <section class="sec"><h2>Sus partidas <small>entre las últimas ${MATCHES.length}</small></h2>
+      ${mine.length ? `<div class="tw"><table><thead><tr><th>Fecha</th><th>Mapa</th><th>Resultado</th><th class="n">Marcador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Precisión</th></tr></thead><tbody>
+      ${mine.map(({m,j}) => `<tr class="click" data-m="${m.id}"><td class="muted num">${fecha(m.date)}</td><td style="text-transform:capitalize">${esc(m.map)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}</td>
+        <td>${j.won==null?'—':`<span class="res ${j.won?'W':'L'}">${m.mode==='ra3'?(j.won?'CAMPEÓN':(j.rounds??0)+' RONDAS'):(j.won?'GANÓ':'PERDIÓ')}</span>`}</td><td class="n">${m.mode==='ra3'?'Arena':sc(m.scoreRed)+' – '+sc(m.scoreBlue)}</td>
+        <td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n muted">${nf(j.dmgTaken)}</td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="muted">No aparece en las últimas partidas.</p>'}</section>
+  </section>`;
+}
+
+function vArmas() {
+  const ws = W(), P = PLAYERS.filter(played);
+  const cards = Object.keys(ws).map(k => {
+    const L = P.filter(p => p.weapons?.[k] && p.weapons[k].kills >= 5).sort((a,b) => b.weapons[k].acc - a.weapons[k].acc).slice(0,6);
+    if (!L.length) return '';
+    const kills = P.reduce((a,p) => a + (p.weapons?.[k]?.kills||0), 0);
+    const withW = P.filter(p => p.weapons?.[k]);
+    const avg = withW.length ? withW.reduce((a,p) => a + p.weapons[k].acc, 0) / withW.length : null;
+    return `<div class="box wcard" style="--wc:${WCOL[k]}">
+      <div class="whead">${wicon(k,44)}<div><h3>${esc(ws[k])}</h3><span class="muted" style="font-size:.75rem">${nf(kills)} kills en total · promedio del clan ${pct(avg)}</span></div></div>
+      <div class="wtop"><small>Mejor precisión</small><b>${esc(L[0].name)}</b><strong>${pct(L[0].weapons[k].acc)}</strong>
+        <span class="t"><i style="width:${L[0].weapons[k].acc}%"></i>${avg!=null?`<em style="left:${avg}%" title="Promedio del clan"></em>`:''}</span></div>
+      <ol>${L.map((p,i) => `<li><span class="p">${i+1}</span><a href="#p-${p.id}">${esc(p.name)}</a><span class="num" style="color:var(--gold)">${pct(p.weapons[k].acc)}</span><span class="num muted">${p.weapons[k].kills} k</span></li>`).join('')}</ol></div>`;
+  }).join('');
+  return `<section class="sec view"><h2>Armas <small>mejor precisión por arma · mínimo 5 kills con esa arma · la rayita blanca es el promedio del clan</small></h2><div class="grid weapons">${cards}</div></section>`;
+}
+
+function vMiembros() {
+  const M = modo.toUpperCase();
+  const L = D.members.map(m => ({m, p: byName[m.name]}))
+    .sort((a,b) => (b.p?.elo ?? -1) - (a.p?.elo ?? -1));          // ordenados por ELO del modo elegido
+  return `<section class="sec view"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
+    <div class="grid members">${L.map(({m, p}) => {
+      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem"><span class="r">${esc(m.role)}</span><span class="nm">${esc(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>
+        <dl><dt>ELO QuakeClub ${M}</dt><dd>${nf(p?.elo)}</dd>
+        <dt>Partidas ${M} en QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd>
+        ${modo !== 'ra3' ? `<dt>Ganadas – perdidas ${M}</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd>` : `<dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd>`}
+        <dt>Daño por ronda ${M}</dt><dd>${nf(p ? (p.rounds > 0 ? p.dmgPerRound : null) : null)}</dd>
+        ${modo === 'ca' ? `<dt>Nivel ganado al bot</dt><dd>${m.bot?.nivelMax ?? '—'}</dd>` : ''}
+        <dt>En el clan desde</dt><dd>${m.joined ? new Date(m.joined).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'}) : '—'}</dd>
+        </dl></${p?'a':'div'}>`; }).join('')}</div></section>`;
+}
+
+function render() {
+  const h = (location.hash || '#inicio').slice(1);
+  let html, nav = h;
+  if (h.startsWith('p-')) { html = vPlayer(+h.slice(2)); nav = 'ranking'; }
+  else if (h.startsWith('m-')) { html = vMatch(+h.slice(2)); nav = 'partidas'; }
+  else html = ({ranking:vRanking, partidas:vPartidas, armas:vArmas, miembros:vMiembros}[h] || vInicio)();
+  if (!['ranking','partidas','armas','miembros'].includes(nav)) nav = 'inicio';
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === nav));
+  app.innerHTML = html;
+  bind();
+}
+
+function bind() {
+  app.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
+    const k = th.dataset.k; if (k === sortKey) sortDir *= -1; else { sortKey = k; sortDir = k === 'name' ? 1 : -1; } render(); });
+  const q = document.getElementById('q');
+  if (q) q.oninput = () => { query = q.value.trim().toLowerCase(); const pos = q.selectionStart; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos,pos); };
+  const f1 = document.getElementById('f1'), f2 = document.getElementById('f2');
+  if (f1) { f1.onclick = () => { onlyD9 = true; render(); }; f2.onclick = () => { onlyD9 = false; render(); }; }
+  app.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.hash = 'p-' + tr.dataset.id; });
+  app.querySelectorAll('tr[data-m]').forEach(tr => tr.onclick = () => location.hash = 'm-' + tr.dataset.m);
+}
+
+fetch('stats.json').then(r => r.json()).then(d => {
+  D = d;
+  setMode(modo);
+  document.getElementById('modes').innerHTML = MODES.map(([k,t]) => `<button type="button" data-m="${k}" class="${k===modo?'on':''}">${t}</button>`).join('');
+  const alinear = () => { const r = document.querySelector('#nav a[data-v="inicio"]'), m = document.getElementById('modes');
+    m.style.marginLeft = '0'; if (innerWidth > 760) m.style.marginLeft = Math.max(0, r.getBoundingClientRect().left - m.getBoundingClientRect().left) + 'px'; };
+  alinear(); addEventListener('resize', alinear);
+  document.getElementById('modes').onclick = e => { const b = e.target.closest('button'); if (b) { setMode(b.dataset.m); render(); } };
+  render();
+  addEventListener('hashchange', () => { render(); scrollTo({top:0}); });
+}).catch(() => { app.innerHTML = '<div class="empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
+})();
+</script>
 </body>
 </html>

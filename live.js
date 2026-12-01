@@ -4,18 +4,49 @@
   const cards = document.getElementById('liveServers');
   const pill = document.getElementById('server');
 
+  // últimas partidas de cada servidor (stats.json; las del RA3 las junta oyente_ra3.py)
+  const STATS_DE = { '27962': 'Amistosos', '27961': 'Entrenamiento', '27960': 'Rocket Arena 3' };
+  let stats = null, lastData = null;
+  fetch('stats.json').then(r => r.json()).then(d => { stats = d; if (lastData) renderCards(lastData); }).catch(() => {});
+  const hora = iso => new Date(iso).toLocaleString('es-CL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'America/Santiago' });
+  const sc = n => n < 0 ? 'abandono' : n;
+  function ultimas(s) {
+    const nombre = STATS_DE[String(s.address).split(':')[1]];
+    if (!nombre) return '<p class="srv-empty">Este servidor no guarda estadísticas.</p>';
+    if (!stats) return '<p class="srv-empty">Cargando…</p>';
+    const ms = stats.matches.filter(m => m.server === nombre).slice(0, 3);
+    if (!ms.length) return '<p class="srv-empty">Todavía sin partidas.</p>';
+    return `<div class="srv-last">${ms.map(m => `<a href="stats.html#m-${m.id}"><span class="mp">${esc(m.map)}</span>${m.mode === 'ra3' ? `<span class="sc">${(m.red.find(j => j.won) || {}).rounds ?? 0} rondas</span><span class="x">${hora(m.date)} · Campeón ${esc(m.mvp || '—')}</span>` : `<span class="sc"><span class="r">${sc(m.scoreRed)}</span> – <span class="b">${sc(m.scoreBlue)}</span></span><span class="x">${hora(m.date)} · MVP ${esc(m.mvp || '—')}</span>`}</a>`).join('')}</div>`;
+  }
+
+  // tocar la IP la copia al portapapeles (para pegarla en la consola: connect <ip>)
+  if (cards) cards.addEventListener('click', async e => {
+    const b = e.target.closest('.srv-ip'); if (!b) return;
+    const ok = b.querySelector('.srv-ok');
+    try { await navigator.clipboard.writeText(b.dataset.ip); ok.textContent = '¡Copiada!'; }
+    catch { const r = document.createRange(); r.selectNodeContents(b.querySelector('code')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); ok.textContent = 'Ctrl+C'; }
+    b.classList.add('done'); setTimeout(() => { ok.textContent = 'Copiar'; b.classList.remove('done'); }, 1800);
+  });
+
   function renderCards(data) {
     if (!cards) return;
-    cards.innerHTML = data.servers.map(s => {
+    lastData = data;
+    const ORDEN = ['27962', '27961', '27960'];   // Multi-Mod, Bot Training, RA3
+    const pos = s => { const i = ORDEN.indexOf(String(s.address).split(':')[1]); return i < 0 ? 99 : i; };
+    cards.innerHTML = [...data.servers].sort((a, b) => pos(a) - pos(b)).map(s => {
       const pct = s.maxPlayers ? Math.round(s.players / s.maxPlayers * 100) : 0;
       const names = s.list.slice(0, 6).map(p => `<li class="${p.member ? 'mem' : ''}">${p.member ? '<img src="img/thc-icon-160.png" alt="THC" title="Miembro Δ9">' : ''}${esc(p.name)}<span>${p.score}</span></li>`).join('');
-      return `<div class="srv ${s.online ? '' : 'off'} ${s.main ? 'main' : ''}">
-        <div class="srv-top"><span class="srv-dot"></span><b>${esc(s.label)}</b>${s.mode ? `<span class="srv-mode">${esc(s.mode)}</span>` : ''}</div>
+      const nd = s.unknown;   // no se pudo consultar (vista previa sin internet): ni verde ni rojo
+      return `<div class="srv ${s.online ? '' : nd ? 'nodata' : 'off'} ${s.main ? 'main' : ''}">
+        <div class="srv-top"><span class="srv-dot"></span><b>${esc(s.label)}</b>${s.mode ? `<span class="srv-mode">${esc(s.mode)}</span>` : ''}<a class="srv-btn" href="${esc(s.connect)}">▶ Entrar</a></div>
         <p class="srv-name">${esc(s.name)}</p>
-        <div class="srv-meta"><span>${s.online ? `Mapa <b>${esc(s.map || '—')}</b>` : 'Sin respuesta'}</span><span>${s.online ? `<b>${s.players}</b>/${s.maxPlayers ?? '?'} jugando` : ''}</span></div>
+        <div class="srv-meta"><span>${s.online ? `Mapa <b>${esc(s.map || '—')}</b>` : nd ? 'Estado en vivo no disponible aquí' : 'Sin respuesta'}</span><span>${s.online ? `<b>${s.players}</b>/${s.maxPlayers ?? '?'} jugando` : ''}</span></div>
         <div class="srv-bar"><i style="width:${pct}%"></i></div>
-        ${names ? `<ul class="srv-list">${names}</ul>` : `<p class="srv-empty">${s.online ? (s.bots ? `Solo bots (${s.bots}) · ¡entra a jugar!` : 'Vacío · ¡sé el primero!') : 'El servidor no aparece en el listado ahora.'}</p>`}
-        <div class="srv-foot"><code>${esc(s.address)}</code><a class="srv-btn" href="${esc(s.connect)}">▶ Entrar</a></div>
+        <span class="srv-lbl live">En curso</span>
+        ${names ? `<ul class="srv-list">${names}</ul>` : `<p class="srv-empty">${s.online ? (s.bots ? `Solo bots (${s.bots}) · ¡entra a jugar!` : 'Vacío · ¡sé el primero!') : (nd ? 'El estado en vivo se ve en la web publicada (delta9quake.com).' : 'El servidor no aparece en el listado ahora.')}</p>`}
+        <span class="srv-lbl">Últimas partidas</span>
+        ${ultimas(s)}
+        <div class="srv-foot"><button type="button" class="srv-ip" data-ip="${esc(s.address)}" title="Copiar la IP"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0zM12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><code>${esc(s.address)}</code><span class="srv-ok">Copiar</span></button></div>
       </div>`;
     }).join('');
   }
@@ -54,14 +85,20 @@
 
   async function load() {
     try {
-      const r = await fetch('/api/servers', { cache: 'no-store' });
+      let r = await fetch('/api/servers', { cache: 'no-store' }).catch(() => null);
+      // fuera de delta9quake.com (vista previa) se pregunta a la web real
+      if (!r || !r.ok) r = await fetch('https://www.delta9quake.com/api/servers', { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
       renderCards(data); renderPill(data); renderMembers(data); renderSum(data);
       const up = document.getElementById('liveUpdated');
       if (up) up.textContent = 'Actualizado ' + new Date(data.updated).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
-      if (cards && !cards.children.length) cards.innerHTML = '<p class="srv-empty">No se pudo consultar el estado de los servidores.</p>';
+      // sin estado en vivo: igual se listan los servidores, como apagados
+      if (cards && !cards.querySelector('.srv')) renderCards({ servers: [
+        { address: '181.43.46.49:27962', label: 'Multi-Mod', main: true, online: false, unknown: true, name: 'Multi-Mod', list: [], connect: 'steam://connect/181.43.46.49:27962' },
+        { address: '181.43.46.49:27960', label: 'Rocket Arena 3 · Público', online: false, unknown: true, name: 'Rocket Arena 3 · Público', list: [], connect: 'steam://connect/181.43.46.49:27960' },
+        { address: '181.43.46.49:27961', label: 'Bot Training', online: false, unknown: true, name: 'Bot Training', list: [], connect: 'steam://connect/181.43.46.49:27961' }] });
     }
   }
   load();
