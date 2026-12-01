@@ -29,8 +29,6 @@
   .hero{position:relative;text-align:center;padding:0 1.5rem 3rem}
   .banner{position:relative;margin:0 -1.5rem;height:min(33.4vw,78vh);min-height:260px;background:url(img/banner-thc.webp) center/cover no-repeat}
   .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.65) 0%,transparent 22%,transparent 70%,var(--bg) 100%)}
-  .hero .smoke{position:absolute;left:-10%;right:-10%;top:calc(min(33.4vw,78vh) - 170px);height:300px;background:url(img/smoke.svg) center/100% 100% no-repeat;opacity:.35;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
-  @keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%) scaleY(1.15)}}
   .hero .intro{position:relative;z-index:1;margin-top:-1.5rem;display:flex;flex-direction:column;align-items:center}
   .line{height:1px;width:min(520px,80%);margin:2.2rem auto 0;background:linear-gradient(90deg,transparent,var(--green),var(--accent),transparent)}
   .tag{font:700 .75rem var(--display);letter-spacing:.24em;text-transform:uppercase;color:#fff;background:var(--accent);padding:.3rem .8rem;border-radius:3px}
@@ -58,10 +56,9 @@
   .band::before{content:"";position:absolute;inset:0;background:url(img/bg-doom.webp) center 40%/cover}
   .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(10,11,13,.45) 30%,rgba(10,11,13,.6) 70%,var(--bg))}
   .band>*{position:relative;z-index:1}
-  .band .leaf{position:absolute;z-index:1;width:300px;opacity:.13;pointer-events:none}
-  .band .leaf.l{left:4%;top:16%;transform:rotate(-22deg)}
-  .band .leaf.r{right:4%;bottom:10%;transform:rotate(24deg)}
-  .band .smoke{position:absolute;left:-10%;right:-10%;bottom:0;height:320px;z-index:1;background:url(img/smoke.svg) center/100% 100% no-repeat;opacity:.3;pointer-events:none;animation:drift 30s ease-in-out infinite alternate-reverse}
+  .band .plant{position:absolute;z-index:1;bottom:0;height:92%;opacity:.55;pointer-events:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+  .band .plant.l{left:3%;transform:scaleX(-1)}
+  .band .plant.r{right:3%}
   .mol{display:block;width:240px;margin:1.6rem auto .3rem;opacity:.55}
   .mol-cap{font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--green);opacity:.8}
   .band img.icon{width:180px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.9))}
@@ -74,7 +71,7 @@
   footer img{height:56px;margin-bottom:.5rem}
   footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.6}
   footer b{color:var(--fg)}
-  @media(max-width:860px){.band .leaf{width:160px;opacity:.1}.cards{grid-template-columns:1fr}.nav{display:none}.card{min-height:260px}}
+  @media(max-width:860px){.band .plant{height:60%;opacity:.25}.cards{grid-template-columns:1fr}.nav{display:none}.card{min-height:260px}}
 </style>
 </head>
 <body>
@@ -85,7 +82,6 @@
 
 <section class="hero">
   <div class="banner" role="img" aria-label="Arena de combate del clan THC Δ9"></div>
-  <div class="smoke" aria-hidden="true"></div>
   <div class="intro">
   <span class="tag">Clan THC Δ9 · Quake Live</span>
   <h1>Delta<span>9</span> Quake</h1>
@@ -113,9 +109,8 @@
 </main>
 
 <section class="band">
-  <div class="smoke" aria-hidden="true"></div>
-  <img class="leaf l" src="img/leaf.svg" alt="" aria-hidden="true">
-  <img class="leaf r" src="img/leaf.svg" alt="" aria-hidden="true">
+  <img class="plant l" src="img/plant.svg" alt="" aria-hidden="true">
+  <img class="plant r" src="img/plant.svg" alt="" aria-hidden="true">
   <img class="icon" src="img/thc-icon.png" alt="Clan THC Δ9">
   <h2>Únete a la arena</h2>
   <p>Servidor THC Multi-Mod · delta9quake.com:27960</p>
