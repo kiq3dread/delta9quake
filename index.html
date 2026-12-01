@@ -53,12 +53,12 @@
   .card .go{margin-top:1rem;font:700 .75rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
 
   .band{position:relative;margin:5rem 0 0;padding:6rem 1.5rem;text-align:center;overflow:hidden}
-  .band::before{content:"";position:absolute;inset:0;background:url(img/bg-doom.webp) center 40%/cover}
+  .band::before{content:"";position:absolute;inset:0;background:url(img/bg-doom.webp) 50% 30%/cover;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 34% 60% at 50% 42%,transparent 0,transparent 55%,#000 100%);mask-image:radial-gradient(ellipse 34% 60% at 50% 42%,transparent 0,transparent 55%,#000 100%)}
   .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(10,11,13,.45) 30%,rgba(10,11,13,.6) 70%,var(--bg))}
   .band>*{position:relative;z-index:1}
   .mol{display:block;width:240px;margin:1.6rem auto .3rem;opacity:.55}
   .mol-cap{font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--green);opacity:.8}
-  .band img.icon{width:180px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.9))}
+  .band img.icon{width:170px;opacity:.82;filter:drop-shadow(0 10px 30px rgba(0,0,0,.9))}
   .band h2{font:700 clamp(1.8rem,4vw,2.8rem) var(--display);letter-spacing:.06em;text-transform:uppercase;margin:1rem 0 .5rem;text-shadow:0 3px 16px rgba(0,0,0,.9)}
   .band p{color:#d0cec9;text-shadow:0 2px 10px rgba(0,0,0,.9)}
   .modes{display:flex;gap:.5rem;justify-content:center;margin:1.4rem 0 0;flex-wrap:wrap}
@@ -78,7 +78,7 @@
   .srv-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
   .srv-bar i{display:block;height:100%;background:linear-gradient(90deg,#2f9e4f,var(--green))}
   .srv-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.2rem .8rem;font-size:.8rem}
-  .srv-list li{display:flex;justify-content:space-between;color:#d6d4cf}.srv-list span{color:var(--muted);font-family:'JetBrains Mono',monospace}
+  .srv-list li{display:flex;align-items:center;gap:.35rem;color:#d6d4cf}.srv-list li span{margin-left:auto}.srv-list li img{height:14px}.srv-list li.mem{color:var(--green);font-weight:600}.srv-list span{color:var(--muted);font-family:'JetBrains Mono',monospace}
   .srv-empty{font-size:.82rem;color:var(--muted)}
   .srv-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:.6rem;border-top:1px solid var(--line)}
   .srv-foot code{font:500 .75rem 'JetBrains Mono',monospace;color:var(--muted)}

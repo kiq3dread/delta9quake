@@ -8,7 +8,7 @@
     if (!cards) return;
     cards.innerHTML = data.servers.map(s => {
       const pct = s.maxPlayers ? Math.round(s.players / s.maxPlayers * 100) : 0;
-      const names = s.list.slice(0, 6).map(p => `<li>${esc(p.name)}<span>${p.score}</span></li>`).join('');
+      const names = s.list.slice(0, 6).map(p => `<li class="${p.member ? 'mem' : ''}">${p.member ? '<img src="img/thc-icon-160.png" alt="THC" title="Miembro Δ9">' : ''}${esc(p.name)}<span>${p.score}</span></li>`).join('');
       return `<div class="srv ${s.online ? '' : 'off'} ${s.main ? 'main' : ''}">
         <div class="srv-top"><span class="srv-dot"></span><b>${esc(s.label)}</b>${s.mode ? `<span class="srv-mode">${esc(s.mode)}</span>` : ''}</div>
         <p class="srv-name">${esc(s.name)}</p>
@@ -32,12 +32,21 @@
       <a class="btn" href="${esc(main.connect)}">▶ Entrar</a>`;
   }
 
+  function renderMembers(data) {
+    const box = document.getElementById('liveMembers');
+    if (!box) return;
+    const online = data.servers.flatMap(s => s.list.filter(p => p.member).map(p => ({ ...p, server: s.label, connect: s.connect })));
+    box.hidden = !online.length;
+    box.innerHTML = online.length ? `<b><span class="dot"></span>Miembros Δ9 en línea</b>` + online.map(p =>
+      `<a href="${esc(p.connect)}" class="lm"><img src="img/thc-icon-160.png" alt="">${esc(p.name)}<small>${esc(p.server)}</small></a>`).join('') : '';
+  }
+
   async function load() {
     try {
       const r = await fetch('/api/servers', { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
-      renderCards(data); renderPill(data);
+      renderCards(data); renderPill(data); renderMembers(data);
       const up = document.getElementById('liveUpdated');
       if (up) up.textContent = 'Actualizado ' + new Date(data.updated).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
