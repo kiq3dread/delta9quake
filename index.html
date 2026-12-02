@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>THC Δ9 · Delta9 Quake</title>
-<meta name="description" content="Clan THC Δ9 – comunidad y servidores de Quake Live: ranking, estadísticas y partidas.">
+<meta name="description" content="Clan THC Δ9 – desde 1998, forjando jugadores y amistades en la arena. Comunidad y servidores de Quake Live: ranking, estadísticas y partidas.">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:title" content="THC Δ9 · Delta9 Quake">
-<meta property="og:description" content="Comunidad y servidores de Quake Live.">
+<meta property="og:description" content="Desde 1998, forjando jugadores y amistades en la arena. Comunidad y servidores de Quake Live.">
 <meta property="og:image" content="https://www.delta9quake.com/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -271,6 +271,21 @@
   .hero .tag{margin-top:.4rem}
   .hero .lead{margin-top:.9rem}
   @media(max-width:560px){.brand img.emb{height:34px}}
+
+  /* eslogan + historia del clan */
+  .slogan{font:700 clamp(1.15rem,2.6vw,1.6rem)/1.25 var(--display);letter-spacing:.05em;text-transform:uppercase;margin-top:1rem;max-width:40rem;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.9),0 0 26px rgba(74,222,107,.22)}
+  .slogan b{color:var(--green)}
+  .clan{max-width:820px;margin:5rem auto 0;padding:0 1.5rem;text-align:center}
+  .clan .ftag{font:700 .68rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+  .clan h2{font:700 clamp(1.6rem,3.5vw,2.3rem) var(--display);letter-spacing:.06em;text-transform:uppercase;margin:.4rem 0 1.6rem}
+  .clan h2 span{color:var(--accent)}
+  .clan .story{text-align:left;color:#c9c7c2;font-size:1rem;line-height:1.75;border-left:2px solid;border-image:linear-gradient(180deg,var(--green),var(--accent)) 1;padding-left:1.4rem}
+  .clan .story p+p{margin-top:1rem}
+  .clan .story strong{color:#fff}
+  .clan .close{margin-top:2rem;font:700 clamp(1.1rem,2.4vw,1.45rem) var(--display);letter-spacing:.06em;text-transform:uppercase}
+  .clan .close span{color:var(--green)}
+  .clan .motto{margin-top:.5rem;color:var(--muted);font-style:italic}
+  footer .ft-slogan{color:var(--muted);font-style:italic}
 </style>
 </head>
 <body>
@@ -280,13 +295,14 @@
 </div>
 <header class="top">
   <a class="brand" href="index.html"><img class="emb" src="img/thc-emblem-sm.png" alt="THC Δ9"><span class="bt" aria-label="Delta9 Quake"><span class="bt-r"><span class="bt-d g" data-t="DELTA9">DELTA<b>9</b></span></span> <span class="bt-q g" data-t="QUAKE">QUAKE</span></span></a>
-  <nav class="nav"><a href="stats.html">Ranking</a><a href="#quakeclub">Quake Club</a><a href="#servidores">Servidores</a><a href="stats.html#miembros">Miembros</a><a href="bot.html">Bot Training</a></nav>
+  <nav class="nav"><a href="#clan">El Clan</a><a href="stats.html">Ranking</a><a href="#quakeclub">Quake Club</a><a href="#servidores">Servidores</a><a href="stats.html#miembros">Miembros</a><a href="bot.html">Bot Training</a></nav>
 </header>
 
 <section class="hero">
   <div class="banner" role="img" aria-label="Arena de combate del clan THC Δ9"></div>
   <div class="intro">
   <span class="tag">Clan THC Δ9 · Quake Live</span>
+  <p class="slogan">Desde 1998, forjando jugadores y <b>amistades</b> en la arena</p>
   <p class="lead">Comunidad y servidores de Quake Live. Clan Arena, FFA, TDM y CTF. Servidores en vivo y, muy pronto, ranking y estadísticas de nuestras propias partidas.</p>
   <div class="cta">
     <a class="btn primary" href="stats.html">Ver estadísticas</a>
@@ -309,6 +325,20 @@
       <h3>Miembros</h3><p>Los miembros oficiales del clan en QuakeClub, con su ELO y su nivel contra el bot.</p><span class="go">Ver miembros →</span></a>
   </div>
 </main>
+
+<section class="clan" id="clan">
+  <span class="ftag">Nuestra historia · desde 1998</span>
+  <h2>El clan <span>THC Δ9</span></h2>
+  <div class="story">
+    <p>Corría el año 1998. Entre los ecos metálicos de <strong>Rocket Arena 2</strong>, un grupo de amigos encendió una llama que hasta hoy no se apaga: así nació <strong>THC Δ9</strong>.</p>
+    <p>No nacimos para coleccionar trofeos ni para presumir rankings. Nacimos de la amistad, de las noches largas frente a la pantalla y de esa hermandad que solo se forja entre explosiones, railguns y risas compartidas. Somos un clan de amigos, antes que cualquier otra cosa.</p>
+    <p>Desde el primer día abrimos nuestras puertas a quien llegara. A los nuevos, a los que recién aprendían a moverse por la arena, a los que perdían más de lo que ganaban, les ofrecimos lo más valioso que teníamos: tiempo, paciencia y un lugar donde nadie los juzgara por su nivel. Les enseñamos a levantarse, a mejorar y a creer que podían llegar lejos.</p>
+    <p>Y llegaron. Muchos de los que hoy brillan en otras filas dieron sus primeros pasos con nosotros. Partieron con nuestras enseñanzas y nuestra bendición, y cada uno de sus triunfos también es, en parte, nuestro.</p>
+    <p>Porque siempre hará falta un refugio. Un lugar donde el que recién llega no esté solo, donde se juegue por el placer de jugar y donde la comunidad crezca en vez de cerrarse.</p>
+  </div>
+  <p class="close">Ese lugar somos nosotros. Ese lugar es <span>THC Δ9</span>.</p>
+  <p class="motto">Más de dos décadas en la arena. Hermanos por elección, guerreros por pasión.</p>
+</section>
 
 
 <section class="friends" id="quakeclub">
@@ -356,6 +386,7 @@
 <footer>
   <img src="img/thc-emblem-sm.png" alt="THC Δ9">
   <p><b>Clan THC Δ9</b> · Delta 9 Tetrahidrocannabinol</p>
+  <p class="ft-slogan">Desde 1998, forjando jugadores y amistades en la arena</p>
   <p>© 2026 delta9quake.com</p>
 </footer>
 <script>
@@ -375,7 +406,7 @@ fetch('https://api.github.com/repos/foressssst/ioquakelive/releases/latest').the
 <script>
 (() => {   // flechas para subir y bajar: avisan que hay más contenido más abajo
   const up = document.getElementById('irArriba'), down = document.getElementById('irAbajo');
-  const partes = () => [...document.querySelectorAll('main.wrap, #quakeclub, #servidores, footer')].filter(e => e.offsetHeight > 0);
+  const partes = () => [...document.querySelectorAll('main.wrap, #clan, #quakeclub, #servidores, footer')].filter(e => e.offsetHeight > 0);
   function estado() {
     const y = scrollY, fin = y + innerHeight >= document.documentElement.scrollHeight - 40;
     up.classList.toggle('on', y > 300);
