@@ -308,6 +308,62 @@
   .hist-body{margin-top:1.8rem;animation:hist-in .45s ease}
   @keyframes hist-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
   .clan h2{margin-bottom:1.3rem}
+
+  /* electricidad animada entre los items del menu */
+  .nav a{position:relative}
+  .nav a+a::before{content:"";position:absolute;left:-.75rem;top:50%;width:13px;height:30px;transform:translate(-50%,-50%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 2px #4ade6b) drop-shadow(0 0 7px #4ade6b) drop-shadow(0 0 14px rgba(74,222,107,.6));opacity:.18;animation:zap 3.2s infinite steps(1)}
+  .nav a:nth-child(3)::before{animation-delay:-.9s;animation-duration:3.8s}
+  .nav a:nth-child(4)::before{animation-delay:-2.1s;animation-duration:2.9s}
+  .nav a:nth-child(5)::before{animation-delay:-1.4s;animation-duration:4.3s}
+  .nav a:nth-child(6)::before{animation-delay:-.4s;animation-duration:3.5s}
+  .nav a:nth-child(7)::before{animation-delay:-2.7s;animation-duration:3.1s}
+  .nav a:nth-child(8)::before{animation-delay:-1.8s;animation-duration:4s}
+  .nav a::after{content:"";position:absolute;left:12%;right:12%;bottom:-3px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#4ade6b,#d8ffe0,#4ade6b,transparent);box-shadow:0 0 8px #4ade6b,0 0 16px rgba(74,222,107,.6);opacity:0;transform:scaleX(.2);transition:opacity .2s,transform .25s}
+  .nav a:hover::after{opacity:1;transform:scaleX(1);animation:zap-line .35s infinite steps(2)}
+  .nav a:hover{text-shadow:0 0 10px rgba(74,222,107,.75)}
+  @keyframes zap{
+    0%{opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    46%{opacity:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='4,0 8,9 3,14 7,17 4,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    48%{opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    50%{opacity:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='5,0 3,7 7,10 2,19 6,21 5,28' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    53%{opacity:.85;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='4,0 8,9 3,14 7,17 4,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    56%{opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    82%{opacity:.6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='5,0 3,7 7,10 2,19 6,21 5,28' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    84%{opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+  }
+  @keyframes zap-line{0%{opacity:1}50%{opacity:.55}}
+  @media (prefers-reduced-motion:reduce){.nav a+a::before,.nav a:hover::after{animation:none}}
+
+  /* servidores: muro de ladrillos con sangre, quemaduras e impactos */
+  .band::before{background:url(img/wall-servers.webp) center/cover}
+  .band::after{background:linear-gradient(180deg,var(--bg),rgba(10,11,13,.35) 18%,rgba(10,11,13,.3) 80%,var(--bg))}
+  /* cierre con el fondo de lava y la molécula */
+  .outro{position:relative;margin-top:4rem;padding:7rem 1.5rem 5rem;text-align:center;overflow:hidden}
+  .outro::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/bg-doom.webp) center 40%/cover}
+  .outro::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg),rgba(10,11,13,.4) 35%,rgba(10,11,13,.55) 75%,var(--bg))}
+  .outro{isolation:isolate}
+  .outro .mol{width:280px;opacity:.75;margin-top:0}
+
+  /* fondo continuo: muro gotico con sangre y simbolos desde el banner hasta abajo */
+  body{background:var(--bg) url(img/wall-gothic.webp) center top/1440px auto repeat}
+  body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none}
+  .hero{background:radial-gradient(ellipse 70% 55% at 50% 0,rgba(74,222,107,.10),transparent 70%),linear-gradient(180deg,rgba(10,11,13,.45) 0,rgba(10,11,13,.5) min(37.5vw,72vh),rgba(10,11,13,.42) 100%)}
+  main.wrap,.band{position:relative}
+  main.wrap::before{content:"";position:absolute;top:-3rem;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:rgba(10,11,13,.42);z-index:-1}
+  .band::before{background:none}
+  .band::after{background:rgba(10,11,13,.4)}
+  .band{margin-top:0;isolation:isolate}
+  .band::after{z-index:-1}
+  /* historia del clan hacia abajo: imagen de lava estirada que termina abajo */
+  .lower{position:relative;isolation:isolate;padding:1px 0 0}
+  .lower::before{content:"";position:absolute;inset:0;z-index:-2;background:rgba(10,11,13,.55)}
+  .lower::after{content:"";position:absolute;inset:0;z-index:-1;background:url(img/bg-doom.webp) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 18%,rgba(0,0,0,.7) 45%,#000 75%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 18%,rgba(0,0,0,.7) 45%,#000 75%)}
+  .lower .clan{margin-top:4rem}
+  .outro{margin-top:2rem;padding:5rem 1.5rem 4rem}
+  .outro::before,.outro::after{display:none}
+  .lower .story,.lower .close,.lower .motto,.friends>p{text-shadow:0 2px 10px rgba(0,0,0,.95)}
+  .lower .story{background:rgba(10,11,13,.6);padding:1.2rem 1.4rem;border-radius:0 10px 10px 0}
+  footer{background:var(--bg)}
 </style>
 </head>
 <body>
@@ -349,14 +405,12 @@
 </main>
 
 <section class="band" id="servidores">
-  <img class="icon" src="img/thc-emblem.png" alt="Clan THC Δ9">
   <h2>Únete a la arena</h2>
   <p>Nuestros servidores en Chile · estado en vivo <span id="liveUpdated" class="live-up"></span></p>
   <div class="servers" id="liveServers"><p class="srv-empty">Consultando servidores…</p></div>
-  <img class="mol" src="img/thc-molecule.svg" alt="Molécula Δ9-THC">
-  <p class="mol-cap">Δ9-THC · C₂₁H₃₀O₂</p>
 </section>
 
+<div class="lower">
 <section class="clan" id="clan">
   <span class="ftag">Desde 1998</span>
   <h2>El clan <span>THC Δ9</span></h2>
@@ -411,6 +465,13 @@
     <p class="dl-more"><span id="ioqlVer">Última versión</span> · Otras: <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-windows-arm64.exe">Windows ARM</a> · <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-macos-x86_64.zip">macOS Intel</a> · <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-linux-arm64.tar.gz">Linux ARM</a> · <a href="https://github.com/foressssst/ioquakelive" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://discord.gg/JKDWykm2Jy" target="_blank" rel="noopener">Discord ↗</a></p>
   </div>
 </section>
+
+<section class="outro" aria-label="Δ9-THC">
+  <img class="mol" src="img/thc-molecule.svg" alt="Molécula Δ9-THC">
+  <p class="mol-cap">Δ9-THC · C₂₁H₃₀O₂</p>
+</section>
+
+</div>
 
 <footer>
   <img src="img/thc-emblem-sm.png" alt="THC Δ9">

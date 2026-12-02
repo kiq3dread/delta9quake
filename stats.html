@@ -294,6 +294,31 @@ footer img{height:26px;width:auto;opacity:.8}
   .scrollnav #irAbajo span{font:700 .55rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
   @media (prefers-reduced-motion:no-preference){.scrollnav #irAbajo.on svg{animation:bajar 1.6s ease-in-out infinite}}
   @keyframes bajar{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+
+  /* electricidad animada entre los items del menu */
+  .nav a{position:relative}
+  .nav a+a::before{content:"";position:absolute;left:-.1rem;top:50%;width:12px;height:28px;transform:translate(-50%,-50%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 2px #4ade6b) drop-shadow(0 0 7px #4ade6b) drop-shadow(0 0 14px rgba(74,222,107,.6));opacity:.18;animation:zap 3.2s infinite steps(1)}
+  .nav a:nth-child(3)::before{animation-delay:-.9s;animation-duration:3.8s}
+  .nav a:nth-child(4)::before{animation-delay:-2.1s;animation-duration:2.9s}
+  .nav a:nth-child(5)::before{animation-delay:-1.4s;animation-duration:4.3s}
+  .nav a:nth-child(6)::before{animation-delay:-.4s;animation-duration:3.5s}
+  .nav a:nth-child(7)::before{animation-delay:-2.7s;animation-duration:3.1s}
+  .nav a:nth-child(8)::before{animation-delay:-1.8s;animation-duration:4s}
+  .nav a::after{content:"";position:absolute;left:12%;right:12%;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#4ade6b,#d8ffe0,#4ade6b,transparent);box-shadow:0 0 8px #4ade6b,0 0 16px rgba(74,222,107,.6);opacity:0;transform:scaleX(.2);transition:opacity .2s,transform .25s}
+  .nav a:hover::after{opacity:1;transform:scaleX(1);animation:zap-line .35s infinite steps(2)}
+  .nav a:hover{text-shadow:0 0 10px rgba(74,222,107,.75)}
+  @keyframes zap{
+    0%{opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    46%{opacity:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='4,0 8,9 3,14 7,17 4,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    48%{opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    50%{opacity:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='5,0 3,7 7,10 2,19 6,21 5,28' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    53%{opacity:.85;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='4,0 8,9 3,14 7,17 4,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    56%{opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    82%{opacity:.6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='5,0 3,7 7,10 2,19 6,21 5,28' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    84%{opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+  }
+  @keyframes zap-line{0%{opacity:1}50%{opacity:.55}}
+  @media (prefers-reduced-motion:reduce){.nav a+a::before,.nav a:hover::after{animation:none}}
 </style>
 </head>
 <body>
@@ -316,7 +341,6 @@ footer img{height:26px;width:auto;opacity:.8}
 
 <section class="cover"><div class="gut">
   <div class="cover-id">
-    <img src="img/thc-emblem.png" alt="Clan THC Δ9">
     <div>
       <div class="eyebrow" id="season">Temporada 1</div>
       <h1>Estadísticas Delta 9</h1>
