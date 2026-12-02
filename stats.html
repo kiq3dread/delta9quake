@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
-body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--body);margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--body);margin:0;position:relative}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -64,8 +64,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* portada */
 .cover{position:relative;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
-.cover::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/banner-thc.webp) center/cover;opacity:.28}
-.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,12,15,.85) 15%,rgba(11,12,15,.35) 60%,rgba(11,12,15,.8)),linear-gradient(0deg,rgba(11,12,15,.6),transparent 60%)}
 .cover .gut{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-block:2rem}
 .cover-id{display:flex;align-items:center;gap:1.2rem;min-width:0}
 .cover-id img{width:190px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.8))}
@@ -202,8 +200,8 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .awards .go{margin-left:auto;color:var(--green);font:700 .7rem var(--display);letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:760px){.mcb{grid-template-columns:1fr}.sb+.sb{border-left:0;border-top:1px solid var(--line)}.bigsc{font-size:1.6rem}}
 /* fondo fijo: póster Quake III Arena (1999) escalado, oscurecido para que se lean las tablas */
-.bgfix{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/bg-quake3-arena.webp) center 38%/cover no-repeat}
-.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,15,.55),rgba(11,12,15,.72) 45%,rgba(11,12,15,.9)),radial-gradient(ellipse at center,transparent 35%,rgba(11,12,15,.75) 100%)}
+.bgfix{position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/bg-quake3-arena.webp) center top/100% 100% no-repeat}
+.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,15,.55),rgba(11,12,15,.68) 30%,rgba(11,12,15,.68) 85%,rgba(11,12,15,.8)),radial-gradient(ellipse at center,transparent 45%,rgba(11,12,15,.6) 100%)}
 .crn{color:var(--gold);vertical-align:-1px}
 .champ{display:flex;align-items:center;gap:.6rem;padding:.45rem .8rem;border:1px solid rgba(255,176,32,.4);border-radius:10px;background:rgba(255,176,32,.08)}
 .champ .crn{width:30px;height:21px;filter:drop-shadow(0 0 8px rgba(255,176,32,.5))}
