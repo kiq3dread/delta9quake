@@ -398,6 +398,12 @@
   .banner{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
   .banner{mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
   .banner::after{background:linear-gradient(180deg,rgba(10,11,13,.55) 0%,transparent 18%)!important}
+
+  /* bordes del banner: siempre difuminados (laterales en pantallas anchas + abajo) */
+  @media (min-aspect-ratio:192/100){
+    .banner{-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 96vh),#000 calc(50% - 74vh),#000 calc(50% + 74vh),transparent calc(50% + 96vh)),linear-gradient(180deg,#000 62%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent calc(50% - 96vh),#000 calc(50% - 74vh),#000 calc(50% + 74vh),transparent calc(50% + 96vh)),linear-gradient(180deg,#000 62%,transparent 100%);mask-composite:intersect}
+  }
+  .hero::before{filter:blur(34px) brightness(.45) saturate(1.1);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 95%);mask-image:linear-gradient(180deg,#000 40%,transparent 95%)}
 </style>
 </head>
 <body>
