@@ -16,7 +16,7 @@
    (resumen, ranking, partidas, armas, miembros) más fichas de jugador y de partida. Un solo tema oscuro, el del clan. */
 :root{
   color-scheme:dark;
-  --bg:#0b0c0f; --bg2:#101217; --card:#14171c; --card2:#191d23; --line:#242931; --line2:#30363f;
+  --bg:#0b0c0f; --bg2:rgba(16,18,23,.62); --card:rgba(20,23,28,.66); --card2:rgba(25,29,35,.7); --line:#242931; --line2:#30363f;
   --fg:#ecebe7; --muted:#8e949d; --dim:#5f656e;
   --red:#de3424; --gold:#ffb020; --green:#4ade6b; --blue:#4ea1ff; --win:#4ade6b; --loss:#ff5d6c;
   --display:'Chakra Petch',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
@@ -95,7 +95,7 @@ h2 small{font:500 .72rem var(--body);letter-spacing:0;text-transform:none;color:
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 table{border-collapse:collapse;width:100%;min-width:640px}
 th,td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font:600 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg2);position:sticky;top:0}
+th{font:600 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:#101217;position:sticky;top:0}
 th[data-k]{cursor:pointer;user-select:none}
 th[data-k]:hover{color:var(--fg)}
 th.sorted{color:var(--gold)}
@@ -200,7 +200,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .awards .go{margin-left:auto;color:var(--green);font:700 .7rem var(--display);letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:760px){.mcb{grid-template-columns:1fr}.sb+.sb{border-left:0;border-top:1px solid var(--line)}.bigsc{font-size:1.6rem}}
 /* fondo fijo: póster Quake III Arena (1999) escalado, oscurecido para que se lean las tablas */
-.bgfix{position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/bg-quake3-arena.webp) center top/100% 100% no-repeat}
+.bgfix{position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/bg-quake3-arena.webp) center top/100% auto repeat-y}
 .bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,15,.55),rgba(11,12,15,.68) 30%,rgba(11,12,15,.68) 85%,rgba(11,12,15,.8)),radial-gradient(ellipse at center,transparent 45%,rgba(11,12,15,.6) 100%)}
 .crn{color:var(--gold);vertical-align:-1px}
 .champ{display:flex;align-items:center;gap:.6rem;padding:.45rem .8rem;border:1px solid rgba(255,176,32,.4);border-radius:10px;background:rgba(255,176,32,.08)}
