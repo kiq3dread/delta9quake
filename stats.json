@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T02:24:36Z",
+ "updated": "2026-12-02T03:24:35Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -101,23 +101,26 @@
    "favMode": "ca"
   },
   {
-   "matches": 1,
-   "wins": 0,
+   "matches": 2,
+   "wins": 1,
    "losses": 1,
    "last5": [
+    "W",
     "L"
    ],
-   "dmgPerRound": 251,
-   "kills": 8,
-   "deaths": 10,
-   "rounds": 18,
-   "dmg": 4512,
-   "dmgTaken": 4734,
-   "acc": 37.0,
+   "dmgPerRound": 268,
+   "kills": 18,
+   "deaths": 15,
+   "rounds": 33,
+   "dmg": 8842,
+   "dmgTaken": 8417,
+   "acc": 36.2,
    "medals": {
     "ACCURACY": 2,
     "COMBOKILL": 1,
-    "HEADSHOT": 1
+    "HEADSHOT": 2,
+    "FIRSTFRAG": 1,
+    "IMPRESSIVE": 1
    },
    "weapons": {
     "gl": {
@@ -125,20 +128,20 @@
      "kills": 0
     },
     "lg": {
-     "acc": 36.8,
-     "kills": 1
+     "acc": 38.4,
+     "kills": 2
     },
     "rg": {
-     "acc": 26.4,
-     "kills": 4
+     "acc": 32.6,
+     "kills": 10
     },
     "rl": {
-     "acc": 68.3,
+     "acc": 51.1,
      "kills": 1
     },
     "sg": {
-     "acc": 10.0,
-     "kills": 2
+     "acc": 20.8,
+     "kills": 5
     }
    },
    "id": 2,
@@ -156,23 +159,26 @@
    },
    "modes": {
     "ca": {
-     "matches": 1,
-     "wins": 0,
+     "matches": 2,
+     "wins": 1,
      "losses": 1,
      "last5": [
+      "W",
       "L"
      ],
-     "dmgPerRound": 251,
-     "kills": 8,
-     "deaths": 10,
-     "rounds": 18,
-     "dmg": 4512,
-     "dmgTaken": 4734,
-     "acc": 37.0,
+     "dmgPerRound": 268,
+     "kills": 18,
+     "deaths": 15,
+     "rounds": 33,
+     "dmg": 8842,
+     "dmgTaken": 8417,
+     "acc": 36.2,
      "medals": {
       "ACCURACY": 2,
       "COMBOKILL": 1,
-      "HEADSHOT": 1
+      "HEADSHOT": 2,
+      "FIRSTFRAG": 1,
+      "IMPRESSIVE": 1
      },
      "weapons": {
       "gl": {
@@ -180,27 +186,27 @@
        "kills": 0
       },
       "lg": {
-       "acc": 36.8,
-       "kills": 1
+       "acc": 38.4,
+       "kills": 2
       },
       "rg": {
-       "acc": 26.4,
-       "kills": 4
+       "acc": 32.6,
+       "kills": 10
       },
       "rl": {
-       "acc": 68.3,
+       "acc": 51.1,
        "kills": 1
       },
       "sg": {
-       "acc": 10.0,
-       "kills": 2
+       "acc": 20.8,
+       "kills": 5
       }
      },
      "elo": 1691,
      "qcGames": 2038
     }
    },
-   "lastPlayed": "2026-12-02T02:16:16Z",
+   "lastPlayed": "2026-12-02T02:25:15Z",
    "favMode": "ca"
   },
   {
@@ -5364,42 +5370,42 @@
    "favMode": "ca"
   },
   {
-   "matches": 62,
+   "matches": 63,
    "wins": 35,
-   "losses": 27,
+   "losses": 28,
    "last5": [
     "L",
     "L",
     "L",
-    "W",
-    "L"
+    "L",
+    "W"
    ],
    "dmgPerRound": 236,
-   "kills": 442,
-   "deaths": 559,
-   "rounds": 903,
-   "dmg": 212808,
-   "dmgTaken": 228207,
+   "kills": 447,
+   "deaths": 569,
+   "rounds": 918,
+   "dmg": 216720,
+   "dmgTaken": 232275,
    "acc": 31.5,
    "medals": {
-    "IMPRESSIVE": 108,
+    "IMPRESSIVE": 109,
     "PERFECT": 18,
-    "REVENGE": 45,
+    "REVENGE": 46,
     "FIRSTFRAG": 16,
     "EXCELLENT": 15,
-    "ACCURACY": 46,
-    "COMBOKILL": 26,
+    "ACCURACY": 48,
+    "COMBOKILL": 27,
     "MIDAIR": 13,
     "PERFORATED": 4,
     "HEADSHOT": 12
    },
    "weapons": {
     "gl": {
-     "acc": 9.7,
+     "acc": 9.6,
      "kills": 10
     },
     "lg": {
-     "acc": 32.2,
+     "acc": 32.1,
      "kills": 93
     },
     "pg": {
@@ -5407,15 +5413,15 @@
      "kills": 6
     },
     "rg": {
-     "acc": 35.5,
-     "kills": 145
+     "acc": 35.3,
+     "kills": 149
     },
     "rl": {
-     "acc": 41.9,
-     "kills": 132
+     "acc": 42.0,
+     "kills": 133
     },
     "sg": {
-     "acc": 18.5,
+     "acc": 18.2,
      "kills": 48
     }
    },
@@ -5434,42 +5440,42 @@
    },
    "modes": {
     "ca": {
-     "matches": 62,
+     "matches": 63,
      "wins": 35,
-     "losses": 27,
+     "losses": 28,
      "last5": [
       "L",
       "L",
       "L",
-      "W",
-      "L"
+      "L",
+      "W"
      ],
      "dmgPerRound": 236,
-     "kills": 442,
-     "deaths": 559,
-     "rounds": 903,
-     "dmg": 212808,
-     "dmgTaken": 228207,
+     "kills": 447,
+     "deaths": 569,
+     "rounds": 918,
+     "dmg": 216720,
+     "dmgTaken": 232275,
      "acc": 31.5,
      "medals": {
-      "IMPRESSIVE": 108,
+      "IMPRESSIVE": 109,
       "PERFECT": 18,
-      "REVENGE": 45,
+      "REVENGE": 46,
       "FIRSTFRAG": 16,
       "EXCELLENT": 15,
-      "ACCURACY": 46,
-      "COMBOKILL": 26,
+      "ACCURACY": 48,
+      "COMBOKILL": 27,
       "MIDAIR": 13,
       "PERFORATED": 4,
       "HEADSHOT": 12
      },
      "weapons": {
       "gl": {
-       "acc": 9.7,
+       "acc": 9.6,
        "kills": 10
       },
       "lg": {
-       "acc": 32.2,
+       "acc": 32.1,
        "kills": 93
       },
       "pg": {
@@ -5477,15 +5483,15 @@
        "kills": 6
       },
       "rg": {
-       "acc": 35.5,
-       "kills": 145
+       "acc": 35.3,
+       "kills": 149
       },
       "rl": {
-       "acc": 41.9,
-       "kills": 132
+       "acc": 42.0,
+       "kills": 133
       },
       "sg": {
-       "acc": 18.5,
+       "acc": 18.2,
        "kills": 48
       }
      },
@@ -5544,7 +5550,7 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-01T03:02:00Z",
+   "lastPlayed": "2026-12-02T02:25:15Z",
    "favMode": "ca"
   },
   {
@@ -10337,6 +10343,107 @@
   }
  ],
  "matches": [
+  {
+   "id": 1100,
+   "date": "2026-12-02T02:25:15Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "deadandgone",
+   "duration": 436,
+   "scoreRed": 10,
+   "scoreBlue": 5,
+   "red": [
+    {
+     "name": ".:|^3Fire^1Hawk^7|:.",
+     "kills": 10,
+     "deaths": 5,
+     "dmg": 4330,
+     "dmgTaken": 3683,
+     "won": true,
+     "rounds": null,
+     "acc": 35.6,
+     "weapons": {
+      "gl": {
+       "acc": 0.0,
+       "kills": 0,
+       "dmg": 0
+      },
+      "lg": {
+       "acc": 39.9,
+       "kills": 1,
+       "dmg": 1416
+      },
+      "rg": {
+       "acc": 41.7,
+       "kills": 6,
+       "dmg": 1200
+      },
+      "rl": {
+       "acc": 37.3,
+       "kills": 0,
+       "dmg": 1469
+      },
+      "sg": {
+       "acc": 22.7,
+       "kills": 3,
+       "dmg": 245
+      }
+     },
+     "medals": {
+      "FIRSTFRAG": 1,
+      "HEADSHOT": 1,
+      "IMPRESSIVE": 1
+     }
+    }
+   ],
+   "blue": [
+    {
+     "name": "MikeDaniels",
+     "kills": 5,
+     "deaths": 10,
+     "dmg": 3912,
+     "dmgTaken": 4068,
+     "won": false,
+     "rounds": null,
+     "acc": 27.4,
+     "weapons": {
+      "gl": {
+       "acc": 0.0,
+       "kills": 0,
+       "dmg": 0
+      },
+      "lg": {
+       "acc": 26.8,
+       "kills": 0,
+       "dmg": 678
+      },
+      "rg": {
+       "acc": 30.4,
+       "kills": 4,
+       "dmg": 1120
+      },
+      "rl": {
+       "acc": 51.9,
+       "kills": 1,
+       "dmg": 2089
+      },
+      "sg": {
+       "acc": 6.2,
+       "kills": 0,
+       "dmg": 25
+      }
+     },
+     "medals": {
+      "ACCURACY": 2,
+      "COMBOKILL": 1,
+      "IMPRESSIVE": 1,
+      "REVENGE": 1
+     }
+    }
+   ],
+   "mvp": ".:|^3Fire^1Hawk^7|:.",
+   "leastDmg": "MikeDaniels"
+  },
   {
    "id": 1099,
    "date": "2026-12-02T02:16:16Z",
@@ -22633,183 +22740,6 @@
    ],
    "mvp": "talvezmato",
    "leastDmg": "MikeDaniels"
-  },
-  {
-   "id": 1040,
-   "date": "2026-11-17T01:32:00Z",
-   "server": "Entrenamiento",
-   "mode": "ca",
-   "map": "hellsgate",
-   "duration": 321,
-   "scoreRed": 1,
-   "scoreBlue": 10,
-   "red": [
-    {
-     "name": "ser",
-     "kills": 2,
-     "deaths": 10,
-     "dmg": 2387,
-     "dmgTaken": 3239,
-     "won": false,
-     "rounds": null,
-     "acc": 32.1,
-     "weapons": {
-      "gl": {
-       "acc": 0.0,
-       "kills": 0,
-       "dmg": 0
-      },
-      "lg": {
-       "acc": 32.9,
-       "kills": 0,
-       "dmg": 1344
-      },
-      "rg": {
-       "acc": 28.6,
-       "kills": 2,
-       "dmg": 160
-      },
-      "rl": {
-       "acc": 39.2,
-       "kills": 0,
-       "dmg": 883
-      },
-      "sg": {
-       "acc": 0.0,
-       "kills": 0,
-       "dmg": 0
-      }
-     },
-     "medals": {}
-    },
-    {
-     "name": "kikedread",
-     "kills": 1,
-     "deaths": 12,
-     "dmg": 1961,
-     "dmgTaken": 3600,
-     "won": false,
-     "rounds": null,
-     "acc": 35.5,
-     "weapons": {
-      "gl": {
-       "acc": 33.3,
-       "kills": 0,
-       "dmg": 33
-      },
-      "lg": {
-       "acc": 32.8,
-       "kills": 1,
-       "dmg": 780
-      },
-      "rg": {
-       "acc": 0.0,
-       "kills": 0,
-       "dmg": 0
-      },
-      "rl": {
-       "acc": 51.4,
-       "kills": 0,
-       "dmg": 1148
-      }
-     },
-     "medals": {}
-    }
-   ],
-   "blue": [
-    {
-     "name": "talvezmato",
-     "kills": 13,
-     "deaths": 1,
-     "dmg": 3916,
-     "dmgTaken": 2117,
-     "won": true,
-     "rounds": null,
-     "acc": 48.1,
-     "weapons": {
-      "gl": {
-       "acc": 0.0,
-       "kills": 0,
-       "dmg": 0
-      },
-      "lg": {
-       "acc": 48.9,
-       "kills": 6,
-       "dmg": 1908
-      },
-      "rg": {
-       "acc": 54.5,
-       "kills": 5,
-       "dmg": 480
-      },
-      "rl": {
-       "acc": 61.4,
-       "kills": 0,
-       "dmg": 1348
-      },
-      "sg": {
-       "acc": 46.2,
-       "kills": 2,
-       "dmg": 180
-      }
-     },
-     "medals": {
-      "ACCURACY": 1,
-      "COMBOKILL": 2,
-      "EXCELLENT": 2,
-      "IMPRESSIVE": 1
-     }
-    },
-    {
-     "name": "MikeDaniels",
-     "kills": 7,
-     "deaths": 3,
-     "dmg": 3047,
-     "dmgTaken": 2292,
-     "won": true,
-     "rounds": null,
-     "acc": 31.0,
-     "weapons": {
-      "gl": {
-       "acc": 0.0,
-       "kills": 0,
-       "dmg": 0
-      },
-      "lg": {
-       "acc": 29.3,
-       "kills": 0,
-       "dmg": 318
-      },
-      "pg": {
-       "acc": 20.0,
-       "kills": 0,
-       "dmg": 220
-      },
-      "rg": {
-       "acc": 41.2,
-       "kills": 3,
-       "dmg": 560
-      },
-      "rl": {
-       "acc": 46.8,
-       "kills": 2,
-       "dmg": 1909
-      },
-      "sg": {
-       "acc": 20.0,
-       "kills": 2,
-       "dmg": 40
-      }
-     },
-     "medals": {
-      "ACCURACY": 1,
-      "COMBOKILL": 2,
-      "IMPRESSIVE": 1
-     }
-    }
-   ],
-   "mvp": "talvezmato",
-   "leastDmg": "kikedread"
   }
  ],
  "members": [
