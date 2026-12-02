@@ -252,6 +252,16 @@
   @keyframes bt-gl2{0%,90%,98%,100%{opacity:0;transform:none;clip-path:none}91%{opacity:.85;transform:translate(3px,1px);clip-path:inset(55% 0 10% 0)}92%{opacity:.85;transform:translate(-3px,0);clip-path:inset(10% 0 65% 0)}93%{opacity:.85;transform:translate(4px,-1px);clip-path:inset(30% 0 45% 0)}94%{opacity:0}96%{opacity:.85;transform:translate(-3px,0);clip-path:inset(65% 0 10% 0)}97%{opacity:.85;transform:translate(3px,0);clip-path:inset(5% 0 75% 0)}}
   @media (prefers-reduced-motion:reduce){.bt-r,.g,.g::before,.g::after{animation:none}}
   @media(max-width:560px){.brand{font-size:1.05rem}.brand img{height:40px}}
+
+  /* banner completo sin recorte: en pantallas anchas se ve entero, con los bordes difuminados hacia la misma imagen desenfocada */
+  .banner{background-size:contain}
+  .banner::after{background:linear-gradient(180deg,rgba(10,11,13,.6) 0%,transparent 18%,transparent 92%,var(--bg) 100%),radial-gradient(ellipse 60% 40% at 50% 100%,rgba(74,222,107,.12),transparent 70%)}
+  .hero::before{content:"";position:absolute;left:0;right:0;top:0;height:min(42.4vw,72vh);min-height:260px;z-index:-1;background:url(img/banner-thc3.webp) center/cover no-repeat;filter:blur(26px) brightness(.55) saturate(1.15);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+  .hero{overflow:hidden}
+  @media (min-aspect-ratio:17/10){
+    .banner{-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 85vh),#000 calc(50% - 70vh),#000 calc(50% + 70vh),transparent calc(50% + 85vh));mask-image:linear-gradient(90deg,transparent calc(50% - 85vh),#000 calc(50% - 70vh),#000 calc(50% + 70vh),transparent calc(50% + 85vh))}
+  }
+  @media(max-width:440px){.banner{background-size:148vw auto}.hero::before{display:none}}
 </style>
 </head>
 <body>
