@@ -23,13 +23,7 @@
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
-html{background:var(--bg)}
-body{background:transparent;color:var(--fg);font:14px/1.5 var(--body);margin:0}
-/* fondo fijo: póster Quake III Arena (1999) escalado, oscurecido para que se lean las tablas */
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(11,12,15,.55),rgba(11,12,15,.72) 45%,rgba(11,12,15,.9)),
-    radial-gradient(ellipse at center,transparent 35%,rgba(11,12,15,.75) 100%),
-    url(img/bg-quake3-arena.webp) center 38%/cover no-repeat}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--body);margin:0}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -189,8 +183,9 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .awards small{display:block;font:600 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .awards .go{margin-left:auto;color:var(--green);font:700 .7rem var(--display);letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:760px){.mcb{grid-template-columns:1fr}.sb+.sb{border-left:0;border-top:1px solid var(--line)}.bigsc{font-size:1.6rem}}
-.bgfix{position:fixed;inset:-40px;z-index:-1;background:url(img/banner-thc.webp) center/cover no-repeat;filter:blur(16px) brightness(.32) saturate(1.1)}
-.bgfix::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(11,12,15,.75) 100%)}
+/* fondo fijo: póster Quake III Arena (1999) escalado, oscurecido para que se lean las tablas */
+.bgfix{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/bg-quake3-arena.webp) center 38%/cover no-repeat}
+.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,15,.55),rgba(11,12,15,.72) 45%,rgba(11,12,15,.9)),radial-gradient(ellipse at center,transparent 35%,rgba(11,12,15,.75) 100%)}
 .crn{color:var(--gold);vertical-align:-1px}
 .champ{display:flex;align-items:center;gap:.6rem;padding:.45rem .8rem;border:1px solid rgba(255,176,32,.4);border-radius:10px;background:rgba(255,176,32,.08)}
 .champ .crn{width:30px;height:21px;filter:drop-shadow(0 0 8px rgba(255,176,32,.5))}
@@ -219,6 +214,14 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .btm .res{grid-row:1;grid-column:3}
 .lvl{display:inline-flex;gap:3px}.lvl i{width:12px;height:8px;border-radius:2px;background:var(--line2)}.lvl i.on{background:var(--gold);box-shadow:0 0 6px rgba(255,176,32,.5)}
 @media (max-width:900px){.bt-grid{grid-template-columns:1fr}}
+.botpromo{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding:1rem 1.3rem;border-color:rgba(74,222,107,.35);background:linear-gradient(110deg,rgba(74,222,107,.12),rgba(20,23,28,.95) 55%)}
+.botpromo:hover{border-color:var(--green)}
+.botpromo>img{height:44px;width:auto}
+.botpromo>div:nth-child(2){display:flex;flex-direction:column;gap:.1rem;flex:1 1 260px}
+.botpromo .bpt{font:700 1.25rem var(--display);letter-spacing:.06em;text-transform:uppercase}
+.botpromo .muted{font-size:.8rem}
+.botpromo .mvps .nm{font-family:var(--display);font-size:1rem}
+.botpromo .go{font:700 .75rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
 .wi{flex:none;display:block}
 .recs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .rec.neg .val{color:var(--loss)}
@@ -305,6 +308,7 @@ footer img{height:26px;width:auto;opacity:.8}
     <a href="#partidas" data-v="partidas">Partidas</a>
     <a href="#armas" data-v="armas">Armas</a>
     <a href="#miembros" data-v="miembros">Miembros</a>
+    <a href="bot.html">Bot Training</a>
   </nav>
 </div>
 <div class="subnav"><div class="gut"><div class="modes" id="modes" role="tablist" aria-label="Modo de juego"></div></div></div>
@@ -471,30 +475,23 @@ function vInicio() {
   <section class="sec"><h2>Mejores por arma <small>las 5 armas con la precisión más alta · mínimo 10 kills con esa arma</small></h2>
     <div class="grid leaders top5">${Object.keys(W()).map(k => [k, topWeapon(k)]).filter(x => x[1]).sort((a,b) => b[1].weapons[b[0]].acc - a[1].weapons[a[0]].acc).slice(0,5).map(([k,p]) => {
       return `<a class="box leader wlead" href="#p-${p.id}" style="--wc:${WCOL[k]}">${wicon(k,34)}<small>${esc(W()[k])}</small><span class="who">${esc(p.name)}</span><span class="val">${pct(p.weapons[k].acc)}<span>${p.weapons[k].kills} kills</span></span></a>`; }).join('')}</div></section>
-  ${modo === 'ca' ? vBot() : ''}
+  ${modo === 'ca' ? botPromo() : ''}
   <section class="sec"><h2>Últimas partidas <small><a href="#partidas" class="muted">ver todas →</a></small></h2>
     <div class="matches">${MATCHES.slice(0,5).map(m => m.mode==='ra3' ? ra3Card(m) : matchRow(m)).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()}.</div>`}</div></section>
   <section class="sec"><h2>Medallas del clan <small>todas las partidas</small></h2>
     <div class="box medals">${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,v]) => medal(k,v)).join('')}</div></section>`;
 }
 
-function vBot() {          // Bot Training: partidas contra el bot Delta 9 (servidor 27961), aparte del ranking normal
+function botPromo() {      // Bot Training tiene su propia página (bot.html); aquí solo un acceso con lo principal
   const B = D.botTraining; if (!B || !B.players?.length) return '';
-  const nivel = n => `<span class="lvl" title="Nivel ${n ?? 0} de 5">${[1,2,3,4,5].map(i => `<i class="${(n||0) >= i ? 'on' : ''}"></i>`).join('')}</span>`;
-  const filas = B.players.slice(0, 8).map((p,i) => { const g = p.wins + p.losses;
-    return `<tr class="click" data-id="${p.id}"><td class="pos">${i+1}</td><td><a href="#p-${p.id}" class="pname">${esc(p.name)}</a></td>
-      <td>${nivel(p.nivelMax)}</td><td class="n">${p.matches}</td><td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
-      <td class="n">${g ? Math.round(100*p.wins/g)+'%' : '—'}</td><td class="n">${nf(p.dmgPerRound)}</td><td class="n">${pct(p.acc)}</td></tr>`; }).join('');
-  const ult = (B.recent || []).slice(0, 4).map(m => { const j = m.players[0] || {};
-    return `<div class="btm"><span class="map">${esc(m.map)}</span><span class="score"><span class="r">${sc(m.scoreRed)}</span><span class="dim">–</span><span class="b">${sc(m.scoreBlue)}</span></span>
-      <span class="muted">${fecha(m.date)} · ${m.players.map(x => esc(x.name)).join(', ')} vs ${m.bots} bot${m.bots>1?'s':''}</span>
-      ${j.won==null?'':`<span class="res ${j.won?'W':'L'}">${j.won?'GANÓ':'PERDIÓ'}</span>`}</div>`; }).join('');
-  return `<section class="sec bt"><h2><img src="img/thc-emblem-sm.png" alt="" style="height:22px;width:auto;vertical-align:-5px"> Bot Training <small>contra el bot Delta 9 · ${nf(B.matches)} partidas · aparte del ranking</small></h2>
-    <div class="bt-grid">
-      <div class="tw"><table><thead><tr><th>#</th><th>Jugador</th><th>Nivel ganado</th><th class="n">Partidas</th><th class="n">G – P</th><th class="n">% vict.</th><th class="n">Daño/ronda</th><th class="n">Precisión</th></tr></thead><tbody>${filas}</tbody></table></div>
-      <div class="box bt-last"><small class="lbl">Últimas contra el bot</small>${ult || '<p class="muted">Todavía sin partidas.</p>'}</div>
-    </div>
-    <p class="note">Nivel ganado: el nivel más alto (1 a 5) al que le ganó al bot. Estas partidas no cuentan en el ranking ni en los récords.</p></section>`;
+  const top = [...B.players].sort((a,b) => b.matches - a.matches)[0], niv = Math.max(0, ...B.players.map(p => p.nivelMax || 0));
+  const w = B.players.reduce((a,p) => a + p.wins, 0), l = B.players.reduce((a,p) => a + p.losses, 0);
+  return `<section class="sec"><a class="box botpromo" href="bot.html">
+    <img src="img/thc-emblem-sm.png" alt="">
+    <div><span class="eyebrow">Bot Training · contra el bot Delta 9</span><span class="bpt">Estadísticas del bot</span>
+      <span class="muted">Escalera de niveles, ranking completo, récords y todas las partidas contra el bot</span></div>
+    <div class="mvps"><div><small>Partidas</small><strong>${nf(B.matches)}</strong></div><div><small>Ganan humanos</small><strong>${w+l ? Math.round(100*w/(w+l)) + '%' : '—'}</strong></div><div><small>Nivel máx.</small><strong>${niv || '—'}</strong></div><div><small>Más activo</small><strong class="nm">${esc(top.name)}</strong></div></div>
+    <span class="go">Ver →</span></a></section>`;
 }
 
 function vRanking() {

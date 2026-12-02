@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bot Training · THC Δ9 · Delta9 Quake</title>
+<meta name="description" content="Estadísticas del Bot Training de Delta9: escalera de niveles, ranking, récords y partidas contra el bot Delta 9.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Bot Training · THC Δ9">
+<meta property="og:image" content="https://www.delta9quake.com/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Diseño: barra de secciones arriba, franja de portada con el banner del clan, y debajo una vista por sección
+   (resumen, ranking, partidas, armas, miembros) más fichas de jugador y de partida. Un solo tema oscuro, el del clan. */
+:root{
+  color-scheme:dark;
+  --bg:#0b0c0f; --bg2:#101217; --card:#14171c; --card2:#191d23; --line:#242931; --line2:#30363f;
+  --fg:#ecebe7; --muted:#8e949d; --dim:#5f656e;
+  --red:#de3424; --gold:#ffb020; --green:#4ade6b; --blue:#4ea1ff; --win:#4ade6b; --loss:#ff5d6c;
+  --display:'Chakra Petch',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.num,td.n,th.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.gut{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* barra superior */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,12,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .gut{display:flex;align-items:center;gap:1.5rem;min-height:58px}
+.brand{display:flex;align-items:center;gap:.6rem;font:700 1rem var(--display);letter-spacing:.14em;white-space:nowrap}
+.brand img{height:34px;width:auto}
+.brand b{color:var(--red)}
+.nav{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:.5rem .8rem;border-radius:6px;font:600 .78rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.nav a:hover{color:var(--fg);background:var(--card)}
+.nav a.on{color:var(--fg);background:var(--card2);box-shadow:inset 0 -2px 0 var(--red)}
+.preview{margin-left:auto;font:600 .65rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,176,32,.35);padding:.2rem .5rem;border-radius:4px;white-space:nowrap}
+
+/* portada */
+.cover{position:relative;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
+.cover::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/banner-thc.webp) center/cover;opacity:.28}
+.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,12,15,.85) 15%,rgba(11,12,15,.35) 60%,rgba(11,12,15,.8)),linear-gradient(0deg,rgba(11,12,15,.6),transparent 60%)}
+.cover .gut{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-block:2rem}
+.cover-id{display:flex;align-items:center;gap:1.2rem;min-width:0}
+.cover-id img{width:190px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.8))}
+.eyebrow{font:600 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+h1{font:700 clamp(1.8rem,4.5vw,2.8rem)/1.05 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:.25rem 0;text-wrap:balance}
+.sub{color:var(--muted);font-size:.85rem;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:min(100%,520px)}
+.kpi{background:rgba(20,23,28,.92);padding:.75rem 1rem}
+.kpi small{display:block;font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi strong{font:700 1.35rem var(--mono)}
+.kpi.rec strong{color:var(--gold)} .kpi.rec span{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .kpi.rec:hover{background:rgba(25,29,35,.95)}
+
+main{padding-block:1.8rem 3rem}
+h2{font:700 1.05rem var(--display);letter-spacing:.12em;text-transform:uppercase;margin:0 0 .9rem;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+h2 small{font:500 .72rem var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+.sec{margin-bottom:2.2rem}
+.grid{display:grid;gap:.8rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px}
+
+/* líderes */
+.leaders{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.leader{padding:.9rem 1rem;display:flex;flex-direction:column;gap:.15rem}
+.leader small{font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.leader .who{font:600 1rem var(--display);letter-spacing:.03em}
+.leader .val{font:700 1.4rem var(--mono);color:var(--gold)}
+.leader .val span{font-size:.75rem;color:var(--muted);margin-left:.25rem}
+
+/* tablas */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg2);position:sticky;top:0}
+th[data-k]{cursor:pointer;user-select:none}
+th[data-k]:hover{color:var(--fg)}
+th.sorted{color:var(--gold)}
+th.n,td.n{text-align:right}
+tr:last-child td{border-bottom:0}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover td{background:var(--card2)}
+td.pos{color:var(--dim);font-family:var(--mono);width:2.5rem}
+tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} tr:nth-child(3) td.pos{color:#d08a4e}
+.pname{font-weight:600}
+.cc{display:inline-block;font:600 .6rem var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:3px;padding:0 .25rem;margin-right:.4rem;text-transform:uppercase;vertical-align:1px}
+.tag{font-family:var(--mono);font-size:.8rem;margin-left:.35rem}
+.form{display:inline-flex;gap:3px}
+.form i{width:16px;height:16px;border-radius:3px;font:700 .58rem/16px var(--mono);text-align:center;font-style:normal;color:#0b0c0f}
+.form .W{background:var(--win)} .form .L{background:var(--loss)}
+.bar{display:inline-block;width:60px;height:5px;background:var(--line2);border-radius:3px;vertical-align:middle;margin-left:.45rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.muted{color:var(--muted)} .dim{color:var(--dim)}
+.good{color:var(--win)} .bad{color:var(--loss)}
+
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}
+.search{display:flex;align-items:center;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 .7rem;flex:1 1 220px;max-width:320px}
+.search input{background:none;border:0;color:var(--fg);font:inherit;padding:.5rem 0;width:100%;outline:none}
+.chip{padding:.4rem .75rem;border:1px solid var(--line);border-radius:999px;font:600 .72rem var(--display);letter-spacing:.06em;color:var(--muted);background:var(--card)}
+.chip.on{color:var(--fg);border-color:var(--red);background:rgba(222,52,36,.12)}
+
+/* partidas */
+.matches{display:flex;flex-direction:column;gap:.5rem}
+.mrow{display:grid;grid-template-columns:7.5rem 1fr auto 6.5rem;gap:1rem;align-items:center;padding:.7rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.mrow:hover{border-color:var(--line2);background:var(--card2)}
+.mrow .when{font:500 .75rem var(--mono);color:var(--muted)}
+.mrow .map{font:600 .95rem var(--display);letter-spacing:.04em;text-transform:capitalize}
+.srv{display:inline-block;font:600 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.1rem .4rem;border-radius:3px;margin-left:.5rem;vertical-align:2px}
+.srv.ent{color:var(--blue);background:rgba(78,161,255,.12)} .srv.ra3{color:#ff7a4d;background:rgba(255,122,77,.12)} .srv.ami{color:var(--gold);background:rgba(255,176,32,.12)}
+.score{font:700 1.15rem var(--mono);display:flex;gap:.45rem;align-items:center}
+.score .r{color:#ff6b5b} .score .b{color:var(--blue)} .score .lose{opacity:.45}
+.mrow .who{font-size:.75rem;color:var(--muted);text-align:right;line-height:1.35}
+.mrow .who b{color:var(--fg);font-weight:600}
+
+/* ficha */
+.back{display:inline-flex;gap:.4rem;align-items:center;color:var(--muted);font:600 .75rem var(--display);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.back:hover{color:var(--fg)}
+.head{display:flex;gap:1.5rem;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:1.4rem}
+.head h1{font-size:clamp(1.6rem,4vw,2.3rem);text-transform:none}
+.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.stat{padding:.75rem .9rem}
+.stat small{display:block;font:600 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stat strong{font:700 1.3rem var(--mono)}
+.stat.hl{border-color:rgba(255,176,32,.4)} .stat.hl strong{color:var(--gold)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem}
+.wbars{padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.7rem}
+.wb{display:grid;grid-template-columns:8.5rem 1fr 3.6rem 3.6rem;gap:.7rem;align-items:center;font-size:.82rem}
+.wb .t{height:9px;background:var(--line);border-radius:5px;overflow:hidden;position:relative}
+.wb .t i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--green),#9be26a);border-radius:5px}
+.wb .n{text-align:right;font-family:var(--mono)}
+.scale{display:grid;grid-template-columns:8.5rem 1fr 3.6rem 3.6rem;gap:.7rem;font:500 .6rem var(--mono);color:var(--dim)}
+.scale div{display:flex;justify-content:space-between}
+.medals{padding:1rem 1.1rem;display:flex;flex-wrap:wrap;gap:.45rem}
+.medal{display:flex;gap:.4rem;align-items:baseline;padding:.35rem .6rem;border:1px solid var(--line2);border-radius:6px;background:var(--bg2);font-size:.78rem}
+.medal{align-items:center}
+.mi{display:block;flex:none}
+.mm{display:inline-flex;align-items:flex-end;margin-right:.35rem;position:relative}
+.mm i{font:700 .6rem var(--mono);font-style:normal;color:var(--gold);margin-left:-4px}
+.medal b{font-family:var(--mono);color:var(--gold)}
+.badge{display:inline-block;font:700 .58rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.08rem .35rem;border-radius:3px;margin-left:.4rem;vertical-align:1px}
+.badge.mvp{background:var(--gold);color:#0b0c0f}
+.badge.low{background:var(--line2);color:var(--muted)}
+.res{font:700 .65rem var(--mono);padding:.12rem .4rem;border-radius:3px}
+.res.W{background:rgba(74,222,107,.15);color:var(--win)} .res.L{background:rgba(255,93,108,.13);color:var(--loss)}
+.team{margin-bottom:1.2rem}
+.team h3{font:700 .85rem var(--display);letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5rem;display:flex;gap:.6rem;align-items:center}
+.team.red h3{color:#ff6b5b} .team.blue h3{color:var(--blue)}
+.wins{font:600 .6rem var(--mono);padding:.12rem .4rem;border-radius:3px;background:rgba(74,222,107,.15);color:var(--win);letter-spacing:.08em}
+.bigscore{display:flex;align-items:center;gap:1rem;font:700 2.4rem var(--mono)}
+
+/* armas */
+.weapons{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.wcard{padding:1rem 1.1rem}
+.mcards{display:flex;flex-direction:column;gap:1rem}
+.mcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mcard:hover{border-color:var(--line2)}
+.mch{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.9rem 1.1rem;background:linear-gradient(90deg,rgba(255,107,91,.10),transparent 35%,transparent 65%,rgba(78,161,255,.10));border-bottom:1px solid var(--line)}
+.mch .map{font:700 1.2rem var(--display);letter-spacing:.05em;text-transform:uppercase}
+.bigsc{display:flex;align-items:center;gap:.7rem;font:700 2rem/1 var(--mono)}
+.bigsc .r{color:#ff6b5b} .bigsc .b{color:var(--blue)} .bigsc i{font-style:normal;color:var(--dim)} .bigsc .lose{opacity:.4}
+.mcb{display:grid;grid-template-columns:1fr 1fr}
+.mcb.one{grid-template-columns:1fr}
+.sb{min-width:0;padding:.7rem .9rem;overflow-x:auto}
+.sb+.sb{border-left:1px solid var(--line)}
+.sb.red{background:linear-gradient(180deg,rgba(255,107,91,.07),transparent 60%)}
+.sb.blue{background:linear-gradient(180deg,rgba(78,161,255,.07),transparent 60%)}
+.sbh{display:flex;align-items:center;gap:.5rem;font:700 .78rem var(--display);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.3rem}
+.sb.red .sbh{color:#ff6b5b} .sb.blue .sbh{color:var(--blue)}
+.sbh em{font:600 .58rem var(--mono);font-style:normal;letter-spacing:.08em;padding:.1rem .35rem;border-radius:3px;background:rgba(74,222,107,.15);color:var(--win)}
+.sbh b{margin-left:auto;font:700 1rem var(--mono)}
+.sbt{min-width:0;width:100%;font-size:.82rem}
+.sbt th,.sbt td{padding:.3rem .4rem;border-bottom:1px solid rgba(36,41,49,.6);background:none;position:static}
+.sbt tbody tr:last-child td{border-bottom:1px solid var(--line2)}
+.sbt tfoot td{color:var(--muted);font:600 .72rem var(--mono);border-bottom:0}
+.awards{display:flex;gap:.6rem 1.6rem;flex-wrap:wrap;align-items:center;padding:.65rem 1.1rem;border-top:1px solid var(--line);background:var(--bg2);font-size:.82rem;font-weight:600}
+.awards small{display:block;font:600 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.awards .go{margin-left:auto;color:var(--green);font:700 .7rem var(--display);letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:760px){.mcb{grid-template-columns:1fr}.sb+.sb{border-left:0;border-top:1px solid var(--line)}.bigsc{font-size:1.6rem}}
+/* fondo fijo: póster Quake III Arena (1999) escalado, oscurecido para que se lean las tablas */
+.bgfix{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/bg-quake3-arena.webp) center 38%/cover no-repeat}
+.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,15,.55),rgba(11,12,15,.72) 45%,rgba(11,12,15,.9)),radial-gradient(ellipse at center,transparent 35%,rgba(11,12,15,.75) 100%)}
+.crn{color:var(--gold);vertical-align:-1px}
+.champ{display:flex;align-items:center;gap:.6rem;padding:.45rem .8rem;border:1px solid rgba(255,176,32,.4);border-radius:10px;background:rgba(255,176,32,.08)}
+.champ .crn{width:30px;height:21px;filter:drop-shadow(0 0 8px rgba(255,176,32,.5))}
+.champ small{display:block;font:600 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.champ b{font:700 1rem var(--display)}
+.champ strong{font:700 1.6rem var(--mono);color:var(--gold);margin-left:.4rem}.champ strong span{font-size:.65rem;color:var(--muted);margin-left:.25rem}
+.champ.big strong{font-size:2.2rem}
+.sb.ra3{background:linear-gradient(180deg,rgba(255,122,77,.07),transparent 60%)} .sb.ra3 .sbh{color:#ff7a4d}
+.team.ra3 h3{color:#ff7a4d}
+.subnav{border-top:1px solid var(--line)}
+.subnav .gut{display:flex;align-items:center;min-height:38px}
+.modes{display:flex;gap:.2rem}
+.modes button{font:700 .7rem var(--display);letter-spacing:.14em;padding:.3rem .8rem;border-radius:5px;color:var(--muted)}
+.modes button:hover{color:var(--fg);background:var(--card)}
+.modes button.on{background:var(--red);color:#fff}
+.origin{font-size:.8rem;color:var(--muted);margin:-.6rem 0 1rem;padding:.55rem .8rem;border-left:2px solid var(--gold);background:rgba(255,176,32,.06);border-radius:0 6px 6px 0}
+.origin b{color:var(--fg);font-weight:600}
+.bt h2{color:var(--fg)}
+.bt-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.8rem}
+.bt-last{padding:.9rem 1rem;display:flex;flex-direction:column;gap:.55rem}
+.bt-last .lbl{font:600 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.btm{display:grid;grid-template-columns:1fr auto auto;gap:.1rem .6rem;align-items:center;padding:.45rem .6rem;background:var(--bg2);border:1px solid var(--line);border-radius:8px;font-size:.78rem}
+.btm .map{font:600 .85rem var(--display);text-transform:capitalize}
+.btm .score{font:700 .9rem var(--mono);gap:.3rem}
+.btm .muted{grid-column:1/-1;font-size:.7rem}
+.btm .res{grid-row:1;grid-column:3}
+.lvl{display:inline-flex;gap:3px}.lvl i{width:12px;height:8px;border-radius:2px;background:var(--line2)}.lvl i.on{background:var(--gold);box-shadow:0 0 6px rgba(255,176,32,.5)}
+@media (max-width:900px){.bt-grid{grid-template-columns:1fr}}
+.botpromo{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding:1rem 1.3rem;border-color:rgba(74,222,107,.35);background:linear-gradient(110deg,rgba(74,222,107,.12),rgba(20,23,28,.95) 55%)}
+.botpromo:hover{border-color:var(--green)}
+.botpromo>img{height:44px;width:auto}
+.botpromo>div:nth-child(2){display:flex;flex-direction:column;gap:.1rem;flex:1 1 260px}
+.botpromo .bpt{font:700 1.25rem var(--display);letter-spacing:.06em;text-transform:uppercase}
+.botpromo .muted{font-size:.8rem}
+.botpromo .mvps .nm{font-family:var(--display);font-size:1rem}
+.botpromo .go{font:700 .75rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.wi{flex:none;display:block}
+.recs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rec.neg .val{color:var(--loss)}
+@media (max-width:900px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.top5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1000px){.top5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.top5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mvpw{display:flex;justify-content:flex-start;align-items:center;gap:1.2rem;flex-wrap:wrap;padding:1.2rem 1.4rem;border-color:rgba(255,176,32,.45);
+  background:linear-gradient(110deg,rgba(255,176,32,.14),rgba(222,52,36,.08) 45%,var(--card) 75%)}
+.mvpbig{display:flex;flex-direction:column;align-items:center;gap:.2rem;font:700 clamp(2.6rem,7vw,4.2rem)/.9 var(--display);letter-spacing:.06em;color:var(--gold);text-shadow:0 0 28px rgba(255,176,32,.45),0 0 2px rgba(255,176,32,.9);padding-right:1.3rem;border-right:2px solid rgba(255,176,32,.35)}
+.crown{width:clamp(40px,6vw,58px);height:auto;filter:drop-shadow(0 0 12px rgba(255,176,32,.6))}
+.mvpw>div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.mvpw .eyebrow{color:var(--gold)}
+.mvpn{font:700 clamp(1.5rem,3.5vw,2.1rem)/1.1 var(--display);letter-spacing:.03em}
+.mvps{display:flex;gap:1.4rem}
+.mvps small{display:block;font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mvps strong{font:700 1.3rem var(--mono)}
+.wlead{position:relative;overflow:hidden}
+.wlead .wi{position:absolute;right:.9rem;top:.9rem;opacity:.9}
+.wlead::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--wc)}
+.wcard{position:relative;overflow:hidden}
+.wcard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--wc)}
+.whead{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem}
+.whead .wi{padding:.45rem;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;width:58px;height:58px}
+.wtop{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;padding:.7rem .8rem;background:var(--bg2);border:1px solid var(--line);border-radius:8px;margin-bottom:.3rem}
+.wtop small{grid-column:1/-1;font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wtop b{font:700 1rem var(--display)} .wtop strong{font:700 1.2rem var(--mono);color:var(--gold)}
+.wtop .t{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;position:relative;margin-top:.35rem}
+.wtop .t i{position:absolute;inset:0 auto 0 0;background:var(--wc);border-radius:3px}
+.wtop .t em{position:absolute;top:-3px;width:2px;height:12px;background:var(--fg);opacity:.7}
+.wcard h3{font:700 1rem var(--display);letter-spacing:.1em;text-transform:uppercase;margin:0}
+.wcard h3 span{font:600 .62rem var(--mono);color:var(--muted);letter-spacing:.08em}
+.wcard ol{list-style:none;margin:.6rem 0 0;padding:0;display:flex;flex-direction:column;gap:.35rem}
+.wcard li{display:grid;grid-template-columns:1.3rem 1fr auto auto;gap:.6rem;align-items:center;font-size:.83rem;padding:.25rem 0;border-bottom:1px dashed var(--line)}
+.wcard li:last-child{border-bottom:0}
+.wcard li .p{color:var(--dim);font-family:var(--mono);font-size:.72rem}
+.wcard li:first-child .p{color:var(--gold)}
+
+/* miembros */
+.members{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.mem{padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.mem .r{font:600 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.mem .nm{font:700 1.1rem var(--display)}
+.mem dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:0;font-size:.8rem}
+.mem dt{color:var(--muted)} .mem dd{margin:0;text-align:right;font-family:var(--mono)}
+
+.note{color:var(--dim);font-size:.75rem;margin-top:.8rem}
+.empty{padding:2rem;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:.75rem}
+footer .gut{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding-block:1.4rem}
+footer img{height:26px;width:auto;opacity:.8}
+
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;width:100%}
+  .mrow{grid-template-columns:1fr auto;gap:.3rem .8rem}
+  .mrow .when{grid-column:1/-1}
+  .mrow .who{grid-column:1/-1;text-align:left}
+  .cover-id img{width:120px}
+  .wb,.scale{grid-template-columns:6.5rem 1fr 3.2rem 3rem}
+  .preview{display:none}
+}
+@media (prefers-reduced-motion:no-preference){.view{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
+
+  .scrollnav{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;gap:.5rem;align-items:center}
+  .scrollnav button{display:none;align-items:center;justify-content:center;gap:.15rem;flex-direction:column;width:46px;min-height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(15,17,21,.85);backdrop-filter:blur(6px);color:#fff;cursor:pointer;box-shadow:0 8px 24px -8px rgba(0,0,0,.8)}
+  .scrollnav button.on{display:flex}
+  .scrollnav button:hover{border-color:#de3424;background:#de3424}
+  .scrollnav #irAbajo{border-radius:23px;padding:.45rem 0;background:#de3424;border-color:#de3424}
+  .scrollnav #irAbajo span{font:700 .55rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+  @media (prefers-reduced-motion:no-preference){.scrollnav #irAbajo.on svg{animation:bajar 1.6s ease-in-out infinite}}
+  @keyframes bajar{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+</style>
+<style>
+/* página Bot Training: mismos estilos que stats.html + lo propio de esta página */
+.ladder{display:grid;gap:.5rem}
+.step{display:grid;grid-template-columns:7.5rem 1fr auto;gap:1rem;align-items:center;padding:.75rem 1rem;background:rgba(20,23,28,.94);border:1px solid var(--line);border-radius:10px}
+.step .lv{display:flex;flex-direction:column;gap:.3rem}
+.step .lv b{font:700 .95rem var(--display);letter-spacing:.12em;text-transform:uppercase}
+.step .who{display:flex;flex-wrap:wrap;gap:.35rem}
+.step .who a,.step .who span.n0{font:600 .78rem var(--body);padding:.15rem .55rem;border-radius:999px;background:rgba(255,176,32,.12);color:var(--gold);border:1px solid rgba(255,176,32,.3)}
+.step .who span.n0{background:none;color:var(--dim);border-color:var(--line);font-weight:500}
+.step .cnt{font:700 1.1rem var(--mono);color:var(--muted)}
+.step.done{border-color:rgba(255,176,32,.4);background:linear-gradient(90deg,rgba(255,176,32,.10),rgba(20,23,28,.94) 45%)}
+.step.done .cnt{color:var(--gold)}
+.vs{padding:1.1rem 1.2rem;display:grid;gap:1rem}
+.vs .row{display:grid;grid-template-columns:8rem 1fr;gap:1rem;align-items:center}
+.vs .row small{font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.split{display:flex;height:30px;border-radius:6px;overflow:hidden;font:700 .78rem/30px var(--mono)}
+.split i{font-style:normal;padding:0 .6rem;white-space:nowrap;overflow:hidden}
+.split .h{background:linear-gradient(90deg,#2f9e4f,var(--green));color:#0b0c0f}
+.split .bt{background:linear-gradient(90deg,#b8261a,var(--red));color:#fff;text-align:right}
+.acts{padding:1rem 1.2rem;display:grid;gap:.45rem}
+.act{display:grid;grid-template-columns:9rem minmax(0,1fr) 3rem;gap:.8rem;align-items:center;font-size:.82rem}
+.act .tr{height:10px;background:var(--line);border-radius:5px;overflow:hidden;display:flex}
+.act .tr .w{background:var(--green)} .act .tr .l{background:var(--loss);opacity:.75}
+.act .num{text-align:right;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem}
+@media (max-width:900px){.two{grid-template-columns:1fr}.step{grid-template-columns:6rem 1fr auto}}
+.bmrow{display:grid;grid-template-columns:7.5rem 1fr auto 7rem;gap:1rem;align-items:center;padding:.7rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.bmrow .when{font:500 .75rem var(--mono);color:var(--muted)}
+.bmrow .map{font:600 .95rem var(--display);letter-spacing:.04em;text-transform:capitalize}
+.bmrow .det{font-size:.75rem;color:var(--muted)}
+.bmrow .res{justify-self:end}
+.res{font:700 .62rem var(--mono);letter-spacing:.08em;padding:.15rem .45rem;border-radius:3px}
+.res.W{color:var(--win);background:rgba(74,222,107,.12)} .res.L{color:var(--loss);background:rgba(255,93,108,.12)}
+.sl{font:600 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+@media (max-width:640px){.bmrow{grid-template-columns:1fr auto}.bmrow .when{grid-column:1/-1}}
+.note{font-size:.75rem;color:var(--dim);margin:.6rem 0 0}
+</style>
+</head>
+<body>
+
+<div class="bgfix" aria-hidden="true"></div>
+<header class="top"><div class="gut">
+  <a class="brand" href="index.html"><img src="img/thc-emblem-sm.png" alt="THC Δ9"><span>DELTA<b>9</b></span></a>
+  <nav class="nav">
+    <a href="index.html">Portada</a>
+    <a href="stats.html#inicio">Resumen</a>
+    <a href="stats.html#ranking">Ranking</a>
+    <a href="stats.html#partidas">Partidas</a>
+    <a href="stats.html#armas">Armas</a>
+    <a href="stats.html#miembros">Miembros</a>
+    <a href="bot.html" class="on" aria-current="page">Bot Training</a>
+  </nav>
+</div></header>
+
+<section class="cover"><div class="gut">
+  <div class="cover-id">
+    <img src="img/thc-emblem.png" alt="Clan THC Δ9">
+    <div>
+      <div class="eyebrow">Bot Training · servidor de entrenamiento</div>
+      <h1>Humanos vs Bot Delta 9</h1>
+      <p class="sub" id="updated">Cargando datos…</p>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<main class="gut" id="app"><div class="empty">Cargando estadísticas del bot…</div></main>
+
+<footer><div class="gut">
+  <img src="img/thc-emblem-sm.png" alt="">
+  <span><b>Clan THC Δ9</b> · Partidas contra el bot Delta 9. No cuentan en el ranking ni en los récords del clan. <a href="stats.html" class="muted">← Volver a estadísticas</a></span>
+</div></footer>
+
+<nav class="scrollnav" aria-label="Moverse por la página">
+  <button type="button" id="irArriba" title="Volver arriba" aria-label="Volver arriba"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="irAbajo" title="Ver más abajo" aria-label="Ver más abajo"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Más</span></button>
+</nav>
+<script>
+(() => {
+  const up = document.getElementById('irArriba'), down = document.getElementById('irAbajo');
+  const partes = () => [...document.querySelectorAll('main .sec, footer')].filter(e => e.offsetHeight > 0);
+  function estado() {
+    const y = scrollY, fin = y + innerHeight >= document.documentElement.scrollHeight - 40;
+    up.classList.toggle('on', y > 300); down.classList.toggle('on', !fin);
+  }
+  down.onclick = () => {
+    const sig = partes().find(e => e.getBoundingClientRect().top > 90);
+    if (sig) scrollTo({ top: scrollY + sig.getBoundingClientRect().top - 70, behavior: 'smooth' });
+    else scrollBy({ top: innerHeight * 0.8, behavior: 'smooth' });
+  };
+  up.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  addEventListener('scroll', estado, { passive: true }); addEventListener('resize', estado);
+  setTimeout(estado, 300); estado();
+})();
+</script>
+<script>
+(() => {
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf = n => n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString('es-CL');
+const pct = n => n == null ? '—' : n.toFixed(1) + '%';
+const fecha = iso => { if (!iso) return '—'; const d = new Date(iso);
+  return d.toLocaleDateString('es-CL',{day:'numeric',month:'short',timeZone:'America/Santiago'}) + ' · ' + d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',timeZone:'America/Santiago'}); };
+const dur = s => s ? Math.floor(s/60) + ':' + String(s%60).padStart(2,'0') : '—';
+const MIN = 5;                                  // partidas mínimas para entrar a líderes y % (evita que 1 partida suelta gane todo)
+const plink = p => `<a href="stats.html#p-${p.id}" class="pname">${esc(p.name)}</a>`;
+const g = p => p.wins + p.losses;
+const wr = p => g(p) ? 100 * p.wins / g(p) : null;
+const kd = p => p.kills / Math.max(1, p.deaths);
+const nivel = n => `<span class="lvl" title="Nivel ${n ?? 0} de 5">${[1,2,3,4,5].map(i => `<i class="${(n||0) >= i ? 'on' : ''}"></i>`).join('')}</span>`;
+const limpio = n => String(n ?? '').replace(/\^[0-9]/g, '');
+let B, P = [], sortKey = 'matches', sortDir = -1, query = '';
+
+function leader(title, list, val, unit) {
+  const p = list[0]; if (!p) return '';
+  return `<a class="box leader" href="stats.html#p-${p.id}"><small>${title}</small><span class="who">${esc(p.name)}</span><span class="val">${val(p)}<span>${unit}</span></span></a>`;
+}
+
+function tabla() {
+  const cols = [['pos','#',''],['name','Jugador',''],['nivel','Nivel ganado',''],['matches','Partidas','n'],['wins','G – P','n'],['wr','% vict.','n'],
+    ['kills','Kills','n'],['deaths','Muertes','n'],['kd','K/D','n'],['dpr','Daño/ronda','n'],['acc','Precisión','n']];
+  const val = {name:p=>p.name.toLowerCase(), nivel:p=>p.nivelMax||0, matches:p=>p.matches, wins:p=>p.wins, wr, kills:p=>p.kills, deaths:p=>p.deaths,
+    kd:p=>p.kills||p.deaths ? kd(p) : null, dpr:p=>p.dmgPerRound, acc:p=>p.acc};
+  const f = val[sortKey] || val.matches;
+  const L = P.filter(p => p.name.toLowerCase().includes(query)).sort((a,b) => { const x=f(a), y=f(b);
+    if (x==null) return 1; if (y==null) return -1; return (x>y?1:x<y?-1:0)*sortDir || b.matches - a.matches; });
+  return `<table><thead><tr>${cols.map(([k,t,c]) => `<th class="${c} ${k===sortKey?'sorted':''}" ${k!=='pos'?`data-k="${k}"`:''}>${t}${k===sortKey?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>${
+    L.map((p,i) => `<tr class="click" data-id="${p.id}"><td class="pos">${i+1}</td><td>${plink(p)}</td><td>${nivel(p.nivelMax)}</td>
+      <td class="n">${p.matches}</td><td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
+      <td class="n">${wr(p)==null?'—':Math.round(wr(p))+'%'}</td><td class="n">${nf(p.kills)}</td><td class="n">${nf(p.deaths)}</td>
+      <td class="n">${p.kills||p.deaths ? kd(p).toFixed(2) : '—'}</td><td class="n">${nf(p.dmgPerRound)}</td>
+      <td class="n">${pct(p.acc)}${p.acc!=null?`<span class="bar"><i style="width:${Math.min(100,p.acc*2)}%"></i></span>`:''}</td></tr>`).join('')
+    || '<tr><td colspan="11" class="muted">Nadie con ese nombre.</td></tr>'}</tbody></table>`;
+}
+
+function render() {
+  const W = P.reduce((a,p) => a + p.wins, 0), Lo = P.reduce((a,p) => a + p.losses, 0);
+  const K = P.reduce((a,p) => a + p.kills, 0), Dd = P.reduce((a,p) => a + p.deaths, 0);
+  const niv = Math.max(0, ...P.map(p => p.nivelMax || 0));
+  document.getElementById('kpis').innerHTML = [
+    ['Partidas', nf(B.matches)], ['Jugadores', P.length], ['Ganan humanos', W+Lo ? Math.round(100*W/(W+Lo)) + '%' : '—'], ['Nivel más alto vencido', niv ? niv + ' / 5' : '—']
+  ].map(([k,v]) => `<div class="kpi"><small>${k}</small><strong>${v}</strong></div>`).join('');
+
+  const ok = P.filter(p => p.matches >= MIN);
+  const by = f => [...ok].filter(p => f(p) != null).sort((a,b) => f(b) - f(a));
+  const R = B.recent || [];
+
+  // escalera: quién le ganó a cada nivel (nivelMax = el nivel más alto que venció)
+  const ladder = [5,4,3,2,1].map(i => { const L = P.filter(p => (p.nivelMax||0) >= i).sort((a,b) => (b.nivelMax||0) - (a.nivelMax||0));
+    return `<div class="step ${L.length?'done':''}"><div class="lv"><b>Nivel ${i}</b>${nivel(i)}</div>
+      <div class="who">${L.length ? L.map(p => `<a href="stats.html#p-${p.id}">${esc(p.name)}</a>`).join('') : '<span class="n0">Nadie le ha ganado todavía</span>'}</div>
+      <div class="cnt" title="Jugadores que le ganaron a este nivel">${L.length}</div></div>`; }).join('');
+
+  // récords con las partidas registradas en detalle
+  const won = R.filter(m => m.players?.[0]?.won);
+  const rapida = [...won].sort((a,b) => a.duration - b.duration)[0];
+  let maxD = null; R.forEach(m => (m.players||[]).forEach(j => { if (!maxD || j.dmg > maxD.j.dmg) maxD = {j, m}; }));
+  const perfectas = won.filter(m => m.scoreRed === 0);
+  const larga = [...R].sort((a,b) => b.duration - a.duration)[0];
+  const rec = (t, who, v, u, sub) => `<div class="box leader"><small>${t}</small><span class="who">${who}</span><span class="val">${v}<span>${u}</span></span><span class="muted" style="font-size:.72rem">${sub}</span></div>`;
+
+  const top10 = [...P].sort((a,b) => b.matches - a.matches).slice(0, 10), maxM = top10[0]?.matches || 1;
+
+  app.innerHTML = `
+  <section class="sec"><h2>Escalera de niveles <small>el bot tiene 5 niveles · aquí sale quién le ganó a cada uno</small></h2>
+    <div class="ladder">${ladder}</div></section>
+
+  <section class="sec"><h2>Humanos vs Bot <small>todas las partidas contra el bot</small></h2>
+    <div class="box vs">
+      <div class="row"><small>Partidas</small><div class="split"><i class="h" style="flex:${W||1}">Humanos ${nf(W)}</i><i class="bt" style="flex:${Lo||1}">Bot ${nf(Lo)}</i></div></div>
+      <div class="row"><small>Kills</small><div class="split"><i class="h" style="flex:${K||1}">Humanos ${nf(K)}</i><i class="bt" style="flex:${Dd||1}">Bot ${nf(Dd)}</i></div></div>
+    </div></section>
+
+  <section class="sec"><h2>Líderes <small>con ${MIN} partidas o más contra el bot</small></h2>
+    <div class="grid leaders top5">
+      ${leader('Más partidas', [...P].sort((a,b) => b.matches - a.matches), p => p.matches, 'partidas')}
+      ${leader('Mejor % de victoria', by(wr), p => Math.round(wr(p)) + '%', 'victorias')}
+      ${leader('Más daño por ronda', by(p => p.dmgPerRound), p => nf(p.dmgPerRound), 'daño')}
+      ${leader('Mejor precisión', by(p => p.acc), p => pct(p.acc), '')}
+      ${leader('Mejor K/D', by(kd), p => kd(p).toFixed(2), 'K/D')}
+    </div></section>
+
+  ${R.length ? `<section class="sec"><h2>Récords <small>de las últimas ${R.length} partidas con detalle</small></h2>
+    <div class="grid leaders recs">
+      ${rapida ? rec('Victoria más rápida', esc(rapida.players[0].name), dur(rapida.duration), 'min', `${esc(rapida.map)} · ${rapida.scoreRed}–${rapida.scoreBlue} · ${fecha(rapida.date)}`) : ''}
+      ${maxD ? rec('Más daño en una partida', esc(maxD.j.name), nf(maxD.j.dmg), 'daño', `${esc(maxD.m.map)} · ${fecha(maxD.m.date)}`) : ''}
+      ${rec('Victorias perfectas', perfectas.length ? [...new Set(perfectas.map(m => esc(m.players[0].name)))].join(', ') : '—', perfectas.length, 'sin que el bot anote', 'ganarle 10 a 0')}
+      ${larga ? rec('Partida más larga', esc(larga.players.map(j => j.name).join(', ')), dur(larga.duration), 'min', `${esc(larga.map)} · ${larga.scoreRed}–${larga.scoreBlue} · ${larga.players[0]?.won ? 'ganó' : 'perdió'}`) : ''}
+    </div></section>` : ''}
+
+  <section class="sec"><h2>Ranking completo <small>${P.length} jugadores · toca una columna para ordenar</small></h2>
+    <div class="tools"><label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Buscar jugador" value="${esc(query)}"></label></div>
+    <div class="tw" id="tbl">${tabla()}</div>
+    <p class="note">Nivel ganado: el nivel más alto (1 a 5) al que le ganó al bot. % de victoria y líderes solo cuentan a quienes tienen ${MIN} partidas o más.</p></section>
+
+  <div class="sec">
+    <section><h2>Más activos <small>partidas ganadas y perdidas</small></h2>
+      <div class="box acts">${top10.map(p => `<div class="act"><a href="stats.html#p-${p.id}" class="pname">${esc(p.name)}</a>
+        <div class="tr" style="width:${100*p.matches/maxM}%"><span class="w" style="flex:${p.wins}"></span><span class="l" style="flex:${p.losses}"></span></div><span class="num">${p.matches}</span></div>`).join('')}</div></section>
+    <section style="margin-top:2.2rem"><h2>Últimas contra el bot <small>${R.length} más recientes</small></h2>
+      <div class="matches">${R.map(m => { const j = m.players?.[0] || {};
+        return `<div class="bmrow"><span class="when">${fecha(m.date)}</span>
+          <span><span class="map">${esc(m.map)}</span><br><span class="det">${m.players.map(x => esc(x.name)).join(', ')} vs ${m.bots} bot${m.bots>1?'s':''} · ${dur(m.duration)} · ${nf(j.kills)}/${nf(j.deaths)} · ${nf(j.dmg)} daño</span></span>
+          <span class="score"><span class="r" title="Bot">${m.scoreRed}</span><span class="dim">–</span><span class="b" title="Humanos">${m.scoreBlue}</span></span>
+          ${j.won==null?'<span></span>':`<span class="res ${j.won?'W':'L'}">${j.won?'GANÓ':'PERDIÓ'}</span>`}</div>`; }).join('') || '<div class="box empty">Todavía sin partidas.</div>'}</div>
+      <p class="note">Marcador: <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humanos</span>.</p></section>
+  </div>`;
+  bind();
+}
+
+function bind() {
+  const q = document.getElementById('q');
+  q.oninput = () => { query = q.value.toLowerCase(); document.getElementById('tbl').innerHTML = tabla(); bindTbl(); };
+  bindTbl();
+}
+function bindTbl() {
+  app.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
+    const k = th.dataset.k; sortDir = k === sortKey ? -sortDir : (k === 'name' ? 1 : -1); sortKey = k;
+    document.getElementById('tbl').innerHTML = tabla(); bindTbl(); });
+  app.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.href = 'stats.html#p-' + tr.dataset.id; });
+}
+
+fetch('stats.json', {cache:'no-store'}).then(r => r.json()).then(d => {
+  B = d.botTraining;
+  document.getElementById('updated').textContent = 'Actualizado ' + fecha(d.updated) + ' · partidas contra el bot Delta 9, aparte del ranking';
+  if (!B || !B.players?.length) { app.innerHTML = '<div class="box empty">Todavía no hay partidas contra el bot.</div>'; return; }
+  P = B.players.map(p => ({...p, name: limpio(p.name)}));
+  (B.recent || []).forEach(m => (m.players || []).forEach(j => j.name = limpio(j.name)));
+  render();
+}).catch(() => { app.innerHTML = '<div class="box empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
+})();
+</script>
+</body>
+</html>
