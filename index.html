@@ -345,7 +345,7 @@
   .outro .mol{width:280px;opacity:.75;margin-top:0}
 
   /* fondo continuo: muro gotico con sangre y simbolos desde el banner hasta abajo */
-  body{background:var(--bg) url(img/wall-gothic.webp) center top/1440px auto repeat}
+  body{background:#1b1d21}
   body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none}
   .hero{background:radial-gradient(ellipse 70% 55% at 50% 0,rgba(74,222,107,.10),transparent 70%),linear-gradient(180deg,rgba(10,11,13,.45) 0,rgba(10,11,13,.5) min(37.5vw,72vh),rgba(10,11,13,.42) 100%)}
   main.wrap,.band{position:relative}
@@ -386,6 +386,18 @@
   .qc-side{border-left:2px solid rgba(222,52,36,.7)!important}
   @media(max-width:860px){.qc-side{border-left:0!important;border-top:2px solid rgba(222,52,36,.7)!important}}
   .qc,.ioql{background:rgba(0,0,0,.55)!important;backdrop-filter:blur(2px)}
+
+  /* fondo gris oscuro liso: las imagenes se difuminan hacia el gris */
+  :root{--bg:#1b1d21}
+  .hero{background:none!important}
+  main.wrap::before{display:none!important}
+  .band::after{background:none!important}
+  .lower::before{background:none!important}
+  .lower::after{-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 18%,rgba(0,0,0,.8) 45%,#000 70%,#000 86%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 18%,rgba(0,0,0,.8) 45%,#000 70%,#000 86%,transparent 100%)!important}
+  footer{background:transparent!important}
+  .banner{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+  .banner{mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+  .banner::after{background:linear-gradient(180deg,rgba(10,11,13,.55) 0%,transparent 18%)!important}
 </style>
 </head>
 <body>
