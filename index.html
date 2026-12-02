@@ -11,7 +11,7 @@
 <meta property="og:description" content="Comunidad y servidores de Quake Live.">
 <meta property="og:image" content="https://www.delta9quake.com/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#0a0b0d;--card:#15181d;--line:#23272e;--fg:#ecebe7;--muted:#8b919b;--accent:#de3424;--accent2:#ffb020;--green:#4ade6b;
         --display:'Chakra Petch',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
@@ -201,11 +201,66 @@
   .hero h1{text-shadow:0 4px 24px rgba(0,0,0,.8),0 0 34px rgba(74,222,107,.18)}
   .hero .btn:not(.primary){border-color:var(--green);box-shadow:0 0 18px -4px rgba(74,222,107,.45)}
   .hero .btn:not(.primary):hover{background:rgba(74,222,107,.12)}
+
+  /* barra de estado en vivo (arriba de todo) */
+  .livebar{position:relative;z-index:6;height:34px;display:flex;align-items:stretch;overflow:hidden;background:linear-gradient(180deg,#07090b,#0c0f12);border-bottom:1px solid rgba(74,222,107,.35);font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.06em;color:#c9d1c9;box-shadow:0 0 18px -6px rgba(74,222,107,.5)}
+  .livebar::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);z-index:2}
+  .livebar::after{content:"";position:absolute;top:0;bottom:0;width:120px;left:-120px;pointer-events:none;z-index:2;background:linear-gradient(90deg,transparent,rgba(74,222,107,.18),transparent);animation:lb-sweep 6s linear infinite}
+  .lb-head{position:relative;z-index:3;flex:none;display:flex;align-items:center;gap:.55rem;padding:0 1rem 0 1.1rem;background:linear-gradient(90deg,#0f1a12,#0c120e);border-right:1px solid rgba(74,222,107,.35);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-right:1.4rem}
+  .lb-head .lb-live{font:700 .66rem var(--display);letter-spacing:.22em;color:#fff;background:var(--accent);padding:.12rem .45rem;border-radius:2px;box-shadow:0 0 12px rgba(222,52,36,.6);animation:lb-blink 1.6s steps(1) infinite}
+  .lb-head b{color:var(--green);font-weight:700;text-shadow:0 0 8px rgba(74,222,107,.7)}
+  .lb-track{position:relative;flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .lb-run{display:flex;width:max-content;height:100%;animation:lb-scroll 38s linear infinite}
+  .livebar:hover .lb-run{animation-play-state:paused}
+  .lb-item{display:flex;align-items:center;gap:.5rem;padding:0 1.6rem;white-space:nowrap;border-right:1px dashed rgba(255,255,255,.08)}
+  .lb-item .d{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(74,222,107,.7);animation:lb-ping 1.8s ease-out infinite}
+  .lb-item.off .d{background:#ff4d5e;animation:none;box-shadow:0 0 8px rgba(255,77,94,.8)}
+  .lb-item.nd .d{background:#8b919b;animation:none}
+  .lb-item .n{color:#fff;font-weight:700;text-transform:uppercase}
+  .lb-item .st{font-weight:700;letter-spacing:.14em}
+  .lb-item .st.on{color:var(--green);text-shadow:0 0 8px rgba(74,222,107,.6)}
+  .lb-item .st.off{color:#ff4d5e;text-shadow:0 0 8px rgba(255,77,94,.6)}
+  .lb-item .st.nd{color:#8b919b}
+  .lb-item .k{color:#7d8790}
+  .lb-item .v{color:var(--accent2);font-weight:700}
+  .lb-item.mem .v{color:var(--green)}
+  .lb-item a.go{color:var(--green);border:1px solid rgba(74,222,107,.45);padding:.05rem .45rem;border-radius:3px}
+  .lb-item a.go:hover{background:rgba(74,222,107,.15)}
+  @keyframes lb-scroll{to{transform:translateX(-50%)}}
+  @keyframes lb-sweep{to{left:100%}}
+  @keyframes lb-ping{0%{box-shadow:0 0 0 0 rgba(74,222,107,.7)}80%,100%{box-shadow:0 0 0 7px rgba(74,222,107,0)}}
+  @keyframes lb-blink{50%{opacity:.55}}
+  @media (prefers-reduced-motion:reduce){.lb-run,.livebar::after,.lb-item .d,.lb-head .lb-live{animation:none}}
+  @media(max-width:560px){.lb-head .lb-txt{display:none}.lb-run{animation-duration:26s}}
+  .top{top:34px}
+
+  /* titulo animado: DELTA9 gira de vez en cuando y las letras hacen glitch tipo bug */
+  .brand{font-size:1.3rem;letter-spacing:.11em}
+  .brand img{height:46px}
+  .bt{display:inline-flex;gap:.45em;perspective:400px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .g{position:relative;display:inline-block}
+  .g::before,.g::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
+  .g::before{color:#4ade6b;animation:bt-gl1 5.5s infinite steps(1)}
+  .g::after{color:#de3424;animation:bt-gl2 5.5s infinite steps(1)}
+  .bt-q::before,.bt-q::after{animation-delay:-2.7s}
+  .bt-r{display:inline-block;transform-style:preserve-3d;animation:bt-spin 11s cubic-bezier(.6,0,.3,1) infinite}
+  .bt-d{animation:bt-jit 5.5s infinite steps(1)}
+  .bt-q{animation:bt-jit 5.5s -2.7s infinite steps(1)}
+  @keyframes bt-spin{0%,84%{transform:rotateY(0)}92%{transform:rotateY(360deg)}100%{transform:rotateY(360deg)}}
+  @keyframes bt-jit{0%,90%,100%{transform:none;filter:none}91%{transform:translateX(2px) skewX(-12deg)}92%{transform:translateX(-3px)}93%{transform:translateX(1px) skewX(8deg);filter:brightness(1.6)}94%{transform:none}96%{transform:translateX(-2px) scaleY(1.15)}97%{transform:none}}
+  @keyframes bt-gl1{0%,90%,98%,100%{opacity:0;transform:none;clip-path:none}91%{opacity:.9;transform:translate(-3px,-1px);clip-path:inset(0 0 62% 0)}92%{opacity:.9;transform:translate(3px,0);clip-path:inset(40% 0 30% 0)}93%{opacity:.9;transform:translate(-4px,1px);clip-path:inset(70% 0 5% 0)}94%{opacity:0}96%{opacity:.9;transform:translate(2px,0);clip-path:inset(20% 0 55% 0)}97%{opacity:.9;transform:translate(-2px,0);clip-path:inset(55% 0 20% 0)}}
+  @keyframes bt-gl2{0%,90%,98%,100%{opacity:0;transform:none;clip-path:none}91%{opacity:.85;transform:translate(3px,1px);clip-path:inset(55% 0 10% 0)}92%{opacity:.85;transform:translate(-3px,0);clip-path:inset(10% 0 65% 0)}93%{opacity:.85;transform:translate(4px,-1px);clip-path:inset(30% 0 45% 0)}94%{opacity:0}96%{opacity:.85;transform:translate(-3px,0);clip-path:inset(65% 0 10% 0)}97%{opacity:.85;transform:translate(3px,0);clip-path:inset(5% 0 75% 0)}}
+  @media (prefers-reduced-motion:reduce){.bt-r,.g,.g::before,.g::after{animation:none}}
+  @media(max-width:560px){.brand{font-size:1.05rem}.brand img{height:40px}}
 </style>
 </head>
 <body>
+<div class="livebar" id="liveBar" aria-label="Estado de los servidores en vivo">
+  <div class="lb-head"><span class="lb-live">LIVE</span><span class="lb-txt">Jugadores <b id="lbTotal">—</b></span></div>
+  <div class="lb-track"><div class="lb-run" id="lbRun"><span class="lb-item nd"><span class="d"></span><span class="st nd">CONECTANDO…</span></span></div></div>
+</div>
 <header class="top">
-  <a class="brand" href="index.html"><img src="img/thc-icon-160.png" alt="THC Δ9"><span>DELTA<b>9</b> QUAKE</span></a>
+  <a class="brand" href="index.html"><img src="img/thc-icon-160.png" alt="THC Δ9"><span class="bt" aria-label="Delta9 Quake"><span class="bt-r"><span class="bt-d g" data-t="DELTA9">DELTA<b>9</b></span></span> <span class="bt-q g" data-t="QUAKE">QUAKE</span></span></a>
   <nav class="nav"><a href="stats.html">Ranking</a><a href="#quakeclub">Quake Club</a><a href="#servidores">Servidores</a><a href="stats.html#miembros">Miembros</a></nav>
 </header>
 
@@ -318,6 +373,6 @@ fetch('https://api.github.com/repos/foressssst/ioquakelive/releases/latest').the
   setTimeout(estado, 300); estado();
 })();
 </script>
-<script src="live.js?v=7"></script>
+<script src="live.js?v=8"></script>
 </body>
 </html>

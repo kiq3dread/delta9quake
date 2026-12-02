@@ -83,6 +83,24 @@
     el.innerHTML = `<span>En línea <b>${on.length}/${data.servers.length}</b></span><span>Jugadores <b>${players}</b> de <b>${slots}</b> cupos</span><span>Bots <b>${bots}</b></span><span>Mapas <b>${maps.map(esc).join(', ') || '—'}</b></span>`;
   }
 
+
+  function renderBar(data) {
+    const run = document.getElementById('lbRun');
+    if (!run) return;
+    const tot = document.getElementById('lbTotal');
+    const players = data.servers.reduce((a, s) => a + (s.players || 0), 0);
+    const on = data.servers.filter(s => s.online).length;
+    if (tot) tot.textContent = `${players} · ${on}/${data.servers.length} ON`;
+    const items = data.servers.map(s => {
+      const nd = s.unknown, cls = s.online ? '' : nd ? 'nd' : 'off';
+      const st = s.online ? '<span class="st on">ONLINE</span>' : nd ? '<span class="st nd">SIN DATOS</span>' : '<span class="st off">OFFLINE</span>';
+      const mem = s.list.filter(p => p.member).length;
+      const det = s.online ? `<span class="k">MAPA</span><span class="v">${esc(s.map || '—')}</span><span class="k">JUGADORES</span><span class="v">${s.players}/${s.maxPlayers ?? '?'}</span>${mem ? `<span class="k">Δ9</span><span class="v">${mem}</span>` : ''}<a class="go" href="${esc(s.connect)}">▶ ENTRAR</a>` : '';
+      return `<span class="lb-item ${cls} ${mem ? 'mem' : ''}"><span class="d"></span><span class="n">${esc(s.label)}</span>${st}${det}</span>`;
+    }).join('');
+    run.innerHTML = items + items + items + items;   // repetido para que el loop no se corte
+  }
+
   async function load() {
     try {
       let r = await fetch('/api/servers', { cache: 'no-store' }).catch(() => null);
@@ -90,11 +108,12 @@
       if (!r || !r.ok) r = await fetch('https://www.delta9quake.com/api/servers', { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
-      renderCards(data); renderPill(data); renderMembers(data); renderSum(data);
+      renderCards(data); renderPill(data); renderMembers(data); renderSum(data); renderBar(data);
       const up = document.getElementById('liveUpdated');
       if (up) up.textContent = 'Actualizado ' + new Date(data.updated).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
       // sin estado en vivo: igual se listan los servidores, como apagados
+      renderBar({ servers: [{ label: 'Multi-Mod', unknown: true, list: [] }, { label: 'Rocket Arena 3 · Público', unknown: true, list: [] }, { label: 'Bot Training', unknown: true, list: [] }] });
       if (cards && !cards.querySelector('.srv')) renderCards({ servers: [
         { address: '181.43.46.49:27962', label: 'Multi-Mod', main: true, online: false, unknown: true, name: 'Multi-Mod', list: [], connect: 'steam://connect/181.43.46.49:27962' },
         { address: '181.43.46.49:27960', label: 'Rocket Arena 3 · Público', online: false, unknown: true, name: 'Rocket Arena 3 · Público', list: [], connect: 'steam://connect/181.43.46.49:27960' },
