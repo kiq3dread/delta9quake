@@ -186,6 +186,14 @@
   .ioql::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f1115 0%,rgba(15,17,21,.95) 32%,rgba(15,17,21,.65) 58%,rgba(15,17,21,.25) 100%),linear-gradient(0deg,rgba(15,17,21,.75),transparent 55%)}
   .ioql p,.ioql h3,.dl-more{text-shadow:0 2px 10px rgba(0,0,0,.9)}
   .qc-main{background:linear-gradient(135deg,rgba(222,52,36,.16),rgba(15,17,21,.95) 55%)}
+
+  /* fondo de arte (ciudadela en llamas) en Quake Club, igual que ioquakelive: se ve a la derecha y se difumina hacia la izquierda */
+  .qc{position:relative;isolation:isolate;background:#0f1115}
+  .qc::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/qc-bg.webp) 70% 40%/cover no-repeat}
+  .qc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,17,21,.95) 0%,rgba(15,17,21,.82) 30%,rgba(15,17,21,.35) 62%,rgba(15,17,21,.05) 100%),linear-gradient(0deg,rgba(15,17,21,.55),transparent 55%),linear-gradient(135deg,rgba(222,52,36,.18),transparent 50%)}
+  .qc-main{background:transparent}
+  .qc-side{background:rgba(15,17,21,.5);backdrop-filter:blur(2px)}
+  .qc-main p,.qc-main h3{text-shadow:0 2px 10px rgba(0,0,0,.9)}
 </style>
 </head>
 <body>
