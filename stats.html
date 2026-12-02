@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,12,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .gut{display:flex;align-items:center;gap:1.5rem;min-height:58px}
 .brand{display:flex;align-items:center;gap:.6rem;font:700 1rem var(--display);letter-spacing:.14em;white-space:nowrap}
-.brand img{height:34px}
+.brand img{height:34px;width:auto}
 .brand b{color:var(--red)}
 .nav{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;min-width:0}
 .nav::-webkit-scrollbar{display:none}
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,12,15,.85) 15%,rgba(11,12,15,.35) 60%,rgba(11,12,15,.8)),linear-gradient(0deg,rgba(11,12,15,.6),transparent 60%)}
 .cover .gut{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-block:2rem}
 .cover-id{display:flex;align-items:center;gap:1.2rem;min-width:0}
-.cover-id img{width:96px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.8))}
+.cover-id img{width:190px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.8))}
 .eyebrow{font:600 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
 h1{font:700 clamp(1.8rem,4.5vw,2.8rem)/1.05 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:.25rem 0;text-wrap:balance}
 .sub{color:var(--muted);font-size:.85rem;margin:0}
@@ -263,7 +263,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .empty{padding:2rem;text-align:center;color:var(--muted)}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:.75rem}
 footer .gut{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding-block:1.4rem}
-footer img{height:26px;opacity:.7}
+footer img{height:26px;width:auto;opacity:.8}
 
 @media (max-width:760px){
   .two{grid-template-columns:1fr}
@@ -271,7 +271,7 @@ footer img{height:26px;opacity:.7}
   .mrow{grid-template-columns:1fr auto;gap:.3rem .8rem}
   .mrow .when{grid-column:1/-1}
   .mrow .who{grid-column:1/-1;text-align:left}
-  .cover-id img{width:64px}
+  .cover-id img{width:120px}
   .wb,.scale{grid-template-columns:6.5rem 1fr 3.2rem 3rem}
   .preview{display:none}
 }
@@ -291,7 +291,7 @@ footer img{height:26px;opacity:.7}
 
 <div class="bgfix" aria-hidden="true"></div>
 <header class="top"><div class="gut">
-  <a class="brand" href="index.html"><img src="img/thc-icon-160.png" alt=""><span>DELTA<b>9</b></span></a>
+  <a class="brand" href="index.html"><img src="img/thc-emblem-sm.png" alt="THC Δ9"><span>DELTA<b>9</b></span></a>
   <nav class="nav" id="nav">
     <a href="index.html">Portada</a>
     <a href="#inicio" data-v="inicio">Resumen</a>
@@ -306,7 +306,7 @@ footer img{height:26px;opacity:.7}
 
 <section class="cover"><div class="gut">
   <div class="cover-id">
-    <img src="img/thc-icon.png" alt="Clan THC Δ9">
+    <img src="img/thc-emblem.png" alt="Clan THC Δ9">
     <div>
       <div class="eyebrow" id="season">Temporada 1</div>
       <h1>Estadísticas Delta 9</h1>
@@ -319,7 +319,7 @@ footer img{height:26px;opacity:.7}
 <main class="gut" id="app"><div class="empty">Cargando estadísticas…</div></main>
 
 <footer><div class="gut">
-  <img src="img/thc-icon-160.png" alt="">
+  <img src="img/thc-emblem-sm.png" alt="">
   <span><b>Clan THC Δ9</b> · Datos de los servidores Delta 9 (Amistosos, Entrenamiento y Rocket Arena 3). El ELO es el de QuakeClub, nuestra comunidad.</span>
 </div></footer>
 
@@ -483,7 +483,7 @@ function vBot() {          // Bot Training: partidas contra el bot Delta 9 (serv
     return `<div class="btm"><span class="map">${esc(m.map)}</span><span class="score"><span class="r">${sc(m.scoreRed)}</span><span class="dim">–</span><span class="b">${sc(m.scoreBlue)}</span></span>
       <span class="muted">${fecha(m.date)} · ${m.players.map(x => esc(x.name)).join(', ')} vs ${m.bots} bot${m.bots>1?'s':''}</span>
       ${j.won==null?'':`<span class="res ${j.won?'W':'L'}">${j.won?'GANÓ':'PERDIÓ'}</span>`}</div>`; }).join('');
-  return `<section class="sec bt"><h2><img src="img/thc-icon-160.png" alt="" style="height:22px;vertical-align:-4px"> Bot Training <small>contra el bot Delta 9 · ${nf(B.matches)} partidas · aparte del ranking</small></h2>
+  return `<section class="sec bt"><h2><img src="img/thc-emblem-sm.png" alt="" style="height:22px;width:auto;vertical-align:-5px"> Bot Training <small>contra el bot Delta 9 · ${nf(B.matches)} partidas · aparte del ranking</small></h2>
     <div class="bt-grid">
       <div class="tw"><table><thead><tr><th>#</th><th>Jugador</th><th>Nivel ganado</th><th class="n">Partidas</th><th class="n">G – P</th><th class="n">% vict.</th><th class="n">Daño/ronda</th><th class="n">Precisión</th></tr></thead><tbody>${filas}</tbody></table></div>
       <div class="box bt-last"><small class="lbl">Últimas contra el bot</small>${ult || '<p class="muted">Todavía sin partidas.</p>'}</div>
