@@ -296,7 +296,7 @@
   }
   .hero::before{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
   /* boton Historia (spoiler) */
-  .hist{margin:0 auto;text-align:left}
+  .hist{margin:0 auto;text-align:center}
   .hist summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.35rem;width:max-content;margin:0 auto;padding:.9rem 2rem;border-radius:10px;border:1px solid var(--green);background:linear-gradient(135deg,rgba(74,222,107,.14),rgba(222,52,36,.12));box-shadow:0 0 22px -6px rgba(74,222,107,.55);transition:filter .2s,transform .2s}
   .hist summary::-webkit-details-marker{display:none}
   .hist summary:hover{filter:brightness(1.18);transform:translateY(-2px)}
@@ -349,9 +349,9 @@
   body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none}
   .hero{background:radial-gradient(ellipse 70% 55% at 50% 0,rgba(74,222,107,.10),transparent 70%),linear-gradient(180deg,rgba(10,11,13,.45) 0,rgba(10,11,13,.5) min(37.5vw,72vh),rgba(10,11,13,.42) 100%)}
   main.wrap,.band{position:relative}
-  main.wrap::before{content:"";position:absolute;top:-3rem;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:rgba(10,11,13,.42);z-index:-1}
+  main.wrap::before{content:"";position:absolute;top:-3rem;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:rgba(10,11,13,.5);z-index:-1}
   .band::before{background:none}
-  .band::after{background:rgba(10,11,13,.4)}
+  .band::after{background:rgba(10,11,13,.5)}
   .band{margin-top:0;isolation:isolate}
   .band::after{z-index:-1}
   /* historia del clan hacia abajo: imagen de lava estirada que termina abajo */
@@ -365,6 +365,27 @@
   .lower .story{background:rgba(10,11,13,.6);padding:1.2rem 1.4rem;border-radius:0 10px 10px 0}
   footer{background:var(--bg)}
   .hero .cta{margin-top:1.4rem}
+
+  /* historia centrada con letra gamer retro */
+  .lower .story{text-align:center;font:400 1.02rem/1.8 var(--body);color:#d6d4cf;border:0;border-top:2px solid;border-bottom:2px solid;border-image:linear-gradient(90deg,transparent,var(--green),var(--accent),transparent) 1;border-radius:0;padding:1.6rem 1.8rem;background:rgba(5,7,6,.72);box-shadow:inset 0 0 40px rgba(74,222,107,.06)}
+  .lower .story strong{color:var(--green);font-weight:600;text-shadow:0 0 8px rgba(74,222,107,.5)}
+  .lower .story p+p{margin-top:1.1rem}
+  .lower .close{font:700 clamp(1.1rem,2.4vw,1.45rem) var(--display);letter-spacing:.06em}
+  .lower .motto{font-style:italic}
+  .hist .hb{font-family:var(--display)}
+  @media(max-width:560px){.lower .story{padding:1.2rem 1rem}}
+
+  /* Quake Club e ioquakelive transparentes: se ve el fondo de la pagina */
+  .qc,.ioql{background:transparent!important;box-shadow:none}
+  .qc::before,.qc::after,.ioql::before,.ioql::after{display:none!important}
+  .qc-main,.qc-side{background:transparent!important}
+  .qc-main p,.qc-main h3,.qc-side,.ioql p,.ioql h3,.ioql .ftag,.qc .ftag,.dl-more{text-shadow:0 2px 6px #000,0 0 14px rgba(0,0,0,.9)}
+
+  .qc{border:2px solid rgba(222,52,36,.95)!important;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 18px rgba(222,52,36,.45),inset 0 0 18px rgba(222,52,36,.18)!important}
+  .ioql{border:2px solid rgba(64,115,255,.95)!important;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 18px rgba(64,115,255,.45),inset 0 0 18px rgba(64,115,255,.18)!important}
+  .qc-side{border-left:2px solid rgba(222,52,36,.7)!important}
+  @media(max-width:860px){.qc-side{border-left:0!important;border-top:2px solid rgba(222,52,36,.7)!important}}
+  .qc,.ioql{background:rgba(0,0,0,.55)!important;backdrop-filter:blur(2px)}
 </style>
 </head>
 <body>
