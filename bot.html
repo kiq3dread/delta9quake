@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,12,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .gut{display:flex;align-items:center;gap:1.5rem;min-height:58px}
 .brand{display:flex;align-items:center;gap:.6rem;font:700 1rem var(--display);letter-spacing:.14em;white-space:nowrap}
-.brand img{height:34px;width:auto}
+.brand img{height:40px;width:auto}
 .brand b{color:var(--red)}
 .nav{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;min-width:0}
 .nav::-webkit-scrollbar{display:none}
@@ -337,7 +337,7 @@ footer img{height:26px;width:auto;opacity:.8}
 
 <div class="bgfix" aria-hidden="true"></div>
 <header class="top"><div class="gut">
-  <a class="brand" href="index.html"><img src="img/thc-emblem-sm.png" alt="THC Δ9"><span>DELTA<b>9</b></span></a>
+  <a class="brand" href="index.html" aria-label="Inicio"><img src="img/thc-emblem-sm.png" alt="THC Δ9"></a>
   <nav class="nav">
     <a href="index.html">Portada</a>
     <a href="stats.html#inicio">Resumen</a>
@@ -351,7 +351,6 @@ footer img{height:26px;width:auto;opacity:.8}
 
 <section class="cover"><div class="gut">
   <div class="cover-id">
-    <img src="img/thc-emblem.png" alt="Clan THC Δ9">
     <div>
       <div class="eyebrow">Bot Training · servidor de entrenamiento</div>
       <h1>Humanos vs Bot Delta 9</h1>

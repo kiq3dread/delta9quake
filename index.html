@@ -286,6 +286,28 @@
   .clan .close span{color:var(--green)}
   .clan .motto{margin-top:.5rem;color:var(--muted);font-style:italic}
   footer .ft-slogan{color:var(--muted);font-style:italic}
+
+  /* ladrillos difuminados bajo el banner, fundidos con el arte */
+  .hero{isolation:isolate;background:radial-gradient(ellipse 70% 55% at 50% 0,rgba(74,222,107,.10),transparent 70%),linear-gradient(180deg,rgba(10,11,13,.35) 0,rgba(10,11,13,.6) min(37.5vw,72vh),rgba(10,11,13,.88) calc(min(37.5vw,72vh) + 300px),var(--bg) 100%),url(img/bricks.webp) center top/360px repeat}
+  .banner::after{background:linear-gradient(180deg,rgba(10,11,13,.6) 0%,transparent 18%,transparent 100%),radial-gradient(ellipse 60% 40% at 50% 100%,rgba(74,222,107,.14),transparent 70%)}
+  .banner{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+  @media (min-aspect-ratio:192/100){
+    .banner{-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 96vh),#000 calc(50% - 81vh),#000 calc(50% + 81vh),transparent calc(50% + 96vh)),linear-gradient(180deg,#000 72%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent calc(50% - 96vh),#000 calc(50% - 81vh),#000 calc(50% + 81vh),transparent calc(50% + 96vh)),linear-gradient(180deg,#000 72%,transparent 100%);mask-composite:intersect}
+  }
+  .hero::before{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+  /* boton Historia (spoiler) */
+  .hist{margin:0 auto;text-align:left}
+  .hist summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.35rem;width:max-content;margin:0 auto;padding:.9rem 2rem;border-radius:10px;border:1px solid var(--green);background:linear-gradient(135deg,rgba(74,222,107,.14),rgba(222,52,36,.12));box-shadow:0 0 22px -6px rgba(74,222,107,.55);transition:filter .2s,transform .2s}
+  .hist summary::-webkit-details-marker{display:none}
+  .hist summary:hover{filter:brightness(1.18);transform:translateY(-2px)}
+  .hist .hb{font:700 1.05rem var(--display);letter-spacing:.2em;text-transform:uppercase;color:#fff}
+  .hist .hb::after{content:" ▼";color:var(--green);display:inline-block;transition:transform .3s}
+  .hist[open] .hb::after{transform:rotate(180deg)}
+  .hist .hx{font:600 .66rem var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .hist[open] .hx{display:none}
+  .hist-body{margin-top:1.8rem;animation:hist-in .45s ease}
+  @keyframes hist-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  .clan h2{margin-bottom:1.3rem}
 </style>
 </head>
 <body>
@@ -326,9 +348,21 @@
   </div>
 </main>
 
+<section class="band" id="servidores">
+  <img class="icon" src="img/thc-emblem.png" alt="Clan THC Δ9">
+  <h2>Únete a la arena</h2>
+  <p>Nuestros servidores en Chile · estado en vivo <span id="liveUpdated" class="live-up"></span></p>
+  <div class="servers" id="liveServers"><p class="srv-empty">Consultando servidores…</p></div>
+  <img class="mol" src="img/thc-molecule.svg" alt="Molécula Δ9-THC">
+  <p class="mol-cap">Δ9-THC · C₂₁H₃₀O₂</p>
+</section>
+
 <section class="clan" id="clan">
-  <span class="ftag">Nuestra historia · desde 1998</span>
+  <span class="ftag">Desde 1998</span>
   <h2>El clan <span>THC Δ9</span></h2>
+  <details class="hist">
+    <summary><span class="hb">📜 Historia</span><span class="hx">Toca para leer</span></summary>
+    <div class="hist-body">
   <div class="story">
     <p>Corría el año 1998. Entre los ecos metálicos de <strong>Rocket Arena 2</strong>, un grupo de amigos encendió una llama que hasta hoy no se apaga: así nació <strong>THC Δ9</strong>.</p>
     <p>No nacimos para coleccionar trofeos ni para presumir rankings. Nacimos de la amistad, de las noches largas frente a la pantalla y de esa hermandad que solo se forja entre explosiones, railguns y risas compartidas. Somos un clan de amigos, antes que cualquier otra cosa.</p>
@@ -338,7 +372,11 @@
   </div>
   <p class="close">Ese lugar somos nosotros. Ese lugar es <span>THC Δ9</span>.</p>
   <p class="motto">Más de dos décadas en la arena. Hermanos por elección, guerreros por pasión.</p>
+    </div>
+  </details>
 </section>
+
+
 
 
 <section class="friends" id="quakeclub">
@@ -372,15 +410,6 @@
     </div>
     <p class="dl-more"><span id="ioqlVer">Última versión</span> · Otras: <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-windows-arm64.exe">Windows ARM</a> · <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-macos-x86_64.zip">macOS Intel</a> · <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-linux-arm64.tar.gz">Linux ARM</a> · <a href="https://github.com/foressssst/ioquakelive" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://discord.gg/JKDWykm2Jy" target="_blank" rel="noopener">Discord ↗</a></p>
   </div>
-</section>
-
-<section class="band" id="servidores">
-  <img class="icon" src="img/thc-emblem.png" alt="Clan THC Δ9">
-  <h2>Únete a la arena</h2>
-  <p>Nuestros servidores en Chile · estado en vivo <span id="liveUpdated" class="live-up"></span></p>
-  <div class="servers" id="liveServers"><p class="srv-empty">Consultando servidores…</p></div>
-  <img class="mol" src="img/thc-molecule.svg" alt="Molécula Δ9-THC">
-  <p class="mol-cap">Δ9-THC · C₂₁H₃₀O₂</p>
 </section>
 
 <footer>
