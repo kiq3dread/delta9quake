@@ -423,7 +423,7 @@ const fecha = iso => { if (!iso) return '—'; const d = new Date(iso);
   return d.toLocaleDateString('es-CL',{day:'numeric',month:'short',timeZone:'America/Santiago'}) + ' · ' + d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',timeZone:'America/Santiago'}); };
 const dur = s => s ? Math.floor(s/60) + ':' + String(s%60).padStart(2,'0') : '—';
 const kd = p => p.kills / Math.max(1, p.deaths);
-const sc = n => n == null ? '—' : n < 0 ? 'abandono' : n;   // -999 = el equipo abandonó
+const sc = n => n == null ? '—' : n < 0 ? 'abandonó' : n;   // -999 = el equipo abandonó
 
 const WICON = {lg:1, rl:1, rg:1, sg:1, gl:1, pg:1, mg:1};
 const WCOL = {lg:'#9fd8ff', rl:'#ff7a4d', rg:'#5ef08a', sg:'#ffcf5a', gl:'#7fd36b', pg:'#c58bff', mg:'#e0e0d8'};
@@ -610,7 +610,7 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
     return `<div class="sb ${cls} ${won?'won':''}">
       <div class="sbh"><span>${name}</span>${won?'<em>GANÓ</em>':''}<b>${sc(score)}</b></div>
       <table class="sbt"><thead><tr><th>Jugador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
-      ${L.map(j => `<tr><td>${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
+      ${L.map(j => `<tr><td>${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.quit?'<span class="badge low" title="Se fue antes de terminar">abandonó</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
       </tbody><tfoot><tr><td>Total</td><td class="n">${t.k}</td><td class="n">${t.d}</td><td class="n">${nf(t.dmg)}</td><td></td></tr></tfoot></table></div>`;
   };
   return `<a class="mcard" href="#m-${m.id}">

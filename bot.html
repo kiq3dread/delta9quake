@@ -483,6 +483,7 @@ function render() {
   const ok = P.filter(p => p.matches >= MIN);
   const by = f => [...ok].filter(p => f(p) != null).sort((a,b) => f(b) - f(a));
   const R = B.recent || [];
+  const scb = n => n == null ? '—' : n < 0 ? 'abandonó' : n;   // -999 = ese equipo se quedó vacío
 
   // escalera: quién le ganó a cada nivel (nivelMax = el nivel más alto que venció)
   const ladder = [5,4,3,2,1].map(i => { const L = P.filter(p => (p.nivelMax||0) >= i).sort((a,b) => (b.nivelMax||0) - (a.nivelMax||0));
@@ -539,8 +540,8 @@ function render() {
     <section style="margin-top:2.2rem"><h2>Últimas contra el bot <small>${R.length} más recientes</small></h2>
       <div class="matches">${R.map(m => { const j = m.players?.[0] || {};
         return `<div class="bmrow"><span class="when">${fecha(m.date)}</span>
-          <span><span class="map">${esc(m.map)}</span><br><span class="det">${m.players.map(x => esc(x.name)).join(', ')} vs ${m.bots} bot${m.bots>1?'s':''} · ${dur(m.duration)} · ${nf(j.kills)}/${nf(j.deaths)} · ${nf(j.dmg)} daño</span></span>
-          <span class="score"><span class="r" title="Bot">${m.scoreRed}</span><span class="dim">–</span><span class="b" title="Humanos">${m.scoreBlue}</span></span>
+          <span><span class="map">${esc(m.map)}</span><br><span class="det">${m.players.map(x => esc(x.name)).join(', ')} vs ${m.bots} bot${m.bots>1?'s':''} · ${dur(m.duration)} · ${nf(j.kills)}/${nf(j.deaths)} · ${nf(j.dmg)} daño${m.quit?.length ? ` · <b>abandonó: ${m.quit.map(esc).join(', ')}</b>` : ''}</span></span>
+          <span class="score"><span class="r" title="Bot">${scb(m.scoreRed)}</span><span class="dim">–</span><span class="b" title="Humanos">${scb(m.scoreBlue)}</span></span>
           ${j.won==null?'<span></span>':`<span class="res ${j.won?'W':'L'}">${j.won?'GANÓ':'PERDIÓ'}</span>`}</div>`; }).join('') || '<div class="box empty">Todavía sin partidas.</div>'}</div>
       <p class="note">Marcador: <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humanos</span>.</p></section>
   </div>`;
