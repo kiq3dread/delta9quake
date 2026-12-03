@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T10:25:28Z",
+ "updated": "2026-12-03T17:57:41Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -1593,23 +1593,6 @@
      "elo": 1500,
      "qcGames": 3
     },
-    "tdm": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -1645,6 +1628,23 @@
      "qcGames": 0
     },
     "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -5709,7 +5709,13 @@
      "ca": 1381,
      "games": 1093
     },
-    "bot": null
+    "bot": {
+     "elo": 813.9330143540669,
+     "rango": 0,
+     "partidas": 1,
+     "ganadas": 1,
+     "nivelMax": 5
+    }
    },
    "modes": {
     "ca": {
@@ -5874,7 +5880,7 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-03T03:30:22Z",
+   "lastPlayed": "2026-12-03T17:57:39Z",
    "favMode": "ca"
   },
   {
@@ -6754,6 +6760,23 @@
      "elo": 1500,
      "qcGames": 2
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -6789,23 +6812,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -24931,7 +24937,13 @@
    "verified": true,
    "clan": "^2『^0Δ9^2』",
    "elo": 1381,
-   "bot": null
+   "bot": {
+    "elo": 813.9330143540669,
+    "rango": 0,
+    "partidas": 1,
+    "ganadas": 1,
+    "nivelMax": 5
+   }
   },
   {
    "name": "KAKAROTTO",
@@ -24985,8 +24997,20 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 166,
+  "matches": 167,
   "players": [
+   {
+    "id": 38,
+    "name": "MikeDaniels",
+    "matches": 31,
+    "wins": 11,
+    "losses": 17,
+    "kills": 240,
+    "deaths": 345,
+    "dmgPerRound": 232,
+    "acc": 33.7,
+    "nivelMax": 5
+   },
    {
     "id": 35,
     "name": "Lucifer",
@@ -25021,18 +25045,6 @@
     "deaths": 527,
     "dmgPerRound": 262,
     "acc": 40.2,
-    "nivelMax": null
-   },
-   {
-    "id": 38,
-    "name": "MikeDaniels",
-    "matches": 30,
-    "wins": 10,
-    "losses": 17,
-    "kills": 230,
-    "deaths": 336,
-    "dmgPerRound": 229,
-    "acc": 33.6,
     "nivelMax": null
    },
    {
@@ -25254,6 +25266,25 @@
   ],
   "recent": [
    {
+    "date": "2026-12-03T17:57:39Z",
+    "map": "thunderstruck",
+    "scoreRed": 9,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 533,
+    "quit": null,
+    "players": [
+     {
+      "name": "MikeDaniels",
+      "kills": 10,
+      "deaths": 9,
+      "dmg": 5230,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-03T06:00:57Z",
     "map": "thunderstruck",
     "scoreRed": 10,
@@ -25421,25 +25452,6 @@
       "kills": 10,
       "deaths": 1,
       "dmg": 3371,
-      "quit": null,
-      "won": true
-     }
-    ]
-   },
-   {
-    "date": "2026-11-30T00:21:00Z",
-    "map": "thunderstruck",
-    "scoreRed": 9,
-    "scoreBlue": 10,
-    "bots": 3,
-    "duration": 551,
-    "quit": null,
-    "players": [
-     {
-      "name": "Varkov",
-      "kills": 9,
-      "deaths": 9,
-      "dmg": 4720,
       "quit": null,
       "won": true
      }
