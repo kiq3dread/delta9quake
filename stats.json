@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T05:54:06Z",
+ "updated": "2026-12-03T06:00:59Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -10249,7 +10249,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-03T05:36:35Z",
+   "lastPlayed": "2026-12-03T06:00:57Z",
    "favMode": "ca"
   },
   {
@@ -24985,7 +24985,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 165,
+  "matches": 166,
   "players": [
    {
     "id": 35,
@@ -25014,13 +25014,13 @@
    {
     "id": 66,
     "name": "yisus",
-    "matches": 55,
+    "matches": 56,
     "wins": 22,
-    "losses": 30,
-    "kills": 409,
-    "deaths": 517,
+    "losses": 31,
+    "kills": 412,
+    "deaths": 527,
     "dmgPerRound": 262,
-    "acc": 40.1,
+    "acc": 40.2,
     "nivelMax": null
    },
    {
@@ -25254,6 +25254,25 @@
   ],
   "recent": [
    {
+    "date": "2026-12-03T06:00:57Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": 3,
+    "bots": 1,
+    "duration": 310,
+    "quit": null,
+    "players": [
+     {
+      "name": "yisus",
+      "kills": 3,
+      "deaths": 10,
+      "dmg": 2778,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2026-12-03T05:38:14Z",
     "map": "thunderstruck",
     "scoreRed": 3,
@@ -25421,25 +25440,6 @@
       "kills": 9,
       "deaths": 9,
       "dmg": 4720,
-      "quit": null,
-      "won": true
-     }
-    ]
-   },
-   {
-    "date": "2026-11-30T00:15:00Z",
-    "map": "thunderstruck",
-    "scoreRed": 0,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 296,
-    "quit": null,
-    "players": [
-     {
-      "name": "Varkov",
-      "kills": 10,
-      "deaths": 0,
-      "dmg": 3082,
       "quit": null,
       "won": true
      }
