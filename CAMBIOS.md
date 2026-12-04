@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-04
 
+**Perfil: recuadro "¿Cómo subo mi skill?"**
+- Se abre como ventana encima de la página con el botón **? Ayuda skills** junto al título "Perfil de juego" de la ficha de cada jugador (desde 10 rondas en el modo). Se cierra con la ×, la tecla Esc o tocando fuera. Dice en qué rango va y cuánto le falta para el siguiente, y muestra sus **2 ejes más bajos** con su valor real comparado con la mitad del servidor y 2 consejos para cada uno.
+- Un desplegable explica cómo se calcula el nivel (percentiles frente a jugadores con 30+ rondas, por ronda, relativo al resto), cuándo se actualiza y da un consejo para cada uno de los 6 ejes. Los textos están en `TIPS` dentro de `stats.html`.
+
 **Ranking ordenable por skill y buscador de jugadores**
 - Ranking: columna nueva **Skill** (al lado del ELO QC) que se ordena tocándola, igual que el ELO, más los botones **Ordenar por: ELO | Skill** junto a los filtros. Al ordenar por skill, los que tienen menos de 10 rondas (sin skill) quedan al final.
 - **Buscar player** en la barra de los modos (CA, CTF, DUEL, RA3), visible en todas las secciones de `stats.html`. Mientras escribes muestra hasta 8 jugadores con avatar, nivel de skill y ELO; Enter, clic o las flechas abren la ficha. No distingue mayúsculas ni tildes. En celular queda en su propia fila. El filtro "Buscar jugador" de la tabla del Ranking sigue igual.

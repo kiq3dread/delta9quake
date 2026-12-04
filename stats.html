@@ -439,6 +439,25 @@ footer img{height:26px;width:auto;opacity:.8}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
 .skill{display:flex;gap:.6rem;align-items:center;padding:.55rem .65rem;border:1px solid rgba(255,210,63,.3);border-radius:8px;background:linear-gradient(135deg,rgba(255,210,63,.08),transparent)}
 .skill b{display:block;font-size:.86rem;color:#fff}.skill span{font-size:.7rem;color:var(--muted)}
+.ckmodal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:1rem}
+.ckmodal[hidden]{display:none}
+.ckmodal .cosk{position:relative;margin:0;width:min(860px,100%);max-height:88vh;overflow:auto;background:#120d0b;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.ckx{position:absolute;top:.5rem;right:.6rem;font-size:1.4rem;line-height:1;color:var(--muted);padding:.2rem .45rem;border-radius:6px}
+.ckx:hover{color:#fff;background:var(--card)}
+.ckbtn{float:right;font:700 .72rem var(--display);letter-spacing:.1em;padding:.35rem .75rem;border:1px solid var(--gold);color:var(--gold);border-radius:6px;background:rgba(255,210,63,.08);cursor:pointer;text-transform:uppercase}
+.ckbtn:hover{background:var(--gold);color:#120d0b}
+.cosk{padding:1rem 1.2rem}
+.cosk h3{margin:0 0 .3rem;font:700 .95rem var(--display);letter-spacing:.06em;color:var(--gold)}
+.cosk .ck-sub{margin:0 0 .8rem;color:var(--muted);font-size:.82rem;line-height:1.5}
+.cosk .ck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem}
+.cosk .ck{border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;background:rgba(255,255,255,.02)}
+.cosk .ck b{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem;color:#fff}
+.cosk .ck b em{font-style:normal;color:var(--muted);font-weight:400;font-size:.75rem}
+.cosk .ck .ck-num{font-size:.75rem;color:var(--muted);margin:.2rem 0 .4rem}
+.cosk .ck ul{margin:0;padding-left:1.1rem;font-size:.82rem;line-height:1.5}
+.cosk details{margin-top:.8rem;font-size:.82rem;color:var(--muted)}
+.cosk summary{cursor:pointer;color:var(--fg)}
+.cosk details ul{padding-left:1.1rem;line-height:1.6;margin:.5rem 0 0}
 .pstyle-empty{display:flex;gap:.9rem;align-items:center;padding:1rem 1.2rem}.pstyle-empty b{display:block}.pstyle-empty span{font-size:.82rem;color:var(--muted)}.pstyle-empty .sstar{font-size:2rem;color:#3fd8e0}
 .skill .sstar{font-size:1.5rem;color:var(--gold);width:26px;text-align:center;text-shadow:0 0 10px rgba(255,210,63,.6)}
 @media(max-width:900px){.pstyle{grid-template-columns:1fr}.ovr{position:static;flex-direction:row;gap:.6rem;align-items:baseline;align-self:flex-start}}
@@ -1116,6 +1135,38 @@ function ovrBox(label, sc, avg) {
   return `<div class="ovr" style="--tc:${tr.c}"><small>${label} · <span style="color:${tr.c}">${tr.n}</span></small><strong style="color:${tr.c};text-shadow:0 0 14px color-mix(in srgb,${tr.c} 50%,transparent)">${tot}<em>/${max}</em></strong><span class="ovd ${d >= 0 ? 'up' : 'dn'}" title="Suma de sus atributos comparada con la del promedio del servidor (${ref})">${d >= 0 ? '▲' : '▼'} ${Math.abs(d)}% ${d >= 0 ? 'sobre' : 'bajo'} el promedio</span></div>`;
 }
 
+// ===== Consejos para subir el nivel de skill: los 2 ejes más bajos del jugador =====
+const TIPS = {
+  atk: ['Mete daño todas las rondas, aunque no cierres la kill: estar en la pelea suma, esconderse no.', 'Pega primero desde buena posición y sigue presionando al rival que ya está tocado.'],
+  acc: ['Dispara menos al voleo: no hagas spam de rockets o plasma desde lejos sin chance de pegar.', 'Practica rail y LG en el Bot Training o en duelos para afinar la mira.'],
+  let: ['Remata a los rivales bajos de vida antes de que se escapen o se curen.', 'Cambia rápido al arma que cierra (rail o shotgun de cerca) cuando el rival está tocado.'],
+  sur: ['No entres solo a un 1 contra 2: espera a tu equipo y juega con coberturas.', 'Retírate con poca vida en vez de pelear hasta el final; vivir también suma.'],
+  agu: ['Gana los intercambios: pega y sal de la línea de fuego antes de comerte todo el daño de vuelta.', 'Usa las esquinas y la altura para pelear donde el rival no pueda devolverte todo.'],
+  ver: ['Mata con varias armas (RL, LG, RG, SG), no solo con tu favorita.', 'Elige el arma según la distancia: rocket de cerca, LG a media, rail de lejos.']};
+const AXV = {atk: v => nf(v), acc: v => pct(v), let: v => v.toLocaleString('es-CL',{maximumFractionDigits:2,minimumFractionDigits:2}),
+  sur: v => (-v).toLocaleString('es-CL',{maximumFractionDigits:2,minimumFractionDigits:2}), agu: v => Math.round(v*100) + '%', ver: v => Math.round(v*100) + '%'};
+const AXU = {atk:'de daño por ronda', acc:'de precisión', let:'kills por ronda', sur:'muertes por ronda', agu:'daño hecho vs recibido', ver:'de reparto entre armas'};
+function comoSubir(p, sc) {
+  const peers = PLAYERS.filter(x => x.rounds >= 30);
+  const ax = RX.filter(a => sc[a.k] != null).sort((a,b) => sc[a.k] - sc[b.k]).slice(0, 2);
+  if (!ax.length) return '';
+  const tot = skillOf(p), t = tot != null ? skTier(tot) : null, nx = t ? SK_TIERS[SK_TIERS.indexOf(t) + 1] : null;
+  const med = a => { const v = peers.map(a.f).filter(x => x != null).sort((x,y) => x - y); return v.length ? v[Math.floor(v.length/2)] : null; };
+  return `<div class="ckmodal" id="ckm" hidden role="dialog" aria-modal="true" aria-label="Ayuda skills"><div class="box cosk"><button type="button" class="ckx" data-ckclose aria-label="Cerrar">×</button><h3>⬆ ¿Cómo subo mi skill?</h3>
+    <p class="ck-sub">${t ? `Vas en <b style="color:${t.c}">${t.n}</b> con ${tot} de skill${nx ? `: te faltan <b>${nx.min - tot}</b> para <b style="color:${nx.c}">${nx.n}</b>` : ', el rango más alto'}. ` : ''}Donde más puedes crecer es en tus ejes más bajos:</p>
+    <div class="ck-grid">${ax.map(a => { const mine = a.f(p), m = med(a);
+      return `<div class="ck"><b>${esc(a.n)} <em>${sc[a.k]} de 99</em></b>
+        <div class="ck-num">Tú: ${mine != null ? AXV[a.k](mine) : '—'} ${AXU[a.k]} · mitad del servidor: ${m != null ? AXV[a.k](m) : '—'}</div>
+        <ul>${TIPS[a.k].map(x => `<li>${x}</li>`).join('')}</ul></div>`; }).join('')}</div>
+    <details><summary>Cómo funciona el nivel de skill y consejos para los 6 ejes</summary>
+      <ul><li>Cada eje es un <b>percentil del 1 al 99</b>: te compara con los jugadores de ${modo.toUpperCase()} que tienen 30 o más rondas. 70 en Precisión = apuntas mejor que el 70% del servidor.</li>
+        <li>El nivel de skill es la suma de los 6 ejes (máximo 594). Se mide <b>por ronda</b>: jugar más no lo sube solo, jugar mejor cada ronda sí.</li>
+        <li>Es una comparación con los demás: puede bajar si el resto mejora o entran jugadores buenos, aunque tú no hayas jugado peor.</li>
+        <li>Se actualiza cada vez que el servidor sube estadísticas nuevas (la hora sale en el Resumen).</li>
+        ${RX.map(a => `<li><b>${esc(a.n)}</b> (${esc(a.sub)}): ${TIPS[a.k][0]}</li>`).join('')}</ul></details>
+  </div></div>`;
+}
+
 function playStyle(p) {
   const P = PLAYERS.filter(x => x.rounds >= 30);
   if (!p.rounds) return '';
@@ -1151,7 +1202,7 @@ function playStyle(p) {
   const few = r < 30;
   const skills = few ? [] : sk.slice(0, 4);
   const arq = archetype(p, sc);
-  return `<section class="sec"><h2>Perfil de juego <small>${modo.toUpperCase()} · comparado con ${n} jugadores del servidor con 30+ rondas</small></h2>
+  return `<section class="sec"><h2>Perfil de juego <small>${modo.toUpperCase()} · comparado con ${n} jugadores del servidor con 30+ rondas</small><button type="button" class="ckbtn" data-ckopen>? Ayuda skills</button></h2>
     <div class="box pstyle${few ? ' few' : ''}">
       ${arq ? `<div class="arq" style="--pc:${arq.t ? arq.t.color : '#9aa0a8'}">
         <div class="arq-ic">${arq.t ? psAvatar(arq.t.id, 44) : psAvatar('nuevo', 44, true)}</div>
@@ -1184,7 +1235,8 @@ function playStyle(p) {
             : `<p class="muted" style="font-size:.85rem">Todavía no destaca sobre el 75% del servidor en ningún atributo. ${few ? 'Las skills clave aparecen desde 30 rondas.' : 'Su mejor eje: <b>' + esc((RX.slice().sort((a,b) => (sc[b.k]??0) - (sc[a.k]??0))[0]).n) + '</b>.'}</p>`}
         </div>
       </div>
-    </div></section>`;
+    </div>
+    ${comoSubir(p, sc)}</section>`;
 }
 
 function vPlayer(id) {
@@ -1405,6 +1457,11 @@ function bind() {
   if (q) q.oninput = () => { query = q.value.trim().toLowerCase(); const pos = q.selectionStart; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos,pos); };
   app.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
     const k = b.dataset.sort; if (k === sortKey) sortDir *= -1; else { sortKey = k; sortDir = -1; } render(); });
+  const ckm = document.getElementById('ckm');
+  if (ckm) { const close = () => { ckm.hidden = true; document.removeEventListener('keydown', esc1); };
+    const esc1 = e => { if (e.key === 'Escape') close(); };
+    app.querySelector('[data-ckopen]').onclick = () => { ckm.hidden = false; document.addEventListener('keydown', esc1); ckm.querySelector('.ckx').focus(); };
+    ckm.onclick = e => { if (e.target === ckm || e.target.closest('[data-ckclose]')) close(); }; }
   const f1 = document.getElementById('f1'), f2 = document.getElementById('f2');
   if (f1) { f1.onclick = () => { onlyD9 = true; render(); }; f2.onclick = () => { onlyD9 = false; render(); }; }
   app.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.hash = 'p-' + tr.dataset.id; });
