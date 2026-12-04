@@ -288,7 +288,7 @@
   footer .ft-slogan{color:var(--muted);font-style:italic}
 
   /* ladrillos difuminados bajo el banner, fundidos con el arte */
-  .hero{isolation:isolate;background:radial-gradient(ellipse 70% 55% at 50% 0,rgba(74,222,107,.10),transparent 70%),linear-gradient(180deg,rgba(10,11,13,.35) 0,rgba(10,11,13,.6) min(37.5vw,72vh),rgba(10,11,13,.88) calc(min(37.5vw,72vh) + 300px),var(--bg) 100%),url(img/bricks.webp) center top/360px repeat}
+  .hero{isolation:isolate;background:radial-gradient(ellipse 70% 55% at 50% 0,rgba(74,222,107,.10),transparent 70%),linear-gradient(180deg,rgba(10,11,13,.35) 0,rgba(10,11,13,.6) min(37.5vw,72vh),rgba(10,11,13,.88) calc(min(37.5vw,72vh) + 300px),var(--bg) 100%)}
   .banner::after{background:linear-gradient(180deg,rgba(10,11,13,.6) 0%,transparent 18%,transparent 100%),radial-gradient(ellipse 60% 40% at 50% 100%,rgba(74,222,107,.14),transparent 70%)}
   .banner{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
   @media (min-aspect-ratio:192/100){
@@ -335,7 +335,6 @@
   @media (prefers-reduced-motion:reduce){.nav a+a::before,.nav a:hover::after{animation:none}}
 
   /* servidores: muro de ladrillos con sangre, quemaduras e impactos */
-  .band::before{background:url(img/wall-servers.webp) center/cover}
   .band::after{background:linear-gradient(180deg,var(--bg),rgba(10,11,13,.35) 18%,rgba(10,11,13,.3) 80%,var(--bg))}
   /* cierre con el fondo de lava y la molécula */
   .outro{position:relative;margin-top:4rem;padding:7rem 1.5rem 5rem;text-align:center;overflow:hidden}
