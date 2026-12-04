@@ -456,6 +456,50 @@ footer img{height:26px;width:auto;opacity:.8}
   .rleg{font-size:.66rem;gap:.7rem}
 }
 .pstyle,.pst-info,.pcol,.pst-radar{min-width:0}
+
+.radar .rsrv{fill:rgba(255,255,255,.035);stroke:rgba(236,235,231,.55);stroke-width:1.3;stroke-dasharray:2 5;stroke-linecap:round}
+.rleg i.sv{border:1.5px dotted rgba(236,235,231,.7)}
+
+/* Miembros: rendimiento del clan */
+.clan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.cbox{padding:1rem 1.1rem;min-width:0}.cbox.full{grid-column:1/-1}
+.cbox h3{font:700 .82rem var(--display);letter-spacing:.12em;text-transform:uppercase;margin:0 0 .8rem}
+.cbox h3 small{font:400 .7rem var(--body,inherit);letter-spacing:0;text-transform:none;color:var(--dim);margin-left:.4rem}
+.cbox .pst-radar .ovr{top:-.2rem}
+.trainer{display:flex;flex-direction:column;gap:.55rem}
+.tip{display:flex;gap:.7rem;padding:.6rem .7rem;border-radius:8px;border:1px solid var(--line);background:rgba(10,11,14,.45)}
+.tip .ti{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem}
+.tip.mejorar{border-color:rgba(255,106,61,.4)}.tip.mejorar .ti{background:rgba(255,106,61,.18);color:#ff8a5c}
+.tip.fuerte{border-color:rgba(74,222,107,.4)}.tip.fuerte .ti{background:rgba(74,222,107,.16);color:var(--green)}
+.tip.info .ti{background:rgba(63,216,224,.14);color:#3fd8e0}
+.tip>div>b{display:block;font-size:.84rem}.tip p b{color:var(--fg)}.tip p{margin:.15rem 0 0;font-size:.76rem;color:var(--muted);line-height:1.45}
+.wl{display:flex;flex-direction:column;gap:.45rem}
+.wlr{display:grid;grid-template-columns:minmax(0,9rem) 1fr 3rem;gap:.6rem;align-items:center}
+.wln{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wlb{display:flex;height:18px;border-radius:4px;overflow:hidden;background:var(--line2)}
+.wlb i{display:flex;align-items:center;justify-content:center;font:700 .66rem var(--mono);font-style:normal;color:#0b0c0f;min-width:0}
+.wlb i.w{background:linear-gradient(90deg,#2fae52,#4ade6b)}.wlb i.l{background:linear-gradient(90deg,#c22e22,#ff4b3e)}
+.wlr>b{font:700 .8rem var(--mono);text-align:right}
+.trend{display:flex;align-items:flex-end;gap:.35rem;height:150px;padding-top:.4rem}
+.tcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.3rem;height:100%}
+.tbar{flex:1;width:100%;max-width:26px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:4px 4px 0 0;overflow:hidden}
+.tbar i{display:block;width:100%}.tbar i.w{background:#4ade6b}.tbar i.l{background:#ff4b3e}
+.tcol small{font-size:.58rem;color:var(--dim);white-space:nowrap;transform:rotate(-35deg);transform-origin:center;height:1.4rem}
+.tleg{display:flex;gap:1rem;font-size:.7rem;color:var(--muted);margin-top:.3rem}.tleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem;vertical-align:-1px}
+.tleg i.w{background:#4ade6b}.tleg i.l{background:#ff4b3e}
+.lastwl{margin-top:.8rem}.lastwl small{font-size:.68rem;color:var(--dim)}
+.lastwl div{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.35rem}
+.wlsq{display:grid;place-items:center;width:22px;height:22px;border-radius:4px;font:700 .62rem var(--mono);color:#0b0c0f}
+.wlsq.W{background:#4ade6b}.wlsq.L{background:#ff4b3e}
+.cw{display:flex;flex-direction:column;gap:.55rem}
+.cwr{display:grid;grid-template-columns:minmax(0,10rem) 1fr 3.6rem 5.5rem;gap:.6rem;align-items:center}
+.cwr>span{display:flex;gap:.4rem;align-items:center;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cwb{position:relative;height:12px;border-radius:3px;background:var(--line2)}
+.cwb i.c{position:absolute;inset:0 auto 0 0;border-radius:3px;background:linear-gradient(90deg,#de3424,#ff9a3d)}
+.cwb i.s{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#ecebe7;border-radius:2px;box-shadow:0 0 6px rgba(255,255,255,.6)}
+.cwr>b{font:700 .82rem var(--mono);text-align:right}.cwr>small{font-size:.68rem;color:var(--dim)}
+@media(max-width:900px){.clan-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.wlr{grid-template-columns:minmax(0,6.5rem) 1fr 2.6rem}.cwr{grid-template-columns:minmax(0,6rem) 1fr 3rem}.cwr>small{display:none}.cbox{padding:.8rem}.trend{height:120px}}
 </style>
 </head>
 <body>
@@ -875,14 +919,16 @@ const RX = [
 ];
 const pctl = (arr, v) => { if (v == null || !arr.length) return null; let lo = 0, eq = 0; arr.forEach(x => { if (x < v) lo++; else if (x === v) eq++; });
   return Math.max(1, Math.min(99, Math.round(100 * (lo + eq/2) / arr.length))); };
+const isMemberP = p => { const set = new Set((D.members || []).map(m => psClean(m.name)));
+  return set.has(psClean(p.name)) || /Δ9|delta ?9/i.test(String(p.clan || '').replace(/\^[0-9]/g, '')); };
 function radarScores(p) {
   const peers = PLAYERS.filter(x => x.rounds >= 30);
   const sc = {}, avg = {};
-  RX.forEach(a => { const vals = peers.map(a.f).filter(v => v != null); sc[a.k] = pctl(vals, a.f(p));
-    const av = vals.length ? vals.reduce((x,y)=>x+y,0)/vals.length : null; avg[a.k] = pctl(vals, av); });
+  const mean = v => v.length ? v.reduce((x,y)=>x+y,0)/v.length : null;
+  RX.forEach(a => { const vals = peers.map(a.f).filter(v => v != null); sc[a.k] = pctl(vals, a.f(p)); avg[a.k] = pctl(vals, mean(vals)); });
   return {sc, avg, n: peers.length};
 }
-function radarSVG(sc, avg) {
+function radarSVG(sc, avg, extra = '') {
   const W0 = 540, H0 = 430, cx = 270, cy = 205, R = 138, N = RX.length;
   const pt = (i, r) => { const a = -Math.PI/2 + i * 2*Math.PI/N; return [cx + r*Math.cos(a), cy + r*Math.sin(a)]; };
   const poly = vals => vals.map((v,i) => pt(i, R * Math.max(4, v ?? 0) / 100).map(n => n.toFixed(1)).join(',')).join(' ');
@@ -897,7 +943,8 @@ function radarSVG(sc, avg) {
     <defs><radialGradient id="rgf" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ff7a3d" stop-opacity=".25"/><stop offset="1" stop-color="#de3424" stop-opacity=".62"/></radialGradient>
       <filter id="rglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
     ${rings}${axes}
-    <polygon points="${poly(RX.map(a => avg[a.k]))}" class="ravg"/>
+    <polygon points="${poly(RX.map(a => avg[a.k]))}" class="rsrv"/>
+    ${extra}
     <polygon points="${poly(RX.map(a => sc[a.k]))}" class="rp" filter="url(#rglow)"/>
     ${dots}${labels}</svg>`;
 }
@@ -913,8 +960,8 @@ function archetype(p, sc) {
   const t = ok ? psType(st.primary) : null;
   const others = ok ? (st.unlocked||[]).filter(id => id !== st.primary).map(psType).filter(Boolean) : [];
   const name = t ? `${t.name} ${EPI[top.k][0]}` : `${EPI[top.k][0]} sin clase`;
-  const desc = t ? `${t.legend.replace(/\.$/, '')}, y además ${EPI[top.k][1]}${second ? ` (su ${EPI2[top.k]} supera al ${sc[top.k]}% del clan; luego destaca en ${EPI2[second.k]})` : ''}.`
-               : `Su fuerte es la ${EPI2[top.k]} (supera al ${sc[top.k]}% del clan). Con ${P.minMatches||3} partidas en ${esc(P.server||'Amistosos THC')} se le asigna un tipo de jugador y su arquetipo completo.`;
+  const desc = t ? `${t.legend.replace(/\.$/, '')}, y además ${EPI[top.k][1]}${second ? ` (su ${EPI2[top.k]} supera al ${sc[top.k]}% del servidor; luego destaca en ${EPI2[second.k]})` : ''}.`
+               : `Su fuerte es la ${EPI2[top.k]} (supera al ${sc[top.k]}% del servidor). Con ${P.minMatches||3} partidas en ${esc(P.server||'Amistosos THC')} se le asigna un tipo de jugador y su arquetipo completo.`;
   return {name, desc, t, top, others};
 }
 
@@ -935,9 +982,9 @@ function playStyle(p) {
   const row = (l, v, hint, k) => `<div class="pr"><span>${l}</span><b>${v}</b>${k ? `<i class="pbar"><i style="width:${sc[k]??0}%"></i></i>` : '<i></i>'}<small>${hint||''}</small></div>`;
   // skills clave: lo más destacado del jugador
   const sk = [];
-  const SKN = {atk:['Máquina de daño','Reparte más daño por ronda que el {p}% del clan'], acc:['Puntería fina','Mejor precisión que el {p}% del clan'],
-    let:['Rematador','Cierra kills: más que el {p}% del clan por ronda'], sur:['Duro de matar','Muere menos que el {p}% del clan'],
-    agu:['Gana el intercambio','Hace más daño del que recibe que el {p}% del clan'], ver:['Arsenal completo','Mata con todas las armas, más repartido que el {p}% del clan']};
+  const SKN = {atk:['Máquina de daño','Reparte más daño por ronda que el {p}% del servidor'], acc:['Puntería fina','Mejor precisión que el {p}% del servidor'],
+    let:['Rematador','Cierra kills: más que el {p}% del servidor por ronda'], sur:['Duro de matar','Muere menos que el {p}% del servidor'],
+    agu:['Gana el intercambio','Hace más daño del que recibe que el {p}% del servidor'], ver:['Arsenal completo','Mata con todas las armas, más repartido que el {p}% del servidor']};
   RX.forEach(a => { const v = sc[a.k]; if (v != null && v >= 75) sk.push({w: v, ic: '★', t: SKN[a.k][0], d: SKN[a.k][1].replace('{p}', v)}); });
   Object.entries(p.weapons||{}).forEach(([k,w]) => { if (!['rg','lg','rl','sg'].includes(k) || (w.kills||0) < 20) return;
     const accs = P.map(x => x.weapons?.[k]).filter(x => x && x.kills >= 20).map(x => x.acc); if (accs.length < 8) return; const q = pctl(accs, w.acc);
@@ -946,7 +993,7 @@ function playStyle(p) {
     ['PERFECT','Rondas perfectas','ganó rondas sin recibir daño'],['COMBOKILL','Combo killer','kills con combinación de armas'],['HEADSHOT','Headshots','tiros a la cabeza con rail']];
   MS.forEach(([k,t,why]) => { const mine = (med[k]||0) / r; if (!med[k]) return;
     const q = pctl(P.map(x => (x.medals?.[k]||0) / Math.max(1,x.rounds)), mine);
-    if (q != null && q >= 80 && med[k] >= 3) sk.push({w: q - 2, mi: k, t, d: `${nf(med[k])} medallas (${why}) · más que el ${q}% del clan`}); });
+    if (q != null && q >= 80 && med[k] >= 3) sk.push({w: q - 2, mi: k, t, d: `${nf(med[k])} medallas (${why}) · más que el ${q}% del servidor`}); });
   const stp = p.style; if (stp && (stp.matches||0) >= (PS().minMatches||3)) (stp.unlocked||[]).forEach(id => { const t = psType(id); if (!t) return;
     const best = RX.filter(a => sc[a.k] != null).sort((a,b) => sc[b.k] - sc[a.k])[0];
     sk.push({w: 70 + (id === stp.primary ? 20 : 0), ps: id, t: id === stp.primary && best ? `${t.name} ${EPI[best.k][0]}` : t.name, d: id === stp.primary ? 'Tipo principal + su mejor rasgo del hexágono' : 'Tipo desbloqueado en ' + (PS().server || 'Amistosos THC')}); });
@@ -954,7 +1001,7 @@ function playStyle(p) {
   const few = r < 30;
   const skills = few ? [] : sk.slice(0, 4);
   const arq = archetype(p, sc);
-  return `<section class="sec"><h2>Perfil de juego <small>${modo.toUpperCase()} · comparado con ${n} jugadores del clan con 30+ rondas</small></h2>
+  return `<section class="sec"><h2>Perfil de juego <small>${modo.toUpperCase()} · comparado con ${n} jugadores del servidor con 30+ rondas</small></h2>
     <div class="box pstyle${few ? ' few' : ''}">
       ${arq ? `<div class="arq" style="--pc:${arq.t ? arq.t.color : '#9aa0a8'}">
         <div class="arq-ic">${arq.t ? psAvatar(arq.t.id, 44) : psAvatar('nuevo', 44, true)}<span class="arq-plus">+</span><span class="arq-trait" title="${esc(arq.top.n)}">${sc[arq.top.k]}</span></div>
@@ -962,9 +1009,9 @@ function playStyle(p) {
           ${arq.others.length ? `<div class="arq-also">También desbloqueó: ${arq.others.map(o => `<span class="pschip">${psAvatar(o.id, 14)}${esc(o.name)}</span>`).join('')}</div>` : ''}</div>
       </div>` : ''}
       <div class="pst-radar">
-        <div class="ovr"><small>General</small><strong>${ovr ?? '—'}</strong><span>${ovr == null ? '' : ovr >= 80 ? 'Élite del clan' : ovr >= 60 ? 'Sobre el promedio' : ovr >= 40 ? 'En el promedio' : 'En desarrollo'}</span></div>
+        <div class="ovr"><small>General</small><strong>${ovr ?? '—'}</strong><span>${ovr == null ? '' : ovr >= 80 ? 'Élite del servidor' : ovr >= 60 ? 'Sobre el promedio' : ovr >= 40 ? 'En el promedio' : 'En desarrollo'}</span></div>
         ${radarSVG(sc, avg)}
-        <div class="rleg"><span><i class="me"></i>${esc(p.name)}</span><span><i class="av"></i>Promedio del clan</span></div>
+        <div class="rleg"><span><i class="me"></i>${esc(p.name)}</span><span><i class="sv"></i>Promedio del servidor</span></div>
         ${few ? `<p class="note">Solo ${r} rondas en ${modo.toUpperCase()}: el hexágono es referencial hasta llegar a 30.</p>` : ''}
       </div>
       <div class="pst-info">
@@ -984,7 +1031,7 @@ function playStyle(p) {
         </div>
         <div class="pcol skl"><h3><span>✦</span> Skills clave</h3>
           ${skills.length ? `<div class="skills">${skills.map(x => `<div class="skill">${x.ps ? psAvatar(x.ps, 26) : x.wi ? wicon(x.wi, 26) : x.mi ? micon(x.mi, 26) : '<span class="sstar">★</span>'}<div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join('')}</div>`
-            : `<p class="muted" style="font-size:.85rem">Todavía no destaca sobre el 75% del clan en ningún atributo. ${few ? 'Las skills clave aparecen desde 30 rondas.' : 'Su mejor eje: <b>' + esc((RX.slice().sort((a,b) => (sc[b.k]??0) - (sc[a.k]??0))[0]).n) + '</b>.'}</p>`}
+            : `<p class="muted" style="font-size:.85rem">Todavía no destaca sobre el 75% del servidor en ningún atributo. ${few ? 'Las skills clave aparecen desde 30 rondas.' : 'Su mejor eje: <b>' + esc((RX.slice().sort((a,b) => (sc[b.k]??0) - (sc[a.k]??0))[0]).n) + '</b>.'}</p>`}
         </div>
       </div>
     </div></section>`;
@@ -1052,11 +1099,98 @@ function vArmas() {
   return `<section class="sec view"><h2>Armas <small>mejor precisión por arma · mínimo 5 kills con esa arma · la rayita blanca es el promedio del clan</small></h2><div class="grid weapons">${cards}</div></section>`;
 }
 
+// ===== Miembros: rendimiento del clan en conjunto + entrenador =====
+function clanStats() {
+  const M = modo.toUpperCase(), mean = v => v.length ? v.reduce((x,y)=>x+y,0)/v.length : null;
+  const mem = PLAYERS.filter(isMemberP), act = mem.filter(p => p.rounds > 0);
+  if (!act.length) return `<section class="sec"><h2>Rendimiento del clan <small>${M}</small></h2><div class="box empty">Los miembros todavía no tienen partidas de ${M} en nuestros servidores.</div></section>`;
+  const names = new Set(mem.map(p => p.name));
+  // partidas del clan: miembros todos en el mismo equipo (si están en ambos lados es interna)
+  const cm = MATCHES.map(m => { const r = m.red.filter(j => names.has(j.name)), b = m.blue.filter(j => names.has(j.name));
+      if (!r.length && !b.length) return null;
+      if (m.mode === 'ra3') { const js = [...r, ...b]; return {m, n: js.length, won: js.some(j => j.won), interna: false}; }
+      if (r.length && b.length) return {m, n: r.length + b.length, interna: true};
+      const js = r.length ? r : b; return {m, n: js.length, won: js.some(j => j.won), interna: false}; }).filter(Boolean);
+  const ext = cm.filter(x => !x.interna), W_ = ext.filter(x => x.won).length, L_ = ext.length - W_, wr = ext.length ? W_ / ext.length : null;
+  const sum = k => act.reduce((a,p) => a + (p[k]||0), 0);
+  const rounds = sum('rounds'), dmg = sum('dmg'), kills = sum('kills'), deaths = sum('deaths'), taken = sum('dmgTaken');
+  const acc = mean(act.map(p => p.acc).filter(v => v != null));
+  // hexágono del clan: promedio de los miembros con 30+ rondas vs promedio del servidor
+  const peers = PLAYERS.filter(x => x.rounds >= 30), cl = peers.filter(isMemberP);
+  const csc = {}, savg = {};
+  RX.forEach(a => { const vals = peers.map(a.f).filter(v => v != null), cv = cl.map(a.f).filter(v => v != null);
+    csc[a.k] = cv.length ? pctl(vals, mean(cv)) : null; savg[a.k] = pctl(vals, mean(vals)); });
+  const ovr = Math.round(mean(RX.map(a => csc[a.k]).filter(v => v != null)) || 0);
+  // ganadas/perdidas por miembro
+  const wl = act.filter(p => p.wins + p.losses > 0).sort((a,b) => (b.wins/(b.wins+b.losses)) - (a.wins/(a.wins+a.losses)) || b.wins - a.wins);
+  const wlBars = wl.map(p => { const g = p.wins + p.losses, w = Math.round(100*p.wins/g);
+    return `<div class="wlr"><a href="#p-${p.id}" class="wln">${psTag(p.name)}${esc(p.name.replace(/\^[0-9]/g, ''))}</a><div class="wlb"><i class="w" style="width:${w}%">${p.wins||''}</i><i class="l" style="width:${100-w}%">${p.losses||''}</i></div><b class="${w>=50?'good':'bad'}">${w}%</b></div>`; }).join('');
+  // tendencia: últimos 14 días con partidas
+  const byDay = {}; ext.forEach(x => { const d = new Date(x.m.date).toLocaleDateString('en-CA',{timeZone:'America/Santiago'}); (byDay[d] ||= {w:0,l:0})[x.won?'w':'l']++; });
+  const days = Object.keys(byDay).sort().slice(-14), mx = Math.max(1, ...days.map(d => byDay[d].w + byDay[d].l));
+  const trend = days.map(d => { const t = byDay[d], lbl = new Date(d + 'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short'});
+    return `<div class="tcol" title="${lbl}: ${t.w} ganadas, ${t.l} perdidas"><div class="tbar"><i class="l" style="height:${100*t.l/mx}%"></i><i class="w" style="height:${100*t.w/mx}%"></i></div><small>${lbl}</small></div>`; }).join('');
+  const last = ext.slice(0, 20).map(x => `<a class="wlsq ${x.won?'W':'L'}" href="#m-${x.m.id}" title="${esc(x.m.map)} · ${x.won?'ganada':'perdida'}">${x.won?'G':'P'}</a>`).join('');
+  // armas: precisión del clan vs servidor
+  const ws = W(), wkeys = ['rg','lg','rl','sg','gl','pg'].filter(k => ws[k]);
+  const wacc = (L, k) => { const v = L.map(p => p.weapons?.[k]).filter(w => w && w.kills >= 5).map(w => w.acc); return v.length ? mean(v) : null; };
+  const wrows = wkeys.map(k => ({k, c: wacc(act, k), s: wacc(PLAYERS.filter(p => p.rounds >= 10), k), kills: act.reduce((a,p) => a + (p.weapons?.[k]?.kills||0), 0)})).filter(x => x.c != null && x.s != null);
+  const wmax = Math.max(1, ...wrows.map(x => Math.max(x.c, x.s)));
+  const wchart = wrows.map(x => `<div class="cwr"><span>${wicon(x.k,18)}${esc(ws[x.k])}</span><div class="cwb"><i class="c" style="width:${100*x.c/wmax}%"></i><i class="s" style="left:${100*x.s/wmax}%"></i></div><b class="${x.c>=x.s?'good':'bad'}">${pct(x.c)}</b><small>serv. ${pct(x.s)}</small></div>`).join('');
+  // ===== entrenador =====
+  const tips = [];
+  const TIP = {atk:['Ataque','Falta presión: entren a pelear antes y busquen daño en cada ronda, no esperen al final. Jueguen en pareja para cruzar fuego.'],
+    acc:['Precisión','La puntería está bajo el servidor: 10 minutos de calentamiento con rail y LG contra el bot antes de jugar (Bot Training) y bajar la sensibilidad si sobrecorrigen.'],
+    let:['Letalidad','Se deja vivo al rival: rematen al que está bajo de vida en vez de cambiar de objetivo, y comuniquen "low" por voz.'],
+    sur:['Supervivencia','Mueren más que el promedio: menos peleas a campo abierto, retrocedan para recuperar vida y no entren solos.'],
+    agu:['Aguante','Reciben más daño del que hacen: cuiden armadura y mega, peleen desde coberturas y cambien de posición después de cada intercambio.'],
+    ver:['Versatilidad','Dependen de una sola arma: practiquen la segunda arma de cada uno (rocket o shotgun a corta distancia, LG o rail a media).']};
+  const mentor = k => { const a = RX.find(x => x.k === k); const best = cl.filter(p => a.f(p) != null).sort((x,y) => a.f(y) - a.f(x))[0]; return best ? best.name.replace(/\^[0-9]/g, '') : null; };
+  RX.forEach(a => { const v = csc[a.k]; if (v == null) return;
+    if (v < 45) { const mt = mentor(a.k); tips.push({t:'mejorar', w: 50 - v, h: `${TIP[a.k][0]} · ${v}/99`, d: TIP[a.k][1] + (mt ? ` Referente en el clan: <b>${esc(mt)}</b>.` : '')}); }
+    else if (v >= 58) tips.push({t:'fuerte', w: v - 50, h: `${TIP[a.k][0]} · ${v}/99`, d: `Fortaleza del clan: está sobre el promedio del servidor. Úsenla para armar la estrategia del equipo.`}); });
+  const wWorst = wrows.filter(x => x.kills >= 10).sort((a,b) => (a.c - a.s) - (b.c - b.s))[0];
+  if (wWorst && wWorst.c < wWorst.s) tips.push({t:'mejorar', w: 20 + (wWorst.s - wWorst.c), h: `${ws[wWorst.k]} · ${pct(wWorst.c)} vs ${pct(wWorst.s)}`, d: `Es el arma donde el clan más pierde contra el servidor. Pongan una sesión corta solo con ${ws[wWorst.k]} (instagib o duel entre ustedes).`});
+  const wBest = wrows.filter(x => x.kills >= 10).sort((a,b) => (b.c - b.s) - (a.c - a.s))[0];
+  if (wBest && wBest.c > wBest.s) tips.push({t:'fuerte', w: 10 + (wBest.c - wBest.s), h: `${ws[wBest.k]} · ${pct(wBest.c)} vs ${pct(wBest.s)}`, d: `El arma más fuerte del clan: busquen las posiciones y mapas donde rinde.`});
+  if (ext.length >= 6) { const r7 = ext.slice(0, Math.min(10, Math.floor(ext.length/2))), o7 = ext.slice(r7.length, r7.length*2);
+    const a = r7.filter(x => x.won).length / r7.length, b = o7.length ? o7.filter(x => x.won).length / o7.length : a;
+    if (a - b >= .15) tips.push({t:'fuerte', w: 30, h: `Racha en alza · ${Math.round(a*100)}% en las últimas ${r7.length}`, d: `Ganan más que antes (${Math.round(b*100)}%). Mantengan las mismas duplas y mapas.`});
+    else if (b - a >= .15) tips.push({t:'mejorar', w: 30, h: `Bajón reciente · ${Math.round(a*100)}% en las últimas ${r7.length}`, d: `Antes ganaban el ${Math.round(b*100)}%. Revisen las últimas partidas perdidas: ¿mismo mapa, mismos rivales, equipos desparejos?`}); }
+  const pocos = mem.filter(p => p.rounds < 30).map(p => p.name);
+  if (pocos.length) tips.push({t:'info', w: 5, h: `${pocos.length} ${pocos.length>1?'miembros':'miembro'} con pocas rondas en ${M}`, d: `${pocos.map(esc).join(', ')}: con 30 rondas entran al hexágono del clan y sus datos cuentan para el entrenador.`});
+  const bestMap = (() => { const mp = {}; ext.forEach(x => { const t = mp[x.m.map] ||= {w:0,n:0}; t.n++; if (x.won) t.w++; });
+    const L = Object.entries(mp).filter(([,t]) => t.n >= 3).map(([k,t]) => ({k, r: t.w/t.n, n: t.n})).sort((a,b) => b.r - a.r); return L.length >= 2 ? [L[0], L[L.length-1]] : null; })();
+  if (bestMap) tips.push({t:'info', w: 8, h: `Mapas · mejor ${esc(bestMap[0].k)} (${Math.round(bestMap[0].r*100)}%) · peor ${esc(bestMap[1].k)} (${Math.round(bestMap[1].r*100)}%)`, d: `Con 3 o más partidas en cada uno. Practiquen rutas y control de ítems en ${esc(bestMap[1].k)}.`});
+  const order = {mejorar:0, fuerte:1, info:2};
+  tips.sort((a,b) => order[a.t] - order[b.t] || b.w - a.w);
+  const tipH = tips.slice(0, 7).map(x => `<div class="tip ${x.t}"><span class="ti">${x.t==='mejorar'?'▲':x.t==='fuerte'?'★':'i'}</span><div><b>${x.h}</b><p>${x.d}</p></div></div>`).join('');
+  return `<section class="sec"><h2>Rendimiento del clan <small>${M} · miembros en nuestros servidores, sin bots</small></h2>
+    <div class="grid cards">
+      <div class="box stat hl"><small>Ganadas – perdidas del clan</small><strong><span class="good">${W_}</span> – <span class="bad">${L_}</span></strong><div class="muted" style="font-size:.75rem">${wr==null?'sin partidas':Math.round(wr*100)+'% de victorias'} · ${cm.filter(x=>x.interna).length} internas</div></div>
+      <div class="box stat"><small>Daño por ronda (clan)</small><strong>${nf(rounds ? dmg/rounds : null)}</strong><div class="muted" style="font-size:.75rem">${nf(rounds)} rondas jugadas</div></div>
+      <div class="box stat"><small>K/D del clan</small><strong>${(kills/Math.max(1,deaths)).toFixed(2)}</strong><div class="muted" style="font-size:.75rem">${nf(kills)} kills · ${nf(deaths)} muertes</div></div>
+      <div class="box stat"><small>Precisión promedio</small><strong>${pct(acc)}</strong><div class="muted" style="font-size:.75rem">daño neto <span class="${dmg>=taken?'good':'bad'}">${dmg>=taken?'+':''}${nf(dmg-taken)}</span></div></div>
+    </div>
+    <div class="clan-grid">
+      <div class="box cbox"><h3>Hexágono del clan <small>${cl.length} miembros con 30+ rondas</small></h3>
+        ${cl.length ? `<div class="pst-radar"><div class="ovr"><small>Clan</small><strong>${ovr}</strong><span>vs servidor</span></div>${radarSVG(csc, savg)}
+        <div class="rleg"><span><i class="me"></i>Clan Δ9</span><span><i class="sv"></i>Promedio del servidor</span></div></div>` : '<p class="muted">Ningún miembro llega a 30 rondas en este modo.</p>'}</div>
+      <div class="box cbox trainer"><h3>Entrenador <small>qué mejorar y qué aprovechar</small></h3>${tipH || '<p class="muted">Faltan partidas para dar recomendaciones.</p>'}</div>
+      <div class="box cbox"><h3>Ganadas y perdidas por miembro <small>${M}</small></h3><div class="wl">${wlBars || '<p class="muted">Sin partidas por equipos.</p>'}</div></div>
+      <div class="box cbox"><h3>Resultados del clan por día <small>últimos ${days.length} días con partidas</small></h3>
+        <div class="trend">${trend || '<p class="muted">Sin partidas.</p>'}</div>
+        <div class="tleg"><span><i class="w"></i>Ganadas</span><span><i class="l"></i>Perdidas</span></div>
+        <div class="lastwl"><small>Últimas ${Math.min(20, ext.length)} partidas (más reciente a la izquierda)</small><div>${last}</div></div></div>
+      <div class="box cbox full"><h3>Precisión por arma: clan vs servidor <small>miembros con 5+ kills en el arma · la marca blanca es el promedio del servidor</small></h3><div class="cw">${wchart || '<p class="muted">Sin datos.</p>'}</div></div>
+    </div></section>`;
+}
+
 function vMiembros() {
   const M = modo.toUpperCase();
   const L = D.members.map(m => ({m, p: byName[m.name]}))
     .sort((a,b) => (b.p?.elo ?? -1) - (a.p?.elo ?? -1));          // ordenados por ELO del modo elegido
-  return `<section class="sec view"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
+  return `<div class="view">${clanStats()}<section class="sec"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
     <div class="grid members">${L.map(({m, p}) => {
       return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem"><span class="r">${esc(m.role)}</span><span class="nm">${psTag(m.name)}${esc(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>
         <dl><dt>ELO QuakeClub ${M}</dt><dd>${nf(p?.elo)}</dd>
@@ -1065,7 +1199,7 @@ function vMiembros() {
         <dt>Daño por ronda ${M}</dt><dd>${nf(p ? (p.rounds > 0 ? p.dmgPerRound : null) : null)}</dd>
         ${modo === 'ca' ? `<dt>Nivel ganado al bot</dt><dd>${m.bot?.nivelMax ?? '—'}</dd>` : ''}
         <dt>En el clan desde</dt><dd>${m.joined ? new Date(m.joined).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'}) : '—'}</dd>
-        </dl></${p?'a':'div'}>`; }).join('')}</div></section>`;
+        </dl></${p?'a':'div'}>`; }).join('')}</div></section></div>`;
 }
 
 function render() {
@@ -1076,6 +1210,7 @@ function render() {
   else html = ({ranking:vRanking, partidas:vPartidas, armas:vArmas, miembros:vMiembros}[h] || vInicio)();
   if (!['ranking','partidas','armas','miembros'].includes(nav)) nav = 'inicio';
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === nav));
+  const cover = document.querySelector('.cover'); if (cover) cover.style.display = nav === 'inicio' ? '' : 'none';   // título y cifras generales: solo en Resumen
   app.innerHTML = html;
   bind();
 }
@@ -1105,6 +1240,7 @@ fetch('stats.json').then(r => r.json()).then(d => {
 })();
 </script>
 <script src="livebar.js?v=2"></script>
+<script src="menu.js?v=1"></script>
 <script src="discord.js?v=4"></script>
 </body>
 </html>
