@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-04
 
+**Hexágono: cuadro General con la suma de atributos**
+- El número grande ahora es la **suma de los 6 atributos** (máximo 594), en el perfil y en el hexágono del clan. Debajo, en chico y discreto, dice cuánto queda sobre o bajo la suma del promedio del servidor (por ejemplo, ▼ 35% bajo el promedio).
+
 **Estadísticas: título y cifras generales solo en Resumen**
 - La portada de `stats.html` ("Estadísticas Delta 9" con partidas, jugadores, rondas y récord de daño) se muestra solo en Resumen; en Ranking, Partidas, Armas, Miembros y los perfiles el contenido sube directo.
 

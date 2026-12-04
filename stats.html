@@ -500,6 +500,10 @@ footer img{height:26px;width:auto;opacity:.8}
 .cwr>b{font:700 .82rem var(--mono);text-align:right}.cwr>small{font-size:.68rem;color:var(--dim)}
 @media(max-width:900px){.clan-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.wlr{grid-template-columns:minmax(0,6.5rem) 1fr 2.6rem}.cwr{grid-template-columns:minmax(0,6rem) 1fr 3rem}.cwr>small{display:none}.cbox{padding:.8rem}.trend{height:120px}}
+
+.ovr strong em{font-style:normal;font-size:.75rem;color:var(--dim);margin-left:.15rem;text-shadow:none}
+.ovr .ovd{font-size:.6rem;letter-spacing:.02em;opacity:.7;margin-top:.15rem}
+.ovr .ovd.up{color:#7fcf93}.ovr .ovd.dn{color:#d98c80}
 </style>
 </head>
 <body>
@@ -965,6 +969,15 @@ function archetype(p, sc) {
   return {name, desc, t, top, others};
 }
 
+// Cuadro "General": suma de los 6 atributos (máx. 594) y, en chico, cuánto sobre o bajo el promedio del servidor
+function ovrBox(label, sc, avg) {
+  const ks = RX.map(a => a.k).filter(k => sc[k] != null);
+  if (!ks.length) return '';
+  const tot = ks.reduce((a,k) => a + sc[k], 0), ref = ks.reduce((a,k) => a + (avg[k] ?? 50), 0), max = ks.length * 99;
+  const d = ref ? Math.round(100 * (tot - ref) / ref) : 0;
+  return `<div class="ovr"><small>${label}</small><strong>${tot}<em>/${max}</em></strong><span class="ovd ${d >= 0 ? 'up' : 'dn'}" title="Suma de sus atributos comparada con la del promedio del servidor (${ref})">${d >= 0 ? '▲' : '▼'} ${Math.abs(d)}% ${d >= 0 ? 'sobre' : 'bajo'} el promedio</span></div>`;
+}
+
 function playStyle(p) {
   const P = PLAYERS.filter(x => x.rounds >= 30);
   if (!p.rounds) return '';
@@ -972,7 +985,6 @@ function playStyle(p) {
     <div class="box pstyle-empty"><span class="sstar">⬡</span><div><b>Hexágono de atributos en camino</b><span>Lleva ${p.rounds} ${p.rounds === 1 ? 'ronda' : 'rondas'} en ${modo.toUpperCase()}. Con 10 rondas aparece su perfil de juego (ataque, defensa y skills clave).</span></div></div></section>`;
   const {sc, avg, n} = radarScores(p), ws = W();
   const vals = RX.map(a => sc[a.k]).filter(v => v != null);
-  const ovr = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0) / vals.length) : null;
   const wk = Object.entries(p.weapons||{}).filter(([,w]) => w.kills > 0).sort((a,b) => b[1].kills - a[1].kills);
   const main = wk[0], r = p.rounds, med = p.medals || {};
   const per10 = keys => keys.reduce((a,k) => a + (med[k]||0), 0) / r * 10;
@@ -1009,7 +1021,7 @@ function playStyle(p) {
           ${arq.others.length ? `<div class="arq-also">También desbloqueó: ${arq.others.map(o => `<span class="pschip">${psAvatar(o.id, 14)}${esc(o.name)}</span>`).join('')}</div>` : ''}</div>
       </div>` : ''}
       <div class="pst-radar">
-        <div class="ovr"><small>General</small><strong>${ovr ?? '—'}</strong><span>${ovr == null ? '' : ovr >= 80 ? 'Élite del servidor' : ovr >= 60 ? 'Sobre el promedio' : ovr >= 40 ? 'En el promedio' : 'En desarrollo'}</span></div>
+        ${ovrBox('General', sc, avg)}
         ${radarSVG(sc, avg)}
         <div class="rleg"><span><i class="me"></i>${esc(p.name)}</span><span><i class="sv"></i>Promedio del servidor</span></div>
         ${few ? `<p class="note">Solo ${r} rondas en ${modo.toUpperCase()}: el hexágono es referencial hasta llegar a 30.</p>` : ''}
@@ -1120,7 +1132,6 @@ function clanStats() {
   const csc = {}, savg = {};
   RX.forEach(a => { const vals = peers.map(a.f).filter(v => v != null), cv = cl.map(a.f).filter(v => v != null);
     csc[a.k] = cv.length ? pctl(vals, mean(cv)) : null; savg[a.k] = pctl(vals, mean(vals)); });
-  const ovr = Math.round(mean(RX.map(a => csc[a.k]).filter(v => v != null)) || 0);
   // ganadas/perdidas por miembro
   const wl = act.filter(p => p.wins + p.losses > 0).sort((a,b) => (b.wins/(b.wins+b.losses)) - (a.wins/(a.wins+a.losses)) || b.wins - a.wins);
   const wlBars = wl.map(p => { const g = p.wins + p.losses, w = Math.round(100*p.wins/g);
@@ -1174,7 +1185,7 @@ function clanStats() {
     </div>
     <div class="clan-grid">
       <div class="box cbox"><h3>Hexágono del clan <small>${cl.length} miembros con 30+ rondas</small></h3>
-        ${cl.length ? `<div class="pst-radar"><div class="ovr"><small>Clan</small><strong>${ovr}</strong><span>vs servidor</span></div>${radarSVG(csc, savg)}
+        ${cl.length ? `<div class="pst-radar">${ovrBox('Clan', csc, savg)}${radarSVG(csc, savg)}
         <div class="rleg"><span><i class="me"></i>Clan Δ9</span><span><i class="sv"></i>Promedio del servidor</span></div></div>` : '<p class="muted">Ningún miembro llega a 30 rondas en este modo.</p>'}</div>
       <div class="box cbox trainer"><h3>Entrenador <small>qué mejorar y qué aprovechar</small></h3>${tipH || '<p class="muted">Faltan partidas para dar recomendaciones.</p>'}</div>
       <div class="box cbox"><h3>Ganadas y perdidas por miembro <small>${M}</small></h3><div class="wl">${wlBars || '<p class="muted">Sin partidas por equipos.</p>'}</div></div>
