@@ -4,6 +4,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-04
 
+**Nivel de skill junto a los nombres**
+- Un hexágono con el **total de skill** (suma de los 6 atributos del hexágono, máximo 594) aparece al lado del nombre de cada jugador en Ranking, Líderes, Partidas, Armas, Miembros y el perfil. En las listas va a la izquierda del nombre y el ícono del tipo de jugador a la derecha. En el perfil va en grande junto al título (no en el recuadro del arquetipo).
+- El color cambia según el rango: **Novato** 0–99 (bronce), **Soldado** 100–199 (plata), **Veterano** 200–299 (oro), **Élite** 300–399 (celeste), **Maestro** 400–499 (morado), **Leyenda** 500+ (rojo fuego). El cuadro General del hexágono usa el mismo color y nombre. La leyenda está en Ranking.
+- Solo aparece con 10 o más rondas en el modo.
+
+**Pestañas de Discord y Reclutamiento al borde derecho**
+- `discord.js`: las pestañas pasan del borde izquierdo al derecho en todas las páginas, con el texto en vertical leyéndose de arriba hacia abajo. Al pasar el mouse se estiran hacia la izquierda.
+
 **Miembros: las tarjetas van primero y con energía eléctrica**
 - La lista de miembros va arriba y el Rendimiento del clan debajo.
 - Cada tarjeta tiene un borde de energía que gira (verde y celeste), un brillo interior, líneas de escaneo, un destello que la recorre y un rayo que chispea en la esquina, cada una a su ritmo. Al pasar el mouse se eleva y el rayo queda encendido. El Fundador va en naranja y dorado.

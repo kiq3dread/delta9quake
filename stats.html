@@ -529,6 +529,22 @@ footer img{height:26px;width:auto;opacity:.8}
 @keyframes mem-zap-h{0%{opacity:1}50%{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.mem,.mem::after,.mem .zap{animation:none}}
 @media(max-width:560px){.mem{padding:.8rem .9rem}.mem .nm{font-size:1rem}.mem dl{font-size:.74rem}}
+
+/* Nivel de skill: hexagono con el total y color por rango */
+.skb{display:inline-grid;place-items:center;vertical-align:middle;margin-left:.35rem;min-width:2.15em;height:1.35em;padding:0 .4em;
+  clip-path:polygon(18% 0,82% 0,100% 50%,82% 100%,18% 100%,0 50%);background:linear-gradient(180deg,var(--c),var(--c2));
+  font:700 .62rem/1 var(--mono);color:#0b0c0f;letter-spacing:.02em;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--c) 55%,transparent))}
+.skb b{font-weight:700}
+.skb.big{display:inline-flex;flex-direction:column;justify-content:center;gap:.1rem;min-width:3.6em;height:3.1em;padding:0 .9em;font-size:1rem;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.skb.big b{font-size:1.15rem;line-height:1}.skb.big small{font:700 .5rem var(--display);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1 .skb.big{font-size:.8rem;margin-left:.6rem}
+.arq-ic .skb.big{margin:0 .45rem 0 0;font-size:.95rem}
+.sklegend .skb{margin:0 .3rem 0 0}
+.sklegend small{font-size:.66rem}
+.skb.l{margin:0 .4rem 0 0}
+.psr{display:inline-flex;margin-left:.35rem;vertical-align:middle}
+.psr>*{margin:0!important}
 </style>
 </head>
 <body>
@@ -691,7 +707,35 @@ function setMode(m) {
 let D, byName = {}, byId = {}, sortKey = 'elo', sortDir = -1, query = '', onlyD9 = true;
 
 const W = () => D.weaponNames || {};
-const plink = name => byName[name] ? `${psTag(name)}<a href="#p-${byName[name].id}" class="pname">${esc(name)}</a>` : `${psTag(name)}<span class="pname">${esc(name)}</span>`;
+// ===== Nivel de skill: suma de los 6 atributos del hexágono (máx. 594), con color por rango =====
+const SK_TIERS = [
+  {min:0,   n:'Novato',   c:'#b8743c', c2:'#7a4a22'},
+  {min:100, n:'Soldado',  c:'#d5dbe3', c2:'#8b939e'},
+  {min:200, n:'Veterano', c:'#ffcc33', c2:'#b8860b'},
+  {min:300, n:'Élite',    c:'#5fe3f0', c2:'#1f8fa0'},
+  {min:400, n:'Maestro',  c:'#c08bff', c2:'#6c3fc4'},
+  {min:500, n:'Leyenda',  c:'#ff5a3d', c2:'#a3170b'}];
+const skTier = v => SK_TIERS.reduce((t, x) => v >= x.min ? x : t, SK_TIERS[0]);
+let SKC = {m: null, v: {}};
+function skillOf(p) {            // null si tiene menos de 10 rondas en el modo
+  if (!p) return null;
+  if (SKC.m !== modo || SKC.n !== PLAYERS.length) {
+    const peers = PLAYERS.filter(x => x.rounds >= 30), v = {};
+    const arrs = RX.map(a => peers.map(a.f).filter(x => x != null));
+    PLAYERS.forEach(q => { if (q.rounds < 10) return; let t = 0, k = 0;
+      RX.forEach((a, i) => { const s = pctl(arrs[i], a.f(q)); if (s != null) { t += s; k++; } });
+      if (k) v[q.name] = t; });
+    SKC = {m: modo, n: PLAYERS.length, v};
+  }
+  return SKC.v[p.name] ?? null;
+}
+const skBadge = (p, big) => { const v = skillOf(p); if (v == null) return '';
+  const t = skTier(v); return `<span class="skb${big ? ' big' : ''}" style="--c:${t.c};--c2:${t.c2}" title="${t.n} · ${v} de skill (suma de los 6 atributos, máx. 594)"><b>${v}</b>${big ? `<small>${t.n}</small>` : ''}</span>`; };
+const skL = p => skBadge(p).replace('class="skb"','class="skb l"');
+const psR = name => { const t = psTag(name); return t ? `<span class="psr">${t}</span>` : ''; };
+const skLegend = () => `<div class="pslegend sklegend"><span style="color:var(--fg)">Nivel de skill (suma del hexágono):</span>${SK_TIERS.map((t,i) => `<span><span class="skb" style="--c:${t.c};--c2:${t.c2}"><b>${t.min}</b></span>${t.n}${i < SK_TIERS.length-1 ? `&nbsp;<small class="muted">${t.min}–${SK_TIERS[i+1].min-1}</small>` : '&nbsp;<small class="muted">500+</small>'}</span>`).join('')}</div>`;
+
+const plink = name => byName[name] ? `${skL(byName[name])}<a href="#p-${byName[name].id}" class="pname">${esc(name)}</a>${psR(name)}` : `<span class="pname">${esc(name)}</span>${psR(name)}`;
 const form = l => `<span class="form">${(l||[]).map(r => `<i class="${r}">${r==='W'?'G':'P'}</i>`).join('')}</span>`;
 const played = p => p.wins + p.losses > 0 || p.kills > 0;
 const dpr = p => p.rounds > 0 ? p.dmgPerRound : null;
@@ -715,7 +759,7 @@ function kpis() {
 
 function leaderCard(title, list, val, unit) {
   const p = list[0]; if (!p) return '';
-  return `<a class="box leader" href="#p-${p.id}"><small>${title}</small><span class="who">${psTag(p.name)}${esc(p.name)}</span><span class="val">${val(p)}<span>${unit}</span></span></a>`;
+  return `<a class="box leader" href="#p-${p.id}"><small>${title}</small><span class="who">${skL(p)}${esc(p.name)}${psR(p.name)}</span><span class="val">${val(p)}<span>${unit}</span></span></a>`;
 }
 
 function matchRow(m) {
@@ -758,7 +802,7 @@ function vInicio() {
     </div></section>
   <section class="sec"><h2>Mejores por arma <small>las 5 armas con la precisión más alta · mínimo 10 kills con esa arma</small></h2>
     <div class="grid leaders top5">${Object.keys(W()).map(k => [k, topWeapon(k)]).filter(x => x[1]).sort((a,b) => b[1].weapons[b[0]].acc - a[1].weapons[a[0]].acc).slice(0,5).map(([k,p]) => {
-      return `<a class="box leader wlead" href="#p-${p.id}" style="--wc:${WCOL[k]}">${wicon(k,34)}<small>${esc(W()[k])}</small><span class="who">${psTag(p.name)}${esc(p.name)}</span><span class="val">${pct(p.weapons[k].acc)}<span>${p.weapons[k].kills} kills</span></span></a>`; }).join('')}</div></section>
+      return `<a class="box leader wlead" href="#p-${p.id}" style="--wc:${WCOL[k]}">${wicon(k,34)}<small>${esc(W()[k])}</small><span class="who">${skL(p)}${esc(p.name)}${psR(p.name)}</span><span class="val">${pct(p.weapons[k].acc)}<span>${p.weapons[k].kills} kills</span></span></a>`; }).join('')}</div></section>
   ${modo === 'ca' ? botPromo() : ''}
   <section class="sec"><h2>Últimas partidas <small><a href="#partidas" class="muted">ver todas →</a></small></h2>
     <div class="matches">${MATCHES.slice(0,5).map(m => m.mode==='ra3' ? ra3Card(m) : matchRow(m)).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()}.</div>`}</div></section>
@@ -808,7 +852,7 @@ function vRanking() {
     const g = p.wins + p.losses;
     return `<tr class="click" data-id="${p.id}">
       <td class="pos">${i+1}</td>
-      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${psTag(p.name)}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
+      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${skL(p)}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
       <td class="n"><b>${nf(p.elo)}</b></td>
       <td class="n muted">${nf(p.ratings?.quakeclub?.games)}</td>
       <td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
@@ -832,6 +876,7 @@ function vRanking() {
     <p class="note" style="margin:-.4rem 0 .7rem">Récords en un solo match · toca uno para ver la partida</p>
     ${records}
     ${psLegend()}
+    ${skLegend()}
     <div class="tools">
       <label class="search"><span class="dim">⌕</span><input id="q" type="search" placeholder="Buscar jugador" value="${esc(query)}" autocomplete="off"></label>
       <button class="chip ${onlyD9?'on':''}" id="f1">Jugaron en Delta 9</button>
@@ -1000,7 +1045,8 @@ function ovrBox(label, sc, avg) {
   if (!ks.length) return '';
   const tot = ks.reduce((a,k) => a + sc[k], 0), ref = ks.reduce((a,k) => a + (avg[k] ?? 50), 0), max = ks.length * 99;
   const d = ref ? Math.round(100 * (tot - ref) / ref) : 0;
-  return `<div class="ovr"><small>${label}</small><strong>${tot}<em>/${max}</em></strong><span class="ovd ${d >= 0 ? 'up' : 'dn'}" title="Suma de sus atributos comparada con la del promedio del servidor (${ref})">${d >= 0 ? '▲' : '▼'} ${Math.abs(d)}% ${d >= 0 ? 'sobre' : 'bajo'} el promedio</span></div>`;
+  const tr = skTier(tot);
+  return `<div class="ovr" style="--tc:${tr.c}"><small>${label} · <span style="color:${tr.c}">${tr.n}</span></small><strong style="color:${tr.c};text-shadow:0 0 14px color-mix(in srgb,${tr.c} 50%,transparent)">${tot}<em>/${max}</em></strong><span class="ovd ${d >= 0 ? 'up' : 'dn'}" title="Suma de sus atributos comparada con la del promedio del servidor (${ref})">${d >= 0 ? '▲' : '▼'} ${Math.abs(d)}% ${d >= 0 ? 'sobre' : 'bajo'} el promedio</span></div>`;
 }
 
 function playStyle(p) {
@@ -1041,7 +1087,7 @@ function playStyle(p) {
   return `<section class="sec"><h2>Perfil de juego <small>${modo.toUpperCase()} · comparado con ${n} jugadores del servidor con 30+ rondas</small></h2>
     <div class="box pstyle${few ? ' few' : ''}">
       ${arq ? `<div class="arq" style="--pc:${arq.t ? arq.t.color : '#9aa0a8'}">
-        <div class="arq-ic">${arq.t ? psAvatar(arq.t.id, 44) : psAvatar('nuevo', 44, true)}<span class="arq-plus">+</span><span class="arq-trait" title="${esc(arq.top.n)}">${sc[arq.top.k]}</span></div>
+        <div class="arq-ic">${arq.t ? psAvatar(arq.t.id, 44) : psAvatar('nuevo', 44, true)}</div>
         <div class="arq-tx"><span class="eyebrow">Arquetipo · tipo de jugador + rasgo del hexágono</span><b>${esc(arq.name)}</b><span>${arq.desc}</span>
           ${arq.others.length ? `<div class="arq-also">También desbloqueó: ${arq.others.map(o => `<span class="pschip">${psAvatar(o.id, 14)}${esc(o.name)}</span>`).join('')}</div>` : ''}</div>
       </div>` : ''}
@@ -1086,7 +1132,7 @@ function vPlayer(id) {
     <a class="back" href="#ranking">← Ranking</a>
     <div class="head"><div>
         <div class="eyebrow">${p.country?esc(p.country.toUpperCase())+' · ':''}${p.favMode?'Modo favorito '+esc(p.favMode.toUpperCase())+' · ':''}Última vez ${fecha(p.lastPlayed)}</div>
-        <h1>${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}</h1></div>
+        <h1>${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}${skBadge(p, true)}</h1></div>
       <div>${form(p.last5)}</div></div>
     <p class="origin"><b>ELO QC</b> y <b>partidas en QuakeClub</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás (ganadas, daño, precisión, armas, medallas y partidas) es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
     <div class="grid cards sec">
@@ -1228,7 +1274,7 @@ function vMiembros() {
     .sort((a,b) => (b.p?.elo ?? -1) - (a.p?.elo ?? -1));          // ordenados por ELO del modo elegido
   return `<div class="view"><section class="sec"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
     <div class="grid members">${L.map(({m, p}, i) => {
-      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}</span><span class="nm">${psTag(m.name)}${esc(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>
+      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}</span><span class="nm">${skL(p)}${esc(m.name)}${psR(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>
         <dl><dt>ELO QuakeClub ${M}</dt><dd>${nf(p?.elo)}</dd>
         <dt>Partidas ${M} en QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd>
         ${modo !== 'ra3' ? `<dt>Ganadas – perdidas ${M}</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd>` : `<dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd>`}
@@ -1277,6 +1323,6 @@ fetch('stats.json').then(r => r.json()).then(d => {
 </script>
 <script src="livebar.js?v=2"></script>
 <script src="menu.js?v=1"></script>
-<script src="discord.js?v=4"></script>
+<script src="discord.js?v=5"></script>
 </body>
 </html>

@@ -83,6 +83,7 @@ Se calcula **en el navegador** (`stats.html`, función `playStyle`), con los dat
 - **Comparación:** jugadores del mismo modo con **30 o más rondas** ("servidor"). Cada atributo es el percentil (1–99) del jugador entre ellos. Se dibuja una línea fantasma con el promedio del servidor. En Miembros, el hexágono del clan usa el promedio de los miembros (de `members` o con Δ9 en el tag) con 30+ rondas.
 - **Atributos (`RX`):** Ataque = `dmg/rounds` · Precisión = `acc` · Letalidad = `kills/rounds` · Supervivencia = `-deaths/rounds` · Aguante = `dmg/dmgTaken` · Versatilidad = entropía de las kills por arma (mínimo 5 kills).
 - **Cuadro General (`ovrBox`):** suma de los 6 percentiles (máx. 594) y diferencia porcentual contra la suma del promedio del servidor.
+- **Nivel de skill (`skillOf`, `SK_TIERS`):** la misma suma de percentiles, calculada para cada jugador con 10+ rondas y guardada en caché por modo. Rangos cada 100: Novato, Soldado, Veterano, Élite, Maestro, Leyenda.
 - **Umbrales:** menos de 10 rondas → solo aviso; 10–29 → referencial, sin skills; 30+ → completo.
 - **Skills clave:** atributo ≥ 75; arma certera (rg, lg, rl o sg con 20+ kills y percentil ≥ 75 entre 8+ usuarios); medalla con percentil ≥ 80 por ronda y 3+ medallas; tipos de jugador desbloqueados. Se muestran hasta 4.
 - **Arquetipo:** `playstyles` (tipo principal, desde `players[].style`) + rasgo del atributo más alto (`EPI` en `stats.html`).
