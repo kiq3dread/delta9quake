@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-04
 
+**Miembros: las tarjetas van primero y con energía eléctrica**
+- La lista de miembros va arriba y el Rendimiento del clan debajo.
+- Cada tarjeta tiene un borde de energía que gira (verde y celeste), un brillo interior, líneas de escaneo, un destello que la recorre y un rayo que chispea en la esquina, cada una a su ritmo. Al pasar el mouse se eleva y el rayo queda encendido. El Fundador va en naranja y dorado.
+
 **Hexágono: cuadro General con la suma de atributos**
 - El número grande ahora es la **suma de los 6 atributos** (máximo 594), en el perfil y en el hexágono del clan. Debajo, en chico y discreto, dice cuánto queda sobre o bajo la suma del promedio del servidor (por ejemplo, ▼ 35% bajo el promedio).
 

@@ -504,6 +504,31 @@ footer img{height:26px;width:auto;opacity:.8}
 .ovr strong em{font-style:normal;font-size:.75rem;color:var(--dim);margin-left:.15rem;text-shadow:none}
 .ovr .ovd{font-size:.6rem;letter-spacing:.02em;opacity:.7;margin-top:.15rem}
 .ovr .ovd.up{color:#7fcf93}.ovr .ovd.dn{color:#d98c80}
+
+/* Miembros: tarjetas con energia electrica */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.mem{position:relative;isolation:isolate;overflow:hidden;border:2px solid transparent!important;box-shadow:0 0 18px -8px rgba(74,222,107,.55),inset 0 0 22px -12px rgba(74,222,107,.5);
+  background:linear-gradient(160deg,rgba(74,222,107,.07),transparent 45%),linear-gradient(#111419,#111419) padding-box,
+    conic-gradient(from var(--ang),rgba(74,222,107,.15),#4ade6b 8%,rgba(74,222,107,.15) 16%,rgba(63,216,224,.2) 50%,#3fd8e0 58%,rgba(63,216,224,.15) 66%,rgba(74,222,107,.15)) border-box;
+  animation:mem-spin 6s linear infinite;animation-delay:calc(var(--d) * -1);transition:transform .2s,box-shadow .2s}
+.mem::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),radial-gradient(ellipse 80% 60% at 100% 0,rgba(74,222,107,.12),transparent 60%)}
+.mem::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(160,255,190,.12),transparent);animation:mem-sweep 5s ease-in-out infinite;animation-delay:var(--d)}
+.mem .zap{position:absolute;right:.7rem;top:.55rem;width:16px;height:46px;z-index:-1;opacity:.12;filter:drop-shadow(0 0 4px #4ade6b);animation:mem-zap 4.2s steps(1) infinite;animation-delay:var(--d)}
+.mem .zap svg{width:100%;height:100%;fill:#b9ffc8}
+.mem .nm{text-shadow:0 0 14px rgba(74,222,107,.25)}
+.mem:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(74,222,107,.35),0 10px 30px -8px rgba(74,222,107,.45),0 0 24px -6px rgba(63,216,224,.4)}
+.mem:hover .zap{opacity:1;animation:mem-zap-h .35s steps(2) infinite}
+.mem.boss{background:linear-gradient(160deg,rgba(222,52,36,.12),transparent 45%),linear-gradient(#111419,#111419) padding-box,
+    conic-gradient(from var(--ang),rgba(255,106,61,.2),#ff6a3d 8%,rgba(255,106,61,.2) 16%,rgba(255,210,63,.25) 50%,#ffd23f 58%,rgba(255,210,63,.2) 66%,rgba(255,106,61,.2)) border-box}
+.mem.boss{box-shadow:0 0 18px -8px rgba(255,106,61,.6),inset 0 0 22px -12px rgba(255,106,61,.55)}
+.mem.boss .r{color:#ffb020;text-shadow:0 0 8px rgba(255,176,32,.6)}
+.mem.boss .zap svg{fill:#ffd9a0}.mem.boss .zap{filter:drop-shadow(0 0 4px #ff6a3d)}
+@keyframes mem-spin{to{--ang:360deg}}
+@keyframes mem-sweep{0%,70%{left:-60%}100%{left:120%}}
+@keyframes mem-zap{0%,88%,100%{opacity:.12}89%,92%{opacity:1}90%{opacity:.35}94%{opacity:.7}96%{opacity:.12}}
+@keyframes mem-zap-h{0%{opacity:1}50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.mem,.mem::after,.mem .zap{animation:none}}
+@media(max-width:560px){.mem{padding:.8rem .9rem}.mem .nm{font-size:1rem}.mem dl{font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -1201,16 +1226,16 @@ function vMiembros() {
   const M = modo.toUpperCase();
   const L = D.members.map(m => ({m, p: byName[m.name]}))
     .sort((a,b) => (b.p?.elo ?? -1) - (a.p?.elo ?? -1));          // ordenados por ELO del modo elegido
-  return `<div class="view">${clanStats()}<section class="sec"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
-    <div class="grid members">${L.map(({m, p}) => {
-      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem"><span class="r">${esc(m.role)}</span><span class="nm">${psTag(m.name)}${esc(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>
+  return `<div class="view"><section class="sec"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
+    <div class="grid members">${L.map(({m, p}, i) => {
+      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}</span><span class="nm">${psTag(m.name)}${esc(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>
         <dl><dt>ELO QuakeClub ${M}</dt><dd>${nf(p?.elo)}</dd>
         <dt>Partidas ${M} en QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd>
         ${modo !== 'ra3' ? `<dt>Ganadas – perdidas ${M}</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd>` : `<dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd>`}
         <dt>Daño por ronda ${M}</dt><dd>${nf(p ? (p.rounds > 0 ? p.dmgPerRound : null) : null)}</dd>
         ${modo === 'ca' ? `<dt>Nivel ganado al bot</dt><dd>${m.bot?.nivelMax ?? '—'}</dd>` : ''}
         <dt>En el clan desde</dt><dd>${m.joined ? new Date(m.joined).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'}) : '—'}</dd>
-        </dl></${p?'a':'div'}>`; }).join('')}</div></section></div>`;
+        </dl></${p?'a':'div'}>`; }).join('')}</div></section>${clanStats()}</div>`;
 }
 
 function render() {
