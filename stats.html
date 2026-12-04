@@ -370,6 +370,20 @@ footer img{height:26px;width:auto;opacity:.8}
 .pslegend{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin:.1rem 0 .8rem;font-size:.75rem;color:var(--muted)}
 .pslegend span{display:inline-flex;align-items:center}
 @media (max-width:560px){.psmain{flex-direction:column;align-items:flex-start}}
+
+.mtypes td{vertical-align:middle}
+.mt-prog{display:flex;align-items:center;gap:.6rem;min-width:130px}
+.mt-prog b{font-family:var(--mono);color:var(--gold);font-size:.95rem;min-width:3.2rem}
+.mt-prog b span{color:var(--dim);font-size:.75rem}
+.mt-prog i{flex:1;height:6px;border-radius:3px;background:var(--line2);position:relative;overflow:hidden}
+.mt-prog i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,var(--gold),#ff8a3d);border-radius:3px}
+.mt-icons{display:flex;gap:.3rem;flex-wrap:nowrap}
+.mt-main{display:inline-flex;align-items:center;gap:.45rem;font-weight:600}
+.mt-icons .psa.lock{opacity:.22;filter:grayscale(1)}
+.mt-scroll{max-height:calc(2.6rem + 10 * 41.5px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.mt-scroll::-webkit-scrollbar{width:8px}.mt-scroll::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+.mt-scroll thead th{z-index:2}
+.mt-more{margin-top:.5rem;font-size:.75rem;color:var(--dim);text-align:center}
 </style>
 </head>
 <body>
@@ -575,7 +589,6 @@ function vInicio() {
   const enough = P.filter(p => p.rounds >= 30);
   const by = f => [...enough].sort((a,b) => (f(b)??-1) - (f(a)??-1));
   const med = p => Object.values(p.medals||{}).reduce((a,b)=>a+b,0);
-  const tot = {}; P.forEach(p => Object.entries(p.medals||{}).forEach(([k,v]) => tot[k] = (tot[k]||0) + v));
   // MVP de la semana: el que más veces fue MVP en los últimos 7 días (empate: más daño en la semana)
   const desde = Date.now() - 7*864e5, sem = {};
   const semana = MATCHES.filter(m => new Date(m.date) >= desde);
@@ -604,8 +617,25 @@ function vInicio() {
   ${modo === 'ca' ? botPromo() : ''}
   <section class="sec"><h2>Últimas partidas <small><a href="#partidas" class="muted">ver todas →</a></small></h2>
     <div class="matches">${MATCHES.slice(0,5).map(m => m.mode==='ra3' ? ra3Card(m) : matchRow(m)).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()}.</div>`}</div></section>
-  <section class="sec"><h2>Medallas del clan <small>todas las partidas</small></h2>
-    <div class="box medals">${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,v]) => medal(k,v)).join('')}</div></section>`;
+  ${styleTable()}`;
+}
+
+function styleTable() {   // jugadores con mas tipos de jugador desbloqueados (Amistosos THC)
+  const P = PS(); if (!P.types.length) return '';
+  const min = P.minMatches || 3, N = P.types.length;
+  const rows = (D.players || []).filter(p => p.style && (p.style.matches || 0) >= min)
+    .map(p => ({p, s: p.style, n: (p.style.unlocked || []).length}))
+    .sort((a,b) => b.n - a.n || (b.s.matches||0) - (a.s.matches||0));
+  if (!rows.length) return '';
+  return `<section class="sec"><h2>Tipos de jugador desbloqueados <small>los que más tipos tienen · según sus partidas en ${esc(P.server)} · <a href="#miembros" class="muted">mínimo ${min} partidas</a></small></h2>
+    <div class="tw mt-scroll"><table class="mtypes"><thead><tr><th>#</th><th>Jugador</th><th>Tipo principal</th><th>Desbloqueados</th><th>Los ${N} tipos</th><th class="n">Partidas</th></tr></thead><tbody>
+    ${rows.map((r,i) => { const t = psType(r.s.primary);
+      return `<tr><td class="pos">${i+1}</td><td>${plink(r.p.name)}</td>
+      <td>${t ? `<span class="mt-main" style="color:${t.color}">${psAvatar(t.id, 22)}${esc(t.name)}</span>` : '<span class="muted">—</span>'}</td>
+      <td><div class="mt-prog"><b>${r.n}<span>/${N}</span></b><i style="--w:${Math.round(r.n/N*100)}%"></i></div></td>
+      <td class="mt-icons">${P.types.map(x => psAvatar(x.id, 22, !(r.s.unlocked||[]).includes(x.id))).join('')}</td>
+      <td class="n">${r.s.matches}</td></tr>`; }).join('')}
+    </tbody></table></div>${rows.length > 10 ? `<p class="mt-more">Mostrando los 10 primeros · desliza dentro de la tabla para ver los ${rows.length - 10} restantes ↓</p>` : ''}</section>`;
 }
 
 function botPromo() {      // Bot Training tiene su propia página (bot.html); aquí solo un acceso con lo principal
@@ -873,6 +903,7 @@ fetch('stats.json').then(r => r.json()).then(d => {
 }).catch(() => { app.innerHTML = '<div class="empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
 })();
 </script>
+<script src="livebar.js?v=2"></script>
 <script src="discord.js?v=4"></script>
 </body>
 </html>
