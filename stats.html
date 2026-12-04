@@ -217,6 +217,19 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .modes button{font:700 .7rem var(--display);letter-spacing:.14em;padding:.3rem .8rem;border-radius:5px;color:var(--muted)}
 .modes button:hover{color:var(--fg);background:var(--card)}
 .modes button.on{background:var(--red);color:#fff}
+/* Buscador de jugadores (barra de modos, todas las secciones) */
+.gsearch{position:relative;margin-left:auto;flex:0 1 260px}
+.gsearch .search{max-width:none;padding:0 .6rem}
+.gsearch .search input{padding:.32rem 0;font-size:.85rem}
+.gsr{position:absolute;right:0;top:calc(100% + 4px);width:min(340px,92vw);background:#120d0b;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:60;display:none;max-height:60vh;overflow:auto}
+.gsr.open{display:block}
+.gsr a{display:flex;align-items:center;gap:.45rem;padding:.45rem .65rem;color:var(--fg);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.05);font-size:.85rem}
+.gsr a:last-child{border-bottom:0}
+.gsr a:hover,.gsr a.act{background:var(--card)}
+.gsr a .gse{margin-left:auto;color:var(--muted);font-size:.72rem;white-space:nowrap}
+.gsr .none{padding:.6rem .7rem;color:var(--muted);font-size:.82rem}
+.sortby{display:inline-flex;gap:.3rem;align-items:center;font-size:.78rem;color:var(--muted)}
+@media(max-width:760px){.subnav .gut{flex-wrap:wrap;gap:.3rem;padding-bottom:.3rem}.gsearch{flex:1 1 100%;margin-left:0}}
 .origin{font-size:.8rem;color:var(--muted);margin:-.6rem 0 1rem;padding:.55rem .8rem;border-left:2px solid var(--gold);background:rgba(255,176,32,.06);border-radius:0 6px 6px 0}
 .origin b{color:var(--fg);font-weight:600}
 .bt h2{color:var(--fg)}
@@ -593,7 +606,8 @@ h1 .sav.xl{vertical-align:-14px}
   </nav>
   <div class="stm" id="stm"></div>
 </div>
-<div class="subnav"><div class="gut"><div class="modes" id="modes" role="tablist" aria-label="Modo de juego"></div></div></div>
+<div class="subnav"><div class="gut"><div class="modes" id="modes" role="tablist" aria-label="Modo de juego"></div>
+  <div class="gsearch"><label class="search"><span class="dim">⌕</span><input id="gq" type="search" placeholder="Buscar player…" autocomplete="off" aria-label="Buscar jugador"></label><div class="gsr" id="gsr" role="listbox"></div></div></div></div>
 </header>
 
 <section class="cover"><div class="gut">
@@ -890,9 +904,9 @@ function botPromo() {      // Bot Training tiene su propia página (bot.html); a
 
 function vRanking() {
   const cols = [
-    ['pos','#',''],['name','Jugador',''],['elo','ELO QC','n'],['qcg','Partidas QC','n'],['wl','G – P','n'],['wr','% victoria','n'],
+    ['pos','#',''],['name','Jugador',''],['elo','ELO QC','n'],['skill','Skill','n'],['qcg','Partidas QC','n'],['wl','G – P','n'],['wr','% victoria','n'],
     ['dpr','Daño/ronda','n'],['kd','K/D','n'],['acc','Precisión','n'],['best','Mejor arma',''],['form','Forma','']];
-  const val = {elo:p=>p.elo, qcg:p=>p.ratings?.quakeclub?.games, wl:p=>p.wins, wr:p=>p.wins+p.losses ? p.wins/(p.wins+p.losses) : null,
+  const val = {elo:p=>p.elo, skill:p=>skillOf(p), qcg:p=>p.ratings?.quakeclub?.games, wl:p=>p.wins, wr:p=>p.wins+p.losses ? p.wins/(p.wins+p.losses) : null,
     dpr, kd, acc:p=>p.acc, name:p=>p.name.toLowerCase()};
   let L = PLAYERS.filter(p => (!onlyD9 || played(p)) && p.name.toLowerCase().includes(query));
   const f = val[sortKey] || val.elo;
@@ -903,6 +917,7 @@ function vRanking() {
       <td class="pos">${i+1}</td>
       <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${av(p.name)}${skL(p)}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
       <td class="n"><b>${nf(p.elo)}</b></td>
+      <td class="n">${skillOf(p) != null ? skBadge(p) : '<span class="dim">—</span>'}</td>
       <td class="n muted">${nf(p.ratings?.quakeclub?.games)}</td>
       <td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
       <td class="n">${g ? Math.round(100*p.wins/g)+'%' : '—'}</td>
@@ -930,9 +945,12 @@ function vRanking() {
       <label class="search"><span class="dim">⌕</span><input id="q" type="search" placeholder="Buscar jugador" value="${esc(query)}" autocomplete="off"></label>
       <button class="chip ${onlyD9?'on':''}" id="f1">Jugaron en Delta 9</button>
       <button class="chip ${!onlyD9?'on':''}" id="f2">Todos</button>
+      <span class="sortby">Ordenar por:
+        <button class="chip ${sortKey==='elo'?'on':''}" data-sort="elo">ELO</button>
+        <button class="chip ${sortKey==='skill'?'on':''}" data-sort="skill">Skill</button></span>
     </div>
     <div class="tw"><table><thead><tr>${cols.map(([k,t,c]) => `<th class="${c} ${k===sortKey?'sorted':''}" ${['pos','form','best'].includes(k)?'':`data-k="${k}"`}>${t}${k===sortKey?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead>
-    <tbody>${rows || `<tr><td colspan="11" class="empty">${query ? `Nadie coincide con “${esc(query)}”.` : `Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores. Toca «Todos» para ver el ELO de ${modo.toUpperCase()} en QuakeClub.`}</td></tr>`}</tbody></table></div>
+    <tbody>${rows || `<tr><td colspan="12" class="empty">${query ? `Nadie coincide con “${esc(query)}”.` : `Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores. Toca «Todos» para ver el ELO de ${modo.toUpperCase()} en QuakeClub.`}</td></tr>`}</tbody></table></div>
     <p class="note">Precisión: disparos acertados sobre disparos hechos, todas las armas. Mejor arma: con la que más kills hizo. Daño/ronda y K/D: solo partidas sin bots.</p></section>`;
 }
 
@@ -1339,6 +1357,34 @@ function vMiembros() {
         </dl></${p?'a':'div'}>`; }).join('')}</div></section>${clanStats()}</div>`;
 }
 
+// ===== Buscador de jugadores: sugerencias mientras escribes, Enter o clic abre la ficha =====
+function initSearch() {
+  const inp = document.getElementById('gq'), box = document.getElementById('gsr'); if (!inp) return;
+  let res = [], act = 0;
+  const norm = t => String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const paint = () => {
+    const q = norm(inp.value.trim());
+    if (!q) { box.classList.remove('open'); box.innerHTML = ''; res = []; return; }
+    res = PLAYERS.filter(p => norm(p.name).includes(q))
+      .sort((a,b) => (norm(a.name).startsWith(q) ? 0 : 1) - (norm(b.name).startsWith(q) ? 0 : 1) || (b.elo ?? -1) - (a.elo ?? -1)).slice(0, 8);
+    act = Math.min(act, Math.max(0, res.length - 1));
+    box.innerHTML = res.length ? res.map((p,i) => `<a href="#p-${p.id}" class="${i===act?'act':''}" data-i="${i}">${av(p.name)}${skL(p)}<span class="pname">${esc(p.name)}</span>${psR(p.name)}<span class="gse">ELO ${nf(p.elo)}</span></a>`).join('')
+      : `<div class="none">Nadie coincide con “${esc(inp.value.trim())}”.</div>`;
+    box.classList.add('open');
+  };
+  const go = i => { const p = res[i]; if (!p) return; location.hash = 'p-' + p.id; inp.value = ''; paint(); inp.blur(); };
+  inp.addEventListener('input', () => { act = 0; paint(); });
+  inp.addEventListener('focus', paint);
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { act = Math.min(act + 1, res.length - 1); paint(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { act = Math.max(act - 1, 0); paint(); e.preventDefault(); }
+    else if (e.key === 'Enter') { go(act); e.preventDefault(); }
+    else if (e.key === 'Escape') { inp.value = ''; paint(); inp.blur(); }
+  });
+  box.addEventListener('mousedown', e => { const a = e.target.closest('a[data-i]'); if (a) { e.preventDefault(); go(+a.dataset.i); } });
+  document.addEventListener('click', e => { if (!e.target.closest('.gsearch')) box.classList.remove('open'); });
+}
+
 function render() {
   const h = (location.hash || '#inicio').slice(1);
   let html, nav = h;
@@ -1357,6 +1403,8 @@ function bind() {
     const k = th.dataset.k; if (k === sortKey) sortDir *= -1; else { sortKey = k; sortDir = k === 'name' ? 1 : -1; } render(); });
   const q = document.getElementById('q');
   if (q) q.oninput = () => { query = q.value.trim().toLowerCase(); const pos = q.selectionStart; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos,pos); };
+  app.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
+    const k = b.dataset.sort; if (k === sortKey) sortDir *= -1; else { sortKey = k; sortDir = -1; } render(); });
   const f1 = document.getElementById('f1'), f2 = document.getElementById('f2');
   if (f1) { f1.onclick = () => { onlyD9 = true; render(); }; f2.onclick = () => { onlyD9 = false; render(); }; }
   app.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.hash = 'p-' + tr.dataset.id; });
@@ -1371,6 +1419,7 @@ fetch('stats.json').then(r => r.json()).then(d => {
     m.style.marginLeft = '0'; if (innerWidth > 760) m.style.marginLeft = Math.max(0, r.getBoundingClientRect().left - m.getBoundingClientRect().left) + 'px'; };
   alinear(); addEventListener('resize', alinear);
   document.getElementById('modes').onclick = e => { const b = e.target.closest('button'); if (b) { setMode(b.dataset.m); render(); } };
+  initSearch();
   render();
   renderLogin();
   addEventListener('hashchange', () => { render(); renderLogin(); scrollTo({top:0}); });
