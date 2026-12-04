@@ -76,6 +76,17 @@ Los agrega **`estilos.py`** (junto a `publicar_web.py`, en el PC del clan), just
 
 Las condiciones de cada tipo están en `TIPOS`, dentro de `estilos.py`. Los íconos (SVG) están en `stats.html`, en `PSI`.
 
+## Perfil de juego (hexágono, ataque/defensa, skills y arquetipo)
+
+Se calcula **en el navegador** (`stats.html`, función `playStyle`), con los datos del modo elegido que ya trae `players[].modes[modo]`. No necesita campos nuevos en `stats.json`.
+
+- **Comparación:** jugadores del mismo modo con **30 o más rondas**. Cada atributo es el percentil (1–99) del jugador entre ellos.
+- **Atributos (`RX`):** Ataque = `dmg/rounds` · Precisión = `acc` · Letalidad = `kills/rounds` · Supervivencia = `-deaths/rounds` · Aguante = `dmg/dmgTaken` · Versatilidad = entropía de las kills por arma (mínimo 5 kills).
+- **Umbrales:** menos de 10 rondas → solo aviso; 10–29 → referencial, sin skills; 30+ → completo.
+- **Skills clave:** atributo ≥ 75; arma certera (rg, lg, rl o sg con 20+ kills y percentil ≥ 75 entre 8+ usuarios); medalla con percentil ≥ 80 por ronda y 3+ medallas; tipos de jugador desbloqueados. Se muestran hasta 4.
+- **Arquetipo:** `playstyles` (tipo principal, desde `players[].style`) + rasgo del atributo más alto (`EPI` en `stats.html`).
+- Si en el futuro el servidor registra velocidad, rocket jumps o ítems tomados (armaduras y mega), se pueden sumar ejes como "Movilidad" y "Control de ítems" agregándolos a `RX`.
+
 ## Cómo se va a llenar (plan acordado con yisus, 2026-12-01)
 
 1. **Servidor:** el módulo `estadisticas` de yisus guarda cada match en `baseq3/estadisticas/partidas.jsonl` (por Steam ID, sin bots).
