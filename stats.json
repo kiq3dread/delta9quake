@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T19:25:34Z",
+ "updated": "2026-12-04T22:23:00Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -4779,11 +4779,11 @@
      "games": 329
     },
     "bot": {
-     "elo": 813.0909090909091,
-     "rango": 1,
-     "partidas": 1,
-     "ganadas": 1,
-     "nivelMax": 1
+     "elo": 822.3451138309795,
+     "rango": 2,
+     "partidas": 2,
+     "ganadas": 2,
+     "nivelMax": 2
     }
    },
    "modes": {
@@ -5011,7 +5011,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-04T03:26:43Z",
+   "lastPlayed": "2026-12-04T22:22:57Z",
    "favMode": "ca",
    "style": {
     "matches": 15,
@@ -7406,23 +7406,6 @@
      "elo": 1500,
      "qcGames": 5
     },
-    "tdm": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1707,
-     "qcGames": 3
-    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -7438,6 +7421,23 @@
      "medals": {},
      "weapons": {},
      "elo": 1500,
+     "qcGames": 3
+    },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1707,
      "qcGames": 3
     }
    },
@@ -25724,11 +25724,11 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1597,
    "bot": {
-    "elo": 813.0909090909091,
-    "rango": 1,
-    "partidas": 1,
-    "ganadas": 1,
-    "nivelMax": 1
+    "elo": 822.3451138309795,
+    "rango": 2,
+    "partidas": 2,
+    "ganadas": 2,
+    "nivelMax": 2
    }
   },
   {
@@ -25798,7 +25798,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 168,
+  "matches": 169,
   "players": [
    {
     "id": 38,
@@ -25827,14 +25827,14 @@
    {
     "id": 30,
     "name": "kikedread I&I",
-    "matches": 59,
-    "wins": 25,
+    "matches": 60,
+    "wins": 26,
     "losses": 32,
-    "kills": 511,
-    "deaths": 649,
-    "dmgPerRound": 238,
+    "kills": 521,
+    "deaths": 654,
+    "dmgPerRound": 239,
     "acc": 35.2,
-    "nivelMax": 1
+    "nivelMax": 2
    },
    {
     "id": 67,
@@ -26067,6 +26067,25 @@
   ],
   "recent": [
    {
+    "date": "2026-12-04T22:22:57Z",
+    "map": "thunderstruck",
+    "scoreRed": 5,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 522,
+    "quit": null,
+    "players": [
+     {
+      "name": "kikedread I&I",
+      "kills": 10,
+      "deaths": 5,
+      "dmg": 4351,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-04T00:52:11Z",
     "map": "dividedcrossings",
     "scoreRed": 1,
@@ -26242,25 +26261,6 @@
       "kills": 10,
       "deaths": 0,
       "dmg": 3091,
-      "quit": null,
-      "won": true
-     }
-    ]
-   },
-   {
-    "date": "2026-11-30T00:43:00Z",
-    "map": "thunderstruck",
-    "scoreRed": 0,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 242,
-    "quit": null,
-    "players": [
-     {
-      "name": "Polluelo",
-      "kills": 10,
-      "deaths": 0,
-      "dmg": 3076,
       "quit": null,
       "won": true
      }
