@@ -80,11 +80,12 @@ Las condiciones de cada tipo están en `TIPOS`, dentro de `estilos.py`. Los íco
 
 Se calcula **en el navegador** (`stats.html`, función `playStyle`), con los datos del modo elegido que ya trae `players[].modes[modo]`. No necesita campos nuevos en `stats.json`.
 
-- **Comparación:** jugadores del mismo modo con **30 o más rondas**. Cada atributo es el percentil (1–99) del jugador entre ellos.
+- **Comparación:** jugadores del mismo modo con **30 o más rondas** ("servidor"). Cada atributo es el percentil (1–99) del jugador entre ellos. Se dibuja una línea fantasma con el promedio del servidor. En Miembros, el hexágono del clan usa el promedio de los miembros (de `members` o con Δ9 en el tag) con 30+ rondas.
 - **Atributos (`RX`):** Ataque = `dmg/rounds` · Precisión = `acc` · Letalidad = `kills/rounds` · Supervivencia = `-deaths/rounds` · Aguante = `dmg/dmgTaken` · Versatilidad = entropía de las kills por arma (mínimo 5 kills).
 - **Umbrales:** menos de 10 rondas → solo aviso; 10–29 → referencial, sin skills; 30+ → completo.
 - **Skills clave:** atributo ≥ 75; arma certera (rg, lg, rl o sg con 20+ kills y percentil ≥ 75 entre 8+ usuarios); medalla con percentil ≥ 80 por ronda y 3+ medallas; tipos de jugador desbloqueados. Se muestran hasta 4.
 - **Arquetipo:** `playstyles` (tipo principal, desde `players[].style`) + rasgo del atributo más alto (`EPI` en `stats.html`).
+- **Rendimiento del clan (Miembros, función `clanStats`):** partidas del clan = los miembros juegan en el mismo equipo (si hay miembros en ambos lados es interna y no cuenta para ganadas y perdidas). Las recomendaciones del entrenador salen de los mismos atributos (`RX`), de la precisión por arma (5+ kills), de los resultados recientes y de los mapas con 3+ partidas.
 - Si en el futuro el servidor registra velocidad, rocket jumps o ítems tomados (armaduras y mega), se pueden sumar ejes como "Movilidad" y "Control de ítems" agregándolos a `RX`.
 
 ## Cómo se va a llenar (plan acordado con yisus, 2026-12-01)

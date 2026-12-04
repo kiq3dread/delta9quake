@@ -14,6 +14,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `stats.json` | Todos los datos de estadísticas. Lo sube solo el PC del clan (commits "Estadisticas Delta 9 (automatico)"). Formato en **`DATOS.md`**. |
 | `live.js` | Estado en vivo de la portada (tarjetas de servidores y barra). |
 | `livebar.js` | La misma barra en vivo para `stats.html` y `bot.html` (se inserta sola). |
+| `menu.js` | Menú desplegable en celular para todas las páginas (botón ☰, hasta 860 px). |
 | `discord.js` | Pestañas fijas de Discord y Reclutamiento en todas las páginas. |
 | `stats.js`, `styles.css` | Versión anterior de estadísticas: hoy ninguna página los carga (se pueden borrar si nadie los necesita). |
 | `api/servers.js` | Función de Vercel que consulta los servidores de juego (`/api/servers`). |

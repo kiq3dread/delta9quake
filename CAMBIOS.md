@@ -4,6 +4,21 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-04
 
+**Estadísticas: título y cifras generales solo en Resumen**
+- La portada de `stats.html` ("Estadísticas Delta 9" con partidas, jugadores, rondas y récord de daño) se muestra solo en Resumen; en Ranking, Partidas, Armas, Miembros y los perfiles el contenido sube directo.
+
+**Hexágono: línea fantasma del promedio del servidor**
+- Detrás del polígono del jugador se ve el promedio del **servidor** (todos los jugadores del modo con 30+ rondas, línea punteada gris). Los textos del perfil ahora dicen "del servidor" en vez de "del clan", porque la comparación es contra todos.
+
+**Miembros: "Rendimiento del clan" con entrenador**
+- Cifras del clan en el modo elegido: ganadas y perdidas del clan (partidas donde los miembros juegan en el mismo equipo; las de miembros en ambos lados cuentan como internas), daño por ronda, K/D, precisión y daño neto.
+- **Hexágono del clan** (promedio de los miembros con 30+ rondas) contra el promedio del servidor.
+- **Gráficos:** ganadas y perdidas por miembro, resultados del clan por día (últimos 14 días con partidas), las últimas 20 partidas (G/P) y precisión por arma del clan contra el servidor.
+- **Entrenador:** recomendaciones automáticas con los datos: atributos del clan bajo 45 (qué practicar y un miembro de referente), fortalezas sobre 58, el arma donde más pierde contra el servidor y la más fuerte, racha reciente al alza o a la baja, mejor y peor mapa, y miembros con pocas rondas.
+
+**Menú desplegable en celular (todas las páginas)**
+- `menu.js`: hasta 860 px de ancho el menú se esconde tras un botón ☰ (en pantallas de 420 px o menos queda solo el ícono). Se abre como un panel con el estilo del sitio: borde y brillo verdes, líneas de escaneo, un destello eléctrico arriba, aparición escalonada y una barra verde que brilla en la sección actual. Se cierra al elegir una opción, al tocar fuera o con Esc. En computador no cambia nada.
+
 **Perfil de jugador (`stats.html#p-<id>`): nueva sección "Perfil de juego"**
 - **Hexágono de 6 atributos**: Ataque, Precisión, Letalidad, Supervivencia, Aguante y Versatilidad. Cada uno va de 1 a 99 y es el percentil del jugador entre los del mismo modo con 30+ rondas. Se superpone el promedio del clan en celeste punteado, y se muestra una nota General (promedio de los seis).
 - **Columnas Ataque y Defensa**: daño, kills y muertes por ronda, precisión, arma principal, daño hecho comparado con el recibido, K/D, medallas ofensivas, Revenge y Perfect.
