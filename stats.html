@@ -545,6 +545,36 @@ h1 .skb.big{font-size:.8rem;margin-left:.6rem}
 .skb.l{margin:0 .4rem 0 0}
 .psr{display:inline-flex;margin-left:.35rem;vertical-align:middle}
 .psr>*{margin:0!important}
+/* ===== Steam: login y avatares ===== */
+.stm{margin-left:auto;flex:none;display:flex;align-items:center}
+.stm-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.42rem .75rem .42rem .45rem;border-radius:8px;border:1px solid rgba(102,192,244,.45);
+  background:linear-gradient(180deg,#1b2838,#121a24);color:#dfe9f2;font:700 .7rem var(--display);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 0 14px -6px rgba(102,192,244,.7);transition:border-color .15s,box-shadow .15s}
+.stm-btn:hover{border-color:#66c0f4;box-shadow:0 0 18px -4px rgba(102,192,244,.9);color:#fff}
+.stm-btn .sl{width:22px;height:22px;flex:none}
+.stm-user{display:inline-flex;align-items:center;gap:.5rem;font:600 .74rem var(--display);letter-spacing:.06em;color:#dfe9f2;white-space:nowrap}
+.stm-user .sav{width:30px;height:30px;margin:0}
+.stm-user .who2{display:flex;flex-direction:column;line-height:1.15;max-width:140px}
+.stm-user .who2 b{overflow:hidden;text-overflow:ellipsis}
+.stm-user .who2 small{font:600 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#66c0f4}
+.stm-user .who2 small.mb{color:var(--green)}
+.stm-out{margin-left:.2rem;padding:.3rem .45rem;border-radius:6px;border:1px solid var(--line);color:var(--muted);font:600 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.stm-out:hover{color:var(--fg);border-color:#66c0f4}
+@media (max-width:1440px){.stm .stm-btn span,.stm-user .who2{display:none}.stm .stm-btn{padding:.38rem}}
+@media (max-width:860px){.stm{order:3;margin-left:-.9rem}.stm-out{display:none}}
+.sav{display:inline-block;flex:none;width:20px;height:20px;border-radius:4px;object-fit:cover;vertical-align:middle;margin-right:.4rem;background:#1b2838;
+  box-shadow:0 0 0 1px rgba(102,192,244,.35)}
+.sav.none{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1f3a52,#0f1923);color:#c7d5e0}
+.sav.none svg{width:78%;height:78%}
+.sav.lg{width:38px;height:38px;border-radius:7px;margin-right:.55rem}
+.sav.xl{width:58px;height:58px;border-radius:9px;margin-right:.7rem;box-shadow:0 0 0 2px rgba(102,192,244,.5),0 6px 18px -6px rgba(0,0,0,.8)}
+h1 .sav.xl{vertical-align:-14px}
+.mem .nm{display:flex;align-items:center;flex-wrap:wrap;gap:.15rem}
+.mem .you{font:700 .55rem var(--mono);letter-spacing:.12em;color:#0b0c0f;background:#66c0f4;border-radius:4px;padding:.1rem .35rem;margin-left:.35rem}
+.lockbox{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.1rem;border:1px dashed rgba(102,192,244,.35);border-radius:10px;
+  background:repeating-linear-gradient(135deg,rgba(102,192,244,.04) 0 10px,transparent 10px 20px)}
+.lockbox b{font:700 .95rem var(--display);letter-spacing:.06em;display:flex;align-items:center;gap:.5rem}
+.lockbox p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.5}
 </style>
 </head>
 <body>
@@ -561,6 +591,7 @@ h1 .skb.big{font-size:.8rem;margin-left:.6rem}
     <a href="#miembros" data-v="miembros">Miembros</a>
     <a href="bot.html">Bot Training</a>
   </nav>
+  <div class="stm" id="stm"></div>
 </div>
 <div class="subnav"><div class="gut"><div class="modes" id="modes" role="tablist" aria-label="Modo de juego"></div></div></div>
 </header>
@@ -732,6 +763,24 @@ function skillOf(p) {            // null si tiene menos de 10 rondas en el modo
 const skBadge = (p, big) => { const v = skillOf(p); if (v == null) return '';
   const t = skTier(v); return `<span class="skb${big ? ' big' : ''}" style="--c:${t.c};--c2:${t.c2}" title="${t.n} · ${v} de skill (suma de los 6 atributos, máx. 594)"><b>${v}</b>${big ? `<small>${t.n}</small>` : ''}</span>`; };
 const skL = p => skBadge(p).replace('class="skb"','class="skb l"');
+// ===== Steam: sesión (api/steam/me) y avatares (stats.json players[].avatar + api/steam/avatars para miembros) =====
+let ME = {logged: false}, AV = {};
+const STEAM = '<svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><circle cx="21.2" cy="11.4" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="21.2" cy="11.4" r="2.3" fill="currentColor"/><path d="M17.4 14.6l-6.4 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="10.2" cy="20.4" r="3.6" fill="currentColor"/><path d="M2 17.2l6.6 2.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const avUrl = name => AV[psClean(name)] || byName[name]?.avatar || null;
+const avNone = cls => `<span class="sav none ${cls}" title="Sin avatar de Steam todavía">${STEAM}</span>`;
+const av = (name, cls = '') => { const u = avUrl(name);
+  return u ? `<img class="sav ${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sav none ${cls}',innerHTML:window.D9STEAM}))">` : avNone(cls); };
+window.D9STEAM = STEAM;
+const isMe = name => ME.member && ME.player && psClean(ME.player) === psClean(name);
+const loginUrl = () => '/api/steam/login?next=' + encodeURIComponent('/stats.html' + (location.hash || '#miembros'));
+function renderLogin() {
+  const el = document.getElementById('stm'); if (!el) return;
+  el.innerHTML = ME.logged
+    ? `<span class="stm-user">${ME.avatar ? `<img class="sav" src="${esc(ME.avatar)}" alt="" referrerpolicy="no-referrer">` : avNone('')}
+        <span class="who2"><b>${esc(ME.name)}</b><small class="${ME.member ? 'mb' : ''}">${ME.member ? 'Miembro Δ9' : 'Steam'}</small></span>
+        <a class="stm-out" href="/api/steam/logout?next=${encodeURIComponent('/stats.html' + location.hash)}" title="Cerrar sesión">Salir</a></span>`
+    : `<a class="stm-btn" href="${loginUrl()}" title="Iniciar sesión con Steam">${STEAM}<span>Entrar con Steam</span></a>`;
+}
 const psR = name => { const t = psTag(name); return t ? `<span class="psr">${t}</span>` : ''; };
 const skLegend = () => `<div class="pslegend sklegend"><span style="color:var(--fg)">Nivel de skill (suma del hexágono):</span>${SK_TIERS.map((t,i) => `<span><span class="skb" style="--c:${t.c};--c2:${t.c2}"><b>${t.min}</b></span>${t.n}${i < SK_TIERS.length-1 ? `&nbsp;<small class="muted">${t.min}–${SK_TIERS[i+1].min-1}</small>` : '&nbsp;<small class="muted">500+</small>'}</span>`).join('')}</div>`;
 
@@ -759,7 +808,7 @@ function kpis() {
 
 function leaderCard(title, list, val, unit) {
   const p = list[0]; if (!p) return '';
-  return `<a class="box leader" href="#p-${p.id}"><small>${title}</small><span class="who">${skL(p)}${esc(p.name)}${psR(p.name)}</span><span class="val">${val(p)}<span>${unit}</span></span></a>`;
+  return `<a class="box leader" href="#p-${p.id}"><small>${title}</small><span class="who">${av(p.name)}${skL(p)}${esc(p.name)}${psR(p.name)}</span><span class="val">${val(p)}<span>${unit}</span></span></a>`;
 }
 
 function matchRow(m) {
@@ -802,7 +851,7 @@ function vInicio() {
     </div></section>
   <section class="sec"><h2>Mejores por arma <small>las 5 armas con la precisión más alta · mínimo 10 kills con esa arma</small></h2>
     <div class="grid leaders top5">${Object.keys(W()).map(k => [k, topWeapon(k)]).filter(x => x[1]).sort((a,b) => b[1].weapons[b[0]].acc - a[1].weapons[a[0]].acc).slice(0,5).map(([k,p]) => {
-      return `<a class="box leader wlead" href="#p-${p.id}" style="--wc:${WCOL[k]}">${wicon(k,34)}<small>${esc(W()[k])}</small><span class="who">${skL(p)}${esc(p.name)}${psR(p.name)}</span><span class="val">${pct(p.weapons[k].acc)}<span>${p.weapons[k].kills} kills</span></span></a>`; }).join('')}</div></section>
+      return `<a class="box leader wlead" href="#p-${p.id}" style="--wc:${WCOL[k]}">${wicon(k,34)}<small>${esc(W()[k])}</small><span class="who">${av(p.name)}${skL(p)}${esc(p.name)}${psR(p.name)}</span><span class="val">${pct(p.weapons[k].acc)}<span>${p.weapons[k].kills} kills</span></span></a>`; }).join('')}</div></section>
   ${modo === 'ca' ? botPromo() : ''}
   <section class="sec"><h2>Últimas partidas <small><a href="#partidas" class="muted">ver todas →</a></small></h2>
     <div class="matches">${MATCHES.slice(0,5).map(m => m.mode==='ra3' ? ra3Card(m) : matchRow(m)).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()}.</div>`}</div></section>
@@ -852,7 +901,7 @@ function vRanking() {
     const g = p.wins + p.losses;
     return `<tr class="click" data-id="${p.id}">
       <td class="pos">${i+1}</td>
-      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${skL(p)}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
+      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${av(p.name)}${skL(p)}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
       <td class="n"><b>${nf(p.elo)}</b></td>
       <td class="n muted">${nf(p.ratings?.quakeclub?.games)}</td>
       <td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
@@ -1132,7 +1181,7 @@ function vPlayer(id) {
     <a class="back" href="#ranking">← Ranking</a>
     <div class="head"><div>
         <div class="eyebrow">${p.country?esc(p.country.toUpperCase())+' · ':''}${p.favMode?'Modo favorito '+esc(p.favMode.toUpperCase())+' · ':''}Última vez ${fecha(p.lastPlayed)}</div>
-        <h1>${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}${skBadge(p, true)}</h1></div>
+        <h1>${av(p.name, 'xl')}${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}${skBadge(p, true)}</h1></div>
       <div>${form(p.last5)}</div></div>
     <p class="origin"><b>ELO QC</b> y <b>partidas en QuakeClub</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás (ganadas, daño, precisión, armas, medallas y partidas) es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
     <div class="grid cards sec">
@@ -1206,7 +1255,7 @@ function clanStats() {
   // ganadas/perdidas por miembro
   const wl = act.filter(p => p.wins + p.losses > 0).sort((a,b) => (b.wins/(b.wins+b.losses)) - (a.wins/(a.wins+a.losses)) || b.wins - a.wins);
   const wlBars = wl.map(p => { const g = p.wins + p.losses, w = Math.round(100*p.wins/g);
-    return `<div class="wlr"><a href="#p-${p.id}" class="wln">${psTag(p.name)}${esc(p.name.replace(/\^[0-9]/g, ''))}</a><div class="wlb"><i class="w" style="width:${w}%">${p.wins||''}</i><i class="l" style="width:${100-w}%">${p.losses||''}</i></div><b class="${w>=50?'good':'bad'}">${w}%</b></div>`; }).join('');
+    return `<div class="wlr"><a href="#p-${p.id}" class="wln">${av(p.name)}${psTag(p.name)}${esc(p.name.replace(/\^[0-9]/g, ''))}</a><div class="wlb"><i class="w" style="width:${w}%">${p.wins||''}</i><i class="l" style="width:${100-w}%">${p.losses||''}</i></div><b class="${w>=50?'good':'bad'}">${w}%</b></div>`; }).join('');
   // tendencia: últimos 14 días con partidas
   const byDay = {}; ext.forEach(x => { const d = new Date(x.m.date).toLocaleDateString('en-CA',{timeZone:'America/Santiago'}); (byDay[d] ||= {w:0,l:0})[x.won?'w':'l']++; });
   const days = Object.keys(byDay).sort().slice(-14), mx = Math.max(1, ...days.map(d => byDay[d].w + byDay[d].l));
@@ -1258,7 +1307,7 @@ function clanStats() {
       <div class="box cbox"><h3>Hexágono del clan <small>${cl.length} miembros con 30+ rondas</small></h3>
         ${cl.length ? `<div class="pst-radar">${ovrBox('Clan', csc, savg)}${radarSVG(csc, savg)}
         <div class="rleg"><span><i class="me"></i>Clan Δ9</span><span><i class="sv"></i>Promedio del servidor</span></div></div>` : '<p class="muted">Ningún miembro llega a 30 rondas en este modo.</p>'}</div>
-      <div class="box cbox trainer"><h3>Entrenador <small>qué mejorar y qué aprovechar</small></h3>${tipH || '<p class="muted">Faltan partidas para dar recomendaciones.</p>'}</div>
+      <div class="box cbox trainer"><h3>Entrenador <small>${ME.member ? 'qué mejorar y qué aprovechar' : 'solo integrantes Δ9'}</small></h3>${ME.member ? (tipH || '<p class="muted">Faltan partidas para dar recomendaciones.</p>') : trainerLock()}</div>
       <div class="box cbox"><h3>Ganadas y perdidas por miembro <small>${M}</small></h3><div class="wl">${wlBars || '<p class="muted">Sin partidas por equipos.</p>'}</div></div>
       <div class="box cbox"><h3>Resultados del clan por día <small>últimos ${days.length} días con partidas</small></h3>
         <div class="trend">${trend || '<p class="muted">Sin partidas.</p>'}</div>
@@ -1268,13 +1317,19 @@ function clanStats() {
     </div></section>`;
 }
 
+function trainerLock() {   // el entrenador solo se ve con una cuenta de Steam de la lista de miembros (DELTA9_MIEMBROS en Vercel)
+  const lock = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2" fill="#66c0f4"/><path d="M8 10.5V7.5a4 4 0 018 0v3" fill="none" stroke="#66c0f4" stroke-width="2.2"/></svg>';
+  if (!ME.logged) return `<div class="lockbox"><b>${lock}Solo para integrantes de Delta 9</b><p>Las recomendaciones del entrenador son para el clan. Inicia sesión con tu cuenta de Steam: si está en la lista de miembros Δ9, se desbloquean.</p><a class="stm-btn" href="${loginUrl()}">${STEAM}<span>Entrar con Steam</span></a></div>`;
+  return `<div class="lockbox"><b>${lock}Tu cuenta no está en la lista Δ9</b><p>Iniciaste sesión como <span style="color:var(--fg)">${esc(ME.name)}</span>, pero esa cuenta de Steam no figura entre los integrantes. Si eres del clan, pídele a un admin que la agregue.</p></div>`;
+}
+
 function vMiembros() {
   const M = modo.toUpperCase();
   const L = D.members.map(m => ({m, p: byName[m.name]}))
     .sort((a,b) => (b.p?.elo ?? -1) - (a.p?.elo ?? -1));          // ordenados por ELO del modo elegido
   return `<div class="view"><section class="sec"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
     <div class="grid members">${L.map(({m, p}, i) => {
-      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}</span><span class="nm">${skL(p)}${esc(m.name)}${psR(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>
+      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}</span><span class="nm">${av(m.name, 'lg')}${skL(p)}${esc(m.name)}${psR(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}${isMe(m.name)?'<span class="you">TÚ</span>':''}</span>
         <dl><dt>ELO QuakeClub ${M}</dt><dd>${nf(p?.elo)}</dd>
         <dt>Partidas ${M} en QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd>
         ${modo !== 'ra3' ? `<dt>Ganadas – perdidas ${M}</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd>` : `<dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd>`}
@@ -1317,7 +1372,14 @@ fetch('stats.json').then(r => r.json()).then(d => {
   alinear(); addEventListener('resize', alinear);
   document.getElementById('modes').onclick = e => { const b = e.target.closest('button'); if (b) { setMode(b.dataset.m); render(); } };
   render();
-  addEventListener('hashchange', () => { render(); scrollTo({top:0}); });
+  renderLogin();
+  addEventListener('hashchange', () => { render(); renderLogin(); scrollTo({top:0}); });
+  // sesión de Steam y avatares de miembros (funciones de Vercel; si no responden, la página sigue igual)
+  const j = u => fetch(u, {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([j('/api/steam/me'), j('/api/steam/avatars')]).then(([me, a]) => {
+    if (me) ME = me; if (a?.avatars) AV = a.avatars;
+    renderLogin(); if (me?.logged || Object.keys(AV).length) render();
+  });
 }).catch(() => { app.innerHTML = '<div class="empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
 })();
 </script>

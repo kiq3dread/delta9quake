@@ -18,6 +18,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `discord.js` | Pestañas fijas de Discord y Reclutamiento (borde derecho) en todas las páginas. |
 | `stats.js`, `styles.css` | Versión anterior de estadísticas: hoy ninguna página los carga (se pueden borrar si nadie los necesita). |
 | `api/servers.js` | Función de Vercel que consulta los servidores de juego (`/api/servers`). |
+| `api/steam/*.js`, `api/_lib/steam.js` | Login con Steam de `stats.html` (ver abajo). |
 | `img/` | Arte, emblemas, íconos de armas (`arma_*.png`) y medallas (`medalla_*.png`). |
 
 ## Avisos para colaboradores
@@ -29,3 +30,31 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 - **Fondo de la portada:** gris oscuro liso (`--bg: #1b1d21`); la cabecera y la lava se difuminan hacia ese gris. Estadísticas y Bot Training usan su fondo de Quake III Arena.
 - **Celular:** probar siempre en 360–390 px de ancho; nada debe desbordar horizontalmente.
 - Revisa `CAMBIOS.md` para ver qué cambió últimamente y por qué.
+
+## Login con Steam
+
+`stats.html` tiene un botón **Entrar con Steam** (OpenID oficial de Steam, sin contraseñas en nuestro sitio). Sirve para desbloquear el **Entrenador** de Miembros, que solo ven los integrantes de Delta 9.
+
+Rutas: `/api/steam/login` → Steam → `/api/steam/callback` (verifica con Steam y crea la cookie firmada `d9s`, 30 días) · `/api/steam/me` (quién está conectado, sin devolver el Steam ID) · `/api/steam/logout` · `/api/steam/avatars` (avatares de los miembros).
+
+**Variables de entorno en Vercel** (Project → Settings → Environment Variables, para Production). Nunca en el repo:
+
+| Variable | Para qué |
+|---|---|
+| `SESSION_SECRET` | Obligatoria. Texto largo al azar para firmar la cookie (por ejemplo, 40+ letras y números). Si se cambia, todos deben volver a entrar. |
+| `DELTA9_MIEMBROS` | Steam ID64 de los integrantes separados por coma, con el nombre que tienen en `stats.json` después de dos puntos: `76561198000000001:kikedread I&I,76561198000000002:yisus`. El nombre es opcional, pero sin él no sale su avatar ni la etiqueta TÚ. Agregar o quitar a alguien = editar la variable y hacer Redeploy. |
+| `STEAM_API_KEY` | Opcional. Clave de https://steamcommunity.com/dev/apikey para mostrar nombre y avatar de Steam. Sin ella el login funciona igual, pero se ve el logo de Steam en vez de las fotos. |
+
+## Respaldos en el servidor de Quake
+
+Además de GitHub, se guarda una copia de la web en el PC del servidor de Quake, por si se pierde el repo o la cuenta de Vercel.
+
+- **Archivo:** `delta9quake-respaldo-AAAA-MM-DD.zip` con todos los archivos del sitio y un `RESPALDO.txt` con instrucciones. Sugerencia: guardarlo en una carpeta `respaldos-web` junto a la del servidor.
+- **No incluye** las variables de entorno de Vercel (`SESSION_SECRET`, `DELTA9_MIEMBROS`, `STEAM_API_KEY`) ni ningún Steam ID: hay que anotarlas aparte y en privado.
+- **Hacer uno nuevo:** en GitHub, botón **Code → Download ZIP** del repo (o `git archive -o delta9quake-respaldo-$(date +%F).zip HEAD`), y copiarlo al servidor. Conviene hacerlo antes de cambios grandes.
+- **Verla sin internet:** descomprimir, abrir una terminal en la carpeta y ejecutar `python -m http.server 8080`, luego entrar a `http://localhost:8080`. Las funciones `/api/` solo corren en Vercel.
+- **Restaurar:** subir el contenido a un repo nuevo de GitHub, importarlo en Vercel (Framework: Other, sin build), volver a poner las variables de entorno y conectar el dominio `delta9quake.com`.
+
+| Fecha | Contenido |
+|---|---|
+| 2026-12-04 | Sitio completo (commit `ea9f330`) más el login con Steam, antes de publicarlo. |

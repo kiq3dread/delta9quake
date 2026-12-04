@@ -29,7 +29,8 @@ Para actualizar la web basta con **reemplazar `stats.json`** y hacer commit. Ver
     "dmgPerRound": 266, "kills": 120, "deaths": 90, "rounds": 60,
     "lastPlayed": "2026-11-14T22:00:00Z",
     "weapons": { "lg": { "acc": 31.2, "kills": 40 } /* …una entrada por arma de weaponNames */ },
-    "favMode": "ca"
+    "favMode": "ca",
+    "avatar": "https://avatars.steamstatic.com/<hash>_full.jpg"   // opcional: avatar de Steam (solo la URL, nunca el Steam ID)
   }],
 
   "matches": [{
@@ -48,6 +49,8 @@ Para actualizar la web basta con **reemplazar `stats.json`** y hacer commit. Ver
   }]
 }
 ```
+
+**Avatares de Steam (`players[].avatar`, opcional):** `armar_web.py` puede pedirlos con `ISteamUser/GetPlayerSummaries` (campo `avatarfull`) usando los Steam ID de `partidas.jsonl` y guardar solo la URL. Si falta, la página muestra el logo de Steam. Los avatares de los miembros también llegan solos desde `/api/steam/avatars` (variable `DELTA9_MIEMBROS` en Vercel, ver `README.md`).
 
 Los nombres pueden traer colores de Quake (`^1`, `^7`…): la página los limpia sola.
 

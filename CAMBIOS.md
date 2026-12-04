@@ -4,6 +4,15 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-04
 
+**Respaldo de la web en el servidor de Quake**
+- Copia completa del sitio (`delta9quake-respaldo-2026-12-04.zip`) para guardar en el PC del servidor, hecha justo antes de publicar el login con Steam. Cómo hacer, ver y restaurar respaldos: `README.md` → "Respaldos en el servidor de Quake".
+
+**Login con Steam y avatares en Estadísticas**
+- Botón **Entrar con Steam** arriba a la derecha de `stats.html` (en pantallas angostas queda solo el logo). Con sesión iniciada muestra el avatar y, en pantallas anchas, el nombre de Steam y si es Miembro Δ9; el botón Salir cierra la sesión.
+- Funciones nuevas en `api/steam/` (`login`, `callback`, `me`, `logout`, `avatars`) con OpenID de Steam y una cookie firmada. La lista de integrantes (Steam ID64) va en la variable de entorno `DELTA9_MIEMBROS` de Vercel, **nunca en el repo**. Detalles en `README.md` → "Login con Steam".
+- **Entrenador de Miembros solo para integrantes:** sin sesión aparece bloqueado con el botón de Steam; con una cuenta que no está en la lista, un aviso. Ojo: las recomendaciones se calculan con `stats.json`, que es público, así que el bloqueo esconde el panel pero no los datos de origen.
+- **Avatares de Steam** junto al nombre en Ranking, Líderes, Miembros (con la etiqueta TÚ en tu tarjeta), Ganadas y perdidas por miembro y en grande en el perfil. Si el jugador todavía no tiene avatar se ve el logo de Steam. Los de los miembros salen de `api/steam/avatars`; los del resto, de `players[].avatar` en `stats.json` (ver `DATOS.md`).
+
 **Nivel de skill junto a los nombres**
 - Un hexágono con el **total de skill** (suma de los 6 atributos del hexágono, máximo 594) aparece al lado del nombre de cada jugador en Ranking, Líderes, Partidas, Armas, Miembros y el perfil. En las listas va a la izquierda del nombre y el ícono del tipo de jugador a la derecha. En el perfil va en grande junto al título (no en el recuadro del arquetipo).
 - El color cambia según el rango: **Novato** 0–99 (bronce), **Soldado** 100–199 (plata), **Veterano** 200–299 (oro), **Élite** 300–399 (celeste), **Maestro** 400–499 (morado), **Leyenda** 500+ (rojo fuego). El cuadro General del hexágono usa el mismo color y nombre. La leyenda está en Ranking.
