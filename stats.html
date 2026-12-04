@@ -337,6 +337,39 @@ footer img{height:26px;width:auto;opacity:.8}
   @media (prefers-reduced-motion:reduce){.nav a+a::before,.nav a:hover::after{animation:none}}
 
   .mvpw>div:nth-child(2){min-width:min(240px,100%)}
+
+/* Tipos de jugador (Amistosos THC) */
+.psa{--pc:#8b919b;display:inline-grid;place-items:center;flex:none;vertical-align:-4px;margin-right:.35rem;
+  clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:var(--pc);position:relative}
+.psa::before{content:"";position:absolute;inset:1.5px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:#0e1014}
+.psa svg{position:relative;width:62%;height:62%;color:var(--pc)}
+.psa.lock{--pc:#3a3f47}
+.psa.lock svg{color:#4b515a}
+.psa.big{margin:0}
+.psbox{padding:1.1rem 1.2rem;display:grid;gap:1rem}
+.psmain{display:flex;gap:1.1rem;align-items:center}
+.psmain .who{display:block;font:700 1.45rem var(--display);letter-spacing:.02em}
+.psmain p{margin:.2rem 0 .45rem;color:var(--muted);font-size:.9rem}
+.pschips{display:flex;flex-wrap:wrap;gap:.35rem}
+.pschip{display:inline-flex;align-items:center;font:600 .72rem var(--body);padding:.15rem .5rem .15rem .25rem;border:1px solid var(--line2);border-radius:99px;color:var(--fg)}
+.pschip .psa{margin-right:.3rem;vertical-align:0}
+.psbox details summary{cursor:pointer;color:var(--muted);font-size:.82rem;list-style:none}
+.psbox details summary::-webkit-details-marker{display:none}
+.psbox details summary::before{content:"▸ ";color:var(--dim)}
+.psbox details[open] summary::before{content:"▾ "}
+.psgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.5rem;margin-top:.7rem}
+.pst{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;align-items:start;padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--bg2)}
+.pst.on{border-color:color-mix(in srgb,var(--pc) 55%,var(--line))}
+.pst>.psa{grid-row:span 3;margin:0}
+.pst b{font:700 .9rem var(--display);letter-spacing:.02em}
+.pst b em{font:700 .55rem var(--mono);font-style:normal;letter-spacing:.06em;color:#0b0c0f;background:var(--pc);padding:.05rem .3rem;border-radius:3px;margin-left:.35rem;vertical-align:2px}
+.pst>span{font-size:.74rem;color:var(--muted);line-height:1.35}
+.pst .pbar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:.3rem}
+.pst .pbar i{display:block;height:100%;background:#8b919b}
+.pst.off b{color:var(--muted)}
+.pslegend{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin:.1rem 0 .8rem;font-size:.75rem;color:var(--muted)}
+.pslegend span{display:inline-flex;align-items:center}
+@media (max-width:560px){.psmain{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -425,6 +458,57 @@ const dur = s => s ? Math.floor(s/60) + ':' + String(s%60).padStart(2,'0') : '�
 const kd = p => p.kills / Math.max(1, p.deaths);
 const sc = n => n == null ? '—' : n < 0 ? 'abandonó' : n;   // -999 = el equipo abandonó
 
+// Tipos de jugador: calculados con las partidas del servidor Amistosos THC (stats.json → playstyles y players[].style)
+const K0 = '#0e1014';
+const PSI = {
+  francotirador:`<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 1.5v6.5M12 16v6.5M1.5 12H8M16 12h6.5" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>`,
+  electricista:`<path d="M13.5 1.5L4 14h6.5l-1.5 8.5L19 10h-6.5z" fill="currentColor"/>`,
+  artillero:`<path d="M14 4c3.4-1.3 6.2-1.2 7-.4s.9 3.6-.4 7l-7.4 7.4-6.6-6.6z" fill="currentColor"/><path d="M6.4 11.6L3 12l-1.5 3 4.4.6zM12.4 17.6L12 21l-3 1.5-.6-4.4z" fill="currentColor" opacity=".75"/><circle cx="15.6" cy="8.4" r="1.7" fill="${K0}"/>`,
+  todoterreno:`<path d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z" fill="currentColor"/>`,
+  asesino:`<path d="M12 2.5c-4.7 0-8 3.2-8 7.6 0 2.6 1.2 4.4 3 5.5V19.5h2.4v-2.2h1.4v2.2h2.4v-2.2h1.4v2.2H17v-3.9c1.8-1.1 3-2.9 3-5.5 0-4.4-3.3-7.6-8-7.6z" fill="currentColor"/><circle cx="8.7" cy="10.6" r="2.1" fill="${K0}"/><circle cx="15.3" cy="10.6" r="2.1" fill="${K0}"/><path d="M12 12.9l-1.3 2.1h2.6z" fill="${K0}"/>`,
+  demoledor:`<path d="M12 1l2.1 5.6 5.2-3.1-2.3 5.6 5.9.8-5 3.3 3.9 4.6-5.8-.6.2 6L12 19l-4.2 4.2.2-6-5.8.6 3.9-4.6-5-3.3 5.9-.8-2.3-5.6 5.2 3.1z" fill="currentColor"/>`,
+  muralla:`<path d="M12 1.5l8.5 3.2v6.8c0 5.2-3.6 9.2-8.5 11-4.9-1.8-8.5-5.8-8.5-11V4.7z" fill="currentColor"/><path d="M12 5v14.5M6.5 10.5h11" stroke="${K0}" stroke-width="1.6" opacity=".55"/>`,
+  ablandador:`<path d="M2.5 7.8L9 3l4.8 4.8-2.1 2.1 9.8 9.8-2.3 2.3-9.8-9.8-2.1 2.1z" fill="currentColor"/>`,
+  ojo:`<path d="M1 12s4.2-7.5 11-7.5S23 12 23 12s-4.2 7.5-11 7.5S1 12 1 12z" fill="currentColor"/><circle cx="12" cy="12" r="4" fill="${K0}"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>`,
+  impresionante:`<path d="M12 1.5l3.1 6.9 7.4.8-5.6 5 1.6 7.3L12 17.8l-6.5 3.7 1.6-7.3-5.6-5 7.4-.8z" fill="currentColor"/>`,
+  talisman:`<path d="M6.5 2.5h11v2h4V7c0 2.8-2.1 5-4.8 5.3A5.6 5.6 0 0113.3 16v2.2H17v3.3H7v-3.3h3.7V16a5.6 5.6 0 01-3.4-3.7C4.6 12 2.5 9.8 2.5 7V4.5h4zm11 4.3v3.4c1.2-.4 2-1.6 2-3V6.8zM6.5 6.8h-2v.4c0 1.4.8 2.6 2 3z" fill="currentColor"/>`,
+  nuevo:`<path d="M9 9a3 3 0 115.2 2c-.9.9-2.2 1.4-2.2 3v.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>`
+};
+const PS = () => D.playstyles || {types: [], byName: {}};
+const psType = id => PS().types.find(t => t.id === id);
+const psClean = s => String(s || '').replace(/\^[0-9]/g, '').trim().toLowerCase();
+const psAvatar = (id, size = 20, locked = false, extra = '') => {
+  const t = psType(id) || {name: 'Sin clasificar', color: '#5d636c'};
+  return `<span class="psa ${locked ? 'lock' : ''} ${extra}" style="--pc:${t.color};width:${size}px;height:${size}px" title="${esc(t.name)}${locked ? ' · bloqueado' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${PSI[id] || PSI.nuevo}</svg></span>`;
+};
+const psTag = name => { const id = (PS().byName || {})[psClean(name)]; return id ? psAvatar(id, 16) : ''; };   // ícono chico junto al nombre
+
+function psSection(p) {
+  const P = PS(), s = p.style, min = P.minMatches || 3;
+  if (!P.types.length) return '';
+  const n = s?.matches || 0, ok = n >= min;
+  const t = ok ? psType(s.primary) : null, un = ok ? s.unlocked : [];
+  const main = ok
+    ? `<div class="psmain">${psAvatar(s.primary, 68, false, 'big')}<div>
+        <span class="eyebrow">${s.close ? 'Va camino a' : 'Su estilo'}</span><span class="who" style="color:${t.color}">${esc(t.name)}</span>
+        <p>${esc(t.legend)}</p>
+        <div class="pschips">${un.length ? un.map(id => `<span class="pschip">${psAvatar(id, 16)}${esc(psType(id).name)}</span>`).join('') : '<span class="muted" style="font-size:.78rem">Todavía no desbloquea ninguno: es el que tiene más cerca.</span>'}</div></div></div>`
+    : `<div class="psmain">${psAvatar('nuevo', 68, true, 'big')}<div><span class="eyebrow">Sin clasificar</span><span class="who">¿Qué tipo de jugador es?</span>
+        <p>${n ? `Lleva ${n} ${n > 1 ? 'partidas' : 'partida'} en ${esc(P.server)}. Con ${min - n} más descubrimos su estilo.` : `Juega ${min} partidas en ${esc(P.server)} para descubrir tu estilo.`}</p></div></div>`;
+  const grid = P.types.map(x => {
+    const on = un.includes(x.id), pr = Math.round(100 * (s?.progress?.[x.id] || 0));
+    return `<div class="pst ${on ? 'on' : 'off'}" style="--pc:${x.color}">${psAvatar(x.id, 34, !on)}
+      <b>${esc(x.name)}${on ? '<em>DESBLOQUEADO</em>' : ''}</b>
+      <span>${esc(x.legend)}</span>
+      <span>${on ? '' : '<span style="color:var(--fg)">Para desbloquear:</span> '}${esc(x.how)}${on ? '' : `<span class="pbar" style="display:block"><i style="width:${ok ? pr : 0}%"></i></span>`}</span></div>`;
+  }).join('');
+  return `<section class="sec"><h2>Tipo de jugador <small>según sus partidas en ${esc(P.server)}${n ? ` · ${n} partidas` : ''}</small></h2>
+    <div class="box psbox">${main}
+      <details open><summary>Los ${P.types.length} tipos · desbloqueados ${un.length} de ${P.types.length}</summary><div class="psgrid">${grid}</div></details>
+    </div></section>`;
+}
+const psLegend = () => { const P = PS(); return P.types.length ? `<div class="pslegend"><span style="color:var(--fg)">Tipo de jugador (${esc(P.server)}):</span>${P.types.map(t => `<span>${psAvatar(t.id, 16)}${esc(t.name)}</span>`).join('')}</div>` : ''; };
+
 const WICON = {lg:1, rl:1, rg:1, sg:1, gl:1, pg:1, mg:1};
 const WCOL = {lg:'#9fd8ff', rl:'#ff7a4d', rg:'#5ef08a', sg:'#ffcf5a', gl:'#7fd36b', pg:'#c58bff', mg:'#e0e0d8'};
 const wicon = (k, size = 22) => WICON[k] ? `<img class="wi" src="img/arma_${k}.png" width="${size}" height="${size}" alt="">` : '';   // íconos oficiales (pak00.pk3)
@@ -448,7 +532,7 @@ function setMode(m) {
 let D, byName = {}, byId = {}, sortKey = 'elo', sortDir = -1, query = '', onlyD9 = true;
 
 const W = () => D.weaponNames || {};
-const plink = name => byName[name] ? `<a href="#p-${byName[name].id}" class="pname">${esc(name)}</a>` : `<span class="pname">${esc(name)}</span>`;
+const plink = name => byName[name] ? `${psTag(name)}<a href="#p-${byName[name].id}" class="pname">${esc(name)}</a>` : `${psTag(name)}<span class="pname">${esc(name)}</span>`;
 const form = l => `<span class="form">${(l||[]).map(r => `<i class="${r}">${r==='W'?'G':'P'}</i>`).join('')}</span>`;
 const played = p => p.wins + p.losses > 0 || p.kills > 0;
 const dpr = p => p.rounds > 0 ? p.dmgPerRound : null;
@@ -472,7 +556,7 @@ function kpis() {
 
 function leaderCard(title, list, val, unit) {
   const p = list[0]; if (!p) return '';
-  return `<a class="box leader" href="#p-${p.id}"><small>${title}</small><span class="who">${esc(p.name)}</span><span class="val">${val(p)}<span>${unit}</span></span></a>`;
+  return `<a class="box leader" href="#p-${p.id}"><small>${title}</small><span class="who">${psTag(p.name)}${esc(p.name)}</span><span class="val">${val(p)}<span>${unit}</span></span></a>`;
 }
 
 function matchRow(m) {
@@ -482,7 +566,7 @@ function matchRow(m) {
     <span class="when">${fecha(m.date)}</span>
     <span><span class="map">${esc(m.map)}</span><span class="srv ${s}">${esc(m.server)}</span><br><span class="muted" style="font-size:.75rem">${esc((m.mode||'').toUpperCase())} · ${dur(m.duration)} · ${m.red.length} vs ${m.blue.length}</span></span>
     <span class="score"><span class="r ${bw?'lose':''}">${sc(m.scoreRed)}</span><span class="dim">–</span><span class="b ${rw?'lose':''}">${sc(m.scoreBlue)}</span></span>
-    <span class="who">MVP <b>${esc(m.mvp||'—')}</b><br>Menos daño ${esc(m.leastDmg||'—')}</span>
+    <span class="who">MVP <b>${psTag(m.mvp)}${esc(m.mvp||'—')}</b><br>Menos daño ${esc(m.leastDmg||'—')}</span>
   </a>`;
 }
 
@@ -500,7 +584,7 @@ function vInicio() {
   const mvpW = Object.values(sem).sort((a,b) => b.mvp - a.mvp || b.dmg - a.dmg)[0];
   const mvpBox = mvpW && mvpW.mvp ? `<a class="box mvpw" ${byName[mvpW.name]?`href="#p-${byName[mvpW.name].id}"`:''}>
       <span class="mvpbig" aria-hidden="true"><svg class="crown" viewBox="0 0 64 44" width="64" height="44"><path d="M4 14l14 12L32 4l14 22 14-12-6 26H10z" fill="currentColor"/><rect x="10" y="38" width="44" height="5" rx="1.5" fill="currentColor"/><circle cx="4" cy="12" r="3.5" fill="currentColor"/><circle cx="32" cy="4" r="3.5" fill="currentColor"/><circle cx="60" cy="12" r="3.5" fill="currentColor"/></svg>MVP</span>
-      <div><span class="eyebrow">MVP de la semana · últimos 7 días</span><span class="mvpn">${esc(mvpW.name)}</span>
+      <div><span class="eyebrow">MVP de la semana · últimos 7 días</span><span class="mvpn">${psTag(mvpW.name)}${esc(mvpW.name)}</span>
         <span class="muted">${mvpW.mvp} ${mvpW.mvp>1?'veces':'vez'} MVP en ${mvpW.n} partidas · ${semana.length} partidas jugadas en la semana</span></div>
       <div class="mvps"><div><small>Daño</small><strong>${nf(mvpW.dmg)}</strong></div><div><small>Kills</small><strong>${nf(mvpW.k)}</strong></div><div><small>Ganadas</small><strong>${mvpW.won}</strong></div></div>
     </a>` : `<div class="box mvpw"><div><span class="eyebrow">MVP de la semana</span><span class="muted">Sin partidas en los últimos 7 días.</span></div></div>`;
@@ -516,7 +600,7 @@ function vInicio() {
     </div></section>
   <section class="sec"><h2>Mejores por arma <small>las 5 armas con la precisión más alta · mínimo 10 kills con esa arma</small></h2>
     <div class="grid leaders top5">${Object.keys(W()).map(k => [k, topWeapon(k)]).filter(x => x[1]).sort((a,b) => b[1].weapons[b[0]].acc - a[1].weapons[a[0]].acc).slice(0,5).map(([k,p]) => {
-      return `<a class="box leader wlead" href="#p-${p.id}" style="--wc:${WCOL[k]}">${wicon(k,34)}<small>${esc(W()[k])}</small><span class="who">${esc(p.name)}</span><span class="val">${pct(p.weapons[k].acc)}<span>${p.weapons[k].kills} kills</span></span></a>`; }).join('')}</div></section>
+      return `<a class="box leader wlead" href="#p-${p.id}" style="--wc:${WCOL[k]}">${wicon(k,34)}<small>${esc(W()[k])}</small><span class="who">${psTag(p.name)}${esc(p.name)}</span><span class="val">${pct(p.weapons[k].acc)}<span>${p.weapons[k].kills} kills</span></span></a>`; }).join('')}</div></section>
   ${modo === 'ca' ? botPromo() : ''}
   <section class="sec"><h2>Últimas partidas <small><a href="#partidas" class="muted">ver todas →</a></small></h2>
     <div class="matches">${MATCHES.slice(0,5).map(m => m.mode==='ra3' ? ra3Card(m) : matchRow(m)).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()}.</div>`}</div></section>
@@ -549,7 +633,7 @@ function vRanking() {
     const g = p.wins + p.losses;
     return `<tr class="click" data-id="${p.id}">
       <td class="pos">${i+1}</td>
-      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
+      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${psTag(p.name)}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
       <td class="n"><b>${nf(p.elo)}</b></td>
       <td class="n muted">${nf(p.ratings?.quakeclub?.games)}</td>
       <td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
@@ -562,7 +646,7 @@ function vRanking() {
   // récords en un solo match
   const filas = MATCHES.flatMap(m => [...m.red, ...m.blue].map(j => ({j, m})));
   const rec = (title, f, best, unit, cls='') => { const r = [...filas].sort((a,b) => best*(f(b.j)-f(a.j)))[0]; if (!r) return '';
-    return `<a class="box leader rec ${cls}" href="#m-${r.m.id}"><small>${title}</small><span class="who">${esc(r.j.name)}</span><span class="val">${nf(f(r.j))}<span>${unit}</span></span><span class="muted" style="font-size:.72rem;text-transform:capitalize">${esc(r.m.map)} · ${fecha(r.m.date)}</span></a>`; };
+    return `<a class="box leader rec ${cls}" href="#m-${r.m.id}"><small>${title}</small><span class="who">${psTag(r.j.name)}${esc(r.j.name)}</span><span class="val">${nf(f(r.j))}<span>${unit}</span></span><span class="muted" style="font-size:.72rem;text-transform:capitalize">${esc(r.m.map)} · ${fecha(r.m.date)}</span></a>`; };
   const records = `<div class="grid recs sec">
     ${rec('Récord de kills', j => j.kills, 1, 'kills')}
     ${rec('Récord de muertes', j => j.deaths, 1, 'muertes', 'neg')}
@@ -572,6 +656,7 @@ function vRanking() {
   return `<section class="sec view"><h2>Ranking <small>ELO de QuakeClub · el resto, de nuestras partidas · toca una columna para ordenar</small></h2>
     <p class="note" style="margin:-.4rem 0 .7rem">Récords en un solo match · toca uno para ver la partida</p>
     ${records}
+    ${psLegend()}
     <div class="tools">
       <label class="search"><span class="dim">⌕</span><input id="q" type="search" placeholder="Buscar jugador" value="${esc(query)}" autocomplete="off"></label>
       <button class="chip ${onlyD9?'on':''}" id="f1">Jugaron en Delta 9</button>
@@ -610,7 +695,7 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
     return `<div class="sb ${cls} ${won?'won':''}">
       <div class="sbh"><span>${name}</span>${won?'<em>GANÓ</em>':''}<b>${sc(score)}</b></div>
       <table class="sbt"><thead><tr><th>Jugador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
-      ${L.map(j => `<tr><td>${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.quit?'<span class="badge low" title="Se fue antes de terminar">abandonó</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
+      ${L.map(j => `<tr><td>${psTag(j.name)}${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.quit?'<span class="badge low" title="Se fue antes de terminar">abandonó</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
       </tbody><tfoot><tr><td>Total</td><td class="n">${t.k}</td><td class="n">${t.d}</td><td class="n">${nf(t.dmg)}</td><td></td></tr></tfoot></table></div>`;
   };
   return `<a class="mcard" href="#m-${m.id}">
@@ -621,7 +706,7 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
     </div>
     <div class="mcb ${ffa?'one':''}">${side(m.red, 'red', ffa?'Jugadores':'Rojo', rw, m.scoreRed)}${ffa?'':side(m.blue, 'blue', 'Azul', bw, m.scoreBlue)}</div>
     <div class="awards">
-      <span><small>MVP</small>${esc(m.mvp||'—')}</span>
+      <span><small>MVP</small>${psTag(m.mvp)}${esc(m.mvp||'—')}</span>
       ${acc?`<span><small>Mejor precisión</small>${esc(acc.name)} · ${pct(acc.acc)}</span>`:''}
       <span><small>Menos daño</small>${esc(m.leastDmg||'—')}</span>
       <span class="go">Ver detalle →</span>
@@ -687,7 +772,7 @@ function vPlayer(id) {
     <a class="back" href="#ranking">← Ranking</a>
     <div class="head"><div>
         <div class="eyebrow">${p.country?esc(p.country.toUpperCase())+' · ':''}${p.favMode?'Modo favorito '+esc(p.favMode.toUpperCase())+' · ':''}Última vez ${fecha(p.lastPlayed)}</div>
-        <h1>${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}</h1></div>
+        <h1>${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}</h1></div>
       <div>${form(p.last5)}</div></div>
     <p class="origin"><b>ELO QC</b> y <b>partidas en QuakeClub</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás (ganadas, daño, precisión, armas, medallas y partidas) es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
     <div class="grid cards sec">
@@ -700,6 +785,7 @@ function vPlayer(id) {
       <div class="box stat"><small>Precisión total</small><strong>${pct(p.acc)}</strong></div>
       <div class="box stat"><small>Mejor arma</small><strong style="font-size:1rem">${bestW(p)}</strong></div>
     </div>
+    ${psSection(p)}
     <div class="two sec">
       <div><h2>Precisión por arma</h2>
         <div class="box wbars">
@@ -730,7 +816,7 @@ function vArmas() {
       <div class="whead">${wicon(k,44)}<div><h3>${esc(ws[k])}</h3><span class="muted" style="font-size:.75rem">${nf(kills)} kills en total · promedio del clan ${pct(avg)}</span></div></div>
       <div class="wtop"><small>Mejor precisión</small><b>${esc(L[0].name)}</b><strong>${pct(L[0].weapons[k].acc)}</strong>
         <span class="t"><i style="width:${L[0].weapons[k].acc}%"></i>${avg!=null?`<em style="left:${avg}%" title="Promedio del clan"></em>`:''}</span></div>
-      <ol>${L.map((p,i) => `<li><span class="p">${i+1}</span><a href="#p-${p.id}">${esc(p.name)}</a><span class="num" style="color:var(--gold)">${pct(p.weapons[k].acc)}</span><span class="num muted">${p.weapons[k].kills} k</span></li>`).join('')}</ol></div>`;
+      <ol>${L.map((p,i) => `<li><span class="p">${i+1}</span><a href="#p-${p.id}">${psTag(p.name)}${esc(p.name)}</a><span class="num" style="color:var(--gold)">${pct(p.weapons[k].acc)}</span><span class="num muted">${p.weapons[k].kills} k</span></li>`).join('')}</ol></div>`;
   }).join('');
   return `<section class="sec view"><h2>Armas <small>mejor precisión por arma · mínimo 5 kills con esa arma · la rayita blanca es el promedio del clan</small></h2><div class="grid weapons">${cards}</div></section>`;
 }
@@ -741,7 +827,7 @@ function vMiembros() {
     .sort((a,b) => (b.p?.elo ?? -1) - (a.p?.elo ?? -1));          // ordenados por ELO del modo elegido
   return `<section class="sec view"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
     <div class="grid members">${L.map(({m, p}) => {
-      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem"><span class="r">${esc(m.role)}</span><span class="nm">${esc(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>
+      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem"><span class="r">${esc(m.role)}</span><span class="nm">${psTag(m.name)}${esc(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>
         <dl><dt>ELO QuakeClub ${M}</dt><dd>${nf(p?.elo)}</dd>
         <dt>Partidas ${M} en QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd>
         ${modo !== 'ra3' ? `<dt>Ganadas – perdidas ${M}</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd>` : `<dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd>`}

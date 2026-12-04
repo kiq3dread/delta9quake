@@ -51,6 +51,31 @@ Para actualizar la web basta con **reemplazar `stats.json`** y hacer commit. Ver
 
 Los nombres pueden traer colores de Quake (`^1`, `^7`…): la página los limpia sola.
 
+## Tipos de jugador (`playstyles` y `players[].style`)
+
+Los agrega **`estilos.py`** (junto a `publicar_web.py`, en el PC del clan), justo después de `armar_web.py`. Usa **solo las partidas del servidor Amistosos THC** (puerto 27962) y hacen falta 3 partidas para tener tipo. Si falta ese archivo, `stats.json` queda sin tipos y la página no muestra nada de esto.
+
+```jsonc
+"playstyles": {
+  "server": "Amistosos THC", "minMatches": 3,
+  "types": [ { "id": "francotirador", "name": "Francotirador", "color": "#5ef08a",
+               "legend": "Vive de la railgun…", "how": "35% o más de su daño con railgun y 40% o más de precisión con ella" } ],
+  "byName": { "naked": "muralla" }          // nombre limpio en minúsculas -> tipo principal (para los íconos en las partidas)
+},
+"players": [{ …,
+  "style": {
+    "matches": 21,                          // partidas en Amistosos
+    "primary": "muralla",                   // tipo principal: el desbloqueado más raro del servidor
+    "unlocked": ["francotirador", "muralla"],
+    "close": false,                         // true = no desbloquea ninguno y "primary" es el más cercano
+    "progress": { "francotirador": 1, "artillero": 0.8 },   // 0 a 1 por tipo
+    "metrics": { "kd": 1.19, "dpm": 542, "acc": 37.1 }
+  }
+}]
+```
+
+Las condiciones de cada tipo están en `TIPOS`, dentro de `estilos.py`. Los íconos (SVG) están en `stats.html`, en `PSI`.
+
 ## Cómo se va a llenar (plan acordado con yisus, 2026-12-01)
 
 1. **Servidor:** el módulo `estadisticas` de yisus guarda cada match en `baseq3/estadisticas/partidas.jsonl` (por Steam ID, sin bots).
