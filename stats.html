@@ -384,6 +384,79 @@ footer img{height:26px;width:auto;opacity:.8}
 .mt-scroll::-webkit-scrollbar{width:8px}.mt-scroll::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
 .mt-scroll thead th{z-index:2}
 .mt-more{margin-top:.5rem;font-size:.75rem;color:var(--dim);text-align:center}
+
+/* Perfil de juego: hexagono */
+.pstyle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.2rem;padding:1.2rem;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(222,52,36,.07),transparent 40%),linear-gradient(315deg,rgba(63,216,224,.06),transparent 45%),var(--card)}
+.pstyle::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px)}
+.pst-radar{position:relative;display:flex;flex-direction:column;align-items:center}
+.radar{width:100%;max-width:540px;height:auto;overflow:visible}
+.radar .rr{fill:none;stroke:rgba(255,255,255,.08);stroke-width:1}
+.radar .rr.out{stroke:#3fd8e0;stroke-width:2.2;filter:drop-shadow(0 0 6px rgba(63,216,224,.7))}
+.radar .ra{stroke:rgba(255,255,255,.08)}
+.radar .ravg{fill:rgba(63,216,224,.06);stroke:#3fd8e0;stroke-width:1.4;stroke-dasharray:5 4;opacity:.8}
+.radar .rp{fill:url(#rgf);stroke:#ff6a3d;stroke-width:2.4;stroke-linejoin:round;animation:rgrow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:270px 205px}
+.radar .rd{fill:#ffd0b8;stroke:#ff6a3d;stroke-width:1.5}
+.radar .rl{font:600 12px var(--display,'Chakra Petch');letter-spacing:.1em;fill:#e8e6e1}
+.radar .rv{font:700 20px var(--mono,'JetBrains Mono');fill:#3fd8e0}
+@keyframes rgrow{from{transform:scale(.15);opacity:0}to{transform:none;opacity:1}}
+.ovr{position:absolute;left:0;top:0;display:flex;flex-direction:column;padding:.55rem .8rem;border:1px solid rgba(255,106,61,.5);border-radius:8px;background:rgba(10,11,14,.7)}
+.ovr small{font:600 .6rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ovr strong{font:700 2rem/1 var(--display);color:#ff6a3d;text-shadow:0 0 14px rgba(255,106,61,.5)}
+.ovr span{font-size:.68rem;color:var(--muted)}
+.rleg{display:flex;gap:1.1rem;font-size:.72rem;color:var(--muted);margin-top:.2rem}
+.rleg i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:.35rem;vertical-align:0}
+.rleg i.me{background:#de3424;box-shadow:0 0 6px #ff6a3d}.rleg i.av{border:1.5px dashed #3fd8e0}
+.pstyle .note{font-size:.72rem;color:var(--gold);margin-top:.4rem;text-align:center}
+.pst-info{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;align-content:start}
+.pcol{border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;background:rgba(10,11,14,.45)}
+.pcol.skl{grid-column:1/-1}
+.pcol h3{font:700 .8rem var(--display);letter-spacing:.14em;text-transform:uppercase;margin:0 0 .55rem;display:flex;gap:.45rem;align-items:center}
+.pcol.atk h3{color:#ff6a3d}.pcol.def h3{color:#4e8dff}.pcol.skl h3{color:var(--gold)}
+.pr{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;padding:.38rem 0;border-bottom:1px dashed var(--line)}
+.pr:last-child{border-bottom:0}
+.pr>span{font-size:.78rem;color:var(--muted)}
+.pr>b{font:700 .9rem var(--mono);text-align:right;color:var(--fg)}
+.pr>i{grid-column:1/-1}
+.pr>i.pbar{display:block;height:4px;border-radius:2px;background:var(--line2);overflow:hidden;font-style:normal}
+.pr>i.pbar>i{display:block;height:100%;border-radius:2px}
+.atk .pr>i.pbar>i{background:linear-gradient(90deg,#de3424,#ff9a3d)}.def .pr>i.pbar>i{background:linear-gradient(90deg,#2f5fd0,#3fd8e0)}
+.pr>small{grid-column:1/-1;font-size:.66rem;color:var(--dim);margin-top:-.05rem}
+.pr>small:empty{display:none}
+.wpn{display:inline-flex;gap:.35rem;align-items:center;font-family:var(--body,inherit);font-size:.82rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.skill{display:flex;gap:.6rem;align-items:center;padding:.55rem .65rem;border:1px solid rgba(255,210,63,.3);border-radius:8px;background:linear-gradient(135deg,rgba(255,210,63,.08),transparent)}
+.skill b{display:block;font-size:.86rem;color:#fff}.skill span{font-size:.7rem;color:var(--muted)}
+.pstyle-empty{display:flex;gap:.9rem;align-items:center;padding:1rem 1.2rem}.pstyle-empty b{display:block}.pstyle-empty span{font-size:.82rem;color:var(--muted)}.pstyle-empty .sstar{font-size:2rem;color:#3fd8e0}
+.skill .sstar{font-size:1.5rem;color:var(--gold);width:26px;text-align:center;text-shadow:0 0 10px rgba(255,210,63,.6)}
+@media(max-width:900px){.pstyle{grid-template-columns:1fr}.ovr{position:static;flex-direction:row;gap:.6rem;align-items:baseline;align-self:flex-start}}
+@media(max-width:560px){.pst-info{grid-template-columns:1fr}.radar .rl{font-size:15px}.radar .rv{font-size:25px}}
+@media (prefers-reduced-motion:reduce){.radar .rp{animation:none}}
+
+.arq{grid-column:1/-1;display:flex;gap:1rem;align-items:center;padding:.85rem 1rem;border:1px solid color-mix(in srgb,var(--pc) 55%,transparent);border-radius:10px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 16%,transparent),transparent 70%)}
+.arq-ic{position:relative;display:flex;align-items:center;gap:.3rem;flex:none}
+.arq-plus{color:var(--dim);font-weight:700}
+.arq-trait{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid #3fd8e0;color:#3fd8e0;font:700 1rem var(--display);box-shadow:0 0 10px rgba(63,216,224,.45)}
+.arq-tx b{display:block;font:700 1.35rem var(--display);letter-spacing:.04em;color:var(--pc);text-shadow:0 0 14px color-mix(in srgb,var(--pc) 45%,transparent)}
+.arq-tx>span:not(.eyebrow){font-size:.8rem;color:var(--muted)}
+.arq-also{margin-top:.4rem;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;font-size:.72rem;color:var(--dim)}
+/* celular: todo mas compacto y sin desbordar */
+@media(max-width:560px){
+  .pstyle{padding:.75rem;gap:.8rem}
+  .arq{flex-direction:column;align-items:flex-start;gap:.5rem;padding:.7rem}
+  .arq-tx b{font-size:1.1rem}
+  .pcol{padding:.6rem .7rem}
+  .pcol h3{font-size:.72rem}
+  .pr{padding:.28rem 0}
+  .pr>span{font-size:.72rem}.pr>b{font-size:.8rem}
+  .skills{grid-template-columns:1fr}
+  .skill{padding:.45rem .55rem}.skill b{font-size:.8rem}
+  .ovr{padding:.4rem .6rem}.ovr strong{font-size:1.5rem}
+  .radar{max-width:100%}
+  .rleg{font-size:.66rem;gap:.7rem}
+}
+.pstyle,.pst-info,.pcol,.pst-radar{min-width:0}
 </style>
 </head>
 <body>
@@ -790,6 +863,134 @@ function vMatch(id) {
   </section>`;
 }
 
+// ===== Perfil de juego: hexagono de atributos + ataque, defensa y skills clave =====
+// Cada eje es el percentil del jugador entre los del modo con 30+ rondas (0 = el más bajo, 99 = el mejor).
+const RX = [
+  {k:'atk', n:'Ataque',        sub:'daño por ronda',        f:p => p.rounds ? p.dmg / p.rounds : null},
+  {k:'acc', n:'Precisión',     sub:'precisión total',       f:p => p.acc},
+  {k:'let', n:'Letalidad',     sub:'kills por ronda',       f:p => p.rounds ? p.kills / p.rounds : null},
+  {k:'sur', n:'Supervivencia', sub:'muere poco por ronda',  f:p => p.rounds ? -p.deaths / p.rounds : null},
+  {k:'agu', n:'Aguante',       sub:'daño hecho vs recibido',f:p => p.dmgTaken ? p.dmg / p.dmgTaken : null},
+  {k:'ver', n:'Versatilidad',  sub:'reparte kills entre armas', f:p => { const v = Object.values(p.weapons||{}).map(w => w.kills||0).filter(x => x>0), t = v.reduce((a,b)=>a+b,0);
+      if (t < 5) return null; const h = -v.reduce((a,x) => a + (x/t)*Math.log(x/t), 0); return h / Math.log(Math.max(2, Object.keys(W()).length || 6)); }}
+];
+const pctl = (arr, v) => { if (v == null || !arr.length) return null; let lo = 0, eq = 0; arr.forEach(x => { if (x < v) lo++; else if (x === v) eq++; });
+  return Math.max(1, Math.min(99, Math.round(100 * (lo + eq/2) / arr.length))); };
+function radarScores(p) {
+  const peers = PLAYERS.filter(x => x.rounds >= 30);
+  const sc = {}, avg = {};
+  RX.forEach(a => { const vals = peers.map(a.f).filter(v => v != null); sc[a.k] = pctl(vals, a.f(p));
+    const av = vals.length ? vals.reduce((x,y)=>x+y,0)/vals.length : null; avg[a.k] = pctl(vals, av); });
+  return {sc, avg, n: peers.length};
+}
+function radarSVG(sc, avg) {
+  const W0 = 540, H0 = 430, cx = 270, cy = 205, R = 138, N = RX.length;
+  const pt = (i, r) => { const a = -Math.PI/2 + i * 2*Math.PI/N; return [cx + r*Math.cos(a), cy + r*Math.sin(a)]; };
+  const poly = vals => vals.map((v,i) => pt(i, R * Math.max(4, v ?? 0) / 100).map(n => n.toFixed(1)).join(',')).join(' ');
+  const rings = [20,40,60,80,100].map(q => `<polygon points="${RX.map((_,i) => pt(i, R*q/100).join(',')).join(' ')}" class="rr${q===100?' out':''}"/>`).join('');
+  const axes = RX.map((_,i) => { const [x,y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" class="ra"/>`; }).join('');
+  const labels = RX.map((a,i) => { const [x,y] = pt(i, R + 34); const anchor = Math.abs(x-cx) < 8 ? 'middle' : x > cx ? 'start' : 'end';
+    const dy = y < cy - 60 ? -14 : y > cy + 60 ? 8 : -6;
+    return `<text x="${x}" y="${y+dy}" text-anchor="${anchor}" class="rl">${a.n.toUpperCase()}</text>
+      <text x="${x}" y="${y+dy+21}" text-anchor="${anchor}" class="rv">${sc[a.k] ?? '—'}</text>`; }).join('');
+  const dots = RX.map((a,i) => { const [x,y] = pt(i, R * Math.max(4, sc[a.k] ?? 0)/100); return `<circle cx="${x}" cy="${y}" r="3.6" class="rd"/>`; }).join('');
+  return `<svg class="radar" viewBox="0 0 ${W0} ${H0}" role="img" aria-label="Hexágono de atributos">
+    <defs><radialGradient id="rgf" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ff7a3d" stop-opacity=".25"/><stop offset="1" stop-color="#de3424" stop-opacity=".62"/></radialGradient>
+      <filter id="rglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    ${rings}${axes}
+    <polygon points="${poly(RX.map(a => avg[a.k]))}" class="ravg"/>
+    <polygon points="${poly(RX.map(a => sc[a.k]))}" class="rp" filter="url(#rglow)"/>
+    ${dots}${labels}</svg>`;
+}
+// Arquetipo: combina el tipo de jugador (Amistosos THC) con su atributo más alto del hexágono → 11 tipos × 6 rasgos
+const EPI = {atk:['Devastador','pega más fuerte que casi todos'], acc:['Preciso','no regala disparos'], let:['Implacable','cierra cada kill'],
+  sur:['Inmortal','casi no muere'], agu:['Blindado','gana los intercambios de daño'], ver:['Polivalente','domina todo el arsenal']};
+const EPI2 = {atk:'potencia', acc:'puntería', let:'remate', sur:'supervivencia', agu:'aguante', ver:'versatilidad'};
+function archetype(p, sc) {
+  const P = PS(), st = p.style, ok = st && (st.matches||0) >= (P.minMatches||3);
+  const axes = RX.filter(a => sc[a.k] != null).sort((a,b) => sc[b.k] - sc[a.k]);
+  if (!axes.length) return null;
+  const top = axes[0], second = axes[1];
+  const t = ok ? psType(st.primary) : null;
+  const others = ok ? (st.unlocked||[]).filter(id => id !== st.primary).map(psType).filter(Boolean) : [];
+  const name = t ? `${t.name} ${EPI[top.k][0]}` : `${EPI[top.k][0]} sin clase`;
+  const desc = t ? `${t.legend.replace(/\.$/, '')}, y además ${EPI[top.k][1]}${second ? ` (su ${EPI2[top.k]} supera al ${sc[top.k]}% del clan; luego destaca en ${EPI2[second.k]})` : ''}.`
+               : `Su fuerte es la ${EPI2[top.k]} (supera al ${sc[top.k]}% del clan). Con ${P.minMatches||3} partidas en ${esc(P.server||'Amistosos THC')} se le asigna un tipo de jugador y su arquetipo completo.`;
+  return {name, desc, t, top, others};
+}
+
+function playStyle(p) {
+  const P = PLAYERS.filter(x => x.rounds >= 30);
+  if (!p.rounds) return '';
+  if (p.rounds < 10) return `<section class="sec"><h2>Perfil de juego <small>${modo.toUpperCase()}</small></h2>
+    <div class="box pstyle-empty"><span class="sstar">⬡</span><div><b>Hexágono de atributos en camino</b><span>Lleva ${p.rounds} ${p.rounds === 1 ? 'ronda' : 'rondas'} en ${modo.toUpperCase()}. Con 10 rondas aparece su perfil de juego (ataque, defensa y skills clave).</span></div></div></section>`;
+  const {sc, avg, n} = radarScores(p), ws = W();
+  const vals = RX.map(a => sc[a.k]).filter(v => v != null);
+  const ovr = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0) / vals.length) : null;
+  const wk = Object.entries(p.weapons||{}).filter(([,w]) => w.kills > 0).sort((a,b) => b[1].kills - a[1].kills);
+  const main = wk[0], r = p.rounds, med = p.medals || {};
+  const per10 = keys => keys.reduce((a,k) => a + (med[k]||0), 0) / r * 10;
+  const f1 = x => x == null ? '—' : x.toLocaleString('es-CL', {maximumFractionDigits: 1, minimumFractionDigits: 1});
+  const f2 = x => x == null ? '—' : x.toLocaleString('es-CL', {maximumFractionDigits: 2, minimumFractionDigits: 2});
+  const ratio = p.dmgTaken ? p.dmg / p.dmgTaken : null;
+  const row = (l, v, hint, k) => `<div class="pr"><span>${l}</span><b>${v}</b>${k ? `<i class="pbar"><i style="width:${sc[k]??0}%"></i></i>` : '<i></i>'}<small>${hint||''}</small></div>`;
+  // skills clave: lo más destacado del jugador
+  const sk = [];
+  const SKN = {atk:['Máquina de daño','Reparte más daño por ronda que el {p}% del clan'], acc:['Puntería fina','Mejor precisión que el {p}% del clan'],
+    let:['Rematador','Cierra kills: más que el {p}% del clan por ronda'], sur:['Duro de matar','Muere menos que el {p}% del clan'],
+    agu:['Gana el intercambio','Hace más daño del que recibe que el {p}% del clan'], ver:['Arsenal completo','Mata con todas las armas, más repartido que el {p}% del clan']};
+  RX.forEach(a => { const v = sc[a.k]; if (v != null && v >= 75) sk.push({w: v, ic: '★', t: SKN[a.k][0], d: SKN[a.k][1].replace('{p}', v)}); });
+  Object.entries(p.weapons||{}).forEach(([k,w]) => { if (!['rg','lg','rl','sg'].includes(k) || (w.kills||0) < 20) return;
+    const accs = P.map(x => x.weapons?.[k]).filter(x => x && x.kills >= 20).map(x => x.acc); if (accs.length < 8) return; const q = pctl(accs, w.acc);
+    if (q != null && q >= 75) sk.push({w: q + 1, wi: k, t: `${ws[k]||k} certera`, d: `${pct(w.acc)} de precisión · mejor que el ${q}% de quienes la usan`}); });
+  const MS = [['IMPRESSIVE','Rey del Impressive','dos rails seguidos'],['MIDAIR','Cazador aéreo','rockets directos en el aire'],['EXCELLENT','Racha Excellent','dos kills seguidas en 2 segundos'],
+    ['PERFECT','Rondas perfectas','ganó rondas sin recibir daño'],['COMBOKILL','Combo killer','kills con combinación de armas'],['HEADSHOT','Headshots','tiros a la cabeza con rail']];
+  MS.forEach(([k,t,why]) => { const mine = (med[k]||0) / r; if (!med[k]) return;
+    const q = pctl(P.map(x => (x.medals?.[k]||0) / Math.max(1,x.rounds)), mine);
+    if (q != null && q >= 80 && med[k] >= 3) sk.push({w: q - 2, mi: k, t, d: `${nf(med[k])} medallas (${why}) · más que el ${q}% del clan`}); });
+  const stp = p.style; if (stp && (stp.matches||0) >= (PS().minMatches||3)) (stp.unlocked||[]).forEach(id => { const t = psType(id); if (!t) return;
+    const best = RX.filter(a => sc[a.k] != null).sort((a,b) => sc[b.k] - sc[a.k])[0];
+    sk.push({w: 70 + (id === stp.primary ? 20 : 0), ps: id, t: id === stp.primary && best ? `${t.name} ${EPI[best.k][0]}` : t.name, d: id === stp.primary ? 'Tipo principal + su mejor rasgo del hexágono' : 'Tipo desbloqueado en ' + (PS().server || 'Amistosos THC')}); });
+  sk.sort((a,b) => b.w - a.w);
+  const few = r < 30;
+  const skills = few ? [] : sk.slice(0, 4);
+  const arq = archetype(p, sc);
+  return `<section class="sec"><h2>Perfil de juego <small>${modo.toUpperCase()} · comparado con ${n} jugadores del clan con 30+ rondas</small></h2>
+    <div class="box pstyle${few ? ' few' : ''}">
+      ${arq ? `<div class="arq" style="--pc:${arq.t ? arq.t.color : '#9aa0a8'}">
+        <div class="arq-ic">${arq.t ? psAvatar(arq.t.id, 44) : psAvatar('nuevo', 44, true)}<span class="arq-plus">+</span><span class="arq-trait" title="${esc(arq.top.n)}">${sc[arq.top.k]}</span></div>
+        <div class="arq-tx"><span class="eyebrow">Arquetipo · tipo de jugador + rasgo del hexágono</span><b>${esc(arq.name)}</b><span>${arq.desc}</span>
+          ${arq.others.length ? `<div class="arq-also">También desbloqueó: ${arq.others.map(o => `<span class="pschip">${psAvatar(o.id, 14)}${esc(o.name)}</span>`).join('')}</div>` : ''}</div>
+      </div>` : ''}
+      <div class="pst-radar">
+        <div class="ovr"><small>General</small><strong>${ovr ?? '—'}</strong><span>${ovr == null ? '' : ovr >= 80 ? 'Élite del clan' : ovr >= 60 ? 'Sobre el promedio' : ovr >= 40 ? 'En el promedio' : 'En desarrollo'}</span></div>
+        ${radarSVG(sc, avg)}
+        <div class="rleg"><span><i class="me"></i>${esc(p.name)}</span><span><i class="av"></i>Promedio del clan</span></div>
+        ${few ? `<p class="note">Solo ${r} rondas en ${modo.toUpperCase()}: el hexágono es referencial hasta llegar a 30.</p>` : ''}
+      </div>
+      <div class="pst-info">
+        <div class="pcol atk"><h3><span>⚔</span> Ataque</h3>
+          ${row('Daño por ronda', nf(p.dmg / r), '', 'atk')}
+          ${row('Kills por ronda', f2(p.kills / r), '', 'let')}
+          ${row('Precisión total', pct(p.acc), '', 'acc')}
+          ${row('Arma principal', main ? `<span class="wpn">${wicon(main[0],16)}${esc(ws[main[0]]||main[0])}</span>` : '—', main ? `${main[1].kills} kills · ${pct(main[1].acc)}` : '')}
+          ${row('Medallas ofensivas', f1(per10(['IMPRESSIVE','EXCELLENT','COMBOKILL','MIDAIR','HEADSHOT'])), 'cada 10 rondas')}
+        </div>
+        <div class="pcol def"><h3><span>🛡</span> Defensa</h3>
+          ${row('Muertes por ronda', f2(p.deaths / r), 'menos es mejor', 'sur')}
+          ${row('Daño recibido por ronda', nf(p.dmgTaken / r), '')}
+          ${row('Daño hecho vs recibido', ratio == null ? '—' : Math.round(ratio*100) + '%', ratio == null ? '' : ratio >= 1 ? 'gana el intercambio' : 'pierde el intercambio', 'agu')}
+          ${row('K/D', f2(kd(p)), '')}
+          ${row('Revenge / Perfect', `${nf(med.REVENGE||0)} / ${nf(med.PERFECT||0)}`, 'se vengó · ronda sin daño')}
+        </div>
+        <div class="pcol skl"><h3><span>✦</span> Skills clave</h3>
+          ${skills.length ? `<div class="skills">${skills.map(x => `<div class="skill">${x.ps ? psAvatar(x.ps, 26) : x.wi ? wicon(x.wi, 26) : x.mi ? micon(x.mi, 26) : '<span class="sstar">★</span>'}<div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join('')}</div>`
+            : `<p class="muted" style="font-size:.85rem">Todavía no destaca sobre el 75% del clan en ningún atributo. ${few ? 'Las skills clave aparecen desde 30 rondas.' : 'Su mejor eje: <b>' + esc((RX.slice().sort((a,b) => (sc[b.k]??0) - (sc[a.k]??0))[0]).n) + '</b>.'}</p>`}
+        </div>
+      </div>
+    </div></section>`;
+}
+
 function vPlayer(id) {
   const p = byId[id];
   if (!p) return `<div class="empty">No encontramos a ese jugador.</div>`;
@@ -815,6 +1016,7 @@ function vPlayer(id) {
       <div class="box stat"><small>Precisión total</small><strong>${pct(p.acc)}</strong></div>
       <div class="box stat"><small>Mejor arma</small><strong style="font-size:1rem">${bestW(p)}</strong></div>
     </div>
+    ${playStyle(p)}
     ${psSection(p)}
     <div class="two sec">
       <div><h2>Precisión por arma</h2>
