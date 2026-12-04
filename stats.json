@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T00:25:40Z",
+ "updated": "2026-12-04T00:52:14Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -4670,7 +4670,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-03T05:38:14Z",
+   "lastPlayed": "2026-12-04T00:52:11Z",
    "favMode": "ca"
   },
   {
@@ -7202,7 +7202,7 @@
      }
     }
    },
-   "lastPlayed": "2026-11-30T00:48:00Z",
+   "lastPlayed": "2026-12-04T00:52:11Z",
    "favMode": "ca"
   },
   {
@@ -24997,7 +24997,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 167,
+  "matches": 168,
   "players": [
    {
     "id": 38,
@@ -25026,13 +25026,13 @@
    {
     "id": 30,
     "name": "kikedread I&I",
-    "matches": 58,
-    "wins": 24,
+    "matches": 59,
+    "wins": 25,
     "losses": 32,
-    "kills": 495,
-    "deaths": 601,
-    "dmgPerRound": 236,
-    "acc": 35.4,
+    "kills": 511,
+    "deaths": 649,
+    "dmgPerRound": 238,
+    "acc": 35.2,
     "nivelMax": 1
    },
    {
@@ -25050,13 +25050,13 @@
    {
     "id": 47,
     "name": "Polluelo",
-    "matches": 7,
+    "matches": 8,
     "wins": 7,
-    "losses": 0,
-    "kills": 63,
-    "deaths": 13,
-    "dmgPerRound": 284,
-    "acc": 38.9,
+    "losses": 1,
+    "kills": 93,
+    "deaths": 57,
+    "dmgPerRound": 325,
+    "acc": 38.1,
     "nivelMax": null
    },
    {
@@ -25266,6 +25266,33 @@
   ],
   "recent": [
    {
+    "date": "2026-12-04T00:52:11Z",
+    "map": "dividedcrossings",
+    "scoreRed": 1,
+    "scoreBlue": 4,
+    "bots": 4,
+    "duration": 900,
+    "quit": null,
+    "players": [
+     {
+      "name": "Polluelo",
+      "kills": 30,
+      "deaths": 44,
+      "dmg": 4636,
+      "quit": null,
+      "won": false
+     },
+     {
+      "name": "kikedread I&I",
+      "kills": 16,
+      "deaths": 48,
+      "dmg": 3048,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-03T17:57:39Z",
     "map": "thunderstruck",
     "scoreRed": 9,
@@ -25433,25 +25460,6 @@
       "kills": 10,
       "deaths": 0,
       "dmg": 3076,
-      "quit": null,
-      "won": true
-     }
-    ]
-   },
-   {
-    "date": "2026-11-30T00:32:00Z",
-    "map": "thunderstruck",
-    "scoreRed": 1,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 265,
-    "quit": null,
-    "players": [
-     {
-      "name": "unK!",
-      "kills": 10,
-      "deaths": 1,
-      "dmg": 3371,
       "quit": null,
       "won": true
      }
