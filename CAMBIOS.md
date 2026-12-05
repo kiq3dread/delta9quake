@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-05
 
+**Login con Steam: nombre y avatar sin `STEAM_API_KEY`**
+- `api/_lib/steam.js`: si no hay clave de la API (o falta algún jugador), el nombre y el avatar se leen del perfil público de Steam (`/profiles/<id>/?xml=1`).
+- `api/steam/me.js`: las sesiones que se crearon sin nombre ni avatar los completan al vuelo, sin tener que volver a iniciar sesión.
+
 **Rareza de los tipos de jugador**
 - Cada tipo tiene una rareza fija: **Normal** (Demoledor, Ablandador, Muralla), **Infrecuente** (Artillero, Electricista, Francotirador, Impresionante), **Raro** (Asesino, Ojo de halcón, Todoterreno, Talismán) y **Legendario** (Pro player). Se midió con los 18 jugadores de Amistosos con 3+ partidas.
 - Etiqueta de color en cada tarjeta de tipo (gris, verde, azul, naranjo), junto a "Su estilo" en el perfil y en el texto al pasar el mouse por un ícono. Los tipos se ordenan de normal a legendario.
