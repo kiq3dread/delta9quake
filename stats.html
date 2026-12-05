@@ -389,6 +389,9 @@ footer img{height:26px;width:auto;opacity:.8}
 .pst b{font:700 .9rem var(--display);letter-spacing:.02em}
 .pst b em{font:700 .55rem var(--mono);font-style:normal;letter-spacing:.06em;color:#0b0c0f;background:var(--pc);padding:.05rem .3rem;border-radius:3px;margin-left:.35rem;vertical-align:2px}
 .pst>span{font-size:.74rem;color:var(--muted);line-height:1.35}
+.psr{--rc:#aeb4bd;font:700 .55rem var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--rc);border:1px solid color-mix(in srgb,var(--rc) 60%,transparent);padding:0 .3rem;border-radius:3px;margin-left:.35rem;vertical-align:2px;white-space:nowrap}   /* rareza del tipo */
+.psr.infrecuente{--rc:#4fd16b}.psr.raro{--rc:#4ea3ff}.psr.legendario{--rc:#ffb02e;background:rgba(255,176,46,.12)}
+.eyebrow .psr{vertical-align:0}
 .pst .pbar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:.3rem}
 .pst .pbar i{display:block;height:100%;background:#8b919b}
 .pst.off b{color:var(--muted)}
@@ -730,9 +733,12 @@ const PSI = {
 const PS = () => D.playstyles || {types: [], byName: {}};
 const psType = id => PS().types.find(t => t.id === id);
 const psClean = s => String(s || '').replace(/\^[0-9]/g, '').trim().toLowerCase();
+// Rareza (normal, infrecuente, raro, legendario): viene en playstyles.types[].rarity; el nombre en playstyles.rarities
+const psRarName = t => ((PS().rarities || []).find(r => r.id === t?.rarity) || {}).name || '';
+const psRar = t => psRarName(t) ? `<i class="psr ${esc(t.rarity)}">${esc(psRarName(t))}</i>` : '';
 const psAvatar = (id, size = 20, locked = false, extra = '') => {
   const t = psType(id) || {name: 'Sin clasificar', color: '#5d636c'};
-  return `<span class="psa ${locked ? 'lock' : id === 'pro' ? 'pro' : ''} ${extra}" style="--pc:${t.color};width:${size}px;height:${size}px" title="${esc(t.name)}${locked ? ' · bloqueado' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${PSI[id] || PSI.nuevo}</svg></span>`;
+  return `<span class="psa ${locked ? 'lock' : id === 'pro' ? 'pro' : ''} ${extra}" style="--pc:${t.color};width:${size}px;height:${size}px" title="${esc(t.name)}${psRarName(t) ? ' · ' + esc(psRarName(t)) : ''}${locked ? ' · bloqueado' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${PSI[id] || PSI.nuevo}</svg></span>`;
 };
 const psTag = name => { const id = (PS().byName || {})[psClean(name)]; return id ? psAvatar(id, 16) : ''; };   // ícono chico junto al nombre
 
@@ -743,7 +749,7 @@ function psSection(p) {
   const t = ok ? psType(s.primary) : null, un = ok ? s.unlocked : [];
   const main = ok
     ? `<div class="psmain">${psAvatar(s.primary, 68, false, 'big')}<div>
-        <span class="eyebrow">${s.close ? 'Va camino a' : 'Su estilo'}</span><span class="who" style="color:${t.color}">${esc(t.name)}</span>
+        <span class="eyebrow">${s.close ? 'Va camino a' : 'Su estilo'}${psRar(t)}</span><span class="who" style="color:${t.color}">${esc(t.name)}</span>
         <p>${esc(t.legend)}</p>
         <div class="pschips">${un.length ? un.map(id => `<span class="pschip">${psAvatar(id, 16)}${esc(psType(id).name)}</span>`).join('') : '<span class="muted" style="font-size:.78rem">Todavía no desbloquea ninguno: es el que tiene más cerca.</span>'}</div></div></div>`
     : `<div class="psmain">${psAvatar('nuevo', 68, true, 'big')}<div><span class="eyebrow">Sin clasificar</span><span class="who">¿Qué tipo de jugador es?</span>
@@ -751,7 +757,7 @@ function psSection(p) {
   const grid = P.types.map(x => {
     const on = un.includes(x.id), pr = Math.round(100 * (s?.progress?.[x.id] || 0));
     return `<div class="pst ${on ? 'on' : 'off'}" style="--pc:${x.color}">${psAvatar(x.id, 34, !on)}
-      <b>${esc(x.name)}${on ? '<em>DESBLOQUEADO</em>' : ''}</b>
+      <b>${esc(x.name)}${psRar(x)}${on ? '<em>DESBLOQUEADO</em>' : ''}</b>
       <span>${esc(x.legend)}</span>
       <span>${on ? '' : '<span style="color:var(--fg)">Para desbloquear:</span> '}${esc(x.how)}${on ? '' : `<span class="pbar" style="display:block"><i style="width:${ok ? pr : 0}%"></i></span>`}</span></div>`;
   }).join('');

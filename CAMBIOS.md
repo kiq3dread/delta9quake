@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-05
 
+**Rareza de los tipos de jugador**
+- Cada tipo tiene una rareza fija: **Normal** (Demoledor, Ablandador, Muralla), **Infrecuente** (Artillero, Electricista, Francotirador, Impresionante), **Raro** (Asesino, Ojo de halcón, Todoterreno, Talismán) y **Legendario** (Pro player). Se midió con los 18 jugadores de Amistosos con 3+ partidas.
+- Etiqueta de color en cada tarjeta de tipo (gris, verde, azul, naranjo), junto a "Su estilo" en el perfil y en el texto al pasar el mouse por un ícono. Los tipos se ordenan de normal a legendario.
+- **El tipo principal es ahora el más difícil que desbloqueó** (legendario > raro > infrecuente > normal; empate: el que menos jugadores tienen). Cambiaron Kainen y FiL0: de Francotirador a Ojo de halcón.
+
 **Para que la página aparezca en Google**
 - `index.html`, `stats.html` y `bot.html`: títulos y descripciones con lo que la gente busca (Quake Live, Chile, Delta 9, clan, ranking), `canonical` a `https://www.delta9quake.com/...`, `robots` y la vista previa completa al compartir (Open Graph con URL, tamaño y texto de la imagen, y tarjeta grande para X).
 - Portada: datos estructurados (JSON-LD) del clan (`Organization`: nombre, otros nombres, logo, 1998, Discord y QuakeClub) y del sitio (`WebSite`). La etiqueta "CLAN THC Δ9 · QUAKE LIVE" pasa a ser el `<h1>`; se ve igual (comparado antes y después, en PC y celular).

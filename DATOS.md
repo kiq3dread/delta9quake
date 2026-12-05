@@ -68,7 +68,7 @@ Los agrega **`estilos.py`** (junto a `publicar_web.py`, en el PC del clan), just
 "players": [{ …,
   "style": {
     "matches": 21,                          // partidas en Amistosos
-    "primary": "muralla",                   // tipo principal: el desbloqueado más raro del servidor
+    "primary": "muralla",                   // tipo principal: el de mayor rareza que desbloqueó (empate: el que menos jugadores tienen)
     "unlocked": ["francotirador", "muralla"],
     "close": false,                         // true = no desbloquea ninguno y "primary" es el más cercano
     "progress": { "francotirador": 1, "artillero": 0.8 },   // 0 a 1 por tipo
@@ -80,6 +80,8 @@ Los agrega **`estilos.py`** (junto a `publicar_web.py`, en el PC del clan), just
 Las condiciones de cada tipo están en `TIPOS`, dentro de `estilos.py`. Los íconos (SVG) están en `stats.html`, en `PSI`.
 
 **Pro player** (`id: "pro"`, siempre el último de `types`) es el tipo más alto: 8 o más de los otros 11 desbloqueados y 10 partidas o más. Si lo tiene, `primary` es `"pro"`. `metrics.tipos` = cuántos de los 11 tiene y `metrics.rla` = precisión con rocket.
+
+**Rareza:** cada tipo trae `rarity` (`normal`, `infrecuente`, `raro` o `legendario`) y `playstyles.rarities` = `[{"id": "normal", "name": "Normal"}, …]` en orden. `types` viene ordenado de normal a legendario. Las rarezas son fijas, en `RAREZA` de `estilos.py`; los colores de la etiqueta, en `.psr` de `stats.html`.
 
 ## Perfil de juego (hexágono, ataque/defensa, skills y arquetipo)
 
