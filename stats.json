@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T01:25:36Z",
+ "updated": "2026-12-05T03:23:37Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -4705,28 +4705,28 @@
    }
   },
   {
-   "matches": 62,
-   "wins": 20,
+   "matches": 63,
+   "wins": 21,
    "losses": 39,
    "last5": [
     "W",
-    "L",
     "W",
     "L",
+    "W",
     "L"
    ],
-   "dmgPerRound": 226,
-   "kills": 407,
-   "deaths": 528,
-   "rounds": 850,
-   "dmg": 192354,
-   "dmgTaken": 206077,
-   "acc": 34.4,
+   "dmgPerRound": 228,
+   "kills": 417,
+   "deaths": 533,
+   "rounds": 865,
+   "dmg": 196922,
+   "dmgTaken": 209138,
+   "acc": 34.6,
    "medals": {
-    "ACCURACY": 61,
+    "ACCURACY": 65,
     "COMBOKILL": 20,
-    "FIRSTFRAG": 19,
-    "REVENGE": 43,
+    "FIRSTFRAG": 20,
+    "REVENGE": 44,
     "ASSISTS": 1,
     "CAPTURES": 5,
     "HUMILIATION": 6,
@@ -4739,20 +4739,20 @@
    },
    "weapons": {
     "gl": {
-     "acc": 7.3,
-     "kills": 12
+     "acc": 7.5,
+     "kills": 13
     },
     "lg": {
-     "acc": 33.9,
-     "kills": 149
+     "acc": 34.0,
+     "kills": 151
     },
     "rg": {
      "acc": 37.5,
-     "kills": 103
+     "kills": 104
     },
     "rl": {
-     "acc": 44.4,
-     "kills": 108
+     "acc": 44.5,
+     "kills": 113
     },
     "sg": {
      "acc": 18.5,
@@ -4788,28 +4788,28 @@
    },
    "modes": {
     "ca": {
-     "matches": 58,
-     "wins": 19,
+     "matches": 59,
+     "wins": 20,
      "losses": 39,
      "last5": [
       "W",
-      "L",
       "W",
       "L",
+      "W",
       "L"
      ],
-     "dmgPerRound": 221,
-     "kills": 372,
-     "deaths": 499,
-     "rounds": 816,
-     "dmg": 180337,
-     "dmgTaken": 195493,
-     "acc": 34.3,
+     "dmgPerRound": 223,
+     "kills": 382,
+     "deaths": 504,
+     "rounds": 831,
+     "dmg": 184905,
+     "dmgTaken": 198554,
+     "acc": 34.5,
      "medals": {
-      "ACCURACY": 53,
+      "ACCURACY": 57,
       "COMBOKILL": 19,
-      "FIRSTFRAG": 16,
-      "REVENGE": 41,
+      "FIRSTFRAG": 17,
+      "REVENGE": 42,
       "EXCELLENT": 10,
       "IMPRESSIVE": 37,
       "PERFECT": 5,
@@ -4820,20 +4820,20 @@
      },
      "weapons": {
       "gl": {
-       "acc": 7.5,
-       "kills": 11
+       "acc": 7.8,
+       "kills": 12
       },
       "lg": {
-       "acc": 33.7,
-       "kills": 147
+       "acc": 33.9,
+       "kills": 149
       },
       "rg": {
-       "acc": 36.5,
-       "kills": 83
+       "acc": 36.6,
+       "kills": 84
       },
       "rl": {
-       "acc": 44.6,
-       "kills": 107
+       "acc": 44.7,
+       "kills": 112
       },
       "sg": {
        "acc": 18.5,
@@ -5012,41 +5012,41 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-05T00:44:09Z",
+   "lastPlayed": "2026-12-05T03:23:35Z",
    "favMode": "ca",
    "style": {
-    "matches": 19,
-    "primary": "artillero",
+    "matches": 20,
+    "primary": "muralla",
     "unlocked": [
      "artillero",
      "muralla"
     ],
     "close": false,
     "progress": {
-     "francotirador": 0.348,
-     "electricista": 0.731,
+     "francotirador": 0.328,
+     "electricista": 0.739,
      "artillero": 1,
-     "todoterreno": 0.609,
-     "asesino": 0.538,
-     "demoledor": 0.893,
+     "todoterreno": 0.575,
+     "asesino": 0.558,
+     "demoledor": 0.918,
      "muralla": 1,
-     "ablandador": 0.88,
-     "ojo": 0.894,
-     "impresionante": 0.175,
-     "talisman": 0.614
+     "ablandador": 0.888,
+     "ojo": 0.909,
+     "impresionante": 0.167,
+     "talisman": 0.667
     },
     "metrics": {
-     "kd": 0.753,
-     "dpm": 428.786,
-     "rpm": 472.172,
-     "acc": 33.962,
-     "wr": 0.368,
-     "lg": 0.256,
-     "rg": 0.122,
-     "rl": 0.592,
-     "lga": 32.498,
-     "rga": 40.408,
-     "imp": 0.789
+     "kd": 0.781,
+     "dpm": 440.502,
+     "rpm": 472.666,
+     "acc": 34.55,
+     "wr": 0.4,
+     "lg": 0.259,
+     "rg": 0.115,
+     "rl": 0.594,
+     "lga": 33.198,
+     "rga": 40.486,
+     "imp": 0.75
     }
    }
   },
@@ -8450,47 +8450,48 @@
    }
   },
   {
-   "matches": 2,
+   "matches": 3,
    "wins": 0,
-   "losses": 2,
+   "losses": 3,
    "last5": [
+    "L",
     "L",
     "L"
    ],
-   "dmgPerRound": 231,
-   "kills": 12,
-   "deaths": 20,
-   "rounds": 32,
-   "dmg": 7393,
-   "dmgTaken": 8429,
-   "acc": 33.5,
+   "dmgPerRound": 226,
+   "kills": 17,
+   "deaths": 30,
+   "rounds": 47,
+   "dmg": 10602,
+   "dmgTaken": 12652,
+   "acc": 35.2,
    "medals": {
-    "ACCURACY": 2,
+    "ACCURACY": 4,
     "HEADSHOT": 1,
-    "IMPRESSIVE": 7,
-    "REVENGE": 2,
+    "IMPRESSIVE": 10,
+    "REVENGE": 3,
     "COMBOKILL": 3
    },
    "weapons": {
     "gl": {
-     "acc": 4.8,
+     "acc": 7.7,
      "kills": 0
     },
     "lg": {
-     "acc": 31.7,
-     "kills": 2
+     "acc": 32.4,
+     "kills": 3
     },
     "pg": {
      "acc": 5.3,
      "kills": 0
     },
     "rg": {
-     "acc": 38.0,
-     "kills": 7
+     "acc": 41.0,
+     "kills": 8
     },
     "rl": {
-     "acc": 59.0,
-     "kills": 1
+     "acc": 51.9,
+     "kills": 3
     }
    },
    "id": 51,
@@ -8508,88 +8509,90 @@
    },
    "modes": {
     "ca": {
-     "matches": 2,
+     "matches": 3,
      "wins": 0,
-     "losses": 2,
+     "losses": 3,
      "last5": [
+      "L",
       "L",
       "L"
      ],
-     "dmgPerRound": 231,
-     "kills": 12,
-     "deaths": 20,
-     "rounds": 32,
-     "dmg": 7393,
-     "dmgTaken": 8429,
-     "acc": 33.5,
+     "dmgPerRound": 226,
+     "kills": 17,
+     "deaths": 30,
+     "rounds": 47,
+     "dmg": 10602,
+     "dmgTaken": 12652,
+     "acc": 35.2,
      "medals": {
-      "ACCURACY": 2,
+      "ACCURACY": 4,
       "HEADSHOT": 1,
-      "IMPRESSIVE": 7,
-      "REVENGE": 2,
+      "IMPRESSIVE": 10,
+      "REVENGE": 3,
       "COMBOKILL": 3
      },
      "weapons": {
       "gl": {
-       "acc": 4.8,
+       "acc": 7.7,
        "kills": 0
       },
       "lg": {
-       "acc": 31.7,
-       "kills": 2
+       "acc": 32.4,
+       "kills": 3
       },
       "pg": {
        "acc": 5.3,
        "kills": 0
       },
       "rg": {
-       "acc": 38.0,
-       "kills": 7
+       "acc": 41.0,
+       "kills": 8
       },
       "rl": {
-       "acc": 59.0,
-       "kills": 1
+       "acc": 51.9,
+       "kills": 3
       }
      },
      "elo": 1433,
      "qcGames": 22
     }
    },
-   "lastPlayed": "2026-12-05T00:44:09Z",
+   "lastPlayed": "2026-12-05T03:23:35Z",
    "favMode": "ca",
    "style": {
-    "matches": 3,
-    "primary": "ablandador",
+    "matches": 4,
+    "primary": "artillero",
     "unlocked": [
+     "artillero",
      "demoledor",
      "ablandador"
     ],
     "close": false,
     "progress": {
-     "francotirador": 0.938,
-     "electricista": 0.446,
-     "artillero": 0.989,
-     "todoterreno": 0.781,
-     "asesino": 0.369,
+     "francotirador": 0.853,
+     "electricista": 0.357,
+     "artillero": 1,
+     "todoterreno": 0.625,
+     "asesino": 0.366,
      "demoledor": 1,
-     "muralla": 0.951,
+     "muralla": 0.924,
      "ablandador": 1,
-     "ojo": 0.869,
-     "impresionante": 0.593,
+     "ojo": 0.904,
+     "impresionante": 0.611,
      "talisman": 0.0
     },
     "metrics": {
-     "kd": 0.516,
-     "dpm": 511.647,
-     "rpm": 597.9,
-     "acc": 33.017,
+     "kd": 0.512,
+     "dpm": 510.807,
+     "rpm": 614.267,
+     "acc": 34.335,
      "wr": 0.0,
-     "lg": 0.156,
-     "rg": 0.328,
-     "rl": 0.495,
-     "lga": 29.586,
-     "rga": 40.741,
-     "imp": 2.667
+     "lg": 0.125,
+     "rg": 0.299,
+     "rl": 0.552,
+     "lga": 30.083,
+     "rga": 42.975,
+     "imp": 2.75
     }
    }
   },
@@ -11484,7 +11487,7 @@
    "favMode": "ca",
    "style": {
     "matches": 21,
-    "primary": "artillero",
+    "primary": "muralla",
     "unlocked": [
      "artillero",
      "muralla",
@@ -12030,7 +12033,7 @@
    "favMode": "ca",
    "style": {
     "matches": 3,
-    "primary": "artillero",
+    "primary": "muralla",
     "unlocked": [
      "artillero",
      "demoledor",
@@ -12571,6 +12574,98 @@
   }
  ],
  "matches": [
+  {
+   "id": 1123,
+   "date": "2026-12-05T03:23:35Z",
+   "server": "Amistosos",
+   "mode": "ca",
+   "map": "thunderstruck",
+   "duration": 379,
+   "scoreRed": 5,
+   "scoreBlue": 10,
+   "red": [
+    {
+     "name": "RickySkull",
+     "kills": 5,
+     "deaths": 10,
+     "dmg": 3209,
+     "quit": null,
+     "dmgTaken": 4223,
+     "won": false,
+     "rounds": null,
+     "acc": 43.8,
+     "weapons": {
+      "gl": {
+       "acc": 20.0,
+       "kills": 0,
+       "dmg": 29
+      },
+      "lg": {
+       "acc": 52.4,
+       "kills": 1,
+       "dmg": 66
+      },
+      "rg": {
+       "acc": 61.5,
+       "kills": 1,
+       "dmg": 640
+      },
+      "rl": {
+       "acc": 44.9,
+       "kills": 2,
+       "dmg": 2386
+      }
+     },
+     "medals": {
+      "ACCURACY": 2,
+      "IMPRESSIVE": 3,
+      "REVENGE": 1
+     }
+    }
+   ],
+   "blue": [
+    {
+     "name": "kikedread I&I",
+     "kills": 10,
+     "deaths": 5,
+     "dmg": 4568,
+     "quit": null,
+     "dmgTaken": 3061,
+     "won": true,
+     "rounds": null,
+     "acc": 45.3,
+     "weapons": {
+      "gl": {
+       "acc": 33.3,
+       "kills": 1,
+       "dmg": 200
+      },
+      "lg": {
+       "acc": 44.9,
+       "kills": 2,
+       "dmg": 1386
+      },
+      "rg": {
+       "acc": 50.0,
+       "kills": 1,
+       "dmg": 80
+      },
+      "rl": {
+       "acc": 49.0,
+       "kills": 5,
+       "dmg": 2886
+      }
+     },
+     "medals": {
+      "ACCURACY": 4,
+      "FIRSTFRAG": 1,
+      "REVENGE": 1
+     }
+    }
+   ],
+   "mvp": "kikedread I&I",
+   "leastDmg": "RickySkull"
+  },
   {
    "id": 1122,
    "date": "2026-12-05T00:26:31Z",
@@ -23963,101 +24058,6 @@
    ],
    "mvp": "++El Pastor++",
    "leastDmg": "++El Pastor++"
-  },
-  {
-   "id": 1063,
-   "date": "2026-11-18T23:33:00Z",
-   "server": "Entrenamiento",
-   "mode": "ca",
-   "map": "thunderstruck",
-   "duration": 469,
-   "scoreRed": 5,
-   "scoreBlue": 10,
-   "red": [
-    {
-     "name": "MikeDaniels",
-     "kills": 5,
-     "deaths": 10,
-     "dmg": 3987,
-     "quit": null,
-     "dmgTaken": 3994,
-     "won": false,
-     "rounds": null,
-     "acc": 28.4,
-     "weapons": {
-      "gl": {
-       "acc": 14.3,
-       "kills": 0,
-       "dmg": 51
-      },
-      "lg": {
-       "acc": 28.3,
-       "kills": 2,
-       "dmg": 1086
-      },
-      "rg": {
-       "acc": 21.8,
-       "kills": 3,
-       "dmg": 960
-      },
-      "rl": {
-       "acc": 43.5,
-       "kills": 0,
-       "dmg": 1802
-      }
-     },
-     "medals": {
-      "IMPRESSIVE": 2,
-      "REVENGE": 1
-     }
-    }
-   ],
-   "blue": [
-    {
-     "name": "L G N D",
-     "kills": 10,
-     "deaths": 5,
-     "dmg": 4173,
-     "quit": null,
-     "dmgTaken": 3891,
-     "won": true,
-     "rounds": null,
-     "acc": 33.4,
-     "weapons": {
-      "lg": {
-       "acc": 35.7,
-       "kills": 2,
-       "dmg": 2184
-      },
-      "pg": {
-       "acc": 25.0,
-       "kills": 0,
-       "dmg": 40
-      },
-      "rg": {
-       "acc": 30.0,
-       "kills": 5,
-       "dmg": 960
-      },
-      "rl": {
-       "acc": 44.4,
-       "kills": 1,
-       "dmg": 738
-      },
-      "sg": {
-       "acc": 23.0,
-       "kills": 1,
-       "dmg": 115
-      }
-     },
-     "medals": {
-      "FIRSTFRAG": 1,
-      "IMPRESSIVE": 2
-     }
-    }
-   ],
-   "mvp": "L G N D",
-   "leastDmg": "MikeDaniels"
   }
  ],
  "members": [
@@ -24728,8 +24728,8 @@
    "naked": "muralla",
    "hitokiri": "asesino",
    "mikedaniels": "muralla",
-   "kikedread": "artillero",
-   "yisus": "artillero",
+   "kikedread": "muralla",
+   "yisus": "muralla",
    "re1ko": "talisman",
    "krozev": "talisman",
    "guico": "talisman",
@@ -24740,10 +24740,10 @@
    "andrew": "francotirador",
    "iwormustdie": "todoterreno",
    "varkov": "artillero",
-   "|zer0|": "artillero",
+   "|zer0|": "muralla",
    "nako": "todoterreno",
-   "rickyskull": "ablandador",
-   "kikedread i&i": "artillero",
+   "rickyskull": "artillero",
+   "kikedread i&i": "muralla",
    "fil0ﾒ": "francotirador"
   }
  }
