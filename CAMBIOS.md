@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-05
 
+**Descarga de ioquakelive: siempre la versión más nueva (preview incluida)**
+- `releases/latest` de GitHub no cuenta las preview: seguía bajando la v3.1.4. Ahora `index.html` pide a la API la lista de versiones y cambia los enlaces a la más nueva (hoy v3.1.5-preview-4, con el arreglo del límite de GitHub). Si la API falla, quedan los enlaces `latest`.
+- macOS Intel ya no viene en las versiones nuevas: ese enlace sigue en la v3.1.4.
+
 **Login con Steam: nombre y avatar sin `STEAM_API_KEY`**
 - `api/_lib/steam.js`: si no hay clave de la API (o falta algún jugador), el nombre y el avatar se leen del perfil público de Steam (`/profiles/<id>/?xml=1`).
 - `api/steam/me.js`: las sesiones que se crearon sin nombre ni avatar los completan al vuelo, sin tener que volver a iniciar sesión.

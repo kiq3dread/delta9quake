@@ -480,8 +480,18 @@ fetch('stats.json').then(r => r.json()).then(d => {
   document.getElementById('qcMiembros').textContent = m.length || '—';
   document.getElementById('qcElo').textContent = e.length ? Math.round(e.reduce((a,b) => a + b, 0) / e.length).toLocaleString('es-CL') : '—';
 }).catch(() => {});
-fetch('https://api.github.com/repos/foressssst/ioquakelive/releases/latest').then(r => r.json()).then(d => {
-  if (d.tag_name) document.getElementById('ioqlVer').textContent = 'Versión ' + d.tag_name;
+// ioquakelive: "releases/latest" de GitHub ignora las preview, asi que se busca la version mas nueva
+// (preview incluida) y los enlaces de descarga se cambian a ella. Si la API falla, quedan los de "latest".
+fetch('https://api.github.com/repos/foressssst/ioquakelive/releases?per_page=5').then(r => r.json()).then(l => {
+  const d = Array.isArray(l) && l.find(x => !x.draft);
+  if (!d || !d.tag_name) return;
+  document.getElementById('ioqlVer').textContent = 'Versión ' + d.tag_name;
+  const url = {};
+  (d.assets || []).forEach(a => url[a.name] = a.browser_download_url);
+  document.querySelectorAll('a[href*="/ioquakelive/releases/latest/download/"]').forEach(a => {
+    const f = a.href.split('/').pop();
+    if (url[f]) a.href = url[f];
+  });
 }).catch(() => {});
 </script>
 <nav class="scrollnav" aria-label="Moverse por la página">
