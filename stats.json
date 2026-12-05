@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T05:05:57Z",
+ "updated": "2026-12-05T05:22:52Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -4508,7 +4508,7 @@
    "favMode": "ca",
    "style": {
     "matches": 3,
-    "primary": "francotirador",
+    "primary": "ojo",
     "unlocked": [
      "francotirador",
      "ablandador",
@@ -12286,7 +12286,7 @@
    "favMode": "ca",
    "style": {
     "matches": 3,
-    "primary": "francotirador",
+    "primary": "ojo",
     "unlocked": [
      "francotirador",
      "ablandador",
@@ -24676,90 +24676,120 @@
  "playstyles": {
   "server": "Amistosos THC",
   "minMatches": 3,
+  "rarities": [
+   {
+    "id": "normal",
+    "name": "Normal"
+   },
+   {
+    "id": "infrecuente",
+    "name": "Infrecuente"
+   },
+   {
+    "id": "raro",
+    "name": "Raro"
+   },
+   {
+    "id": "legendario",
+    "name": "Legendario"
+   }
+  ],
   "types": [
-   {
-    "id": "francotirador",
-    "name": "Francotirador",
-    "color": "#5ef08a",
-    "legend": "Vive de la railgun: castiga desde lejos y no regala un disparo.",
-    "how": "35% o más de su daño con railgun y 40% o más de precisión con ella"
-   },
-   {
-    "id": "electricista",
-    "name": "Electricista",
-    "color": "#9fd8ff",
-    "legend": "Pegado al rayo: la lightning gun es su arma y la sostiene sobre el rival.",
-    "how": "35% o más de su daño con lightning gun y 34% o más de precisión con ella"
-   },
-   {
-    "id": "artillero",
-    "name": "Artillero",
-    "color": "#ff7a4d",
-    "legend": "Rockets a los pies, splash y control de espacio: la mitad de su daño explota.",
-    "how": "50% o más de su daño con rocket launcher y 30% o más de precisión con él"
-   },
-   {
-    "id": "todoterreno",
-    "name": "Todoterreno",
-    "color": "#e0e0d8",
-    "legend": "Rayo, rail y rocket por partes parejas: se adapta a cada pelea.",
-    "how": "Ninguna arma pasa del 42% de su daño y usa las tres (20% o más cada una)"
-   },
-   {
-    "id": "asesino",
-    "name": "Asesino",
-    "color": "#ff4b3e",
-    "legend": "Remata y sobrevive: mata mucho más de lo que muere.",
-    "how": "K/D de 1,4 o más"
-   },
    {
     "id": "demoledor",
     "name": "Demoledor",
     "color": "#ffb347",
     "legend": "Una máquina de daño: reparte más que nadie por minuto.",
-    "how": "480 de daño por minuto o más"
+    "how": "480 de daño por minuto o más",
+    "rarity": "normal"
    },
    {
     "id": "muralla",
     "name": "Muralla",
     "color": "#4e8dff",
     "legend": "Va al frente y se come el daño del equipo sin perder la pelea.",
-    "how": "440 de daño recibido por minuto o más y daño neto parejo (hace al menos 90% de lo que recibe)"
+    "how": "440 de daño recibido por minuto o más y daño neto parejo (hace al menos 90% de lo que recibe)",
+    "rarity": "normal"
    },
    {
     "id": "ablandador",
     "name": "Ablandador",
     "color": "#c58bff",
     "legend": "Abre las peleas: deja al rival tocado para que el equipo remate.",
-    "how": "450 de daño o más por cada kill propia"
+    "how": "450 de daño o más por cada kill propia",
+    "rarity": "normal"
    },
    {
-    "id": "ojo",
-    "name": "Ojo de halcón",
-    "color": "#3fd8e0",
-    "legend": "Puntería fina con todas las armas: casi no falla.",
-    "how": "38% o más de precisión total"
+    "id": "francotirador",
+    "name": "Francotirador",
+    "color": "#5ef08a",
+    "legend": "Vive de la railgun: castiga desde lejos y no regala un disparo.",
+    "how": "35% o más de su daño con railgun y 40% o más de precisión con ella",
+    "rarity": "infrecuente"
+   },
+   {
+    "id": "electricista",
+    "name": "Electricista",
+    "color": "#9fd8ff",
+    "legend": "Pegado al rayo: la lightning gun es su arma y la sostiene sobre el rival.",
+    "how": "35% o más de su daño con lightning gun y 34% o más de precisión con ella",
+    "rarity": "infrecuente"
+   },
+   {
+    "id": "artillero",
+    "name": "Artillero",
+    "color": "#ff7a4d",
+    "legend": "Rockets a los pies, splash y control de espacio: la mitad de su daño explota.",
+    "how": "50% o más de su daño con rocket launcher y 30% o más de precisión con él",
+    "rarity": "infrecuente"
    },
    {
     "id": "impresionante",
     "name": "Impresionante",
     "color": "#ffd23f",
     "legend": "Colecciona Impressive: rail tras rail sin fallar.",
-    "how": "4,5 medallas Impressive o más por partida"
+    "how": "4,5 medallas Impressive o más por partida",
+    "rarity": "infrecuente"
+   },
+   {
+    "id": "todoterreno",
+    "name": "Todoterreno",
+    "color": "#e0e0d8",
+    "legend": "Rayo, rail y rocket por partes parejas: se adapta a cada pelea.",
+    "how": "Ninguna arma pasa del 42% de su daño y usa las tres (20% o más cada una)",
+    "rarity": "raro"
+   },
+   {
+    "id": "asesino",
+    "name": "Asesino",
+    "color": "#ff4b3e",
+    "legend": "Remata y sobrevive: mata mucho más de lo que muere.",
+    "how": "K/D de 1,4 o más",
+    "rarity": "raro"
+   },
+   {
+    "id": "ojo",
+    "name": "Ojo de halcón",
+    "color": "#3fd8e0",
+    "legend": "Puntería fina con todas las armas: casi no falla.",
+    "how": "38% o más de precisión total",
+    "rarity": "raro"
    },
    {
     "id": "talisman",
     "name": "Talismán",
     "color": "#e8a33c",
     "legend": "Cuando juega, su equipo gana.",
-    "how": "60% de victorias o más (mínimo 5 partidas)"
+    "how": "60% de victorias o más (mínimo 5 partidas)",
+    "rarity": "raro"
    },
    {
     "id": "pro",
     "name": "Pro player",
     "color": "#fff1b8",
     "legend": "Domina todos los estilos: puntería, daño y victorias. El tipo más alto de Delta 9.",
-    "how": "8 o más de los 11 tipos y 10 partidas o más en Amistosos THC"
+    "how": "8 o más de los 11 tipos y 10 partidas o más en Amistosos THC",
+    "rarity": "legendario"
    }
   ],
   "byName": {
@@ -24774,8 +24804,8 @@
    "guico": "talisman",
    "ser": "electricista",
    "agr3sor": "asesino",
-   "kainen": "francotirador",
-   "«mgl»fil0ﾒ": "francotirador",
+   "kainen": "ojo",
+   "«mgl»fil0ﾒ": "ojo",
    "andrew": "francotirador",
    "iwormustdie": "todoterreno",
    "varkov": "artillero",
@@ -24783,7 +24813,7 @@
    "nako": "todoterreno",
    "rickyskull": "artillero",
    "kikedread i&i": "artillero",
-   "fil0ﾒ": "francotirador"
+   "fil0ﾒ": "ojo"
   }
  }
 }
