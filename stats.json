@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T00:26:33Z",
+ "updated": "2026-12-05T00:44:11Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -5012,10 +5012,10 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-05T00:13:43Z",
+   "lastPlayed": "2026-12-05T00:44:09Z",
    "favMode": "ca",
    "style": {
-    "matches": 18,
+    "matches": 19,
     "primary": "artillero",
     "unlocked": [
      "artillero",
@@ -5023,30 +5023,30 @@
     ],
     "close": false,
     "progress": {
-     "francotirador": 0.35,
-     "electricista": 0.728,
+     "francotirador": 0.348,
+     "electricista": 0.731,
      "artillero": 1,
-     "todoterreno": 0.613,
-     "asesino": 0.539,
-     "demoledor": 0.889,
+     "todoterreno": 0.609,
+     "asesino": 0.538,
+     "demoledor": 0.893,
      "muralla": 1,
-     "ablandador": 0.882,
-     "ojo": 0.891,
-     "impresionante": 0.173,
-     "talisman": 0.648
+     "ablandador": 0.88,
+     "ojo": 0.894,
+     "impresionante": 0.175,
+     "talisman": 0.614
     },
     "metrics": {
-     "kd": 0.755,
-     "dpm": 426.575,
-     "rpm": 464.842,
-     "acc": 33.85,
-     "wr": 0.389,
-     "lg": 0.255,
-     "rg": 0.123,
-     "rl": 0.591,
-     "lga": 32.419,
-     "rga": 39.749,
-     "imp": 0.778
+     "kd": 0.753,
+     "dpm": 428.786,
+     "rpm": 472.172,
+     "acc": 33.962,
+     "wr": 0.368,
+     "lg": 0.256,
+     "rg": 0.122,
+     "rl": 0.592,
+     "lga": 32.498,
+     "rga": 40.408,
+     "imp": 0.789
     }
    }
   },
@@ -6392,42 +6392,43 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-05T00:26:31Z",
+   "lastPlayed": "2026-12-05T00:44:09Z",
    "favMode": "ca",
    "style": {
-    "matches": 22,
+    "matches": 23,
     "primary": "muralla",
     "unlocked": [
+     "artillero",
      "demoledor",
      "muralla",
      "ablandador"
     ],
     "close": false,
     "progress": {
-     "francotirador": 0.547,
-     "electricista": 0.833,
-     "artillero": 0.988,
-     "todoterreno": 0.85,
-     "asesino": 0.655,
+     "francotirador": 0.537,
+     "electricista": 0.82,
+     "artillero": 1,
+     "todoterreno": 0.838,
+     "asesino": 0.664,
      "demoledor": 1,
      "muralla": 1,
      "ablandador": 1,
-     "ojo": 0.839,
-     "impresionante": 0.303,
-     "talisman": 0.833
+     "ojo": 0.844,
+     "impresionante": 0.309,
+     "talisman": 0.87
     },
     "metrics": {
-     "kd": 0.917,
-     "dpm": 483.555,
-     "rpm": 465.963,
-     "acc": 31.895,
-     "wr": 0.5,
-     "lg": 0.292,
-     "rg": 0.191,
-     "rl": 0.494,
-     "lga": 32.234,
-     "rga": 33.441,
-     "imp": 1.364
+     "kd": 0.93,
+     "dpm": 489.24,
+     "rpm": 467.117,
+     "acc": 32.072,
+     "wr": 0.522,
+     "lg": 0.287,
+     "rg": 0.188,
+     "rl": 0.501,
+     "lga": 32.237,
+     "rga": 33.703,
+     "imp": 1.391
     }
    }
   },
@@ -8554,38 +8555,41 @@
      "qcGames": 22
     }
    },
-   "lastPlayed": "2026-12-05T00:26:31Z",
+   "lastPlayed": "2026-12-05T00:44:09Z",
    "favMode": "ca",
    "style": {
-    "matches": 2,
-    "primary": null,
-    "unlocked": [],
+    "matches": 3,
+    "primary": "ablandador",
+    "unlocked": [
+     "demoledor",
+     "ablandador"
+    ],
     "close": false,
     "progress": {
-     "francotirador": 0.951,
-     "electricista": 0.471,
-     "artillero": 0.855,
-     "todoterreno": 0.824,
-     "asesino": 0.429,
+     "francotirador": 0.938,
+     "electricista": 0.446,
+     "artillero": 0.989,
+     "todoterreno": 0.781,
+     "asesino": 0.369,
      "demoledor": 1,
-     "muralla": 0.975,
+     "muralla": 0.951,
      "ablandador": 1,
-     "ojo": 0.883,
-     "impresionante": 0.778,
+     "ojo": 0.869,
+     "impresionante": 0.593,
      "talisman": 0.0
     },
     "metrics": {
-     "kd": 0.6,
-     "dpm": 508.11,
-     "rpm": 579.313,
-     "acc": 33.542,
+     "kd": 0.516,
+     "dpm": 511.647,
+     "rpm": 597.9,
+     "acc": 33.017,
      "wr": 0.0,
-     "lg": 0.165,
-     "rg": 0.379,
-     "rl": 0.427,
-     "lga": 31.719,
-     "rga": 38.043,
-     "imp": 3.5
+     "lg": 0.156,
+     "rg": 0.328,
+     "rl": 0.495,
+     "lga": 29.586,
+     "rga": 40.741,
+     "imp": 2.667
     }
    }
   },
@@ -9161,7 +9165,7 @@
    "favMode": "ca",
    "style": {
     "matches": 5,
-    "primary": "ablandador",
+    "primary": "electricista",
     "unlocked": [
      "electricista",
      "ablandador"
@@ -24139,18 +24143,18 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 169,
+  "matches": 170,
   "players": [
    {
     "id": 38,
     "name": "MikeDaniels",
-    "matches": 31,
-    "wins": 11,
+    "matches": 32,
+    "wins": 12,
     "losses": 17,
-    "kills": 240,
-    "deaths": 345,
-    "dmgPerRound": 232,
-    "acc": 33.7,
+    "kills": 249,
+    "deaths": 352,
+    "dmgPerRound": 234,
+    "acc": 33.9,
     "nivelMax": 5
    },
    {
@@ -24168,12 +24172,12 @@
    {
     "id": 30,
     "name": "kikedread I&I",
-    "matches": 60,
+    "matches": 61,
     "wins": 26,
-    "losses": 32,
-    "kills": 521,
-    "deaths": 654,
-    "dmgPerRound": 239,
+    "losses": 33,
+    "kills": 529,
+    "deaths": 665,
+    "dmgPerRound": 238,
     "acc": 35.2,
     "nivelMax": 2
    },
@@ -24404,9 +24408,56 @@
     "dmgPerRound": 126,
     "acc": 32.6,
     "nivelMax": null
+   },
+   {
+    "id": 51,
+    "name": "RickySkull",
+    "matches": 1,
+    "wins": 0,
+    "losses": 1,
+    "kills": 4,
+    "deaths": 11,
+    "dmgPerRound": 222,
+    "acc": 31.8,
+    "nivelMax": null
    }
   ],
   "recent": [
+   {
+    "date": "2026-12-05T00:44:09Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": 5,
+    "bots": 1,
+    "duration": 385,
+    "quit": null,
+    "players": [
+     {
+      "name": "MikeDaniels",
+      "kills": 9,
+      "deaths": 7,
+      "dmg": 4148,
+      "quit": null,
+      "won": true
+     },
+     {
+      "name": "RickySkull",
+      "kills": 4,
+      "deaths": 11,
+      "dmg": 3326,
+      "quit": null,
+      "won": false
+     },
+     {
+      "name": "kikedread I&I",
+      "kills": 8,
+      "deaths": 11,
+      "dmg": 3067,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
    {
     "date": "2026-12-04T22:22:57Z",
     "map": "thunderstruck",
@@ -24587,25 +24638,6 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-11-30T00:48:00Z",
-    "map": "thunderstruck",
-    "scoreRed": 0,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 274,
-    "quit": null,
-    "players": [
-     {
-      "name": "Polluelo",
-      "kills": 10,
-      "deaths": 0,
-      "dmg": 3091,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ]
  },
@@ -24701,7 +24733,7 @@
    "re1ko": "talisman",
    "krozev": "talisman",
    "guico": "talisman",
-   "ser": "ablandador",
+   "ser": "electricista",
    "agr3sor": "asesino",
    "kainen": "francotirador",
    "«mgl»fil0ﾒ": "francotirador",
@@ -24710,6 +24742,7 @@
    "varkov": "artillero",
    "|zer0|": "artillero",
    "nako": "todoterreno",
+   "rickyskull": "ablandador",
    "kikedread i&i": "artillero",
    "fil0ﾒ": "francotirador"
   }
