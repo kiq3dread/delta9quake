@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:25:29Z",
+ "updated": "2026-12-05T16:11:59Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6439,7 +6439,7 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-05T00:44:09Z",
+   "lastPlayed": "2026-12-05T16:11:57Z",
    "favMode": "ca",
    "style": {
     "matches": 23,
@@ -7673,23 +7673,6 @@
      "elo": 1500,
      "qcGames": 2
     },
-    "tdm": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -7725,6 +7708,23 @@
      "qcGames": 0
     },
     "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -24175,18 +24175,18 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 170,
+  "matches": 171,
   "players": [
    {
     "id": 38,
     "name": "MikeDaniels",
-    "matches": 32,
-    "wins": 12,
+    "matches": 33,
+    "wins": 13,
     "losses": 17,
-    "kills": 249,
-    "deaths": 352,
-    "dmgPerRound": 234,
-    "acc": 33.9,
+    "kills": 260,
+    "deaths": 361,
+    "dmgPerRound": 235,
+    "acc": 34.0,
     "nivelMax": 5
    },
    {
@@ -24456,6 +24456,25 @@
   ],
   "recent": [
    {
+    "date": "2026-12-05T16:11:57Z",
+    "map": "thunderstruck",
+    "scoreRed": 7,
+    "scoreBlue": 10,
+    "bots": 4,
+    "duration": 455,
+    "quit": null,
+    "players": [
+     {
+      "name": "MikeDaniels",
+      "kills": 11,
+      "deaths": 9,
+      "dmg": 4241,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-05T00:44:09Z",
     "map": "thunderstruck",
     "scoreRed": 10,
@@ -24649,25 +24668,6 @@
       "dmg": 5185,
       "quit": null,
       "won": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-01T14:45:00Z",
-    "map": "thunderstruck",
-    "scoreRed": 5,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 410,
-    "quit": null,
-    "players": [
-     {
-      "name": "Lucifer",
-      "kills": 10,
-      "deaths": 5,
-      "dmg": 4476,
-      "quit": null,
-      "won": true
      }
     ]
    }
