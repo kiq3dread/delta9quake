@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-05
 
+**Para que la página aparezca en Google**
+- `index.html`, `stats.html` y `bot.html`: títulos y descripciones con lo que la gente busca (Quake Live, Chile, Delta 9, clan, ranking), `canonical` a `https://www.delta9quake.com/...`, `robots` y la vista previa completa al compartir (Open Graph con URL, tamaño y texto de la imagen, y tarjeta grande para X).
+- Portada: datos estructurados (JSON-LD) del clan (`Organization`: nombre, otros nombres, logo, 1998, Discord y QuakeClub) y del sitio (`WebSite`). La etiqueta "CLAN THC Δ9 · QUAKE LIVE" pasa a ser el `<h1>`; se ve igual (comparado antes y después, en PC y celular).
+- Nuevos `robots.txt` (todo abierto menos `/api/` y los `.md`) y `sitemap.xml` (las 3 páginas).
+- Falta, con la cuenta de Google del clan: agregar el dominio en Google Search Console y enviar el sitemap.
+
 **Tipo de jugador nuevo: Pro player (el más alto)**
 - Se desbloquea con **8 o más de los 11 tipos y 10 partidas o más** en Amistosos THC. Los 11 juntos no se pueden (Artillero y Todoterreno se contradicen), así que el máximo real es 10. Si lo tiene, siempre es su tipo principal.
 - Ícono de corona con un Δ, color dorado claro y un brillo suave (`PSI.pro` y `.psa.pro` en `stats.html`). Lo demás (perfil, tabla de tipos, "de 12", arquetipo) sale solo de `stats.json`.

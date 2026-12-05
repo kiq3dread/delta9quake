@@ -29,6 +29,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 - **Letras:** Chakra Petch (títulos, menú), Inter (textos) y JetBrains Mono (números). Se probó una tipografía retro en todo el sitio y se descartó porque deformaba la página; mantener estas tres.
 - **Fondo de la portada:** gris oscuro liso (`--bg: #1b1d21`); la cabecera y la lava se difuminan hacia ese gris. Estadísticas y Bot Training usan su fondo de Quake III Arena.
 - **Celular:** probar siempre en 360–390 px de ancho; nada debe desbordar horizontalmente.
+- **Google:** cada página tiene `canonical`, descripción y Open Graph en el `<head>`. Si agregas una página nueva, ponle lo mismo y súmala a `sitemap.xml`.
 - Revisa `CAMBIOS.md` para ver qué cambió últimamente y por qué.
 
 ## Login con Steam
