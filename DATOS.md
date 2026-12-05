@@ -79,6 +79,8 @@ Los agrega **`estilos.py`** (junto a `publicar_web.py`, en el PC del clan), just
 
 Las condiciones de cada tipo están en `TIPOS`, dentro de `estilos.py`. Los íconos (SVG) están en `stats.html`, en `PSI`.
 
+**Pro player** (`id: "pro"`, siempre el último de `types`) es el tipo más alto: 8 o más de los otros 11 desbloqueados y 10 partidas o más. Si lo tiene, `primary` es `"pro"`. `metrics.tipos` = cuántos de los 11 tiene y `metrics.rla` = precisión con rocket.
+
 ## Perfil de juego (hexágono, ataque/defensa, skills y arquetipo)
 
 Se calcula **en el navegador** (`stats.html`, función `playStyle`), con los datos del modo elegido que ya trae `players[].modes[modo]`. No necesita campos nuevos en `stats.json`.

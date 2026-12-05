@@ -2,6 +2,16 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-05
+
+**Tipo de jugador nuevo: Pro player (el más alto)**
+- Se desbloquea con **8 o más de los 11 tipos y 10 partidas o más** en Amistosos THC. Los 11 juntos no se pueden (Artillero y Todoterreno se contradicen), así que el máximo real es 10. Si lo tiene, siempre es su tipo principal.
+- Ícono de corona con un Δ, color dorado claro y un brillo suave (`PSI.pro` y `.psa.pro` en `stats.html`). Lo demás (perfil, tabla de tipos, "de 12", arquetipo) sale solo de `stats.json`.
+- Al publicarlo nadie lo tiene: el más cerca es Re1Ko (6 tipos y 8 partidas).
+
+**Artillero pide también precisión**
+- Ahora: 50% o más de su daño con rocket launcher **y 30% o más de precisión con él** (métrica `rla`). Nadie perdió el tipo.
+
 ## 2026-12-04
 
 **Perfil: recuadro "¿Cómo subo mi skill?"**
