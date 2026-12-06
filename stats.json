@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T23:56:17Z",
+ "updated": "2026-12-06T23:58:46Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6441,7 +6441,7 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-06T23:55:13Z",
+   "lastPlayed": "2026-12-06T23:58:44Z",
    "favMode": "ca",
    "style": {
     "matches": 28,
@@ -23758,17 +23758,17 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 172,
+  "matches": 173,
   "players": [
    {
     "id": 38,
     "name": "MikeDaniels",
-    "matches": 34,
+    "matches": 35,
     "wins": 13,
-    "losses": 18,
-    "kills": 262,
-    "deaths": 371,
-    "dmgPerRound": 231,
+    "losses": 19,
+    "kills": 263,
+    "deaths": 373,
+    "dmgPerRound": 232,
     "acc": 33.9,
     "nivelMax": 5
    },
@@ -24039,6 +24039,27 @@
   ],
   "recent": [
    {
+    "date": "2026-12-06T23:58:44Z",
+    "map": "thunderstruck",
+    "scoreRed": 2,
+    "scoreBlue": -999,
+    "bots": 1,
+    "duration": 86,
+    "quit": [
+     "MikeDaniels"
+    ],
+    "players": [
+     {
+      "name": "MikeDaniels",
+      "kills": 1,
+      "deaths": 2,
+      "dmg": 762,
+      "quit": true,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2026-12-06T23:55:13Z",
     "map": "thunderstruck",
     "scoreRed": 10,
@@ -24232,25 +24253,6 @@
       "dmg": 2637,
       "quit": null,
       "won": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-02T00:49:50Z",
-    "map": "thunderstruck",
-    "scoreRed": 1,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 294,
-    "quit": null,
-    "players": [
-     {
-      "name": "kikedread",
-      "kills": 10,
-      "deaths": 1,
-      "dmg": 3405,
-      "quit": null,
-      "won": true
      }
     ]
    }
