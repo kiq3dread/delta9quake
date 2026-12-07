@@ -9,6 +9,6 @@ module.exports = async (req, res) => {
   const lista = [...miembros()].filter(([, name]) => name);
   const info = await summaries(lista.map(([id]) => id));
   const avatars = {};
-  lista.forEach(([id, name]) => { if (info[id]?.avatar) avatars[cleanName(name)] = info[id].avatar; });
+  lista.forEach(([id, name]) => { if (info[id]?.avatar && !/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb/.test(info[id].avatar)) avatars[cleanName(name)] = info[id].avatar; });
   res.end(JSON.stringify({ avatars }));
 };

@@ -36,7 +36,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 
 `stats.html` tiene un botón **Entrar con Steam** (OpenID oficial de Steam, sin contraseñas en nuestro sitio). Sirve para desbloquear el **Entrenador** de Miembros, que solo ven los integrantes de Delta 9.
 
-Rutas: `/api/steam/login` → Steam → `/api/steam/callback` (verifica con Steam y crea la cookie firmada `d9s`, 30 días) · `/api/steam/me` (quién está conectado, sin devolver el Steam ID) · `/api/steam/logout` · `/api/steam/avatars` (avatares de los miembros).
+Rutas: `/api/steam/login` → Steam → `/api/steam/callback` (verifica con Steam y crea la cookie firmada `d9s`, 30 días) · `/api/steam/me` (quién está conectado, sin devolver el Steam ID) · `/api/steam/logout` · `/api/steam/avatars` (avatares de los miembros)
 
 **Variables de entorno en Vercel** (Project → Settings → Environment Variables, para Production). Nunca en el repo:
 

@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-07
+
+**Avatares de Steam con los Steam ID de QuakeClub (script del PC del clan)**
+- Nuevo `avatares.py` para el PC del clan (va después de `armar_web.py`): baja de los rankings públicos de QuakeClub el Steam ID de cada jugador registrado y lo guarda en la base local privada `steam_ids.json`, junto con los de nuestras partidas (`partidas.jsonl`, que tienen prioridad). Luego pide a Steam el avatar y escribe **solo la URL** en `players[].avatar` de `stats.json`. Los Steam ID nunca llegan al repo.
+- `api/steam/avatars.js` descarta el avatar "?" por defecto de Steam (se muestra el logo).
+
 ## 2026-12-05
 
 **Descarga de ioquakelive: siempre la versión más nueva (preview incluida)**
