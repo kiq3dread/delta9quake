@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:25:36Z",
+ "updated": "2026-12-07T22:44:50Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6512,7 +6512,7 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-06T23:58:44Z",
+   "lastPlayed": "2026-12-07T22:44:48Z",
    "favMode": "ca",
    "style": {
     "matches": 28,
@@ -7512,23 +7512,6 @@
      "elo": 1500,
      "qcGames": 5
     },
-    "tdm": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1707,
-     "qcGames": 3
-    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -7544,6 +7527,23 @@
      "medals": {},
      "weapons": {},
      "elo": 1500,
+     "qcGames": 3
+    },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1707,
      "qcGames": 3
     }
    },
@@ -23857,18 +23857,18 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 173,
+  "matches": 174,
   "players": [
    {
     "id": 38,
     "name": "MikeDaniels",
-    "matches": 35,
+    "matches": 36,
     "wins": 13,
-    "losses": 19,
-    "kills": 263,
-    "deaths": 373,
-    "dmgPerRound": 232,
-    "acc": 33.9,
+    "losses": 20,
+    "kills": 269,
+    "deaths": 383,
+    "dmgPerRound": 236,
+    "acc": 34.0,
     "nivelMax": 5
    },
    {
@@ -24138,6 +24138,27 @@
   ],
   "recent": [
    {
+    "date": "2026-12-07T22:44:48Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": -999,
+    "bots": 1,
+    "duration": 434,
+    "quit": [
+     "MikeDaniels"
+    ],
+    "players": [
+     {
+      "name": "MikeDaniels",
+      "kills": 6,
+      "deaths": 10,
+      "dmg": 3904,
+      "quit": true,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2026-12-06T23:58:44Z",
     "map": "thunderstruck",
     "scoreRed": 2,
@@ -24332,25 +24353,6 @@
       "deaths": 2,
       "dmg": 801,
       "quit": true,
-      "won": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-03T05:36:35Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 4,
-    "bots": 1,
-    "duration": 380,
-    "quit": null,
-    "players": [
-     {
-      "name": "yisus",
-      "kills": 4,
-      "deaths": 10,
-      "dmg": 2637,
-      "quit": null,
       "won": false
      }
     ]
