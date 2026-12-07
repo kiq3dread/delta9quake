@@ -8,6 +8,15 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Nuevo `avatares.py` para el PC del clan (va después de `armar_web.py`): baja de los rankings públicos de QuakeClub el Steam ID de cada jugador registrado y lo guarda en la base local privada `steam_ids.json`, junto con los de nuestras partidas (`partidas.jsonl`, que tienen prioridad). Luego pide a Steam el avatar y escribe **solo la URL** en `players[].avatar` de `stats.json`. Los Steam ID nunca llegan al repo.
 - `api/steam/avatars.js` descarta el avatar "?" por defecto de Steam (se muestra el logo).
 
+## 2026-12-07
+
+**Mi perfil y Entrenador personal (privado)**
+- Nuevo menú **Mi perfil** (`stats.html#yo`): con la sesión de Steam abre el perfil del jugador que inició sesión. Sin sesión pide entrar con Steam.
+- Nueva sección **Entrenador** en el perfil de cada jugador: sus ejes más bajos con su número frente a la mitad del servidor, consejos y un ejercicio; sus fortalezas y cómo aprovecharlas; su peor y mejor arma frente a quienes la usan; racha reciente; mejor y peor mapa; siguiente nivel del bot. Solo lo ve **el propio jugador** y los **miembros Δ9** (que pueden ver el de cualquiera); a los demás les sale bloqueado.
+- La ayuda "¿Cómo subo mi skill?" ya no muestra los ejes más bajos de un jugador a quien no puede ver su entrenador (solo la explicación general).
+- Cómo se reconoce al jugador: `/api/steam/me` devuelve `sh` = sha256("delta9:" + Steam ID) recortado a 20 letras, y `avatares.py` (PC del clan) agrega el mismo `players[].sh` a `stats.json`. Los miembros también por su nombre en `DELTA9_MIEMBROS`. Nunca va el Steam ID.
+- Límite: es un bloqueo de la página. Los datos con que se calcula (los de `stats.json`) siguen siendo públicos.
+
 ## 2026-12-05
 
 **Descarga de ioquakelive: siempre la versión más nueva (preview incluida)**

@@ -50,6 +50,8 @@ Para actualizar la web basta con **reemplazar `stats.json`** y hacer commit. Ver
 }
 ```
 
+**Huella para "Mi perfil" (`players[].sh`, opcional):** sha256 de `"delta9:" + Steam ID`, en hexadecimal, recortado a 20 letras. La agrega `avatares.py` en el PC del clan; `/api/steam/me` calcula la misma huella del que inició sesión y así la página sabe cuál es su perfil y si puede ver su Entrenador. No es el Steam ID ni permite sacarlo directo.
+
 **Avatares de Steam (`players[].avatar`, opcional):** `armar_web.py` puede pedirlos con `ISteamUser/GetPlayerSummaries` (campo `avatarfull`) usando los Steam ID de `partidas.jsonl` y guardar solo la URL. Si falta, la página muestra el logo de Steam. Los agrega `avatares.py` (PC del clan, después de `armar_web.py`): junta los Steam ID de `partidas.jsonl` y los de los rankings públicos de QuakeClub en la base privada `steam_ids.json` y escribe solo la URL del avatar. Los de los miembros también llegan solos desde `/api/steam/avatars` (variable `DELTA9_MIEMBROS` en Vercel, ver `README.md`).
 
 Los nombres pueden traer colores de Quake (`^1`, `^7`…): la página los limpia sola.

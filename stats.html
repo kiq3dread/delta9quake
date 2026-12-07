@@ -72,6 +72,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav a{padding:.5rem .8rem;border-radius:6px;font:600 .78rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .nav a:hover{color:var(--fg);background:var(--card)}
 .nav a.on{color:var(--fg);background:var(--card2);box-shadow:inset 0 -2px 0 var(--red)}
+@media (min-width:861px) and (max-width:1400px){.nav a{padding:.5rem .55rem;letter-spacing:.07em}}
 .preview{margin-left:auto;font:600 .65rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,176,32,.35);padding:.2rem .5rem;border-radius:4px;white-space:nowrap}
 
 /* portada */
@@ -637,6 +638,7 @@ h1 .sav.xl{vertical-align:-14px}
     <a href="#partidas" data-v="partidas">Partidas</a>
     <a href="#armas" data-v="armas">Armas</a>
     <a href="#miembros" data-v="miembros">Miembros</a>
+    <a href="#yo" data-v="yo">Mi perfil</a>
     <a href="bot.html">Bot Training</a>
   </nav>
   <div class="stm" id="stm"></div>
@@ -824,7 +826,14 @@ const avNone = cls => `<span class="sav none ${cls}" title="Sin avatar de Steam 
 const av = (name, cls = '') => { const u = avUrl(name);
   return u ? `<img class="sav ${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sav none ${cls}',innerHTML:window.D9STEAM}))">` : avNone(cls); };
 window.D9STEAM = STEAM;
-const isMe = name => ME.member && ME.player && psClean(ME.player) === psClean(name);
+// Quién soy: miembros por su nombre en DELTA9_MIEMBROS (ME.player); el resto por players[].sh = sha256("delta9:" + Steam ID)
+// recortado, que agrega avatares.py en el PC del clan (stats.json nunca lleva el Steam ID). ME.sh lo da /api/steam/me.
+const myP = () => { if (!ME.logged) return null;
+  if (ME.player) { const p = byName[ME.player] || PLAYERS.find(x => psClean(x.name) === psClean(ME.player)); if (p) return p; }
+  return ME.sh ? PLAYERS.find(x => x.sh && x.sh === ME.sh) || null : null; };
+const isMe = name => { const m = myP(); return !!m && psClean(m.name) === psClean(name); };
+// El entrenador personal lo ve el propio jugador y los miembros Δ9 (que pueden ver el de cualquiera)
+const canCoach = p => ME.logged && (ME.member || isMe(p.name));
 const loginUrl = () => '/api/steam/login?next=' + encodeURIComponent('/stats.html' + (location.hash || '#miembros'));
 function renderLogin() {
   const el = document.getElementById('stm'); if (!el) return;
@@ -1170,6 +1179,12 @@ function comoSubir(p, sc) {
   const peers = PLAYERS.filter(x => x.rounds >= 30);
   const ax = RX.filter(a => sc[a.k] != null).sort((a,b) => sc[a.k] - sc[b.k]).slice(0, 2);
   if (!ax.length) return '';
+  if (!canCoach(p)) return `<div class="ckmodal" id="ckm" hidden role="dialog" aria-modal="true" aria-label="Ayuda skills"><div class="box cosk"><button type="button" class="ckx" data-ckclose aria-label="Cerrar">×</button><h3>⬆ ¿Cómo se sube el skill?</h3>
+    <p class="ck-sub">Los puntos débiles y consejos de cada jugador están en su <b>Entrenador</b>, que solo ve él mismo (con su Steam) y los miembros Δ9.</p>
+    <details open><summary>Cómo funciona el nivel de skill</summary>
+      <ul><li>Cada eje es un <b>percentil del 1 al 99</b> frente a los jugadores de ${modo.toUpperCase()} con 30 o más rondas.</li>
+        <li>El nivel de skill es la suma de los 6 ejes (máximo 594) y se mide <b>por ronda</b>.</li>
+        <li>Es una comparación con los demás: puede bajar si el resto mejora.</li></ul></details></div></div>`;
   const tot = skillOf(p), t = tot != null ? skTier(tot) : null, nx = t ? SK_TIERS[SK_TIERS.indexOf(t) + 1] : null;
   const med = a => { const v = peers.map(a.f).filter(x => x != null).sort((x,y) => x - y); return v.length ? v[Math.floor(v.length/2)] : null; };
   return `<div class="ckmodal" id="ckm" hidden role="dialog" aria-modal="true" aria-label="Ayuda skills"><div class="box cosk"><button type="button" class="ckx" data-ckclose aria-label="Cerrar">×</button><h3>⬆ ¿Cómo subo mi skill?</h3>
@@ -1259,7 +1274,71 @@ function playStyle(p) {
     ${comoSubir(p, sc)}</section>`;
 }
 
-function vPlayer(id) {
+
+// ===== Entrenador personal: lo ve el propio jugador (logueado con su Steam) y los miembros Δ9 =====
+const TIPS3 = {atk:'Ejercicio: en el Bot Training juega 5 rondas buscando meter 100 de daño antes de los primeros 20 segundos.',
+  acc:'Ejercicio: 10 minutos de rail y LG contra el bot antes de jugar; si te pasas del objetivo, baja un poco la sensibilidad.',
+  let:'Ejercicio: cuando un rival quede bajo, no cambies de objetivo hasta rematarlo o perderlo de vista.',
+  sur:'Ejercicio: cuenta cuántas veces mueres sin haber hecho daño en la ronda y apunta a la mitad la próxima vez.',
+  agu:'Ejercicio: después de cada intercambio cambia de posición; no te quedes en el mismo ángulo.',
+  ver:'Ejercicio: una partida entera usando a propósito tu segunda y tercera arma.'};
+function coachTips(p) {
+  const tips = [], ws = W(), r = p.rounds || 0;
+  if (r < 10) return {tips, few: true};
+  const {sc} = radarScores(p), peers = PLAYERS.filter(x => x.rounds >= 30);
+  const med = a => { const v = peers.map(a.f).filter(x => x != null).sort((x,y) => x - y); return v.length ? v[Math.floor(v.length/2)] : null; };
+  const low = RX.filter(a => sc[a.k] != null).sort((a,b) => sc[a.k] - sc[b.k]);
+  low.filter(a => sc[a.k] < 45).slice(0, 3).forEach(a => { const mine = a.f(p), m = med(a);
+    tips.push({t:'mejorar', w: 60 - sc[a.k], h: `${a.n} · ${sc[a.k]}/99`,
+      d: `Tú: ${mine != null ? AXV[a.k](mine) : '—'} ${AXU[a.k]} · mitad del servidor: ${m != null ? AXV[a.k](m) : '—'}. ${TIPS[a.k][0]} ${TIPS[a.k][1]} <b>${TIPS3[a.k]}</b>`}); });
+  if (!tips.length && low.length) { const a = low[0];
+    tips.push({t:'mejorar', w: 10, h: `${a.n} · ${sc[a.k]}/99 (tu eje más bajo)`, d: `No tienes ejes bajo el promedio. Para subir de nivel, lo que más rinde es mejorar aquí: ${TIPS[a.k][0]}`}); }
+  RX.filter(a => sc[a.k] != null && sc[a.k] >= 65).sort((a,b) => sc[b.k] - sc[a.k]).slice(0, 2).forEach(a =>
+    tips.push({t:'fuerte', w: sc[a.k] - 50, h: `${a.n} · ${sc[a.k]}/99`, d: `Es tu fortaleza: superas al ${sc[a.k]}% del servidor. Juega a esto: ${({atk:'entra primero a la pelea y abre espacio para tu equipo', acc:'toma posiciones de lejos con rail o LG', let:'encárgate de rematar a los que tu equipo deja bajos', sur:'puedes jugar más adelantado, tu equipo depende de que sigas vivo', agu:'busca los intercambios largos, los ganas', ver:'adáptate a cada mapa: tienes armas para todo'})[a.k]}.`}));
+  // armas: la peor y la mejor frente a quienes las usan (20+ kills)
+  const wq = Object.entries(p.weapons || {}).filter(([k,w]) => ['rg','lg','rl','sg','pg','gl'].includes(k) && (w.kills||0) >= 10).map(([k,w]) => {
+    const accs = PLAYERS.filter(x => x.rounds >= 10).map(x => x.weapons?.[k]).filter(x => x && x.kills >= 10).map(x => x.acc);
+    return accs.length >= 6 ? {k, w, q: pctl(accs, w.acc), m: accs.slice().sort((a,b) => a - b)[Math.floor(accs.length/2)]} : null; }).filter(Boolean);
+  const wb = wq.slice().sort((a,b) => a.q - b.q)[0], wt = wq.slice().sort((a,b) => b.q - a.q)[0];
+  if (wb && wb.q < 40) tips.push({t:'mejorar', w: 45 - wb.q, h: `${ws[wb.k] || wb.k} · ${pct(wb.w.acc)} (mitad del servidor ${pct(wb.m)})`, d: `Es el arma donde más pierdes contra quienes la usan (${wb.w.kills} kills). ${({rg:'Rail: dispara cuando la mira ya está quieta, no mientras la mueves.', lg:'LG: sigue al rival con el brazo, no a tirones; pelea a media distancia.', rl:'Rocket: apunta a los pies y a donde va a caer el rival, no a donde está.', sg:'Shotgun: solo de muy cerca; acércate por una esquina antes de disparar.', pg:'Plasma: úsala en pasillos y para cerrar el paso, no de lejos.', gl:'Granadas: rebótalas en las paredes hacia los ítems y salidas.'})[wb.k] || ''}`});
+  if (wt && wt.q >= 70 && (!wb || wt.k !== wb.k)) tips.push({t:'fuerte', w: wt.q - 50, h: `${ws[wt.k] || wt.k} · ${pct(wt.w.acc)}`, d: `Tu mejor arma: mejor precisión que el ${wt.q}% de quienes la usan. Busca las posiciones y mapas donde puedes usarla más.`});
+  // tendencia en sus partidas
+  const mine = MATCHES.map(m => ({m, j: [...m.red, ...m.blue].find(j => j.name === p.name)})).filter(x => x.j && x.j.won != null);
+  if (mine.length >= 8) { const n = Math.min(8, Math.floor(mine.length / 2)), a = mine.slice(0, n), b = mine.slice(n, n * 2);
+    const wr = L => L.filter(x => x.j.won).length / L.length, dm = L => L.reduce((t,x) => t + (x.j.dmg||0), 0) / L.length;
+    if (wr(a) - wr(b) >= .2 || dm(a) > dm(b) * 1.15) tips.push({t:'fuerte', w: 25, h: `Vas en alza · últimas ${n} partidas`, d: `${Math.round(wr(a)*100)}% de victorias y ${nf(dm(a))} de daño por partida (antes ${Math.round(wr(b)*100)}% y ${nf(dm(b))}). Sigue así.`});
+    else if (wr(b) - wr(a) >= .2 || dm(a) < dm(b) * .85) tips.push({t:'mejorar', w: 25, h: `Bajón reciente · últimas ${n} partidas`, d: `${Math.round(wr(a)*100)}% de victorias y ${nf(dm(a))} de daño por partida (antes ${Math.round(wr(b)*100)}% y ${nf(dm(b))}). Calienta con el bot antes de jugar y revisa si pierdes siempre en los mismos mapas.`}); }
+  // mapas
+  const mp = {}; mine.forEach(x => { const t = mp[x.m.map] ||= {w:0, n:0}; t.n++; if (x.j.won) t.w++; });
+  const ML = Object.entries(mp).filter(([,t]) => t.n >= 3).map(([k,t]) => ({k, r: t.w / t.n, n: t.n})).sort((a,b) => b.r - a.r);
+  if (ML.length >= 2 && ML[0].r > ML[ML.length-1].r) tips.push({t:'info', w: 8, h: `Mapas · mejor ${esc(ML[0].k)} (${Math.round(ML[0].r*100)}%) · peor ${esc(ML[ML.length-1].k)} (${Math.round(ML[ML.length-1].r*100)}%)`, d: `Con 3 o más partidas en cada uno. Aprende las rutas y dónde están la armadura y la mega en ${esc(ML[ML.length-1].k)}.`});
+  // bot
+  const nb = p.ratings?.bot?.nivelMax;
+  if (nb != null && nb < 5) tips.push({t:'info', w: 6, h: `Bot Training · nivel ${nb} de 5`, d: `Siguiente desafío: ganarle al bot en nivel ${nb + 1}. Es la mejor práctica para tus ejes bajos.`});
+  if (r < 30) tips.push({t:'info', w: 4, h: `Solo ${r} rondas en ${modo.toUpperCase()}`, d: 'Con 30 rondas los consejos son más confiables.'});
+  const order = {mejorar:0, fuerte:1, info:2};
+  tips.sort((a,b) => order[a.t] - order[b.t] || b.w - a.w);
+  return {tips, few: false};
+}
+function coachSection(p) {
+  const M = modo.toUpperCase(), lock = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2" fill="#66c0f4"/><path d="M8 10.5V7.5a4 4 0 018 0v3" fill="none" stroke="#66c0f4" stroke-width="2.2"/></svg>';
+  let body;
+  if (!ME.logged) body = `<div class="lockbox"><b>${lock}Entrenador privado</b><p>Los puntos débiles y consejos de cada jugador solo los ve él mismo y los miembros de Delta 9. Si este es tu perfil, entra con tu cuenta de Steam.</p><a class="stm-btn" href="${loginUrl()}">${STEAM}<span>Entrar con Steam</span></a></div>`;
+  else if (!canCoach(p)) body = `<div class="lockbox"><b>${lock}Entrenador privado</b><p>Este entrenador solo lo ve <span style="color:var(--fg)">${esc(p.name.replace(/\^[0-9]/g, ''))}</span> y los miembros Δ9.${myP() ? ` Tu entrenador está en <a href="#yo">Mi perfil</a>.` : ''}</p></div>`;
+  else { const {tips, few} = coachTips(p);
+    body = few ? `<p class="muted">Con 10 rondas en ${M} aparecen los consejos (lleva ${p.rounds || 0}).</p>`
+      : tips.slice(0, 8).map(x => `<div class="tip ${x.t}"><span class="ti">${x.t==='mejorar'?'▲':x.t==='fuerte'?'★':'i'}</span><div><b>${x.h}</b><p>${x.d}</p></div></div>`).join('') || '<p class="muted">Faltan partidas para dar recomendaciones.</p>'; }
+  const who = canCoach(p) && !isMe(p.name) ? ' · lo ves porque eres miembro Δ9' : '';
+  return `<section class="sec"><h2>Entrenador <small>${M} · tus falencias, fortalezas y qué practicar · privado${who}</small></h2><div class="box cbox trainer">${body}</div></section>`;
+}
+function vYo() {
+  const head = '<section class="view"><section class="sec"><h2>Mi perfil</h2>';
+  if (!ME.logged) return `${head}<div class="box lockbox"><b>Entra con tu Steam para ver tu perfil</b><p>Aquí verás tus estadísticas y tu Entrenador personal: tus puntos débiles, tus fortalezas y qué practicar. Solo tú (y los miembros Δ9) pueden verlo.</p><a class="stm-btn" href="${loginUrl().replace(encodeURIComponent('#miembros'), encodeURIComponent('#yo'))}">${STEAM}<span>Entrar con Steam</span></a></div></section></section>`;
+  const p = myP();
+  if (!p) return `${head}<div class="box empty">Iniciaste sesión como <b>${esc(ME.name)}</b>, pero todavía no encontramos partidas tuyas en nuestros servidores (o el PC del clan aún no sube la última actualización). Juega en los servidores Delta 9 y vuelve en un rato.</div></section></section>`;
+  return vPlayer(p.id, true);
+}
+function vPlayer(id, yo) {
   const p = byId[id];
   if (!p) return `<div class="empty">No encontramos a ese jugador.</div>`;
   const ws = W(), bot = p.ratings?.bot;
@@ -1268,7 +1347,7 @@ function vPlayer(id) {
   const meds = Object.entries(p.medals||{}).sort((a,b) => b[1]-a[1]);
   const mine = MATCHES.map(m => ({m, j:[...m.red,...m.blue].find(j => j.name === p.name)})).filter(x => x.j);
   return `<section class="view">
-    <a class="back" href="#ranking">← Ranking</a>
+    ${yo ? '' : '<a class="back" href="#ranking">← Ranking</a>'}
     <div class="head"><div>
         <div class="eyebrow">${p.country?esc(p.country.toUpperCase())+' · ':''}${p.favMode?'Modo favorito '+esc(p.favMode.toUpperCase())+' · ':''}Última vez ${fecha(p.lastPlayed)}</div>
         <h1>${av(p.name, 'xl')}${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}${skBadge(p, true)}</h1></div>
@@ -1285,6 +1364,7 @@ function vPlayer(id) {
       <div class="box stat"><small>Mejor arma</small><strong style="font-size:1rem">${bestW(p)}</strong></div>
     </div>
     ${playStyle(p)}
+    ${coachSection(p)}
     ${psSection(p)}
     <div class="two sec">
       <div><h2>Precisión por arma</h2>
@@ -1460,10 +1540,11 @@ function initSearch() {
 function render() {
   const h = (location.hash || '#inicio').slice(1);
   let html, nav = h;
-  if (h.startsWith('p-')) { html = vPlayer(+h.slice(2)); nav = 'ranking'; }
+  if (h === 'yo') html = vYo();
+  else if (h.startsWith('p-')) { html = vPlayer(+h.slice(2)); nav = myP() && myP().id === +h.slice(2) ? 'yo' : 'ranking'; }
   else if (h.startsWith('m-')) { html = vMatch(+h.slice(2)); nav = 'partidas'; }
   else html = ({ranking:vRanking, partidas:vPartidas, armas:vArmas, miembros:vMiembros}[h] || vInicio)();
-  if (!['ranking','partidas','armas','miembros'].includes(nav)) nav = 'inicio';
+  if (!['ranking','partidas','armas','miembros','yo'].includes(nav)) nav = 'inicio';
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === nav));
   const cover = document.querySelector('.cover'); if (cover) cover.style.display = nav === 'inicio' ? '' : 'none';   // título y cifras generales: solo en Resumen
   app.innerHTML = html;

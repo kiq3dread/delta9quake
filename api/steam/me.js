@@ -1,6 +1,9 @@
 // GET /api/steam/me → quién inició sesión. No devuelve el Steam ID.
-// { configured, logged, name, avatar, member, player }   player = nombre en stats.json (si está en DELTA9_MIEMBROS)
+// { configured, logged, name, avatar, member, player, sh }   player = nombre en stats.json (si está en DELTA9_MIEMBROS)
+// sh = sha256("delta9:" + Steam ID) recortado: la página busca el jugador con el mismo players[].sh (lo agrega avatares.py).
+const crypto = require('crypto');
 const { readSession, miembros, summaries } = require('../_lib/steam');
+const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
 
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -15,5 +18,6 @@ module.exports = async (req, res) => {
     name: s.n || 'Jugador de Steam', avatar: s.a || null,
     member: lista.has(s.sid),               // se revisa en cada visita: sacar a alguien de la lista le quita el acceso
     player: lista.get(s.sid) || null,
+    sh: huella(s.sid),
   }));
 };
