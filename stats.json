@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T01:53:33Z",
+ "updated": "2026-12-08T02:00:40Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -11526,9 +11526,9 @@
      "games": 810
     },
     "bot": {
-     "elo": 806.2337662337662,
+     "elo": 816.4048414917543,
      "rango": 0,
-     "partidas": 1,
+     "partidas": 2,
      "ganadas": 0,
      "nivelMax": null
     }
@@ -11715,7 +11715,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-08T01:53:30Z",
+   "lastPlayed": "2026-12-08T02:00:38Z",
    "favMode": "ca",
    "style": {
     "matches": 21,
@@ -23802,9 +23802,9 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1549,
    "bot": {
-    "elo": 806.2337662337662,
+    "elo": 816.4048414917543,
     "rango": 0,
-    "partidas": 1,
+    "partidas": 2,
     "ganadas": 0,
     "nivelMax": null
    }
@@ -23867,7 +23867,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 175,
+  "matches": 176,
   "players": [
    {
     "id": 38,
@@ -23908,13 +23908,13 @@
    {
     "id": 67,
     "name": "yisus",
-    "matches": 57,
+    "matches": 58,
     "wins": 22,
-    "losses": 32,
-    "kills": 416,
-    "deaths": 537,
-    "dmgPerRound": 261,
-    "acc": 40.2,
+    "losses": 33,
+    "kills": 423,
+    "deaths": 547,
+    "dmgPerRound": 262,
+    "acc": 40.3,
     "nivelMax": null
    },
    {
@@ -24148,6 +24148,25 @@
   ],
   "recent": [
    {
+    "date": "2026-12-08T02:00:38Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": 7,
+    "bots": 1,
+    "duration": 389,
+    "quit": null,
+    "players": [
+     {
+      "name": "yisus",
+      "kills": 7,
+      "deaths": 10,
+      "dmg": 4700,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2026-12-08T01:53:30Z",
     "map": "thunderstruck",
     "scoreRed": 10,
@@ -24343,25 +24362,6 @@
       "dmg": 5230,
       "quit": null,
       "won": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-03T06:00:57Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 3,
-    "bots": 1,
-    "duration": 310,
-    "quit": null,
-    "players": [
-     {
-      "name": "yisus",
-      "kills": 3,
-      "deaths": 10,
-      "dmg": 2778,
-      "quit": null,
-      "won": false
      }
     ]
    }
