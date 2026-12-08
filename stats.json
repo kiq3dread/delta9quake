@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T01:25:45Z",
+ "updated": "2026-12-08T01:53:33Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -11525,7 +11525,13 @@
      "ca": 1549,
      "games": 810
     },
-    "bot": null
+    "bot": {
+     "elo": 806.2337662337662,
+     "rango": 0,
+     "partidas": 1,
+     "ganadas": 0,
+     "nivelMax": null
+    }
    },
    "modes": {
     "ca": {
@@ -11709,7 +11715,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-04T03:26:43Z",
+   "lastPlayed": "2026-12-08T01:53:30Z",
    "favMode": "ca",
    "style": {
     "matches": 21,
@@ -23795,7 +23801,13 @@
    "verified": true,
    "clan": "^2『^0Δ9^2』",
    "elo": 1549,
-   "bot": null
+   "bot": {
+    "elo": 806.2337662337662,
+    "rango": 0,
+    "partidas": 1,
+    "ganadas": 0,
+    "nivelMax": null
+   }
   },
   {
    "name": "MikeDaniels",
@@ -23855,7 +23867,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 174,
+  "matches": 175,
   "players": [
    {
     "id": 38,
@@ -23896,12 +23908,12 @@
    {
     "id": 67,
     "name": "yisus",
-    "matches": 56,
+    "matches": 57,
     "wins": 22,
-    "losses": 31,
-    "kills": 412,
-    "deaths": 527,
-    "dmgPerRound": 262,
+    "losses": 32,
+    "kills": 416,
+    "deaths": 537,
+    "dmgPerRound": 261,
     "acc": 40.2,
     "nivelMax": null
    },
@@ -24136,6 +24148,25 @@
   ],
   "recent": [
    {
+    "date": "2026-12-08T01:53:30Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": 4,
+    "bots": 1,
+    "duration": 285,
+    "quit": null,
+    "players": [
+     {
+      "name": "yisus",
+      "kills": 4,
+      "deaths": 10,
+      "dmg": 3391,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2026-12-07T22:44:48Z",
     "map": "thunderstruck",
     "scoreRed": 10,
@@ -24330,27 +24361,6 @@
       "deaths": 10,
       "dmg": 2778,
       "quit": null,
-      "won": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-03T05:38:14Z",
-    "map": "thunderstruck",
-    "scoreRed": 3,
-    "scoreBlue": -999,
-    "bots": 1,
-    "duration": 71,
-    "quit": [
-     "kikedread"
-    ],
-    "players": [
-     {
-      "name": "kikedread",
-      "kills": 1,
-      "deaths": 2,
-      "dmg": 801,
-      "quit": true,
       "won": false
      }
     ]
