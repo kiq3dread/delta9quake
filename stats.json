@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T02:07:31Z",
+ "updated": "2026-12-08T02:17:40Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -11526,11 +11526,11 @@
      "games": 810
     },
     "bot": {
-     "elo": 825.2361730126124,
+     "elo": 838.7614868401726,
      "rango": 0,
-     "partidas": 3,
-     "ganadas": 0,
-     "nivelMax": null
+     "partidas": 4,
+     "ganadas": 1,
+     "nivelMax": 5
     }
    },
    "modes": {
@@ -11715,7 +11715,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-08T02:07:29Z",
+   "lastPlayed": "2026-12-08T02:17:38Z",
    "favMode": "ca",
    "style": {
     "matches": 21,
@@ -23802,11 +23802,11 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1549,
    "bot": {
-    "elo": 825.2361730126124,
+    "elo": 838.7614868401726,
     "rango": 0,
-    "partidas": 3,
-    "ganadas": 0,
-    "nivelMax": null
+    "partidas": 4,
+    "ganadas": 1,
+    "nivelMax": 5
    }
   },
   {
@@ -23867,8 +23867,20 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 177,
+  "matches": 178,
   "players": [
+   {
+    "id": 67,
+    "name": "yisus",
+    "matches": 60,
+    "wins": 23,
+    "losses": 34,
+    "kills": 439,
+    "deaths": 566,
+    "dmgPerRound": 261,
+    "acc": 40.2,
+    "nivelMax": 5
+   },
    {
     "id": 38,
     "name": "MikeDaniels",
@@ -23904,18 +23916,6 @@
     "dmgPerRound": 238,
     "acc": 35.2,
     "nivelMax": 2
-   },
-   {
-    "id": 67,
-    "name": "yisus",
-    "matches": 59,
-    "wins": 22,
-    "losses": 34,
-    "kills": 429,
-    "deaths": 557,
-    "dmgPerRound": 261,
-    "acc": 40.4,
-    "nivelMax": null
    },
    {
     "id": 48,
@@ -24148,6 +24148,25 @@
   ],
   "recent": [
    {
+    "date": "2026-12-08T02:17:38Z",
+    "map": "thunderstruck",
+    "scoreRed": 9,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 489,
+    "quit": null,
+    "players": [
+     {
+      "name": "yisus",
+      "kills": 10,
+      "deaths": 9,
+      "dmg": 4730,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-08T02:07:29Z",
     "map": "thunderstruck",
     "scoreRed": 10,
@@ -24333,33 +24352,6 @@
       "kills": 10,
       "deaths": 5,
       "dmg": 4351,
-      "quit": null,
-      "won": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-04T00:52:11Z",
-    "map": "dividedcrossings",
-    "scoreRed": 1,
-    "scoreBlue": 4,
-    "bots": 4,
-    "duration": 900,
-    "quit": null,
-    "players": [
-     {
-      "name": "Polluelo",
-      "kills": 30,
-      "deaths": 44,
-      "dmg": 4636,
-      "quit": null,
-      "won": false
-     },
-     {
-      "name": "kikedread",
-      "kills": 16,
-      "deaths": 48,
-      "dmg": 3048,
       "quit": null,
       "won": true
      }
