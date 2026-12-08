@@ -75,6 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav a:hover{color:var(--fg);background:var(--card)}
 .nav a.on{color:var(--fg);background:var(--card2);box-shadow:inset 0 -2px 0 var(--red)}
 @media (min-width:861px) and (max-width:1400px){.nav a{padding:.5rem .55rem;letter-spacing:.07em}}
+@media (min-width:1441px){.nav a{padding:.5rem .66rem}} /* deja lugar al nombre de Steam junto al avatar */
 .preview{margin-left:auto;font:600 .65rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,176,32,.35);padding:.2rem .5rem;border-radius:4px;white-space:nowrap}
 
 /* portada */
@@ -595,15 +596,10 @@ h1 .skb.big{font-size:.8rem;margin-left:.6rem}
 .sklegend .skb{margin:0 .3rem 0 0}
 .sklegend small{font-size:.66rem}
 .skb.l{margin:0 .4rem 0 0}
-/* insignia corta: hexágono con el color del rango (sin número; el número va en el perfil y en la tabla Ranking) */
-.skh{display:inline-block;width:.95em;height:1.08em;margin:0 .4rem 0 0;vertical-align:-.17em;flex:none;
-  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(180deg,var(--c),var(--c2));
-  filter:drop-shadow(0 0 3px color-mix(in srgb,var(--c) 60%,transparent))}
-.skh.prov,.skb.prov{opacity:.55}
+.skb.prov{opacity:.55}
 tr.sep td{padding:.55rem .7rem;font:600 .68rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03)}
 tr.nopos td{opacity:.62}
 .skptag{font:600 .6rem var(--display);letter-spacing:.1em;text-transform:uppercase;vertical-align:middle;margin-left:.45rem;opacity:.8}
-.skcell{display:inline-flex;align-items:center;justify-content:flex-end;font-family:var(--mono)}.skcell .skh{margin-right:.35rem}
 .skb.prov{outline:1px dashed var(--c);outline-offset:1px}
 .skprov{display:block;font:600 .55rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
 .psr{display:inline-flex;margin-left:.35rem;vertical-align:middle}
@@ -620,6 +616,12 @@ tr.nopos td{opacity:.62}
 .stm-av:hover,.stm-av[aria-expanded="true"]{border-color:#66c0f4;box-shadow:0 0 14px -4px rgba(102,192,244,.8);color:#fff}
 .stm-av .sav{width:30px;height:30px;margin:0}
 .stm-car{width:10px;height:6px;transition:transform .15s}
+.stm-av .who2{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;max-width:130px;margin:0 .15rem}
+.stm-av .who2 b{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 .74rem var(--display);letter-spacing:.06em;color:#dfe9f2}
+.stm-av .who2 small{font:600 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#66c0f4}
+.stm-av .who2 small.mb{color:var(--green)}
+/* el nombre junto al avatar solo cuando hay espacio; si no, va dentro del menú de usuario */
+@media (max-width:1440px){.stm-av .who2{display:none}}
 .stm-av[aria-expanded="true"] .stm-car{transform:rotate(180deg)}
 .stm-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:210px;padding:.35rem;border-radius:10px;border:1px solid rgba(102,192,244,.4);background:#0e1218;box-shadow:0 18px 40px -12px rgba(0,0,0,.85),0 0 20px -8px rgba(102,192,244,.55)}
 .stm-menu[hidden]{display:none}
@@ -845,9 +847,8 @@ const skTitle = (p, v, t) => `${t.n} · ${v} de skill${skProv(p) ? ' · provisio
 const skBadge = (p, big) => { const v = skillOf(p); if (v == null) return '';
   const t = skTier(v), pr = skProv(p);
   return `<span class="skb${big ? ' big' : ''}${pr ? ' prov' : ''}" style="--c:${t.c};--c2:${t.c2}" title="${skTitle(p, v, t)} (suma de los 6 atributos, máx. 594)"><b>${v}</b>${big ? `<small>${t.n}</small>` : ''}</span>${big && pr ? '<span class="tag skptag" title="Con menos de 30 rondas el skill todavía puede cambiar mucho">provisional</span>' : ''}`; };
-// Insignia corta para listas, partidas, líderes y tarjetas: solo el hexágono con el color del rango
-const skL = p => { const v = skillOf(p); if (v == null) return ''; const t = skTier(v);
-  return `<span class="skh${skProv(p) ? ' prov' : ''}" style="--c:${t.c};--c2:${t.c2}" title="${skTitle(p, v, t)}" role="img" aria-label="${skTitle(p, v, t)}"></span>`; };
+// Insignia corta para listas, partidas, líderes y tarjetas: hexágono con el color del rango y el número de skill (tenue si es provisional)
+const skL = p => skBadge(p).replace(/class="skb( prov)?"/, (m, pr) => `class="skb l${pr || ''}"`);
 // ===== Steam: sesión (api/steam/me) y avatares (stats.json players[].avatar + api/steam/avatars para miembros) =====
 let ME = {logged: false}, AV = {};
 const STEAM = '<svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><circle cx="21.2" cy="11.4" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="21.2" cy="11.4" r="2.3" fill="currentColor"/><path d="M17.4 14.6l-6.4 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="10.2" cy="20.4" r="3.6" fill="currentColor"/><path d="M2 17.2l6.6 2.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
@@ -870,7 +871,7 @@ function renderLogin() {
   const rol = ME.member ? 'Miembro Δ9' : 'Steam';
   el.innerHTML = ME.logged
     ? `<div class="stm-user"><button type="button" class="stm-av" data-stm aria-haspopup="true" aria-expanded="false" title="${esc(ME.name)} · ${rol}">
-          ${ME.avatar ? `<img class="sav" src="${esc(ME.avatar)}" alt="" referrerpolicy="no-referrer">` : avNone('')}<svg class="stm-car" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          ${ME.avatar ? `<img class="sav" src="${esc(ME.avatar)}" alt="" referrerpolicy="no-referrer">` : avNone('')}<span class="who2"><b>${esc(ME.name)}</b><small class="${ME.member ? 'mb' : ''}">${rol}</small></span><svg class="stm-car" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
         <div class="stm-menu" role="menu" hidden>
           <div class="stm-who"><b>${esc(ME.name)}</b><small class="${ME.member ? 'mb' : ''}">${rol}</small></div>
           <a href="#yo" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mi perfil</a>
@@ -889,7 +890,7 @@ function renderLogin() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
 const psR = name => { const t = psTag(name); return t ? `<span class="psr">${t}</span>` : ''; };
-const skLegend = () => `<div class="pslegend sklegend"><span style="color:var(--fg)">Nivel de skill (suma del hexágono):</span>${SK_TIERS.map((t,i) => `<span><span class="skh" style="--c:${t.c};--c2:${t.c2}"></span>${t.n}${i < SK_TIERS.length-1 ? `&nbsp;<small class="muted">${t.min}–${SK_TIERS[i+1].min-1}</small>` : '&nbsp;<small class="muted">500+</small>'}</span>`).join('')}<span><span class="skh prov" style="--c:#d5dbe3;--c2:#8b939e"></span>Tenue = provisional <small class="muted">10–29 rondas</small></span></div>`;
+const skLegend = () => `<div class="pslegend sklegend"><span style="color:var(--fg)">Nivel de skill (suma del hexágono):</span>${SK_TIERS.map((t,i) => `<span><span class="skb" style="--c:${t.c};--c2:${t.c2}"><b>${t.min}</b></span>${t.n}${i < SK_TIERS.length-1 ? `&nbsp;<small class="muted">${t.min}–${SK_TIERS[i+1].min-1}</small>` : '&nbsp;<small class="muted">500+</small>'}</span>`).join('')}<span><span class="skb prov" style="--c:#d5dbe3;--c2:#8b939e"><b>—</b></span>Tenue = provisional&nbsp;<small class="muted">10–29 rondas</small></span></div>`;
 
 const plink = name => byName[name] ? `${skL(byName[name])}<a href="#p-${byName[name].id}" class="pname">${esc(name)}</a>${psR(name)}` : `<span class="pname">${esc(name)}</span>${psR(name)}`;
 const form = l => `<span class="form">${(l||[]).map(r => `<i class="${r}">${r==='W'?'G':'P'}</i>`).join('')}</span>`;
@@ -1019,9 +1020,9 @@ function vRanking() {
     const sep = !ok && !corte ? (corte = true, `<tr class="sep"><td colspan="12">Con menos de ${minR} rondas en ${modo.toUpperCase()}: sin puesto en el ranking (todavía)</td></tr>`) : '';
     return `${sep}<tr class="click${ok ? '' : ' nopos'}" data-id="${p.id}">
       <td class="pos">${ok ? ++pos : '–'}</td>
-      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${av(p.name)}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
+      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${av(p.name)}${skL(p)}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
       <td class="n"><b>${nf(p.elo)}</b></td>
-      <td class="n">${skillOf(p) != null ? `<span class="skcell">${skL(p)}<b class="${skProv(p) ? 'muted' : ''}">${skillOf(p)}</b></span>` : '<span class="dim">—</span>'}</td>
+      <td class="n">${skillOf(p) != null ? skBadge(p) : '<span class="dim">—</span>'}</td>
       <td class="n muted">${nf(p.ratings?.quakeclub?.games)}</td>
       <td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
       <td class="n">${g ? Math.round(100*p.wins/g)+'%' : '—'}</td>

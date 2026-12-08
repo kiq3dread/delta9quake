@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-08
 
+**Insignia de skill: vuelve el número**
+- A pedido de Enrique, la insignia corta (listas, líderes, partidas, mejores por arma, tipos) vuelve a ser el hexágono de color **con el número de skill** adentro, como antes; tenue si es provisional (10–29 rondas). La columna Skill del Ranking y la leyenda de rangos también vuelven a la insignia con número, y en la tabla del Ranking vuelve también a la **izquierda de cada jugador**.
+- **Nombre de Steam junto al avatar:** vuelve el nombre y "Miembro Δ9" al lado del avatar (en pantallas de más de 1440 px; en las más chicas va solo dentro del menú de usuario). Se ajustó un poco el espacio entre las opciones del menú para que quepa sin cortarse.
+
 **Menú principal y sesión de Steam (`stats.html`)**
 - Con la sesión iniciada, el cuadro de Steam (avatar + nombre + Salir) cortaba el menú ("Mi perfi", "Bot Tr", o "Bot Training" desaparecía). Ahora la sesión es solo el **avatar** con una flecha; al tocarlo se abre un **menú de usuario** con nombre, rol (Miembro Δ9 / Steam), **Mi perfil** y **Cerrar sesión**. Se cierra al elegir, al tocar fuera o con Esc, y queda por encima de las pestañas de Discord y Reclutamiento.
 - Se quitó **Mi perfil** del menú principal (ahora está en el menú de usuario; `#yo` sigue funcionando).
