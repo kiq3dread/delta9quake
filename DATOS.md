@@ -56,6 +56,14 @@ Para actualizar la web basta con **reemplazar `stats.json`** y hacer commit. Ver
 
 Los nombres pueden traer colores de Quake (`^1`, `^7`…): la página los limpia sola.
 
+**Quién jugó de verdad en un match (`matches[].red/blue[]`):** `quit: true` = abandonó antes del final. Hay dos campos **opcionales** que la página ya entiende, para excluir de los récords de un match a quien se fue a espectador:
+- `"spec": true` → pasó a espectador durante la partida.
+- `"time": 312` → segundos que jugó de verdad (sin contar el tiempo en spec).
+
+Los récords ("Peor daño", "Récord de kills", etc.) no cuentan a quien tiene `quit`, `spec`, `time` menor que la mitad de `duration`, o menos de 50 de daño y 0 kills. Para tener `spec` y `time` hay que agregarlos en el módulo de estadísticas del servidor (minqlx avisa los cambios de equipo con el evento `team_switch`) o en `armar_web.py`.
+
+**ELO de QuakeClub:** la página muestra "sin ELO" cuando `modes[modo].qcGames` es menor que 3, porque QuakeClub parte a todos en 1500. Con `season.minRounds` se reparte el puesto del ranking; quien tiene menos rondas en el modo aparece abajo, sin puesto.
+
 ## Tipos de jugador (`playstyles` y `players[].style`)
 
 Los agrega **`estilos.py`** (junto a `publicar_web.py`, en el PC del clan), justo después de `armar_web.py`. Usa **solo las partidas del servidor Amistosos THC** (puerto 27962) y hacen falta 3 partidas para tener tipo. Si falta ese archivo, `stats.json` queda sin tipos y la página no muestra nada de esto.

@@ -87,6 +87,7 @@ h1{font:700 clamp(1.8rem,4.5vw,2.8rem)/1.05 var(--display);letter-spacing:.04em;
 .kpi{background:rgba(20,23,28,.92);padding:.75rem 1rem}
 .kpi small{display:block;font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .kpi strong{font:700 1.35rem var(--mono)}
+.kpi>span{display:block;font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi.rec strong{color:var(--gold)} .kpi.rec span{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .kpi.rec:hover{background:rgba(25,29,35,.95)}
 
 main{padding-block:1.8rem 3rem}
@@ -592,6 +593,17 @@ h1 .skb.big{font-size:.8rem;margin-left:.6rem}
 .sklegend .skb{margin:0 .3rem 0 0}
 .sklegend small{font-size:.66rem}
 .skb.l{margin:0 .4rem 0 0}
+/* insignia corta: hexágono con el color del rango (sin número; el número va en el perfil y en la tabla Ranking) */
+.skh{display:inline-block;width:.95em;height:1.08em;margin:0 .4rem 0 0;vertical-align:-.17em;flex:none;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(180deg,var(--c),var(--c2));
+  filter:drop-shadow(0 0 3px color-mix(in srgb,var(--c) 60%,transparent))}
+.skh.prov,.skb.prov{opacity:.55}
+tr.sep td{padding:.55rem .7rem;font:600 .68rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03)}
+tr.nopos td{opacity:.62}
+.skptag{font:600 .6rem var(--display);letter-spacing:.1em;text-transform:uppercase;vertical-align:middle;margin-left:.45rem;opacity:.8}
+.skcell{display:inline-flex;align-items:center;justify-content:flex-end;font-family:var(--mono)}.skcell .skh{margin-right:.35rem}
+.skb.prov{outline:1px dashed var(--c);outline-offset:1px}
+.skprov{display:block;font:600 .55rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
 .psr{display:inline-flex;margin-left:.35rem;vertical-align:middle}
 .psr>*{margin:0!important}
 /* ===== Steam: login y avatares ===== */
@@ -777,13 +789,16 @@ const topWeapon = (k, min = 10) => PLAYERS.filter(p => p.weapons?.[k]?.kills >= 
 // Modos del servidor Multi-Mod: cada pestaña muestra solo lo de ese modo (ELO de QuakeClub de ese modo)
 const MODES = [['ca','CA'],['ctf','CTF'],['duel','DUEL'],['ra3','RA3']];
 let modo = 'ca', PLAYERS = [], MATCHES = [];
+const QC_MIN = 3;            // partidas mínimas en QuakeClub para mostrar su ELO
 try { const g = localStorage.getItem('d9modo'); if (MODES.some(x => x[0] === g)) modo = g; } catch {}
 const EMPTY = {matches:0, wins:0, losses:0, last5:[], dmgPerRound:null, kills:0, deaths:0, rounds:0, dmg:0, dmgTaken:0, acc:null, medals:{}, weapons:{}};
 function setMode(m) {
   modo = m;
   try { localStorage.setItem('d9modo', m); } catch {}
   PLAYERS = D.players.map(p => { const x = (p.modes || {})[m] || {};
-    return {...p, ...EMPTY, ...x, elo: x.elo ?? null, ratings: {...p.ratings, quakeclub: {ca: x.elo ?? null, games: x.qcGames ?? null}}}; });
+    // ELO de QuakeClub solo con 3+ partidas allá: con menos, QuakeClub muestra 1500 por defecto y no dice nada
+    const elo = (x.qcGames ?? 0) >= QC_MIN ? x.elo ?? null : null;
+    return {...p, ...EMPTY, ...x, elo, eloQC: x.elo ?? null, ratings: {...p.ratings, quakeclub: {ca: elo, games: x.qcGames ?? null}}}; });
   MATCHES = D.matches.filter(x => x.mode === m);
   byName = {}; byId = {};
   PLAYERS.forEach(p => { byName[p.name] = p; byId[p.id] = p; });
@@ -815,9 +830,15 @@ function skillOf(p) {            // null si tiene menos de 10 rondas en el modo
   }
   return SKC.v[p.name] ?? null;
 }
+// Con 10–29 rondas el skill es provisional (se muestra más tenue y con aviso)
+const skProv = p => (p?.rounds || 0) < 30;
+const skTitle = (p, v, t) => `${t.n} · ${v} de skill${skProv(p) ? ' · provisional (menos de 30 rondas)' : ''}`;
 const skBadge = (p, big) => { const v = skillOf(p); if (v == null) return '';
-  const t = skTier(v); return `<span class="skb${big ? ' big' : ''}" style="--c:${t.c};--c2:${t.c2}" title="${t.n} · ${v} de skill (suma de los 6 atributos, máx. 594)"><b>${v}</b>${big ? `<small>${t.n}</small>` : ''}</span>`; };
-const skL = p => skBadge(p).replace('class="skb"','class="skb l"');
+  const t = skTier(v), pr = skProv(p);
+  return `<span class="skb${big ? ' big' : ''}${pr ? ' prov' : ''}" style="--c:${t.c};--c2:${t.c2}" title="${skTitle(p, v, t)} (suma de los 6 atributos, máx. 594)"><b>${v}</b>${big ? `<small>${t.n}</small>` : ''}</span>${big && pr ? '<span class="tag skptag" title="Con menos de 30 rondas el skill todavía puede cambiar mucho">provisional</span>' : ''}`; };
+// Insignia corta para listas, partidas, líderes y tarjetas: solo el hexágono con el color del rango
+const skL = p => { const v = skillOf(p); if (v == null) return ''; const t = skTier(v);
+  return `<span class="skh${skProv(p) ? ' prov' : ''}" style="--c:${t.c};--c2:${t.c2}" title="${skTitle(p, v, t)}" role="img" aria-label="${skTitle(p, v, t)}"></span>`; };
 // ===== Steam: sesión (api/steam/me) y avatares (stats.json players[].avatar + api/steam/avatars para miembros) =====
 let ME = {logged: false}, AV = {};
 const STEAM = '<svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><circle cx="21.2" cy="11.4" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="21.2" cy="11.4" r="2.3" fill="currentColor"/><path d="M17.4 14.6l-6.4 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="10.2" cy="20.4" r="3.6" fill="currentColor"/><path d="M2 17.2l6.6 2.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
@@ -844,7 +865,7 @@ function renderLogin() {
     : `<a class="stm-btn" href="${loginUrl()}" title="Iniciar sesión con Steam">${STEAM}<span>Entrar con Steam</span></a>`;
 }
 const psR = name => { const t = psTag(name); return t ? `<span class="psr">${t}</span>` : ''; };
-const skLegend = () => `<div class="pslegend sklegend"><span style="color:var(--fg)">Nivel de skill (suma del hexágono):</span>${SK_TIERS.map((t,i) => `<span><span class="skb" style="--c:${t.c};--c2:${t.c2}"><b>${t.min}</b></span>${t.n}${i < SK_TIERS.length-1 ? `&nbsp;<small class="muted">${t.min}–${SK_TIERS[i+1].min-1}</small>` : '&nbsp;<small class="muted">500+</small>'}</span>`).join('')}</div>`;
+const skLegend = () => `<div class="pslegend sklegend"><span style="color:var(--fg)">Nivel de skill (suma del hexágono):</span>${SK_TIERS.map((t,i) => `<span><span class="skh" style="--c:${t.c};--c2:${t.c2}"></span>${t.n}${i < SK_TIERS.length-1 ? `&nbsp;<small class="muted">${t.min}–${SK_TIERS[i+1].min-1}</small>` : '&nbsp;<small class="muted">500+</small>'}</span>`).join('')}<span><span class="skh prov" style="--c:#d5dbe3;--c2:#8b939e"></span>Tenue = provisional <small class="muted">10–29 rondas</small></span></div>`;
 
 const plink = name => byName[name] ? `${skL(byName[name])}<a href="#p-${byName[name].id}" class="pname">${esc(name)}</a>${psR(name)}` : `<span class="pname">${esc(name)}</span>${psR(name)}`;
 const form = l => `<span class="form">${(l||[]).map(r => `<i class="${r}">${r==='W'?'G':'P'}</i>`).join('')}</span>`;
@@ -860,9 +881,12 @@ function kpis() {
   const rondas = MATCHES.reduce((a,m) => a + Math.max(0,m.scoreRed||0) + Math.max(0,m.scoreBlue||0), 0);
   let top = null;                    // el que más daño hizo en un solo match
   MATCHES.forEach(m => [...m.red, ...m.blue].forEach(j => { if (!top || j.dmg > top.j.dmg) top = {j, m}; }));
+  // Las partidas de stats.json son solo las más recientes; los perfiles usan todo el historial
+  const ds = MATCHES.map(m => +new Date(m.date)).filter(Boolean), dd = t => new Date(t).toLocaleDateString('es-CL', {day:'numeric', month:'short'});
+  const rango = ds.length ? `${dd(Math.min(...ds))} – ${dd(Math.max(...ds))}` : '';
   document.getElementById('kpis').innerHTML = [
-    ['Partidas', MATCHES.length], ['Jugadores', P.length], ['Rondas', rondas]
-  ].map(([k,v]) => `<div class="kpi"><small>${k}</small><strong>${nf(v)}</strong></div>`).join('') +
+    ['Partidas recientes', MATCHES.length, rango], ['Jugadores', P.length, 'con partidas en este modo'], ['Rondas recientes', rondas, rango]
+  ].map(([k,v,t]) => `<div class="kpi"><small>${k}</small><strong>${nf(v)}</strong>${t ? `<span>${t}</span>` : ''}</div>`).join('') +
   (top ? `<a class="kpi rec" href="#m-${top.m.id}" title="Ver la partida"><small>Récord de daño en un match</small><strong>${nf(top.j.dmg)}</strong><span>${esc(top.j.name)} · ${esc(top.m.map)}</span></a>` : '');
   document.getElementById('updated').textContent = 'Actualizado ' + fecha(D.updated) + ' · partidas sin bots de nuestros servidores';
   if (D.season?.name) document.getElementById('season').textContent = D.season.name;
@@ -898,7 +922,7 @@ function vInicio() {
   const mvpBox = mvpW && mvpW.mvp ? `<a class="box mvpw" ${byName[mvpW.name]?`href="#p-${byName[mvpW.name].id}"`:''}>
       <span class="mvpbig" aria-hidden="true"><svg class="crown" viewBox="0 0 64 44" width="64" height="44"><path d="M4 14l14 12L32 4l14 22 14-12-6 26H10z" fill="currentColor"/><rect x="10" y="38" width="44" height="5" rx="1.5" fill="currentColor"/><circle cx="4" cy="12" r="3.5" fill="currentColor"/><circle cx="32" cy="4" r="3.5" fill="currentColor"/><circle cx="60" cy="12" r="3.5" fill="currentColor"/></svg>MVP</span>
       <div><span class="eyebrow">MVP de la semana · últimos 7 días</span><span class="mvpn">${psTag(mvpW.name)}${esc(mvpW.name)}</span>
-        <span class="muted">${mvpW.mvp} ${mvpW.mvp>1?'veces':'vez'} MVP en ${mvpW.n} partidas · ${semana.length} partidas jugadas en la semana</span></div>
+        <span class="muted">Jugó ${mvpW.n} de las ${semana.length} partidas de la semana y fue MVP en ${mvpW.mvp}</span></div>
       <div class="mvps"><div><small>Daño</small><strong>${nf(mvpW.dmg)}</strong></div><div><small>Kills</small><strong>${nf(mvpW.k)}</strong></div><div><small>Ganadas</small><strong>${mvpW.won}</strong></div></div>
     </a>` : `<div class="box mvpw"><div><span class="eyebrow">MVP de la semana</span><span class="muted">Sin partidas en los últimos 7 días.</span></div></div>`;
   return `
@@ -950,6 +974,9 @@ function botPromo() {      // Bot Training tiene su propia página (bot.html); a
     <span class="go">Ver →</span></a></section>`;
 }
 
+// Para los récords de un match no cuenta quien abandonó, se fue a spec, jugó menos de la mitad
+// (campos opcionales spec y time de DATOS.md) o no hizo nada (menos de 50 de daño y 0 kills).
+const jugoDeVerdad = (j, m) => !j.quit && !j.spec && !(j.time != null && m.duration && j.time < m.duration / 2) && !((j.dmg || 0) < 50 && !j.kills);
 function vRanking() {
   const cols = [
     ['pos','#',''],['name','Jugador',''],['elo','ELO QC','n'],['skill','Skill','n'],['qcg','Partidas QC','n'],['wl','G – P','n'],['wr','% victoria','n'],
@@ -959,13 +986,18 @@ function vRanking() {
   let L = PLAYERS.filter(p => (!onlyD9 || played(p)) && p.name.toLowerCase().includes(query));
   const f = val[sortKey] || val.elo;
   L.sort((a,b) => { const x=f(a), y=f(b); if (x==null) return 1; if (y==null) return -1; return (x>y?1:x<y?-1:0)*sortDir; });
+  // Con puesto solo quien tiene season.minRounds rondas en el modo; el resto va abajo, sin puesto
+  const minR = D.season?.minRounds || 0, conPuesto = p => !minR || p.rounds >= minR;
+  if (minR && L.some(conPuesto)) L = [...L.filter(conPuesto), ...L.filter(p => !conPuesto(p))];
+  let pos = 0, corte = false;
   const rows = L.map((p,i) => {
-    const g = p.wins + p.losses;
-    return `<tr class="click" data-id="${p.id}">
-      <td class="pos">${i+1}</td>
-      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${av(p.name)}${skL(p)}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
+    const g = p.wins + p.losses, ok = conPuesto(p) || !L.some(conPuesto);
+    const sep = !ok && !corte ? (corte = true, `<tr class="sep"><td colspan="12">Con menos de ${minR} rondas en ${modo.toUpperCase()}: sin puesto en el ranking (todavía)</td></tr>`) : '';
+    return `${sep}<tr class="click${ok ? '' : ' nopos'}" data-id="${p.id}">
+      <td class="pos">${ok ? ++pos : '–'}</td>
+      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${av(p.name)}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
       <td class="n"><b>${nf(p.elo)}</b></td>
-      <td class="n">${skillOf(p) != null ? skBadge(p) : '<span class="dim">—</span>'}</td>
+      <td class="n">${skillOf(p) != null ? `<span class="skcell">${skL(p)}<b class="${skProv(p) ? 'muted' : ''}">${skillOf(p)}</b></span>` : '<span class="dim">—</span>'}</td>
       <td class="n muted">${nf(p.ratings?.quakeclub?.games)}</td>
       <td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
       <td class="n">${g ? Math.round(100*p.wins/g)+'%' : '—'}</td>
@@ -975,7 +1007,7 @@ function vRanking() {
       <td>${bestW(p)}</td>
       <td>${form(p.last5)}</td></tr>`; }).join('');
   // récords en un solo match
-  const filas = MATCHES.flatMap(m => [...m.red, ...m.blue].map(j => ({j, m})));
+  const filas = MATCHES.flatMap(m => [...m.red, ...m.blue].filter(j => jugoDeVerdad(j, m)).map(j => ({j, m})));
   const rec = (title, f, best, unit, cls='') => { const r = [...filas].sort((a,b) => best*(f(b.j)-f(a.j)))[0]; if (!r) return '';
     return `<a class="box leader rec ${cls}" href="#m-${r.m.id}"><small>${title}</small><span class="who">${psTag(r.j.name)}${esc(r.j.name)}</span><span class="val">${nf(f(r.j))}<span>${unit}</span></span><span class="muted" style="font-size:.72rem;text-transform:capitalize">${esc(r.m.map)} · ${fecha(r.m.date)}</span></a>`; };
   const records = `<div class="grid recs sec">
@@ -984,7 +1016,7 @@ function vRanking() {
     ${rec('Mayor daño', j => j.dmg, 1, 'daño')}
     ${rec('Peor daño', j => j.dmg, -1, 'daño', 'neg')}
   </div>`;
-  return `<section class="sec view"><h2>Ranking <small>ELO de QuakeClub · el resto, de nuestras partidas · toca una columna para ordenar</small></h2>
+  return `<section class="sec view"><h2>Ranking <small>ordenado por el ELO de QuakeClub (nuestra comunidad) · el resto, de nuestras partidas · con puesto desde ${D.season?.minRounds || 0} rondas · toca una columna para ordenar</small></h2>
     <p class="note" style="margin:-.4rem 0 .7rem">Récords en un solo match · toca uno para ver la partida</p>
     ${records}
     ${psLegend()}
@@ -1354,7 +1386,7 @@ function vPlayer(id, yo) {
       <div>${form(p.last5)}</div></div>
     <p class="origin"><b>ELO QC</b> y <b>partidas en QuakeClub</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás (ganadas, daño, precisión, armas, medallas y partidas) es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
     <div class="grid cards sec">
-      <div class="box stat hl"><small>ELO QuakeClub (${modo.toUpperCase()})</small><strong>${nf(p.elo)}</strong><div class="muted" style="font-size:.75rem">${nf(p.ratings?.quakeclub?.games)} partidas en QuakeClub</div></div>
+      <div class="box stat hl"><small>ELO QuakeClub (${modo.toUpperCase()})</small><strong>${p.elo != null ? nf(p.elo) : '<span class="muted" style="font-size:1rem">sin ELO</span>'}</strong><div class="muted" style="font-size:.75rem">${nf(p.ratings?.quakeclub?.games ?? 0)} partidas en QuakeClub${p.elo == null ? ` · se muestra con ${QC_MIN} o más` : ''}</div></div>
       <div class="box stat"><small>Nivel ganado al bot</small><strong>${bot?.nivelMax ?? '—'}</strong><div class="muted" style="font-size:.75rem">de 5 niveles</div></div>
       <div class="box stat"><small>Ganadas – perdidas</small><strong><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></strong><div class="muted" style="font-size:.75rem">${g?Math.round(100*p.wins/g)+'% de victorias':'sin partidas por equipos'}</div></div>
       <div class="box stat"><small>Kills / muertes</small><strong>${nf(p.kills)} / ${nf(p.deaths)}</strong><div class="muted" style="font-size:.75rem">K/D ${kd(p).toFixed(2)}</div></div>

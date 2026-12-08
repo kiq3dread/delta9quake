@@ -2,6 +2,18 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-08
+
+**Revisión de estadísticas (8 correcciones aprobadas por Enrique)** · plan en el Project "pagina web" (`delta9quake/revision-stats-2026-12-08.md`)
+1. **Resumen:** las cifras de arriba dicen "Partidas recientes" y "Rondas recientes" con el rango de fechas, porque `stats.json` trae solo las últimas partidas (los perfiles usan todo el historial).
+2. **Récords de un match:** ya no cuentan a quien abandonó (`quit`), no hizo nada (menos de 50 de daño y 0 kills), o se fue a spec / jugó menos de la mitad (campos opcionales `spec` y `time`, documentados en `DATOS.md`; falta que el servidor los envíe). Ej.: sale KAKAROTTO del "Peor daño" con 0 de la partida 1113.
+3. **MVP de la semana:** "Jugó N de las M partidas de la semana y fue MVP en X".
+4. **ELO:** con menos de 3 partidas en QuakeClub se muestra "sin ELO" / "—" en vez del 1500 por defecto (JohnWilliams, HUNTER7777, Sheep1, etc.).
+5. **Ranking:** usa `season.minRounds` (50): con puesto solo quien tiene 50 rondas en el modo; el resto va abajo, sin puesto. El título aclara que el orden es por el ELO de QuakeClub.
+6. **Skill provisional:** con 10–29 rondas la insignia se ve tenue y dice "provisional".
+7. **Insignia de skill:** en listas, partidas, líderes, buscador y tarjetas ahora es un hexágono con el color del rango (pasa el mouse para ver "Leyenda · 541"). El número grande queda en el perfil y en la columna Skill del Ranking.
+8. **Limpieza:** borrados `stats.js` y `styles.css` (ninguna página los usaba).
+
 ## 2026-12-07
 
 **Avatares de Steam con los Steam ID de QuakeClub (script del PC del clan)**

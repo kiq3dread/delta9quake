@@ -16,7 +16,6 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `livebar.js` | La misma barra en vivo para `stats.html` y `bot.html` (se inserta sola). |
 | `menu.js` | Menú desplegable en celular para todas las páginas (botón ☰, hasta 860 px). |
 | `discord.js` | Pestañas fijas de Discord y Reclutamiento (borde derecho) en todas las páginas. |
-| `stats.js`, `styles.css` | Versión anterior de estadísticas: hoy ninguna página los carga (se pueden borrar si nadie los necesita). |
 | `api/servers.js` | Función de Vercel que consulta los servidores de juego (`/api/servers`). |
 | `api/steam/*.js`, `api/_lib/steam.js` | Login con Steam de `stats.html` (ver abajo). |
 | `img/` | Arte, emblemas, íconos de armas (`arma_*.png`) y medallas (`medalla_*.png`). |
