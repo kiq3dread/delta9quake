@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-08
 
+**Menú principal y sesión de Steam (`stats.html`)**
+- Con la sesión iniciada, el cuadro de Steam (avatar + nombre + Salir) cortaba el menú ("Mi perfi", "Bot Tr", o "Bot Training" desaparecía). Ahora la sesión es solo el **avatar** con una flecha; al tocarlo se abre un **menú de usuario** con nombre, rol (Miembro Δ9 / Steam), **Mi perfil** y **Cerrar sesión**. Se cierra al elegir, al tocar fuera o con Esc, y queda por encima de las pestañas de Discord y Reclutamiento.
+- Se quitó **Mi perfil** del menú principal (ahora está en el menú de usuario; `#yo` sigue funcionando).
+- Sin sesión, el botón "Entrar con Steam" muestra el texto solo en pantallas de 1700 px o más (si no, solo el ícono).
+- Entre 861 y 1100 px de ancho se muestra solo el emblema (sin el texto DELTA9 QUAKE) para que el menú completo quepa.
+
 **Revisión de estadísticas (8 correcciones aprobadas por Enrique)** · plan en el Project "pagina web" (`delta9quake/revision-stats-2026-12-08.md`)
 1. **Resumen:** las cifras de arriba dicen "Partidas recientes" y "Rondas recientes" con el rango de fechas, porque `stats.json` trae solo las últimas partidas (los perfiles usan todo el historial).
 2. **Récords de un match:** ya no cuentan a quien abandonó (`quit`), no hizo nada (menos de 50 de daño y 0 kills), o se fue a spec / jugó menos de la mitad (campos opcionales `spec` y `time`, documentados en `DATOS.md`; falta que el servidor los envíe). Ej.: sale KAKAROTTO del "Peor daño" con 0 de la partida 1113.
