@@ -648,6 +648,34 @@ h1 .sav.xl{vertical-align:-14px}
   background:repeating-linear-gradient(135deg,rgba(102,192,244,.04) 0 10px,transparent 10px 20px)}
 .lockbox b{font:700 .95rem var(--display);letter-spacing:.06em;display:flex;align-items:center;gap:.5rem}
 .lockbox p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.5}
+/* Bot Training en la ficha: rango contra el bot y sus partidas (botTraining.history, bot_web.py) */
+a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.botst .lvl{display:flex;margin:.2rem 0 .3rem}
+.bml{display:flex;flex-direction:column;gap:.45rem}
+.bmd{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.bmd[open]{border-color:rgba(255,176,32,.35)}
+.bmd summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:9.2rem minmax(0,1fr) 7.5rem 5.5rem 8rem 4.6rem;grid-template-areas:"when mapb blv score num res";gap:.8rem;align-items:center;padding:.6rem .9rem}
+.bmd summary::-webkit-details-marker{display:none}
+.bmd summary:hover{background:rgba(255,255,255,.02)}
+.bmd .when{grid-area:when;font:500 .74rem var(--mono);color:var(--muted);white-space:nowrap}
+.bmd .mapb{grid-area:mapb;min-width:0}
+.bmd .map{font:600 .92rem var(--display);letter-spacing:.04em;text-transform:capitalize}
+.bmd .det{font-size:.74rem}
+.bmd .blv{grid-area:blv;display:flex;flex-direction:column;gap:.2rem;font-size:.75rem}
+.bmd .blv b{color:var(--gold);font-weight:600}
+.bmd summary>.score{grid-area:score;display:flex;gap:.35rem;justify-content:center;font:700 1.05rem var(--mono)}.bmd .score .r{color:#ff6b5b}.bmd .score .b{color:var(--blue)}
+.bmd summary>.num{grid-area:num;font:500 .76rem var(--mono);color:var(--muted);text-align:right}
+.bmd summary>.res,.bmd summary>.res0{grid-area:res;justify-self:end}
+.bmx{border-top:1px solid var(--line);padding:.8rem .9rem;display:grid;grid-template-columns:minmax(230px,1fr) minmax(310px,1.25fr) minmax(200px,1fr);gap:.9rem 1.4rem}
+@media (max-width:1000px){.bmx{grid-template-columns:1fr}}
+.bmx h4{margin:0 0 .45rem;font:700 .64rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.bmk{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.bmk div{background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem}
+.bmk small{display:block;font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.bmk b{font:700 .95rem var(--mono)}
+.bmw{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:.35rem .9rem;font-size:.78rem;align-items:center}.bmw>*{white-space:nowrap}.bmw .num{text-align:right}
+.bmw .h{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.bmx .medals{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;background:none;border:0}
+@media (max-width:760px){.bmd summary{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"when when when" "mapb score res" "blv num num";gap:.25rem .7rem}
+  .bmd .blv{flex-direction:row;align-items:center;gap:.4rem}.bmd summary>.score{justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -1259,6 +1287,48 @@ function comoSubir(p, sc) {
   </div></div>`;
 }
 
+// ===== Bot Training en la ficha: rango contra el bot y todas sus partidas contra el bot (botTraining.history, bot_web.py) =====
+const BOTW = () => D.botTraining || {};
+const botP = p => (BOTW().players || []).find(x => x.id === p.id);
+const scb = n => n == null ? '—' : n < 0 ? 'abandonó' : n;             // -999 = ese equipo se quedó vacío
+const lvlBar = n => `<span class="lvl" title="Nivel ${n ?? 0} de 5">${[1,2,3,4,5].map(i => `<i class="${(n||0) >= i ? 'on' : ''}"></i>`).join('')}</span>`;
+function botCard(p) {
+  const b = botP(p);
+  if (!b) return `<div class="box stat"><small>Rango contra el bot</small><strong>—</strong><div class="muted" style="font-size:.75rem">todavía no juega contra el bot</div></div>`;
+  return `<a class="box stat botst" href="#pb-${p.id}" title="El rango sube solo ganando el !examen contra el nivel siguiente. Toca para ver sus partidas contra el bot."><small>Rango contra el bot</small>
+    <strong>${b.rank ? esc(b.rankName) : 'Sin rango'}</strong>${lvlBar(b.rank)}
+    <div class="muted" style="font-size:.75rem">${b.matches} partidas · ${b.wins} ganadas${b.nivelMax ? ` · le ganó al nivel ${b.nivelMax}` : ''}${b.elo ? ` · ELO bot ${b.elo}` : ''}</div></a>`;
+}
+function botMatches(p) {
+  const H = (BOTW().history || []).map(m => ({m, j: m.players.find(x => x.id === p.id)})).filter(x => x.j);
+  if (!H.length) return '';
+  const ws = W(), gan = H.filter(x => x.j.won).length, conNivel = H.filter(x => x.m.level).length;
+  const f2 = x => x == null ? '—' : x.toLocaleString('es-CL', {maximumFractionDigits: 2, minimumFractionDigits: 2});
+  const detalle = (m, j) => { const rondas = Math.max(0, m.scoreBot || 0) + Math.max(0, m.scoreHum || 0);
+    const armas = Object.entries(j.w || {}).sort((a, b) => b[1][2] - a[1][2]);
+    const meds = Object.entries(j.medals || {}).sort((a, b) => b[1] - a[1]);
+    const otros = m.players.filter(x => x !== j);
+    return `<div class="bmx">
+      <div><h4>Stats finales</h4><div class="bmk">
+        <div><small>Kills</small><b>${j.kills}</b></div><div><small>Muertes</small><b>${j.deaths}</b></div><div><small>K/D</small><b>${f2(j.kills / Math.max(1, j.deaths))}</b></div>
+        <div><small>Daño hecho</small><b>${nf(j.dmg)}</b></div><div><small>Recibido</small><b>${nf(j.dmgTaken)}</b></div><div><small>Precisión</small><b>${pct(j.acc)}</b></div>
+        <div><small>Daño/ronda</small><b>${rondas ? nf(j.dmg / rondas) : '—'}</b></div><div><small>Puntos</small><b>${j.pts ?? '—'}</b></div><div><small>Duración</small><b>${dur(m.duration)}</b></div></div>
+        ${otros.length ? `<p class="muted" style="font-size:.75rem;margin:.5rem 0 0">Con: ${otros.map(x => `<a href="#p-${x.id}">${esc(x.name)}</a> ${x.kills}/${x.deaths} · ${nf(x.dmg)} daño`).join(' · ')}</p>` : ''}</div>
+      <div><h4>Armas</h4>${armas.length ? `<div class="bmw"><span class="h">Arma</span><span class="h">Precisión</span><span class="h">Kills</span><span class="h">Daño</span>${armas.map(([k, w]) =>
+        `<span style="display:flex;gap:.35rem;align-items:center">${wicon(k, 16)}${esc(ws[k] || k)}</span><span>${pct(w[0])}</span><span class="num">${w[1]}</span><span class="num">${nf(w[2])}</span>`).join('')}</div>` : '<p class="muted" style="font-size:.78rem">Sin disparos registrados.</p>'}</div>
+      <div><h4>Medallas</h4><div class="medals">${meds.length ? meds.map(([k, v]) => medal(k, v)).join('') : '<span class="muted" style="font-size:.78rem">Ninguna en esta partida.</span>'}</div></div>
+    </div>`; };
+  return `<section class="sec" id="botsec"><h2>Sus partidas contra el bot <small>${H.length} ${H.length === 1 ? 'partida' : 'partidas'} · ${gan} ganadas · toca una para ver sus stats finales</small></h2>
+    <div class="bml">${H.map(({m, j}) => `<details class="bmd"><summary>
+      <span class="when">${fecha(m.date)}</span>
+      <span class="mapb"><span class="map">${esc(m.map)}</span>${m.mode && m.mode !== 'ca' ? ` <span class="cc">${esc(m.mode)}</span>` : ''}<br><span class="muted det">${m.players.length > 1 ? `con ${m.players.filter(x => x !== j).map(x => esc(x.name)).join(', ')} · ` : ''}vs ${m.bots} bot${m.bots > 1 ? 's' : ''}</span></span>
+      <span class="blv">${m.level ? `<b>Bot nivel ${m.level}</b>${lvlBar(m.level)}` : '<span class="dim" title="El nivel del bot solo queda guardado en los match de una persona contra un bot que llegan al final">nivel sin dato</span>'}</span>
+      <span class="score"><span class="r" title="Bot">${scb(m.scoreBot)}</span><span class="dim">–</span><span class="b" title="Humanos">${scb(m.scoreHum)}</span></span>
+      <span class="num">${j.kills}/${j.deaths} · ${nf(j.dmg)} daño</span>
+      ${j.won == null ? '<span class="res0"></span>' : `<span class="res ${j.won ? 'W' : 'L'}">${j.won ? 'GANÓ' : 'PERDIÓ'}</span>`}</summary>${detalle(m, j)}</details>`).join('')}</div>
+    <p class="note">Marcador: <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humanos</span>.${conNivel < H.length ? ' El nivel del bot queda guardado solo en los match de 1 contra 1 que llegan al final (los que cuentan para el rango); en el resto sale "nivel sin dato".' : ''}</p></section>`;
+}
+
 function playStyle(p) {
   const P = PLAYERS.filter(x => x.rounds >= 30);
   if (!p.rounds) return '';
@@ -1412,7 +1482,7 @@ function vPlayer(id, yo) {
     <p class="origin"><b>ELO QC</b> y <b>partidas en QuakeClub</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás (ganadas, daño, precisión, armas, medallas y partidas) es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
     <div class="grid cards sec">
       <div class="box stat hl"><small>ELO QuakeClub (${modo.toUpperCase()})</small><strong>${p.elo != null ? nf(p.elo) : '<span class="muted" style="font-size:1rem">sin ELO</span>'}</strong><div class="muted" style="font-size:.75rem">${nf(p.ratings?.quakeclub?.games ?? 0)} partidas en QuakeClub${p.elo == null ? ` · se muestra con ${QC_MIN} o más` : ''}</div></div>
-      <div class="box stat"><small>Nivel ganado al bot</small><strong>${bot?.nivelMax ?? '—'}</strong><div class="muted" style="font-size:.75rem">de 5 niveles</div></div>
+      ${botCard(p)}
       <div class="box stat"><small>Ganadas – perdidas</small><strong><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></strong><div class="muted" style="font-size:.75rem">${g?Math.round(100*p.wins/g)+'% de victorias':'sin partidas por equipos'}</div></div>
       <div class="box stat"><small>Kills / muertes</small><strong>${nf(p.kills)} / ${nf(p.deaths)}</strong><div class="muted" style="font-size:.75rem">K/D ${kd(p).toFixed(2)}</div></div>
       <div class="box stat"><small>Daño hecho</small><strong>${nf(p.dmg)}</strong><div class="muted" style="font-size:.75rem">${nf(dpr(p))} por ronda</div></div>
@@ -1438,6 +1508,7 @@ function vPlayer(id, yo) {
         <td>${j.won==null?'—':`<span class="res ${j.won?'W':'L'}">${m.mode==='ra3'?(j.won?'CAMPEÓN':(j.rounds??0)+' RONDAS'):(j.won?'GANÓ':'PERDIÓ')}</span>`}</td><td class="n">${m.mode==='ra3'?'Arena':sc(m.scoreRed)+' – '+sc(m.scoreBlue)}</td>
         <td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n muted">${nf(j.dmgTaken)}</td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
       </tbody></table></div>` : '<p class="muted">No aparece en las últimas partidas.</p>'}</section>
+    ${botMatches(p)}
   </section>`;
 }
 
@@ -1561,7 +1632,7 @@ function vMiembros() {
         <dt>Partidas ${M} en QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd>
         ${modo !== 'ra3' ? `<dt>Ganadas – perdidas ${M}</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd>` : `<dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd>`}
         <dt>Daño por ronda ${M}</dt><dd>${nf(p ? (p.rounds > 0 ? p.dmgPerRound : null) : null)}</dd>
-        ${modo === 'ca' ? `<dt>Nivel ganado al bot</dt><dd>${m.bot?.nivelMax ?? '—'}</dd>` : ''}
+        ${modo === 'ca' ? `<dt>Rango contra el bot</dt><dd>${m.bot?.rango ? esc((BOTW().rankNames || {})[m.bot.rango] || m.bot.rango) : '—'}</dd>` : ''}
         <dt>En el clan desde</dt><dd>${m.joined ? new Date(m.joined).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'}) : '—'}</dd>
         </dl></${p?'a':'div'}>`; }).join('')}</div></section>${clanStats()}</div>`;
 }
@@ -1599,6 +1670,8 @@ function render() {
   let html, nav = h;
   if (h === 'yo') html = vYo();
   else if (h.startsWith('p-')) { html = vPlayer(+h.slice(2)); nav = myP() && myP().id === +h.slice(2) ? 'yo' : 'ranking'; }
+  else if (h.startsWith('pb-')) { html = vPlayer(+h.slice(3)); nav = myP() && myP().id === +h.slice(3) ? 'yo' : 'ranking';   // ficha, bajando a sus partidas contra el bot
+    setTimeout(() => document.getElementById('botsec')?.scrollIntoView({block: 'start'}), 0); }
   else if (h.startsWith('m-')) { html = vMatch(+h.slice(2)); nav = 'partidas'; }
   else html = ({ranking:vRanking, partidas:vPartidas, armas:vArmas, miembros:vMiembros}[h] || vInicio)();
   if (!['ranking','partidas','armas','miembros','yo'].includes(nav)) nav = 'inicio';

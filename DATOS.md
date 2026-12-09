@@ -64,6 +64,26 @@ Los récords ("Peor daño", "Récord de kills", etc.) no cuentan a quien tiene `
 
 **ELO de QuakeClub:** la página muestra "sin ELO" cuando `modes[modo].qcGames` es menor que 3, porque QuakeClub parte a todos en 1500. Con `season.minRounds` se reparte el puesto del ranking; quien tiene menos rondas en el modo aparece abajo, sin puesto.
 
+## Bot Training (`botTraining`)
+
+`armar_web.py` deja `matches` (cuántas partidas con bots), `players` (por jugador: `id`, `name`, `matches`, `wins`, `losses`, `kills`, `deaths`, `dmgPerRound`, `acc`, `nivelMax` = el nivel más alto al que le ganó en cualquier match) y `recent`. Después, **`bot_web.py`** (PC del clan, después de `avatares.py`) agrega:
+
+- `players[].rank` (0 a 6, el rango de `rango_bot.db`: sube solo ganando el `!examen`), `rankName` y `elo` (ELO contra el bot, redondeado).
+- `rankNames`: `{"0": "Sin rango", "1": "Novato", …, "5": "Maestro", "6": "Gran Maestro"}`.
+- `history`: **todas** las partidas con bots, la más nueva primero:
+  ```
+  {"n": 179, "date": "ISO", "map": "thunderstruck", "mode": "ca", "bots": 1,
+   "level": 5,                       // nivel del bot (1-6) o null si no quedó guardado
+   "scoreBot": 6, "scoreHum": 10,    // -999 = ese equipo se quedó vacío
+   "duration": 552, "botQuit": null,
+   "players": [{"id": 15, "name": "...", "kills": 10, "deaths": 6, "dmg": 4436, "dmgTaken": 3658, "acc": 28.0,
+                "pts": 53, "quit": null, "won": true, "medals": {"IMPRESSIVE": 6},
+                "w": {"rl": [37.3, 1, 1066]}}]}   // por arma: [precisión, kills, daño]
+  ```
+- `recent`: las 10 primeras de `history` con el formato de siempre (`scoreRed` = bot, `scoreBlue` = humanos) más `level`, `dmgTaken`, `acc` e `id` de cada jugador.
+
+`level` sale de las tablas `partidas` y `examenes` de `rango_bot.db`, que el plugin `rango_bot` llena solo en los match de **una persona contra un bot** que llegan al final. Se une con la partida por Steam ID, mapa y hora (±3 minutos). En las demás partidas queda `null` y la página dice "nivel sin dato". Los jugadores van por su `id` y nombre de la web: nunca el Steam ID (`bot_web.py` no escribe nada si encuentra uno).
+
 ## Tipos de jugador (`playstyles` y `players[].style`)
 
 Los agrega **`estilos.py`** (junto a `publicar_web.py`, en el PC del clan), justo después de `armar_web.py`. Usa **solo las partidas del servidor Amistosos THC** (puerto 27962) y hacen falta 3 partidas para tener tipo. Si falta ese archivo, `stats.json` queda sin tipos y la página no muestra nada de esto.

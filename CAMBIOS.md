@@ -2,6 +2,16 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-09
+
+**Bot Training con detalle: nivel del bot, stats finales y rango**
+- **Ficha de cada jugador:** la tarjeta "Nivel ganado al bot" pasa a ser **Rango contra el bot**: rango (Novato, Aprendiz, Soldado, Veterano, Maestro o "Sin rango"), partidas y victorias contra el bot, el nivel más alto al que le ganó y su ELO contra el bot. Antes salía "—" para casi todos: solo 5 jugadores tienen ficha en `rango_bot.db`.
+- **Nueva sección "Sus partidas contra el bot"** al final de la ficha: todas sus partidas contra el bot con fecha, mapa, **nivel del bot**, marcador bot–humanos, K/M, daño y resultado. Al tocar una se abren sus **stats finales**: kills, muertes, K/D, daño hecho y recibido, precisión, daño por ronda, puntos, duración, precisión/kills/daño por arma, medallas y con quién jugó.
+- `stats.html#pb-<id>` abre la ficha bajando directo a esa sección. La usan la tarjeta de rango y `bot.html`.
+- **`bot.html`:** al tocar un jugador del ranking se va a sus partidas contra el bot; nueva columna **Rango**; en "Últimas contra el bot" sale el nivel del bot, el daño recibido y la precisión. En Miembros, "Nivel ganado al bot" pasa a "Rango contra el bot".
+- **El nivel del bot por partida solo existe para parte de las partidas:** el servidor lo guarda (en `rango_bot.db`) solo en los match de una persona contra un bot que llegan al final, los que cuentan para el rango. En el resto (bots de relleno, varias personas o alguien se fue) sale "nivel sin dato". Hoy son 11 de 168. Para tenerlo en todas, el plugin `estadisticas.py` tendría que anotar el nivel del bot (cambio en el servidor, pendiente de autorización).
+- Los datos los agrega `bot_web.py` en el PC del clan (corre después de `avatares.py`, ver `DATOS.md`).
+
 ## 2026-12-08
 
 **Insignia de skill: vuelve el número**

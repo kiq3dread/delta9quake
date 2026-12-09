@@ -380,6 +380,10 @@ footer img{height:26px;width:auto;opacity:.8}
 .bmrow .map{font:600 .95rem var(--display);letter-spacing:.04em;text-transform:capitalize}
 .bmrow .det{font-size:.75rem;color:var(--muted)}
 .bmrow .res{justify-self:end}
+.rk{font:700 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.12rem .45rem;border-radius:3px;color:var(--gold);background:rgba(255,176,32,.12);white-space:nowrap}
+.rk.r5,.rk.r6{color:#d58bff;background:rgba(197,139,255,.14)}
+.lvc{display:inline-flex;align-items:center;gap:.35rem;font:600 .7rem var(--mono);color:var(--gold)}
+.lvc.no{color:var(--dim);font-weight:400}
 .res{font:700 .62rem var(--mono);letter-spacing:.08em;padding:.15rem .45rem;border-radius:3px}
 .res.W{color:var(--win);background:rgba(74,222,107,.12)} .res.L{color:var(--loss);background:rgba(255,93,108,.12)}
 .sl{font:600 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
@@ -453,7 +457,7 @@ const fecha = iso => { if (!iso) return '—'; const d = new Date(iso);
   return d.toLocaleDateString('es-CL',{day:'numeric',month:'short',timeZone:'America/Santiago'}) + ' · ' + d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',timeZone:'America/Santiago'}); };
 const dur = s => s ? Math.floor(s/60) + ':' + String(s%60).padStart(2,'0') : '—';
 const MIN = 5;                                  // partidas mínimas para entrar a líderes y % (evita que 1 partida suelta gane todo)
-const plink = p => `<a href="stats.html#p-${p.id}" class="pname">${esc(p.name)}</a>`;
+const plink = p => `<a href="stats.html#pb-${p.id}" class="pname" title="Ver todas sus partidas contra el bot">${esc(p.name)}</a>`;   // pb- = ficha, en sus partidas contra el bot
 const g = p => p.wins + p.losses;
 const wr = p => g(p) ? 100 * p.wins / g(p) : null;
 const kd = p => p.kills / Math.max(1, p.deaths);
@@ -467,20 +471,20 @@ function leader(title, list, val, unit) {
 }
 
 function tabla() {
-  const cols = [['pos','#',''],['name','Jugador',''],['nivel','Nivel ganado',''],['matches','Partidas','n'],['wins','G – P','n'],['wr','% vict.','n'],
+  const cols = [['pos','#',''],['name','Jugador',''],['nivel','Nivel ganado',''],['rank','Rango',''],['matches','Partidas','n'],['wins','G – P','n'],['wr','% vict.','n'],
     ['kills','Kills','n'],['deaths','Muertes','n'],['kd','K/D','n'],['dpr','Daño/ronda','n'],['acc','Precisión','n']];
-  const val = {name:p=>p.name.toLowerCase(), nivel:p=>p.nivelMax||0, matches:p=>p.matches, wins:p=>p.wins, wr, kills:p=>p.kills, deaths:p=>p.deaths,
+  const val = {name:p=>p.name.toLowerCase(), nivel:p=>p.nivelMax||0, rank:p=>p.rank||0, matches:p=>p.matches, wins:p=>p.wins, wr, kills:p=>p.kills, deaths:p=>p.deaths,
     kd:p=>p.kills||p.deaths ? kd(p) : null, dpr:p=>p.dmgPerRound, acc:p=>p.acc};
   const f = val[sortKey] || val.matches;
   const L = P.filter(p => p.name.toLowerCase().includes(query)).sort((a,b) => { const x=f(a), y=f(b);
     if (x==null) return 1; if (y==null) return -1; return (x>y?1:x<y?-1:0)*sortDir || b.matches - a.matches; });
   return `<table><thead><tr>${cols.map(([k,t,c]) => `<th class="${c} ${k===sortKey?'sorted':''}" ${k!=='pos'?`data-k="${k}"`:''}>${t}${k===sortKey?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>${
-    L.map((p,i) => `<tr class="click" data-id="${p.id}"><td class="pos">${i+1}</td><td>${plink(p)}</td><td>${nivel(p.nivelMax)}</td>
+    L.map((p,i) => `<tr class="click" data-id="${p.id}"><td class="pos">${i+1}</td><td>${plink(p)}</td><td>${nivel(p.nivelMax)}</td><td>${p.rank ? `<span class="rk r${p.rank}">${esc(p.rankName)}</span>` : '<span class="dim">—</span>'}</td>
       <td class="n">${p.matches}</td><td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
       <td class="n">${wr(p)==null?'—':Math.round(wr(p))+'%'}</td><td class="n">${nf(p.kills)}</td><td class="n">${nf(p.deaths)}</td>
       <td class="n">${p.kills||p.deaths ? kd(p).toFixed(2) : '—'}</td><td class="n">${nf(p.dmgPerRound)}</td>
       <td class="n">${pct(p.acc)}${p.acc!=null?`<span class="bar"><i style="width:${Math.min(100,p.acc*2)}%"></i></span>`:''}</td></tr>`).join('')
-    || '<tr><td colspan="11" class="muted">Nadie con ese nombre.</td></tr>'}</tbody></table>`;
+    || '<tr><td colspan="12" class="muted">Nadie con ese nombre.</td></tr>'}</tbody></table>`;
 }
 
 function render() {
@@ -542,7 +546,7 @@ function render() {
   <section class="sec"><h2>Ranking completo <small>${P.length} jugadores · toca una columna para ordenar</small></h2>
     <div class="tools"><label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Buscar jugador" value="${esc(query)}"></label></div>
     <div class="tw" id="tbl">${tabla()}</div>
-    <p class="note">Nivel ganado: el nivel más alto (1 a 5) al que le ganó al bot. % de victoria y líderes solo cuentan a quienes tienen ${MIN} partidas o más.</p></section>
+    <p class="note">Nivel ganado: el nivel más alto (1 a 5) al que le ganó al bot en cualquier match. Rango: sube solo ganando el <b>!examen</b> contra el nivel siguiente (Novato, Aprendiz, Soldado, Veterano, Maestro). Toca un jugador para ver todas sus partidas contra el bot. % de victoria y líderes solo cuentan a quienes tienen ${MIN} partidas o más.</p></section>
 
   <div class="sec">
     <section><h2>Más activos <small>partidas ganadas y perdidas</small></h2>
@@ -551,7 +555,7 @@ function render() {
     <section style="margin-top:2.2rem"><h2>Últimas contra el bot <small>${R.length} más recientes</small></h2>
       <div class="matches">${R.map(m => { const j = m.players?.[0] || {};
         return `<div class="bmrow"><span class="when">${fecha(m.date)}</span>
-          <span><span class="map">${esc(m.map)}</span><br><span class="det">${m.players.map(x => esc(x.name)).join(', ')} vs ${m.bots} bot${m.bots>1?'s':''} · ${dur(m.duration)} · ${nf(j.kills)}/${nf(j.deaths)} · ${nf(j.dmg)} daño${m.quit?.length ? ` · <b>abandonó: ${m.quit.map(esc).join(', ')}</b>` : ''}</span></span>
+          <span><span class="map">${esc(m.map)}</span> ${m.level ? `<span class="lvc" title="Nivel del bot en esta partida">Bot nivel ${m.level} ${nivel(m.level)}</span>` : m.level === null ? '<span class="lvc no" title="El nivel del bot solo queda guardado en los match de una persona contra un bot que llegan al final">nivel sin dato</span>' : ''}<br><span class="det">${m.players.map(x => `<a href="stats.html#pb-${x.id ?? ''}" style="color:inherit">${esc(x.name)}</a>`).join(', ')} vs ${m.bots} bot${m.bots>1?'s':''} · ${dur(m.duration)} · ${nf(j.kills)}/${nf(j.deaths)} · ${nf(j.dmg)} daño${j.dmgTaken != null ? ` · recibió ${nf(j.dmgTaken)}` : ''}${j.acc != null ? ` · ${pct(j.acc)} precisión` : ''}${m.quit?.length ? ` · <b>abandonó: ${m.quit.map(esc).join(', ')}</b>` : ''}</span></span>
           <span class="score"><span class="r" title="Bot">${scb(m.scoreRed)}</span><span class="dim">–</span><span class="b" title="Humanos">${scb(m.scoreBlue)}</span></span>
           ${j.won==null?'<span></span>':`<span class="res ${j.won?'W':'L'}">${j.won?'GANÓ':'PERDIÓ'}</span>`}</div>`; }).join('') || '<div class="box empty">Todavía sin partidas.</div>'}</div>
       <p class="note">Marcador: <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humanos</span>.</p></section>
@@ -568,7 +572,7 @@ function bindTbl() {
   app.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
     const k = th.dataset.k; sortDir = k === sortKey ? -sortDir : (k === 'name' ? 1 : -1); sortKey = k;
     document.getElementById('tbl').innerHTML = tabla(); bindTbl(); });
-  app.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.href = 'stats.html#p-' + tr.dataset.id; });
+  app.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.href = 'stats.html#pb-' + tr.dataset.id; });
 }
 
 fetch('stats.json', {cache:'no-store'}).then(r => r.json()).then(d => {
