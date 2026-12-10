@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T22:25:48Z",
+ "updated": "2026-12-10T01:09:06Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -157,7 +157,13 @@
      "ca": 1635,
      "games": 2076
     },
-    "bot": null
+    "bot": {
+     "elo": 812.2488038277512,
+     "rango": 0,
+     "partidas": 1,
+     "ganadas": 0,
+     "nivelMax": null
+    }
    },
    "modes": {
     "ca": {
@@ -208,7 +214,7 @@
      "qcGames": 2076
     }
    },
-   "lastPlayed": "2026-12-02T02:25:15Z",
+   "lastPlayed": "2026-12-10T01:09:03Z",
    "favMode": "ca",
    "style": {
     "matches": 2,
@@ -7532,23 +7538,6 @@
      "elo": 1500,
      "qcGames": 5
     },
-    "tdm": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1707,
-     "qcGames": 3
-    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -7564,6 +7553,23 @@
      "medals": {},
      "weapons": {},
      "elo": 1500,
+     "qcGames": 3
+    },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1707,
      "qcGames": 3
     }
    },
@@ -23871,7 +23877,13 @@
    "verified": true,
    "clan": "^2『^0Δ9^2』",
    "elo": 1635,
-   "bot": null
+   "bot": {
+    "elo": 812.2488038277512,
+    "rango": 0,
+    "partidas": 1,
+    "ganadas": 0,
+    "nivelMax": null
+   }
   },
   {
    "name": "^1Hito^7kiri",
@@ -23889,7 +23901,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 179,
+  "matches": 180,
   "players": [
    {
     "id": 68,
@@ -24250,9 +24262,47 @@
     "rank": 0,
     "rankName": "Sin rango",
     "elo": null
+   },
+   {
+    "id": 2,
+    "name": ".:|^3Fire^1Hawk^7|:.",
+    "matches": 1,
+    "wins": 0,
+    "losses": 1,
+    "kills": 9,
+    "deaths": 10,
+    "dmgPerRound": 250,
+    "acc": 41.4,
+    "nivelMax": null,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": 812
    }
   ],
   "recent": [
+   {
+    "date": "2026-12-10T01:09:03Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": 9,
+    "bots": 1,
+    "duration": 459,
+    "level": 5,
+    "quit": null,
+    "players": [
+     {
+      "id": 2,
+      "name": ".:|^3Fire^1Hawk^7|:.",
+      "kills": 9,
+      "deaths": 10,
+      "dmg": 4752,
+      "dmgTaken": 4627,
+      "acc": 41.4,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
    {
     "date": "2026-12-08T14:59:19Z",
     "map": "thunderstruck",
@@ -24463,54 +24513,68 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-05T00:44:09Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 5,
-    "bots": 1,
-    "duration": 385,
-    "level": null,
-    "quit": null,
-    "players": [
-     {
-      "id": 39,
-      "name": "MikeDaniels",
-      "kills": 9,
-      "deaths": 7,
-      "dmg": 4148,
-      "dmgTaken": 3196,
-      "acc": 38.0,
-      "quit": null,
-      "won": true
-     },
-     {
-      "id": 52,
-      "name": "RickySkull",
-      "kills": 4,
-      "deaths": 11,
-      "dmg": 3326,
-      "dmgTaken": 4097,
-      "acc": 31.8,
-      "quit": null,
-      "won": false
-     },
-     {
-      "id": 31,
-      "name": "kikedread",
-      "kills": 8,
-      "deaths": 11,
-      "dmg": 3067,
-      "dmgTaken": 4092,
-      "acc": 36.3,
-      "quit": null,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 180,
+    "date": "2026-12-10T01:09:03Z",
+    "map": "thunderstruck",
+    "mode": "ca",
+    "bots": 1,
+    "level": 5,
+    "scoreBot": 10,
+    "scoreHum": 9,
+    "duration": 459,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 2,
+      "name": ".:|^3Fire^1Hawk^7|:.",
+      "kills": 9,
+      "deaths": 10,
+      "dmg": 4752,
+      "dmgTaken": 4627,
+      "acc": 41.4,
+      "pts": 54,
+      "quit": null,
+      "won": false,
+      "medals": {
+       "ACCURACY": 1,
+       "IMPRESSIVE": 8,
+       "PERFECT": 1,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        6.2,
+        0,
+        36
+       ],
+       "lg": [
+        42.6,
+        3,
+        1614
+       ],
+       "rg": [
+        59.1,
+        5,
+        2080
+       ],
+       "rl": [
+        54.5,
+        0,
+        1017
+       ],
+       "sg": [
+        2.5,
+        1,
+        5
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 179,
     "date": "2026-12-08T14:59:19Z",
