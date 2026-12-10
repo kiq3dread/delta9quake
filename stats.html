@@ -212,6 +212,34 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .sbt th,.sbt td{padding:.3rem .4rem;border-bottom:1px solid rgba(36,41,49,.6);background:none;position:static}
 .sbt tbody tr:last-child td{border-bottom:1px solid var(--line2)}
 .sbt tfoot td{color:var(--muted);font:600 .72rem var(--mono);border-bottom:0}
+/* Resúmenes de partida alineados: columnas fijas iguales en los dos equipos y líneas suaves entre columnas */
+.sbt{table-layout:fixed}
+.sbt th,.sbt td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbt tbody td{height:2rem}
+.sbt th+th,.sbt td+td{border-left:1px solid rgba(255,255,255,.055)}
+.sbt tr.pad td{color:transparent}
+.sbt th{letter-spacing:.04em}
+.sbt.t5 th:nth-child(1){width:40%}.sbt.t5 th:nth-child(2),.sbt.t5 th:nth-child(3){width:10%}.sbt.t5 th:nth-child(4),.sbt.t5 th:nth-child(5){width:20%}
+.sbt.t7 th:nth-child(1){width:6%}.sbt.t7 th:nth-child(2){width:26%}.sbt.t7 th:nth-child(3){width:17%}.sbt.t7 th:nth-child(4),.sbt.t7 th:nth-child(5){width:9%}.sbt.t7 th:nth-child(6){width:17%}.sbt.t7 th:nth-child(7){width:16%}
+.team table.tt{table-layout:fixed;min-width:1080px}
+.team table.tt th,.team table.tt td{overflow:hidden;text-overflow:ellipsis}
+.team table.tt th+th,.team table.tt td+td{border-left:1px solid rgba(255,255,255,.055)}
+.team table.tt tbody tr:last-child td{border-bottom:0}
+.team table.tt tbody tr:hover td{background:rgba(255,255,255,.025)}
+.team table.tt th,.team table.tt td{padding-left:.5rem;padding-right:.5rem}
+.tt th:nth-child(2){width:88px}.tt th:nth-child(3),.tt th:nth-child(4){width:46px}.tt th:nth-child(5){width:78px}.tt th:nth-child(6){width:94px}
+.tt th:nth-child(7){width:82px}.tt th:nth-child(8){width:94px}.tt th:nth-child(9){width:190px}.tt th:nth-child(10){width:150px}   /* Jugador: el resto */
+.tt td:nth-child(1),.tt td:nth-child(10){white-space:normal!important;min-width:0!important}
+/* Si la grilla no alcanza, se achica la letra en vez de cortar el texto */
+@media (max-width:1240px){.team table.tt{min-width:900px;font-size:.78rem}.team table.tt th{font-size:.58rem}
+  .tt th:nth-child(2){width:76px}.tt th:nth-child(3),.tt th:nth-child(4){width:40px}.tt th:nth-child(5){width:68px}.tt th:nth-child(6){width:80px}
+  .tt th:nth-child(7){width:70px}.tt th:nth-child(8){width:80px}.tt th:nth-child(9){width:160px}.tt th:nth-child(10){width:130px}}
+@media (max-width:760px){.team table.tt{min-width:780px;font-size:.7rem}.team table.tt th{font-size:.52rem;letter-spacing:.03em}
+  .team table.tt th,.team table.tt td{padding:.45rem .35rem}
+  .tt th:nth-child(2){width:66px}.tt th:nth-child(3),.tt th:nth-child(4){width:34px}.tt th:nth-child(5){width:58px}.tt th:nth-child(6){width:66px}
+  .tt th:nth-child(7){width:60px}.tt th:nth-child(8){width:66px}.tt th:nth-child(9){width:140px}.tt th:nth-child(10){width:110px}
+  .sbt{font-size:.74rem}.sbt th{font-size:.54rem}.sbt th,.sbt td{padding:.3rem .28rem}
+  .sbt.t7{font-size:.7rem}.sbt.t7 th,.sbt.t7 td{padding:.3rem .2rem}}
 .awards{display:flex;gap:.6rem 1.6rem;flex-wrap:wrap;align-items:center;padding:.65rem 1.1rem;border-top:1px solid var(--line);background:var(--bg2);font-size:.82rem;font-weight:600}
 .awards small{display:block;font:600 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .awards .go{margin-left:auto;color:var(--green);font:700 .7rem var(--display);letter-spacing:.12em;text-transform:uppercase}
@@ -1098,7 +1126,7 @@ function ra3Card(m) {          // RA3: arena con cola, el que gana la ronda se q
     </div>
     <div class="mcb one"><div class="sb ra3">
       <div class="sbh"><span>Arena</span><em style="background:rgba(255,122,77,.15);color:#ff7a4d">el que gana la ronda se queda</em></div>
-      <table class="sbt"><thead><tr><th>#</th><th>Jugador</th><th class="n">Rondas</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
+      <table class="sbt t7"><thead><tr><th>#</th><th>Jugador</th><th class="n">Rondas</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
       ${m.red.map((j,i) => `<tr><td class="dim num">${i+1}</td><td>${j.won?CROWN+' ':''}${esc(j.name)}</td><td class="n"><b>${j.rounds ?? 0}</b></td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n">${nf(j.dmg)}</td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
       </tbody></table></div></div>
     <div class="awards"><span><small>Campeón</small>${esc(c?.name||'—')}</span><span><small>Menos daño</small>${esc(m.leastDmg||'—')}</span><span class="go">Ver detalle →</span></div></a>`;
@@ -1110,12 +1138,13 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
   const s = m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
   const all = [...m.red, ...m.blue];
   const acc = [...all].filter(j => j.acc != null).sort((a,b) => b.acc - a.acc)[0];
+  const filas = ffa ? 0 : Math.max(m.red.length, m.blue.length);   // rellena el equipo más corto: filas y totales a la misma altura
   const side = (L, cls, name, won, score) => {
     const t = L.reduce((a,j) => ({k:a.k+j.kills, d:a.d+j.deaths, dmg:a.dmg+j.dmg}), {k:0,d:0,dmg:0});
     return `<div class="sb ${cls} ${won?'won':''}">
       <div class="sbh"><span>${name}</span>${won?'<em>GANÓ</em>':''}<b>${sc(score)}</b></div>
-      <table class="sbt"><thead><tr><th>Jugador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
-      ${L.map(j => `<tr><td>${psTag(j.name)}${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.quit?'<span class="badge low" title="Se fue antes de terminar">abandonó</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
+      <table class="sbt t5"><thead><tr><th>Jugador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
+      ${L.map(j => `<tr><td>${psTag(j.name)}${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.quit?'<span class="badge low" title="Se fue antes de terminar">abandonó</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}${'<tr class="pad"><td>·</td><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0, filas - L.length))}
       </tbody><tfoot><tr><td>Total</td><td class="n">${t.k}</td><td class="n">${t.d}</td><td class="n">${nf(t.dmg)}</td><td></td></tr></tfoot></table></div>`;
   };
   return `<a class="mcard" href="#m-${m.id}">
@@ -1153,7 +1182,7 @@ function teamTable(list, m, name, cls, won) {
       <td>${best?`${esc(ws[best[0]]||best[0])} <span class="muted num">${pct(best[1].acc)}</span>`:'—'}</td>
       <td class="muted" style="white-space:normal;min-width:12rem;font-size:.78rem">${meds||'—'}</td></tr>`; }).join('');
   return `<div class="team ${cls}"><h3>${name}${won?'<span class="wins">GANÓ</span>':''}</h3>
-    <div class="tw"><table><thead><tr><th>Jugador</th><th>Resultado</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Neto</th><th class="n">Precisión</th><th>Mejor arma</th><th>Medallas</th></tr></thead>
+    <div class="tw"><table class="tt"><thead><tr><th>Jugador</th><th>Resultado</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Neto</th><th class="n">Precisión</th><th>Mejor arma</th><th>Medallas</th></tr></thead>
     <tbody>${rows}</tbody></table></div></div>`;
 }
 

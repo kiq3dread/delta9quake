@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-09
 
+**Estadísticas: resúmenes de partida alineados por columnas**
+- **Tarjetas de partida (`stats.html#partidas`):** rojo y azul usan las mismas columnas de ancho fijo con líneas suaves entre columnas; si un equipo tiene menos jugadores (ej. 4 vs 3) se rellena con filas vacías para que cada fila y el Total queden a la misma altura en los dos lados. La tarjeta de Rocket Arena también va alineada.
+- **Detalle de partida (`#m-<id>`):** Equipo rojo y Equipo azul comparten exactamente las mismas columnas (como en Bot Training). Las columnas de números tienen ancho fijo y la de Jugador toma el resto; los nombres largos con insignias pasan a una segunda línea en vez de cortarse.
+- **Si la grilla no alcanza, se achica la letra:** hasta 1240 px la tabla del detalle usa letra y columnas más chicas (a 1024 px entra entera); en el celular las tarjetas achican la letra y entran completas, y el detalle (10 columnas) achica la letra y se desliza de lado.
+
 **Bot Training: nuevo orden de secciones y del Ranking completo**
 - Orden de `bot.html`: Récords, Líderes, Humanos vs Bot, Escalera de niveles, Ranking completo, Partidas recientes, Más activos.
 - **Ranking completo** parte ordenado por **nivel ganado** (de mayor a menor) y, si empatan, por **K/D contra el bot**. El K/D también desempata al ordenar por cualquier otra columna.
