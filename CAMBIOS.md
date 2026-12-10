@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-09
 
+**Bot Training: las partidas casuales por equipo y tablas alineadas**
+- **Casuales por equipo:** en "Partidas recientes" las casuales muestran el marcador **equipo rojo – equipo azul** y los nombres con el color de su equipo (ej. "MikeDaniels + 1 bot vs RickySkull, kikedread"). El detalle trae una tabla por equipo, con los bots en el suyo. Los exámenes siguen como bot – humano.
+- **Bots de cada equipo:** el archivo de partidas dice cuántos bots hubo, no en qué equipo. Si un equipo no tiene humanos, son todos de ese; si no, se reparten para que los equipos queden parejos. Si no cuadra (3 partidas), la página lo dice. La fila del bot trae stats calculadas (≈) solo cuando todos los humanos están en el otro equipo.
+- **Tablas alineadas:** las tablas del detalle (bot, rojo, azul) usan las mismas columnas de ancho fijo, con líneas suaves entre columnas, para que K, M, daño, etc. queden uno bajo el otro.
+
 **Bot Training: partidas recientes con examen o casual y el detalle del match**
 - **`bot.html`, nueva sección "Partidas recientes"** (después de la escalera de niveles), en lugar de "Últimas contra el bot": todas las partidas contra el bot, 20 a la vez con "Ver más", y filtros **Todas / Exámenes / Casuales**.
 - **Color por tipo:** **dorado = examen** (`!examen` o test `!ingreso`; si ganó un `!examen`, dice a qué rango subió) y **azul = casual** (cualquier otra partida contra el bot).

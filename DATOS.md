@@ -79,14 +79,16 @@ Los récords ("Peor daño", "Récord de kills", etc.) no cuentan a quien tiene `
    "exam": false,                    // true = fue un !examen o un !ingreso (tabla examenes)
    "rankUp": null,                   // rango al que subió (solo un !examen ganado), ej. "Aprendiz"
    "scoreBot": 6, "scoreHum": 10,    // -999 = ese equipo se quedó vacío
+   "scoreRed": 10, "scoreBlue": 6,   // marcador por equipo (rojo = equipo 1, azul = equipo 2)
+   "botsRed": 0, "botsBlue": 1,      // bots de cada equipo (deducido: ver abajo) o null si no cuadra
    "duration": 552, "botQuit": null,
    "players": [{"id": 15, "name": "...", "kills": 10, "deaths": 6, "dmg": 4436, "dmgTaken": 3658, "acc": 28.0,
-                "pts": 53, "quit": null, "won": true, "medals": {"IMPRESSIVE": 6},
+                "pts": 53, "quit": null, "team": 1, "won": true, "medals": {"IMPRESSIVE": 6},   // team: 1 rojo, 2 azul
                 "w": {"rl": [37.3, 1, 1066]}}]}   // por arma: [precisión, kills, daño]
   ```
 - `recent`: las 10 primeras de `history` con el formato de siempre (`scoreRed` = bot, `scoreBlue` = humanos) más `level`, `dmgTaken`, `acc` e `id` de cada jugador.
 
-`level` sale de las tablas `partidas` y `examenes` de `rango_bot.db`, que el plugin `rango_bot` llena solo en los match de **una persona contra un bot** que llegan al final. Se une con la partida por Steam ID, mapa y hora (±3 minutos). Si no está ahí pero la partida es del servidor de entrenamiento (puerto 27961) desde el 2026-12-01, `level` = 5 con `levelSrc` = `"servidor"` (`qlx_botNivelForzado "5"` en `minqlx.cfg`). En las demás queda `null` y la página dice "nivel sin dato". De la tabla `examenes` solo se usan fecha, nivel, resultado y si fue `!examen` propio: nunca el informe (`texto`) ni el admin. Los jugadores van por su `id` y nombre de la web: nunca el Steam ID (`bot_web.py` no escribe nada si encuentra uno).
+`level` sale de las tablas `partidas` y `examenes` de `rango_bot.db`, que el plugin `rango_bot` llena solo en los match de **una persona contra un bot** que llegan al final. Se une con la partida por Steam ID, mapa y hora (±3 minutos). Si no está ahí pero la partida es del servidor de entrenamiento (puerto 27961) desde el 2026-12-01, `level` = 5 con `levelSrc` = `"servidor"` (`qlx_botNivelForzado "5"` en `minqlx.cfg`). En las demás queda `null` y la página dice "nivel sin dato". `botsRed`/`botsBlue`: las partidas guardan cuántos bots hubo, no en qué equipo. Si un equipo no tiene humanos, son todos de ese; si no, se reparten para que los equipos queden parejos; si el total es impar, `null`. De la tabla `examenes` solo se usan fecha, nivel, resultado y si fue `!examen` propio: nunca el informe (`texto`) ni el admin. Los jugadores van por su `id` y nombre de la web: nunca el Steam ID (`bot_web.py` no escribe nada si encuentra uno).
 
 ## Tipos de jugador (`playstyles` y `players[].style`)
 
