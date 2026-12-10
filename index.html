@@ -446,18 +446,18 @@
     </div>
   </div>
   <div class="ioql">
-    <span class="ioql-logo"><img src="img/ioquakelive-banner.gif" alt="ioquakelive"></span>
+    <span class="ioql-logo"><img src="img/ioquakezero-banner.gif" alt="ioquakezero"></span>
     <div class="ioql-t">
       <span class="ftag">El cliente que usamos · por Forest y el equipo de Quake Club</span>
-      <h3>ioquakelive</h3>
-      <p>Quake Live de código abierto (build 1069) sobre ioquake3. Usa tu copia de Quake Live de Steam, con Vulkan u OpenGL, en Windows, Linux y macOS.</p>
+      <h3>ioquakezero</h3>
+      <p>Quake Live de código abierto (build 1069) sobre ioquake3 (antes ioquakelive). Usa tu copia de Quake Live de Steam, con Vulkan u OpenGL, en Windows, Linux y macOS.</p>
     </div>
     <div class="dl">
-      <a class="dlb" href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-windows-x64.exe"><b>Windows</b><span>64 bits · .exe</span></a>
-      <a class="dlb" href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-macos.zip"><b>macOS</b><span>Apple Silicon · .zip</span></a>
-      <a class="dlb" href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-linux-x86_64.tar.gz"><b>Linux</b><span>x86_64 · .tar.gz</span></a>
+      <a class="dlb" href="https://github.com/foressssst/ioquakezero/releases/latest/download/ioquakezero-setup-windows-x64.exe"><b>Windows</b><span>64 bits · .exe</span></a>
+      <a class="dlb" href="https://github.com/foressssst/ioquakezero/releases/latest/download/ioquakezero-setup-macos.zip"><b>macOS</b><span>Apple Silicon · .zip</span></a>
+      <a class="dlb" href="https://github.com/foressssst/ioquakezero/releases/latest/download/ioquakezero-setup-linux-x86_64.tar.gz"><b>Linux</b><span>x86_64 · .tar.gz</span></a>
     </div>
-    <p class="dl-more"><span id="ioqlVer">Última versión</span> · Otras: <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-windows-arm64.exe">Windows ARM</a> · <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-macos-x86_64.zip">macOS Intel</a> · <a href="https://github.com/foressssst/ioquakelive/releases/latest/download/ioquakelive-setup-linux-arm64.tar.gz">Linux ARM</a> · <a href="https://github.com/foressssst/ioquakelive" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://discord.gg/JKDWykm2Jy" target="_blank" rel="noopener">Discord ↗</a></p>
+    <p class="dl-more"><span id="ioqlVer">Última versión</span> · Otras: <a href="https://github.com/foressssst/ioquakezero/releases/latest/download/ioquakezero-setup-windows-arm64.exe">Windows ARM</a> · <a href="https://github.com/foressssst/ioquakezero/releases/latest/download/ioquakezero-setup-linux-arm64.tar.gz">Linux ARM</a> · <a href="https://github.com/foressssst/ioquakezero" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://discord.gg/JKDWykm2Jy" target="_blank" rel="noopener">Discord ↗</a></p>
   </div>
 </section>
 
@@ -480,15 +480,15 @@ fetch('stats.json').then(r => r.json()).then(d => {
   document.getElementById('qcMiembros').textContent = m.length || '—';
   document.getElementById('qcElo').textContent = e.length ? Math.round(e.reduce((a,b) => a + b, 0) / e.length).toLocaleString('es-CL') : '—';
 }).catch(() => {});
-// ioquakelive: "releases/latest" de GitHub ignora las preview, asi que se busca la version mas nueva
+// ioquakezero (antes ioquakelive): "releases/latest" de GitHub ignora las preview, asi que se busca la version mas nueva
 // (preview incluida) y los enlaces de descarga se cambian a ella. Si la API falla, quedan los de "latest".
-fetch('https://api.github.com/repos/foressssst/ioquakelive/releases?per_page=5').then(r => r.json()).then(l => {
+fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5').then(r => r.json()).then(l => {
   const d = Array.isArray(l) && l.find(x => !x.draft);
   if (!d || !d.tag_name) return;
   document.getElementById('ioqlVer').textContent = 'Versión ' + d.tag_name;
   const url = {};
   (d.assets || []).forEach(a => url[a.name] = a.browser_download_url);
-  document.querySelectorAll('a[href*="/ioquakelive/releases/latest/download/"]').forEach(a => {
+  document.querySelectorAll('a[href*="/ioquakezero/releases/latest/download/"]').forEach(a => {
     const f = a.href.split('/').pop();
     if (url[f]) a.href = url[f];
   });
