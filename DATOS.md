@@ -74,6 +74,10 @@ Los récords ("Peor daño", "Récord de kills", etc.) no cuentan a quien tiene `
   ```
   {"n": 179, "date": "ISO", "map": "thunderstruck", "mode": "ca", "bots": 1,
    "level": 5,                       // nivel del bot (1-6) o null si no quedó guardado
+   "levelSrc": "registro",           // "registro" (rango_bot.db), "servidor" (nivel forzado 5) o null
+   "server": "Entrenamiento",        // Entrenamiento, Amistosos o Rocket Arena 3 (por el puerto)
+   "exam": false,                    // true = fue un !examen o un !ingreso (tabla examenes)
+   "rankUp": null,                   // rango al que subió (solo un !examen ganado), ej. "Aprendiz"
    "scoreBot": 6, "scoreHum": 10,    // -999 = ese equipo se quedó vacío
    "duration": 552, "botQuit": null,
    "players": [{"id": 15, "name": "...", "kills": 10, "deaths": 6, "dmg": 4436, "dmgTaken": 3658, "acc": 28.0,
@@ -82,7 +86,7 @@ Los récords ("Peor daño", "Récord de kills", etc.) no cuentan a quien tiene `
   ```
 - `recent`: las 10 primeras de `history` con el formato de siempre (`scoreRed` = bot, `scoreBlue` = humanos) más `level`, `dmgTaken`, `acc` e `id` de cada jugador.
 
-`level` sale de las tablas `partidas` y `examenes` de `rango_bot.db`, que el plugin `rango_bot` llena solo en los match de **una persona contra un bot** que llegan al final. Se une con la partida por Steam ID, mapa y hora (±3 minutos). En las demás partidas queda `null` y la página dice "nivel sin dato". Los jugadores van por su `id` y nombre de la web: nunca el Steam ID (`bot_web.py` no escribe nada si encuentra uno).
+`level` sale de las tablas `partidas` y `examenes` de `rango_bot.db`, que el plugin `rango_bot` llena solo en los match de **una persona contra un bot** que llegan al final. Se une con la partida por Steam ID, mapa y hora (±3 minutos). Si no está ahí pero la partida es del servidor de entrenamiento (puerto 27961) desde el 2026-12-01, `level` = 5 con `levelSrc` = `"servidor"` (`qlx_botNivelForzado "5"` en `minqlx.cfg`). En las demás queda `null` y la página dice "nivel sin dato". De la tabla `examenes` solo se usan fecha, nivel, resultado y si fue `!examen` propio: nunca el informe (`texto`) ni el admin. Los jugadores van por su `id` y nombre de la web: nunca el Steam ID (`bot_web.py` no escribe nada si encuentra uno).
 
 ## Tipos de jugador (`playstyles` y `players[].style`)
 

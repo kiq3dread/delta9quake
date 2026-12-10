@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-09
 
+**Bot Training: partidas recientes con examen o casual y el detalle del match**
+- **`bot.html`, nueva sección "Partidas recientes"** (después de la escalera de niveles), en lugar de "Últimas contra el bot": todas las partidas contra el bot, 20 a la vez con "Ver más", y filtros **Todas / Exámenes / Casuales**.
+- **Color por tipo:** **dorado = examen** (`!examen` o test `!ingreso`; si ganó un `!examen`, dice a qué rango subió) y **azul = casual** (cualquier otra partida contra el bot).
+- **Al tocar una partida se abre el detalle del match como en Amistosos:** fecha, servidor, modo, duración, marcador grande, tabla del bot y de los humanos (K, M, daño, recibido, neto, precisión, mejor arma, medallas) y precisión por arma. El servidor no guarda estadísticas del bot: su fila (≈) sale de lo que hicieron y recibieron los humanos.
+- **Nivel del bot:** si no quedó guardado en `rango_bot.db` pero la partida es del servidor de entrenamiento desde el 2026-12-01 (nivel forzado a 5 por yisus), sale "Bot nivel 5 · nivel por defecto del servidor". Antes de esa fecha sigue "nivel sin dato".
+- No se publica el informe del entrenador de cada examen ni quién tomó el test: solo que fue examen, su nivel y si subió de rango.
+
 **Bot Training con detalle: nivel del bot, stats finales y rango**
 - **Ficha de cada jugador:** la tarjeta "Nivel ganado al bot" pasa a ser **Rango contra el bot**: rango (Novato, Aprendiz, Soldado, Veterano, Maestro o "Sin rango"), partidas y victorias contra el bot, el nivel más alto al que le ganó y su ELO contra el bot. Antes salía "—" para casi todos: solo 5 jugadores tienen ficha en `rango_bot.db`.
 - **Nueva sección "Sus partidas contra el bot"** al final de la ficha: todas sus partidas contra el bot con fecha, mapa, **nivel del bot**, marcador bot–humanos, K/M, daño y resultado. Al tocar una se abren sus **stats finales**: kills, muertes, K/D, daño hecho y recibido, precisión, daño por ronda, puntos, duración, precisión/kills/daño por arma, medallas y con quién jugó.

@@ -384,6 +384,46 @@ footer img{height:26px;width:auto;opacity:.8}
 .rk.r5,.rk.r6{color:#d58bff;background:rgba(197,139,255,.14)}
 .lvc{display:inline-flex;align-items:center;gap:.35rem;font:600 .7rem var(--mono);color:var(--gold)}
 .lvc.no{color:var(--dim);font-weight:400}
+/* Partidas recientes: examen (dorado) o casual (azul); al tocar, el detalle del match como en Amistosos */
+.rflt{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .8rem}
+.rflt button{font:600 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.38rem .75rem;border-radius:6px;border:1px solid var(--line2);background:var(--card);color:var(--muted);cursor:pointer}
+.rflt button.on{color:var(--fg);border-color:var(--fg)}
+.rflt button[data-f="ex"].on{border-color:#ffb020;color:#ffcf6a}.rflt button[data-f="ca"].on{border-color:#4ea1ff;color:#9fd0ff}
+.rflt button i{font-style:normal;opacity:.6;margin-left:.35rem}
+.rlist{display:flex;flex-direction:column;gap:.45rem}
+.rm{background:var(--card);border:1px solid var(--line);border-left:4px solid #4ea1ff;border-radius:10px}
+.rm.ex{border-left-color:#ffb020;background:linear-gradient(90deg,rgba(255,176,32,.11),var(--card) 45%)}
+.rm[open]{box-shadow:0 0 0 1px var(--line2)}
+.rm summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:5.6rem 9rem minmax(0,1fr) 9.5rem 5.5rem 4.8rem;grid-template-areas:"kind when mapb lv sc res";gap:.8rem;align-items:center;padding:.6rem .9rem}
+.rm summary::-webkit-details-marker{display:none}
+.rm summary:hover{background:rgba(255,255,255,.02)}
+.rm .kind{grid-area:kind;font:700 .6rem var(--mono);letter-spacing:.1em;padding:.2rem .45rem;border-radius:4px;text-align:center;color:#9fd0ff;background:rgba(78,161,255,.14)}
+.rm.ex .kind{color:#ffcf6a;background:rgba(255,176,32,.18)}
+.rm .when{grid-area:when;font:500 .74rem var(--mono);color:var(--muted);white-space:nowrap}
+.rm .mapb{grid-area:mapb;min-width:0}
+.rm .map{font:600 .92rem var(--display);letter-spacing:.04em;text-transform:capitalize}
+.rm .det{font-size:.74rem;color:var(--muted)}
+.rm .lv{grid-area:lv;font-size:.74rem;display:flex;flex-direction:column;gap:.18rem}
+.rm .lv b{color:var(--gold);font-weight:600}.rm .lv .srv{color:var(--dim);font-size:.68rem}
+.rm .sc{grid-area:sc;display:flex;gap:.35rem;justify-content:center;font:700 1.05rem var(--mono)}.rm .sc .r{color:#ff6b5b}.rm .sc .b{color:var(--blue)}
+.rm summary>.res,.rm summary>.res0{grid-area:res;justify-self:end}
+.rmx{border-top:1px solid var(--line);padding:1rem}
+.rmx .head{margin-bottom:1rem;align-items:center}
+.rmx .head h3{font:700 1.5rem var(--display);letter-spacing:.04em;margin:.25rem 0 0;text-transform:capitalize}
+.rmx .tag2{display:inline-block;margin-top:.35rem;font:600 .72rem var(--mono);padding:.2rem .5rem;border-radius:4px;color:#9fd0ff;background:rgba(78,161,255,.12)}
+.rm.ex .rmx .tag2{color:#ffcf6a;background:rgba(255,176,32,.14)}
+.rmx .bigscore{font-size:2.1rem}
+.rmx .botrow td{color:var(--muted)}
+.rmx h4{margin:1rem 0 .5rem;font:700 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.5rem}
+.wcards .box{padding:.6rem .75rem}
+.wcards small{display:flex;gap:.4rem;align-items:center;font-size:.72rem;color:var(--muted)}
+.wcards strong{display:block;font:700 1.25rem var(--mono);margin-top:.2rem}
+.wcards span{font-size:.72rem;color:var(--muted)}
+.rmore{margin-top:.8rem;font:600 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.5rem 1rem;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--fg);cursor:pointer}
+.rmore:hover{border-color:var(--gold)}
+@media (max-width:760px){.rm summary{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"kind when res" "mapb mapb sc" "lv lv lv";gap:.3rem .6rem}
+  .rm .lv{flex-direction:row;align-items:center;gap:.45rem;flex-wrap:wrap}.rmx{padding:.8rem .6rem}}
 .res{font:700 .62rem var(--mono);letter-spacing:.08em;padding:.15rem .45rem;border-radius:3px}
 .res.W{color:var(--win);background:rgba(74,222,107,.12)} .res.L{color:var(--loss);background:rgba(255,93,108,.12)}
 .sl{font:600 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
@@ -463,6 +503,17 @@ const wr = p => g(p) ? 100 * p.wins / g(p) : null;
 const kd = p => p.kills / Math.max(1, p.deaths);
 const nivel = n => `<span class="lvl" title="Nivel ${n ?? 0} de 5">${[1,2,3,4,5].map(i => `<i class="${(n||0) >= i ? 'on' : ''}"></i>`).join('')}</span>`;
 const limpio = n => String(n ?? '').replace(/\^[0-9]/g, '');
+// medallas y armas con los íconos del juego (igual que stats.html)
+const MEDAL = {IMPRESSIVE:'Impressive',EXCELLENT:'Excellent',HEADSHOT:'Headshot',MIDAIR:'Midair',COMBOKILL:'Combo kill',
+  ACCURACY:'Accuracy',REVENGE:'Revenge',FIRSTFRAG:'First frag',PERFECT:'Perfect',PERFORATED:'Perforated',HUMILIATION:'Humiliation',
+  ASSISTS:'Assist',CAPTURES:'Captura',DEFENDS:'Defensa',QUADGOD:'Quad god',RAMPAGE:'Rampage'};
+const MIMG = {ACCURACY:'accuracy',ASSISTS:'assist',CAPTURES:'capture',COMBOKILL:'combokill',DEFENDS:'defense',EXCELLENT:'excellent',
+  FIRSTFRAG:'firstfrag',HUMILIATION:'gauntlet',GAUNTLET:'gauntlet',HEADSHOT:'headshot',IMPRESSIVE:'impressive',MIDAIR:'midair',PERFECT:'perfect',
+  PERFORATED:'perforated',QUADGOD:'quadgod',RAMPAGE:'rampage',REVENGE:'revenge',TIMING:'timing',DAMAGE:'damage'};
+const micon = (k, size = 22) => MIMG[k] ? `<img class="mi" src="img/medalla_${MIMG[k]}.png" width="${size}" height="${size}" alt="" title="${esc(MEDAL[k]||k)}">` : '';
+const WICON = {lg:1, rl:1, rg:1, sg:1, gl:1, pg:1, mg:1};
+const wicon = (k, size = 22) => WICON[k] ? `<img class="wi" src="img/arma_${k}.png" width="${size}" height="${size}" alt="">` : '';
+let WN = {};                                    // nombres de las armas (stats.json weaponNames)
 let B, P = [], sortKey = 'matches', sortDir = -1, query = '';
 
 function leader(title, list, val, unit) {
@@ -485,6 +536,66 @@ function tabla() {
       <td class="n">${p.kills||p.deaths ? kd(p).toFixed(2) : '—'}</td><td class="n">${nf(p.dmgPerRound)}</td>
       <td class="n">${pct(p.acc)}${p.acc!=null?`<span class="bar"><i style="width:${Math.min(100,p.acc*2)}%"></i></span>`:''}</td></tr>`).join('')
     || '<tr><td colspan="12" class="muted">Nadie con ese nombre.</td></tr>'}</tbody></table>`;
+}
+
+// ===== Partidas recientes: examen de rango (dorado) o casual (azul); al tocar una, el detalle del match como en Amistosos =====
+// Datos: botTraining.history (bot_web.py). El bot no deja estadísticas propias: su fila se calcula con lo de los humanos.
+let rf = 'all', rn = 20;
+const scb2 = n => n == null ? '—' : n < 0 ? 'abandonó' : n;
+const kindOf = m => m.exam ? 'ex' : 'ca';
+function lvTxt(m) {
+  if (!m.level) return '<span class="srv" title="Antes del 1 de diciembre el nivel dependía del rango de cada uno y la partida no lo dejó guardado">nivel sin dato</span>';
+  return `<b>Bot nivel ${m.level}</b>${nivel(m.level)}${m.levelSrc === 'servidor' ? '<span class="srv" title="Desde el 1 de diciembre el servidor de entrenamiento juega siempre contra el nivel 5; esta partida no lo dejó guardado">nivel por defecto del servidor</span>' : ''}`;
+}
+function matchDetail(m) {
+  const H = m.players, sum = k => H.reduce((a, j) => a + (j[k] || 0), 0);
+  const botW = m.scoreBot > m.scoreHum, humW = m.scoreHum > m.scoreBot;
+  const res = w => w == null ? '—' : `<span class="res ${w ? 'W' : 'L'}">${w ? 'GANÓ' : 'PERDIÓ'}</span>`;
+  const net = (a, b) => b == null ? '—' : `<span class="${a - b >= 0 ? 'good' : 'bad'}">${a - b > 0 ? '+' : ''}${nf(a - b)}</span>`;
+  const head = `<thead><tr><th>Jugador</th><th>Resultado</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Neto</th><th class="n">Precisión</th><th>Mejor arma</th><th>Medallas</th></tr></thead>`;
+  const filas = H.map(j => { const best = Object.entries(j.w || {}).sort((a, b) => b[1][2] - a[1][2])[0];
+    const meds = Object.entries(j.medals || {}).map(([k, v]) => `<span class="mm">${micon(k, 20) || esc(MEDAL[k] || k)}${v > 1 ? '<i>' + v + '</i>' : ''}</span>`).join('');
+    return `<tr><td><a href="stats.html#pb-${j.id}" class="pname">${esc(j.name)}</a>${j.quit ? '<span class="badge low">abandonó</span>' : ''}</td><td>${res(j.won)}</td>
+      <td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n muted">${nf(j.dmgTaken)}</td><td class="n">${net(j.dmg, j.dmgTaken)}</td>
+      <td class="n">${pct(j.acc)}</td><td>${best ? `${esc(WN[best[0]] || best[0])} <span class="muted num">${pct(best[1][0])}</span>` : '—'}</td>
+      <td class="muted" style="white-space:normal;min-width:12rem;font-size:.78rem">${meds || '—'}</td></tr>`; }).join('');
+  const bot = `<tr class="botrow" title="Calculado con lo que hicieron y recibieron los humanos: el servidor no guarda las estadísticas del bot"><td>Bot Delta 9${m.bots > 1 ? ` ×${m.bots}` : ''}${m.level ? ` <span class="muted">· nivel ${m.level}</span>` : ''}</td><td>${res(m.scoreBot == null || m.scoreHum == null ? null : botW)}</td>
+      <td class="n">≈ ${sum('deaths')}</td><td class="n">≈ ${sum('kills')}</td><td class="n">≈ ${nf(sum('dmgTaken'))}</td><td class="n">≈ ${nf(sum('dmg'))}</td><td class="n">${net(sum('dmgTaken'), sum('dmg'))}</td><td class="n">—</td><td>—</td><td>—</td></tr>`;
+  const wt = {}; H.forEach(j => Object.entries(j.w || {}).forEach(([k, w]) => { if (w[2] > 0 && (!wt[k] || w[0] > wt[k].acc)) wt[k] = {acc: w[0], kills: w[1], dmg: w[2], name: j.name}; }));
+  const tipo = m.exam ? `Examen de rango · bot nivel ${m.level}${m.rankUp ? ` · ganó y subió a ${esc(m.rankUp)}` : ''}`
+    : `Casual · ${m.level ? `bot nivel ${m.level}${m.levelSrc === 'servidor' ? ' (por defecto del servidor)' : ''}` : 'nivel del bot sin dato'}`;
+  return `<div class="head"><div>
+      <div class="eyebrow">${fecha(m.date)} · ${esc(m.server || 'Entrenamiento')} · ${esc((m.mode || '').toUpperCase())} · ${dur(m.duration)}</div>
+      <h3>${esc(m.map)}</h3><span class="tag2">${tipo}</span></div>
+      <div class="bigscore"><span style="color:#ff6b5b;opacity:${humW ? .45 : 1}" title="Bot">${scb2(m.scoreBot)}</span><span class="dim">–</span><span style="color:var(--blue);opacity:${botW ? .45 : 1}" title="Humanos">${scb2(m.scoreHum)}</span></div></div>
+    <div class="team red"><h3>Bot${botW ? '<span class="wins">GANÓ</span>' : ''}</h3><div class="tw"><table>${head}<tbody>${bot}</tbody></table></div></div>
+    <div class="team blue"><h3>${H.length > 1 ? 'Humanos' : 'Jugador'}${humW ? '<span class="wins">GANÓ</span>' : ''}</h3><div class="tw"><table>${head}<tbody>${filas}</tbody></table></div></div>
+    ${Object.keys(wt).length ? `<h4>Precisión por arma${H.length > 1 ? ' · la mejor de la partida' : ''}</h4><div class="wcards">${Object.entries(wt).sort((a, b) => b[1].dmg - a[1].dmg).map(([k, w]) =>
+      `<div class="box"><small>${wicon(k, 18)}${esc(WN[k] || k)}</small><strong>${pct(w.acc)}</strong><span>${w.kills} kills · ${nf(w.dmg)} daño${H.length > 1 ? ' · ' + esc(w.name) : ''}</span></div>`).join('')}</div>` : ''}`;
+}
+function recientes() {
+  const H = B.history || [], nEx = H.filter(m => m.exam).length;
+  const L = H.filter(m => rf === 'all' || kindOf(m) === rf);
+  const row = m => { const j = m.players.find(x => x.won != null) || m.players[0] || {};
+    return `<details class="rm ${m.exam ? 'ex' : ''}" data-n="${m.n}"><summary>
+      <span class="kind">${m.exam ? 'EXAMEN' : 'CASUAL'}</span>
+      <span class="when">${fecha(m.date)}</span>
+      <span class="mapb"><span class="map">${esc(m.map)}</span><br><span class="det">${m.players.map(x => esc(x.name)).join(', ')} vs ${m.bots} bot${m.bots > 1 ? 's' : ''} · ${dur(m.duration)}${m.rankUp ? ` · <b style="color:#ffcf6a">subió a ${esc(m.rankUp)}</b>` : ''}</span></span>
+      <span class="lv">${lvTxt(m)}</span>
+      <span class="sc"><span class="r" title="Bot">${scb2(m.scoreBot)}</span><span class="dim">–</span><span class="b" title="Humanos">${scb2(m.scoreHum)}</span></span>
+      ${j.won == null ? '<span class="res0"></span>' : `<span class="res ${j.won ? 'W' : 'L'}">${j.won ? 'GANÓ' : 'PERDIÓ'}</span>`}</summary><div class="rmx"></div></details>`; };
+  return `<div class="rflt">${[['all', 'Todas', H.length], ['ex', 'Exámenes', nEx], ['ca', 'Casuales', H.length - nEx]].map(([k, n, c]) =>
+      `<button type="button" data-f="${k}" class="${rf === k ? 'on' : ''}">${n}<i>${c}</i></button>`).join('')}</div>
+    <div class="rlist">${L.slice(0, rn).map(row).join('') || '<div class="box empty">Todavía no hay partidas de este tipo.</div>'}</div>
+    ${L.length > rn ? `<button type="button" class="rmore">Ver ${Math.min(20, L.length - rn)} más · quedan ${L.length - rn}</button>` : ''}`;
+}
+function bindRec() {
+  const box = document.getElementById('rec'); if (!box) return;
+  const por = {}; (B.history || []).forEach(m => por[m.n] = m);
+  box.querySelectorAll('.rflt button').forEach(b => b.onclick = () => { rf = b.dataset.f; rn = 20; box.innerHTML = recientes(); bindRec(); });
+  const mas = box.querySelector('.rmore'); if (mas) mas.onclick = () => { rn += 20; box.innerHTML = recientes(); bindRec(); };
+  box.querySelectorAll('details.rm').forEach(d => d.ontoggle = () => { const x = d.querySelector('.rmx');
+    if (d.open && !x.innerHTML) x.innerHTML = matchDetail(por[d.dataset.n]); });
 }
 
 function render() {
@@ -520,6 +631,10 @@ function render() {
   <section class="sec"><h2>Escalera de niveles <small>el bot tiene 5 niveles · aquí sale quién le ganó a cada uno</small></h2>
     <div class="ladder">${ladder}</div></section>
 
+  ${(B.history || []).length ? `<section class="sec" id="recientes"><h2>Partidas recientes <small><span style="color:#ffcf6a">dorado = examen de rango</span> · <span style="color:#9fd0ff">azul = casual</span> · toca una para ver el detalle del match</small></h2>
+    <div id="rec">${recientes()}</div>
+    <p class="note">Marcador: <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humanos</span>. Examen = <b>!examen</b> contra el nivel siguiente a tu rango (si ganas, subes). Casual = cualquier otra partida contra el bot; desde el 1 de diciembre el servidor de entrenamiento juega siempre contra el nivel 5. El bot no deja estadísticas propias: su fila (≈) sale de lo que hicieron y recibieron los humanos.</p></section>` : ''}
+
   <section class="sec"><h2>Humanos vs Bot <small>todas las partidas contra el bot</small></h2>
     <div class="box vs">
       <div class="row"><small>Partidas</small><div class="split"><i class="h" style="flex:${W||1}">Humanos ${nf(W)}</i><i class="bt" style="flex:${Lo||1}">Bot ${nf(Lo)}</i></div></div>
@@ -552,18 +667,12 @@ function render() {
     <section><h2>Más activos <small>partidas ganadas y perdidas</small></h2>
       <div class="box acts">${top10.map(p => `<div class="act"><a href="stats.html#p-${p.id}" class="pname">${esc(p.name)}</a>
         <div class="tr" style="width:${100*p.matches/maxM}%"><span class="w" style="flex:${p.wins}"></span><span class="l" style="flex:${p.losses}"></span></div><span class="num">${p.matches}</span></div>`).join('')}</div></section>
-    <section style="margin-top:2.2rem"><h2>Últimas contra el bot <small>${R.length} más recientes</small></h2>
-      <div class="matches">${R.map(m => { const j = m.players?.[0] || {};
-        return `<div class="bmrow"><span class="when">${fecha(m.date)}</span>
-          <span><span class="map">${esc(m.map)}</span> ${m.level ? `<span class="lvc" title="Nivel del bot en esta partida">Bot nivel ${m.level} ${nivel(m.level)}</span>` : m.level === null ? '<span class="lvc no" title="El nivel del bot solo queda guardado en los match de una persona contra un bot que llegan al final">nivel sin dato</span>' : ''}<br><span class="det">${m.players.map(x => `<a href="stats.html#pb-${x.id ?? ''}" style="color:inherit">${esc(x.name)}</a>`).join(', ')} vs ${m.bots} bot${m.bots>1?'s':''} · ${dur(m.duration)} · ${nf(j.kills)}/${nf(j.deaths)} · ${nf(j.dmg)} daño${j.dmgTaken != null ? ` · recibió ${nf(j.dmgTaken)}` : ''}${j.acc != null ? ` · ${pct(j.acc)} precisión` : ''}${m.quit?.length ? ` · <b>abandonó: ${m.quit.map(esc).join(', ')}</b>` : ''}</span></span>
-          <span class="score"><span class="r" title="Bot">${scb(m.scoreRed)}</span><span class="dim">–</span><span class="b" title="Humanos">${scb(m.scoreBlue)}</span></span>
-          ${j.won==null?'<span></span>':`<span class="res ${j.won?'W':'L'}">${j.won?'GANÓ':'PERDIÓ'}</span>`}</div>`; }).join('') || '<div class="box empty">Todavía sin partidas.</div>'}</div>
-      <p class="note">Marcador: <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humanos</span>.</p></section>
   </div>`;
   bind();
 }
 
 function bind() {
+  bindRec();
   const q = document.getElementById('q');
   q.oninput = () => { query = q.value.toLowerCase(); document.getElementById('tbl').innerHTML = tabla(); bindTbl(); };
   bindTbl();
@@ -581,6 +690,8 @@ fetch('stats.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   if (!B || !B.players?.length) { app.innerHTML = '<div class="box empty">Todavía no hay partidas contra el bot.</div>'; return; }
   P = B.players.map(p => ({...p, name: limpio(p.name)}));
   (B.recent || []).forEach(m => (m.players || []).forEach(j => j.name = limpio(j.name)));
+  (B.history || []).forEach(m => (m.players || []).forEach(j => j.name = limpio(j.name)));
+  WN = d.weaponNames || {};
   render();
 }).catch(() => { app.innerHTML = '<div class="box empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
 })();
