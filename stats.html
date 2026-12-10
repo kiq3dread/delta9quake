@@ -1186,8 +1186,21 @@ function teamTable(list, m, name, cls, won) {
     <tbody>${rows}</tbody></table></div></div>`;
 }
 
+// ===== Historial por jugador: jugadores/<id>.json (sus últimas 52 partidas por modo, lo genera armar_web.py; ver DATOS.md) =====
+const HIST = {}, XM = {};   // HIST[id]: undefined = sin pedir, 'cargando', null = no existe, [] = partidas · XM[id de partida] = partida
+const HMAX = 52;
+function loadHist(id) {
+  if (HIST[id] !== undefined) return;
+  HIST[id] = 'cargando';
+  fetch(`jugadores/${id}.json?v=${encodeURIComponent(D.updated || '')}`).then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+    const ms = Array.isArray(j?.matches) ? j.matches : null;
+    HIST[id] = ms; (ms || []).forEach(m => { XM[m.id] = m; });
+    const h = location.hash.slice(1);
+    if (h === 'p-' + id || h === 'pb-' + id || (h === 'yo' && myP()?.id === id)) render();
+  });
+}
 function vMatch(id) {
-  const m = D.matches.find(x => x.id === id);
+  const m = D.matches.find(x => x.id === id) || XM[id];
   if (!m) return `<div class="empty">Esa partida ya no está en las últimas ${D.matches.length}.</div>`;
   const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed;
   const all = [...m.red, ...m.blue];
@@ -1501,7 +1514,13 @@ function vPlayer(id, yo) {
   const g = p.wins + p.losses;
   const weapons = Object.entries(p.weapons||{}).sort((a,b) => b[1].kills - a[1].kills);
   const meds = Object.entries(p.medals||{}).sort((a,b) => b[1]-a[1]);
-  const mine = MATCHES.map(m => ({m, j:[...m.red,...m.blue].find(j => j.name === p.name)})).filter(x => x.j);
+  loadHist(p.id);
+  const hist = Array.isArray(HIST[p.id]) ? HIST[p.id] : null;
+  const pool = hist ? hist.filter(m => m.mode === modo) : MATCHES;
+  const mine = pool.map(m => ({m, j:[...m.red,...m.blue].find(j => j.name === p.name)})).filter(x => x.j)
+    .sort((a, b) => String(b.m.date).localeCompare(String(a.m.date))).slice(0, HMAX);
+  const mineT = hist ? `Sus últimas ${mine.length === HMAX ? HMAX : mine.length} partidas <small>${mine.length < HMAX ? 'todas las que ha jugado en ' + modo.toUpperCase() : 'en ' + modo.toUpperCase()}</small>`
+                     : `Sus partidas <small>${HIST[p.id] === 'cargando' ? 'cargando su historial…' : 'entre las últimas ' + MATCHES.length + ' del sitio'}</small>`;
   return `<section class="view">
     ${yo ? '' : '<a class="back" href="#ranking">← Ranking</a>'}
     <div class="head"><div>
@@ -1531,12 +1550,12 @@ function vPlayer(id, yo) {
       <div><h2>Medallas</h2>
         <div class="box medals">${meds.length ? meds.map(([k,v]) => medal(k,v)).join('') : '<span class="muted">Todavía ninguna.</span>'}</div></div>
     </div>
-    <section class="sec"><h2>Sus partidas <small>entre las últimas ${MATCHES.length}</small></h2>
+    <section class="sec"><h2>${mineT}</h2>
       ${mine.length ? `<div class="tw"><table><thead><tr><th>Fecha</th><th>Mapa</th><th>Resultado</th><th class="n">Marcador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Precisión</th></tr></thead><tbody>
       ${mine.map(({m,j}) => `<tr class="click" data-m="${m.id}"><td class="muted num">${fecha(m.date)}</td><td style="text-transform:capitalize">${esc(m.map)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}</td>
         <td>${j.won==null?'—':`<span class="res ${j.won?'W':'L'}">${m.mode==='ra3'?(j.won?'CAMPEÓN':(j.rounds??0)+' RONDAS'):(j.won?'GANÓ':'PERDIÓ')}</span>`}</td><td class="n">${m.mode==='ra3'?'Arena':sc(m.scoreRed)+' – '+sc(m.scoreBlue)}</td>
         <td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n muted">${nf(j.dmgTaken)}</td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
-      </tbody></table></div>` : '<p class="muted">No aparece en las últimas partidas.</p>'}</section>
+      </tbody></table></div>` : `<p class="muted">${hist ? 'Todavía no tiene partidas en ' + modo.toUpperCase() + '.' : 'No aparece en las últimas partidas.'}</p>`}</section>
     ${botMatches(p)}
   </section>`;
 }

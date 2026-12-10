@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-10
+
+**Perfil: las últimas 52 partidas del jugador**
+- La sección de partidas del perfil ahora muestra **"Sus últimas 52 partidas"** del jugador en el modo elegido, en vez de solo las suyas que caían dentro de las últimas 52 del sitio. Las lee de `jugadores/<id>.json`, que debe generar `armar_web.py` (formato en `DATOS.md` → "Historial por jugador"). Las partidas viejas también abren su detalle.
+- Mientras ese archivo no exista, el perfil se ve como antes, pero el subtítulo aclara "entre las últimas N del sitio".
+
 ## 2026-12-09
 
 **Estadísticas: resúmenes de partida alineados por columnas**

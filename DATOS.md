@@ -139,3 +139,21 @@ Se calcula **en el navegador** (`stats.html`, función `playStyle`), con los dat
 2. **`armar_web.py`** (aparte, fuera del servidor del juego) lee ese archivo, arma `stats.json` con este formato **sin Steam ID** y lo sube a este repo.
 3. **Tres tablas con los mismos jugadores de Delta 9:** ranking Delta 9 (de `partidas.jsonl`, fórmula pública de QuakeClub, sin partidas contra bots), ELO de QuakeClub y QLStats.
 4. Nivel y estilo de cada miembro, calculados con sus datos reales.
+
+## Historial por jugador (`jugadores/<id>.json`)
+
+`stats.json` trae solo las partidas más recientes del sitio (unas 52 por modo). Para que el perfil muestre **las últimas 52 partidas de cada jugador** (y no solo las suyas que caen entre las últimas 52 del sitio), `armar_web.py` debe escribir además un archivo por jugador:
+
+```
+jugadores/<players[].id>.json
+{
+  "id": 1,
+  "matches": [ ...hasta 52 partidas por modo en que jugó, las más recientes primero... ]
+}
+```
+
+- Cada partida tiene **exactamente el mismo formato** que `matches[]` de `stats.json` (mismo `id` de partida, `mode`, `date`, `map`, `red`, `blue`, etc.), para que se pueda abrir su detalle (`#m-<id>`).
+- Hasta 52 por modo: si jugó CA y RA3, van sus últimas 52 de CA más sus últimas 52 de RA3. La página filtra por el modo elegido, ordena por fecha y muestra 52.
+- Igual que `stats.json`: solo partidas de los servidores Delta 9, sin Steam ID ni nada del anticheat.
+- Si el archivo no existe, el perfil sigue funcionando como antes y lo indica: "Sus partidas · entre las últimas N del sitio".
+- La página lo pide con `?v=<updated>` para no quedarse con una versión vieja en caché.
