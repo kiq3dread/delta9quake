@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-09
 
+**Bot Training: Ranking completo y Partidas recientes plegados a 5 filas**
+- En `bot.html`, **Ranking completo** y **Partidas recientes** muestran 5 filas y abajo "▼ pasa el cursor para ver…". Al pasar el cursor (o tocar, en el celular) se abren enteras; al salir vuelven a 5 y se cierra el detalle de partida que estuviera abierto. Mientras se escribe en "Buscar jugador" el ranking sigue abierto.
+
 **Bot Training: las partidas casuales por equipo y tablas alineadas**
 - **Casuales por equipo:** en "Partidas recientes" las casuales muestran el marcador **equipo rojo – equipo azul** y los nombres con el color de su equipo (ej. "MikeDaniels + 1 bot vs RickySkull, kikedread"). El detalle trae una tabla por equipo, con los bots en el suyo. Los exámenes siguen como bot – humano.
 - **Bots de cada equipo:** el archivo de partidas dice cuántos bots hubo, no en qué equipo. Si un equipo no tiene humanos, son todos de ese; si no, se reparten para que los equipos queden parejos. Si no cuadra (3 partidas), la página lo dice. La fila del bot trae stats calculadas (≈) solo cuando todos los humanos están en el otro equipo.

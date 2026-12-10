@@ -424,6 +424,12 @@ footer img{height:26px;width:auto;opacity:.8}
 .rmx th:nth-child(5){width:8%}.rmx th:nth-child(6){width:8.5%}.rmx th:nth-child(7){width:8%}.rmx th:nth-child(8){width:8.5%}
 .rmx th:nth-child(9){width:17.5%}.rmx th:nth-child(10){width:13.5%}
 .rmx td:nth-child(10){white-space:normal!important;min-width:0!important}
+/* Listas plegadas: 5 filas; al pasar el cursor (o tocar) se abren y al salir vuelven a 5 */
+.pleg{transition:max-height .35s ease;overflow-y:hidden}
+.pleg-hint{display:none;justify-content:center;margin-top:.4rem;padding:.4rem;border:1px dashed var(--line2);border-radius:8px;
+  font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.plegado .pleg-hint{display:flex}
+.plegado .rmore{display:none}
 .rmx h4{margin:1rem 0 .5rem;font:700 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.5rem}
 .wcards .box{padding:.6rem .75rem}
@@ -631,9 +637,35 @@ function recientes() {
       ${j.won == null ? '<span class="res0"></span>' : `<span class="res ${j.won ? 'W' : 'L'}">${j.won ? 'GANÓ' : 'PERDIÓ'}</span>`}</summary><div class="rmx"></div></details>`; };
   return `<div class="rflt">${[['all', 'Todas', H.length], ['ex', 'Exámenes', nEx], ['ca', 'Casuales', H.length - nEx]].map(([k, n, c]) =>
       `<button type="button" data-f="${k}" class="${rf === k ? 'on' : ''}">${n}<i>${c}</i></button>`).join('')}</div>
-    <div class="rlist">${L.slice(0, rn).map(row).join('') || '<div class="box empty">Todavía no hay partidas de este tipo.</div>'}</div>
+    <div class="rlist">${L.slice(0, rn).map(row).join('') || '<div class="box empty">Todavía no hay partidas de este tipo.</div>'}</div><div class="pleg-hint"></div>
     ${L.length > rn ? `<button type="button" class="rmore">Ver ${Math.min(20, L.length - rn)} más · quedan ${L.length - rn}</button>` : ''}`;
 }
+// Plegar: deja ver N filas de `caja`; al entrar el cursor a `zona` (o tocarla) se abre entera y al salir vuelve a N.
+function plegar(zona, caja, filas, quedan, n = 5) {
+  if (!zona || !caja) return;
+  const hint = zona.querySelector('.pleg-hint');
+  caja.classList.add('pleg');
+  const alto = () => { const r = filas(); return r.length > n ? Math.ceil(r[n - 1].getBoundingClientRect().bottom - caja.getBoundingClientRect().top) + 1 : null; };
+  const abierta = () => zona.matches(':hover') || zona.contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
+  const cerrar = () => {
+    zona.querySelectorAll('details[open]').forEach(d => d.open = false);   // vuelve a la normalidad
+    const h = alto();
+    if (h == null) { caja.style.maxHeight = ''; zona.classList.remove('plegado'); return; }
+    if (caja.style.maxHeight === 'none' || !caja.style.maxHeight) { caja.style.maxHeight = caja.scrollHeight + 'px'; void caja.offsetHeight; }
+    caja.style.maxHeight = h + 'px'; zona.classList.add('plegado');
+    if (hint) hint.textContent = `▼ pasa el cursor para ver ${quedan()}`;
+  };
+  const abrir = () => {
+    if (!zona.classList.contains('plegado')) return;
+    zona.classList.remove('plegado'); caja.style.maxHeight = caja.scrollHeight + 'px';
+    setTimeout(() => { if (!zona.classList.contains('plegado')) caja.style.maxHeight = 'none'; }, 360);
+  };
+  zona.onmouseenter = abrir; zona.onclick = abrir;
+  zona.onmouseleave = () => { if (!abierta()) cerrar(); };
+  zona.onfocusout = () => setTimeout(() => { if (!abierta()) cerrar(); }, 0);
+  if (abierta()) { zona.classList.remove('plegado'); caja.style.maxHeight = 'none'; } else { caja.style.maxHeight = 'none'; cerrar(); }
+}
+
 function bindRec() {
   const box = document.getElementById('rec'); if (!box) return;
   const por = {}; (B.history || []).forEach(m => por[m.n] = m);
@@ -641,6 +673,9 @@ function bindRec() {
   const mas = box.querySelector('.rmore'); if (mas) mas.onclick = () => { rn += 20; box.innerHTML = recientes(); bindRec(); };
   box.querySelectorAll('details.rm').forEach(d => d.ontoggle = () => { const x = d.querySelector('.rmx');
     if (d.open && !x.innerHTML) x.innerHTML = matchDetail(por[d.dataset.n]); });
+  const L = (B.history || []).filter(m => rf === 'all' || kindOf(m) === rf).length;
+  plegar(document.getElementById('recientes'), box.querySelector('.rlist'), () => box.querySelectorAll('.rlist > .rm'),
+    () => `las ${Math.min(rn, L)}${L > rn ? ` (de ${L})` : ''}`);
 }
 
 function render() {
@@ -703,9 +738,9 @@ function render() {
       ${larga ? rec('Partida más larga', esc(larga.players.map(j => j.name).join(', ')), dur(larga.duration), 'min', `${esc(larga.map)} · ${larga.scoreRed}–${larga.scoreBlue} · ${larga.players[0]?.won ? 'ganó' : 'perdió'}`) : ''}
     </div></section>` : ''}
 
-  <section class="sec"><h2>Ranking completo <small>${P.length} jugadores · toca una columna para ordenar</small></h2>
+  <section class="sec" id="rankSec"><h2>Ranking completo <small>${P.length} jugadores · toca una columna para ordenar</small></h2>
     <div class="tools"><label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Buscar jugador" value="${esc(query)}"></label></div>
-    <div class="tw" id="tbl">${tabla()}</div>
+    <div class="tw" id="tbl">${tabla()}</div><div class="pleg-hint"></div>
     <p class="note">Nivel ganado: el nivel más alto (1 a 5) al que le ganó al bot en cualquier match. Rango: sube solo ganando el <b>!examen</b> contra el nivel siguiente (Novato, Aprendiz, Soldado, Veterano, Maestro). Toca un jugador para ver todas sus partidas contra el bot. % de victoria y líderes solo cuentan a quienes tienen ${MIN} partidas o más.</p></section>
 
   <div class="sec">
@@ -727,6 +762,8 @@ function bindTbl() {
     const k = th.dataset.k; sortDir = k === sortKey ? -sortDir : (k === 'name' ? 1 : -1); sortKey = k;
     document.getElementById('tbl').innerHTML = tabla(); bindTbl(); });
   app.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.href = 'stats.html#pb-' + tr.dataset.id; });
+  const tb = document.getElementById('tbl');
+  plegar(document.getElementById('rankSec'), tb, () => tb.querySelectorAll('tbody tr'), () => `los ${tb.querySelectorAll('tbody tr').length} jugadores`);
 }
 
 fetch('stats.json', {cache:'no-store'}).then(r => r.json()).then(d => {
