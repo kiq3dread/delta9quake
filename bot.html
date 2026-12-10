@@ -616,7 +616,7 @@ function matchDetail(m) {
   }
   const lw = sL > sR, rw2 = sR > sL;
   const wt = {}; H.forEach(j => Object.entries(j.w || {}).forEach(([k, w]) => { if (w[2] > 0 && (!wt[k] || w[0] > wt[k].acc)) wt[k] = {acc: w[0], kills: w[1], dmg: w[2], name: j.name}; }));
-  const gano = m.badge && BADGE(m.badge) ? ` · ganó la insignia ${esc(BADGE(m.badge).name)}` : '';
+  const gano = m.badge && BADGE(m.badge) ? ` · ganó la insignia ${esc(BADGE(m.badge).name)}${m.badgeData ? ` (${esc(m.badgeData)})` : ''}` : '';
   const tipo = m.exam ? `Reto · bot escalón ${m.level}${m.rankUp ? ` · ganó y subió a ${esc(m.rankUp)}` : ''}${gano}`
     : `${m.badge ? 'Reto' : 'Casual'} · ${m.level ? `bot escalón ${m.level} (${esc(escNombre(m.level))})${m.levelSrc === 'servidor' ? ' (por defecto del servidor)' : ''}` : 'escalón del bot sin dato'}${gano}`;
   const tl = porEquipo(m) ? ['Equipo rojo', 'Equipo azul'] : ['Bot', 'Humanos'];
@@ -749,20 +749,20 @@ function render() {
   <section class="sec"><h2>Escalera <small>12 escalones, cada uno con su insignia · aquí sale quién le ganó a cada uno · en el juego: <b>!reto</b></small></h2>
     <div class="ladder">${ladder}</div></section>
 
-  ${(B.badges || []).length ? `<section class="sec" id="insignias"><h2>Insignias <small>se ganan con <b>!reto</b>: venciendo al escalón y cumpliendo su insignia en ese match · las 12 = <b style="color:#ff5a3d">LEYENDA</b></small></h2>
+  ${(B.badges || []).length ? `<section class="sec" id="insignias"><h2>Insignias <small>se ganan con <b>!reto</b>: venciendo al escalón y cumpliendo lo que pide en ese match · entre paréntesis, lo que hizo cada uno · las 12 = <b style="color:#ff5a3d">LEYENDA</b></small></h2>
     <div class="badges">${B.badges.map(b => { const L = P.filter(p => (p.badges||[]).includes(b.id));
       return `<div class="badge"><div class="t">${chip(b.id)}<span style="color:${b.color}">${esc(b.name)}</span><span class="muted" style="margin-left:auto;font-size:.7rem">escalón ${b.step}</span></div>
-        <div class="q">${esc(b.how)}</div><div class="w">${L.length ? L.map(p => `<a href="stats.html#p-${p.id}">${esc(p.name)}</a>`).join(', ') : '<span class="dim">nadie todavía</span>'}</div></div>`; }).join('')}</div>
+        <div class="q">${esc(b.how)}</div><div class="w">${L.length ? L.map(p => `<a href="stats.html#p-${p.id}">${esc(p.name)}</a>${(p.badgeData||{})[b.id] ? ` <span class="muted" style="font-size:.7rem">(${esc(p.badgeData[b.id])})</span>` : ''}`).join('<br>') : '<span class="dim">nadie todavía</span>'}</div></div>`; }).join('')}</div>
     ${P.some(p => p.legend) ? `<p class="note"><b style="color:#ff5a3d">Leyendas</b>: ${P.filter(p => p.legend).map(p => esc(p.name)).join(', ')}</p>` : ''}</section>` : ''}
 
   <section class="sec" id="rankSec"><h2>Ranking completo <small>${P.length} jugadores · por nivel ganado y, si empatan, por K/D contra el bot · toca una columna para ordenar</small></h2>
     <div class="tools"><label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Buscar jugador" value="${esc(query)}"></label></div>
     <div class="tw" id="tbl">${tabla()}</div><div class="pleg-hint"></div>
-    <p class="note">Nivel ganado: el escalón más alto (1 a 12) al que le ganó al bot en cualquier match (lo de antes del 10 de diciembre, de 5 niveles, se pasó a la escala de 12). Escalón: sube solo con <b>!reto</b>, ganando el escalón siguiente y cumpliendo su insignia (Novato I/II, Aprendiz I/II, Soldado I/II, Veterano I/II, Maestro I/II, Gran Maestro I/II). Toca un jugador para ver todas sus partidas contra el bot. % de victoria y líderes solo cuentan a quienes tienen ${MIN} partidas o más.</p></section>
+    <p class="note">Nivel ganado: el escalón más alto (1 a 12) al que le ganó al bot en cualquier match (lo de antes del 10 de diciembre, de 5 niveles, se pasó a la escala de 12). Escalón: sube con <b>!reto</b>, ganándole al escalón siguiente; si además cumples su insignia, te la llevas (si no, la sacas después con <b>!reto &lt;escalón&gt;</b>) (Novato I/II, Aprendiz I/II, Soldado I/II, Veterano I/II, Maestro I/II, Gran Maestro I/II). Toca un jugador para ver todas sus partidas contra el bot. % de victoria y líderes solo cuentan a quienes tienen ${MIN} partidas o más.</p></section>
 
   ${(B.history || []).length ? `<section class="sec" id="recientes"><h2>Partidas recientes <small><span style="color:#ffcf6a">dorado = reto o examen</span> · <span style="color:#9fd0ff">azul = casual</span> · toca una para ver el detalle del match</small></h2>
     <div id="rec">${recientes()}</div>
-    <p class="note">Marcador: en los exámenes <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humano</span>; en las casuales <span style="color:#ff6b5b">equipo rojo</span> – <span style="color:var(--blue)">equipo azul</span>, con los bots en su equipo. Reto = <b>!reto</b> contra el escalón siguiente al tuyo (si ganas y cumples su insignia, subes; antes del 10 de diciembre: !examen). Casual = cualquier otra partida contra el bot; desde el 1 de diciembre el servidor de entrenamiento juega siempre contra el bot del clan (escalón 9, Maestro I). El bot no deja estadísticas propias: su fila (≈) sale de lo que hicieron y recibieron los humanos del otro equipo (si hay humanos en los dos equipos, queda sin stats).</p></section>` : ''}
+    <p class="note">Marcador: en los exámenes <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humano</span>; en las casuales <span style="color:#ff6b5b">equipo rojo</span> – <span style="color:var(--blue)">equipo azul</span>, con los bots en su equipo. Reto = <b>!reto</b> (o !examen) contra el escalón siguiente al tuyo: si ganas, subes; si además cumples, ganas su insignia. Casual = cualquier otra partida contra el bot; desde el 1 de diciembre el servidor de entrenamiento juega siempre contra el bot del clan (escalón 9, Maestro I). El bot no deja estadísticas propias: su fila (≈) sale de lo que hicieron y recibieron los humanos del otro equipo (si hay humanos en los dos equipos, queda sin stats).</p></section>` : ''}
 
   <div class="sec">
     <section><h2>Más activos <small>partidas ganadas y perdidas</small></h2>
