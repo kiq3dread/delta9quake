@@ -530,7 +530,7 @@ const micon = (k, size = 22) => MIMG[k] ? `<img class="mi" src="img/medalla_${MI
 const WICON = {lg:1, rl:1, rg:1, sg:1, gl:1, pg:1, mg:1};
 const wicon = (k, size = 22) => WICON[k] ? `<img class="wi" src="img/arma_${k}.png" width="${size}" height="${size}" alt="">` : '';
 let WN = {};                                    // nombres de las armas (stats.json weaponNames)
-let B, P = [], sortKey = 'matches', sortDir = -1, query = '';
+let B, P = [], sortKey = 'nivel', sortDir = -1, query = '';   // de entrada: por nivel ganado; empate: K/D contra el bot
 
 function leader(title, list, val, unit) {
   const p = list[0]; if (!p) return '';
@@ -543,8 +543,9 @@ function tabla() {
   const val = {name:p=>p.name.toLowerCase(), nivel:p=>p.nivelMax||0, rank:p=>p.rank||0, matches:p=>p.matches, wins:p=>p.wins, wr, kills:p=>p.kills, deaths:p=>p.deaths,
     kd:p=>p.kills||p.deaths ? kd(p) : null, dpr:p=>p.dmgPerRound, acc:p=>p.acc};
   const f = val[sortKey] || val.matches;
+  const kdT = p => p.kills || p.deaths ? kd(p) : -1;   // desempate: K/D contra el bot (sin partidas, al final)
   const L = P.filter(p => p.name.toLowerCase().includes(query)).sort((a,b) => { const x=f(a), y=f(b);
-    if (x==null) return 1; if (y==null) return -1; return (x>y?1:x<y?-1:0)*sortDir || b.matches - a.matches; });
+    if (x==null) return 1; if (y==null) return -1; return (x>y?1:x<y?-1:0)*sortDir || kdT(b) - kdT(a) || b.matches - a.matches; });
   return `<table><thead><tr>${cols.map(([k,t,c]) => `<th class="${c} ${k===sortKey?'sorted':''}" ${k!=='pos'?`data-k="${k}"`:''}>${t}${k===sortKey?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>${
     L.map((p,i) => `<tr class="click" data-id="${p.id}"><td class="pos">${i+1}</td><td>${plink(p)}</td><td>${nivel(p.nivelMax)}</td><td>${p.rank ? `<span class="rk r${p.rank}">${esc(p.rankName)}</span>` : '<span class="dim">—</span>'}</td>
       <td class="n">${p.matches}</td><td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
@@ -645,7 +646,7 @@ function plegar(zona, caja, filas, quedan, n = 5) {
   if (!zona || !caja) return;
   const hint = zona.querySelector('.pleg-hint');
   caja.classList.add('pleg');
-  const alto = () => { const r = filas(); return r.length > n ? Math.ceil(r[n - 1].getBoundingClientRect().bottom - caja.getBoundingClientRect().top) + 1 : null; };
+  const alto = () => { const r = filas(); return r.length > n ? Math.ceil(r[n - 1].getBoundingClientRect().bottom - caja.getBoundingClientRect().top) + (caja.offsetHeight - caja.clientHeight) : null; };   // + borde y barra de desplazamiento
   const abierta = () => zona.matches(':hover') || zona.contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
   const cerrar = () => {
     zona.querySelectorAll('details[open]').forEach(d => d.open = false);   // vuelve a la normalidad
@@ -708,18 +709,13 @@ function render() {
   const top10 = [...P].sort((a,b) => b.matches - a.matches).slice(0, 10), maxM = top10[0]?.matches || 1;
 
   app.innerHTML = `
-  <section class="sec"><h2>Escalera de niveles <small>el bot tiene 5 niveles · aquí sale quién le ganó a cada uno</small></h2>
-    <div class="ladder">${ladder}</div></section>
-
-  ${(B.history || []).length ? `<section class="sec" id="recientes"><h2>Partidas recientes <small><span style="color:#ffcf6a">dorado = examen de rango</span> · <span style="color:#9fd0ff">azul = casual</span> · toca una para ver el detalle del match</small></h2>
-    <div id="rec">${recientes()}</div>
-    <p class="note">Marcador: en los exámenes <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humano</span>; en las casuales <span style="color:#ff6b5b">equipo rojo</span> – <span style="color:var(--blue)">equipo azul</span>, con los bots en su equipo. Examen = <b>!examen</b> contra el nivel siguiente a tu rango (si ganas, subes). Casual = cualquier otra partida contra el bot; desde el 1 de diciembre el servidor de entrenamiento juega siempre contra el nivel 5. El bot no deja estadísticas propias: su fila (≈) sale de lo que hicieron y recibieron los humanos del otro equipo (si hay humanos en los dos equipos, queda sin stats).</p></section>` : ''}
-
-  <section class="sec"><h2>Humanos vs Bot <small>todas las partidas contra el bot</small></h2>
-    <div class="box vs">
-      <div class="row"><small>Partidas</small><div class="split"><i class="h" style="flex:${W||1}">Humanos ${nf(W)}</i><i class="bt" style="flex:${Lo||1}">Bot ${nf(Lo)}</i></div></div>
-      <div class="row"><small>Kills</small><div class="split"><i class="h" style="flex:${K||1}">Humanos ${nf(K)}</i><i class="bt" style="flex:${Dd||1}">Bot ${nf(Dd)}</i></div></div>
-    </div></section>
+  ${R.length ? `<section class="sec"><h2>Récords <small>de las últimas ${R.length} partidas con detalle</small></h2>
+    <div class="grid leaders recs">
+      ${rapida ? rec('Victoria más rápida', esc(rapida.players[0].name), dur(rapida.duration), 'min', `${esc(rapida.map)} · ${rapida.scoreRed}–${rapida.scoreBlue} · ${fecha(rapida.date)}`) : ''}
+      ${maxD ? rec('Más daño en una partida', esc(maxD.j.name), nf(maxD.j.dmg), 'daño', `${esc(maxD.m.map)} · ${fecha(maxD.m.date)}`) : ''}
+      ${rec('Victorias perfectas', perfectas.length ? [...new Set(perfectas.map(m => esc(m.players[0].name)))].join(', ') : '—', perfectas.length, 'sin que el bot anote', 'ganarle 10 a 0')}
+      ${larga ? rec('Partida más larga', esc(larga.players.map(j => j.name).join(', ')), dur(larga.duration), 'min', `${esc(larga.map)} · ${larga.scoreRed}–${larga.scoreBlue} · ${larga.players[0]?.won ? 'ganó' : 'perdió'}`) : ''}
+    </div></section>` : ''}
 
   <section class="sec"><h2>Líderes <small>con ${MIN} partidas o más contra el bot</small></h2>
     <div class="grid leaders top5">
@@ -730,18 +726,23 @@ function render() {
       ${leader('Mejor K/D', by(kd), p => kd(p).toFixed(2), 'K/D')}
     </div></section>
 
-  ${R.length ? `<section class="sec"><h2>Récords <small>de las últimas ${R.length} partidas con detalle</small></h2>
-    <div class="grid leaders recs">
-      ${rapida ? rec('Victoria más rápida', esc(rapida.players[0].name), dur(rapida.duration), 'min', `${esc(rapida.map)} · ${rapida.scoreRed}–${rapida.scoreBlue} · ${fecha(rapida.date)}`) : ''}
-      ${maxD ? rec('Más daño en una partida', esc(maxD.j.name), nf(maxD.j.dmg), 'daño', `${esc(maxD.m.map)} · ${fecha(maxD.m.date)}`) : ''}
-      ${rec('Victorias perfectas', perfectas.length ? [...new Set(perfectas.map(m => esc(m.players[0].name)))].join(', ') : '—', perfectas.length, 'sin que el bot anote', 'ganarle 10 a 0')}
-      ${larga ? rec('Partida más larga', esc(larga.players.map(j => j.name).join(', ')), dur(larga.duration), 'min', `${esc(larga.map)} · ${larga.scoreRed}–${larga.scoreBlue} · ${larga.players[0]?.won ? 'ganó' : 'perdió'}`) : ''}
-    </div></section>` : ''}
+  <section class="sec"><h2>Humanos vs Bot <small>todas las partidas contra el bot</small></h2>
+    <div class="box vs">
+      <div class="row"><small>Partidas</small><div class="split"><i class="h" style="flex:${W||1}">Humanos ${nf(W)}</i><i class="bt" style="flex:${Lo||1}">Bot ${nf(Lo)}</i></div></div>
+      <div class="row"><small>Kills</small><div class="split"><i class="h" style="flex:${K||1}">Humanos ${nf(K)}</i><i class="bt" style="flex:${Dd||1}">Bot ${nf(Dd)}</i></div></div>
+    </div></section>
 
-  <section class="sec" id="rankSec"><h2>Ranking completo <small>${P.length} jugadores · toca una columna para ordenar</small></h2>
+  <section class="sec"><h2>Escalera de niveles <small>el bot tiene 5 niveles · aquí sale quién le ganó a cada uno</small></h2>
+    <div class="ladder">${ladder}</div></section>
+
+  <section class="sec" id="rankSec"><h2>Ranking completo <small>${P.length} jugadores · por nivel ganado y, si empatan, por K/D contra el bot · toca una columna para ordenar</small></h2>
     <div class="tools"><label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Buscar jugador" value="${esc(query)}"></label></div>
     <div class="tw" id="tbl">${tabla()}</div><div class="pleg-hint"></div>
     <p class="note">Nivel ganado: el nivel más alto (1 a 5) al que le ganó al bot en cualquier match. Rango: sube solo ganando el <b>!examen</b> contra el nivel siguiente (Novato, Aprendiz, Soldado, Veterano, Maestro). Toca un jugador para ver todas sus partidas contra el bot. % de victoria y líderes solo cuentan a quienes tienen ${MIN} partidas o más.</p></section>
+
+  ${(B.history || []).length ? `<section class="sec" id="recientes"><h2>Partidas recientes <small><span style="color:#ffcf6a">dorado = examen de rango</span> · <span style="color:#9fd0ff">azul = casual</span> · toca una para ver el detalle del match</small></h2>
+    <div id="rec">${recientes()}</div>
+    <p class="note">Marcador: en los exámenes <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humano</span>; en las casuales <span style="color:#ff6b5b">equipo rojo</span> – <span style="color:var(--blue)">equipo azul</span>, con los bots en su equipo. Examen = <b>!examen</b> contra el nivel siguiente a tu rango (si ganas, subes). Casual = cualquier otra partida contra el bot; desde el 1 de diciembre el servidor de entrenamiento juega siempre contra el nivel 5. El bot no deja estadísticas propias: su fila (≈) sale de lo que hicieron y recibieron los humanos del otro equipo (si hay humanos en los dos equipos, queda sin stats).</p></section>` : ''}
 
   <div class="sec">
     <section><h2>Más activos <small>partidas ganadas y perdidas</small></h2>

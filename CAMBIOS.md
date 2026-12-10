@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-09
 
+**Bot Training: nuevo orden de secciones y del Ranking completo**
+- Orden de `bot.html`: Récords, Líderes, Humanos vs Bot, Escalera de niveles, Ranking completo, Partidas recientes, Más activos.
+- **Ranking completo** parte ordenado por **nivel ganado** (de mayor a menor) y, si empatan, por **K/D contra el bot**. El K/D también desempata al ordenar por cualquier otra columna.
+- Lista plegada: la altura de 5 filas deja espacio para la barra de desplazamiento horizontal (en pantallas angostas tapaba la 5.ª fila).
+
 **Bot Training: Ranking completo y Partidas recientes plegados a 5 filas**
 - En `bot.html`, **Ranking completo** y **Partidas recientes** muestran 5 filas y abajo "▼ pasa el cursor para ver…". Al pasar el cursor (o tocar, en el celular) se abren enteras; al salir vuelven a 5 y se cierra el detalle de partida que estuviera abierto. Mientras se escribe en "Buscar jugador" el ranking sigue abierto.
 
