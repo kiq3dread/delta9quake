@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T21:55:28Z",
+ "updated": "2026-12-11T22:03:09Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -11354,9 +11354,9 @@
      "games": 363
     },
     "bot": {
-     "elo": 889.2196211004864,
+     "elo": 899.7952469885854,
      "rango": 7,
-     "partidas": 7,
+     "partidas": 8,
      "ganadas": 6,
      "nivelMax": 7
     }
@@ -11465,7 +11465,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-11T21:55:26Z",
+   "lastPlayed": "2026-12-11T22:03:06Z",
    "favMode": null,
    "sh": "97707cca28e332a38932"
   },
@@ -24564,7 +24564,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 199,
+  "matches": 200,
   "players": [
    {
     "id": 57,
@@ -24699,17 +24699,17 @@
    {
     "id": 67,
     "name": "tutaNtramoN",
-    "matches": 8,
-    "wins": 6,
+    "matches": 9,
+    "wins": 7,
     "losses": 2,
-    "kills": 77,
-    "deaths": 51,
-    "dmgPerRound": 276,
-    "acc": 29.9,
+    "kills": 87,
+    "deaths": 55,
+    "dmgPerRound": 277,
+    "acc": 30.5,
     "nivelMax": 7,
     "rank": 7,
     "rankName": "Veterano I",
-    "elo": 889,
+    "elo": 900,
     "legend": false,
     "badges": [
      "electricista",
@@ -25091,6 +25091,29 @@
   ],
   "recent": [
    {
+    "date": "2026-12-11T22:03:06Z",
+    "map": "thunderstruck",
+    "scoreRed": 4,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 376,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 67,
+      "name": "tutaNtramoN",
+      "kills": 10,
+      "deaths": 4,
+      "dmg": 3986,
+      "dmgTaken": 3366,
+      "acc": 37.2,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-11T21:55:26Z",
     "map": "thunderstruck",
     "scoreRed": 10,
@@ -25296,32 +25319,78 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-11T03:01:15Z",
-    "map": "thunderstruck",
-    "scoreRed": 4,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 275,
-    "level": 9,
-    "quit": null,
-    "players": [
-     {
-      "id": 48,
-      "name": "Parkarasyte",
-      "kills": 10,
-      "deaths": 4,
-      "dmg": 3852,
-      "dmgTaken": 3469,
-      "acc": 48.9,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 200,
+    "date": "2026-12-11T22:03:06Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 4,
+    "scoreHum": 10,
+    "scoreRed": 4,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 376,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 67,
+      "name": "tutaNtramoN",
+      "kills": 10,
+      "deaths": 4,
+      "dmg": 3986,
+      "dmgTaken": 3366,
+      "acc": 37.2,
+      "pts": 48,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "COMBOKILL": 2,
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 6
+      },
+      "w": {
+       "gl": [
+        17.6,
+        0,
+        31
+       ],
+       "lg": [
+        38.0,
+        2,
+        1056
+       ],
+       "rg": [
+        58.8,
+        4,
+        1600
+       ],
+       "rl": [
+        46.2,
+        2,
+        1139
+       ],
+       "sg": [
+        26.7,
+        2,
+        160
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 199,
     "date": "2026-12-11T21:55:26Z",
@@ -25330,7 +25399,7 @@
     "mode": "ca",
     "bots": 1,
     "level": 9,
-    "levelSrc": "servidor",
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
