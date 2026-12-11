@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T22:03:09Z",
+ "updated": "2026-12-11T22:15:35Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -11354,11 +11354,11 @@
      "games": 363
     },
     "bot": {
-     "elo": 899.7952469885854,
-     "rango": 7,
-     "partidas": 8,
-     "ganadas": 6,
-     "nivelMax": 7
+     "elo": 916.5243971080353,
+     "rango": 8,
+     "partidas": 9,
+     "ganadas": 7,
+     "nivelMax": 8
     }
    },
    "modes": {
@@ -11465,7 +11465,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-11T22:03:06Z",
+   "lastPlayed": "2026-12-11T22:15:33Z",
    "favMode": null,
    "sh": "97707cca28e332a38932"
   },
@@ -24564,7 +24564,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 200,
+  "matches": 201,
   "players": [
    {
     "id": 57,
@@ -24699,29 +24699,31 @@
    {
     "id": 67,
     "name": "tutaNtramoN",
-    "matches": 9,
+    "matches": 10,
     "wins": 7,
-    "losses": 2,
-    "kills": 87,
-    "deaths": 55,
-    "dmgPerRound": 277,
-    "acc": 30.5,
-    "nivelMax": 7,
-    "rank": 7,
-    "rankName": "Veterano I",
-    "elo": 900,
+    "losses": 3,
+    "kills": 96,
+    "deaths": 65,
+    "dmgPerRound": 274,
+    "acc": 30.7,
+    "nivelMax": 8,
+    "rank": 8,
+    "rankName": "Veterano II",
+    "elo": 917,
     "legend": false,
     "badges": [
      "electricista",
      "francotirador",
-     "impresionante"
+     "impresionante",
+     "todoterreno"
     ],
     "badgeData": {
      "electricista": "36% de tu DMG con LG, 34% de punteria",
      "francotirador": "74% de tu DMG con rail, 50% de punteria",
-     "impresionante": "15 Impressive"
+     "impresionante": "15 Impressive",
+     "todoterreno": "LG 26%, rail 40%, cohete 29%"
     },
-    "badgeLast": "impresionante"
+    "badgeLast": "todoterreno"
    },
    {
     "id": 31,
@@ -25091,13 +25093,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-11T22:15:33Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": 9,
+    "bots": 1,
+    "duration": 552,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 67,
+      "name": "tutaNtramoN",
+      "kills": 9,
+      "deaths": 10,
+      "dmg": 4770,
+      "dmgTaken": 5118,
+      "acc": 34.0,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2026-12-11T22:03:06Z",
     "map": "thunderstruck",
     "scoreRed": 4,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 376,
-    "level": 9,
+    "level": 8,
     "quit": null,
     "players": [
      {
@@ -25296,35 +25321,12 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-11T03:07:45Z",
-    "map": "thunderstruck",
-    "scoreRed": 5,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 287,
-    "level": 9,
-    "quit": null,
-    "players": [
-     {
-      "id": 48,
-      "name": "Parkarasyte",
-      "kills": 10,
-      "deaths": 5,
-      "dmg": 4396,
-      "dmgTaken": 3592,
-      "acc": 52.6,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
    {
-    "n": 200,
-    "date": "2026-12-11T22:03:06Z",
+    "n": 201,
+    "date": "2026-12-11T22:15:33Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
     "mode": "ca",
@@ -25335,6 +25337,81 @@
     "rankUp": null,
     "badge": null,
     "badgeData": null,
+    "scoreBot": 10,
+    "scoreHum": 9,
+    "scoreRed": 10,
+    "scoreBlue": 9,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 552,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 67,
+      "name": "tutaNtramoN",
+      "kills": 9,
+      "deaths": 10,
+      "dmg": 4770,
+      "dmgTaken": 5118,
+      "acc": 34.0,
+      "pts": 55,
+      "quit": null,
+      "team": 2,
+      "won": false,
+      "medals": {
+       "ACCURACY": 3,
+       "HEADSHOT": 1,
+       "IMPRESSIVE": 7,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        9.5,
+        0,
+        46
+       ],
+       "lg": [
+        35.2,
+        0,
+        348
+       ],
+       "pg": [
+        9.1,
+        0,
+        20
+       ],
+       "rg": [
+        42.5,
+        4,
+        2480
+       ],
+       "rl": [
+        49.4,
+        2,
+        1646
+       ],
+       "sg": [
+        26.7,
+        3,
+        230
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "n": 200,
+    "date": "2026-12-11T22:03:06Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 8,
+    "levelSrc": "registro",
+    "exam": false,
+    "rankUp": null,
+    "badge": "todoterreno",
+    "badgeData": "LG 26%, rail 40%, cohete 29%",
     "scoreBot": 4,
     "scoreHum": 10,
     "scoreRed": 4,
