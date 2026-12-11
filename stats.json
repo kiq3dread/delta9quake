@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T03:24:35Z",
+ "updated": "2026-12-11T03:29:45Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -11081,7 +11081,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-11T02:53:45Z",
+   "lastPlayed": "2026-12-11T03:29:42Z",
    "favMode": null,
    "sh": "97707cca28e332a38932"
   },
@@ -24131,7 +24131,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 192,
+  "matches": 193,
   "players": [
    {
     "id": 56,
@@ -24266,13 +24266,13 @@
    {
     "id": 65,
     "name": "tutaNtramoN",
-    "matches": 1,
-    "wins": 1,
+    "matches": 2,
+    "wins": 2,
     "losses": 0,
-    "kills": 10,
-    "deaths": 2,
-    "dmgPerRound": 290,
-    "acc": 26.5,
+    "kills": 20,
+    "deaths": 5,
+    "dmgPerRound": 298,
+    "acc": 27.3,
     "nivelMax": 5,
     "rank": 4,
     "rankName": "Aprendiz II",
@@ -24650,6 +24650,29 @@
   ],
   "recent": [
    {
+    "date": "2026-12-11T03:29:42Z",
+    "map": "thunderstruck",
+    "scoreRed": 3,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 393,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 65,
+      "name": "tutaNtramoN",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 3961,
+      "dmgTaken": 3225,
+      "acc": 27.9,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-11T03:15:27Z",
     "map": "thunderstruck",
     "scoreRed": 5,
@@ -24855,32 +24878,78 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-11T01:24:16Z",
-    "map": "smash",
-    "scoreRed": 10,
-    "scoreBlue": 5,
-    "bots": 1,
-    "duration": 333,
-    "level": 10,
-    "quit": null,
-    "players": [
-     {
-      "id": 56,
-      "name": "sg4_",
-      "kills": 5,
-      "deaths": 10,
-      "dmg": 3358,
-      "dmgTaken": 4033,
-      "acc": 60.1,
-      "quit": null,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 193,
+    "date": "2026-12-11T03:29:42Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 3,
+    "scoreHum": 10,
+    "scoreRed": 3,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 393,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 65,
+      "name": "tutaNtramoN",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 3961,
+      "dmgTaken": 3225,
+      "acc": 27.9,
+      "pts": 48,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "COMBOKILL": 1,
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 2
+      },
+      "w": {
+       "gl": [
+        9.3,
+        0,
+        21
+       ],
+       "lg": [
+        29.1,
+        3,
+        1260
+       ],
+       "rg": [
+        45.9,
+        6,
+        1360
+       ],
+       "rl": [
+        42.9,
+        0,
+        1260
+       ],
+       "sg": [
+        12.0,
+        1,
+        60
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 192,
     "date": "2026-12-11T03:15:27Z",
