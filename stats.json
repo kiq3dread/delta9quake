@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T22:27:09Z",
+ "updated": "2026-12-11T23:02:25Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -9750,11 +9750,11 @@
      "games": 2386
     },
     "bot": {
-     "elo": 906.4914774921659,
+     "elo": 831.2849867403106,
      "rango": 0,
-     "partidas": 7,
-     "ganadas": 5,
-     "nivelMax": 10
+     "partidas": 2,
+     "ganadas": 2,
+     "nivelMax": 9
     }
    },
    "modes": {
@@ -9835,7 +9835,7 @@
      "qcGames": 4
     }
    },
-   "lastPlayed": "2026-12-11T02:16:14Z",
+   "lastPlayed": "2026-12-11T01:52:05Z",
    "favMode": "ca",
    "style": {
     "matches": 11,
@@ -11354,9 +11354,9 @@
      "games": 363
     },
     "bot": {
-     "elo": 927.5894364934893,
+     "elo": 916.5243971080353,
      "rango": 8,
-     "partidas": 10,
+     "partidas": 9,
      "ganadas": 7,
      "nivelMax": 8
     }
@@ -11465,7 +11465,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-11T22:27:06Z",
+   "lastPlayed": "2026-12-11T22:03:06Z",
    "favMode": null,
    "sh": "97707cca28e332a38932"
   },
@@ -12168,9 +12168,9 @@
      "games": 818
     },
     "bot": {
-     "elo": 843.4036351657709,
+     "elo": 838.7614868401726,
      "rango": 0,
-     "partidas": 5,
+     "partidas": 4,
      "ganadas": 1,
      "nivelMax": 9
     }
@@ -12357,7 +12357,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-11T02:08:27Z",
+   "lastPlayed": "2026-12-08T02:17:38Z",
    "favMode": "ca",
    "style": {
     "matches": 21,
@@ -24493,9 +24493,9 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1482,
    "bot": {
-    "elo": 843.4036351657709,
+    "elo": 838.7614868401726,
     "rango": 0,
-    "partidas": 5,
+    "partidas": 4,
     "ganadas": 1,
     "nivelMax": 9
    }
@@ -24564,41 +24564,22 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 202,
+  "matches": 194,
   "players": [
-   {
-    "id": 57,
-    "name": "sg4_",
-    "matches": 12,
-    "wins": 9,
-    "losses": 3,
-    "kills": 120,
-    "deaths": 85,
-    "dmgPerRound": 289,
-    "acc": 44.9,
-    "nivelMax": 10,
-    "rank": 0,
-    "rankName": "Sin rango",
-    "elo": 906,
-    "legend": false,
-    "badges": [],
-    "badgeData": {},
-    "badgeLast": null
-   },
    {
     "id": 71,
     "name": "yisus",
-    "matches": 61,
+    "matches": 60,
     "wins": 23,
-    "losses": 35,
-    "kills": 442,
-    "deaths": 576,
+    "losses": 34,
+    "kills": 439,
+    "deaths": 566,
     "dmgPerRound": 261,
     "acc": 40.2,
     "nivelMax": 9,
     "rank": 0,
     "rankName": "Sin rango",
-    "elo": 843,
+    "elo": 839,
     "legend": false,
     "badges": [
      "artillero"
@@ -24645,6 +24626,25 @@
     "rank": 0,
     "rankName": "Sin rango",
     "elo": 856,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
+   },
+   {
+    "id": 57,
+    "name": "sg4_",
+    "matches": 7,
+    "wins": 6,
+    "losses": 1,
+    "kills": 79,
+    "deaths": 53,
+    "dmgPerRound": 301,
+    "acc": 43.8,
+    "nivelMax": 9,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": 831,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -24699,17 +24699,17 @@
    {
     "id": 67,
     "name": "tutaNtramoN",
-    "matches": 11,
+    "matches": 9,
     "wins": 7,
-    "losses": 4,
-    "kills": 105,
-    "deaths": 75,
-    "dmgPerRound": 272,
-    "acc": 30.6,
+    "losses": 2,
+    "kills": 87,
+    "deaths": 55,
+    "dmgPerRound": 277,
+    "acc": 30.5,
     "nivelMax": 8,
     "rank": 8,
     "rankName": "Veterano II",
-    "elo": 928,
+    "elo": 917,
     "legend": false,
     "badges": [
      "electricista",
@@ -25093,52 +25093,6 @@
   ],
   "recent": [
    {
-    "date": "2026-12-11T22:27:06Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 9,
-    "bots": 1,
-    "duration": 558,
-    "level": 9,
-    "quit": null,
-    "players": [
-     {
-      "id": 67,
-      "name": "tutaNtramoN",
-      "kills": 9,
-      "deaths": 10,
-      "dmg": 4808,
-      "dmgTaken": 4925,
-      "acc": 29.0,
-      "quit": null,
-      "won": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-11T22:15:33Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 9,
-    "bots": 1,
-    "duration": 552,
-    "level": 10,
-    "quit": null,
-    "players": [
-     {
-      "id": 67,
-      "name": "tutaNtramoN",
-      "kills": 9,
-      "deaths": 10,
-      "dmg": 4770,
-      "dmgTaken": 5118,
-      "acc": 34.0,
-      "quit": null,
-      "won": false
-     }
-    ]
-   },
-   {
     "date": "2026-12-11T22:03:06Z",
     "map": "thunderstruck",
     "scoreRed": 4,
@@ -25321,156 +25275,57 @@
       "won": true
      }
     ]
+   },
+   {
+    "date": "2026-12-11T03:15:27Z",
+    "map": "thunderstruck",
+    "scoreRed": 5,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 361,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 48,
+      "name": "Parkarasyte",
+      "kills": 10,
+      "deaths": 5,
+      "dmg": 4383,
+      "dmgTaken": 3524,
+      "acc": 48.5,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-11T03:07:45Z",
+    "map": "thunderstruck",
+    "scoreRed": 5,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 287,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 48,
+      "name": "Parkarasyte",
+      "kills": 10,
+      "deaths": 5,
+      "dmg": 4396,
+      "dmgTaken": 3592,
+      "acc": 52.6,
+      "quit": null,
+      "won": true
+     }
+    ]
    }
   ],
   "history": [
    {
-    "n": 202,
-    "date": "2026-12-11T22:27:06Z",
-    "map": "thunderstruck",
-    "server": "Entrenamiento",
-    "mode": "ca",
-    "bots": 1,
-    "level": 9,
-    "levelSrc": "servidor",
-    "exam": false,
-    "rankUp": null,
-    "badge": null,
-    "badgeData": null,
-    "scoreBot": 10,
-    "scoreHum": 9,
-    "scoreRed": 10,
-    "scoreBlue": 9,
-    "botsRed": 1,
-    "botsBlue": 0,
-    "duration": 558,
-    "botQuit": null,
-    "players": [
-     {
-      "id": 67,
-      "name": "tutaNtramoN",
-      "kills": 9,
-      "deaths": 10,
-      "dmg": 4808,
-      "dmgTaken": 4925,
-      "acc": 29.0,
-      "pts": 56,
-      "quit": null,
-      "team": 2,
-      "won": false,
-      "medals": {
-       "ACCURACY": 3,
-       "FIRSTFRAG": 1,
-       "HEADSHOT": 1,
-       "IMPRESSIVE": 8
-      },
-      "w": {
-       "gl": [
-        5.0,
-        0,
-        19
-       ],
-       "lg": [
-        35.6,
-        1,
-        510
-       ],
-       "rg": [
-        42.0,
-        4,
-        2320
-       ],
-       "rl": [
-        61.8,
-        2,
-        1809
-       ],
-       "sg": [
-        13.3,
-        2,
-        150
-       ]
-      }
-     }
-    ]
-   },
-   {
-    "n": 201,
-    "date": "2026-12-11T22:15:33Z",
-    "map": "thunderstruck",
-    "server": "Entrenamiento",
-    "mode": "ca",
-    "bots": 1,
-    "level": 10,
-    "levelSrc": "registro",
-    "exam": false,
-    "rankUp": null,
-    "badge": null,
-    "badgeData": null,
-    "scoreBot": 10,
-    "scoreHum": 9,
-    "scoreRed": 10,
-    "scoreBlue": 9,
-    "botsRed": 1,
-    "botsBlue": 0,
-    "duration": 552,
-    "botQuit": null,
-    "players": [
-     {
-      "id": 67,
-      "name": "tutaNtramoN",
-      "kills": 9,
-      "deaths": 10,
-      "dmg": 4770,
-      "dmgTaken": 5118,
-      "acc": 34.0,
-      "pts": 55,
-      "quit": null,
-      "team": 2,
-      "won": false,
-      "medals": {
-       "ACCURACY": 3,
-       "HEADSHOT": 1,
-       "IMPRESSIVE": 7,
-       "REVENGE": 1
-      },
-      "w": {
-       "gl": [
-        9.5,
-        0,
-        46
-       ],
-       "lg": [
-        35.2,
-        0,
-        348
-       ],
-       "pg": [
-        9.1,
-        0,
-        20
-       ],
-       "rg": [
-        42.5,
-        4,
-        2480
-       ],
-       "rl": [
-        49.4,
-        2,
-        1646
-       ],
-       "sg": [
-        26.7,
-        3,
-        230
-       ]
-      }
-     }
-    ]
-   },
-   {
-    "n": 200,
+    "n": 194,
     "date": "2026-12-11T22:03:06Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -25539,7 +25394,7 @@
     ]
    },
    {
-    "n": 199,
+    "n": 193,
     "date": "2026-12-11T21:55:26Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -25618,7 +25473,7 @@
     ]
    },
    {
-    "n": 198,
+    "n": 192,
     "date": "2026-12-11T04:17:15Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -25694,7 +25549,7 @@
     ]
    },
    {
-    "n": 197,
+    "n": 191,
     "date": "2026-12-11T04:05:23Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -25761,7 +25616,7 @@
     ]
    },
    {
-    "n": 196,
+    "n": 190,
     "date": "2026-12-11T03:56:04Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -25831,7 +25686,7 @@
     ]
    },
    {
-    "n": 195,
+    "n": 189,
     "date": "2026-12-11T03:46:58Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -25905,7 +25760,7 @@
     ]
    },
    {
-    "n": 194,
+    "n": 188,
     "date": "2026-12-11T03:39:03Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -25974,7 +25829,7 @@
     ]
    },
    {
-    "n": 193,
+    "n": 187,
     "date": "2026-12-11T03:29:42Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -26043,7 +25898,7 @@
     ]
    },
    {
-    "n": 192,
+    "n": 186,
     "date": "2026-12-11T03:15:27Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -26116,7 +25971,7 @@
     ]
    },
    {
-    "n": 191,
+    "n": 185,
     "date": "2026-12-11T03:07:45Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -26184,7 +26039,7 @@
     ]
    },
    {
-    "n": 190,
+    "n": 184,
     "date": "2026-12-11T03:01:15Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -26247,7 +26102,7 @@
     ]
    },
    {
-    "n": 189,
+    "n": 183,
     "date": "2026-12-11T02:53:45Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
@@ -26316,145 +26171,7 @@
     ]
    },
    {
-    "n": 188,
-    "date": "2026-12-11T02:16:14Z",
-    "map": "thunderstruck",
-    "server": "Entrenamiento",
-    "mode": "ca",
-    "bots": 1,
-    "level": 10,
-    "levelSrc": "registro",
-    "exam": false,
-    "rankUp": null,
-    "badge": null,
-    "badgeData": null,
-    "scoreBot": 4,
-    "scoreHum": 10,
-    "scoreRed": 10,
-    "scoreBlue": 4,
-    "botsRed": 0,
-    "botsBlue": 1,
-    "duration": 386,
-    "botQuit": null,
-    "players": [
-     {
-      "id": 57,
-      "name": "sg4_",
-      "kills": 10,
-      "deaths": 4,
-      "dmg": 3832,
-      "dmgTaken": 3082,
-      "acc": 51.1,
-      "pts": 47,
-      "quit": null,
-      "team": 1,
-      "won": true,
-      "medals": {
-       "COMBOKILL": 1,
-       "FIRSTFRAG": 1,
-       "IMPRESSIVE": 7
-      },
-      "w": {
-       "gl": [
-        0.0,
-        0,
-        0
-       ],
-       "lg": [
-        55.3,
-        1,
-        750
-       ],
-       "pg": [
-        0.0,
-        0,
-        0
-       ],
-       "rg": [
-        55.3,
-        5,
-        2080
-       ],
-       "rl": [
-        51.7,
-        4,
-        1002
-       ]
-      }
-     }
-    ]
-   },
-   {
-    "n": 187,
-    "date": "2026-12-11T02:08:27Z",
-    "map": "thunderstruck",
-    "server": "Entrenamiento",
-    "mode": "ca",
-    "bots": 1,
-    "level": 10,
-    "levelSrc": "registro",
-    "exam": false,
-    "rankUp": null,
-    "badge": null,
-    "badgeData": null,
-    "scoreBot": 10,
-    "scoreHum": 3,
-    "scoreRed": 3,
-    "scoreBlue": 10,
-    "botsRed": 0,
-    "botsBlue": 1,
-    "duration": 316,
-    "botQuit": null,
-    "players": [
-     {
-      "id": 71,
-      "name": "yisus",
-      "kills": 3,
-      "deaths": 10,
-      "dmg": 3277,
-      "dmgTaken": 3827,
-      "acc": 37.8,
-      "pts": 35,
-      "quit": null,
-      "team": 1,
-      "won": false,
-      "medals": {
-       "ACCURACY": 4,
-       "IMPRESSIVE": 1,
-       "REVENGE": 1
-      },
-      "w": {
-       "gl": [
-        11.1,
-        0,
-        100
-       ],
-       "lg": [
-        38.3,
-        0,
-        588
-       ],
-       "rg": [
-        33.3,
-        1,
-        240
-       ],
-       "rl": [
-        51.7,
-        1,
-        2294
-       ],
-       "sg": [
-        20.0,
-        1,
-        55
-       ]
-      }
-     }
-    ]
-   },
-   {
-    "n": 186,
+    "n": 182,
     "date": "2026-12-11T01:52:05Z",
     "map": "eyetoeye",
     "server": "Entrenamiento",
@@ -26506,271 +26223,6 @@
         84.6,
         1,
         401
-       ]
-      }
-     }
-    ]
-   },
-   {
-    "n": 185,
-    "date": "2026-12-11T01:47:25Z",
-    "map": "deadandgone",
-    "server": "Entrenamiento",
-    "mode": "ca",
-    "bots": 1,
-    "level": 10,
-    "levelSrc": "registro",
-    "exam": false,
-    "rankUp": null,
-    "badge": null,
-    "badgeData": null,
-    "scoreBot": 3,
-    "scoreHum": 10,
-    "scoreRed": 10,
-    "scoreBlue": 3,
-    "botsRed": 0,
-    "botsBlue": 1,
-    "duration": 362,
-    "botQuit": null,
-    "players": [
-     {
-      "id": 57,
-      "name": "sg4_",
-      "kills": 10,
-      "deaths": 3,
-      "dmg": 4063,
-      "dmgTaken": 2915,
-      "acc": 58.7,
-      "pts": 47,
-      "quit": null,
-      "team": 1,
-      "won": true,
-      "medals": {
-       "IMPRESSIVE": 10
-      },
-      "w": {
-       "gl": [
-        0.0,
-        0,
-        0
-       ],
-       "lg": [
-        65.7,
-        0,
-        792
-       ],
-       "rg": [
-        63.8,
-        9,
-        2400
-       ],
-       "rl": [
-        41.5,
-        1,
-        871
-       ]
-      }
-     }
-    ]
-   },
-   {
-    "n": 184,
-    "date": "2026-12-11T01:33:16Z",
-    "map": "thunderstruck",
-    "server": "Entrenamiento",
-    "mode": "ca",
-    "bots": 1,
-    "level": 10,
-    "levelSrc": "registro",
-    "exam": false,
-    "rankUp": null,
-    "badge": null,
-    "badgeData": null,
-    "scoreBot": 5,
-    "scoreHum": 10,
-    "scoreRed": 10,
-    "scoreBlue": 5,
-    "botsRed": 0,
-    "botsBlue": 1,
-    "duration": 363,
-    "botQuit": null,
-    "players": [
-     {
-      "id": 57,
-      "name": "sg4_",
-      "kills": 10,
-      "deaths": 5,
-      "dmg": 4380,
-      "dmgTaken": 4066,
-      "acc": 41.8,
-      "pts": 52,
-      "quit": null,
-      "team": 1,
-      "won": true,
-      "medals": {
-       "ACCURACY": 1,
-       "FIRSTFRAG": 1,
-       "REVENGE": 1
-      },
-      "w": {
-       "gl": [
-        13.0,
-        0,
-        62
-       ],
-       "lg": [
-        44.6,
-        4,
-        2310
-       ],
-       "rg": [
-        29.4,
-        0,
-        400
-       ],
-       "rl": [
-        53.1,
-        3,
-        1503
-       ],
-       "sg": [
-        21.0,
-        3,
-        105
-       ]
-      }
-     }
-    ]
-   },
-   {
-    "n": 183,
-    "date": "2026-12-11T01:24:16Z",
-    "map": "smash",
-    "server": "Entrenamiento",
-    "mode": "ca",
-    "bots": 1,
-    "level": 10,
-    "levelSrc": "registro",
-    "exam": false,
-    "rankUp": null,
-    "badge": null,
-    "badgeData": null,
-    "scoreBot": 10,
-    "scoreHum": 5,
-    "scoreRed": 5,
-    "scoreBlue": 10,
-    "botsRed": 0,
-    "botsBlue": 1,
-    "duration": 333,
-    "botQuit": null,
-    "players": [
-     {
-      "id": 57,
-      "name": "sg4_",
-      "kills": 5,
-      "deaths": 10,
-      "dmg": 3358,
-      "dmgTaken": 4033,
-      "acc": 60.1,
-      "pts": 37,
-      "quit": null,
-      "team": 1,
-      "won": false,
-      "medals": {
-       "ACCURACY": 3,
-       "COMBOKILL": 1,
-       "IMPRESSIVE": 4,
-       "REVENGE": 1
-      },
-      "w": {
-       "gl": [
-        0.0,
-        0,
-        0
-       ],
-       "lg": [
-        56.1,
-        0,
-        192
-       ],
-       "rg": [
-        65.4,
-        3,
-        1360
-       ],
-       "rl": [
-        65.4,
-        2,
-        1806
-       ]
-      }
-     }
-    ]
-   },
-   {
-    "n": 182,
-    "date": "2026-12-11T01:15:59Z",
-    "map": "thunderstruck",
-    "server": "Entrenamiento",
-    "mode": "ca",
-    "bots": 1,
-    "level": 10,
-    "levelSrc": "registro",
-    "exam": false,
-    "rankUp": null,
-    "badge": null,
-    "badgeData": null,
-    "scoreBot": 10,
-    "scoreHum": 6,
-    "scoreRed": 6,
-    "scoreBlue": 10,
-    "botsRed": 0,
-    "botsBlue": 1,
-    "duration": 434,
-    "botQuit": null,
-    "players": [
-     {
-      "id": 57,
-      "name": "sg4_",
-      "kills": 6,
-      "deaths": 10,
-      "dmg": 4110,
-      "dmgTaken": 4586,
-      "acc": 44.0,
-      "pts": 45,
-      "quit": null,
-      "team": 1,
-      "won": false,
-      "medals": {
-       "COMBOKILL": 1,
-       "IMPRESSIVE": 4,
-       "REVENGE": 1
-      },
-      "w": {
-       "gl": [
-        0.0,
-        0,
-        0
-       ],
-       "lg": [
-        44.4,
-        1,
-        1770
-       ],
-       "rg": [
-        41.9,
-        3,
-        1040
-       ],
-       "rl": [
-        45.9,
-        1,
-        1085
-       ],
-       "sg": [
-        75.0,
-        1,
-        215
        ]
       }
      }
