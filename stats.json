@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T02:08:29Z",
+ "updated": "2026-12-11T02:16:16Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -9606,7 +9606,7 @@
      "qcGames": 4
     }
    },
-   "lastPlayed": "2026-12-11T01:52:05Z",
+   "lastPlayed": "2026-12-11T02:16:14Z",
    "favMode": "ca",
    "style": {
     "matches": 11,
@@ -11637,9 +11637,9 @@
      "games": 818
     },
     "bot": {
-     "elo": 838.7614868401726,
+     "elo": 843.4036351657709,
      "rango": 0,
-     "partidas": 4,
+     "partidas": 5,
      "ganadas": 1,
      "nivelMax": 9
     }
@@ -23913,9 +23913,9 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1482,
    "bot": {
-    "elo": 838.7614868401726,
+    "elo": 843.4036351657709,
     "rango": 0,
-    "partidas": 4,
+    "partidas": 5,
     "ganadas": 1,
     "nivelMax": 9
    }
@@ -23984,18 +23984,18 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 187,
+  "matches": 188,
   "players": [
    {
     "id": 56,
     "name": "sg4_",
-    "matches": 11,
-    "wins": 8,
+    "matches": 12,
+    "wins": 9,
     "losses": 3,
-    "kills": 110,
-    "deaths": 81,
-    "dmgPerRound": 290,
-    "acc": 44.6,
+    "kills": 120,
+    "deaths": 85,
+    "dmgPerRound": 289,
+    "acc": 44.9,
     "nivelMax": 10,
     "rank": 0,
     "rankName": "Sin rango",
@@ -24018,7 +24018,7 @@
     "nivelMax": 9,
     "rank": 0,
     "rankName": "Sin rango",
-    "elo": 839,
+    "elo": 843,
     "legend": false,
     "badges": [
      "artillero"
@@ -24484,13 +24484,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-11T02:16:14Z",
+    "map": "thunderstruck",
+    "scoreRed": 4,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 386,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 56,
+      "name": "sg4_",
+      "kills": 10,
+      "deaths": 4,
+      "dmg": 3832,
+      "dmgTaken": 3082,
+      "acc": 51.1,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-11T02:08:27Z",
     "map": "thunderstruck",
     "scoreRed": 10,
     "scoreBlue": 3,
     "bots": 1,
     "duration": 316,
-    "level": 9,
+    "level": 10,
     "quit": null,
     "players": [
      {
@@ -24689,32 +24712,78 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-08T02:17:38Z",
-    "map": "thunderstruck",
-    "scoreRed": 9,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 489,
-    "level": 9,
-    "quit": null,
-    "players": [
-     {
-      "id": 68,
-      "name": "yisus",
-      "kills": 10,
-      "deaths": 9,
-      "dmg": 4730,
-      "dmgTaken": 5232,
-      "acc": 31.2,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 188,
+    "date": "2026-12-11T02:16:14Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 4,
+    "scoreHum": 10,
+    "scoreRed": 10,
+    "scoreBlue": 4,
+    "botsRed": 0,
+    "botsBlue": 1,
+    "duration": 386,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 56,
+      "name": "sg4_",
+      "kills": 10,
+      "deaths": 4,
+      "dmg": 3832,
+      "dmgTaken": 3082,
+      "acc": 51.1,
+      "pts": 47,
+      "quit": null,
+      "team": 1,
+      "won": true,
+      "medals": {
+       "COMBOKILL": 1,
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 7
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        55.3,
+        1,
+        750
+       ],
+       "pg": [
+        0.0,
+        0,
+        0
+       ],
+       "rg": [
+        55.3,
+        5,
+        2080
+       ],
+       "rl": [
+        51.7,
+        4,
+        1002
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 187,
     "date": "2026-12-11T02:08:27Z",
@@ -24722,8 +24791,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 9,
-    "levelSrc": "servidor",
+    "level": 10,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
