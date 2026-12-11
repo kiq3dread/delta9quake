@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T03:07:48Z",
+ "updated": "2026-12-11T03:15:30Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -7958,10 +7958,10 @@
      "games": 1551
     },
     "bot": {
-     "elo": 819.9480519480519,
+     "elo": 838.0540090463868,
      "rango": 0,
-     "partidas": 1,
-     "ganadas": 1,
+     "partidas": 2,
+     "ganadas": 2,
      "nivelMax": 9
     }
    },
@@ -8036,7 +8036,7 @@
      "qcGames": 5
     }
    },
-   "lastPlayed": "2026-12-11T03:07:45Z",
+   "lastPlayed": "2026-12-11T03:15:27Z",
    "favMode": "ca",
    "sh": "d14b82a333f204124b6d",
    "avatar": "https://avatars.fastly.steamstatic.com/f9b4637d95f732973ccf8f519a293b68df9da226_full.jpg"
@@ -24131,7 +24131,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 191,
+  "matches": 192,
   "players": [
    {
     "id": 56,
@@ -24201,17 +24201,17 @@
    {
     "id": 47,
     "name": "Parkarasyte",
-    "matches": 9,
-    "wins": 5,
+    "matches": 10,
+    "wins": 6,
     "losses": 4,
-    "kills": 73,
-    "deaths": 56,
-    "dmgPerRound": 278,
+    "kills": 83,
+    "deaths": 61,
+    "dmgPerRound": 280,
     "acc": 48.0,
     "nivelMax": 9,
     "rank": 0,
     "rankName": "Sin rango",
-    "elo": 820,
+    "elo": 838,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -24650,6 +24650,29 @@
   ],
   "recent": [
    {
+    "date": "2026-12-11T03:15:27Z",
+    "map": "thunderstruck",
+    "scoreRed": 5,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 361,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 47,
+      "name": "Parkarasyte",
+      "kills": 10,
+      "deaths": 5,
+      "dmg": 4383,
+      "dmgTaken": 3524,
+      "acc": 48.5,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-11T03:07:45Z",
     "map": "thunderstruck",
     "scoreRed": 5,
@@ -24855,32 +24878,82 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-11T01:15:59Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 6,
-    "bots": 1,
-    "duration": 434,
-    "level": 10,
-    "quit": null,
-    "players": [
-     {
-      "id": 56,
-      "name": "sg4_",
-      "kills": 6,
-      "deaths": 10,
-      "dmg": 4110,
-      "dmgTaken": 4586,
-      "acc": 44.0,
-      "quit": null,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 192,
+    "date": "2026-12-11T03:15:27Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 5,
+    "scoreHum": 10,
+    "scoreRed": 10,
+    "scoreBlue": 5,
+    "botsRed": 0,
+    "botsBlue": 1,
+    "duration": 361,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 47,
+      "name": "Parkarasyte",
+      "kills": 10,
+      "deaths": 5,
+      "dmg": 4383,
+      "dmgTaken": 3524,
+      "acc": 48.5,
+      "pts": 52,
+      "quit": null,
+      "team": 1,
+      "won": true,
+      "medals": {
+       "HEADSHOT": 1,
+       "IMPRESSIVE": 6
+      },
+      "w": {
+       "gl": [
+        9.5,
+        0,
+        26
+       ],
+       "lg": [
+        49.5,
+        4,
+        2064
+       ],
+       "pg": [
+        26.7,
+        0,
+        39
+       ],
+       "rg": [
+        59.5,
+        6,
+        2000
+       ],
+       "rl": [
+        25.0,
+        0,
+        154
+       ],
+       "sg": [
+        100.0,
+        0,
+        100
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 191,
     "date": "2026-12-11T03:07:45Z",
@@ -24889,7 +24962,7 @@
     "mode": "ca",
     "bots": 1,
     "level": 9,
-    "levelSrc": "servidor",
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
