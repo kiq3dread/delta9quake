@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T03:47:00Z",
+ "updated": "2026-12-11T03:56:07Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -10970,10 +10970,10 @@
      "games": 363
     },
     "bot": {
-     "elo": 845.1385390349857,
+     "elo": 858.6897677526373,
      "rango": 5,
-     "partidas": 3,
-     "ganadas": 3,
+     "partidas": 4,
+     "ganadas": 4,
      "nivelMax": 5
     }
    },
@@ -11081,7 +11081,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-11T03:46:58Z",
+   "lastPlayed": "2026-12-11T03:56:04Z",
    "favMode": null,
    "sh": "97707cca28e332a38932"
   },
@@ -24131,7 +24131,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 195,
+  "matches": 196,
   "players": [
    {
     "id": 56,
@@ -24266,21 +24266,25 @@
    {
     "id": 65,
     "name": "tutaNtramoN",
-    "matches": 4,
-    "wins": 4,
+    "matches": 5,
+    "wins": 5,
     "losses": 0,
-    "kills": 40,
-    "deaths": 16,
-    "dmgPerRound": 289,
-    "acc": 29.8,
+    "kills": 50,
+    "deaths": 23,
+    "dmgPerRound": 279,
+    "acc": 30.0,
     "nivelMax": 5,
     "rank": 5,
     "rankName": "Soldado I",
-    "elo": 845,
+    "elo": 859,
     "legend": false,
-    "badges": [],
-    "badgeData": {},
-    "badgeLast": null
+    "badges": [
+     "electricista"
+    ],
+    "badgeData": {
+     "electricista": "36% de tu DMG con LG, 34% de punteria"
+    },
+    "badgeLast": "electricista"
    },
    {
     "id": 31,
@@ -24650,13 +24654,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-11T03:56:04Z",
+    "map": "thunderstruck",
+    "scoreRed": 7,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 452,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 65,
+      "name": "tutaNtramoN",
+      "kills": 10,
+      "deaths": 7,
+      "dmg": 4208,
+      "dmgTaken": 3641,
+      "acc": 32.3,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-11T03:46:58Z",
     "map": "thunderstruck",
     "scoreRed": 4,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 399,
-    "level": 9,
+    "level": 5,
     "quit": null,
     "players": [
      {
@@ -24855,35 +24882,12 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-11T01:52:05Z",
-    "map": "eyetoeye",
-    "scoreRed": 3,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 211,
-    "level": 5,
-    "quit": null,
-    "players": [
-     {
-      "id": 56,
-      "name": "sg4_",
-      "kills": 4,
-      "deaths": 3,
-      "dmg": 2069,
-      "dmgTaken": 2544,
-      "acc": 48.7,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
    {
-    "n": 195,
-    "date": "2026-12-11T03:46:58Z",
+    "n": 196,
+    "date": "2026-12-11T03:56:04Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
     "mode": "ca",
@@ -24894,6 +24898,76 @@
     "rankUp": null,
     "badge": null,
     "badgeData": null,
+    "scoreBot": 7,
+    "scoreHum": 10,
+    "scoreRed": 7,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 452,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 65,
+      "name": "tutaNtramoN",
+      "kills": 10,
+      "deaths": 7,
+      "dmg": 4208,
+      "dmgTaken": 3641,
+      "acc": 32.3,
+      "pts": 50,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "FIRSTFRAG": 1,
+       "HEADSHOT": 1,
+       "IMPRESSIVE": 13,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        32.5,
+        2,
+        456
+       ],
+       "rg": [
+        50.0,
+        6,
+        3120
+       ],
+       "rl": [
+        35.1,
+        0,
+        512
+       ],
+       "sg": [
+        20.8,
+        2,
+        120
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "n": 195,
+    "date": "2026-12-11T03:46:58Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 5,
+    "levelSrc": "registro",
+    "exam": false,
+    "rankUp": null,
+    "badge": "electricista",
+    "badgeData": "36% de tu DMG con LG, 34% de punteria",
     "scoreBot": 4,
     "scoreHum": 10,
     "scoreRed": 4,
