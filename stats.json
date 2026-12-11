@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T01:16:01Z",
+ "updated": "2026-12-11T01:24:18Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -9521,9 +9521,9 @@
      "games": 2386
     },
     "bot": {
-     "elo": 814.8686868686868,
+     "elo": 824.4520095412419,
      "rango": 0,
-     "partidas": 1,
+     "partidas": 2,
      "ganadas": 1,
      "nivelMax": 9
     }
@@ -9606,7 +9606,7 @@
      "qcGames": 4
     }
    },
-   "lastPlayed": "2026-12-11T01:15:59Z",
+   "lastPlayed": "2026-12-11T01:24:16Z",
    "favMode": "ca",
    "style": {
     "matches": 11,
@@ -23984,7 +23984,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 182,
+  "matches": 183,
   "players": [
    {
     "id": 68,
@@ -24035,17 +24035,17 @@
    {
     "id": 56,
     "name": "sg4_",
-    "matches": 7,
+    "matches": 8,
     "wins": 5,
-    "losses": 2,
-    "kills": 81,
-    "deaths": 60,
-    "dmgPerRound": 310,
-    "acc": 43.3,
+    "losses": 3,
+    "kills": 86,
+    "deaths": 70,
+    "dmgPerRound": 301,
+    "acc": 43.8,
     "nivelMax": 9,
     "rank": 0,
     "rankName": "Sin rango",
-    "elo": 815,
+    "elo": 824,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -24484,13 +24484,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-11T01:24:16Z",
+    "map": "smash",
+    "scoreRed": 10,
+    "scoreBlue": 5,
+    "bots": 1,
+    "duration": 333,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 56,
+      "name": "sg4_",
+      "kills": 5,
+      "deaths": 10,
+      "dmg": 3358,
+      "dmgTaken": 4033,
+      "acc": 60.1,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2026-12-11T01:15:59Z",
     "map": "thunderstruck",
     "scoreRed": 10,
     "scoreBlue": 6,
     "bots": 1,
     "duration": 434,
-    "level": 9,
+    "level": 10,
     "quit": null,
     "players": [
      {
@@ -24691,34 +24714,74 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-06T23:58:44Z",
-    "map": "thunderstruck",
-    "scoreRed": 2,
-    "scoreBlue": -999,
-    "bots": 1,
-    "duration": 86,
-    "level": 9,
-    "quit": [
-     "MikeDaniels"
-    ],
-    "players": [
-     {
-      "id": 39,
-      "name": "MikeDaniels",
-      "kills": 1,
-      "deaths": 2,
-      "dmg": 762,
-      "dmgTaken": 892,
-      "acc": 40.0,
-      "quit": true,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 183,
+    "date": "2026-12-11T01:24:16Z",
+    "map": "smash",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 10,
+    "scoreHum": 5,
+    "scoreRed": 5,
+    "scoreBlue": 10,
+    "botsRed": 0,
+    "botsBlue": 1,
+    "duration": 333,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 56,
+      "name": "sg4_",
+      "kills": 5,
+      "deaths": 10,
+      "dmg": 3358,
+      "dmgTaken": 4033,
+      "acc": 60.1,
+      "pts": 37,
+      "quit": null,
+      "team": 1,
+      "won": false,
+      "medals": {
+       "ACCURACY": 3,
+       "COMBOKILL": 1,
+       "IMPRESSIVE": 4,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        56.1,
+        0,
+        192
+       ],
+       "rg": [
+        65.4,
+        3,
+        1360
+       ],
+       "rl": [
+        65.4,
+        2,
+        1806
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 182,
     "date": "2026-12-11T01:15:59Z",
@@ -24726,8 +24789,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 9,
-    "levelSrc": "servidor",
+    "level": 10,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
