@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T03:01:17Z",
+ "updated": "2026-12-11T03:07:48Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -7957,7 +7957,13 @@
      "ca": 2242,
      "games": 1551
     },
-    "bot": null
+    "bot": {
+     "elo": 819.9480519480519,
+     "rango": 0,
+     "partidas": 1,
+     "ganadas": 1,
+     "nivelMax": 9
+    }
    },
    "modes": {
     "ca": {
@@ -8030,7 +8036,7 @@
      "qcGames": 5
     }
    },
-   "lastPlayed": "2026-12-11T03:01:15Z",
+   "lastPlayed": "2026-12-11T03:07:45Z",
    "favMode": "ca",
    "sh": "d14b82a333f204124b6d",
    "avatar": "https://avatars.fastly.steamstatic.com/f9b4637d95f732973ccf8f519a293b68df9da226_full.jpg"
@@ -24125,7 +24131,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 190,
+  "matches": 191,
   "players": [
    {
     "id": 56,
@@ -24191,6 +24197,25 @@
      "artillero": "69% de tu DMG con cohete, 51% de punteria"
     },
     "badgeLast": "artillero"
+   },
+   {
+    "id": 47,
+    "name": "Parkarasyte",
+    "matches": 9,
+    "wins": 5,
+    "losses": 4,
+    "kills": 73,
+    "deaths": 56,
+    "dmgPerRound": 278,
+    "acc": 48.0,
+    "nivelMax": 9,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": 820,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
    },
    {
     "id": 36,
@@ -24328,25 +24353,6 @@
     "deaths": 53,
     "dmgPerRound": 227,
     "acc": 34.8,
-    "nivelMax": null,
-    "rank": 0,
-    "rankName": "Sin rango",
-    "elo": null,
-    "legend": false,
-    "badges": [],
-    "badgeData": {},
-    "badgeLast": null
-   },
-   {
-    "id": 47,
-    "name": "Parkarasyte",
-    "matches": 8,
-    "wins": 4,
-    "losses": 4,
-    "kills": 63,
-    "deaths": 51,
-    "dmgPerRound": 276,
-    "acc": 46.9,
     "nivelMax": null,
     "rank": 0,
     "rankName": "Sin rango",
@@ -24644,6 +24650,29 @@
   ],
   "recent": [
    {
+    "date": "2026-12-11T03:07:45Z",
+    "map": "thunderstruck",
+    "scoreRed": 5,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 287,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 47,
+      "name": "Parkarasyte",
+      "kills": 10,
+      "deaths": 5,
+      "dmg": 4396,
+      "dmgTaken": 3592,
+      "acc": 52.6,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-11T03:01:15Z",
     "map": "thunderstruck",
     "scoreRed": 4,
@@ -24849,32 +24878,77 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-11T00:56:34Z",
-    "map": "thunderstruck",
-    "scoreRed": 8,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 388,
-    "level": 9,
-    "quit": null,
-    "players": [
-     {
-      "id": 56,
-      "name": "sg4_",
-      "kills": 10,
-      "deaths": 8,
-      "dmg": 4751,
-      "dmgTaken": 4490,
-      "acc": 53.9,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 191,
+    "date": "2026-12-11T03:07:45Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 5,
+    "scoreHum": 10,
+    "scoreRed": 10,
+    "scoreBlue": 5,
+    "botsRed": 0,
+    "botsBlue": 1,
+    "duration": 287,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 47,
+      "name": "Parkarasyte",
+      "kills": 10,
+      "deaths": 5,
+      "dmg": 4396,
+      "dmgTaken": 3592,
+      "acc": 52.6,
+      "pts": 52,
+      "quit": null,
+      "team": 1,
+      "won": true,
+      "medals": {
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 1
+      },
+      "w": {
+       "gl": [
+        27.3,
+        1,
+        114
+       ],
+       "lg": [
+        52.0,
+        8,
+        3942
+       ],
+       "rg": [
+        75.0,
+        1,
+        240
+       ],
+       "rl": [
+        0.0,
+        0,
+        0
+       ],
+       "sg": [
+        100.0,
+        0,
+        100
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 190,
     "date": "2026-12-11T03:01:15Z",
@@ -24883,7 +24957,7 @@
     "mode": "ca",
     "bots": 1,
     "level": 9,
-    "levelSrc": "servidor",
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
