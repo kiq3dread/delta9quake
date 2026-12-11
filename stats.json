@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T01:33:18Z",
+ "updated": "2026-12-11T01:47:27Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -9521,11 +9521,11 @@
      "games": 2386
     },
     "bot": {
-     "elo": 832.5758261662407,
+     "elo": 851.2546687518774,
      "rango": 0,
-     "partidas": 3,
-     "ganadas": 1,
-     "nivelMax": 9
+     "partidas": 4,
+     "ganadas": 2,
+     "nivelMax": 10
     }
    },
    "modes": {
@@ -9606,7 +9606,7 @@
      "qcGames": 4
     }
    },
-   "lastPlayed": "2026-12-11T01:33:16Z",
+   "lastPlayed": "2026-12-11T01:47:25Z",
    "favMode": "ca",
    "style": {
     "matches": 11,
@@ -23984,8 +23984,27 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 184,
+  "matches": 185,
   "players": [
+   {
+    "id": 56,
+    "name": "sg4_",
+    "matches": 10,
+    "wins": 7,
+    "losses": 3,
+    "kills": 106,
+    "deaths": 78,
+    "dmgPerRound": 301,
+    "acc": 44.2,
+    "nivelMax": 10,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": 851,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
+   },
    {
     "id": 68,
     "name": "yisus",
@@ -24031,25 +24050,6 @@
      "artillero": "69% de tu DMG con cohete, 51% de punteria"
     },
     "badgeLast": "artillero"
-   },
-   {
-    "id": 56,
-    "name": "sg4_",
-    "matches": 9,
-    "wins": 6,
-    "losses": 3,
-    "kills": 96,
-    "deaths": 75,
-    "dmgPerRound": 300,
-    "acc": 43.4,
-    "nivelMax": 9,
-    "rank": 0,
-    "rankName": "Sin rango",
-    "elo": 833,
-    "legend": false,
-    "badges": [],
-    "badgeData": {},
-    "badgeLast": null
    },
    {
     "id": 36,
@@ -24484,13 +24484,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-11T01:47:25Z",
+    "map": "deadandgone",
+    "scoreRed": 3,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 362,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 56,
+      "name": "sg4_",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 4063,
+      "dmgTaken": 2915,
+      "acc": 58.7,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-11T01:33:16Z",
     "map": "thunderstruck",
     "scoreRed": 5,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 363,
-    "level": 9,
+    "level": 10,
     "quit": null,
     "players": [
      {
@@ -24689,32 +24712,71 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-08T01:53:30Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 4,
-    "bots": 1,
-    "duration": 285,
-    "level": 9,
-    "quit": null,
-    "players": [
-     {
-      "id": 68,
-      "name": "yisus",
-      "kills": 4,
-      "deaths": 10,
-      "dmg": 3391,
-      "dmgTaken": 3857,
-      "acc": 42.1,
-      "quit": null,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 185,
+    "date": "2026-12-11T01:47:25Z",
+    "map": "deadandgone",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 3,
+    "scoreHum": 10,
+    "scoreRed": 10,
+    "scoreBlue": 3,
+    "botsRed": 0,
+    "botsBlue": 1,
+    "duration": 362,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 56,
+      "name": "sg4_",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 4063,
+      "dmgTaken": 2915,
+      "acc": 58.7,
+      "pts": 47,
+      "quit": null,
+      "team": 1,
+      "won": true,
+      "medals": {
+       "IMPRESSIVE": 10
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        65.7,
+        0,
+        792
+       ],
+       "rg": [
+        63.8,
+        9,
+        2400
+       ],
+       "rl": [
+        41.5,
+        1,
+        871
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 184,
     "date": "2026-12-11T01:33:16Z",
@@ -24722,8 +24784,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 9,
-    "levelSrc": "servidor",
+    "level": 10,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
