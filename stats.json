@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T05:54:14Z",
+ "updated": "2026-12-12T05:59:48Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6591,10 +6591,10 @@
      "games": 1152
     },
     "bot": {
-     "elo": 871.509371090986,
-     "rango": 6,
-     "partidas": 5,
-     "ganadas": 4,
+     "elo": 884.7381172515483,
+     "rango": 7,
+     "partidas": 6,
+     "ganadas": 5,
      "nivelMax": 9
     }
    },
@@ -6761,7 +6761,7 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-12T05:54:12Z",
+   "lastPlayed": "2026-12-12T05:59:46Z",
    "favMode": "ca",
    "style": {
     "matches": 28,
@@ -24471,10 +24471,10 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1519,
    "bot": {
-    "elo": 871.509371090986,
-    "rango": 6,
-    "partidas": 5,
-    "ganadas": 4,
+    "elo": 884.7381172515483,
+    "rango": 7,
+    "partidas": 6,
+    "ganadas": 5,
     "nivelMax": 9
    }
   },
@@ -24527,7 +24527,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 198,
+  "matches": 199,
   "players": [
    {
     "id": 71,
@@ -24555,17 +24555,17 @@
    {
     "id": 40,
     "name": "MikeDaniels",
-    "matches": 40,
-    "wins": 17,
+    "matches": 41,
+    "wins": 18,
     "losses": 20,
-    "kills": 309,
-    "deaths": 395,
-    "dmgPerRound": 242,
-    "acc": 35.4,
+    "kills": 319,
+    "deaths": 398,
+    "dmgPerRound": 244,
+    "acc": 35.7,
     "nivelMax": 9,
-    "rank": 6,
-    "rankName": "Soldado II",
-    "elo": 872,
+    "rank": 7,
+    "rankName": "Veterano I",
+    "elo": 885,
     "legend": false,
     "badges": [
      "artillero",
@@ -25058,13 +25058,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-12T05:59:46Z",
+    "map": "thunderstruck",
+    "scoreRed": 3,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 278,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 40,
+      "name": "MikeDaniels",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 3772,
+      "dmgTaken": 2825,
+      "acc": 41.6,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-12T05:54:12Z",
     "map": "thunderstruck",
     "scoreRed": 6,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 326,
-    "level": 9,
+    "level": 7,
     "quit": null,
     "players": [
      {
@@ -25263,32 +25286,71 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-11T03:46:58Z",
-    "map": "thunderstruck",
-    "scoreRed": 4,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 399,
-    "level": 5,
-    "quit": null,
-    "players": [
-     {
-      "id": 67,
-      "name": "tutaNtramoN",
-      "kills": 10,
-      "deaths": 4,
-      "dmg": 4021,
-      "dmgTaken": 3583,
-      "acc": 34.0,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 199,
+    "date": "2026-12-12T05:59:46Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 3,
+    "scoreHum": 10,
+    "scoreRed": 3,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 278,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 40,
+      "name": "MikeDaniels",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 3772,
+      "dmgTaken": 2825,
+      "acc": 41.6,
+      "pts": 46,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "IMPRESSIVE": 3
+      },
+      "w": {
+       "gl": [
+        14.3,
+        0,
+        25
+       ],
+       "lg": [
+        41.2,
+        7,
+        2538
+       ],
+       "rg": [
+        61.5,
+        3,
+        640
+       ],
+       "rl": [
+        59.1,
+        0,
+        569
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 198,
     "date": "2026-12-12T05:54:12Z",
@@ -25296,8 +25358,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 9,
-    "levelSrc": "servidor",
+    "level": 7,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
