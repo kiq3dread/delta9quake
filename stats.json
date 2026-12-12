@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T03:25:34Z",
+ "updated": "2026-12-12T05:36:52Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6761,7 +6761,7 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-07T22:44:48Z",
+   "lastPlayed": "2026-12-12T05:36:50Z",
    "favMode": "ca",
    "style": {
     "matches": 28,
@@ -24527,7 +24527,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 194,
+  "matches": 195,
   "players": [
    {
     "id": 71,
@@ -24555,13 +24555,13 @@
    {
     "id": 40,
     "name": "MikeDaniels",
-    "matches": 36,
-    "wins": 13,
+    "matches": 37,
+    "wins": 14,
     "losses": 20,
-    "kills": 269,
-    "deaths": 383,
-    "dmgPerRound": 236,
-    "acc": 34.0,
+    "kills": 279,
+    "deaths": 385,
+    "dmgPerRound": 238,
+    "acc": 34.1,
     "nivelMax": 9,
     "rank": 0,
     "rankName": "Sin rango",
@@ -25056,6 +25056,29 @@
   ],
   "recent": [
    {
+    "date": "2026-12-12T05:36:50Z",
+    "map": "thunderstruck",
+    "scoreRed": 2,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 292,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 40,
+      "name": "MikeDaniels",
+      "kills": 10,
+      "deaths": 2,
+      "dmg": 3507,
+      "dmgTaken": 2806,
+      "acc": 35.9,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-11T22:03:06Z",
     "map": "thunderstruck",
     "scoreRed": 4,
@@ -25261,32 +25284,68 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-11T03:07:45Z",
-    "map": "thunderstruck",
-    "scoreRed": 5,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 287,
-    "level": 9,
-    "quit": null,
-    "players": [
-     {
-      "id": 48,
-      "name": "Parkarasyte",
-      "kills": 10,
-      "deaths": 5,
-      "dmg": 4396,
-      "dmgTaken": 3592,
-      "acc": 52.6,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 195,
+    "date": "2026-12-12T05:36:50Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 2,
+    "scoreHum": 10,
+    "scoreRed": 2,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 292,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 40,
+      "name": "MikeDaniels",
+      "kills": 10,
+      "deaths": 2,
+      "dmg": 3507,
+      "dmgTaken": 2806,
+      "acc": 35.9,
+      "pts": 44,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "FIRSTFRAG": 1,
+       "HEADSHOT": 1,
+       "IMPRESSIVE": 3
+      },
+      "w": {
+       "lg": [
+        35.6,
+        5,
+        2358
+       ],
+       "rg": [
+        40.7,
+        4,
+        880
+       ],
+       "rl": [
+        36.8,
+        0,
+        253
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 194,
     "date": "2026-12-11T22:03:06Z",
