@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T05:59:48Z",
+ "updated": "2026-12-12T06:05:48Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -2229,7 +2229,7 @@
     },
     "bot": {
      "elo": 817.0909090909091,
-     "rango": 0,
+     "rango": 9,
      "partidas": 1,
      "ganadas": 1,
      "nivelMax": 9
@@ -6000,7 +6000,7 @@
     },
     "bot": {
      "elo": 830.380126506045,
-     "rango": 0,
+     "rango": 9,
      "partidas": 2,
      "ganadas": 1,
      "nivelMax": 9
@@ -6591,10 +6591,10 @@
      "games": 1152
     },
     "bot": {
-     "elo": 884.7381172515483,
-     "rango": 7,
-     "partidas": 6,
-     "ganadas": 5,
+     "elo": 903.6435043406381,
+     "rango": 9,
+     "partidas": 7,
+     "ganadas": 6,
      "nivelMax": 9
     }
    },
@@ -6761,7 +6761,7 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-12T05:59:46Z",
+   "lastPlayed": "2026-12-12T06:05:46Z",
    "favMode": "ca",
    "style": {
     "matches": 28,
@@ -12132,7 +12132,7 @@
     },
     "bot": {
      "elo": 838.7614868401726,
-     "rango": 0,
+     "rango": 9,
      "partidas": 4,
      "ganadas": 1,
      "nivelMax": 9
@@ -24457,7 +24457,7 @@
    "elo": 1482,
    "bot": {
     "elo": 838.7614868401726,
-    "rango": 0,
+    "rango": 9,
     "partidas": 4,
     "ganadas": 1,
     "nivelMax": 9
@@ -24471,10 +24471,10 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1519,
    "bot": {
-    "elo": 884.7381172515483,
-    "rango": 7,
-    "partidas": 6,
-    "ganadas": 5,
+    "elo": 903.6435043406381,
+    "rango": 9,
+    "partidas": 7,
+    "ganadas": 6,
     "nivelMax": 9
    }
   },
@@ -24527,7 +24527,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 199,
+  "matches": 200,
   "players": [
    {
     "id": 71,
@@ -24540,8 +24540,8 @@
     "dmgPerRound": 261,
     "acc": 40.2,
     "nivelMax": 9,
-    "rank": 0,
-    "rankName": "Sin rango",
+    "rank": 9,
+    "rankName": "Maestro I",
     "elo": 839,
     "legend": false,
     "badges": [
@@ -24555,17 +24555,17 @@
    {
     "id": 40,
     "name": "MikeDaniels",
-    "matches": 41,
+    "matches": 42,
     "wins": 18,
-    "losses": 20,
-    "kills": 319,
-    "deaths": 398,
+    "losses": 21,
+    "kills": 321,
+    "deaths": 408,
     "dmgPerRound": 244,
-    "acc": 35.7,
+    "acc": 35.8,
     "nivelMax": 9,
-    "rank": 7,
-    "rankName": "Veterano I",
-    "elo": 885,
+    "rank": 9,
+    "rankName": "Maestro I",
+    "elo": 904,
     "legend": false,
     "badges": [
      "artillero",
@@ -24626,8 +24626,8 @@
     "dmgPerRound": 306,
     "acc": 38.9,
     "nivelMax": 9,
-    "rank": 0,
-    "rankName": "Sin rango",
+    "rank": 9,
+    "rankName": "Maestro I",
     "elo": 830,
     "legend": false,
     "badges": [
@@ -24649,8 +24649,8 @@
     "dmgPerRound": 277,
     "acc": 28.0,
     "nivelMax": 9,
-    "rank": 0,
-    "rankName": "Sin rango",
+    "rank": 9,
+    "rankName": "Maestro I",
     "elo": 817,
     "legend": false,
     "badges": [
@@ -25058,13 +25058,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-12T06:05:46Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": 2,
+    "bots": 1,
+    "duration": 270,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 40,
+      "name": "MikeDaniels",
+      "kills": 2,
+      "deaths": 10,
+      "dmg": 2956,
+      "dmgTaken": 3504,
+      "acc": 37.3,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2026-12-12T05:59:46Z",
     "map": "thunderstruck",
     "scoreRed": 3,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 278,
-    "level": 9,
+    "level": 8,
     "quit": null,
     "players": [
      {
@@ -25263,32 +25286,73 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-11T03:56:04Z",
-    "map": "thunderstruck",
-    "scoreRed": 7,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 452,
-    "level": 6,
-    "quit": null,
-    "players": [
-     {
-      "id": 67,
-      "name": "tutaNtramoN",
-      "kills": 10,
-      "deaths": 7,
-      "dmg": 4208,
-      "dmgTaken": 3641,
-      "acc": 32.3,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 200,
+    "date": "2026-12-12T06:05:46Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 10,
+    "scoreHum": 2,
+    "scoreRed": 10,
+    "scoreBlue": 2,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 270,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 40,
+      "name": "MikeDaniels",
+      "kills": 2,
+      "deaths": 10,
+      "dmg": 2956,
+      "dmgTaken": 3504,
+      "acc": 37.3,
+      "pts": 30,
+      "quit": null,
+      "team": 2,
+      "won": false,
+      "medals": {
+       "ACCURACY": 1,
+       "IMPRESSIVE": 1,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        50.0,
+        0,
+        47
+       ],
+       "lg": [
+        36.8,
+        1,
+        1914
+       ],
+       "rg": [
+        33.3,
+        1,
+        480
+       ],
+       "rl": [
+        60.0,
+        0,
+        515
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 199,
     "date": "2026-12-12T05:59:46Z",
@@ -25296,8 +25360,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 9,
-    "levelSrc": "servidor",
+    "level": 8,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
