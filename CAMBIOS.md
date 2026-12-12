@@ -2,6 +2,14 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-12
+
+**Bot Training: Novedades más llamativas y plegadas** (kike)
+- La sección **Novedades** (PR #5 de yisus) ahora es un cartel: etiqueta amarilla "Novedades · 12 dic 2026", título grande en mayúsculas y amarillo "¡Nueva versión del Bot Training!" y la leyenda "12 niveles para entrenar · desafía al Gran Maestro".
+- Todo el detalle (escalera, `!reto`, insignias, bots, mapas, comandos) queda **plegado** bajo "▸ Ver todo lo nuevo…"; se abre al tocarlo.
+- **Próximamente** (D-AI-bot9) pasa a un recuadro aparte, más discreto (gris, borde punteado), también plegado ("▸ Próximamente · el bot cambia de nombre (ver más)").
+- Solo cambia `bot.html` (HTML y CSS). Probado a 375 px y en escritorio.
+
 ## 2026-12-10
 
 **Perfil: las últimas 52 partidas del jugador**

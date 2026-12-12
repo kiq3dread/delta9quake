@@ -92,12 +92,22 @@ main{padding-block:1.8rem 3rem}
 h2{font:700 1.05rem var(--display);letter-spacing:.12em;text-transform:uppercase;margin:0 0 .9rem;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
 h2 small{font:500 .72rem var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
 .sec{margin-bottom:2.2rem}
-.nov{background:rgba(255,176,32,.06);border:1px solid rgba(255,176,32,.28);border-radius:10px;padding:1rem 1.2rem}
-.nov summary{cursor:pointer;font-weight:700;color:var(--gold)}
-.nov h3{margin:1.1rem 0 .35rem;font-size:1rem}
-.nov ul,.nov ol{margin:.2rem 0 .4rem;padding-left:1.3rem;line-height:1.55}
+.nov{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,176,32,.16),rgba(255,176,32,.04) 60%);border:1px solid rgba(255,176,32,.55);border-radius:12px;padding:1.3rem 1.4rem 1rem;box-shadow:0 0 28px rgba(255,176,32,.12)}
+.nov-eyebrow{display:inline-block;font:700 .66rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#0b0c0f;background:var(--gold);padding:.2rem .55rem;border-radius:4px}
+.nov-title{margin:.6rem 0 .25rem;font:700 clamp(1.45rem,4.6vw,2.4rem)/1.08 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 18px rgba(255,176,32,.45)}
+.nov-lead{margin:0 0 .4rem;font:600 clamp(.85rem,2.4vw,1rem) var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.nov details,.pronto{margin-top:.7rem}
+.nov summary,.pronto summary{cursor:pointer;list-style:none;font:600 .78rem var(--mono);letter-spacing:.06em;color:var(--gold)}
+.nov summary::-webkit-details-marker,.pronto summary::-webkit-details-marker{display:none}
+.nov summary::before,.pronto summary::before{content:'▸';display:inline-block;margin-right:.45rem;transition:transform .2s}
+.nov details[open]>summary::before,.pronto[open]>summary::before{transform:rotate(90deg)}
+.nov summary:hover,.pronto summary:hover{text-decoration:underline}
+.nov h3,.pronto h3{margin:1.1rem 0 .35rem;font-size:1rem}
+.nov ul,.nov ol,.pronto p{margin:.2rem 0 .4rem;padding-left:1.3rem;line-height:1.55}
+.pronto p{padding-left:0}
 .nov code{font-family:var(--mono);color:var(--gold)}
-.nov .pronto{opacity:.85;border-top:1px dashed rgba(255,176,32,.35);margin-top:1rem;padding-top:.6rem}
+.pronto{background:var(--card);border:1px dashed var(--line2);border-radius:10px;padding:.75rem 1.2rem}
+.pronto summary{color:var(--muted)} .pronto summary b{color:var(--fg);letter-spacing:.12em;text-transform:uppercase}
 .grid{display:grid;gap:.8rem}
 .box{background:var(--card);border:1px solid var(--line);border-radius:10px}
 
@@ -729,8 +739,12 @@ function render() {
   const top10 = [...P].sort((a,b) => b.matches - a.matches).slice(0, 10), maxM = top10[0]?.matches || 1;
 
   app.innerHTML = `
-  <section class="sec" id="novedades"><h2>Novedades <small>actualización del servidor · 10 al 12 de diciembre de 2026</small></h2>
-    <details class="nov" open><summary>Qué trae la nueva versión del Bot Training</summary>
+  <section class="sec" id="novedades">
+    <div class="nov">
+    <span class="nov-eyebrow">Novedades · 12 dic 2026</span>
+    <p class="nov-title">¡Nueva versión del Bot Training!</p>
+    <p class="nov-lead">12 niveles para entrenar · desafía al Gran Maestro</p>
+    <details><summary>Ver todo lo nuevo: cómo se usa !reto, insignias, bots, mapas y comandos</summary>
     <h3>Escalera de 12 escalones</h3>
     <ul>
       <li>Antes eran 5 niveles; ahora son 12: <b>Novato I-II, Aprendiz I-II, Soldado I-II, Veterano I-II, Maestro I-II y Gran Maestro I-II</b>.</li>
@@ -762,7 +776,11 @@ function render() {
       <li>Voces del bot renovadas.</li>
       <li>Comandos: <code>!rango</code> (tu escalón y tu ELO contra el bot), <code>!rango top</code>, <code>!rango conectados</code>, <code>!insignias [n]</code>, <code>!bot lista</code> (contra qué escalón juegas) y <code>!ayuda reto</code> (toda la ayuda en el juego).</li>
     </ul>
-    <div class="pronto"><b>Próximamente:</b> el bot pasará a llamarse <b>D-AI-bot9</b>. Los de relleno serán <b>D-AI-bot9 Alfa</b> y <b>D-AI-bot9 Omega</b>, y el bot del reto llevará su escalón, por ejemplo <b>D-AI-bot9 Veterano I</b>. También habrá bienvenida al entrar y presentación del rival antes de cada reto.</div>
+    </details>
+    </div>
+    <details class="pronto"><summary><b>Próximamente</b> · el bot cambia de nombre (ver más)</summary>
+      <p>El bot pasará a llamarse <b>D-AI-bot9</b>. Los de relleno serán <b>D-AI-bot9 Alfa</b> y <b>D-AI-bot9 Omega</b>, y el bot del reto llevará su escalón, por ejemplo <b>D-AI-bot9 Veterano I</b>.</p>
+      <p>También habrá bienvenida al entrar y presentación del rival antes de cada reto.</p>
     </details></section>
 
   ${R.length ? `<section class="sec"><h2>Récords <small>de las últimas ${R.length} partidas con detalle</small></h2>
