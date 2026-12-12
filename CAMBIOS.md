@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-12
+
+**Bot Training: Novedades y Ablandador corregido**
+- Nueva sección **Novedades** con lo que trae la actualización del servidor (escalera de 12, cómo se usa `!reto`, insignias, bots de relleno).
+- **Ablandador** (escalón 4) pasa de "400 de daño por cada kill" a **"292 de daño por round"** (aviso de kike: por kill solo se lograba perdiendo rounds). El texto de la tabla Insignias sale de `bot_web.py` (repo delta9-desarrollo) y llega en `stats.json`; la línea en Novedades lo explica.
+
 ## 2026-12-10
 
 **Perfil: las últimas 52 partidas del jugador**
