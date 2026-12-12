@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T10:25:29Z",
+ "updated": "2026-12-12T15:03:32Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6763,7 +6763,7 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-12T06:05:46Z",
+   "lastPlayed": "2026-12-12T15:03:30Z",
    "favMode": "ca",
    "style": {
     "matches": 28,
@@ -11361,6 +11361,23 @@
      "elo": 1500,
      "qcGames": 0
     },
+    "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -11379,23 +11396,6 @@
      "qcGames": 0
     },
     "ffa": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "ft": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -24529,7 +24529,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 200,
+  "matches": 201,
   "players": [
    {
     "id": 71,
@@ -24557,13 +24557,13 @@
    {
     "id": 40,
     "name": "MikeDaniels",
-    "matches": 42,
-    "wins": 18,
+    "matches": 43,
+    "wins": 19,
     "losses": 21,
-    "kills": 321,
-    "deaths": 408,
+    "kills": 331,
+    "deaths": 417,
     "dmgPerRound": 244,
-    "acc": 35.8,
+    "acc": 35.7,
     "nivelMax": 9,
     "rank": 9,
     "rankName": "Maestro I",
@@ -25060,6 +25060,29 @@
   ],
   "recent": [
    {
+    "date": "2026-12-12T15:03:30Z",
+    "map": "thunderstruck",
+    "scoreRed": 9,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 516,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 40,
+      "name": "MikeDaniels",
+      "kills": 10,
+      "deaths": 9,
+      "dmg": 4728,
+      "dmgTaken": 5096,
+      "acc": 34.0,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-12T06:05:46Z",
     "map": "thunderstruck",
     "scoreRed": 10,
@@ -25265,32 +25288,76 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-11T04:05:23Z",
-    "map": "thunderstruck",
-    "scoreRed": 8,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 494,
-    "level": 7,
-    "quit": null,
-    "players": [
-     {
-      "id": 67,
-      "name": "tutaNtramoN",
-      "kills": 10,
-      "deaths": 8,
-      "dmg": 4980,
-      "dmgTaken": 4218,
-      "acc": 33.5,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 201,
+    "date": "2026-12-12T15:03:30Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 9,
+    "scoreHum": 10,
+    "scoreRed": 9,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 516,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 40,
+      "name": "MikeDaniels",
+      "kills": 10,
+      "deaths": 9,
+      "dmg": 4728,
+      "dmgTaken": 5096,
+      "acc": 34.0,
+      "pts": 56,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 1
+      },
+      "w": {
+       "gl": [
+        1.6,
+        0,
+        4
+       ],
+       "lg": [
+        36.6,
+        7,
+        2496
+       ],
+       "rg": [
+        43.5,
+        1,
+        800
+       ],
+       "rl": [
+        41.1,
+        1,
+        1408
+       ],
+       "sg": [
+        6.7,
+        1,
+        20
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 200,
     "date": "2026-12-12T06:05:46Z",
