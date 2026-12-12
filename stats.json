@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T15:03:32Z",
+ "updated": "2026-12-12T15:13:48Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6593,11 +6593,11 @@
      "games": 1152
     },
     "bot": {
-     "elo": 905.1414245797761,
-     "rango": 9,
-     "partidas": 8,
-     "ganadas": 6,
-     "nivelMax": 9
+     "elo": 918.1189133673852,
+     "rango": 10,
+     "partidas": 9,
+     "ganadas": 7,
+     "nivelMax": 10
     }
    },
    "modes": {
@@ -6763,7 +6763,7 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-12T15:03:30Z",
+   "lastPlayed": "2026-12-12T15:13:46Z",
    "favMode": "ca",
    "style": {
     "matches": 28,
@@ -24473,11 +24473,11 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1519,
    "bot": {
-    "elo": 905.1414245797761,
-    "rango": 9,
-    "partidas": 8,
-    "ganadas": 6,
-    "nivelMax": 9
+    "elo": 918.1189133673852,
+    "rango": 10,
+    "partidas": 9,
+    "ganadas": 7,
+    "nivelMax": 10
    }
   },
   {
@@ -24529,8 +24529,33 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 201,
+  "matches": 202,
   "players": [
+   {
+    "id": 40,
+    "name": "MikeDaniels",
+    "matches": 44,
+    "wins": 20,
+    "losses": 21,
+    "kills": 341,
+    "deaths": 425,
+    "dmgPerRound": 244,
+    "acc": 35.9,
+    "nivelMax": 10,
+    "rank": 10,
+    "rankName": "Maestro II",
+    "elo": 918,
+    "legend": false,
+    "badges": [
+     "artillero",
+     "electricista"
+    ],
+    "badgeData": {
+     "artillero": "69% de tu DMG con cohete, 51% de punteria",
+     "electricista": "83% de tu DMG con LG, 41% de punteria"
+    },
+    "badgeLast": "electricista"
+   },
    {
     "id": 71,
     "name": "yisus",
@@ -24553,31 +24578,6 @@
      "artillero": "73% de tu DMG con cohete, 50% de punteria"
     },
     "badgeLast": "artillero"
-   },
-   {
-    "id": 40,
-    "name": "MikeDaniels",
-    "matches": 43,
-    "wins": 19,
-    "losses": 21,
-    "kills": 331,
-    "deaths": 417,
-    "dmgPerRound": 244,
-    "acc": 35.7,
-    "nivelMax": 9,
-    "rank": 9,
-    "rankName": "Maestro I",
-    "elo": 905,
-    "legend": false,
-    "badges": [
-     "artillero",
-     "electricista"
-    ],
-    "badgeData": {
-     "artillero": "69% de tu DMG con cohete, 51% de punteria",
-     "electricista": "83% de tu DMG con LG, 41% de punteria"
-    },
-    "badgeLast": "electricista"
    },
    {
     "id": 48,
@@ -25060,13 +25060,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-12T15:13:46Z",
+    "map": "thunderstruck",
+    "scoreRed": 8,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 560,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 40,
+      "name": "MikeDaniels",
+      "kills": 10,
+      "deaths": 8,
+      "dmg": 4548,
+      "dmgTaken": 4535,
+      "acc": 39.7,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-12T15:03:30Z",
     "map": "thunderstruck",
     "scoreRed": 9,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 516,
-    "level": 9,
+    "level": 10,
     "quit": null,
     "players": [
      {
@@ -25265,32 +25288,74 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-11T04:17:15Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 8,
-    "bots": 1,
-    "duration": 601,
-    "level": 8,
-    "quit": null,
-    "players": [
-     {
-      "id": 67,
-      "name": "tutaNtramoN",
-      "kills": 8,
-      "deaths": 10,
-      "dmg": 4955,
-      "dmgTaken": 4676,
-      "acc": 26.3,
-      "quit": null,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 202,
+    "date": "2026-12-12T15:13:46Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 8,
+    "scoreHum": 10,
+    "scoreRed": 8,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 560,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 40,
+      "name": "MikeDaniels",
+      "kills": 10,
+      "deaths": 8,
+      "dmg": 4548,
+      "dmgTaken": 4535,
+      "acc": 39.7,
+      "pts": 54,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 2,
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 1,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        5.7,
+        0,
+        71
+       ],
+       "lg": [
+        43.8,
+        7,
+        2310
+       ],
+       "rg": [
+        40.0,
+        1,
+        800
+       ],
+       "rl": [
+        24.1,
+        2,
+        1367
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 201,
     "date": "2026-12-12T15:03:30Z",
@@ -25298,8 +25363,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 9,
-    "levelSrc": "servidor",
+    "level": 10,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
