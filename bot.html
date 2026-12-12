@@ -92,6 +92,12 @@ main{padding-block:1.8rem 3rem}
 h2{font:700 1.05rem var(--display);letter-spacing:.12em;text-transform:uppercase;margin:0 0 .9rem;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
 h2 small{font:500 .72rem var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
 .sec{margin-bottom:2.2rem}
+.nov{background:rgba(255,176,32,.06);border:1px solid rgba(255,176,32,.28);border-radius:10px;padding:1rem 1.2rem}
+.nov summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.nov h3{margin:1.1rem 0 .35rem;font-size:1rem}
+.nov ul,.nov ol{margin:.2rem 0 .4rem;padding-left:1.3rem;line-height:1.55}
+.nov code{font-family:var(--mono);color:var(--gold)}
+.nov .pronto{opacity:.85;border-top:1px dashed rgba(255,176,32,.35);margin-top:1rem;padding-top:.6rem}
 .grid{display:grid;gap:.8rem}
 .box{background:var(--card);border:1px solid var(--line);border-radius:10px}
 
@@ -723,6 +729,42 @@ function render() {
   const top10 = [...P].sort((a,b) => b.matches - a.matches).slice(0, 10), maxM = top10[0]?.matches || 1;
 
   app.innerHTML = `
+  <section class="sec" id="novedades"><h2>Novedades <small>actualización del servidor · 10 al 12 de diciembre de 2026</small></h2>
+    <details class="nov" open><summary>Qué trae la nueva versión del Bot Training</summary>
+    <h3>Escalera de 12 escalones</h3>
+    <ul>
+      <li>Antes eran 5 niveles; ahora son 12: <b>Novato I-II, Aprendiz I-II, Soldado I-II, Veterano I-II, Maestro I-II y Gran Maestro I-II</b>.</li>
+      <li>En la cima hay un bot nuevo y más fuerte, el <b>Gran Maestro</b>.</li>
+      <li>Quienes ya le habían ganado al Maestro en la escala anterior quedaron en el escalón 9 (Maestro I).</li>
+    </ul>
+    <h3>Cómo se usa !reto</h3>
+    <ol>
+      <li>Entra al servidor de entrenamiento y escribe <code>!reto</code> en el <b>calentamiento</b>, antes de ponerte listo (F3). Si lo escribes con el match empezado, vale para el próximo.</li>
+      <li><b>Tu primer reto</b> es un match de prueba contra el escalón 5: con tu daño por round se calcula tu escalón de partida.</li>
+      <li><b>Después</b>, cada <code>!reto</code> es un match contra tu escalón siguiente. <b>Si ganas, subes.</b> Si además cumples la insignia de ese escalón, te la llevas, con festejo.</li>
+      <li>Cuenta solo el match de <b>una persona contra un bot</b> que llega al final. Si entra otra persona o se aborta, no cuenta.</li>
+      <li><code>!reto &lt;n&gt;</code>: vuelve a jugar un escalón que ya pasaste para sacar su insignia. <code>!reto ver</code>: tus insignias. <code>!reto parar</code>: cancela el reto armado. <code>!reto festejo</code>: muestra el festejo solo a ti, sin que cuente.</li>
+    </ol>
+    <h3>Insignias y tu tag</h3>
+    <ul>
+      <li>Cada escalón tiene su insignia (Artillero, Electricista, Francotirador, Ojo de halcón…). Están más abajo, en <a href="#insignias">Insignias</a>.</li>
+      <li>Con 8 de las otras 11 insignias ganas <b>Pro player</b> y el título de <b>LEYENDA</b>.</li>
+      <li>En el juego, tu tag <b>alterna cada 5 segundos</b> entre tu tag de QuakeClub y tu última insignia, o LEYENDA.</li>
+      <li>Al ganar una insignia hay cartel y aplauso; al perder contra el bot, abucheo.</li>
+    </ul>
+    <h3>Bots de relleno</h3>
+    <ul>
+      <li><b>Alfa</b> y <b>Omega</b> entran solos cuando juegan menos de 2 personas y salen cuando llega gente. Juegan en el escalón 9 (Maestro I).</li>
+    </ul>
+    <h3>Más</h3>
+    <ul>
+      <li>Mapas nuevos con bots: <b>drunkenmummy</b>, <b>smash</b> y <b>midlifecrisis</b>.</li>
+      <li>Voces del bot renovadas.</li>
+      <li>Comandos: <code>!rango</code> (tu escalón y tu ELO contra el bot), <code>!rango top</code>, <code>!rango conectados</code>, <code>!insignias [n]</code>, <code>!bot lista</code> (contra qué escalón juegas) y <code>!ayuda reto</code> (toda la ayuda en el juego).</li>
+    </ul>
+    <div class="pronto"><b>Próximamente:</b> el bot pasará a llamarse <b>D-AI-bot9</b>. Los de relleno serán <b>D-AI-bot9 Alfa</b> y <b>D-AI-bot9 Omega</b>, y el bot del reto llevará su escalón, por ejemplo <b>D-AI-bot9 Veterano I</b>. También habrá bienvenida al entrar y presentación del rival antes de cada reto.</div>
+    </details></section>
+
   ${R.length ? `<section class="sec"><h2>Récords <small>de las últimas ${R.length} partidas con detalle</small></h2>
     <div class="grid leaders recs">
       ${rapida ? rec('Victoria más rápida', esc(rapida.players[0].name), dur(rapida.duration), 'min', `${esc(rapida.map)} · ${rapida.scoreRed}–${rapida.scoreBlue} · ${fecha(rapida.date)}`) : ''}
