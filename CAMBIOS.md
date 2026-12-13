@@ -10,8 +10,8 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - **Próximamente** (D-AI-bot9) pasa a un recuadro aparte, más discreto (gris, borde punteado), también plegado ("▸ Próximamente · el bot cambia de nombre (ver más)").
 - Solo cambia `bot.html` (HTML y CSS). Probado a 375 px y en escritorio.
 
-**Bot Training: Ablandador corregido** (yisus)
-- **Ablandador** (escalón 4) pasa de "400 de daño por cada kill" a **"292 de daño por round"** (aviso de kike: por kill solo se lograba perdiendo rounds). El texto de la tabla Insignias sale de `bot_web.py` (repo delta9-desarrollo) y llega en `stats.json`; la línea en Novedades lo explica.
+**Bot Training: la insignia del escalón 4 ahora es Implacable** (yisus)
+- La insignia del escalón 4 de Bot Training pasa de "Ablandador, 400 de daño por cada kill" a **Implacable (IPL), "292 de daño por round"** (aviso de kike: por kill solo se lograba perdiendo rounds; Ablandador es un rol de equipo). **Ablandador** queda solo como arquetipo de equipo (estadísticas generales). Mismo id interno (`ablandador`): quien la tenía la conserva. El texto de la tabla Insignias sale de `bot_web.py` (repo delta9-desarrollo) en `stats.json`; la línea en Novedades lo explica.
 
 ## 2026-12-10
 
