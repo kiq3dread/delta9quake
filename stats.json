@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T00:20:27Z",
+ "updated": "2026-12-13T02:40:58Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -11361,6 +11361,23 @@
      "elo": 1500,
      "qcGames": 0
     },
+    "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -11379,23 +11396,6 @@
      "qcGames": 0
     },
     "ffa": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "ft": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -24529,7 +24529,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 203,
+  "matches": 204,
   "players": [
    {
     "id": 39,
