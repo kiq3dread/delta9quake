@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:17:14Z",
+ "updated": "2026-12-14T18:22:44Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -7882,7 +7882,7 @@
      "qcGames": 56
     }
    },
-   "lastPlayed": "2026-12-14T18:17:12Z",
+   "lastPlayed": "2026-12-14T18:22:42Z",
    "favMode": "ca",
    "style": {
     "matches": 1,
@@ -24891,7 +24891,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 213,
+  "matches": 214,
   "players": [
    {
     "id": 43,
@@ -24969,6 +24969,29 @@
     "badgeLast": "artillero"
    },
    {
+    "id": 45,
+    "name": "Lucifer",
+    "matches": 10,
+    "wins": 7,
+    "losses": 2,
+    "kills": 105,
+    "deaths": 65,
+    "dmgPerRound": 304,
+    "acc": 39.7,
+    "nivelMax": 9,
+    "rank": 9,
+    "rankName": "Maestro I",
+    "elo": 854,
+    "legend": false,
+    "badges": [
+     "impresionante"
+    ],
+    "badgeData": {
+     "impresionante": "11 Impressive"
+    },
+    "badgeLast": "impresionante"
+   },
+   {
     "id": 52,
     "name": "Parkarasyte",
     "matches": 10,
@@ -24986,29 +25009,6 @@
     "badges": [],
     "badgeData": {},
     "badgeLast": null
-   },
-   {
-    "id": 45,
-    "name": "Lucifer",
-    "matches": 9,
-    "wins": 6,
-    "losses": 2,
-    "kills": 95,
-    "deaths": 62,
-    "dmgPerRound": 306,
-    "acc": 38.6,
-    "nivelMax": 9,
-    "rank": 9,
-    "rankName": "Maestro I",
-    "elo": 854,
-    "legend": false,
-    "badges": [
-     "impresionante"
-    ],
-    "badgeData": {
-     "impresionante": "11 Impressive"
-    },
-    "badgeLast": "impresionante"
    },
    {
     "id": 62,
@@ -25445,6 +25445,29 @@
   ],
   "recent": [
    {
+    "date": "2026-12-14T18:22:42Z",
+    "map": "thunderstruck",
+    "scoreRed": 3,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 289,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 45,
+      "name": "Lucifer",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 3739,
+      "dmgTaken": 2544,
+      "acc": 48.5,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-14T18:17:12Z",
     "map": "thunderstruck",
     "scoreRed": -999,
@@ -25652,32 +25675,67 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-13T02:40:55Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 2,
-    "bots": 1,
-    "duration": 301,
-    "level": 9,
-    "quit": null,
-    "players": [
-     {
-      "id": 27,
-      "name": "IntruderTp",
-      "kills": 2,
-      "deaths": 10,
-      "dmg": 2376,
-      "dmgTaken": 3422,
-      "acc": 33.0,
-      "quit": null,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 214,
+    "date": "2026-12-14T18:22:42Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 3,
+    "scoreHum": 10,
+    "scoreRed": 3,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 289,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 45,
+      "name": "Lucifer",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 3739,
+      "dmgTaken": 2544,
+      "acc": 48.5,
+      "pts": 45,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 6
+      },
+      "w": {
+       "lg": [
+        48.3,
+        3,
+        1482
+       ],
+       "rg": [
+        55.0,
+        6,
+        1760
+       ],
+       "rl": [
+        41.7,
+        1,
+        497
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 213,
     "date": "2026-12-14T18:17:12Z",
