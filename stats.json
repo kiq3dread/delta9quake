@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T05:24:36Z",
+ "updated": "2026-12-14T06:24:38Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -2033,7 +2033,9 @@
     }
    },
    "lastPlayed": "2026-12-06T01:45:47Z",
-   "favMode": "ca"
+   "favMode": "ca",
+   "sh": "ae229d4d75173dc0bf36",
+   "avatar": "https://avatars.fastly.steamstatic.com/ff459d30a920fecbd41b1a8da07a676271b92815_full.jpg"
   },
   {
    "matches": 1,
@@ -4332,7 +4334,7 @@
      "elo": 1500,
      "qcGames": 14
     },
-    "ctf": {
+    "duel": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -4349,7 +4351,24 @@
      "elo": 1500,
      "qcGames": 0
     },
-    "duel": {
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "ctf": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -4384,23 +4403,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -8801,23 +8803,6 @@
      "elo": 1500,
      "qcGames": 5
     },
-    "duel": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 3
-    },
     "tdm": {
      "matches": 0,
      "wins": 0,
@@ -8833,6 +8818,23 @@
      "medals": {},
      "weapons": {},
      "elo": 1707,
+     "qcGames": 3
+    },
+    "duel": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
      "qcGames": 3
     }
    },
@@ -12619,6 +12621,23 @@
      "elo": 1500,
      "qcGames": 0
     },
+    "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -12637,23 +12656,6 @@
      "qcGames": 0
     },
     "ffa": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "ft": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
