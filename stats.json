@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T22:44:03Z",
+ "updated": "2026-12-14T22:50:41Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -13030,11 +13030,11 @@
      "games": 818
     },
     "bot": {
-     "elo": 838.7614868401726,
-     "rango": 9,
-     "partidas": 4,
-     "ganadas": 1,
-     "nivelMax": 9
+     "elo": 852.8611250443134,
+     "rango": 10,
+     "partidas": 5,
+     "ganadas": 2,
+     "nivelMax": 10
     }
    },
    "modes": {
@@ -13219,7 +13219,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-14T22:44:00Z",
+   "lastPlayed": "2026-12-14T22:50:39Z",
    "favMode": "ca",
    "style": {
     "matches": 21,
@@ -24776,11 +24776,11 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1482,
    "bot": {
-    "elo": 838.7614868401726,
-    "rango": 9,
-    "partidas": 4,
-    "ganadas": 1,
-    "nivelMax": 9
+    "elo": 852.8611250443134,
+    "rango": 10,
+    "partidas": 5,
+    "ganadas": 2,
+    "nivelMax": 10
    }
   },
   {
@@ -24847,7 +24847,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 218,
+  "matches": 219,
   "players": [
    {
     "id": 43,
@@ -24902,6 +24902,29 @@
     "badgeLast": "talisman"
    },
    {
+    "id": 75,
+    "name": "yisus",
+    "matches": 62,
+    "wins": 25,
+    "losses": 34,
+    "kills": 459,
+    "deaths": 578,
+    "dmgPerRound": 262,
+    "acc": 40.2,
+    "nivelMax": 10,
+    "rank": 10,
+    "rankName": "Maestro II",
+    "elo": 853,
+    "legend": false,
+    "badges": [
+     "artillero"
+    ],
+    "badgeData": {
+     "artillero": "73% de tu DMG con cohete, 50% de punteria"
+    },
+    "badgeLast": "artillero"
+   },
+   {
     "id": 34,
     "name": "kikedread",
     "matches": 68,
@@ -24927,29 +24950,6 @@
      "ojo": "53% de punteria"
     },
     "badgeLast": "ojo"
-   },
-   {
-    "id": 75,
-    "name": "yisus",
-    "matches": 61,
-    "wins": 24,
-    "losses": 34,
-    "kills": 449,
-    "deaths": 575,
-    "dmgPerRound": 261,
-    "acc": 40.1,
-    "nivelMax": 9,
-    "rank": 9,
-    "rankName": "Maestro I",
-    "elo": 839,
-    "legend": false,
-    "badges": [
-     "artillero"
-    ],
-    "badgeData": {
-     "artillero": "73% de tu DMG con cohete, 50% de punteria"
-    },
-    "badgeLast": "artillero"
    },
    {
     "id": 52,
@@ -25405,13 +25405,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-14T22:50:39Z",
+    "map": "thunderstruck",
+    "scoreRed": 3,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 254,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 75,
+      "name": "yisus",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 4107,
+      "dmgTaken": 2896,
+      "acc": 52.8,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-14T22:44:00Z",
     "map": "thunderstruck",
     "scoreRed": 9,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 510,
-    "level": 9,
+    "level": 10,
     "quit": null,
     "players": [
      {
@@ -25612,32 +25635,74 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-14T04:55:45Z",
-    "map": "deadandgone",
-    "scoreRed": 4,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 385,
-    "level": 8,
-    "quit": null,
-    "players": [
-     {
-      "id": 34,
-      "name": "kikedread",
-      "kills": 10,
-      "deaths": 4,
-      "dmg": 4077,
-      "dmgTaken": 3330,
-      "acc": 51.4,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 219,
+    "date": "2026-12-14T22:50:39Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 3,
+    "scoreHum": 10,
+    "scoreRed": 3,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 254,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 75,
+      "name": "yisus",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 4107,
+      "dmgTaken": 2896,
+      "acc": 52.8,
+      "pts": 47,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 8,
+       "COMBOKILL": 2,
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 2
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        40.5,
+        0,
+        486
+       ],
+       "rg": [
+        100.0,
+        4,
+        480
+       ],
+       "rl": [
+        81.0,
+        6,
+        3141
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 218,
     "date": "2026-12-14T22:44:00Z",
@@ -25645,8 +25710,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 9,
-    "levelSrc": "servidor",
+    "level": 10,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
