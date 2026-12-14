@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T04:55:47Z",
+ "updated": "2026-12-14T05:03:48Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -3215,7 +3215,7 @@
     }
    },
    "sh": "52fc111b32d2c2dc3e9d",
-   "avatar": "https://avatars.fastly.steamstatic.com/dfb13fc0744c73a5a3cff03e33ef691d0ecc106c_full.jpg"
+   "avatar": "https://avatars.fastly.steamstatic.com/32575139ae2f4fa33cb13a71698505cb376cbab2_full.jpg"
   },
   {
    "matches": 4,
@@ -4704,7 +4704,7 @@
     }
    },
    "sh": "8d294172a1ad6aa90978",
-   "avatar": "https://avatars.fastly.steamstatic.com/1f4227568c7e3f6b41c36268c19ecf719a5146d6_full.jpg"
+   "avatar": "https://avatars.fastly.steamstatic.com/77dfb0fffbfe784f14c76c283d5b55d9621407c7_full.jpg"
   },
   {
    "matches": 6,
@@ -5591,11 +5591,11 @@
      "games": 332
     },
     "bot": {
-     "elo": 890.6410323570313,
-     "rango": 7,
-     "partidas": 6,
-     "ganadas": 6,
-     "nivelMax": 7
+     "elo": 907.6270285209923,
+     "rango": 8,
+     "partidas": 7,
+     "ganadas": 7,
+     "nivelMax": 8
     }
    },
    "modes": {
@@ -5824,7 +5824,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-14T04:55:45Z",
+   "lastPlayed": "2026-12-14T05:03:46Z",
    "favMode": "ca",
    "style": {
     "matches": 25,
@@ -25403,11 +25403,11 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1574,
    "bot": {
-    "elo": 890.6410323570313,
-    "rango": 7,
-    "partidas": 6,
-    "ganadas": 6,
-    "nivelMax": 7
+    "elo": 907.6270285209923,
+    "rango": 8,
+    "partidas": 7,
+    "ganadas": 7,
+    "nivelMax": 8
    }
   },
   {
@@ -25489,7 +25489,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 209,
+  "matches": 210,
   "players": [
    {
     "id": 44,
@@ -25624,6 +25624,31 @@
     "badgeLast": "impresionante"
    },
    {
+    "id": 34,
+    "name": "kikedread",
+    "matches": 68,
+    "wins": 32,
+    "losses": 34,
+    "kills": 595,
+    "deaths": 688,
+    "dmgPerRound": 245,
+    "acc": 36.3,
+    "nivelMax": 8,
+    "rank": 8,
+    "rankName": "Veterano II",
+    "elo": 908,
+    "legend": false,
+    "badges": [
+     "artillero",
+     "ablandador"
+    ],
+    "badgeData": {
+     "artillero": "52% de tu DMG con cohete, 58% de punteria",
+     "ablandador": "313 DMG por round"
+    },
+    "badgeLast": "ablandador"
+   },
+   {
     "id": 72,
     "name": "tutaNtramoN",
     "matches": 9,
@@ -25651,31 +25676,6 @@
      "todoterreno": "LG 26%, rail 40%, cohete 29%"
     },
     "badgeLast": "todoterreno"
-   },
-   {
-    "id": 34,
-    "name": "kikedread",
-    "matches": 67,
-    "wins": 31,
-    "losses": 34,
-    "kills": 585,
-    "deaths": 683,
-    "dmgPerRound": 245,
-    "acc": 35.9,
-    "nivelMax": 7,
-    "rank": 7,
-    "rankName": "Veterano I",
-    "elo": 891,
-    "legend": false,
-    "badges": [
-     "artillero",
-     "ablandador"
-    ],
-    "badgeData": {
-     "artillero": "52% de tu DMG con cohete, 58% de punteria",
-     "ablandador": "313 DMG por round"
-    },
-    "badgeLast": "ablandador"
    },
    {
     "id": 54,
@@ -26041,13 +26041,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-14T05:03:46Z",
+    "map": "deadandgone",
+    "scoreRed": 5,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 444,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 34,
+      "name": "kikedread",
+      "kills": 10,
+      "deaths": 5,
+      "dmg": 4313,
+      "dmgTaken": 3437,
+      "acc": 53.5,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-14T04:55:45Z",
     "map": "deadandgone",
     "scoreRed": 4,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 385,
-    "level": 9,
+    "level": 8,
     "quit": null,
     "players": [
      {
@@ -26248,32 +26271,72 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-12T06:05:46Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 2,
-    "bots": 1,
-    "duration": 270,
-    "level": 10,
-    "quit": null,
-    "players": [
-     {
-      "id": 44,
-      "name": "MikeDaniels",
-      "kills": 2,
-      "deaths": 10,
-      "dmg": 2956,
-      "dmgTaken": 3504,
-      "acc": 37.3,
-      "quit": null,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 210,
+    "date": "2026-12-14T05:03:46Z",
+    "map": "deadandgone",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 5,
+    "scoreHum": 10,
+    "scoreRed": 10,
+    "scoreBlue": 5,
+    "botsRed": 0,
+    "botsBlue": 1,
+    "duration": 444,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 34,
+      "name": "kikedread",
+      "kills": 10,
+      "deaths": 5,
+      "dmg": 4313,
+      "dmgTaken": 3437,
+      "acc": 53.5,
+      "pts": 50,
+      "quit": null,
+      "team": 1,
+      "won": true,
+      "medals": {
+       "IMPRESSIVE": 2,
+       "MIDAIR": 1
+      },
+      "w": {
+       "gl": [
+        7.9,
+        1,
+        300
+       ],
+       "lg": [
+        58.5,
+        2,
+        1908
+       ],
+       "rg": [
+        45.8,
+        6,
+        880
+       ],
+       "rl": [
+        43.9,
+        1,
+        1201
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 209,
     "date": "2026-12-14T04:55:45Z",
@@ -26281,8 +26344,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 9,
-    "levelSrc": "servidor",
+    "level": 8,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
