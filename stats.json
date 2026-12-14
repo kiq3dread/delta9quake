@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T02:02:37Z",
+ "updated": "2026-12-14T02:23:50Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -1380,7 +1380,7 @@
    "avatar": "https://avatars.fastly.steamstatic.com/a260b84288b9d5d939c0ec52ca45c997f2c65c0e_full.jpg"
   },
   {
-   "matches": 15,
+   "matches": 16,
    "wins": 1,
    "losses": 9,
    "last5": [
@@ -1390,20 +1390,20 @@
     "L",
     "L"
    ],
-   "dmgPerRound": 285,
-   "kills": 201,
-   "deaths": 335,
-   "rounds": 143,
-   "dmg": 40813,
-   "dmgTaken": 58808,
-   "acc": 30.0,
+   "dmgPerRound": 318,
+   "kills": 228,
+   "deaths": 383,
+   "rounds": 144,
+   "dmg": 45751,
+   "dmgTaken": 65408,
+   "acc": 29.4,
    "medals": {
-    "EXCELLENT": 36,
+    "EXCELLENT": 38,
     "FIRSTFRAG": 3,
-    "HEADSHOT": 17,
-    "IMPRESSIVE": 43,
+    "HEADSHOT": 18,
+    "IMPRESSIVE": 46,
     "RAMPAGE": 7,
-    "REVENGE": 35,
+    "REVENGE": 41,
     "HUMILIATION": 1,
     "ACCURACY": 9,
     "PERFORATED": 3,
@@ -1412,31 +1412,31 @@
    },
    "weapons": {
     "rg": {
-     "acc": 40.3,
-     "kills": 156
+     "acc": 40.8,
+     "kills": 159
     },
     "lg": {
      "acc": 28.5,
-     "kills": 28
+     "kills": 31
     },
     "mg": {
-     "acc": 25.9,
-     "kills": 3
+     "acc": 29.9,
+     "kills": 15
     },
     "pg": {
-     "acc": 9.3,
-     "kills": 0
-    },
-    "rl": {
-     "acc": 37.4,
-     "kills": 10
-    },
-    "sg": {
-     "acc": 52.5,
+     "acc": 14.7,
      "kills": 1
     },
+    "rl": {
+     "acc": 37.3,
+     "kills": 13
+    },
+    "sg": {
+     "acc": 23.0,
+     "kills": 5
+    },
     "gl": {
-     "acc": 10.5,
+     "acc": 7.3,
      "kills": 0
     }
    },
@@ -1512,49 +1512,53 @@
      "qcGames": 29
     },
     "ffa": {
-     "matches": 5,
+     "matches": 6,
      "wins": 0,
      "losses": 0,
      "last5": [],
-     "dmgPerRound": 3072,
-     "kills": 163,
-     "deaths": 215,
-     "rounds": 5,
-     "dmg": 15361,
-     "dmgTaken": 19322,
-     "acc": 31.3,
+     "dmgPerRound": 3383,
+     "kills": 190,
+     "deaths": 263,
+     "rounds": 6,
+     "dmg": 20299,
+     "dmgTaken": 25922,
+     "acc": 29.2,
      "medals": {
-      "EXCELLENT": 33,
+      "EXCELLENT": 35,
       "FIRSTFRAG": 3,
-      "HEADSHOT": 13,
-      "IMPRESSIVE": 32,
+      "HEADSHOT": 14,
+      "IMPRESSIVE": 35,
       "RAMPAGE": 7,
-      "REVENGE": 29,
+      "REVENGE": 35,
       "HUMILIATION": 1
      },
      "weapons": {
       "rg": {
-       "acc": 42.8,
-       "kills": 150
+       "acc": 43.3,
+       "kills": 153
       },
       "lg": {
-       "acc": 29.9,
-       "kills": 6
+       "acc": 29.4,
+       "kills": 9
       },
       "mg": {
-       "acc": 26.5,
-       "kills": 3
+       "acc": 30.1,
+       "kills": 15
       },
       "pg": {
-       "acc": 9.3,
-       "kills": 0
+       "acc": 14.7,
+       "kills": 1
       },
       "rl": {
-       "acc": 32.4,
-       "kills": 3
+       "acc": 33.3,
+       "kills": 6
       },
       "sg": {
-       "acc": 100.0,
+       "acc": 23.7,
+       "kills": 4
+      },
+      "gl": {
+       "acc": 4.5,
        "kills": 0
       }
      },
@@ -1630,43 +1634,44 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-14T02:02:33Z",
+   "lastPlayed": "2026-12-14T02:23:47Z",
    "favMode": "ca",
    "style": {
-    "matches": 15,
-    "primary": "francotirador",
+    "matches": 16,
+    "primary": "todoterreno",
     "unlocked": [
-     "francotirador"
+     "francotirador",
+     "todoterreno"
     ],
     "close": false,
     "progress": {
      "francotirador": 1,
-     "electricista": 0.601,
-     "artillero": 0.684,
-     "todoterreno": 0.994,
-     "asesino": 0.429,
-     "demoledor": 0.702,
-     "muralla": 0.771,
-     "ablandador": 0.451,
-     "ojo": 0.79,
-     "impresionante": 0.637,
-     "talisman": 0.111,
-     "pro": 0.125
+     "electricista": 0.599,
+     "artillero": 0.638,
+     "todoterreno": 1,
+     "asesino": 0.425,
+     "demoledor": 0.7,
+     "muralla": 0.777,
+     "ablandador": 0.446,
+     "ojo": 0.774,
+     "impresionante": 0.639,
+     "talisman": 0.104,
+     "pro": 0.25
     },
     "metrics": {
-     "kd": 0.6,
-     "dpm": 336.834,
-     "rpm": 485.348,
-     "acc": 30.027,
-     "wr": 0.067,
+     "kd": 0.595,
+     "dpm": 336.116,
+     "rpm": 480.529,
+     "acc": 29.428,
+     "wr": 0.062,
      "lg": 0.21,
-     "rg": 0.422,
-     "rl": 0.342,
-     "lga": 28.492,
-     "rga": 40.338,
-     "rla": 37.419,
-     "imp": 2.867,
-     "tipos": 1
+     "rg": 0.391,
+     "rl": 0.319,
+     "lga": 28.508,
+     "rga": 40.768,
+     "rla": 37.269,
+     "imp": 2.875,
+     "tipos": 2
     }
    },
    "sh": "55843b73057280ae8e62",
@@ -2907,7 +2912,7 @@
    "avatar": "https://avatars.fastly.steamstatic.com/335716aa5859d678bcd66f41897735602b18bd87_full.jpg"
   },
   {
-   "matches": 22,
+   "matches": 23,
    "wins": 11,
    "losses": 9,
    "last5": [
@@ -2917,52 +2922,52 @@
     "W",
     "W"
    ],
-   "dmgPerRound": 271,
-   "kills": 218,
-   "deaths": 170,
-   "rounds": 277,
-   "dmg": 74935,
-   "dmgTaken": 64226,
-   "acc": 31.9,
+   "dmgPerRound": 286,
+   "kills": 237,
+   "deaths": 199,
+   "rounds": 278,
+   "dmg": 79462,
+   "dmgTaken": 67863,
+   "acc": 31.7,
    "medals": {
     "ACCURACY": 22,
-    "IMPRESSIVE": 39,
+    "IMPRESSIVE": 42,
     "PERFECT": 3,
     "COMBOKILL": 6,
     "FIRSTFRAG": 5,
     "MIDAIR": 5,
-    "REVENGE": 11,
+    "REVENGE": 15,
     "EXCELLENT": 12,
-    "HEADSHOT": 9,
+    "HEADSHOT": 10,
     "PERFORATED": 1
    },
    "weapons": {
     "gl": {
-     "acc": 10.8,
+     "acc": 9.6,
      "kills": 2
     },
     "lg": {
-     "acc": 31.5,
-     "kills": 44
+     "acc": 32.1,
+     "kills": 51
     },
     "rg": {
-     "acc": 37.8,
-     "kills": 80
+     "acc": 38.0,
+     "kills": 84
     },
     "rl": {
-     "acc": 38.6,
-     "kills": 81
+     "acc": 38.7,
+     "kills": 89
     },
     "sg": {
-     "acc": 13.3,
+     "acc": 16.8,
      "kills": 9
     },
     "pg": {
-     "acc": 0.0,
+     "acc": 7.9,
      "kills": 0
     },
     "mg": {
-     "acc": 33.3,
+     "acc": 16.5,
      "kills": 0
     }
    },
@@ -3044,27 +3049,51 @@
      "qcGames": 1825
     },
     "ffa": {
-     "matches": 1,
+     "matches": 2,
      "wins": 0,
      "losses": 0,
      "last5": [],
-     "dmgPerRound": 2800,
-     "kills": 35,
-     "deaths": 26,
-     "rounds": 1,
-     "dmg": 2800,
-     "dmgTaken": 2080,
-     "acc": 42.7,
+     "dmgPerRound": 3664,
+     "kills": 54,
+     "deaths": 55,
+     "rounds": 2,
+     "dmg": 7327,
+     "dmgTaken": 5717,
+     "acc": 31.2,
      "medals": {
       "EXCELLENT": 4,
-      "HEADSHOT": 4,
-      "IMPRESSIVE": 8,
-      "REVENGE": 2
+      "HEADSHOT": 5,
+      "IMPRESSIVE": 11,
+      "REVENGE": 6
      },
      "weapons": {
       "rg": {
-       "acc": 42.7,
-       "kills": 35
+       "acc": 42.5,
+       "kills": 39
+      },
+      "gl": {
+       "acc": 0.0,
+       "kills": 0
+      },
+      "lg": {
+       "acc": 39.3,
+       "kills": 7
+      },
+      "mg": {
+       "acc": 16.1,
+       "kills": 0
+      },
+      "pg": {
+       "acc": 8.9,
+       "kills": 0
+      },
+      "rl": {
+       "acc": 40.7,
+       "kills": 8
+      },
+      "sg": {
+       "acc": 24.3,
+       "kills": 0
       }
      }
     },
@@ -3146,44 +3175,43 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-14T02:02:33Z",
+   "lastPlayed": "2026-12-14T02:23:47Z",
    "favMode": "ca",
    "style": {
-    "matches": 17,
+    "matches": 18,
     "primary": "artillero",
     "unlocked": [
-     "artillero",
-     "demoledor"
+     "artillero"
     ],
     "close": false,
     "progress": {
-     "francotirador": 0.544,
-     "electricista": 0.387,
+     "francotirador": 0.552,
+     "electricista": 0.406,
      "artillero": 1,
-     "todoterreno": 0.639,
-     "asesino": 0.859,
-     "demoledor": 1,
-     "muralla": 0.971,
-     "ablandador": 0.745,
-     "ojo": 0.849,
-     "impresionante": 0.366,
-     "talisman": 0.784,
-     "pro": 0.25
+     "todoterreno": 0.655,
+     "asesino": 0.797,
+     "demoledor": 0.973,
+     "muralla": 0.927,
+     "ablandador": 0.725,
+     "ojo": 0.843,
+     "impresionante": 0.383,
+     "talisman": 0.741,
+     "pro": 0.125
     },
     "metrics": {
-     "kd": 1.203,
-     "dpm": 486.281,
-     "rpm": 427.147,
-     "acc": 32.277,
-     "wr": 0.471,
-     "lg": 0.135,
-     "rg": 0.191,
-     "rl": 0.658,
-     "lga": 30.643,
-     "rga": 38.786,
-     "rla": 40.474,
-     "imp": 1.647,
-     "tipos": 2
+     "kd": 1.115,
+     "dpm": 466.944,
+     "rpm": 407.769,
+     "acc": 32.041,
+     "wr": 0.444,
+     "lg": 0.142,
+     "rg": 0.193,
+     "rl": 0.641,
+     "lga": 31.336,
+     "rga": 39.024,
+     "rla": 40.486,
+     "imp": 1.722,
+     "tipos": 1
     }
    },
    "sh": "52fc111b32d2c2dc3e9d",
@@ -3715,6 +3743,206 @@
    "avatar": "https://avatars.fastly.steamstatic.com/a690ec6e9e32fdc2d527c5720769796e9985340b_full.jpg"
   },
   {
+   "matches": 1,
+   "wins": 0,
+   "losses": 0,
+   "last5": [],
+   "dmgPerRound": 436,
+   "kills": 1,
+   "deaths": 4,
+   "rounds": 1,
+   "dmg": 436,
+   "dmgTaken": 518,
+   "acc": 20.3,
+   "medals": {
+    "IMPRESSIVE": 1
+   },
+   "weapons": {
+    "mg": {
+     "acc": 14.0,
+     "kills": 0
+    },
+    "rg": {
+     "acc": 45.5,
+     "kills": 1
+    },
+    "rl": {
+     "acc": 20.0,
+     "kills": 0
+    }
+   },
+   "id": 24,
+   "name": "H4ssAnD",
+   "country": "cl",
+   "clan": null,
+   "elo": 1679,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1679,
+     "games": 38
+    },
+    "bot": null
+   },
+   "modes": {
+    "ffa": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": 436,
+     "kills": 1,
+     "deaths": 4,
+     "rounds": 1,
+     "dmg": 436,
+     "dmgTaken": 518,
+     "acc": 20.3,
+     "medals": {
+      "IMPRESSIVE": 1
+     },
+     "weapons": {
+      "mg": {
+       "acc": 14.0,
+       "kills": 0
+      },
+      "rg": {
+       "acc": 45.5,
+       "kills": 1
+      },
+      "rl": {
+       "acc": 20.0,
+       "kills": 0
+      }
+     },
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "ca": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1679,
+     "qcGames": 38
+    },
+    "duel": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "ctf": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    }
+   },
+   "lastPlayed": "2026-12-14T02:23:47Z",
+   "favMode": "ffa",
+   "style": {
+    "matches": 1,
+    "primary": null,
+    "unlocked": [],
+    "close": false,
+    "progress": {
+     "francotirador": 1,
+     "electricista": 0.0,
+     "artillero": 0.028,
+     "todoterreno": 0.0,
+     "asesino": 0.179,
+     "demoledor": 0.586,
+     "muralla": 0.76,
+     "ablandador": 0.969,
+     "ojo": 0.535,
+     "impresionante": 0.222,
+     "talisman": 0.0,
+     "pro": 0.1
+    },
+    "metrics": {
+     "kd": 0.25,
+     "dpm": 281.29,
+     "rpm": 334.194,
+     "acc": 20.339,
+     "wr": 0.0,
+     "lg": 0,
+     "rg": 0.917,
+     "rl": 0.014,
+     "lga": 0,
+     "rga": 45.455,
+     "rla": 20.0,
+     "imp": 1.0,
+     "tipos": 1
+    }
+   },
+   "sh": "136f98bbf7926122d05a"
+  },
+  {
    "matches": 16,
    "wins": 4,
    "losses": 12,
@@ -3770,7 +3998,7 @@
      "kills": 8
     }
    },
-   "id": 24,
+   "id": 25,
    "name": "^1Hito^7kiri",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
@@ -3924,7 +4152,7 @@
      "kills": 0
     }
    },
-   "id": 25,
+   "id": 26,
    "name": "HUNTER7777",
    "country": "br",
    "clan": null,
@@ -4067,7 +4295,7 @@
    "acc": null,
    "medals": {},
    "weapons": {},
-   "id": 26,
+   "id": 27,
    "name": "IntruderTp",
    "country": "ar",
    "clan": null,
@@ -4254,7 +4482,7 @@
      "kills": 0
     }
    },
-   "id": 27,
+   "id": 28,
    "name": "IworMustDie",
    "country": "ar",
    "clan": null,
@@ -4534,7 +4762,7 @@
      "kills": 2
     }
    },
-   "id": 28,
+   "id": 29,
    "name": "Jackdan",
    "country": "ar",
    "clan": "^1INF ^7†",
@@ -4689,7 +4917,7 @@
      "kills": 0
     }
    },
-   "id": 29,
+   "id": 30,
    "name": "JohnWilliams",
    "country": "cl",
    "clan": null,
@@ -4791,7 +5019,7 @@
      "kills": 4
     }
    },
-   "id": 30,
+   "id": 31,
    "name": "JL",
    "country": "cl",
    "clan": null,
@@ -4909,7 +5137,7 @@
      "kills": 2
     }
    },
-   "id": 31,
+   "id": 32,
    "name": "Kainen",
    "country": "cl",
    "clan": "^7「Ɍ^0ʂ^7」",
@@ -5153,7 +5381,7 @@
      "kills": 0
     }
    },
-   "id": 32,
+   "id": 33,
    "name": "KAKAROTTO",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
@@ -5289,7 +5517,7 @@
    "avatar": "https://avatars.fastly.steamstatic.com/ca469b170f2c278b67706e309a7ef87289652303_full.jpg"
   },
   {
-   "matches": 5,
+   "matches": 6,
    "wins": 3,
    "losses": 2,
    "last5": [
@@ -5299,40 +5527,53 @@
     "W",
     "W"
    ],
-   "dmgPerRound": 177,
-   "kills": 34,
-   "deaths": 18,
-   "rounds": 73,
-   "dmg": 12912,
-   "dmgTaken": 9504,
-   "acc": 42.3,
+   "dmgPerRound": 288,
+   "kills": 87,
+   "deaths": 53,
+   "rounds": 74,
+   "dmg": 21319,
+   "dmgTaken": 14884,
+   "acc": 38.6,
    "medals": {
     "ACCURACY": 9,
-    "EXCELLENT": 3,
-    "IMPRESSIVE": 8,
-    "COMBOKILL": 1,
+    "EXCELLENT": 9,
+    "IMPRESSIVE": 17,
+    "COMBOKILL": 3,
     "MIDAIR": 2,
-    "HUMILIATION": 1
+    "HUMILIATION": 1,
+    "REVENGE": 2
    },
    "weapons": {
     "lg": {
-     "acc": 41.7,
-     "kills": 15
+     "acc": 40.5,
+     "kills": 23
     },
     "rg": {
-     "acc": 52.2,
-     "kills": 14
+     "acc": 61.2,
+     "kills": 25
     },
     "rl": {
-     "acc": 62.4,
-     "kills": 3
+     "acc": 52.2,
+     "kills": 15
     },
     "sg": {
-     "acc": 11.2,
+     "acc": 36.8,
+     "kills": 14
+    },
+    "gl": {
+     "acc": 15.8,
+     "kills": 1
+    },
+    "mg": {
+     "acc": 30.5,
+     "kills": 4
+    },
+    "pg": {
+     "acc": 6.1,
      "kills": 1
     }
    },
-   "id": 33,
+   "id": 34,
    "name": "kim jong el 1",
    "country": "cl",
    "clan": "^7rT^1!",
@@ -5393,6 +5634,57 @@
      "elo": 2181,
      "qcGames": 1011
     },
+    "ffa": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": 8407,
+     "kills": 53,
+     "deaths": 35,
+     "rounds": 1,
+     "dmg": 8407,
+     "dmgTaken": 5380,
+     "acc": 34.2,
+     "medals": {
+      "COMBOKILL": 2,
+      "EXCELLENT": 6,
+      "IMPRESSIVE": 9,
+      "REVENGE": 2
+     },
+     "weapons": {
+      "gl": {
+       "acc": 15.8,
+       "kills": 1
+      },
+      "lg": {
+       "acc": 31.0,
+       "kills": 8
+      },
+      "mg": {
+       "acc": 30.5,
+       "kills": 4
+      },
+      "pg": {
+       "acc": 6.1,
+       "kills": 1
+      },
+      "rg": {
+       "acc": 82.8,
+       "kills": 11
+      },
+      "rl": {
+       "acc": 38.5,
+       "kills": 12
+      },
+      "sg": {
+       "acc": 39.8,
+       "kills": 13
+      }
+     },
+     "elo": 1500,
+     "qcGames": 7
+    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -5409,23 +5701,6 @@
      "weapons": {},
      "elo": 1459,
      "qcGames": 75
-    },
-    "ffa": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 7
     },
     "duel": {
      "matches": 0,
@@ -5462,41 +5737,41 @@
      "qcGames": 2
     }
    },
-   "lastPlayed": "2026-12-14T02:02:33Z",
+   "lastPlayed": "2026-12-14T02:23:47Z",
    "favMode": "ca",
    "style": {
-    "matches": 1,
+    "matches": 2,
     "primary": null,
     "unlocked": [],
     "close": false,
     "progress": {
-     "francotirador": 0.482,
-     "electricista": 0.305,
-     "artillero": 1,
-     "todoterreno": 0.534,
+     "francotirador": 0.604,
+     "electricista": 0.265,
+     "artillero": 0.808,
+     "todoterreno": 0.463,
      "asesino": 1,
      "demoledor": 1,
-     "muralla": 1,
-     "ablandador": 1,
-     "ojo": 0.968,
-     "impresionante": 0.222,
-     "talisman": 0.2,
-     "pro": 0.1
+     "muralla": 0.879,
+     "ablandador": 0.434,
+     "ojo": 0.91,
+     "impresionante": 1,
+     "talisman": 0.4,
+     "pro": 0.2
     },
     "metrics": {
-     "kd": 1.4,
-     "dpm": 588.817,
-     "rpm": 457.633,
-     "acc": 36.774,
+     "kd": 1.5,
+     "dpm": 569.587,
+     "rpm": 386.623,
+     "acc": 34.561,
      "wr": 1.0,
-     "lg": 0.107,
-     "rg": 0.169,
-     "rl": 0.712,
-     "lga": 41.259,
-     "rga": 46.667,
-     "rla": 54.167,
-     "imp": 1.0,
-     "tipos": 5
+     "lg": 0.093,
+     "rg": 0.212,
+     "rl": 0.404,
+     "lga": 35.097,
+     "rga": 70.455,
+     "rla": 44.886,
+     "imp": 5.0,
+     "tipos": 3
     }
    },
    "sh": "772b1edec17b2bb72e61",
@@ -5552,7 +5827,7 @@
      "kills": 0
     }
    },
-   "id": 34,
+   "id": 35,
    "name": "Krozev",
    "country": "ar",
    "clan": "^5gs^7",
@@ -5721,7 +5996,7 @@
      "kills": 4
     }
    },
-   "id": 35,
+   "id": 36,
    "name": "Krudo",
    "country": "cl",
    "clan": null,
@@ -5864,7 +6139,7 @@
      "kills": 0
     }
    },
-   "id": 36,
+   "id": 37,
    "name": "LASD9",
    "country": "ar",
    "clan": null,
@@ -6057,23 +6332,26 @@
    "avatar": "https://avatars.fastly.steamstatic.com/5b73d8cfbdbabdc3fdfd66ebe21cbbdf82104512_full.jpg"
   },
   {
-   "matches": 1,
+   "matches": 2,
    "wins": 0,
    "losses": 1,
    "last5": [
     "L"
    ],
-   "dmgPerRound": 204,
-   "kills": 4,
-   "deaths": 9,
-   "rounds": 14,
-   "dmg": 2854,
-   "dmgTaken": 2929,
-   "acc": 38.9,
+   "dmgPerRound": 642,
+   "kills": 47,
+   "deaths": 51,
+   "rounds": 15,
+   "dmg": 9635,
+   "dmgTaken": 9621,
+   "acc": 36.5,
    "medals": {
     "ACCURACY": 2,
-    "IMPRESSIVE": 1,
-    "REVENGE": 1
+    "IMPRESSIVE": 5,
+    "REVENGE": 3,
+    "COMBOKILL": 1,
+    "EXCELLENT": 4,
+    "HUMILIATION": 4
    },
    "weapons": {
     "gl": {
@@ -6081,19 +6359,31 @@
      "kills": 0
     },
     "lg": {
-     "acc": 38.7,
-     "kills": 0
+     "acc": 37.5,
+     "kills": 5
     },
     "rg": {
-     "acc": 35.7,
-     "kills": 1
+     "acc": 47.5,
+     "kills": 8
     },
     "rl": {
-     "acc": 43.8,
+     "acc": 39.1,
+     "kills": 15
+    },
+    "mg": {
+     "acc": 32.9,
+     "kills": 2
+    },
+    "pg": {
+     "acc": 26.7,
      "kills": 3
+    },
+    "sg": {
+     "acc": 37.9,
+     "kills": 6
     }
    },
-   "id": 37,
+   "id": 38,
    "name": "Lince in chains",
    "country": "cl",
    "clan": "^7rT^1!",
@@ -6147,6 +6437,54 @@
      "elo": 1743,
      "qcGames": 144
     },
+    "ffa": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": 6781,
+     "kills": 43,
+     "deaths": 42,
+     "rounds": 1,
+     "dmg": 6781,
+     "dmgTaken": 6692,
+     "acc": 35.6,
+     "medals": {
+      "COMBOKILL": 1,
+      "EXCELLENT": 4,
+      "HUMILIATION": 4,
+      "IMPRESSIVE": 4,
+      "REVENGE": 2
+     },
+     "weapons": {
+      "lg": {
+       "acc": 36.1,
+       "kills": 5
+      },
+      "mg": {
+       "acc": 32.9,
+       "kills": 2
+      },
+      "pg": {
+       "acc": 26.7,
+       "kills": 3
+      },
+      "rg": {
+       "acc": 53.8,
+       "kills": 7
+      },
+      "rl": {
+       "acc": 37.0,
+       "kills": 12
+      },
+      "sg": {
+       "acc": 37.9,
+       "kills": 6
+      }
+     },
+     "elo": 1500,
+     "qcGames": 4
+    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -6181,23 +6519,6 @@
      "elo": 1454,
      "qcGames": 13
     },
-    "ffa": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 4
-    },
     "tdm": {
      "matches": 0,
      "wins": 0,
@@ -6216,41 +6537,41 @@
      "qcGames": 2
     }
    },
-   "lastPlayed": "2026-12-14T02:02:33Z",
+   "lastPlayed": "2026-12-14T02:23:47Z",
    "favMode": "ca",
    "style": {
-    "matches": 1,
+    "matches": 2,
     "primary": null,
     "unlocked": [],
     "close": false,
     "progress": {
-     "francotirador": 0.4,
-     "electricista": 1,
-     "artillero": 0.917,
-     "todoterreno": 0.701,
-     "asesino": 0.317,
+     "francotirador": 0.481,
+     "electricista": 0.639,
+     "artillero": 0.808,
+     "todoterreno": 0.841,
+     "asesino": 0.658,
      "demoledor": 1,
      "muralla": 1,
-     "ablandador": 1,
-     "ojo": 1,
-     "impresionante": 0.222,
+     "ablandador": 0.456,
+     "ojo": 0.961,
+     "impresionante": 0.556,
      "talisman": 0.0,
-     "pro": 0.1
+     "pro": 0.2
     },
     "metrics": {
-     "kd": 0.444,
-     "dpm": 506.627,
-     "rpm": 519.941,
-     "acc": 38.889,
+     "kd": 0.922,
+     "dpm": 487.026,
+     "rpm": 486.318,
+     "acc": 36.513,
      "wr": 0.0,
-     "lg": 0.402,
-     "rg": 0.14,
-     "rl": 0.458,
-     "lga": 38.664,
-     "rga": 35.714,
-     "rla": 43.75,
-     "imp": 1.0,
-     "tipos": 5
+     "lg": 0.224,
+     "rg": 0.168,
+     "rl": 0.404,
+     "lga": 37.5,
+     "rga": 47.5,
+     "rla": 39.103,
+     "imp": 2.5,
+     "tipos": 2
     }
    },
    "sh": "847ee87ddfd370b8dbaf",
@@ -6312,7 +6633,7 @@
      "kills": 1
     }
    },
-   "id": 38,
+   "id": 39,
    "name": "Lucifer",
    "country": "cl",
    "clan": null,
@@ -6511,7 +6832,7 @@
      "kills": 1
     }
    },
-   "id": 39,
+   "id": 40,
    "name": "Palta tomateシ",
    "country": "cl",
    "clan": "^5SkF ^1乂",
@@ -6632,7 +6953,7 @@
      "kills": 9
     }
    },
-   "id": 40,
+   "id": 41,
    "name": "mario bros",
    "country": "ar",
    "clan": "^5O^7G",
@@ -6798,7 +7119,7 @@
      "kills": 0
     }
    },
-   "id": 41,
+   "id": 42,
    "name": "mcpu",
    "country": null,
    "clan": null,
@@ -6906,7 +7227,7 @@
      "kills": 64
     }
    },
-   "id": 42,
+   "id": 43,
    "name": "MikeDaniels",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
@@ -7196,7 +7517,7 @@
      "kills": 2
     }
    },
-   "id": 43,
+   "id": 44,
    "name": "kikedread",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
@@ -7540,7 +7861,7 @@
      "kills": 7
     }
    },
-   "id": 44,
+   "id": 45,
    "name": "monohaki",
    "country": "cl",
    "clan": null,
@@ -7652,7 +7973,7 @@
    "acc": null,
    "medals": {},
    "weapons": {},
-   "id": 45,
+   "id": 46,
    "name": "Mr33",
    "country": "cl",
    "clan": "^7rT^1!",
@@ -7815,7 +8136,7 @@
      "kills": 1
     }
    },
-   "id": 46,
+   "id": 47,
    "name": "Myto",
    "country": "ar",
    "clan": "^6vzx.",
@@ -7948,7 +8269,7 @@
      "kills": 4
     }
    },
-   "id": 47,
+   "id": 48,
    "name": "N1okz",
    "country": "us",
    "clan": null,
@@ -8044,7 +8365,7 @@
    "avatar": "https://avatars.fastly.steamstatic.com/52fcfebaa8df3fddae388bf374757b01eda28cbe_full.jpg"
   },
   {
-   "matches": 27,
+   "matches": 28,
    "wins": 11,
    "losses": 11,
    "last5": [
@@ -8054,57 +8375,57 @@
     "W",
     "L"
    ],
-   "dmgPerRound": 350,
-   "kills": 450,
-   "deaths": 370,
-   "rounds": 312,
-   "dmg": 109108,
-   "dmgTaken": 92977,
-   "acc": 37.6,
+   "dmgPerRound": 370,
+   "kills": 491,
+   "deaths": 426,
+   "rounds": 313,
+   "dmg": 115693,
+   "dmgTaken": 100610,
+   "acc": 36.9,
    "medals": {
     "ACCURACY": 20,
-    "IMPRESSIVE": 117,
+    "IMPRESSIVE": 118,
     "COMBOKILL": 11,
-    "EXCELLENT": 53,
-    "MIDAIR": 6,
+    "EXCELLENT": 57,
+    "MIDAIR": 7,
     "PERFORATED": 3,
-    "REVENGE": 30,
+    "REVENGE": 38,
     "HEADSHOT": 13,
     "RAMPAGE": 9,
-    "FIRSTFRAG": 6,
+    "FIRSTFRAG": 7,
     "HUMILIATION": 4
    },
    "weapons": {
     "lg": {
-     "acc": 36.0,
-     "kills": 72
+     "acc": 36.1,
+     "kills": 80
     },
     "rg": {
-     "acc": 43.8,
-     "kills": 301
+     "acc": 43.9,
+     "kills": 305
     },
     "rl": {
-     "acc": 53.2,
-     "kills": 55
+     "acc": 53.3,
+     "kills": 66
     },
     "gl": {
-     "acc": 25.0,
+     "acc": 16.1,
      "kills": 4
     },
     "mg": {
-     "acc": 11.3,
-     "kills": 0
+     "acc": 26.4,
+     "kills": 3
     },
     "pg": {
      "acc": 14.4,
      "kills": 7
     },
     "sg": {
-     "acc": 27.0,
-     "kills": 4
+     "acc": 33.6,
+     "kills": 10
     }
    },
-   "id": 48,
+   "id": 49,
    "name": "naked",
    "country": "cl",
    "clan": "^7rT^1!",
@@ -8170,54 +8491,55 @@
      "qcGames": 1077
     },
     "ffa": {
-     "matches": 5,
+     "matches": 6,
      "wins": 0,
      "losses": 0,
      "last5": [],
-     "dmgPerRound": 4440,
-     "kills": 237,
-     "deaths": 197,
-     "rounds": 5,
-     "dmg": 22198,
-     "dmgTaken": 18459,
-     "acc": 29.3,
+     "dmgPerRound": 4797,
+     "kills": 278,
+     "deaths": 253,
+     "rounds": 6,
+     "dmg": 28783,
+     "dmgTaken": 26092,
+     "acc": 31.1,
      "medals": {
-      "EXCELLENT": 47,
+      "EXCELLENT": 51,
       "HEADSHOT": 8,
-      "IMPRESSIVE": 41,
+      "IMPRESSIVE": 42,
       "RAMPAGE": 9,
-      "REVENGE": 20,
-      "FIRSTFRAG": 2,
-      "HUMILIATION": 3
+      "REVENGE": 28,
+      "FIRSTFRAG": 3,
+      "HUMILIATION": 3,
+      "MIDAIR": 1
      },
      "weapons": {
       "rg": {
-       "acc": 40.9,
-       "kills": 197
+       "acc": 41.4,
+       "kills": 201
       },
       "gl": {
-       "acc": 14.3,
+       "acc": 4.5,
        "kills": 0
       },
       "lg": {
-       "acc": 31.2,
-       "kills": 20
+       "acc": 33.7,
+       "kills": 28
       },
       "mg": {
-       "acc": 11.3,
-       "kills": 0
+       "acc": 26.4,
+       "kills": 3
       },
       "pg": {
        "acc": 14.4,
        "kills": 7
       },
       "rl": {
-       "acc": 46.7,
-       "kills": 6
+       "acc": 52.2,
+       "kills": 17
       },
       "sg": {
-       "acc": 27.0,
-       "kills": 4
+       "acc": 33.6,
+       "kills": 10
       }
      },
      "elo": 1500,
@@ -8275,45 +8597,45 @@
      "qcGames": 9
     }
    },
-   "lastPlayed": "2026-12-14T02:02:33Z",
+   "lastPlayed": "2026-12-14T02:23:47Z",
    "favMode": "ca",
    "style": {
-    "matches": 22,
-    "primary": "francotirador",
+    "matches": 23,
+    "primary": "todoterreno",
     "unlocked": [
      "francotirador",
+     "todoterreno",
      "demoledor",
-     "muralla",
-     "impresionante"
+     "muralla"
     ],
     "close": false,
     "progress": {
      "francotirador": 1,
-     "electricista": 0.568,
-     "artillero": 0.78,
-     "todoterreno": 0.995,
-     "asesino": 0.858,
+     "electricista": 0.574,
+     "artillero": 0.757,
+     "todoterreno": 1,
+     "asesino": 0.811,
      "demoledor": 1,
      "muralla": 1,
-     "ablandador": 0.514,
-     "ojo": 0.984,
-     "impresionante": 1,
-     "talisman": 0.909,
+     "ablandador": 0.5,
+     "ojo": 0.965,
+     "impresionante": 0.986,
+     "talisman": 0.87,
      "pro": 0.5
     },
     "metrics": {
-     "kd": 1.201,
-     "dpm": 543.971,
-     "rpm": 459.144,
-     "acc": 37.384,
-     "wr": 0.545,
-     "lg": 0.199,
-     "rg": 0.38,
-     "rl": 0.39,
-     "lga": 36.192,
-     "rga": 43.647,
-     "rla": 52.846,
-     "imp": 4.591,
+     "kd": 1.135,
+     "dpm": 535.836,
+     "rpm": 463.186,
+     "acc": 36.67,
+     "wr": 0.522,
+     "lg": 0.201,
+     "rg": 0.362,
+     "rl": 0.378,
+     "lga": 36.267,
+     "rga": 43.798,
+     "rla": 53.007,
+     "imp": 4.435,
      "tipos": 4
     }
    },
@@ -8374,7 +8696,7 @@
      "kills": 2
     }
    },
-   "id": 49,
+   "id": 50,
    "name": "nako",
    "country": "cl",
    "clan": "^7rT^1!",
@@ -8607,7 +8929,7 @@
      "kills": 1
     }
    },
-   "id": 50,
+   "id": 51,
    "name": "paltafari",
    "country": "cl",
    "clan": null,
@@ -8810,7 +9132,7 @@
      "kills": 0
     }
    },
-   "id": 51,
+   "id": 52,
    "name": "Parkarasyte",
    "country": "ar",
    "clan": "^1INF ^7†",
@@ -8924,7 +9246,7 @@
      "kills": 0
     }
    },
-   "id": 52,
+   "id": 53,
    "name": "plissken",
    "country": "ar",
    "clan": null,
@@ -9122,7 +9444,7 @@
      "kills": 1
     }
    },
-   "id": 53,
+   "id": 54,
    "name": "Polluelo",
    "country": "cl",
    "clan": null,
@@ -9259,7 +9581,7 @@
      "kills": 1
     }
    },
-   "id": 54,
+   "id": 55,
    "name": "r0n1n",
    "country": "ar",
    "clan": null,
@@ -9362,54 +9684,57 @@
    "avatar": "https://avatars.fastly.steamstatic.com/3ef454efca64767d11b0881840c862124f2deadc_full.jpg"
   },
   {
-   "matches": 1,
+   "matches": 2,
    "wins": 1,
    "losses": 0,
    "last5": [
     "W"
    ],
-   "dmgPerRound": 305,
-   "kills": 13,
-   "deaths": 5,
-   "rounds": 14,
-   "dmg": 4267,
-   "dmgTaken": 2904,
-   "acc": 31.2,
+   "dmgPerRound": 810,
+   "kills": 59,
+   "deaths": 38,
+   "rounds": 15,
+   "dmg": 12155,
+   "dmgTaken": 8675,
+   "acc": 31.9,
    "medals": {
-    "HUMILIATION": 1,
-    "IMPRESSIVE": 3
+    "HUMILIATION": 2,
+    "IMPRESSIVE": 6,
+    "COMBOKILL": 2,
+    "EXCELLENT": 4,
+    "REVENGE": 4
    },
    "weapons": {
     "gl": {
-     "acc": 0.0,
-     "kills": 0
+     "acc": 11.5,
+     "kills": 1
     },
     "lg": {
-     "acc": 32.0,
-     "kills": 5
+     "acc": 33.2,
+     "kills": 15
     },
     "mg": {
-     "acc": 29.8,
-     "kills": 1
+     "acc": 26.6,
+     "kills": 5
     },
     "pg": {
-     "acc": 0.0,
-     "kills": 0
+     "acc": 24.2,
+     "kills": 5
     },
     "rg": {
-     "acc": 66.7,
-     "kills": 4
+     "acc": 63.2,
+     "kills": 10
     },
     "rl": {
-     "acc": 38.0,
-     "kills": 1
+     "acc": 42.4,
+     "kills": 12
     },
     "sg": {
-     "acc": 18.3,
-     "kills": 1
+     "acc": 32.5,
+     "kills": 7
     }
    },
-   "id": 55,
+   "id": 56,
    "name": "r4NNNd0m",
    "country": "cl",
    "clan": "^7rT^1!",
@@ -9474,6 +9799,58 @@
      "elo": 1815,
      "qcGames": 484
     },
+    "ffa": {
+     "matches": 1,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": 7888,
+     "kills": 46,
+     "deaths": 33,
+     "rounds": 1,
+     "dmg": 7888,
+     "dmgTaken": 5771,
+     "acc": 32.3,
+     "medals": {
+      "COMBOKILL": 2,
+      "EXCELLENT": 4,
+      "HUMILIATION": 1,
+      "IMPRESSIVE": 3,
+      "REVENGE": 4
+     },
+     "weapons": {
+      "gl": {
+       "acc": 13.6,
+       "kills": 1
+      },
+      "lg": {
+       "acc": 35.0,
+       "kills": 10
+      },
+      "mg": {
+       "acc": 26.0,
+       "kills": 4
+      },
+      "pg": {
+       "acc": 25.5,
+       "kills": 5
+      },
+      "rg": {
+       "acc": 58.8,
+       "kills": 6
+      },
+      "rl": {
+       "acc": 44.6,
+       "kills": 11
+      },
+      "sg": {
+       "acc": 34.2,
+       "kills": 6
+      }
+     },
+     "elo": 1500,
+     "qcGames": 1
+    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -9524,58 +9901,41 @@
      "weapons": {},
      "elo": 1500,
      "qcGames": 7
-    },
-    "ffa": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-14T02:02:33Z",
+   "lastPlayed": "2026-12-14T02:23:47Z",
    "favMode": "ca",
    "style": {
-    "matches": 1,
+    "matches": 2,
     "primary": null,
     "unlocked": [],
     "close": false,
     "progress": {
-     "francotirador": 0.768,
-     "electricista": 0.94,
-     "artillero": 0.434,
-     "todoterreno": 0.963,
+     "francotirador": 0.497,
+     "electricista": 0.792,
+     "artillero": 0.526,
+     "todoterreno": 0.87,
      "asesino": 1,
      "demoledor": 1,
-     "muralla": 0.888,
-     "ablandador": 0.729,
-     "ojo": 0.82,
+     "muralla": 0.881,
+     "ablandador": 0.458,
+     "ojo": 0.84,
      "impresionante": 0.667,
-     "talisman": 0.2,
-     "pro": 0.1
+     "talisman": 0.4,
+     "pro": 0.2
     },
     "metrics": {
-     "kd": 2.6,
-     "dpm": 574.036,
-     "rpm": 390.673,
-     "acc": 31.176,
-     "wr": 1.0,
-     "lg": 0.436,
-     "rg": 0.269,
-     "rl": 0.217,
-     "lga": 31.966,
-     "rga": 66.667,
-     "rla": 38.0,
+     "kd": 1.553,
+     "dpm": 543.038,
+     "rpm": 387.565,
+     "acc": 31.924,
+     "wr": 0.5,
+     "lg": 0.277,
+     "rg": 0.174,
+     "rl": 0.263,
+     "lga": 33.187,
+     "rga": 63.158,
+     "rla": 42.384,
      "imp": 3.0,
      "tipos": 2
     }
@@ -9637,7 +9997,7 @@
      "kills": 0
     }
    },
-   "id": 56,
+   "id": 57,
    "name": "Re1Ko",
    "country": "ar",
    "clan": "^5gs^7",
@@ -9821,7 +10181,7 @@
      "kills": 6
     }
    },
-   "id": 57,
+   "id": 58,
    "name": "RickySkull",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
@@ -9972,7 +10332,7 @@
      "kills": 0
     }
    },
-   "id": 58,
+   "id": 59,
    "name": "^3Rodri.",
    "country": "cl",
    "clan": "^1w4r |",
@@ -10088,7 +10448,7 @@
      "kills": 0
     }
    },
-   "id": 59,
+   "id": 60,
    "name": "RoTaiKo",
    "country": "ar",
    "clan": "^1INF ^7†",
@@ -10301,7 +10661,7 @@
      "kills": 0
     }
    },
-   "id": 60,
+   "id": 61,
    "name": "ser",
    "country": "cl",
    "clan": null,
@@ -10601,7 +10961,7 @@
      "kills": 2
     }
    },
-   "id": 61,
+   "id": 62,
    "name": "sg4_",
    "country": "cl",
    "clan": "^6vzx.",
@@ -10786,7 +11146,7 @@
      "kills": 0
     }
    },
-   "id": 62,
+   "id": 63,
    "name": "Sheep1",
    "country": "cl",
    "clan": null,
@@ -10982,7 +11342,7 @@
      "kills": 2
     }
    },
-   "id": 63,
+   "id": 64,
    "name": "^5SkF^1乂^7 AVR4Q",
    "country": "cl",
    "clan": "^5SkF ^1乂",
@@ -11211,7 +11571,7 @@
      "kills": 6
     }
    },
-   "id": 64,
+   "id": 65,
    "name": "s1mato",
    "country": "cl",
    "clan": "^6vzx.",
@@ -11331,7 +11691,7 @@
      "kills": 0
     }
    },
-   "id": 65,
+   "id": 66,
    "name": "ArTiLLeRo!",
    "country": "cl",
    "clan": null,
@@ -11464,7 +11824,7 @@
      "kills": 2
     }
    },
-   "id": 66,
+   "id": 67,
    "name": "stk.",
    "country": "cl",
    "clan": "^6vzx.",
@@ -11617,7 +11977,7 @@
      "kills": 1
     }
    },
-   "id": 67,
+   "id": 68,
    "name": "swag-",
    "country": "ar",
    "clan": "^5O^7G",
@@ -11789,7 +12149,7 @@
      "kills": 0
     }
    },
-   "id": 68,
+   "id": 69,
    "name": "t-800",
    "country": "cl",
    "clan": "^2<^6x^2))<",
@@ -11951,7 +12311,7 @@
      "kills": 0
     }
    },
-   "id": 69,
+   "id": 70,
    "name": "TabLoN",
    "country": null,
    "clan": null,
@@ -12045,7 +12405,7 @@
      "kills": 0
     }
    },
-   "id": 70,
+   "id": 71,
    "name": "The_Sh33p",
    "country": "cl",
    "clan": null,
@@ -12205,7 +12565,7 @@
    "acc": null,
    "medals": {},
    "weapons": {},
-   "id": 71,
+   "id": 72,
    "name": "tutaNtramoN",
    "country": "ar",
    "clan": null,
@@ -12376,7 +12736,7 @@
      "kills": 0
     }
    },
-   "id": 72,
+   "id": 73,
    "name": "ᵘᶻⁱ",
    "country": "cl",
    "clan": "^7rT^1!",
@@ -12547,7 +12907,7 @@
      "kills": 3
     }
    },
-   "id": 73,
+   "id": 74,
    "name": "Y n s t",
    "country": "cl",
    "clan": "^7rT^1!",
@@ -12737,7 +13097,7 @@
      "kills": 0
     }
    },
-   "id": 74,
+   "id": 75,
    "name": "yisus",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
@@ -13016,7 +13376,7 @@
      "kills": 1
     }
    },
-   "id": 75,
+   "id": 76,
    "name": "z4kr--",
    "country": "cl",
    "clan": null,
@@ -13207,7 +13567,7 @@
      "kills": 0
     }
    },
-   "id": 76,
+   "id": 77,
    "name": "zthink",
    "country": "cl",
    "clan": "^5SkF ^1乂",
@@ -13324,7 +13684,7 @@
      "kills": 1
     }
    },
-   "id": 77,
+   "id": 78,
    "name": "|Zer0|",
    "country": "ar",
    "clan": "^7rT^1!",
@@ -13581,7 +13941,7 @@
      "kills": 2
     }
    },
-   "id": 78,
+   "id": 79,
    "name": "FiL0ﾒ",
    "country": "cl",
    "clan": "^1«^7M^1g^7L^1»",
@@ -13741,7 +14101,7 @@
      "kills": 2
     }
    },
-   "id": 79,
+   "id": 80,
    "name": "ابراهيم Ruda",
    "country": "cl",
    "clan": null,
@@ -13972,7 +14332,7 @@
      "kills": 1
     }
    },
-   "id": 80,
+   "id": 81,
    "name": "✠=Hakai=✠",
    "country": "cl",
    "clan": null,
@@ -14074,7 +14434,7 @@
      "kills": 0
     }
    },
-   "id": 81,
+   "id": 82,
    "name": "ultrail",
    "country": "cl",
    "clan": null,
@@ -14162,6 +14522,368 @@
   }
  ],
  "matches": [
+  {
+   "id": 1143,
+   "date": "2026-12-14T02:23:47Z",
+   "server": "Amistosos",
+   "mode": "ffa",
+   "map": "leviathan",
+   "duration": 897,
+   "scoreRed": 0,
+   "scoreBlue": 0,
+   "red": [
+    {
+     "name": "kim jong el 1",
+     "kills": 53,
+     "deaths": 35,
+     "dmg": 8407,
+     "quit": null,
+     "dmgTaken": 5380,
+     "won": null,
+     "rounds": null,
+     "acc": 34.2,
+     "weapons": {
+      "gl": {
+       "acc": 15.8,
+       "kills": 1,
+       "dmg": 112
+      },
+      "lg": {
+       "acc": 31.0,
+       "kills": 8,
+       "dmg": 732
+      },
+      "mg": {
+       "acc": 30.5,
+       "kills": 4,
+       "dmg": 775
+      },
+      "pg": {
+       "acc": 6.1,
+       "kills": 1,
+       "dmg": 83
+      },
+      "rg": {
+       "acc": 82.8,
+       "kills": 11,
+       "dmg": 1920
+      },
+      "rl": {
+       "acc": 38.5,
+       "kills": 12,
+       "dmg": 2371
+      },
+      "sg": {
+       "acc": 39.8,
+       "kills": 13,
+       "dmg": 1710
+      }
+     },
+     "medals": {
+      "COMBOKILL": 2,
+      "EXCELLENT": 6,
+      "IMPRESSIVE": 9,
+      "REVENGE": 2
+     }
+    },
+    {
+     "name": "r4NNNd0m",
+     "kills": 46,
+     "deaths": 33,
+     "dmg": 7888,
+     "quit": null,
+     "dmgTaken": 5771,
+     "won": null,
+     "rounds": null,
+     "acc": 32.3,
+     "weapons": {
+      "gl": {
+       "acc": 13.6,
+       "kills": 1,
+       "dmg": 159
+      },
+      "lg": {
+       "acc": 35.0,
+       "kills": 10,
+       "dmg": 1494
+      },
+      "mg": {
+       "acc": 26.0,
+       "kills": 4,
+       "dmg": 780
+      },
+      "pg": {
+       "acc": 25.5,
+       "kills": 5,
+       "dmg": 665
+      },
+      "rg": {
+       "acc": 58.8,
+       "kills": 6,
+       "dmg": 960
+      },
+      "rl": {
+       "acc": 44.6,
+       "kills": 11,
+       "dmg": 2242
+      },
+      "sg": {
+       "acc": 34.2,
+       "kills": 6,
+       "dmg": 840
+      }
+     },
+     "medals": {
+      "COMBOKILL": 2,
+      "EXCELLENT": 4,
+      "HUMILIATION": 1,
+      "IMPRESSIVE": 3,
+      "REVENGE": 4
+     }
+    },
+    {
+     "name": "Lince in chains",
+     "kills": 43,
+     "deaths": 42,
+     "dmg": 6781,
+     "quit": null,
+     "dmgTaken": 6692,
+     "won": null,
+     "rounds": null,
+     "acc": 35.6,
+     "weapons": {
+      "lg": {
+       "acc": 36.1,
+       "kills": 5,
+       "dmg": 876
+      },
+      "mg": {
+       "acc": 32.9,
+       "kills": 2,
+       "dmg": 115
+      },
+      "pg": {
+       "acc": 26.7,
+       "kills": 3,
+       "dmg": 327
+      },
+      "rg": {
+       "acc": 53.8,
+       "kills": 7,
+       "dmg": 1120
+      },
+      "rl": {
+       "acc": 37.0,
+       "kills": 12,
+       "dmg": 2343
+      },
+      "sg": {
+       "acc": 37.9,
+       "kills": 6,
+       "dmg": 880
+      }
+     },
+     "medals": {
+      "COMBOKILL": 1,
+      "EXCELLENT": 4,
+      "HUMILIATION": 4,
+      "IMPRESSIVE": 4,
+      "REVENGE": 2
+     }
+    },
+    {
+     "name": "naked",
+     "kills": 41,
+     "deaths": 56,
+     "dmg": 6585,
+     "quit": null,
+     "dmgTaken": 7633,
+     "won": null,
+     "rounds": null,
+     "acc": 33.0,
+     "weapons": {
+      "gl": {
+       "acc": 2.7,
+       "kills": 0,
+       "dmg": 100
+      },
+      "lg": {
+       "acc": 37.3,
+       "kills": 8,
+       "dmg": 1518
+      },
+      "mg": {
+       "acc": 28.1,
+       "kills": 3,
+       "dmg": 895
+      },
+      "rg": {
+       "acc": 52.9,
+       "kills": 4,
+       "dmg": 720
+      },
+      "rl": {
+       "acc": 57.4,
+       "kills": 11,
+       "dmg": 1381
+      },
+      "sg": {
+       "acc": 42.1,
+       "kills": 6,
+       "dmg": 955
+      }
+     },
+     "medals": {
+      "EXCELLENT": 4,
+      "FIRSTFRAG": 1,
+      "IMPRESSIVE": 1,
+      "MIDAIR": 1,
+      "REVENGE": 8
+     }
+    },
+    {
+     "name": "Andrew",
+     "kills": 27,
+     "deaths": 48,
+     "dmg": 4938,
+     "quit": null,
+     "dmgTaken": 6600,
+     "won": null,
+     "rounds": null,
+     "acc": 27.5,
+     "weapons": {
+      "gl": {
+       "acc": 4.5,
+       "kills": 0,
+       "dmg": 45
+      },
+      "lg": {
+       "acc": 28.6,
+       "kills": 3,
+       "dmg": 1002
+      },
+      "mg": {
+       "acc": 32.9,
+       "kills": 12,
+       "dmg": 1285
+      },
+      "pg": {
+       "acc": 16.8,
+       "kills": 1,
+       "dmg": 628
+      },
+      "rg": {
+       "acc": 57.1,
+       "kills": 3,
+       "dmg": 640
+      },
+      "rl": {
+       "acc": 34.2,
+       "kills": 3,
+       "dmg": 650
+      },
+      "sg": {
+       "acc": 20.8,
+       "kills": 4,
+       "dmg": 520
+      }
+     },
+     "medals": {
+      "EXCELLENT": 2,
+      "HEADSHOT": 1,
+      "IMPRESSIVE": 3,
+      "REVENGE": 6
+     }
+    },
+    {
+     "name": "Demonov",
+     "kills": 19,
+     "deaths": 29,
+     "dmg": 4527,
+     "quit": null,
+     "dmgTaken": 3637,
+     "won": null,
+     "rounds": null,
+     "acc": 30.3,
+     "weapons": {
+      "gl": {
+       "acc": 0.0,
+       "kills": 0,
+       "dmg": 0
+      },
+      "lg": {
+       "acc": 39.3,
+       "kills": 7,
+       "dmg": 1068
+      },
+      "mg": {
+       "acc": 16.1,
+       "kills": 0,
+       "dmg": 100
+      },
+      "pg": {
+       "acc": 8.9,
+       "kills": 0,
+       "dmg": 81
+      },
+      "rg": {
+       "acc": 41.9,
+       "kills": 4,
+       "dmg": 1040
+      },
+      "rl": {
+       "acc": 40.7,
+       "kills": 8,
+       "dmg": 1898
+      },
+      "sg": {
+       "acc": 24.3,
+       "kills": 0,
+       "dmg": 340
+      }
+     },
+     "medals": {
+      "HEADSHOT": 1,
+      "IMPRESSIVE": 3,
+      "REVENGE": 4
+     }
+    },
+    {
+     "name": "H4ssAnD",
+     "kills": 1,
+     "deaths": 4,
+     "dmg": 436,
+     "quit": null,
+     "dmgTaken": 518,
+     "won": null,
+     "rounds": null,
+     "acc": 20.3,
+     "weapons": {
+      "mg": {
+       "acc": 14.0,
+       "kills": 0,
+       "dmg": 30
+      },
+      "rg": {
+       "acc": 45.5,
+       "kills": 1,
+       "dmg": 400
+      },
+      "rl": {
+       "acc": 20.0,
+       "kills": 0,
+       "dmg": 6
+      }
+     },
+     "medals": {
+      "IMPRESSIVE": 1
+     }
+    }
+   ],
+   "blue": [],
+   "mvp": "kim jong el 1",
+   "leastDmg": "Demonov"
+  },
   {
    "id": 1142,
    "date": "2026-12-14T02:02:33Z",
@@ -24670,185 +25392,6 @@
    ],
    "mvp": "Re1Ko",
    "leastDmg": "yisus"
-  },
-  {
-   "id": 1083,
-   "date": "2026-12-01T01:28:00Z",
-   "server": "Amistosos",
-   "mode": "ca",
-   "map": "deadandgone",
-   "duration": 327,
-   "scoreRed": 2,
-   "scoreBlue": 10,
-   "red": [
-    {
-     "name": "kikedread",
-     "kills": 6,
-     "deaths": 10,
-     "dmg": 2746,
-     "quit": null,
-     "dmgTaken": 3336,
-     "won": false,
-     "rounds": null,
-     "acc": 33.8,
-     "weapons": {
-      "gl": {
-       "acc": 15.4,
-       "kills": 1,
-       "dmg": 130
-      },
-      "lg": {
-       "acc": 29.9,
-       "kills": 4,
-       "dmg": 504
-      },
-      "rg": {
-       "acc": 40.0,
-       "kills": 0,
-       "dmg": 320
-      },
-      "rl": {
-       "acc": 51.4,
-       "kills": 1,
-       "dmg": 1792
-      }
-     },
-     "medals": {
-      "ACCURACY": 1,
-      "IMPRESSIVE": 1,
-      "REVENGE": 1
-     }
-    },
-    {
-     "name": "yisus",
-     "kills": 1,
-     "deaths": 11,
-     "dmg": 2482,
-     "quit": null,
-     "dmgTaken": 3441,
-     "won": false,
-     "rounds": null,
-     "acc": 40.0,
-     "weapons": {
-      "gl": {
-       "acc": 0.0,
-       "kills": 0,
-       "dmg": 0
-      },
-      "lg": {
-       "acc": 40.4,
-       "kills": 0,
-       "dmg": 468
-      },
-      "rg": {
-       "acc": 34.8,
-       "kills": 1,
-       "dmg": 640
-      },
-      "rl": {
-       "acc": 52.8,
-       "kills": 0,
-       "dmg": 1364
-      },
-      "sg": {
-       "acc": 10.0,
-       "kills": 0,
-       "dmg": 10
-      }
-     },
-     "medals": {
-      "ACCURACY": 1,
-      "IMPRESSIVE": 1,
-      "REVENGE": 1
-     }
-    }
-   ],
-   "blue": [
-    {
-     "name": "abslt",
-     "kills": 8,
-     "deaths": 5,
-     "dmg": 4252,
-     "quit": null,
-     "dmgTaken": 2948,
-     "won": true,
-     "rounds": null,
-     "acc": 54.8,
-     "weapons": {
-      "gl": {
-       "acc": 0.0,
-       "kills": 0,
-       "dmg": 0
-      },
-      "lg": {
-       "acc": 56.5,
-       "kills": 0,
-       "dmg": 444
-      },
-      "pg": {
-       "acc": 36.8,
-       "kills": 0,
-       "dmg": 238
-      },
-      "rg": {
-       "acc": 56.5,
-       "kills": 5,
-       "dmg": 1040
-      },
-      "rl": {
-       "acc": 62.1,
-       "kills": 3,
-       "dmg": 2530
-      }
-     },
-     "medals": {
-      "ACCURACY": 2,
-      "HEADSHOT": 1,
-      "IMPRESSIVE": 3
-     }
-    },
-    {
-     "name": "MikeDaniels",
-     "kills": 13,
-     "deaths": 2,
-     "dmg": 3162,
-     "quit": null,
-     "dmgTaken": 2109,
-     "won": true,
-     "rounds": null,
-     "acc": 36.2,
-     "weapons": {
-      "gl": {
-       "acc": 0.0,
-       "kills": 0,
-       "dmg": 0
-      },
-      "lg": {
-       "acc": 34.7,
-       "kills": 6,
-       "dmg": 780
-      },
-      "rg": {
-       "acc": 44.4,
-       "kills": 5,
-       "dmg": 1280
-      },
-      "rl": {
-       "acc": 44.1,
-       "kills": 2,
-       "dmg": 1102
-      }
-     },
-     "medals": {
-      "ACCURACY": 1,
-      "COMBOKILL": 1,
-      "HEADSHOT": 1,
-      "IMPRESSIVE": 4
-     }
-    }
-   ],
-   "mvp": "abslt",
-   "leastDmg": "yisus"
   }
  ],
  "members": [
@@ -24949,7 +25492,7 @@
   "matches": 204,
   "players": [
    {
-    "id": 42,
+    "id": 43,
     "name": "MikeDaniels",
     "matches": 44,
     "wins": 20,
@@ -24974,7 +25517,7 @@
     "badgeLast": "electricista"
    },
    {
-    "id": 74,
+    "id": 75,
     "name": "yisus",
     "matches": 60,
     "wins": 23,
@@ -24997,7 +25540,7 @@
     "badgeLast": "artillero"
    },
    {
-    "id": 51,
+    "id": 52,
     "name": "Parkarasyte",
     "matches": 10,
     "wins": 6,
@@ -25016,7 +25559,7 @@
     "badgeLast": null
    },
    {
-    "id": 61,
+    "id": 62,
     "name": "sg4_",
     "matches": 7,
     "wins": 6,
@@ -25035,7 +25578,7 @@
     "badgeLast": null
    },
    {
-    "id": 38,
+    "id": 39,
     "name": "Lucifer",
     "matches": 7,
     "wins": 4,
@@ -25081,7 +25624,7 @@
     "badgeLast": "impresionante"
    },
    {
-    "id": 71,
+    "id": 72,
     "name": "tutaNtramoN",
     "matches": 9,
     "wins": 7,
@@ -25110,7 +25653,7 @@
     "badgeLast": "todoterreno"
    },
    {
-    "id": 43,
+    "id": 44,
     "name": "kikedread",
     "matches": 62,
     "wins": 26,
@@ -25133,7 +25676,7 @@
     "badgeLast": "artillero"
    },
    {
-    "id": 53,
+    "id": 54,
     "name": "Polluelo",
     "matches": 8,
     "wins": 7,
@@ -25152,7 +25695,7 @@
     "badgeLast": null
    },
    {
-    "id": 46,
+    "id": 47,
     "name": "Myto",
     "matches": 8,
     "wins": 6,
@@ -25209,7 +25752,7 @@
     "badgeLast": null
    },
    {
-    "id": 32,
+    "id": 33,
     "name": "KAKAROTTO",
     "matches": 12,
     "wins": 1,
@@ -25228,7 +25771,7 @@
     "badgeLast": null
    },
    {
-    "id": 59,
+    "id": 60,
     "name": "RoTaiKo",
     "matches": 3,
     "wins": 1,
@@ -25247,7 +25790,7 @@
     "badgeLast": null
    },
    {
-    "id": 62,
+    "id": 63,
     "name": "Sheep1",
     "matches": 2,
     "wins": 1,
@@ -25266,7 +25809,7 @@
     "badgeLast": null
    },
    {
-    "id": 30,
+    "id": 31,
     "name": "JL",
     "matches": 1,
     "wins": 1,
@@ -25285,7 +25828,7 @@
     "badgeLast": null
    },
    {
-    "id": 60,
+    "id": 61,
     "name": "ser",
     "matches": 1,
     "wins": 1,
@@ -25304,7 +25847,7 @@
     "badgeLast": null
    },
    {
-    "id": 29,
+    "id": 30,
     "name": "JohnWilliams",
     "matches": 1,
     "wins": 1,
@@ -25342,7 +25885,7 @@
     "badgeLast": null
    },
    {
-    "id": 24,
+    "id": 25,
     "name": "^1Hito^7kiri",
     "matches": 4,
     "wins": 0,
@@ -25399,7 +25942,7 @@
     "badgeLast": null
    },
    {
-    "id": 58,
+    "id": 59,
     "name": "^3Rodri.",
     "matches": 1,
     "wins": 0,
@@ -25437,7 +25980,7 @@
     "badgeLast": null
    },
    {
-    "id": 57,
+    "id": 58,
     "name": "RickySkull",
     "matches": 1,
     "wins": 0,
@@ -25475,7 +26018,7 @@
     "badgeLast": null
    },
    {
-    "id": 26,
+    "id": 27,
     "name": "IntruderTp",
     "matches": 1,
     "wins": 0,
@@ -25506,7 +26049,7 @@
     "quit": null,
     "players": [
      {
-      "id": 26,
+      "id": 27,
       "name": "IntruderTp",
       "kills": 2,
       "deaths": 10,
@@ -25531,7 +26074,7 @@
     ],
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 6,
       "deaths": 1,
@@ -25554,7 +26097,7 @@
     "quit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 8,
@@ -25577,7 +26120,7 @@
     "quit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 9,
@@ -25600,7 +26143,7 @@
     "quit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 2,
       "deaths": 10,
@@ -25623,7 +26166,7 @@
     "quit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 3,
@@ -25646,7 +26189,7 @@
     "quit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 6,
@@ -25669,7 +26212,7 @@
     "quit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 3,
@@ -25692,7 +26235,7 @@
     "quit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 1,
@@ -25715,7 +26258,7 @@
     "quit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 2,
@@ -25752,7 +26295,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 26,
+      "id": 27,
       "name": "IntruderTp",
       "kills": 2,
       "deaths": 10,
@@ -25811,7 +26354,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 6,
       "deaths": 1,
@@ -25881,7 +26424,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 8,
@@ -25946,7 +26489,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 9,
@@ -26013,7 +26556,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 2,
       "deaths": 10,
@@ -26077,7 +26620,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 3,
@@ -26139,7 +26682,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 6,
@@ -26202,7 +26745,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 3,
@@ -26260,7 +26803,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 1,
@@ -26320,7 +26863,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 2,
@@ -26379,7 +26922,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 71,
+      "id": 72,
       "name": "tutaNtramoN",
       "kills": 10,
       "deaths": 4,
@@ -26448,7 +26991,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 71,
+      "id": 72,
       "name": "tutaNtramoN",
       "kills": 9,
       "deaths": 10,
@@ -26527,7 +27070,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 71,
+      "id": 72,
       "name": "tutaNtramoN",
       "kills": 8,
       "deaths": 10,
@@ -26603,7 +27146,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 71,
+      "id": 72,
       "name": "tutaNtramoN",
       "kills": 10,
       "deaths": 8,
@@ -26670,7 +27213,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 71,
+      "id": 72,
       "name": "tutaNtramoN",
       "kills": 10,
       "deaths": 7,
@@ -26740,7 +27283,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 71,
+      "id": 72,
       "name": "tutaNtramoN",
       "kills": 10,
       "deaths": 4,
@@ -26814,7 +27357,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 71,
+      "id": 72,
       "name": "tutaNtramoN",
       "kills": 10,
       "deaths": 7,
@@ -26883,7 +27426,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 71,
+      "id": 72,
       "name": "tutaNtramoN",
       "kills": 10,
       "deaths": 3,
@@ -26952,7 +27495,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 51,
+      "id": 52,
       "name": "Parkarasyte",
       "kills": 10,
       "deaths": 5,
@@ -27025,7 +27568,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 51,
+      "id": 52,
       "name": "Parkarasyte",
       "kills": 10,
       "deaths": 5,
@@ -27093,7 +27636,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 51,
+      "id": 52,
       "name": "Parkarasyte",
       "kills": 10,
       "deaths": 4,
@@ -27156,7 +27699,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 71,
+      "id": 72,
       "name": "tutaNtramoN",
       "kills": 10,
       "deaths": 2,
@@ -27225,7 +27768,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 61,
+      "id": 62,
       "name": "sg4_",
       "kills": 4,
       "deaths": 3,
@@ -27283,7 +27826,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 61,
+      "id": 62,
       "name": "sg4_",
       "kills": 10,
       "deaths": 8,
@@ -27488,7 +28031,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 9,
@@ -27559,7 +28102,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 6,
       "deaths": 10,
@@ -27628,7 +28171,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 7,
       "deaths": 10,
@@ -27694,7 +28237,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 4,
       "deaths": 10,
@@ -27757,7 +28300,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 6,
       "deaths": 10,
@@ -27821,7 +28364,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 1,
       "deaths": 2,
@@ -27881,7 +28424,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 2,
       "deaths": 10,
@@ -27944,7 +28487,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 11,
       "deaths": 9,
@@ -28014,7 +28557,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 9,
       "deaths": 7,
@@ -28058,7 +28601,7 @@
       }
      },
      {
-      "id": 57,
+      "id": 58,
       "name": "RickySkull",
       "kills": 4,
       "deaths": 11,
@@ -28099,7 +28642,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 8,
       "deaths": 11,
@@ -28165,7 +28708,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 5,
@@ -28229,7 +28772,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 53,
+      "id": 54,
       "name": "Polluelo",
       "kills": 30,
       "deaths": 44,
@@ -28285,7 +28828,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 16,
       "deaths": 48,
@@ -28366,7 +28909,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 9,
@@ -28434,7 +28977,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 3,
       "deaths": 10,
@@ -28492,7 +29035,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 1,
       "deaths": 2,
@@ -28549,7 +29092,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 4,
       "deaths": 10,
@@ -28613,7 +29156,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 1,
@@ -28677,7 +29220,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 38,
+      "id": 39,
       "name": "Lucifer",
       "kills": 9,
       "deaths": 10,
@@ -28747,7 +29290,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 38,
+      "id": 39,
       "name": "Lucifer",
       "kills": 10,
       "deaths": 5,
@@ -28816,7 +29359,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 53,
+      "id": 54,
       "name": "Polluelo",
       "kills": 10,
       "deaths": 0,
@@ -28880,7 +29423,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 53,
+      "id": 54,
       "name": "Polluelo",
       "kills": 10,
       "deaths": 0,
@@ -29215,7 +29758,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 8,
@@ -29279,7 +29822,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 11,
@@ -29319,7 +29862,7 @@
       }
      },
      {
-      "id": 53,
+      "id": 54,
       "name": "Polluelo",
       "kills": 11,
       "deaths": 12,
@@ -29384,7 +29927,7 @@
     "botQuit": true,
     "players": [
      {
-      "id": 53,
+      "id": 54,
       "name": "Polluelo",
       "kills": 2,
       "deaths": 0,
@@ -29443,7 +29986,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 53,
+      "id": 54,
       "name": "Polluelo",
       "kills": 10,
       "deaths": 0,
@@ -29507,7 +30050,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 53,
+      "id": 54,
       "name": "Polluelo",
       "kills": 10,
       "deaths": 0,
@@ -29572,7 +30115,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 53,
+      "id": 54,
       "name": "Polluelo",
       "kills": 10,
       "deaths": 1,
@@ -29636,7 +30179,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 1,
       "deaths": 10,
@@ -29699,7 +30242,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 38,
+      "id": 39,
       "name": "Lucifer",
       "kills": 10,
       "deaths": 0,
@@ -29763,7 +30306,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 38,
+      "id": 39,
       "name": "Lucifer",
       "kills": 10,
       "deaths": 0,
@@ -29823,7 +30366,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 38,
+      "id": 39,
       "name": "Lucifer",
       "kills": 10,
       "deaths": 1,
@@ -29941,7 +30484,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 8,
@@ -30006,7 +30549,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 7,
@@ -30075,7 +30618,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 8,
       "deaths": 10,
@@ -30145,7 +30688,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 6,
       "deaths": 10,
@@ -30349,7 +30892,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 7,
       "deaths": 10,
@@ -30415,7 +30958,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 1,
       "deaths": 10,
@@ -30472,7 +31015,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 4,
       "deaths": 10,
@@ -30530,7 +31073,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 7,
@@ -30588,7 +31131,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 4,
       "deaths": 10,
@@ -30652,7 +31195,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 9,
@@ -30720,7 +31263,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 4,
       "deaths": 10,
@@ -30784,7 +31327,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 9,
@@ -30852,7 +31395,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 9,
@@ -30922,7 +31465,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 4,
       "deaths": 10,
@@ -30985,7 +31528,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 9,
@@ -31044,7 +31587,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 9,
@@ -31113,7 +31656,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 9,
@@ -31179,7 +31722,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 14,
       "deaths": 10,
@@ -31223,7 +31766,7 @@
       }
      },
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 9,
       "deaths": 13,
@@ -31267,7 +31810,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 14,
       "deaths": 12,
@@ -31306,7 +31849,7 @@
       }
      },
      {
-      "id": 24,
+      "id": 25,
       "name": "^1Hito^7kiri",
       "kills": 8,
       "deaths": 14,
@@ -31364,7 +31907,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 24,
+      "id": 25,
       "name": "^1Hito^7kiri",
       "kills": 6,
       "deaths": 10,
@@ -31413,7 +31956,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 7,
       "deaths": 6,
@@ -31459,7 +32002,7 @@
       }
      },
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 5,
       "deaths": 10,
@@ -31504,7 +32047,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 2,
       "deaths": 1,
@@ -31563,7 +32106,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 5,
@@ -31623,7 +32166,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 5,
@@ -31682,7 +32225,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 7,
       "deaths": 11,
@@ -31740,7 +32283,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 51,
+      "id": 52,
       "name": "Parkarasyte",
       "kills": 10,
       "deaths": 0,
@@ -31787,7 +32330,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 51,
+      "id": 52,
       "name": "Parkarasyte",
       "kills": 10,
       "deaths": 0,
@@ -31845,7 +32388,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 9,
@@ -31917,7 +32460,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 8,
@@ -31982,7 +32525,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 6,
       "deaths": 10,
@@ -32044,7 +32587,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 3,
       "deaths": 10,
@@ -32108,7 +32651,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 6,
       "deaths": 10,
@@ -32171,7 +32714,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 3,
       "deaths": 10,
@@ -32228,7 +32771,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 1,
       "deaths": 10,
@@ -32301,7 +32844,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 0,
@@ -32375,7 +32918,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 29,
+      "id": 30,
       "name": "JohnWilliams",
       "kills": 10,
       "deaths": 2,
@@ -32448,7 +32991,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 2,
@@ -32511,7 +33054,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 0,
@@ -32565,7 +33108,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 61,
+      "id": 62,
       "name": "sg4_",
       "kills": 11,
       "deaths": 10,
@@ -32614,7 +33157,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 4,
       "deaths": 12,
@@ -32653,7 +33196,7 @@
       }
      },
      {
-      "id": 24,
+      "id": 25,
       "name": "^1Hito^7kiri",
       "kills": 3,
       "deaths": 11,
@@ -32716,7 +33259,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 24,
+      "id": 25,
       "name": "^1Hito^7kiri",
       "kills": 3,
       "deaths": 10,
@@ -32756,7 +33299,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 1,
       "deaths": 11,
@@ -32821,7 +33364,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 0,
@@ -32886,7 +33429,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 7,
       "deaths": 10,
@@ -32955,7 +33498,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 4,
       "deaths": 10,
@@ -33020,7 +33563,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 2,
       "deaths": 7,
@@ -33077,7 +33620,7 @@
     "botQuit": true,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 1,
       "deaths": 6,
@@ -33139,7 +33682,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 9,
@@ -33202,7 +33745,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 46,
+      "id": 47,
       "name": "Myto",
       "kills": 10,
       "deaths": 0,
@@ -33255,7 +33798,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 0,
       "deaths": 0,
@@ -33294,7 +33837,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 0,
@@ -33358,7 +33901,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 46,
+      "id": 47,
       "name": "Myto",
       "kills": 10,
       "deaths": 1,
@@ -33416,7 +33959,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 46,
+      "id": 47,
       "name": "Myto",
       "kills": 10,
       "deaths": 0,
@@ -33476,7 +34019,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 46,
+      "id": 47,
       "name": "Myto",
       "kills": 10,
       "deaths": 0,
@@ -33536,7 +34079,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 0,
       "deaths": 3,
@@ -33593,7 +34136,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 3,
       "deaths": 10,
@@ -33662,7 +34205,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 2,
@@ -33730,7 +34273,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 9,
       "deaths": 10,
@@ -33794,7 +34337,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 5,
       "deaths": 10,
@@ -33864,7 +34407,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 4,
@@ -33927,7 +34470,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 2,
@@ -33990,7 +34533,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 0,
@@ -34044,7 +34587,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 9,
       "deaths": 10,
@@ -34108,7 +34651,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 3,
       "deaths": 10,
@@ -34170,7 +34713,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 4,
@@ -34236,7 +34779,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 1,
@@ -34298,7 +34841,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 46,
+      "id": 47,
       "name": "Myto",
       "kills": 22,
       "deaths": 12,
@@ -34345,7 +34888,7 @@
       }
      },
      {
-      "id": 51,
+      "id": 52,
       "name": "Parkarasyte",
       "kills": 13,
       "deaths": 12,
@@ -34390,7 +34933,7 @@
       }
      },
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 6,
       "deaths": 14,
@@ -34425,7 +34968,7 @@
       }
      },
      {
-      "id": 59,
+      "id": 60,
       "name": "RoTaiKo",
       "kills": 12,
       "deaths": 11,
@@ -34464,7 +35007,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 15,
       "deaths": 13,
@@ -34505,7 +35048,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 7,
       "deaths": 14,
@@ -34575,7 +35118,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 13,
       "deaths": 12,
@@ -34615,7 +35158,7 @@
       }
      },
      {
-      "id": 59,
+      "id": 60,
       "name": "RoTaiKo",
       "kills": 12,
       "deaths": 11,
@@ -34650,7 +35193,7 @@
       }
      },
      {
-      "id": 51,
+      "id": 52,
       "name": "Parkarasyte",
       "kills": 7,
       "deaths": 12,
@@ -34700,7 +35243,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 10,
@@ -34744,7 +35287,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 5,
       "deaths": 13,
@@ -34807,7 +35350,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 59,
+      "id": 60,
       "name": "RoTaiKo",
       "kills": 5,
       "deaths": 10,
@@ -34840,7 +35383,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 3,
       "deaths": 10,
@@ -34878,7 +35421,7 @@
       }
      },
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 5,
       "deaths": 10,
@@ -34916,7 +35459,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 2,
       "deaths": 10,
@@ -34954,7 +35497,7 @@
       }
      },
      {
-      "id": 51,
+      "id": 52,
       "name": "Parkarasyte",
       "kills": 0,
       "deaths": 1,
@@ -35004,7 +35547,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 51,
+      "id": 52,
       "name": "Parkarasyte",
       "kills": 9,
       "deaths": 12,
@@ -35054,7 +35597,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 5,
       "deaths": 15,
@@ -35097,7 +35640,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 11,
       "deaths": 11,
@@ -35135,7 +35678,7 @@
       }
      },
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 3,
       "deaths": 13,
@@ -35194,7 +35737,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 51,
+      "id": 52,
       "name": "Parkarasyte",
       "kills": 4,
       "deaths": 10,
@@ -35237,7 +35780,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 2,
       "deaths": 10,
@@ -35280,7 +35823,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 3,
       "deaths": 10,
@@ -35354,7 +35897,7 @@
       }
      },
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 0,
       "deaths": 10,
@@ -35416,7 +35959,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 46,
+      "id": 47,
       "name": "Myto",
       "kills": 10,
       "deaths": 7,
@@ -35485,7 +36028,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 4,
       "deaths": 10,
@@ -35525,7 +36068,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 0,
       "deaths": 1,
@@ -35564,7 +36107,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 46,
+      "id": 47,
       "name": "Myto",
       "kills": 8,
       "deaths": 10,
@@ -35612,7 +36155,7 @@
       }
      },
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 3,
       "deaths": 3,
@@ -35735,7 +36278,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 3,
       "deaths": 1,
@@ -35779,7 +36322,7 @@
       }
      },
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 1,
       "deaths": 3,
@@ -35846,7 +36389,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 12,
       "deaths": 11,
@@ -35886,7 +36429,7 @@
       }
      },
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 7,
       "deaths": 9,
@@ -35956,7 +36499,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 12,
       "deaths": 4,
@@ -35997,7 +36540,7 @@
       }
      },
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 5,
       "deaths": 10,
@@ -36062,7 +36605,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 5,
       "deaths": 14,
@@ -36107,7 +36650,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 17,
       "deaths": 9,
@@ -36171,7 +36714,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 11,
       "deaths": 10,
@@ -36212,7 +36755,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 7,
       "deaths": 11,
@@ -36277,7 +36820,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 2,
       "deaths": 10,
@@ -36345,7 +36888,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 2,
       "deaths": 10,
@@ -36384,7 +36927,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 0,
       "deaths": 1,
@@ -36423,7 +36966,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 1,
       "deaths": 10,
@@ -36486,7 +37029,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 1,
       "deaths": 10,
@@ -36550,7 +37093,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 11,
       "deaths": 12,
@@ -36592,7 +37135,7 @@
       }
      },
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 17,
       "deaths": 12,
@@ -36689,7 +37232,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 3,
       "deaths": 10,
@@ -36755,7 +37298,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 2,
@@ -36805,7 +37348,7 @@
       }
      },
      {
-      "id": 62,
+      "id": 63,
       "name": "Sheep1",
       "kills": 2,
       "deaths": 10,
@@ -36839,7 +37382,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 0,
       "deaths": 1,
@@ -36878,7 +37421,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 62,
+      "id": 63,
       "name": "Sheep1",
       "kills": 10,
       "deaths": 7,
@@ -36914,7 +37457,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 0,
       "deaths": 1,
@@ -37277,7 +37820,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 2,
       "deaths": 10,
@@ -37341,7 +37884,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 5,
       "deaths": 10,
@@ -37411,7 +37954,7 @@
     "botQuit": true,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 2,
       "deaths": 2,
@@ -37444,7 +37987,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 0,
       "deaths": 0,
@@ -37483,7 +38026,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 7,
@@ -37552,7 +38095,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 5,
       "deaths": 10,
@@ -37620,7 +38163,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 2,
       "deaths": 10,
@@ -37682,7 +38225,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 4,
       "deaths": 10,
@@ -37751,7 +38294,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 14,
       "deaths": 10,
@@ -37794,7 +38337,7 @@
       }
      },
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 6,
       "deaths": 9,
@@ -37863,7 +38406,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 10,
       "deaths": 9,
@@ -37926,7 +38469,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 4,
       "deaths": 10,
@@ -38054,7 +38597,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 46,
+      "id": 47,
       "name": "Myto",
       "kills": 8,
       "deaths": 5,
@@ -38138,7 +38681,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 38,
+      "id": 39,
       "name": "Lucifer",
       "kills": 9,
       "deaths": 10,
@@ -38199,7 +38742,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 61,
+      "id": 62,
       "name": "sg4_",
       "kills": 17,
       "deaths": 9,
@@ -38285,7 +38828,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 8,
       "deaths": 12,
@@ -38349,7 +38892,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 61,
+      "id": 62,
       "name": "sg4_",
       "kills": 17,
       "deaths": 8,
@@ -38394,7 +38937,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 6,
       "deaths": 9,
@@ -38492,7 +39035,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 61,
+      "id": 62,
       "name": "sg4_",
       "kills": 10,
       "deaths": 6,
@@ -38555,7 +39098,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 61,
+      "id": 62,
       "name": "sg4_",
       "kills": 10,
       "deaths": 9,
@@ -38590,7 +39133,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 0,
       "deaths": 1,
@@ -38629,7 +39172,7 @@
     "botQuit": true,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 2,
       "deaths": 5,
@@ -38670,7 +39213,7 @@
       }
      },
      {
-      "id": 60,
+      "id": 61,
       "name": "ser",
       "kills": 0,
       "deaths": 0,
@@ -38711,7 +39254,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 4,
       "deaths": 3,
@@ -38768,7 +39311,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 6,
       "deaths": 10,
@@ -38833,7 +39376,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 28,
       "deaths": 24,
@@ -38860,7 +39403,7 @@
       }
      },
      {
-      "id": 38,
+      "id": 39,
       "name": "Lucifer",
       "kills": 26,
       "deaths": 34,
@@ -38887,7 +39430,7 @@
       }
      },
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 26,
       "deaths": 26,
@@ -38912,7 +39455,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 12,
       "deaths": 32,
@@ -38961,7 +39504,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 9,
       "deaths": 10,
@@ -39031,7 +39574,7 @@
     "botQuit": true,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 4,
       "deaths": 7,
@@ -39075,7 +39618,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 0,
       "deaths": 0,
@@ -39114,7 +39657,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 4,
       "deaths": 10,
@@ -39178,7 +39721,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 5,
       "deaths": 10,
@@ -39249,7 +39792,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 4,
       "deaths": 10,
@@ -39323,7 +39866,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 5,
       "deaths": 10,
@@ -39393,7 +39936,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 7,
       "deaths": 10,
@@ -39457,7 +40000,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 10,
       "deaths": 8,
@@ -39529,7 +40072,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 8,
       "deaths": 10,
@@ -39600,7 +40143,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 7,
       "deaths": 7,
@@ -39664,7 +40207,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 6,
       "deaths": 6,
@@ -39730,7 +40273,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 4,
       "deaths": 7,
@@ -39789,7 +40332,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 15,
       "deaths": 9,
@@ -39863,7 +40406,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 7,
       "deaths": 7,
@@ -39933,7 +40476,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 30,
+      "id": 31,
       "name": "JL",
       "kills": 123,
       "deaths": 78,
@@ -39961,7 +40504,7 @@
       }
      },
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 114,
       "deaths": 75,
@@ -39989,7 +40532,7 @@
       }
      },
      {
-      "id": 58,
+      "id": 59,
       "name": "^3Rodri.",
       "kills": 103,
       "deaths": 82,
@@ -40016,7 +40559,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 58,
       "deaths": 95,
@@ -40043,7 +40586,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 15,
       "deaths": 39,
@@ -40094,7 +40637,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 1,
       "deaths": 5,
@@ -40154,7 +40697,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 5,
@@ -40218,7 +40761,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 6,
       "deaths": 21,
@@ -40239,7 +40782,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 0,
       "deaths": 0,
@@ -40278,7 +40821,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 50,
       "deaths": 19,
@@ -40304,7 +40847,7 @@
       }
      },
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 41,
       "deaths": 14,
@@ -40330,7 +40873,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 30,
       "deaths": 64,
@@ -40357,7 +40900,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 28,
       "deaths": 48,
@@ -40409,7 +40952,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 32,
+      "id": 33,
       "name": "KAKAROTTO",
       "kills": 50,
       "deaths": 29,
@@ -40436,7 +40979,7 @@
       }
      },
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 47,
       "deaths": 33,
@@ -40463,7 +41006,7 @@
       }
      },
      {
-      "id": 43,
+      "id": 44,
       "name": "kikedread",
       "kills": 22,
       "deaths": 32,
@@ -40488,7 +41031,7 @@
       }
      },
      {
-      "id": 74,
+      "id": 75,
       "name": "yisus",
       "kills": 0,
       "deaths": 23,
@@ -40527,7 +41070,7 @@
     "botQuit": null,
     "players": [
      {
-      "id": 42,
+      "id": 43,
       "name": "MikeDaniels",
       "kills": 6,
       "deaths": 8,
@@ -40806,19 +41349,19 @@
   ],
   "byName": {
    "kakarotto": "electricista",
-   "naked": "francotirador",
+   "naked": "todoterreno",
    "hitokiri": "asesino",
    "mikedaniels": "artillero",
    "kikedread": "artillero",
    "yisus": "artillero",
    "re1ko": "talisman",
    "krozev": "talisman",
-   "guico": "todoterreno",
+   "guico": "talisman",
    "ser": "electricista",
    "agr3sor": "asesino",
    "kainen": "ojo",
    "«mgl»fil0ﾒ": "ojo",
-   "andrew": "francotirador",
+   "andrew": "todoterreno",
    "iwormustdie": "todoterreno",
    "demonov": "artillero",
    "|zer0|": "artillero",
