@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T04:24:58Z",
+ "updated": "2026-12-14T04:29:08Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -5591,11 +5591,11 @@
      "games": 332
     },
     "bot": {
-     "elo": 822.3451138309795,
-     "rango": 3,
-     "partidas": 2,
-     "ganadas": 2,
-     "nivelMax": 3
+     "elo": 843.9728452764148,
+     "rango": 4,
+     "partidas": 3,
+     "ganadas": 3,
+     "nivelMax": 4
     }
    },
    "modes": {
@@ -5824,7 +5824,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-14T04:24:56Z",
+   "lastPlayed": "2026-12-14T04:29:06Z",
    "favMode": "ca",
    "style": {
     "matches": 25,
@@ -25403,11 +25403,11 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1574,
    "bot": {
-    "elo": 822.3451138309795,
-    "rango": 3,
-    "partidas": 2,
-    "ganadas": 2,
-    "nivelMax": 3
+    "elo": 843.9728452764148,
+    "rango": 4,
+    "partidas": 3,
+    "ganadas": 3,
+    "nivelMax": 4
    }
   },
   {
@@ -25489,7 +25489,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 205,
+  "matches": 206,
   "players": [
    {
     "id": 44,
@@ -25655,25 +25655,27 @@
    {
     "id": 34,
     "name": "kikedread",
-    "matches": 63,
-    "wins": 27,
+    "matches": 64,
+    "wins": 28,
     "losses": 34,
-    "kills": 545,
+    "kills": 555,
     "deaths": 666,
-    "dmgPerRound": 242,
-    "acc": 35.4,
-    "nivelMax": 3,
-    "rank": 3,
-    "rankName": "Aprendiz I",
-    "elo": 822,
+    "dmgPerRound": 243,
+    "acc": 35.6,
+    "nivelMax": 4,
+    "rank": 4,
+    "rankName": "Aprendiz II",
+    "elo": 844,
     "legend": false,
     "badges": [
-     "artillero"
+     "artillero",
+     "ablandador"
     ],
     "badgeData": {
-     "artillero": "52% de tu DMG con cohete, 58% de punteria"
+     "artillero": "52% de tu DMG con cohete, 58% de punteria",
+     "ablandador": "313 DMG por round"
     },
-    "badgeLast": "artillero"
+    "badgeLast": "ablandador"
    },
    {
     "id": 54,
@@ -26039,13 +26041,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-14T04:29:06Z",
+    "map": "thunderstruck",
+    "scoreRed": 0,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 213,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 34,
+      "name": "kikedread",
+      "kills": 10,
+      "deaths": 0,
+      "dmg": 3218,
+      "dmgTaken": 1854,
+      "acc": 46.2,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-14T04:24:56Z",
     "map": "thunderstruck",
     "scoreRed": 0,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 212,
-    "level": 9,
+    "level": 4,
     "quit": null,
     "players": [
      {
@@ -26246,35 +26271,12 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-12T05:42:13Z",
-    "map": "thunderstruck",
-    "scoreRed": 1,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 239,
-    "level": 5,
-    "quit": null,
-    "players": [
-     {
-      "id": 44,
-      "name": "MikeDaniels",
-      "kills": 10,
-      "deaths": 1,
-      "dmg": 3270,
-      "dmgTaken": 1850,
-      "acc": 40.2,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
    {
-    "n": 205,
-    "date": "2026-12-14T04:24:56Z",
+    "n": 206,
+    "date": "2026-12-14T04:29:06Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
     "mode": "ca",
@@ -26285,6 +26287,70 @@
     "rankUp": null,
     "badge": null,
     "badgeData": null,
+    "scoreBot": 0,
+    "scoreHum": 10,
+    "scoreRed": 0,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 213,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 34,
+      "name": "kikedread",
+      "kills": 10,
+      "deaths": 0,
+      "dmg": 3218,
+      "dmgTaken": 1854,
+      "acc": 46.2,
+      "pts": 40,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 3,
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 1
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        43.1,
+        4,
+        1110
+       ],
+       "rg": [
+        100.0,
+        1,
+        160
+       ],
+       "rl": [
+        89.7,
+        4,
+        1924
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "n": 205,
+    "date": "2026-12-14T04:24:56Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 4,
+    "levelSrc": "registro",
+    "exam": false,
+    "rankUp": null,
+    "badge": "ablandador",
+    "badgeData": "313 DMG por round",
     "scoreBot": 0,
     "scoreHum": 10,
     "scoreRed": 0,
