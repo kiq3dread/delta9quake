@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T08:24:38Z",
+ "updated": "2026-12-14T17:37:06Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -3799,23 +3799,6 @@
      "elo": 1618,
      "qcGames": 41
     },
-    "duel": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -3833,7 +3816,7 @@
      "elo": 1500,
      "qcGames": 0
     },
-    "tdm": {
+    "duel": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -3851,6 +3834,23 @@
      "qcGames": 0
     },
     "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -7725,7 +7725,7 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-12T15:13:46Z",
+   "lastPlayed": "2026-12-14T17:37:03Z",
    "favMode": "ca",
    "style": {
     "matches": 28,
@@ -8974,6 +8974,23 @@
      "elo": 1500,
      "qcGames": 2
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -9009,23 +9026,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -12779,7 +12779,7 @@
      "elo": 1500,
      "qcGames": 7
     },
-    "ffa": {
+    "duel": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -12796,7 +12796,7 @@
      "elo": 1500,
      "qcGames": 2
     },
-    "duel": {
+    "ffa": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -25454,18 +25454,18 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 210,
+  "matches": 211,
   "players": [
    {
     "id": 44,
     "name": "MikeDaniels",
-    "matches": 44,
-    "wins": 20,
+    "matches": 45,
+    "wins": 21,
     "losses": 21,
-    "kills": 341,
-    "deaths": 425,
-    "dmgPerRound": 244,
-    "acc": 35.9,
+    "kills": 351,
+    "deaths": 434,
+    "dmgPerRound": 245,
+    "acc": 36.3,
     "nivelMax": 10,
     "rank": 10,
     "rankName": "Maestro II",
@@ -26008,6 +26008,29 @@
   ],
   "recent": [
    {
+    "date": "2026-12-14T17:37:03Z",
+    "map": "thunderstruck",
+    "scoreRed": 9,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 403,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 44,
+      "name": "MikeDaniels",
+      "kills": 10,
+      "deaths": 9,
+      "dmg": 5010,
+      "dmgTaken": 5191,
+      "acc": 42.2,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-14T05:03:46Z",
     "map": "deadandgone",
     "scoreRed": 5,
@@ -26215,32 +26238,72 @@
       "won": true
      }
     ]
-   },
+   }
+  ],
+  "history": [
    {
-    "date": "2026-12-12T15:03:30Z",
+    "n": 211,
+    "date": "2026-12-14T17:37:03Z",
     "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 9,
+    "scoreHum": 10,
     "scoreRed": 9,
     "scoreBlue": 10,
-    "bots": 1,
-    "duration": 516,
-    "level": 10,
-    "quit": null,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 403,
+    "botQuit": null,
     "players": [
      {
       "id": 44,
       "name": "MikeDaniels",
       "kills": 10,
       "deaths": 9,
-      "dmg": 4728,
-      "dmgTaken": 5096,
-      "acc": 34.0,
+      "dmg": 5010,
+      "dmgTaken": 5191,
+      "acc": 42.2,
+      "pts": 60,
       "quit": null,
-      "won": true
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 1,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        42.5,
+        9,
+        4008
+       ],
+       "rg": [
+        50.0,
+        0,
+        80
+       ],
+       "rl": [
+        38.0,
+        1,
+        922
+       ]
+      }
      }
     ]
-   }
-  ],
-  "history": [
+   },
    {
     "n": 210,
     "date": "2026-12-14T05:03:46Z",
