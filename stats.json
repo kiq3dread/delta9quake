@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T05:03:48Z",
+ "updated": "2026-12-14T05:24:36Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -5591,11 +5591,11 @@
      "games": 332
     },
     "bot": {
-     "elo": 907.6270285209923,
-     "rango": 8,
-     "partidas": 7,
-     "ganadas": 7,
-     "nivelMax": 8
+     "elo": 923.9461500137667,
+     "rango": 9,
+     "partidas": 8,
+     "ganadas": 8,
+     "nivelMax": 9
     }
    },
    "modes": {
@@ -25403,11 +25403,11 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1574,
    "bot": {
-    "elo": 907.6270285209923,
-    "rango": 8,
-    "partidas": 7,
-    "ganadas": 7,
-    "nivelMax": 8
+    "elo": 923.9461500137667,
+    "rango": 9,
+    "partidas": 8,
+    "ganadas": 8,
+    "nivelMax": 9
    }
   },
   {
@@ -25517,6 +25517,33 @@
     "badgeLast": "electricista"
    },
    {
+    "id": 34,
+    "name": "kikedread",
+    "matches": 68,
+    "wins": 32,
+    "losses": 34,
+    "kills": 595,
+    "deaths": 688,
+    "dmgPerRound": 245,
+    "acc": 36.3,
+    "nivelMax": 9,
+    "rank": 9,
+    "rankName": "Maestro I",
+    "elo": 924,
+    "legend": false,
+    "badges": [
+     "artillero",
+     "ablandador",
+     "ojo"
+    ],
+    "badgeData": {
+     "artillero": "52% de tu DMG con cohete, 58% de punteria",
+     "ablandador": "313 DMG por round",
+     "ojo": "53% de punteria"
+    },
+    "badgeLast": "ojo"
+   },
+   {
     "id": 75,
     "name": "yisus",
     "matches": 60,
@@ -25622,31 +25649,6 @@
      "impresionante": "6 Impressive"
     },
     "badgeLast": "impresionante"
-   },
-   {
-    "id": 34,
-    "name": "kikedread",
-    "matches": 68,
-    "wins": 32,
-    "losses": 34,
-    "kills": 595,
-    "deaths": 688,
-    "dmgPerRound": 245,
-    "acc": 36.3,
-    "nivelMax": 8,
-    "rank": 8,
-    "rankName": "Veterano II",
-    "elo": 908,
-    "legend": false,
-    "badges": [
-     "artillero",
-     "ablandador"
-    ],
-    "badgeData": {
-     "artillero": "52% de tu DMG con cohete, 58% de punteria",
-     "ablandador": "313 DMG por round"
-    },
-    "badgeLast": "ablandador"
    },
    {
     "id": 72,
@@ -26282,11 +26284,11 @@
     "mode": "ca",
     "bots": 1,
     "level": 9,
-    "levelSrc": "servidor",
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
-    "badge": null,
-    "badgeData": null,
+    "badge": "ojo",
+    "badgeData": "53% de punteria",
     "scoreBot": 5,
     "scoreHum": 10,
     "scoreRed": 10,
