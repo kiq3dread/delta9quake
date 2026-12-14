@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:27:32Z",
+ "updated": "2026-12-14T18:32:27Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -7780,10 +7780,10 @@
      "games": 1736
     },
     "bot": {
-     "elo": 875.2913172114258,
+     "elo": 900.1058297461418,
      "rango": 10,
-     "partidas": 4,
-     "ganadas": 3,
+     "partidas": 5,
+     "ganadas": 4,
      "nivelMax": 10
     }
    },
@@ -7882,7 +7882,7 @@
      "qcGames": 56
     }
    },
-   "lastPlayed": "2026-12-14T18:27:29Z",
+   "lastPlayed": "2026-12-14T18:32:25Z",
    "favMode": "ca",
    "style": {
     "matches": 1,
@@ -24891,7 +24891,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 215,
+  "matches": 216,
   "players": [
    {
     "id": 43,
@@ -24921,17 +24921,17 @@
    {
     "id": 45,
     "name": "Lucifer",
-    "matches": 11,
-    "wins": 8,
+    "matches": 12,
+    "wins": 9,
     "losses": 2,
-    "kills": 115,
-    "deaths": 66,
+    "kills": 125,
+    "deaths": 68,
     "dmgPerRound": 305,
-    "acc": 40.7,
+    "acc": 41.2,
     "nivelMax": 10,
     "rank": 10,
     "rankName": "Maestro II",
-    "elo": 875,
+    "elo": 900,
     "legend": false,
     "badges": [
      "impresionante",
@@ -25447,6 +25447,29 @@
   ],
   "recent": [
    {
+    "date": "2026-12-14T18:32:25Z",
+    "map": "thunderstruck",
+    "scoreRed": 2,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 252,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 45,
+      "name": "Lucifer",
+      "kills": 10,
+      "deaths": 2,
+      "dmg": 3564,
+      "dmgTaken": 2802,
+      "acc": 44.2,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-14T18:27:29Z",
     "map": "thunderstruck",
     "scoreRed": 1,
@@ -25654,32 +25677,68 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-14T04:29:06Z",
-    "map": "thunderstruck",
-    "scoreRed": 0,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 213,
-    "level": 5,
-    "quit": null,
-    "players": [
-     {
-      "id": 34,
-      "name": "kikedread",
-      "kills": 10,
-      "deaths": 0,
-      "dmg": 3218,
-      "dmgTaken": 1854,
-      "acc": 46.2,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 216,
+    "date": "2026-12-14T18:32:25Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 2,
+    "scoreHum": 10,
+    "scoreRed": 2,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 252,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 45,
+      "name": "Lucifer",
+      "kills": 10,
+      "deaths": 2,
+      "dmg": 3564,
+      "dmgTaken": 2802,
+      "acc": 44.2,
+      "pts": 44,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "FIRSTFRAG": 1,
+       "HEADSHOT": 1,
+       "IMPRESSIVE": 6
+      },
+      "w": {
+       "lg": [
+        43.6,
+        6,
+        2070
+       ],
+       "rg": [
+        69.2,
+        4,
+        1440
+       ],
+       "rl": [
+        20.0,
+        0,
+        54
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 215,
     "date": "2026-12-14T18:27:29Z",
@@ -25688,7 +25747,7 @@
     "mode": "ca",
     "bots": 1,
     "level": 9,
-    "levelSrc": "servidor",
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
