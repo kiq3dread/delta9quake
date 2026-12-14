@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:22:44Z",
+ "updated": "2026-12-14T18:24:36Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -7780,11 +7780,11 @@
      "games": 1736
     },
     "bot": {
-     "elo": 853.6409292245182,
-     "rango": 9,
-     "partidas": 3,
-     "ganadas": 2,
-     "nivelMax": 9
+     "elo": 875.2913172114258,
+     "rango": 10,
+     "partidas": 4,
+     "ganadas": 3,
+     "nivelMax": 10
     }
    },
    "modes": {
@@ -24919,6 +24919,31 @@
     "badgeLast": "electricista"
    },
    {
+    "id": 45,
+    "name": "Lucifer",
+    "matches": 10,
+    "wins": 7,
+    "losses": 2,
+    "kills": 105,
+    "deaths": 65,
+    "dmgPerRound": 304,
+    "acc": 39.7,
+    "nivelMax": 10,
+    "rank": 10,
+    "rankName": "Maestro II",
+    "elo": 875,
+    "legend": false,
+    "badges": [
+     "impresionante",
+     "asesino"
+    ],
+    "badgeData": {
+     "impresionante": "11 Impressive",
+     "asesino": "K/D 3.3"
+    },
+    "badgeLast": "asesino"
+   },
+   {
     "id": 34,
     "name": "kikedread",
     "matches": 68,
@@ -24967,29 +24992,6 @@
      "artillero": "73% de tu DMG con cohete, 50% de punteria"
     },
     "badgeLast": "artillero"
-   },
-   {
-    "id": 45,
-    "name": "Lucifer",
-    "matches": 10,
-    "wins": 7,
-    "losses": 2,
-    "kills": 105,
-    "deaths": 65,
-    "dmgPerRound": 304,
-    "acc": 39.7,
-    "nivelMax": 9,
-    "rank": 9,
-    "rankName": "Maestro I",
-    "elo": 854,
-    "legend": false,
-    "badges": [
-     "impresionante"
-    ],
-    "badgeData": {
-     "impresionante": "11 Impressive"
-    },
-    "badgeLast": "impresionante"
    },
    {
     "id": 52,
@@ -25451,7 +25453,7 @@
     "scoreBlue": 10,
     "bots": 1,
     "duration": 289,
-    "level": 9,
+    "level": 10,
     "quit": null,
     "players": [
      {
@@ -25685,12 +25687,12 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 9,
-    "levelSrc": "servidor",
+    "level": 10,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
-    "badge": null,
-    "badgeData": null,
+    "badge": "asesino",
+    "badgeData": "K/D 3.3",
     "scoreBot": 3,
     "scoreHum": 10,
     "scoreRed": 3,
