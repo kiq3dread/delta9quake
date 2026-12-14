@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:32:27Z",
+ "updated": "2026-12-14T18:39:50Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -7780,11 +7780,11 @@
      "games": 1736
     },
     "bot": {
-     "elo": 900.1058297461418,
-     "rango": 10,
-     "partidas": 5,
-     "ganadas": 4,
-     "nivelMax": 10
+     "elo": 923.8617939815097,
+     "rango": 11,
+     "partidas": 6,
+     "ganadas": 5,
+     "nivelMax": 11
     }
    },
    "modes": {
@@ -7882,7 +7882,7 @@
      "qcGames": 56
     }
    },
-   "lastPlayed": "2026-12-14T18:32:25Z",
+   "lastPlayed": "2026-12-14T18:39:48Z",
    "favMode": "ca",
    "style": {
     "matches": 1,
@@ -24891,7 +24891,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 216,
+  "matches": 217,
   "players": [
    {
     "id": 43,
@@ -24921,27 +24921,29 @@
    {
     "id": 45,
     "name": "Lucifer",
-    "matches": 12,
-    "wins": 9,
+    "matches": 13,
+    "wins": 10,
     "losses": 2,
-    "kills": 125,
-    "deaths": 68,
-    "dmgPerRound": 305,
-    "acc": 41.2,
-    "nivelMax": 10,
-    "rank": 10,
-    "rankName": "Maestro II",
-    "elo": 900,
+    "kills": 135,
+    "deaths": 74,
+    "dmgPerRound": 303,
+    "acc": 41.1,
+    "nivelMax": 11,
+    "rank": 11,
+    "rankName": "Gran Maestro I",
+    "elo": 924,
     "legend": false,
     "badges": [
      "impresionante",
-     "asesino"
+     "asesino",
+     "talisman"
     ],
     "badgeData": {
      "impresionante": "11 Impressive",
-     "asesino": "K/D 3.3"
+     "asesino": "K/D 3.3",
+     "talisman": "83% de los rounds"
     },
-    "badgeLast": "asesino"
+    "badgeLast": "talisman"
    },
    {
     "id": 34,
@@ -25447,13 +25449,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-14T18:39:48Z",
+    "map": "thunderstruck",
+    "scoreRed": 6,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 370,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 45,
+      "name": "Lucifer",
+      "kills": 10,
+      "deaths": 6,
+      "dmg": 4628,
+      "dmgTaken": 3539,
+      "acc": 40.3,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-14T18:32:25Z",
     "map": "thunderstruck",
     "scoreRed": 2,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 252,
-    "level": 9,
+    "level": 11,
     "quit": null,
     "players": [
      {
@@ -25654,35 +25679,12 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-14T04:38:51Z",
-    "map": "thunderstruck",
-    "scoreRed": 8,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 475,
-    "level": 6,
-    "quit": null,
-    "players": [
-     {
-      "id": 34,
-      "name": "kikedread",
-      "kills": 10,
-      "deaths": 8,
-      "dmg": 4923,
-      "dmgTaken": 4482,
-      "acc": 38.4,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
    {
-    "n": 216,
-    "date": "2026-12-14T18:32:25Z",
+    "n": 217,
+    "date": "2026-12-14T18:39:48Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
     "mode": "ca",
@@ -25693,6 +25695,71 @@
     "rankUp": null,
     "badge": null,
     "badgeData": null,
+    "scoreBot": 6,
+    "scoreHum": 10,
+    "scoreRed": 6,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 370,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 45,
+      "name": "Lucifer",
+      "kills": 10,
+      "deaths": 6,
+      "dmg": 4628,
+      "dmgTaken": 3539,
+      "acc": 40.3,
+      "pts": 55,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 2,
+       "COMBOKILL": 1,
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 8
+      },
+      "w": {
+       "lg": [
+        39.4,
+        3,
+        1608
+       ],
+       "rg": [
+        62.2,
+        3,
+        1840
+       ],
+       "rl": [
+        42.6,
+        2,
+        1111
+       ],
+       "sg": [
+        45.0,
+        1,
+        45
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "n": 216,
+    "date": "2026-12-14T18:32:25Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 11,
+    "levelSrc": "registro",
+    "exam": false,
+    "rankUp": null,
+    "badge": "talisman",
+    "badgeData": "83% de los rounds",
     "scoreBot": 2,
     "scoreHum": 10,
     "scoreRed": 2,
