@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:16:03Z",
+ "updated": "2026-12-14T18:17:14Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -7780,10 +7780,10 @@
      "games": 1736
     },
     "bot": {
-     "elo": 830.380126506045,
+     "elo": 853.6409292245182,
      "rango": 9,
-     "partidas": 2,
-     "ganadas": 1,
+     "partidas": 3,
+     "ganadas": 2,
      "nivelMax": 9
     }
    },
@@ -7882,7 +7882,7 @@
      "qcGames": 56
     }
    },
-   "lastPlayed": "2026-12-14T18:16:01Z",
+   "lastPlayed": "2026-12-14T18:17:12Z",
    "favMode": "ca",
    "style": {
     "matches": 1,
@@ -24891,7 +24891,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 212,
+  "matches": 213,
   "players": [
    {
     "id": 43,
@@ -24988,6 +24988,29 @@
     "badgeLast": null
    },
    {
+    "id": 45,
+    "name": "Lucifer",
+    "matches": 9,
+    "wins": 6,
+    "losses": 2,
+    "kills": 95,
+    "deaths": 62,
+    "dmgPerRound": 306,
+    "acc": 38.6,
+    "nivelMax": 9,
+    "rank": 9,
+    "rankName": "Maestro I",
+    "elo": 854,
+    "legend": false,
+    "badges": [
+     "impresionante"
+    ],
+    "badgeData": {
+     "impresionante": "11 Impressive"
+    },
+    "badgeLast": "impresionante"
+   },
+   {
     "id": 62,
     "name": "sg4_",
     "matches": 7,
@@ -25005,29 +25028,6 @@
     "badges": [],
     "badgeData": {},
     "badgeLast": null
-   },
-   {
-    "id": 45,
-    "name": "Lucifer",
-    "matches": 8,
-    "wins": 5,
-    "losses": 2,
-    "kills": 94,
-    "deaths": 62,
-    "dmgPerRound": 306,
-    "acc": 38.5,
-    "nivelMax": 9,
-    "rank": 9,
-    "rankName": "Maestro I",
-    "elo": 830,
-    "legend": false,
-    "badges": [
-     "impresionante"
-    ],
-    "badgeData": {
-     "impresionante": "11 Impressive"
-    },
-    "badgeLast": "impresionante"
    },
    {
     "id": 15,
@@ -25445,6 +25445,31 @@
   ],
   "recent": [
    {
+    "date": "2026-12-14T18:17:12Z",
+    "map": "thunderstruck",
+    "scoreRed": -999,
+    "scoreBlue": 1,
+    "bots": 2,
+    "duration": 24,
+    "level": 9,
+    "quit": [
+     "bot"
+    ],
+    "players": [
+     {
+      "id": 45,
+      "name": "Lucifer",
+      "kills": 1,
+      "deaths": 0,
+      "dmg": 360,
+      "dmgTaken": 200,
+      "acc": 43.4,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-14T18:16:01Z",
     "map": "thunderstruck",
     "scoreRed": 2,
@@ -25650,34 +25675,67 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-12T21:59:58Z",
-    "map": "thunderstruck",
-    "scoreRed": 1,
-    "scoreBlue": -999,
-    "bots": 1,
-    "duration": 195,
-    "level": 9,
-    "quit": [
-     "kikedread"
-    ],
-    "players": [
-     {
-      "id": 34,
-      "name": "kikedread",
-      "kills": 6,
-      "deaths": 1,
-      "dmg": 2234,
-      "dmgTaken": 1799,
-      "acc": 41.7,
-      "quit": true,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 213,
+    "date": "2026-12-14T18:17:12Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 2,
+    "level": 9,
+    "levelSrc": "registro",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": -999,
+    "scoreHum": 1,
+    "scoreRed": -999,
+    "scoreBlue": 1,
+    "botsRed": 2,
+    "botsBlue": 0,
+    "duration": 24,
+    "botQuit": true,
+    "players": [
+     {
+      "id": 45,
+      "name": "Lucifer",
+      "kills": 1,
+      "deaths": 0,
+      "dmg": 360,
+      "dmgTaken": 200,
+      "acc": 43.4,
+      "pts": 4,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 1
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        42.6,
+        0,
+        120
+       ],
+       "rg": [
+        75.0,
+        1,
+        240
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 212,
     "date": "2026-12-14T18:16:01Z",
@@ -25686,7 +25744,7 @@
     "mode": "ca",
     "bots": 1,
     "level": 9,
-    "levelSrc": "servidor",
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
