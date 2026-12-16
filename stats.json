@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T07:25:30Z",
+ "updated": "2026-12-16T21:25:33Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -1602,6 +1602,23 @@
      "elo": 1500,
      "qcGames": 0
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -1620,23 +1637,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -1751,12 +1751,12 @@
    "name": "Ar3Z",
    "country": "cl",
    "clan": "^5SkF ^1乂",
-   "elo": 1821,
+   "elo": 1782,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1821,
-     "games": 615
+     "ca": 1782,
+     "games": 618
     },
     "bot": null
    },
@@ -1812,8 +1812,8 @@
        "kills": 5
       }
      },
-     "elo": 1821,
-     "qcGames": 615
+     "elo": 1782,
+     "qcGames": 618
     },
     "ctf": {
      "matches": 0,
@@ -1965,12 +1965,12 @@
    "name": "brave",
    "country": "cl",
    "clan": "^6vzx.",
-   "elo": 1609,
+   "elo": 1621,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1609,
-     "games": 2446
+     "ca": 1621,
+     "games": 2454
     },
     "bot": null
    },
@@ -2030,8 +2030,8 @@
        "kills": 1
       }
      },
-     "elo": 1609,
-     "qcGames": 2446
+     "elo": 1621,
+     "qcGames": 2454
     },
     "ctf": {
      "matches": 0,
@@ -2143,6 +2143,23 @@
      "elo": 1673,
      "qcGames": 301
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -2195,23 +2212,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -2687,12 +2687,12 @@
    "name": "noghost",
    "country": "ar",
    "clan": "^5gs^7",
-   "elo": 1863,
+   "elo": 1854,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1863,
-     "games": 1464
+     "ca": 1854,
+     "games": 1469
     },
     "bot": null
    },
@@ -2749,8 +2749,8 @@
        "kills": 0
       }
      },
-     "elo": 1863,
-     "qcGames": 1464
+     "elo": 1854,
+     "qcGames": 1469
     },
     "ctf": {
      "matches": 0,
@@ -3384,12 +3384,12 @@
    "name": "forxak",
    "country": "cl",
    "clan": "^7wsR^3.^5-",
-   "elo": 2704,
+   "elo": 2718,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2704,
-     "games": 1056
+     "ca": 2718,
+     "games": 1058
     },
     "bot": null
    },
@@ -3444,8 +3444,8 @@
        "kills": 5
       }
      },
-     "elo": 2704,
-     "qcGames": 1056
+     "elo": 2718,
+     "qcGames": 1058
     },
     "ctf": {
      "matches": 0,
@@ -5665,12 +5665,12 @@
    "name": "KAKAROTTO",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
-   "elo": 1754,
+   "elo": 1746,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1754,
-     "games": 2168
+     "ca": 1746,
+     "games": 2173
     },
     "bot": null
    },
@@ -5731,8 +5731,8 @@
        "kills": 0
       }
      },
-     "elo": 1754,
-     "qcGames": 2168
+     "elo": 1746,
+     "qcGames": 2173
     },
     "duel": {
      "matches": 0,
@@ -7652,12 +7652,12 @@
    "name": "MikeDaniels",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
-   "elo": 1405,
+   "elo": 1395,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1405,
-     "games": 1174
+     "ca": 1395,
+     "games": 1178
     },
     "bot": {
      "elo": 945.1827596400769,
@@ -7724,8 +7724,8 @@
        "kills": 68
       }
      },
-     "elo": 1405,
-     "qcGames": 1174
+     "elo": 1395,
+     "qcGames": 1178
     },
     "ra3": {
      "matches": 3,
@@ -7935,12 +7935,12 @@
    "name": "monohaki",
    "country": "cl",
    "clan": null,
-   "elo": 1879,
+   "elo": 1836,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1879,
-     "games": 1205
+     "ca": 1836,
+     "games": 1216
     },
     "bot": null
    },
@@ -8001,8 +8001,8 @@
        "kills": 7
       }
      },
-     "elo": 1879,
-     "qcGames": 1205
+     "elo": 1836,
+     "qcGames": 1216
     },
     "duel": {
      "matches": 0,
@@ -8084,15 +8084,15 @@
     }
    },
    "id": 46,
-   "name": "Lucifer",
+   "name": "Tyr",
    "country": "cl",
    "clan": null,
-   "elo": 1835,
+   "elo": 1851,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1835,
-     "games": 1756
+     "ca": 1851,
+     "games": 1762
     },
     "bot": {
      "elo": 938.4396149146214,
@@ -8159,8 +8159,8 @@
        "kills": 1
       }
      },
-     "elo": 1835,
-     "qcGames": 1756
+     "elo": 1851,
+     "qcGames": 1762
     },
     "duel": {
      "matches": 0,
@@ -8198,44 +8198,7 @@
     }
    },
    "lastPlayed": "2026-12-14T18:39:48Z",
-   "favMode": "ca",
-   "style": {
-    "matches": 1,
-    "primary": null,
-    "unlocked": [],
-    "close": false,
-    "progress": {
-     "francotirador": 0.063,
-     "electricista": 1,
-     "artillero": 0.605,
-     "todoterreno": 0.11,
-     "asesino": 1,
-     "demoledor": 1,
-     "muralla": 1,
-     "ablandador": 0.808,
-     "ojo": 1,
-     "impresionante": 0.0,
-     "talisman": 0.2,
-     "pro": 0.1
-    },
-    "metrics": {
-     "kd": 3.333,
-     "dpm": 773.83,
-     "rpm": 520.638,
-     "acc": 38.482,
-     "wr": 1.0,
-     "lg": 0.663,
-     "rg": 0.022,
-     "rl": 0.302,
-     "lga": 38.104,
-     "rga": 100.0,
-     "rla": 44.186,
-     "imp": 0.0,
-     "tipos": 5
-    }
-   },
-   "sh": "c05af96363c4ef572072",
-   "avatar": "https://avatars.fastly.steamstatic.com/590c4013165508ecaa4d5c08b1933ec50bfe8fe0_full.jpg"
+   "favMode": "ca"
   },
   {
    "matches": 1,
@@ -9231,12 +9194,12 @@
    "name": "paltafari",
    "country": "cl",
    "clan": null,
-   "elo": 1389,
+   "elo": 1438,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1389,
-     "games": 357
+     "ca": 1438,
+     "games": 359
     },
     "bot": null
    },
@@ -9287,8 +9250,8 @@
        "kills": 1
       }
      },
-     "elo": 1389,
-     "qcGames": 357
+     "elo": 1438,
+     "qcGames": 359
     },
     "duel": {
      "matches": 0,
@@ -9306,23 +9269,6 @@
      "weapons": {},
      "elo": 1500,
      "qcGames": 2
-    },
-    "tdm": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
     },
     "ctf": {
      "matches": 0,
@@ -9359,6 +9305,23 @@
      "qcGames": 0
     },
     "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -9434,12 +9397,12 @@
    "name": "Parkarasyte",
    "country": "ar",
    "clan": "^1INF ^7†",
-   "elo": 2307,
+   "elo": 2335,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2307,
-     "games": 1571
+     "ca": 2335,
+     "games": 1576
     },
     "bot": {
      "elo": 855.8446834562976,
@@ -9499,8 +9462,8 @@
        "kills": 0
       }
      },
-     "elo": 2307,
-     "qcGames": 1571
+     "elo": 2335,
+     "qcGames": 1576
     },
     "ctf": {
      "matches": 0,
@@ -10634,12 +10597,12 @@
    "name": "^3Rodri.",
    "country": "cl",
    "clan": "^1w4r |",
-   "elo": 2122,
+   "elo": 2138,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2122,
-     "games": 1185
+     "ca": 2138,
+     "games": 1198
     },
     "bot": null
    },
@@ -10686,8 +10649,8 @@
        "kills": 0
       }
      },
-     "elo": 2122,
-     "qcGames": 1185
+     "elo": 2138,
+     "qcGames": 1198
     }
    },
    "lastPlayed": "2026-11-18T19:56:00Z",
@@ -10963,12 +10926,12 @@
    "name": "ser",
    "country": "cl",
    "clan": null,
-   "elo": 1723,
+   "elo": 1737,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1723,
-     "games": 2625
+     "ca": 1737,
+     "games": 2635
     },
     "bot": null
    },
@@ -11027,8 +10990,8 @@
        "kills": 0
       }
      },
-     "elo": 1723,
-     "qcGames": 2625
+     "elo": 1737,
+     "qcGames": 2635
     },
     "ra3": {
      "matches": 3,
@@ -11263,12 +11226,12 @@
    "name": "s1mpmato",
    "country": "cl",
    "clan": "^6vzx.",
-   "elo": 2048,
+   "elo": 2037,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2048,
-     "games": 2435
+     "ca": 2037,
+     "games": 2436
     },
     "bot": {
      "elo": 831.2849867403106,
@@ -11335,8 +11298,8 @@
        "kills": 2
       }
      },
-     "elo": 2048,
-     "qcGames": 2435
+     "elo": 2037,
+     "qcGames": 2436
     },
     "ctf": {
      "matches": 0,
@@ -11460,6 +11423,23 @@
      "elo": 1479,
      "qcGames": 1
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -11512,23 +11492,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -12409,12 +12372,12 @@
    "name": "t-800",
    "country": "cl",
    "clan": "^2<^6))^2><",
-   "elo": 2475,
+   "elo": 2484,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2475,
-     "games": 1532
+     "ca": 2484,
+     "games": 1535
     },
     "bot": null
    },
@@ -12473,8 +12436,8 @@
        "kills": 0
       }
      },
-     "elo": 2475,
-     "qcGames": 1532
+     "elo": 2484,
+     "qcGames": 1535
     },
     "duel": {
      "matches": 0,
@@ -12875,6 +12838,23 @@
      "elo": 1500,
      "qcGames": 0
     },
+    "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -12893,23 +12873,6 @@
      "qcGames": 0
     },
     "ffa": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "ft": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -13070,7 +13033,7 @@
      "elo": 1500,
      "qcGames": 7
     },
-    "duel": {
+    "ffa": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -13087,7 +13050,7 @@
      "elo": 1500,
      "qcGames": 2
     },
-    "ffa": {
+    "duel": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -13357,12 +13320,12 @@
    "name": "yisus",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
-   "elo": 1531,
+   "elo": 1502,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1531,
-     "games": 824
+     "ca": 1502,
+     "games": 828
     },
     "bot": {
      "elo": 893.7922850613575,
@@ -13433,8 +13396,8 @@
        "kills": 0
       }
      },
-     "elo": 1531,
-     "qcGames": 824
+     "elo": 1502,
+     "qcGames": 828
     },
     "otro": {
      "matches": 1,
@@ -13827,12 +13790,12 @@
    "name": "zthink",
    "country": "cl",
    "clan": "^5SkF ^1乂",
-   "elo": 1696,
+   "elo": 1652,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1696,
-     "games": 1257
+     "ca": 1652,
+     "games": 1259
     },
     "bot": null
    },
@@ -13885,8 +13848,8 @@
        "kills": 0
       }
      },
-     "elo": 1696,
-     "qcGames": 1257
+     "elo": 1652,
+     "qcGames": 1259
     }
    },
    "lastPlayed": "2026-11-25T02:22:00Z",
@@ -14621,12 +14584,12 @@
    "name": "✠=Hakai=✠",
    "country": "cl",
    "clan": null,
-   "elo": 1641,
+   "elo": 1605,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1641,
-     "games": 1378
+     "ca": 1605,
+     "games": 1382
     },
     "bot": null
    },
@@ -14681,8 +14644,8 @@
        "kills": 1
       }
      },
-     "elo": 1641,
-     "qcGames": 1378
+     "elo": 1605,
+     "qcGames": 1382
     }
    },
    "lastPlayed": "2026-11-18T19:19:00Z",
@@ -16329,7 +16292,7 @@
    "scoreBlue": 3,
    "red": [
     {
-     "name": "Lucifer",
+     "name": "Tyr",
      "kills": 10,
      "deaths": 3,
      "dmg": 3946,
@@ -16426,7 +16389,7 @@
      }
     }
    ],
-   "mvp": "Lucifer",
+   "mvp": "Tyr",
    "leastDmg": "MikeDaniels"
   },
   {
@@ -16440,7 +16403,7 @@
    "scoreBlue": 3,
    "red": [
     {
-     "name": "Lucifer",
+     "name": "Tyr",
      "kills": 10,
      "deaths": 3,
      "dmg": 4264,
@@ -16524,7 +16487,7 @@
      }
     }
    ],
-   "mvp": "Lucifer",
+   "mvp": "Tyr",
    "leastDmg": "MikeDaniels"
   },
   {
@@ -16538,7 +16501,7 @@
    "scoreBlue": 4,
    "red": [
     {
-     "name": "Lucifer",
+     "name": "Tyr",
      "kills": 10,
      "deaths": 4,
      "dmg": 4127,
@@ -16612,7 +16575,7 @@
      }
     }
    ],
-   "mvp": "Lucifer",
+   "mvp": "Tyr",
    "leastDmg": "MikeDaniels"
   },
   {
@@ -24557,7 +24520,7 @@
    "role": "Miembro",
    "verified": true,
    "clan": "^2『^0Δ9^2』",
-   "elo": 1531,
+   "elo": 1502,
    "bot": {
     "elo": 893.7922850613575,
     "rango": 10,
@@ -24572,7 +24535,7 @@
    "role": "Miembro",
    "verified": true,
    "clan": "^2『^0Δ9^2』",
-   "elo": 1405,
+   "elo": 1395,
    "bot": {
     "elo": 945.1827596400769,
     "rango": 11,
@@ -24587,7 +24550,7 @@
    "role": "Miembro",
    "verified": true,
    "clan": "^2『^0Δ9^2』",
-   "elo": 1754,
+   "elo": 1746,
    "bot": null
   },
   {
@@ -24682,7 +24645,7 @@
    },
    {
     "id": 46,
-    "name": "Lucifer",
+    "name": "Tyr",
     "matches": 13,
     "wins": 10,
     "losses": 2,
@@ -25268,7 +25231,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 6,
       "dmg": 4628,
@@ -25291,7 +25254,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 2,
       "dmg": 3564,
@@ -25314,7 +25277,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 1,
       "dmg": 3489,
@@ -25337,7 +25300,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 3,
       "dmg": 3739,
@@ -25362,7 +25325,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 1,
       "deaths": 0,
       "dmg": 360,
@@ -25385,7 +25348,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 2,
       "dmg": 3636,
@@ -25642,7 +25605,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 6,
       "dmg": 4628,
@@ -25707,7 +25670,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 2,
       "dmg": 3564,
@@ -25766,7 +25729,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 1,
       "dmg": 3489,
@@ -25825,7 +25788,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 3,
       "dmg": 3739,
@@ -25883,7 +25846,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 1,
       "deaths": 0,
       "dmg": 360,
@@ -25941,7 +25904,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 2,
       "dmg": 3636,
@@ -29379,7 +29342,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 9,
       "deaths": 10,
       "dmg": 5185,
@@ -29449,7 +29412,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 5,
       "dmg": 4476,
@@ -30401,7 +30364,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 0,
       "dmg": 3181,
@@ -30465,7 +30428,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 0,
       "dmg": 3161,
@@ -30525,7 +30488,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 10,
       "deaths": 1,
       "dmg": 3415,
@@ -38840,7 +38803,7 @@
     "players": [
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 9,
       "deaths": 10,
       "dmg": 4541,
@@ -39562,7 +39525,7 @@
      },
      {
       "id": 46,
-      "name": "Lucifer",
+      "name": "Tyr",
       "kills": 26,
       "deaths": 34,
       "dmg": 2080,
