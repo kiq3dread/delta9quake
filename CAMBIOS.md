@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-17
 
+**Bot Training: comenzó la Temporada 1 (17 de diciembre al 16 de enero)** (yisus)
+- `index.html`: cartel "Bot Training · Temporada 1" en la portada, con enlace a `bot.html`.
+- `bot.html`: portada "La Temporada 1 ya comenzó", con las fechas y los días que quedan. Las Novedades cuentan D-AI-bot9, la calibración de 3 matches, la insignia como llave para subir, la escala 1 contra 1 y los comandos nuevos. Sale "Próximamente" (ya está hecho).
+- `bot.html`: el apartado parte de cero con la temporada y la página se muestra también cuando todavía no hay partidas. Las estadísticas anteriores quedan en la pestaña **Pretemporada** (`bot_pretemporada.json`, archivo fijo): no cuentan para la temporada.
+
 **Servidores en vivo: salían caídos porque cambió la IP del PC del clan** (kike)
 - La IP pública pasó de `181.43.46.49` a `181.43.46.10`, y la web buscaba nuestros servidores en ql.syncore.org con la IP vieja: los mostraba OFFLINE aunque estaban arriba.
 - `api/servers.js`: IP nueva y, si la dirección exacta no aparece, busca el **mismo puerto con "Delta9quake.com" en el nombre** del servidor. El botón ENTRAR usa la dirección encontrada. Así un cambio de IP ya no los deja como caídos.
