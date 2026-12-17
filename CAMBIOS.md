@@ -8,6 +8,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - La IP pública pasó de `181.43.46.49` a `181.43.46.10`, y la web buscaba nuestros servidores en ql.syncore.org con la IP vieja: los mostraba OFFLINE aunque estaban arriba.
 - `api/servers.js`: IP nueva y, si la dirección exacta no aparece, busca el **mismo puerto con "Delta9quake.com" en el nombre** del servidor. El botón ENTRAR usa la dirección encontrada. Así un cambio de IP ya no los deja como caídos.
 - `index.html` / `live.js`: IP nueva en el botón "Entrar al servidor" y en el respaldo; el botón se actualiza solo con la dirección real del Multi-Mod.
+- Después (pedido de kike): la IP se saca del dominio **`delta9.servebeer.com`** (No-IP, lo mantiene al día el DUC del PC del clan). Las tarjetas muestran y copian `delta9.servebeer.com:puerto` para el `/connect` de la consola; los botones ENTRAR (`steam://`) siguen con la IP que da ese dominio. En celular la dirección va con letra un poco más chica para que la tarjeta no se salga (probado a 360 y 375 px).
 
 ## 2026-12-12
 

@@ -46,7 +46,7 @@
         ${names ? `<ul class="srv-list">${names}</ul>` : `<p class="srv-empty">${s.online ? (s.bots ? `Solo bots (${s.bots}) · ¡entra a jugar!` : 'Vacío · ¡sé el primero!') : (nd ? 'El estado en vivo se ve en la web publicada (delta9quake.com).' : 'El servidor no aparece en el listado ahora.')}</p>`}
         <span class="srv-lbl">Últimas partidas</span>
         ${ultimas(s)}
-        <div class="srv-foot"><button type="button" class="srv-ip" data-ip="${esc(s.address)}" title="Copiar la IP"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0zM12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><code>${esc(s.address)}</code><span class="srv-ok">Copiar</span></button></div>
+        <div class="srv-foot"><button type="button" class="srv-ip" data-ip="${esc(s.host || s.address)}" title="Copiar la dirección"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0zM12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><code>${esc(s.host || s.address)}</code><span class="srv-ok">Copiar</span></button></div>
       </div>`;
     }).join('');
   }
@@ -59,7 +59,7 @@
     pill.dataset.live = '1';
     pill.innerHTML = `<span class="dot ${anyOn ? '' : 'off'}"></span>
       <span>${anyOn ? `<b>${total}</b> jugando en ${data.servers.filter(s => s.online).length} servidores${main.online ? ` · ${esc(main.label)}: <b>${esc(main.map)}</b>` : ''}` : 'Servidores sin respuesta'}</span>
-      <span class="addr">${esc(main.address)}</span>
+      <span class="addr">${esc(main.host || main.address)}</span>
       <a class="btn" href="${esc(main.connect)}">▶ Entrar</a>`;
   }
 
@@ -118,9 +118,9 @@
       // sin estado en vivo: igual se listan los servidores, como apagados
       renderBar({ servers: [{ label: 'Multi-Mod', unknown: true, list: [] }, { label: 'Rocket Arena 3 · Público', unknown: true, list: [] }, { label: 'Bot Training', unknown: true, list: [] }] });
       if (cards && !cards.querySelector('.srv')) renderCards({ servers: [
-        { address: '181.43.46.10:27962', label: 'Multi-Mod', main: true, online: false, unknown: true, name: 'Multi-Mod', list: [], connect: 'steam://connect/181.43.46.10:27962' },
-        { address: '181.43.46.10:27960', label: 'Rocket Arena 3 · Público', online: false, unknown: true, name: 'Rocket Arena 3 · Público', list: [], connect: 'steam://connect/181.43.46.10:27960' },
-        { address: '181.43.46.10:27961', label: 'Bot Training', online: false, unknown: true, name: 'Bot Training', list: [], connect: 'steam://connect/181.43.46.10:27961' }] });
+        { address: '181.43.46.10:27962', host: 'delta9.servebeer.com:27962', label: 'Multi-Mod', main: true, online: false, unknown: true, name: 'Multi-Mod', list: [], connect: 'steam://connect/181.43.46.10:27962' },
+        { address: '181.43.46.10:27960', host: 'delta9.servebeer.com:27960', label: 'Rocket Arena 3 · Público', online: false, unknown: true, name: 'Rocket Arena 3 · Público', list: [], connect: 'steam://connect/181.43.46.10:27960' },
+        { address: '181.43.46.10:27961', host: 'delta9.servebeer.com:27961', label: 'Bot Training', online: false, unknown: true, name: 'Bot Training', list: [], connect: 'steam://connect/181.43.46.10:27961' }] });
     }
   }
   load();
