@@ -109,15 +109,18 @@
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
       renderCards(data); renderPill(data); renderMembers(data); renderSum(data); renderBar(data);
+      // botón "Entrar al servidor" de la portada: dirección real del Multi-Mod (por si cambió la IP)
+      const main = (data.servers || []).find(s => s.main && s.online), btn = document.getElementById('connectMain');
+      if (main && btn) btn.href = main.connect;
       const up = document.getElementById('liveUpdated');
       if (up) up.textContent = 'Actualizado ' + new Date(data.updated).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
       // sin estado en vivo: igual se listan los servidores, como apagados
       renderBar({ servers: [{ label: 'Multi-Mod', unknown: true, list: [] }, { label: 'Rocket Arena 3 · Público', unknown: true, list: [] }, { label: 'Bot Training', unknown: true, list: [] }] });
       if (cards && !cards.querySelector('.srv')) renderCards({ servers: [
-        { address: '181.43.46.49:27962', label: 'Multi-Mod', main: true, online: false, unknown: true, name: 'Multi-Mod', list: [], connect: 'steam://connect/181.43.46.49:27962' },
-        { address: '181.43.46.49:27960', label: 'Rocket Arena 3 · Público', online: false, unknown: true, name: 'Rocket Arena 3 · Público', list: [], connect: 'steam://connect/181.43.46.49:27960' },
-        { address: '181.43.46.49:27961', label: 'Bot Training', online: false, unknown: true, name: 'Bot Training', list: [], connect: 'steam://connect/181.43.46.49:27961' }] });
+        { address: '181.43.46.10:27962', label: 'Multi-Mod', main: true, online: false, unknown: true, name: 'Multi-Mod', list: [], connect: 'steam://connect/181.43.46.10:27962' },
+        { address: '181.43.46.10:27960', label: 'Rocket Arena 3 · Público', online: false, unknown: true, name: 'Rocket Arena 3 · Público', list: [], connect: 'steam://connect/181.43.46.10:27960' },
+        { address: '181.43.46.10:27961', label: 'Bot Training', online: false, unknown: true, name: 'Bot Training', list: [], connect: 'steam://connect/181.43.46.10:27961' }] });
     }
   }
   load();

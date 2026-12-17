@@ -2,6 +2,13 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-17
+
+**Servidores en vivo: salían caídos porque cambió la IP del PC del clan** (kike)
+- La IP pública pasó de `181.43.46.49` a `181.43.46.10`, y la web buscaba nuestros servidores en ql.syncore.org con la IP vieja: los mostraba OFFLINE aunque estaban arriba.
+- `api/servers.js`: IP nueva y, si la dirección exacta no aparece, busca el **mismo puerto con "Delta9quake.com" en el nombre** del servidor. El botón ENTRAR usa la dirección encontrada. Así un cambio de IP ya no los deja como caídos.
+- `index.html` / `live.js`: IP nueva en el botón "Entrar al servidor" y en el respaldo; el botón se actualiza solo con la dirección real del Multi-Mod.
+
 ## 2026-12-12
 
 **Bot Training: Novedades más llamativas y plegadas** (kike)
