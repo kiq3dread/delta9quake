@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T03:35:08Z",
+ "updated": "2026-12-17T04:09:17Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6152,7 +6152,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-17T03:34:08Z",
+   "lastPlayed": "2026-12-17T04:09:15Z",
    "favMode": "ca",
    "style": {
     "matches": 27,
@@ -24932,7 +24932,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 220,
+  "matches": 221,
   "players": [
    {
     "id": 76,
@@ -25012,11 +25012,11 @@
    {
     "id": 35,
     "name": "kikedread",
-    "matches": 68,
+    "matches": 69,
     "wins": 32,
-    "losses": 34,
-    "kills": 595,
-    "deaths": 688,
+    "losses": 35,
+    "kills": 601,
+    "deaths": 698,
     "dmgPerRound": 245,
     "acc": 36.3,
     "nivelMax": 9,
@@ -25490,6 +25490,29 @@
   ],
   "recent": [
    {
+    "date": "2026-12-17T04:09:15Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": 6,
+    "bots": 1,
+    "duration": 414,
+    "level": 9,
+    "quit": null,
+    "players": [
+     {
+      "id": 35,
+      "name": "kikedread",
+      "kills": 6,
+      "deaths": 10,
+      "dmg": 3670,
+      "dmgTaken": 4481,
+      "acc": 34.5,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2026-12-14T23:17:06Z",
     "map": "thunderstruck",
     "scoreRed": 4,
@@ -25697,32 +25720,74 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-14T17:37:03Z",
-    "map": "thunderstruck",
-    "scoreRed": 9,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 403,
-    "level": 11,
-    "quit": null,
-    "players": [
-     {
-      "id": 44,
-      "name": "MikeDaniels",
-      "kills": 10,
-      "deaths": 9,
-      "dmg": 5010,
-      "dmgTaken": 5191,
-      "acc": 42.2,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 221,
+    "date": "2026-12-17T04:09:15Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 9,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 10,
+    "scoreHum": 6,
+    "scoreRed": 10,
+    "scoreBlue": 6,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 414,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 35,
+      "name": "kikedread",
+      "kills": 6,
+      "deaths": 10,
+      "dmg": 3670,
+      "dmgTaken": 4481,
+      "acc": 34.5,
+      "pts": 40,
+      "quit": null,
+      "team": 2,
+      "won": false,
+      "medals": {
+       "ACCURACY": 5,
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 1,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        3.7,
+        0,
+        0
+       ],
+       "lg": [
+        31.5,
+        1,
+        786
+       ],
+       "rg": [
+        41.7,
+        0,
+        400
+       ],
+       "rl": [
+        53.9,
+        5,
+        2484
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 220,
     "date": "2026-12-14T23:17:06Z",
