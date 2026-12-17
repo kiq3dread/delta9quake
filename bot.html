@@ -96,6 +96,11 @@ h2 small{font:500 .72rem var(--body);letter-spacing:0;text-transform:none;color:
 .nov-eyebrow{display:inline-block;font:700 .66rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#0b0c0f;background:var(--gold);padding:.2rem .55rem;border-radius:4px}
 .nov-title{margin:.6rem 0 .25rem;font:700 clamp(1.45rem,4.6vw,2.4rem)/1.08 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 18px rgba(255,176,32,.45)}
 .nov-lead{margin:0 0 .4rem;font:600 clamp(.85rem,2.4vw,1rem) var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.temps{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.6rem 0 1.2rem}
+.temps button{cursor:pointer;font:700 .86rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:.6rem 1.1rem}
+.temps button.on{color:#0b0c0f;background:var(--gold);border-color:var(--gold)}
+.temps .tn{flex-basis:100%;margin:0;color:var(--muted);font-size:.86rem}
+.nov-fecha{margin:0 0 .5rem;font:500 .86rem/1.5 var(--mono);color:var(--fg)} .nov-fecha b{color:var(--gold)}
 .nov details,.pronto{margin-top:.7rem}
 .nov summary,.pronto summary{cursor:pointer;list-style:none;font:600 .78rem var(--mono);letter-spacing:.06em;color:var(--gold)}
 .nov summary::-webkit-details-marker,.pronto summary::-webkit-details-marker{display:none}
@@ -535,7 +540,7 @@ const fecha = iso => { if (!iso) return '—'; const d = new Date(iso);
   return d.toLocaleDateString('es-CL',{day:'numeric',month:'short',timeZone:'America/Santiago'}) + ' · ' + d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',timeZone:'America/Santiago'}); };
 const dur = s => s ? Math.floor(s/60) + ':' + String(s%60).padStart(2,'0') : '—';
 const MIN = 5;                                  // partidas mínimas para entrar a líderes y % (evita que 1 partida suelta gane todo)
-const plink = p => `<a href="stats.html#pb-${p.id}" class="pname" title="Ver todas sus partidas contra el bot">${esc(p.name)}</a>`;   // pb- = ficha, en sus partidas contra el bot
+const plink = p => `<a href="stats.html#${enPre ? 'p' : 'pb'}-${p.id}" class="pname" title="Ver su ficha">${esc(p.name)}</a>`;   // pb- = ficha, en sus partidas contra el bot
 const g = p => p.wins + p.losses;
 const wr = p => g(p) ? 100 * p.wins / g(p) : null;
 const kd = p => p.kills / Math.max(1, p.deaths);
@@ -558,6 +563,7 @@ const micon = (k, size = 22) => MIMG[k] ? `<img class="mi" src="img/medalla_${MI
 const WICON = {lg:1, rl:1, rg:1, sg:1, gl:1, pg:1, mg:1};
 const wicon = (k, size = 22) => WICON[k] ? `<img class="wi" src="img/arma_${k}.png" width="${size}" height="${size}" alt="">` : '';
 let WN = {};                                    // nombres de las armas (stats.json weaponNames)
+let PRE = null, T1 = null, enPre = false;          // pretemporada (bot_pretemporada.json, fija) o Temporada 1 (stats.json)
 let B, P = [], sortKey = 'nivel', sortDir = -1, query = '';   // de entrada: por nivel ganado; empate: K/D contra el bot
 
 function leader(title, list, val, unit) {
@@ -580,7 +586,7 @@ function tabla() {
       <td class="n">${wr(p)==null?'—':Math.round(wr(p))+'%'}</td><td class="n">${nf(p.kills)}</td><td class="n">${nf(p.deaths)}</td>
       <td class="n">${p.kills||p.deaths ? kd(p).toFixed(2) : '—'}</td><td class="n">${nf(p.dmgPerRound)}</td>
       <td class="n">${pct(p.acc)}${p.acc!=null?`<span class="bar"><i style="width:${Math.min(100,p.acc*2)}%"></i></span>`:''}</td></tr>`).join('')
-    || '<tr><td colspan="13" class="muted">Nadie con ese nombre.</td></tr>'}</tbody></table>`;
+    || `<tr><td colspan="13" class="muted">${P.length ? 'Nadie con ese nombre.' : 'Todavía no hay jugadores en esta temporada.'}</td></tr>`}</tbody></table>`;
 }
 
 // ===== Partidas recientes: examen de rango (dorado) o casual (azul); al tocar una, el detalle del match como en Amistosos =====
@@ -741,48 +747,57 @@ function render() {
   app.innerHTML = `
   <section class="sec" id="novedades">
     <div class="nov">
-    <span class="nov-eyebrow">Novedades · 12 dic 2026</span>
-    <p class="nov-title">¡Nueva versión del Bot Training!</p>
-    <p class="nov-lead">12 niveles para entrenar · desafía al Gran Maestro</p>
-    <details><summary>Ver todo lo nuevo: cómo se usa !reto, insignias, bots, mapas y comandos</summary>
-    <h3>Escalera de 12 escalones</h3>
+    <span class="nov-eyebrow">Novedades · Temporada 1</span>
+    <p class="nov-title">La Temporada 1 ya comenzó</p>
+    <p class="nov-fecha">Del <b>17 de diciembre</b> al <b>16 de enero</b> · 30 días · <span data-temp1></span></p>
+    <p class="nov-lead">Enfrenta a D-AI-bot9 · calíbrate en 3 matches · gana insignias · llega a Leyenda</p>
+    <details><summary>Ver todo lo nuevo: el bot, la calibración, las insignias y los comandos</summary>
+    <h3>Un rival que no se deja adivinar</h3>
     <ul>
-      <li>Antes eran 5 niveles; ahora son 12: <b>Novato I-II, Aprendiz I-II, Soldado I-II, Veterano I-II, Maestro I-II y Gran Maestro I-II</b>.</li>
-      <li>En la cima hay un bot nuevo y más fuerte, el <b>Gran Maestro</b>.</li>
-      <li>Quienes ya le habían ganado al Maestro en la escala anterior quedaron en el escalón 9 (Maestro I).</li>
+      <li>El bot ahora se llama <b>D-AI-bot9</b>. Unas veces te espera y otras <b>sale a buscarte</b>: se decide en cada round.</li>
+      <li>Su puntería con la LG tiene un tope en cada escalón: gana por cómo juega, no por no fallar.</li>
+      <li><b>Te estudia.</b> Recuerda tus últimas 5 partidas y se cuida de tu arma fuerte, en todos los escalones. En la calibración no: ahí todos juegan contra el mismo bot.</li>
+      <li>En un reto lleva el nombre de su escalón, por ejemplo <b>D-AI-bot9 Veterano I</b>.</li>
+      <li><b>D-AI-bot9 Alfa</b> y <b>D-AI-bot9 Omega</b> entran solos cuando juegan menos de 2 personas. Ahora juegan en el <b>escalón 10</b> (Maestro II).</li>
     </ul>
-    <h3>Cómo se usa !reto</h3>
+    <h3>Temporada 1: cómo se juega</h3>
     <ol>
-      <li>Entra al servidor de entrenamiento y escribe <code>!reto</code> en el <b>calentamiento</b>, antes de ponerte listo (F3). Si lo escribes con el match empezado, vale para el próximo.</li>
-      <li><b>Tu primer reto</b> es un match de prueba contra el escalón 5: con tu daño por round se calcula tu escalón de partida.</li>
-      <li><b>Después</b>, cada <code>!reto</code> es un match contra tu escalón siguiente. <b>Si ganas, subes.</b> Si además cumples la insignia de ese escalón, te la llevas, con festejo.</li>
-      <li>Cuenta solo el match de <b>una persona contra un bot</b> que llega al final. Si entra otra persona o se aborta, no cuenta.</li>
-      <li><code>!reto &lt;n&gt;</code>: vuelve a jugar un escalón que ya pasaste para sacar su insignia. <code>!reto ver</code>: tus insignias. <code>!reto parar</code>: cancela el reto armado. <code>!reto festejo</code>: muestra el festejo solo a ti, sin que cuente.</li>
+      <li><b>Calíbrate.</b> Escribe <code>!reto</code> en el calentamiento, antes de ponerte listo (F3). Son <b>3 matches</b> contra el escalón 5, y tu daño hecho comparado con el recibido te da tu escalón de partida: 1, 3, 5 o 7.</li>
+      <li><b>Gana insignias.</b> Desde ahí, cada <code>!reto</code> es un match contra tu escalón siguiente. Para subir tienes que <b>ganar y cumplir su insignia</b> en ese match.</li>
+      <li><b>Llega a LEYENDA.</b> El escalón 12 pide 8 de las otras 11 insignias.</li>
     </ol>
-    <h3>Insignias y tu tag</h3>
     <ul>
-      <li>Cada escalón tiene su insignia (Artillero, Electricista, Francotirador, Ojo de halcón…). Están más abajo, en <a href="#insignias">Insignias</a>.</li>
-      <li>Con 8 de las otras 11 insignias ganas <b>Pro player</b> y el título de <b>LEYENDA</b>.</li>
-      <li>En el juego, tu tag <b>alterna cada 5 segundos</b> entre tu tag de QuakeClub y tu última insignia, o LEYENDA.</li>
-      <li>Al ganar una insignia hay cartel y aplauso; al perder contra el bot, abucheo.</li>
-      <li>La insignia del escalón 4 ahora es <b>Implacable</b> (IPL): pide <b>292 de daño por round</b>. Antes era "Ablandador, 400 por kill", que contra el bot solo se lograba perdiendo rounds. <b>Ablandador</b> queda como arquetipo de juego en equipo. Quien ya la tenía la conserva con el nombre nuevo.</li>
+      <li>En cada temporada <b>todos parten de cero</b>: sin ELO, sin insignias y sin que el bot sepa nada de nadie.</li>
+      <li>Cuenta solo el match de <b>una persona contra un bot</b> que llega al final. En un reto los equipos se cierran desde el primer round.</li>
+      <li>La práctica (F3 sin <code>!reto</code>) mueve tu ELO, pero no tu escalón ni tus insignias.</li>
     </ul>
-    <h3>Bots de relleno</h3>
+    <h3>Insignias con medida propia para el 1 contra 1</h3>
     <ul>
-      <li><b>Alfa</b> y <b>Omega</b> entran solos cuando juegan menos de 2 personas y salen cuando llega gente. Juegan en el escalón 9 (Maestro I).</li>
+      <li>Artillero: 45% de tu daño con cohete y 30% de puntería · Demoledor: 285 de daño por round · Muralla: recibir 230 por round o menos · Implacable: hacer el 120% del daño que recibes</li>
+      <li>Electricista: 30% de tu daño con LG y 36% de puntería · Francotirador: 25% con rail y 35% de puntería · Impresionante: 3 Impressive · Todoterreno: LG, rail y cohete con 15% o más, ninguna sobre 55%</li>
+      <li>Ojo de halcón: 40% de puntería · Asesino: 4 rounds seguidos · Talismán: 60% de los rounds (10-6) · Pro player: 8 de las otras 11</li>
+    </ul>
+    <h3>Comandos</h3>
+    <ul>
+      <li><code>!reto</code>, <code>!insignias</code>, <code>!rango</code> y <code>!ayuda</code>: con esos cuatro basta.</li>
+      <li><code>!bot 7</code> agrega al bot de ese escalón (todos, hasta su escalón); <code>!bot sacar 7</code> lo saca y <code>!bot lista</code> muestra los que juegan.</li>
+      <li>Ya no se usan <code>!examen</code>, <code>!nivel</code>, <code>!entrenamiento</code>, <code>!reto ver</code>, <code>!reto festejo</code> ni <code>!bot &lt;nombre&gt;</code>.</li>
     </ul>
     <h3>Más</h3>
     <ul>
-      <li>Mapas nuevos con bots: <b>drunkenmummy</b>, <b>smash</b> y <b>midlifecrisis</b>.</li>
-      <li>Voces del bot renovadas.</li>
-      <li>Comandos: <code>!rango</code> (tu escalón y tu ELO contra el bot), <code>!rango top</code>, <code>!rango conectados</code>, <code>!insignias [n]</code>, <code>!bot lista</code> (contra qué escalón juegas) y <code>!ayuda reto</code> (toda la ayuda en el juego).</li>
+      <li>Bienvenida al entrar y presentación del rival antes de cada reto.</li>
+      <li>Sonidos nuevos: busca con <code>!sonidos &lt;palabra&gt;</code>.</li>
     </ul>
     </details>
-    </div>
-    <details class="pronto"><summary><b>Próximamente</b> · el bot cambia de nombre (ver más)</summary>
-      <p>El bot pasará a llamarse <b>D-AI-bot9</b>. Los de relleno serán <b>D-AI-bot9 Alfa</b> y <b>D-AI-bot9 Omega</b>, y el bot del reto llevará su escalón, por ejemplo <b>D-AI-bot9 Veterano I</b>.</p>
-      <p>También habrá bienvenida al entrar y presentación del rival antes de cada reto.</p>
-    </details></section>
+    </div></section>
+
+  <div class="temps" id="temps">
+    <button type="button" data-t="1" class="${enPre ? '' : 'on'}" aria-pressed="${!enPre}">Temporada 1</button>
+    <button type="button" data-t="0" class="${enPre ? 'on' : ''}" aria-pressed="${enPre}">Pretemporada</button>
+    ${enPre ? '<p class="tn">Estadísticas de <b>antes</b> del 17 de diciembre de 2026, con los niveles e insignias de esa época. Quedan de recuerdo: <b>no cuentan para la Temporada 1</b>.</p>' : ''}
+  </div>
+
+  ${P.length ? '' : '<section class="sec"><div class="box empty">Todavía no hay partidas en la Temporada 1. Sé el primero: entra al servidor y escribe <b>!reto</b>.</div></section>'}
 
   ${R.length ? `<section class="sec"><h2>Récords <small>de las últimas ${R.length} partidas con detalle</small></h2>
     <div class="grid leaders recs">
@@ -792,7 +807,7 @@ function render() {
       ${larga ? rec('Partida más larga', esc(larga.players.map(j => j.name).join(', ')), dur(larga.duration), 'min', `${esc(larga.map)} · ${larga.scoreRed}–${larga.scoreBlue} · ${larga.players[0]?.won ? 'ganó' : 'perdió'}`) : ''}
     </div></section>` : ''}
 
-  <section class="sec"><h2>Líderes <small>con ${MIN} partidas o más contra el bot</small></h2>
+  ${P.length ? `<section class="sec"><h2>Líderes <small>con ${MIN} partidas o más contra el bot</small></h2>
     <div class="grid leaders top5">
       ${leader('Más partidas', [...P].sort((a,b) => b.matches - a.matches), p => p.matches, 'partidas')}
       ${leader('Mejor % de victoria', by(wr), p => Math.round(wr(p)) + '%', 'victorias')}
@@ -801,11 +816,11 @@ function render() {
       ${leader('Mejor K/D', by(kd), p => kd(p).toFixed(2), 'K/D')}
     </div></section>
 
-  <section class="sec"><h2>Humanos vs Bot <small>todas las partidas contra el bot</small></h2>
+  <section class="sec"><h2>Humanos vs Bot <small>partidas de la ${enPre ? 'pretemporada' : 'Temporada 1'}</small></h2>
     <div class="box vs">
       <div class="row"><small>Partidas</small><div class="split"><i class="h" style="flex:${W||1}">Humanos ${nf(W)}</i><i class="bt" style="flex:${Lo||1}">Bot ${nf(Lo)}</i></div></div>
       <div class="row"><small>Kills</small><div class="split"><i class="h" style="flex:${K||1}">Humanos ${nf(K)}</i><i class="bt" style="flex:${Dd||1}">Bot ${nf(Dd)}</i></div></div>
-    </div></section>
+    </div></section>` : ''}
 
   <section class="sec"><h2>Escalera <small>12 escalones, cada uno con su insignia · aquí sale quién le ganó a cada uno · en el juego: <b>!reto</b></small></h2>
     <div class="ladder">${ladder}</div></section>
@@ -819,17 +834,21 @@ function render() {
   <section class="sec" id="rankSec"><h2>Ranking completo <small>${P.length} jugadores · por nivel ganado y, si empatan, por K/D contra el bot · toca una columna para ordenar</small></h2>
     <div class="tools"><label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Buscar jugador" value="${esc(query)}"></label></div>
     <div class="tw" id="tbl">${tabla()}</div><div class="pleg-hint"></div>
-    <p class="note">Nivel ganado: el escalón más alto (1 a 12) al que le ganó al bot en cualquier match (lo de antes del 10 de diciembre, de 5 niveles, se pasó a la escala de 12). Escalón: sube con <b>!reto</b>, ganándole al escalón siguiente; si además cumples su insignia, te la llevas (si no, la sacas después con <b>!reto &lt;escalón&gt;</b>) (Novato I/II, Aprendiz I/II, Soldado I/II, Veterano I/II, Maestro I/II, Gran Maestro I/II). Toca un jugador para ver todas sus partidas contra el bot. % de victoria y líderes solo cuentan a quienes tienen ${MIN} partidas o más.</p></section>
+    <p class="note">Nivel ganado: el escalón más alto (1 a 12) al que le ganó al bot en cualquier match de la ${enPre ? 'pretemporada (lo de antes del 10 de diciembre, de 5 niveles, se pasó a la escala de 12)' : 'temporada'}. Escalón: sube con <b>!reto</b>, ganándole al escalón siguiente; desde la Temporada 1 hay que ganar y cumplir su insignia en ese match (Novato I/II, Aprendiz I/II, Soldado I/II, Veterano I/II, Maestro I/II, Gran Maestro I/II). Toca un jugador para ver todas sus partidas contra el bot. % de victoria y líderes solo cuentan a quienes tienen ${MIN} partidas o más.</p></section>
 
   ${(B.history || []).length ? `<section class="sec" id="recientes"><h2>Partidas recientes <small><span style="color:#ffcf6a">dorado = reto o examen</span> · <span style="color:#9fd0ff">azul = casual</span> · toca una para ver el detalle del match</small></h2>
     <div id="rec">${recientes()}</div>
-    <p class="note">Marcador: en los exámenes <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humano</span>; en las casuales <span style="color:#ff6b5b">equipo rojo</span> – <span style="color:var(--blue)">equipo azul</span>, con los bots en su equipo. Reto = <b>!reto</b> (o !examen) contra el escalón siguiente al tuyo: si ganas, subes; si además cumples, ganas su insignia. Casual = cualquier otra partida contra el bot; desde el 1 de diciembre el servidor de entrenamiento juega siempre contra el bot del clan (escalón 9, Maestro I). El bot no deja estadísticas propias: su fila (≈) sale de lo que hicieron y recibieron los humanos del otro equipo (si hay humanos en los dos equipos, queda sin stats).</p></section>` : ''}
+    <p class="note">Marcador: en los exámenes <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humano</span>; en las casuales <span style="color:#ff6b5b">equipo rojo</span> – <span style="color:var(--blue)">equipo azul</span>, con los bots en su equipo. Reto = <b>!reto</b> (o !examen) contra el escalón siguiente al tuyo: para subir, gana y cumple su insignia. Casual = cualquier otra partida contra el bot; si nadie eligió otro, es el ${enPre ? 'escalón 9 (Maestro I)' : 'escalón 10 (Maestro II)'}. El bot no deja estadísticas propias: su fila (≈) sale de lo que hicieron y recibieron los humanos del otro equipo (si hay humanos en los dos equipos, queda sin stats).</p></section>` : ''}
 
-  <div class="sec">
+  ${P.length ? `<div class="sec">
     <section><h2>Más activos <small>partidas ganadas y perdidas</small></h2>
       <div class="box acts">${top10.map(p => `<div class="act"><a href="stats.html#p-${p.id}" class="pname">${esc(p.name)}</a>
         <div class="tr" style="width:${100*p.matches/maxM}%"><span class="w" style="flex:${p.wins}"></span><span class="l" style="flex:${p.losses}"></span></div><span class="num">${p.matches}</span></div>`).join('')}</div></section>
-  </div>`;
+  </div>` : ''}`;
+  (() => {   // Temporada 1 del Bot Training: 30 dias, del 17-12-2026 al 16-01-2027 (hora de Chile)
+    const fin = new Date('2027-01-16T00:00:00-03:00'), n = Math.ceil((fin - Date.now()) / 864e5);
+    document.querySelectorAll('[data-temp1]').forEach(e => e.textContent = n > 1 ? `Quedan ${n} días` : n === 1 ? 'Queda 1 día' : n > -1 ? 'Último día' : 'Temporada terminada');
+  })();
   bind();
 }
 
@@ -843,20 +862,36 @@ function bindTbl() {
   app.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
     const k = th.dataset.k; sortDir = k === sortKey ? -sortDir : (k === 'name' ? 1 : -1); sortKey = k;
     document.getElementById('tbl').innerHTML = tabla(); bindTbl(); });
-  app.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.href = 'stats.html#pb-' + tr.dataset.id; });
+  app.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.href = (enPre ? 'stats.html#p-' : 'stats.html#pb-') + tr.dataset.id; });
   const tb = document.getElementById('tbl');
   plegar(document.getElementById('rankSec'), tb, () => tb.querySelectorAll('tbody tr'), () => `los ${tb.querySelectorAll('tbody tr').length} jugadores`);
+}
+
+// cambia entre la Temporada 1 y la pretemporada (esta se baja solo al pedirla)
+function poner(pre) {
+  enPre = pre; B = pre ? PRE : T1; query = ''; rf = 'all'; rn = 20;
+  P = (B.players || []).map(p => ({...p, name: limpio(p.name)}));
+  [...(B.recent || []), ...(B.history || [])].forEach(m => (m.players || []).forEach(j => j.name = limpio(j.name)));
+  render();
+  document.querySelectorAll('#temps button').forEach(b => b.onclick = async () => {
+    const aPre = b.dataset.t === '0';
+    if (aPre === enPre) return;
+    if (aPre && !PRE) {
+      b.textContent = 'Cargando…';
+      try { PRE = (await (await fetch('bot_pretemporada.json')).json()).botTraining; } catch (e) { b.textContent = 'No se pudo cargar'; return; }
+    }
+    poner(aPre);
+  });
+  if (location.hash === '#pretemporada' && !pre && !PRE) document.querySelector('#temps [data-t="0"]').click();
 }
 
 fetch('stats.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   B = d.botTraining;
   document.getElementById('updated').textContent = 'Actualizado ' + fecha(d.updated) + ' · partidas contra el bot Delta 9, aparte del ranking';
-  if (!B || !B.players?.length) { app.innerHTML = '<div class="box empty">Todavía no hay partidas contra el bot.</div>'; return; }
-  P = B.players.map(p => ({...p, name: limpio(p.name)}));
-  (B.recent || []).forEach(m => (m.players || []).forEach(j => j.name = limpio(j.name)));
-  (B.history || []).forEach(m => (m.players || []).forEach(j => j.name = limpio(j.name)));
+  if (!B) { app.innerHTML = '<div class="box empty">Todavía no hay partidas contra el bot.</div>'; return; }
+  T1 = B;
   WN = d.weaponNames || {};
-  render();
+  poner(false);
 }).catch(() => { app.innerHTML = '<div class="box empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
 })();
 </script>
