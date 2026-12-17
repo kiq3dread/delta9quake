@@ -1,20 +1,34 @@
 // Vercel Serverless Function: estado en vivo de los servidores Δ9-THC.
 // Consulta el listado público de ql.syncore.org y devuelve solo nuestros servidores.
 // Para agregar/quitar servidores, edita la lista SERVERS.
-// La IP del PC del clan es dinámica: si no aparece la dirección exacta, se busca el mismo
-// puerto con NAME_TAG en el nombre del servidor (y el botón Entrar usa la dirección encontrada).
+// La IP del PC del clan es dinámica: se saca de HOST (dominio de No-IP que mantiene al día
+// el programa DUC del PC del clan). Si aun así no aparece la dirección exacta, se busca el
+// mismo puerto con NAME_TAG en el nombre del servidor (el botón Entrar usa la dirección encontrada).
 
+const HOST = 'delta9.servebeer.com';
+const FALLBACK_IP = '181.43.46.10'; // solo si falla el DNS
 const SERVERS = [
-  { address: '181.43.46.10:27962', label: 'Multi-Mod', main: true },
-  { address: '181.43.46.10:27960', label: 'Rocket Arena 3 · Público' },
-  { address: '181.43.46.10:27961', label: 'Bot Training' },
+  { port: 27962, label: 'Multi-Mod', main: true },
+  { port: 27960, label: 'Rocket Arena 3 · Público' },
+  { port: 27961, label: 'Bot Training' },
 ];
 
 const NAME_TAG = /delta9quake\.com/i;
 const CLAN_TAG = /Δ9|∆9|THC|delta\s*9/i;
 const clean = (s) => String(s || '').replace(/\^\d/g, '').replace(/[░█]/g, '').trim();
 
+async function hostIp() {
+  try {
+    const r = await require('dns').promises.lookup(HOST, { family: 4 });
+    return r.address;
+  } catch (e) {
+    return FALLBACK_IP;
+  }
+}
+
 module.exports = async (req, res) => {
+  const ip = await hostIp();
+  for (const s of SERVERS) s.address = ip + ':' + s.port;
   const wanted = new Set(SERVERS.map((s) => s.address));
   let found = new Map();
   let error = null;
@@ -48,6 +62,7 @@ module.exports = async (req, res) => {
     const addr = (s && s.address) || cfg.address;
     return {
       address: addr,
+      host: HOST + ':' + cfg.port, // lo que se muestra y se copia para /connect
       label: cfg.label,
       main: !!cfg.main,
       online: !!s,
