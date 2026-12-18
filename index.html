@@ -272,11 +272,12 @@
 
   /* fondo de portada más alto: el arte sigue, oscurecido y difuminado, detrás del texto de bienvenida y se funde con la sección siguiente */
   .banner{height:min(50.4vw,88vh);background-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%)}
-  .hero::before{height:auto;bottom:0;filter:blur(38px) brightness(.4) saturate(1.15);-webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%)}
+  .hero::before{height:auto;bottom:0;filter:blur(38px) brightness(.36) saturate(.75);-webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%)}
   .hero .intro{margin-top:calc(-1 * min(12vw,22vh))}
   .hero{padding-bottom:15rem}
   main.wrap{margin-top:-13rem;z-index:1}
-  @media(max-width:440px){.banner{height:86vw;background-size:186vw auto;background-position:center top}.hero::before{display:block}.hero .intro{margin-top:-22vw}.hero{padding-bottom:11rem}main.wrap{margin-top:-9.5rem}}
+  /* celular: se ve más escena (los dos soldados), el logo queda bajo la cabecera y el texto empieza justo después del letrero verde */
+  @media(max-width:440px){.banner{height:94vw;background-size:168vw auto;background-position:center 10vw;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}.hero::before{display:block}.hero .intro{margin-top:-17vw}.hero{padding-bottom:11rem}main.wrap{margin-top:-9.5rem}}
   /* emblema nuevo THC Δ9 (rectangular) */
   .brand img.emb{height:50px;width:auto}
   .hero .tag{margin-top:.4rem}
@@ -378,6 +379,37 @@
   @media (min-aspect-ratio:192/100){
     .banner{-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 96vh),#000 calc(50% - 74vh),#000 calc(50% + 74vh),transparent calc(50% + 96vh)),linear-gradient(180deg,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent calc(50% - 96vh),#000 calc(50% - 74vh),#000 calc(50% + 74vh),transparent calc(50% + 96vh)),linear-gradient(180deg,#000 80%,transparent 100%);mask-composite:intersect}
   }
+
+  /* ===== Tono sobrio (18 dic 2026): colores menos saturados, botones sin halo de neón ===== */
+  :root{--accent:#b23a2e;--accent2:#d4a24c;--green:#72b088}
+  .btn{border-radius:6px;backdrop-filter:none}
+  .btn.primary{background:linear-gradient(180deg,#b63b2f,#982f25);border-color:#8f2c23;box-shadow:0 6px 16px -8px rgba(0,0,0,.7)}
+  .hero .btn:not(.primary){border-color:rgba(236,235,231,.32);background:rgba(15,17,21,.6);box-shadow:none}
+  .hero .btn:not(.primary):hover{border-color:rgba(236,235,231,.6);background:rgba(255,255,255,.06)}
+  .btn:hover{filter:brightness(1.07)}
+  .hero .tag{background:#9e3329;box-shadow:none;border:1px solid rgba(255,255,255,.12)}
+  .hero h1,.slogan{text-shadow:0 3px 16px rgba(0,0,0,.85)}
+  .srv-btn,.flinks a.main,.fcard .flinks a.main{background:#a5352a;border-color:#a5352a}
+  .scrollnav button:hover{border-color:#9e3329;background:#9e3329}
+  .scrollnav #irAbajo{background:#9e3329;border-color:#9e3329}
+  .lb-head .lb-live{box-shadow:none}
+  .lb-head b,.lb-item .st.on,.lower .story strong{text-shadow:none}
+  .livebar{box-shadow:none;border-bottom-color:rgba(114,176,136,.22)}
+  .nav a:hover{text-shadow:none;color:#fff}
+  .card:hover{border-color:rgba(236,235,231,.22);box-shadow:0 16px 36px -18px rgba(0,0,0,.8)}
+  .srv.main{border-color:rgba(114,176,136,.35);box-shadow:0 18px 40px -24px rgba(0,0,0,.8)}
+  .temp1{border-color:rgba(212,162,76,.45);background:linear-gradient(135deg,rgba(212,162,76,.1),rgba(20,21,24,.94) 55%);box-shadow:none}
+  .temp1:hover{box-shadow:0 12px 30px -16px rgba(0,0,0,.8)}
+  .t1-tit{color:#d9ad5b;text-shadow:none}
+  .hist summary{background:rgba(255,255,255,.03);box-shadow:none;border-color:rgba(114,176,136,.45)}
+  .qc{border-color:rgba(178,58,46,.7);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+  .t1-tag{background:#c99a48}
+  .t1-sub b{color:var(--green)}
+  .t1-go{color:#d9ad5b}
+  body .side-tabs .dc-tab{background:#4c56ad;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 6px 18px -8px rgba(0,0,0,.7)}
+  body .side-tabs .dc-tab:hover{background:#434c9c;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 8px 20px -8px rgba(0,0,0,.8)}
+  body .side-tabs .rc-tab{background:#9e3329;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 6px 18px -8px rgba(0,0,0,.7)}
+  body .side-tabs .rc-tab:hover{background:#8c2d24}
 </style>
 </head>
 <body>

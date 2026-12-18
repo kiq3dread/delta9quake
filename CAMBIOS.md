@@ -4,6 +4,16 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-18
 
+**Portada: tono más sobrio (`index.html`)**
+- Paleta menos saturada: rojo `#b23a2e`, verde `#72b088`, dorado `#d4a24c` (antes `#de3424`, `#4ade6b`, `#ffb020`).
+- Botones sin halo de neón: "Ver estadísticas" en rojo apagado con sombra suave; "Entrar al servidor" con borde claro neutro; "Entrar" de servidores, "Más" y la etiqueta "Clan THC Δ9" en el mismo rojo.
+- Sin brillos verdes en títulos, menú, barra en vivo e historia; tarjetas y servidores con sombra oscura en vez de resplandor; Temporada 1 en dorado apagado.
+- Pestañas laterales de Discord y Reclutamiento en tonos más oscuros (solo en la portada; `discord.js` no cambia).
+- Arte de fondo con menos saturación y contraste (`banner-thc5.webp`) y el fondo desenfocado de los costados también más apagado.
+
+**Portada en celular (hasta 440 px)**
+- El fondo muestra más escena: se ven los dos soldados a los costados, el logo queda debajo de la cabecera (no detrás) y la etiqueta roja empieza justo después del letrero verde "Delta 9 Tetrahydrocannabinol", sin taparlo. Banner de 94vw de alto, imagen a 168vw, bajada 10vw.
+
 **Portada: el soldado de la izquierda recupera protagonismo**
 - Se volvió a recortar `img/banner-thc5.webp` (2400×1210) empezando más arriba, para que el soldado de la izquierda entre completo y no quede bajo la cabecera. La franja oscura superior es más angosta y la viñeta de los costados más suave. El banner pasa a `min(50.4vw,88vh)` de alto.
 
