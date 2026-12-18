@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T00:25:22Z",
+ "updated": "2026-12-18T00:41:17Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -5941,44 +5941,45 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-17T04:09:15Z",
+   "lastPlayed": "2026-12-18T00:41:16Z",
    "favMode": "ca",
    "style": {
-    "matches": 27,
+    "matches": 28,
     "primary": "artillero",
     "unlocked": [
      "artillero",
+     "demoledor",
      "muralla"
     ],
     "close": false,
     "progress": {
-     "francotirador": 0.313,
-     "electricista": 0.861,
+     "francotirador": 0.325,
+     "electricista": 0.879,
      "artillero": 1,
-     "todoterreno": 0.548,
-     "asesino": 0.578,
-     "demoledor": 0.987,
+     "todoterreno": 0.569,
+     "asesino": 0.6,
+     "demoledor": 1.0,
      "muralla": 1,
-     "ablandador": 0.947,
+     "ablandador": 0.933,
      "ojo": 0.936,
-     "impresionante": 0.156,
-     "talisman": 0.802,
-     "pro": 0.25
+     "impresionante": 0.167,
+     "talisman": 0.833,
+     "pro": 0.375
     },
     "metrics": {
-     "kd": 0.809,
-     "dpm": 473.626,
-     "rpm": 496.959,
-     "acc": 35.552,
-     "wr": 0.481,
-     "lg": 0.301,
-     "rg": 0.11,
-     "rl": 0.564,
-     "lga": 34.494,
-     "rga": 39.205,
-     "rla": 47.061,
-     "imp": 0.704,
-     "tipos": 2
+     "kd": 0.84,
+     "dpm": 479.968,
+     "rpm": 498.695,
+     "acc": 35.563,
+     "wr": 0.5,
+     "lg": 0.308,
+     "rg": 0.114,
+     "rl": 0.555,
+     "lga": 34.601,
+     "rga": 40.323,
+     "rla": 47.011,
+     "imp": 0.75,
+     "tipos": 3
     }
    },
    "sh": "8fc3b30c653723c0fa39",
@@ -7667,10 +7668,10 @@
      "qcGames": 1
     }
    },
-   "lastPlayed": "2026-12-14T18:09:18Z",
+   "lastPlayed": "2026-12-18T00:41:16Z",
    "favMode": "ca",
    "style": {
-    "matches": 28,
+    "matches": 29,
     "primary": "artillero",
     "unlocked": [
      "artillero",
@@ -7680,32 +7681,32 @@
     ],
     "close": false,
     "progress": {
-     "francotirador": 0.517,
-     "electricista": 0.778,
+     "francotirador": 0.522,
+     "electricista": 0.807,
      "artillero": 1,
-     "todoterreno": 0.801,
-     "asesino": 0.544,
+     "todoterreno": 0.821,
+     "asesino": 0.536,
      "demoledor": 1,
      "muralla": 1,
      "ablandador": 1,
-     "ojo": 0.844,
-     "impresionante": 0.278,
-     "talisman": 0.714,
+     "ojo": 0.849,
+     "impresionante": 0.291,
+     "talisman": 0.69,
      "pro": 0.5
     },
     "metrics": {
-     "kd": 0.762,
-     "dpm": 486.204,
-     "rpm": 494.632,
-     "acc": 32.081,
-     "wr": 0.429,
-     "lg": 0.272,
-     "rg": 0.181,
-     "rl": 0.524,
-     "lga": 32.014,
-     "rga": 34.207,
-     "rla": 43.024,
-     "imp": 1.25,
+     "kd": 0.751,
+     "dpm": 487.67,
+     "rpm": 499.191,
+     "acc": 32.256,
+     "wr": 0.414,
+     "lg": 0.282,
+     "rg": 0.183,
+     "rl": 0.512,
+     "lga": 32.255,
+     "rga": 34.262,
+     "rla": 42.918,
+     "imp": 1.31,
      "tipos": 4
     }
    },
@@ -24528,10 +24529,197 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 2,
-  "players": [],
-  "recent": [],
-  "history": [],
+  "matches": 3,
+  "players": [
+   {
+    "id": 33,
+    "name": "kikedread",
+    "matches": 1,
+    "wins": 1,
+    "losses": 0,
+    "kills": 15,
+    "deaths": 7,
+    "dmgPerRound": 300,
+    "acc": 35.8,
+    "nivelMax": null,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": null,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
+   },
+   {
+    "id": 42,
+    "name": "MikeDaniels",
+    "matches": 1,
+    "wins": 0,
+    "losses": 1,
+    "kills": 6,
+    "deaths": 12,
+    "dmgPerRound": 238,
+    "acc": 35.4,
+    "nivelMax": null,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": null,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
+   }
+  ],
+  "recent": [
+   {
+    "date": "2026-12-18T00:41:16Z",
+    "map": "thunderstruck",
+    "scoreRed": 6,
+    "scoreBlue": 10,
+    "bots": 2,
+    "duration": 430,
+    "level": null,
+    "quit": null,
+    "players": [
+     {
+      "id": 33,
+      "name": "kikedread",
+      "kills": 15,
+      "deaths": 7,
+      "dmg": 4792,
+      "dmgTaken": 3944,
+      "acc": 35.8,
+      "quit": null,
+      "won": true
+     },
+     {
+      "id": 42,
+      "name": "MikeDaniels",
+      "kills": 6,
+      "deaths": 12,
+      "dmg": 3808,
+      "dmgTaken": 4551,
+      "acc": 35.4,
+      "quit": null,
+      "won": false
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "n": 3,
+    "date": "2026-12-18T00:41:16Z",
+    "map": "thunderstruck",
+    "server": "Amistosos",
+    "mode": "ca",
+    "bots": 2,
+    "level": null,
+    "levelSrc": null,
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 6,
+    "scoreHum": 10,
+    "scoreRed": 6,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 1,
+    "duration": 430,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 33,
+      "name": "kikedread",
+      "kills": 15,
+      "deaths": 7,
+      "dmg": 4792,
+      "dmgTaken": 3944,
+      "acc": 35.8,
+      "pts": 59,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "EXCELLENT": 4,
+       "HEADSHOT": 1,
+       "HUMILIATION": 1,
+       "IMPRESSIVE": 2,
+       "PERFECT": 1,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        36.2,
+        7,
+        2094
+       ],
+       "rg": [
+        60.0,
+        4,
+        960
+       ],
+       "rl": [
+        45.3,
+        2,
+        1656
+       ]
+      }
+     },
+     {
+      "id": 42,
+      "name": "MikeDaniels",
+      "kills": 6,
+      "deaths": 12,
+      "dmg": 3808,
+      "dmgTaken": 4551,
+      "acc": 35.4,
+      "pts": 42,
+      "quit": null,
+      "team": 1,
+      "won": false,
+      "medals": {
+       "COMBOKILL": 2,
+       "IMPRESSIVE": 3,
+       "REVENGE": 2
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        35.9,
+        3,
+        2112
+       ],
+       "pg": [
+        22.2,
+        0,
+        160
+       ],
+       "rg": [
+        35.5,
+        2,
+        880
+       ],
+       "rl": [
+        36.1,
+        1,
+        656
+       ]
+      }
+     }
+    ]
+   }
+  ],
   "rankNames": {
    "0": "Sin rango",
    "1": "Novato I",
