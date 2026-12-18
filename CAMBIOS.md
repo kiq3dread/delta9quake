@@ -8,7 +8,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Mini juego de 1 vs 1 a 4 vs 4, solo Clan Arena: se arman dos equipos con jugadores reales (3 o más partidas de CA), se simulan 500 partidas a 10 rounds con sus estadísticas y se ve la pelea animada. El tipo de jugador decide cómo ataca y cómo se defiende; se puede apagar con "Habilidades".
 - 12 personajes y 3 arenas (Bastión, Fundición, Observatorio) **propios de Delta 9**, dibujados con código. No usar modelos, texturas ni mapas de Quake: son de sus autores.
 - Cada jugador elige su personaje en "Tu personaje", entrando con Steam. `/api/personaje` guarda solo la huella `sh` y el nombre del personaje, nunca el Steam ID.
-- **Pendiente:** conectar una base Upstash Redis en Vercel (variables `KV_REST_API_URL` y `KV_REST_API_TOKEN`). Mientras no esté, la elección queda solo en el navegador de cada uno.
+- La elección se guarda en la base Upstash Redis `delta9-personajes` (plan Free, conectada al proyecto en Vercel → Storage; variables `KV_REST_API_URL` y `KV_REST_API_TOKEN`). Todos ven el personaje de cada uno. Si la base se desconecta, la elección queda solo en el navegador de cada jugador.
 - Está oculta: `noindex`, fuera de `menu.js`, de las demás páginas y de `sitemap.xml`. Se entra por `/simulador.html`. Al lanzarla hay que agregarla al menú y al sitemap, y poner canonical y Open Graph.
 
 **Las estadísticas ya llegan por cuenta de Steam (scripts del PC del clan)**
