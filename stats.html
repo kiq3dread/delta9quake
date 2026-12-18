@@ -604,6 +604,12 @@ footer img{height:26px;width:auto;opacity:.8}
 .mem.boss{box-shadow:0 0 18px -8px rgba(255,106,61,.6),inset 0 0 22px -12px rgba(255,106,61,.55)}
 .mem.boss .r{color:#ffb020;text-shadow:0 0 8px rgba(255,176,32,.6)}
 .mem.boss .zap svg{fill:#ffd9a0}.mem.boss .zap{filter:drop-shadow(0 0 4px #ff6a3d)}
+/* Sublíderes: borde y rol en cian plateado (el fundador va en naranja/dorado) */
+.mem.sublider{background:linear-gradient(160deg,rgba(63,216,224,.11),transparent 45%),linear-gradient(#111419,#111419) padding-box,
+    conic-gradient(from var(--ang),rgba(63,216,224,.2),#3fd8e0 8%,rgba(63,216,224,.2) 16%,rgba(220,235,245,.25) 50%,#e6f2fa 58%,rgba(220,235,245,.2) 66%,rgba(63,216,224,.2)) border-box;
+  box-shadow:0 0 18px -8px rgba(63,216,224,.65),inset 0 0 22px -12px rgba(63,216,224,.55)}
+.mem.sublider .r{color:#7fe9f0;text-shadow:0 0 8px rgba(63,216,224,.6)}
+.mem.sublider .zap svg{fill:#d6f7fa}.mem.sublider .zap{filter:drop-shadow(0 0 4px #3fd8e0)}
 @keyframes mem-spin{to{--ang:360deg}}
 @keyframes mem-sweep{0%,70%{left:-60%}100%{left:120%}}
 @keyframes mem-zap{0%,88%,100%{opacity:.12}89%,92%{opacity:1}90%{opacity:.35}94%{opacity:.7}96%{opacity:.12}}
@@ -1669,14 +1675,19 @@ function trainerLock() {   // el entrenador solo se ve con una cuenta de Steam d
   return `<div class="lockbox"><b>${lock}Tu cuenta no está en la lista Δ9</b><p>Iniciaste sesión como <span style="color:var(--fg)">${esc(ME.name)}</span>, pero esa cuenta de Steam no figura entre los integrantes. Si eres del clan, pídele a un admin que la agregue.</p></div>`;
 }
 
+// Rangos dentro del clan que la web destaca (QuakeClub solo distingue fundador y miembro). Clave: nombre limpio en minúsculas.
+const ROLES_CLAN = { 'mikedaniels': 'Sublíder', 'yisus': 'Sublíder' };
+const aplicarRoles = () => (D.members || []).forEach(m => { const r = ROLES_CLAN[psClean(m.name)]; if (r && !/fundador/i.test(m.role || '')) m.role = r; });
+const rolOrden = m => /fundador/i.test(m.role || '') ? 0 : /sub\s*-?\s*l[ií]der/i.test(m.role || '') ? 1 : /l[ií]der|admin/i.test(m.role || '') ? 1 : 2;
 function vMiembros() {
   const M = modo.toUpperCase();
+  aplicarRoles();
   const L = D.members.map(m => ({m, p: byName[m.name]}))
-    .sort((a,b) => (b.p?.elo ?? -1) - (a.p?.elo ?? -1));          // ordenados por ELO del modo elegido
+    .sort((a,b) => rolOrden(a.m) - rolOrden(b.m) || (b.p?.elo ?? -1) - (a.p?.elo ?? -1));   // primero fundador y sublíderes; luego por ELO del modo elegido
   return `<div class="view"><section class="sec"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
     <div class="grid members">${L.map(({m, p}, i) => {
-      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}</span><span class="nm">${av(m.name, 'lg')}${skL(p)}${esc(m.name)}${psR(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}${isMe(m.name)?'<span class="you">TÚ</span>':''}</span>
-        <dl><dt>ELO QuakeClub ${M}</dt><dd>${nf(p?.elo)}</dd>
+      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/sub\s*-?\s*l[ií]der/i.test(m.role||'') ? ' sublider' : /fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}</span><span class="nm">${av(m.name, 'lg')}${skL(p)}${/\^[0-9]/.test(m.name) ? qlColor(m.name) : esc(m.name)}${psR(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}${isMe(m.name)?'<span class="you">TÚ</span>':''}</span>
+        <dl><dt>ELO QuakeClub ${M}</dt><dd>${nf(p?.elo ?? (modo === 'ca' ? m.elo : null))}</dd>
         <dt>Partidas ${M} en QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd>
         ${modo !== 'ra3' ? `<dt>Ganadas – perdidas ${M}</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd>` : `<dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd>`}
         <dt>Daño por ronda ${M}</dt><dd>${nf(p ? (p.rounds > 0 ? p.dmgPerRound : null) : null)}</dd>
@@ -1747,6 +1758,22 @@ function bind() {
   app.querySelectorAll('tr[data-m]').forEach(tr => tr.onclick = () => location.hash = 'm-' + tr.dataset.m);
 }
 
+// Plantilla oficial de QuakeClub (api/clan): agrega a Miembros a quien ya está en el clan en QuakeClub
+// pero todavía no llega en stats.json (lo arma armar_web.py en el PC del clan). No quita a nadie.
+function sumarPlantillaQC(clan) {
+  if (!clan?.members?.length || !Array.isArray(D.members)) return 0;
+  const ya = new Set(D.members.map(m => psClean(m.name)));
+  const jug = new Map((D.players || []).map(p => [psClean(p.name), p.name]));
+  let n = 0;
+  for (const q of clan.members) {
+    const k = psClean(q.name);
+    if (q.avatar && !AV[k]) AV[k] = q.avatar;
+    if (ya.has(k)) continue;
+    D.members.push({ name: jug.get(k) || q.name, role: q.role || 'Miembro', clan: D.members.find(m => m.clan)?.clan, joined: null, verified: true, elo: q.elo ?? null, bot: null, qc: true });
+    ya.add(k); n++;
+  }
+  return n;
+}
 fetch('stats.json').then(r => r.json()).then(d => {
   D = d;
   setMode(modo);
@@ -1761,9 +1788,10 @@ fetch('stats.json').then(r => r.json()).then(d => {
   addEventListener('hashchange', () => { render(); renderLogin(); scrollTo({top:0}); });
   // sesión de Steam y avatares de miembros (funciones de Vercel; si no responden, la página sigue igual)
   const j = u => fetch(u, {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([j('/api/steam/me'), j('/api/steam/avatars')]).then(([me, a]) => {
+  Promise.all([j('/api/steam/me'), j('/api/steam/avatars'), j('/api/clan')]).then(([me, a, clan]) => {
     if (me) ME = me; if (a?.avatars) AV = a.avatars;
-    renderLogin(); if (me?.logged || Object.keys(AV).length) render();
+    const nuevos = sumarPlantillaQC(clan);
+    renderLogin(); if (me?.logged || Object.keys(AV).length || nuevos) render();
   });
 }).catch(() => { app.innerHTML = '<div class="empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
 })();

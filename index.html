@@ -51,7 +51,7 @@
   .nav a{color:#d6d4cf}.nav a:hover{color:#fff}
 
   .hero{position:relative;text-align:center;padding:0 1.5rem 3rem;isolation:isolate;overflow:hidden}
-  .banner{position:relative;margin:0 -1.5rem;height:min(37.5vw,72vh);min-height:260px;background:url(img/banner-thc4.webp) center/cover no-repeat}
+  .banner{position:relative;margin:0 -1.5rem;height:min(37.5vw,72vh);min-height:260px;background:url(img/banner-thc5.webp) center/cover no-repeat}
   .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.55) 0%,transparent 18%)}
   .hero .intro{position:relative;z-index:1;margin-top:-1.5rem;display:flex;flex-direction:column;align-items:center}
   .line{height:1px;width:min(520px,80%);margin:2.2rem auto 0;background:linear-gradient(90deg,transparent,var(--green),var(--accent),transparent)}
@@ -267,9 +267,16 @@
 
   /* banner completo sin recorte: en pantallas anchas se ve entero, con los bordes difuminados hacia la misma imagen desenfocada */
   .banner{background-size:contain;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
-  .hero::before{content:"";position:absolute;left:0;right:0;top:0;height:min(37.5vw,72vh);min-height:260px;z-index:-1;background:url(img/banner-thc4.webp) center/cover no-repeat;filter:blur(34px) brightness(.45) saturate(1.1);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 95%);mask-image:linear-gradient(180deg,#000 40%,transparent 95%)}
+  .hero::before{content:"";position:absolute;left:0;right:0;top:0;height:min(37.5vw,72vh);min-height:260px;z-index:-1;background:url(img/banner-thc5.webp) center/cover no-repeat;filter:blur(34px) brightness(.45) saturate(1.1);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 95%);mask-image:linear-gradient(180deg,#000 40%,transparent 95%)}
   @media(max-width:440px){.banner{background-size:165vw auto}.hero::before{display:none}}
 
+  /* fondo de portada más alto: el arte sigue, oscurecido y difuminado, detrás del texto de bienvenida y se funde con la sección siguiente */
+  .banner{height:min(46.3vw,86vh);background-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%)}
+  .hero::before{height:auto;bottom:0;filter:blur(38px) brightness(.4) saturate(1.15);-webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%)}
+  .hero .intro{margin-top:calc(-1 * min(12vw,22vh))}
+  .hero{padding-bottom:15rem}
+  main.wrap{margin-top:-13rem;z-index:1}
+  @media(max-width:440px){.banner{height:86vw;background-size:186vw auto;background-position:center top}.hero::before{display:block}.hero .intro{margin-top:-22vw}.hero{padding-bottom:11rem}main.wrap{margin-top:-9.5rem}}
   /* emblema nuevo THC Δ9 (rectangular) */
   .brand img.emb{height:50px;width:auto}
   .hero .tag{margin-top:.4rem}

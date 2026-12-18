@@ -2,6 +2,21 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-18
+
+**Miembros: plantilla oficial de QuakeClub (`api/clan.js`, `stats.html`)**
+- Los integrantes nuevos del clan en QuakeClub (Telito y vldcl) no salían en Miembros porque la lista viene de `stats.json` (la arma `armar_web.py` en el PC del clan con el registro del bot) y ahí no estaban.
+- Nueva función de Vercel `/api/clan`: lee la plantilla pública del clan en QuakeClub y devuelve solo nombre, rol, ELO CA, puesto y la URL del avatar (**nunca el Steam ID**). Caché de 15 minutos.
+- `stats.html` (`sumarPlantillaQC`) suma a Miembros a quien está en QuakeClub y falta en `stats.json`, con la etiqueta 『Δ9』 y su ELO de QuakeClub si no tiene uno en nuestros datos. No quita a nadie. Si QuakeClub no responde, la página queda igual que antes.
+- Los nombres con códigos de color de Quake (FireHawk, Hitokiri) ahora se ven con sus colores en Miembros, en vez de `^3` y `^1`.
+- **Sublíderes:** MikeDaniels y yisus aparecen como **Sublíder**, con borde y rol en cian plateado (el fundador sigue en naranja/dorado). Se definen en `ROLES_CLAN` de `stats.html`, porque QuakeClub solo distingue fundador y miembro. Miembros se ordena ahora: fundador, sublíderes y luego el resto por ELO.
+- Pendiente: para que los nuevos puedan ver su perfil y el Entrenador, hay que agregar sus Steam ID a la variable `DELTA9_MIEMBROS` de Vercel (ver README).
+
+**Portada: nuevo arte de fondo (`index.html`)**
+- El banner de la portada ahora usa el nuevo arte del clan (logo THC Δ9 con los soldados de Quake), en `img/banner-thc5.webp`. Se recortó al formato del banner centrado en el logo, con leve ajuste de contraste y saturación, viñeta hacia el negro de la página y la franja superior oscurecida para que el menú y "DELTA9 QUAKE" se lean bien.
+- Se eliminó el banner anterior (`img/banner-thc4.webp`); también se cambió en el fondo desenfocado de los costados (`.hero::before`).
+- El fondo es **más alto** (2400×1111: incluye el suelo y la lava de abajo) y **se funde detrás del texto de bienvenida y de la tarjeta de Temporada 1**: el texto sube sobre la parte baja del arte (oscurecida), y una copia difuminada del arte continúa hacia abajo hasta desvanecerse (`.hero` con más espacio abajo y `main.wrap` con margen negativo encima).
+
 ## 2026-12-17
 
 **Bot Training: comenzó la Temporada 1 (17 de diciembre al 16 de enero)** (yisus)
