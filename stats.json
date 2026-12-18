@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T05:51:52Z",
+ "updated": "2026-12-18T06:12:05Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -4193,7 +4193,7 @@
      "qcGames": 6
     }
    },
-   "lastPlayed": "2026-12-03T03:15:00Z",
+   "lastPlayed": "2026-12-18T06:12:03Z",
    "favMode": "ca",
    "style": {
     "matches": 4,
@@ -24936,7 +24936,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 4,
+  "matches": 5,
   "players": [
    {
     "id": 33,
@@ -24977,9 +24977,53 @@
     "badges": [],
     "badgeData": {},
     "badgeLast": null
+   },
+   {
+    "id": 24,
+    "name": "Hitokiri",
+    "sh": "299fbc3ec1da42442980",
+    "matches": 1,
+    "wins": 0,
+    "losses": 1,
+    "kills": 5,
+    "deaths": 10,
+    "dmgPerRound": 239,
+    "acc": 40.2,
+    "nivelMax": null,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": null,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
    }
   ],
   "recent": [
+   {
+    "date": "2026-12-18T06:12:03Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": 5,
+    "bots": 1,
+    "duration": 339,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 24,
+      "name": "Hitokiri",
+      "sh": "299fbc3ec1da42442980",
+      "kills": 5,
+      "deaths": 10,
+      "dmg": 3584,
+      "dmgTaken": 4346,
+      "acc": 40.2,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
    {
     "date": "2026-12-18T00:41:16Z",
     "map": "thunderstruck",
@@ -25018,6 +25062,77 @@
    }
   ],
   "history": [
+   {
+    "n": 5,
+    "date": "2026-12-18T06:12:03Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 10,
+    "scoreHum": 5,
+    "scoreRed": 10,
+    "scoreBlue": 5,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 339,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 24,
+      "name": "Hitokiri",
+      "sh": "299fbc3ec1da42442980",
+      "kills": 5,
+      "deaths": 10,
+      "dmg": 3584,
+      "dmgTaken": 4346,
+      "acc": 40.2,
+      "pts": 40,
+      "quit": null,
+      "team": 2,
+      "won": false,
+      "medals": {
+       "ACCURACY": 3,
+       "COMBOKILL": 1,
+       "IMPRESSIVE": 2,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        39.7,
+        2,
+        1032
+       ],
+       "rg": [
+        50.0,
+        2,
+        640
+       ],
+       "rl": [
+        46.5,
+        1,
+        1892
+       ],
+       "sg": [
+        20.0,
+        0,
+        20
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 3,
     "date": "2026-12-18T00:41:16Z",
