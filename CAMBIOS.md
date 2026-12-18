@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-18
 
+**Las estadísticas ya llegan por cuenta de Steam (scripts del PC del clan)**
+- `armar_web.py`, `estilos.py`, `avatares.py` y `bot_web.py` agrupan y cruzan por cuenta de Steam, no por nombre. `stats.json` trae la huella `sh` en `players[]`, en cada jugador de `matches[]` (con `mvpSh` y `leastDmgSh`), en `members[]`, en Bot Training y en `playstyles.bySh` (sigue `byName`). El Steam ID no se publica: solo la huella.
+- Cada cuenta tiene un `id` fijo para siempre (no cambia si se cambia el nombre); los ids de hoy se mantuvieron. `name` es el último nombre con que jugó en los servidores Delta 9 y `aliases` trae los anteriores.
+- Resultado: s1mpmato (hoy sg4_), brave (hoy Arm) e iSuckNiKnow (hoy k1llgrave) recuperaron su tipo de jugador: Asesino, Ojo de halcón y Artillero. Jugadores con tipo: 23 → 27. Mismos 83 jugadores y 60 partidas.
+- Respaldo de los scripts y los datos en el PC del clan: `delta9-web\respaldo-2026-12-18-0216`.
+
 **Jugadores identificados por Steam ID (huella `sh`), no por nombre**
 - Nuevo `ids.js` (lo cargan `stats.html` y `bot.html`): si `stats.json` trae la huella `sh` en las partidas, el MVP, los miembros, los tipos de jugador y Bot Training, la página une todo por cuenta de Steam y muestra siempre el nombre actual. Un cambio de nombre en Steam ya no parte las estadísticas de nadie.
 - Los scripts del PC del clan tienen que empezar a agrupar por Steam ID y publicar esas huellas: qué campos van y dónde, en `DATOS.md` → "Identidad del jugador". Mientras no lo hagan, la página funciona igual que antes, por nombre.
