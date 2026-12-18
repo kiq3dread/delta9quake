@@ -177,4 +177,9 @@ El nombre se puede cambiar en Steam en cualquier momento, así que **todos los s
 
 **Qué hace la página** (`ids.js`, en `stats.html` y `bot.html`): al cargar `stats.json`, reemplaza el nombre de cada partida, MVP, miembro y tipo de jugador por el **nombre actual** de la cuenta, buscándolo por `sh`. Así un jugador que se cambió el nombre ve todas sus partidas en su perfil, y en las tablas sale siempre con el nombre de hoy. Mientras los datos no traigan `sh`, la página sigue uniendo por nombre como antes.
 
+**Estado (2026-12-18): hecho.** Los cuatro scripts del PC del clan ya publican todo lo de la tabla, salvo `jugadores/<id>.json`, que `armar_web.py` todavía no genera. Reglas que se decidieron al hacerlo:
+- `name` es el último nombre con que la cuenta jugó en los servidores Delta 9. Solo si nunca jugó (por ejemplo, un miembro que aún no entra) se usa su nombre de QuakeClub. `aliases` trae los nombres anteriores, el más reciente primero.
+- El `id` de cada cuenta se guarda en `ids_jugadores.json`, en la carpeta de datos del PC del clan (privada, nunca va a este repo). Una cuenta nueva recibe el número siguiente. Al empezar, se llenó con los ids que había, así que ningún perfil cambió de número.
+- `estilos.py` y `bot_web.py` cruzan con `players[]` por `sh`. El nombre se usa solo como respaldo, si un jugador viniera sin `sh`.
+
 **Síntoma de que falta esto:** jugadores con partidas suficientes en Amistosos que quedan sin tipo de jugador o con estadísticas partidas (por ejemplo s1mpmato y brave, del clan vzx., y iSuckNiKnow, que perdió su tipo el 17/12).
