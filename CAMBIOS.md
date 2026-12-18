@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-18
 
+**Portada auto-ajustable en computador (prioridad 1920×1080)**
+- El arte ahora siempre cubre todo el ancho (antes, en ventanas bajas como 1920×1080 con barras del navegador, quedaba más angosto y se veían bordes a los costados).
+- Si la ventana es baja, se recorta solo el cielo de arriba (hasta 4,2% del ancho; 80 px en 1920) para que el texto y los botones entren en la primera pantalla. El texto empieza justo debajo del letrero verde (70% del alto del arte) y se compactaron un poco sus espacios.
+- Probado en 1903×912, 1920×969, 1440×789, 1536×730, 1366×657, 1280×900 y 2560×1290. En 1366×657 los botones quedan a unos 40 px del borde y hay que bajar un poco.
+
 **Portada: tono más sobrio (`index.html`)**
 - Paleta menos saturada: rojo `#b23a2e`, verde `#72b088`, dorado `#d4a24c` (antes `#de3424`, `#4ade6b`, `#ffb020`).
 - Botones sin halo de neón: "Ver estadísticas" en rojo apagado con sombra suave; "Entrar al servidor" con borde claro neutro; "Entrar" de servidores, "Más" y la etiqueta "Clan THC Δ9" en el mismo rojo.
