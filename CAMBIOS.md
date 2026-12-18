@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-18
 
+**Portada: el soldado de la izquierda recupera protagonismo**
+- Se volvió a recortar `img/banner-thc5.webp` (2400×1210) empezando más arriba, para que el soldado de la izquierda entre completo y no quede bajo la cabecera. La franja oscura superior es más angosta y la viñeta de los costados más suave. El banner pasa a `min(50.4vw,88vh)` de alto.
+
 **Miembros: plantilla oficial de QuakeClub (`api/clan.js`, `stats.html`)**
 - Los integrantes nuevos del clan en QuakeClub (Telito y vldcl) no salían en Miembros porque la lista viene de `stats.json` (la arma `armar_web.py` en el PC del clan con el registro del bot) y ahí no estaban.
 - Nueva función de Vercel `/api/clan`: lee la plantilla pública del clan en QuakeClub y devuelve solo nombre, rol, ELO CA, puesto y la URL del avatar (**nunca el Steam ID**). Caché de 15 minutos.
