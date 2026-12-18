@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-18
 
+**Simulador de encuentros CA, página oculta (`simulador.html`, `personajes.js`, `mapas.js`, `api/personaje.js`)**
+- Mini juego de 1 vs 1 a 4 vs 4, solo Clan Arena: se arman dos equipos con jugadores reales (3 o más partidas de CA), se simulan 500 partidas a 10 rounds con sus estadísticas y se ve la pelea animada. El tipo de jugador decide cómo ataca y cómo se defiende; se puede apagar con "Habilidades".
+- 12 personajes y 3 arenas (Bastión, Fundición, Observatorio) **propios de Delta 9**, dibujados con código. No usar modelos, texturas ni mapas de Quake: son de sus autores.
+- Cada jugador elige su personaje en "Tu personaje", entrando con Steam. `/api/personaje` guarda solo la huella `sh` y el nombre del personaje, nunca el Steam ID.
+- **Pendiente:** conectar una base Upstash Redis en Vercel (variables `KV_REST_API_URL` y `KV_REST_API_TOKEN`). Mientras no esté, la elección queda solo en el navegador de cada uno.
+- Está oculta: `noindex`, fuera de `menu.js`, de las demás páginas y de `sitemap.xml`. Se entra por `/simulador.html`. Al lanzarla hay que agregarla al menú y al sitemap, y poner canonical y Open Graph.
+
 **Las estadísticas ya llegan por cuenta de Steam (scripts del PC del clan)**
 - `armar_web.py`, `estilos.py`, `avatares.py` y `bot_web.py` agrupan y cruzan por cuenta de Steam, no por nombre. `stats.json` trae la huella `sh` en `players[]`, en cada jugador de `matches[]` (con `mvpSh` y `leastDmgSh`), en `members[]`, en Bot Training y en `playstyles.bySh` (sigue `byName`). El Steam ID no se publica: solo la huella.
 - Cada cuenta tiene un `id` fijo para siempre (no cambia si se cambia el nombre); los ids de hoy se mantuvieron. `name` es el último nombre con que jugó en los servidores Delta 9 y `aliases` trae los anteriores.

@@ -44,6 +44,7 @@ Rutas: `/api/steam/login` → Steam → `/api/steam/callback` (verifica con Stea
 | `SESSION_SECRET` | Obligatoria. Texto largo al azar para firmar la cookie (por ejemplo, 40+ letras y números). Si se cambia, todos deben volver a entrar. |
 | `DELTA9_MIEMBROS` | Steam ID64 de los integrantes separados por coma, con el nombre que tienen en `stats.json` después de dos puntos: `76561198000000001:kikedread I&I,76561198000000002:yisus`. El nombre es opcional, pero sin él no sale su avatar ni la etiqueta TÚ. Agregar o quitar a alguien = editar la variable y hacer Redeploy. |
 | `STEAM_API_KEY` | Opcional. Clave de https://steamcommunity.com/dev/apikey. Sin ella el nombre y el avatar se leen del perfil público de Steam (más lento, y si el perfil es privado se ve el logo). Con ella se usa la API oficial. |
+| `KV_REST_API_URL` y `KV_REST_API_TOKEN` | Opcionales. Las crea Vercel al conectar Upstash Redis (Storage). Guardan el personaje del simulador que elige cada jugador; sin ellas, la elección queda solo en su navegador. |
 
 ## Respaldos en el servidor de Quake
 

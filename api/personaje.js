@@ -1,0 +1,61 @@
+// Mini personaje que eligió cada jugador para el simulador (personajes.js).
+//   GET  /api/personaje                      → { configured, elegidos: { "<sh>": "<personaje>" } }
+//   POST /api/personaje { personaje: "puma" } → guarda el de quien inició sesión con Steam ("" vuelve al de siempre)
+// Cada uno cambia solo el suyo: la cuenta sale de la cookie firmada, nunca de lo que manda la página.
+// Se guarda por huella sh (la misma de stats.json), nunca el Steam ID.
+//
+// Necesita una base Redis de Upstash conectada al proyecto en Vercel (Storage → Upstash → Redis), que crea sola
+// las variables KV_REST_API_URL y KV_REST_API_TOKEN. Sin ellas responde configured: false y la página avisa.
+const crypto = require('crypto');
+const { readSession, origin } = require('./_lib/steam');
+const stats = require('../stats.json');
+
+const PERSONAJES = ['centinela', 'minero', 'condor', 'puma', 'chatarra', 'espectro', 'medusa', 'hongo', 'bandolero', 'golem', 'buzo', 'mantis'];
+const CLAVE = 'd9:personajes';
+const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
+const base = () => ({
+  url: process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL,
+  token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
+});
+
+async function redis(cmd) {
+  const { url, token } = base();
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const r = await fetch(url, { method: 'POST', signal: ctrl.signal, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(cmd) });
+    const j = await r.json();
+    if (!r.ok || j.error) throw new Error('redis');
+    return j.result;
+  } finally { clearTimeout(t); }
+}
+
+module.exports = async (req, res) => {
+  const { url, token } = base(), configured = !!(url && token);
+  const fin = (code, obj, cache = 'private, no-store') => {
+    res.statusCode = code;
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', cache);
+    res.end(JSON.stringify(obj));
+  };
+  try {
+    if (req.method === 'GET') {
+      if (!configured) return fin(200, { configured, elegidos: {} });
+      const plano = (await redis(['HGETALL', CLAVE])) || [], elegidos = {};
+      for (let i = 0; i < plano.length; i += 2) if (PERSONAJES.includes(plano[i + 1])) elegidos[plano[i]] = plano[i + 1];
+      return fin(200, { configured, elegidos }, 'public, s-maxage=20, stale-while-revalidate=60');
+    }
+    if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return fin(405, { error: 'método no permitido' }); }
+
+    if (req.headers.origin !== origin(req)) return fin(403, { error: 'origen no permitido' });   // solo desde nuestra página
+    const s = readSession(req);
+    if (!s) return fin(401, { error: 'inicia sesión con Steam' });
+    const sh = huella(s.sid);
+    if (!(stats.players || []).some((p) => p.sh === sh)) return fin(403, { error: 'todavía no tienes partidas en nuestros servidores' });
+    let cuerpo; try { cuerpo = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { cuerpo = null; }
+    const personaje = cuerpo && cuerpo.personaje;
+    if (personaje !== '' && !PERSONAJES.includes(personaje)) return fin(400, { error: 'personaje desconocido' });
+    if (!configured) return fin(503, { configured, error: 'falta conectar la base de datos' });
+    await redis(personaje ? ['HSET', CLAVE, sh, personaje] : ['HDEL', CLAVE, sh]);
+    return fin(200, { configured, sh, personaje: personaje || null });
+  } catch { return fin(502, { configured, error: 'no se pudo guardar o leer' }); }
+};
