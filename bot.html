@@ -473,6 +473,7 @@ footer img{height:26px;width:auto;opacity:.8}
 @media (max-width:640px){.bmrow{grid-template-columns:1fr auto}.bmrow .when{grid-column:1/-1}}
 .note{font-size:.75rem;color:var(--dim);margin:.6rem 0 0}
 </style>
+<script src="ids.js?v=1"></script>
 </head>
 <body>
 
@@ -886,6 +887,7 @@ function poner(pre) {
 }
 
 fetch('stats.json', {cache:'no-store'}).then(r => r.json()).then(d => {
+  D9IDS.normalizar(d);   // une por Steam ID (huella sh) si los datos la traen, ver ids.js
   B = d.botTraining;
   document.getElementById('updated').textContent = 'Actualizado ' + fecha(d.updated) + ' · partidas contra el bot Delta 9, aparte del ranking';
   if (!B) { app.innerHTML = '<div class="box empty">Todavía no hay partidas contra el bot.</div>'; return; }

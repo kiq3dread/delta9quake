@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-18
 
+**Jugadores identificados por Steam ID (huella `sh`), no por nombre**
+- Nuevo `ids.js` (lo cargan `stats.html` y `bot.html`): si `stats.json` trae la huella `sh` en las partidas, el MVP, los miembros, los tipos de jugador y Bot Training, la página une todo por cuenta de Steam y muestra siempre el nombre actual. Un cambio de nombre en Steam ya no parte las estadísticas de nadie.
+- Los scripts del PC del clan tienen que empezar a agrupar por Steam ID y publicar esas huellas: qué campos van y dónde, en `DATOS.md` → "Identidad del jugador". Mientras no lo hagan, la página funciona igual que antes, por nombre.
+- Motivo: s1mpmato y brave (vzx.) tienen 11 o más partidas en Amistosos y no tienen tipo de jugador, e iSuckNiKnow perdió el suyo el 17/12.
+
 **Portada auto-ajustable en computador (prioridad 1920×1080)**
 - El arte ahora siempre cubre todo el ancho (antes, en ventanas bajas como 1920×1080 con barras del navegador, quedaba más angosto y se veían bordes a los costados).
 - Si la ventana es baja, se recorta solo el cielo de arriba (hasta 4,2% del ancho; 80 px en 1920) para que el texto y los botones entren en la primera pantalla. El texto empieza justo debajo del letrero verde (70% del alto del arte) y se compactaron un poco sus espacios.

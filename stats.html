@@ -711,6 +711,7 @@ a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.bot
 @media (max-width:760px){.bmd summary{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"when when when" "mapb score res" "blv num num";gap:.25rem .7rem}
   .bmd .blv{flex-direction:row;align-items:center;gap:.4rem}.bmd summary>.score{justify-content:flex-end}}
 </style>
+<script src="ids.js?v=1"></script>
 </head>
 <body>
 
@@ -1200,6 +1201,7 @@ function loadHist(id) {
   HIST[id] = 'cargando';
   fetch(`jugadores/${id}.json?v=${encodeURIComponent(D.updated || '')}`).then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
     const ms = Array.isArray(j?.matches) ? j.matches : null;
+    D9IDS.partidas(ms, D.__sh2name || {});
     HIST[id] = ms; (ms || []).forEach(m => { XM[m.id] = m; });
     const h = location.hash.slice(1);
     if (h === 'p-' + id || h === 'pb-' + id || (h === 'yo' && myP()?.id === id)) render();
@@ -1775,6 +1777,7 @@ function sumarPlantillaQC(clan) {
   return n;
 }
 fetch('stats.json').then(r => r.json()).then(d => {
+  D9IDS.normalizar(d);   // une por Steam ID (huella sh) si los datos la traen, ver ids.js
   D = d;
   setMode(modo);
   document.getElementById('modes').innerHTML = MODES.map(([k,t]) => `<button type="button" data-m="${k}" class="${k===modo?'on':''}">${t}</button>`).join('');

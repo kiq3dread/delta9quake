@@ -157,3 +157,24 @@ jugadores/<players[].id>.json
 - Igual que `stats.json`: solo partidas de los servidores Delta 9, sin Steam ID ni nada del anticheat.
 - Si el archivo no existe, el perfil sigue funcionando como antes y lo indica: "Sus partidas · entre las últimas N del sitio".
 - La página lo pide con `?v=<updated>` para no quedarse con una versión vieja en caché.
+
+## Identidad del jugador: Steam ID, no el nombre
+
+El nombre se puede cambiar en Steam en cualquier momento, así que **todos los scripts del PC del clan deben agrupar y unir por Steam ID64**, nunca por nombre. Esto vale para `armar_web.py`, `estilos.py`, `avatares.py` y `bot_web.py`. Como el repo es público, **el Steam ID nunca se publica**: en `stats.json` va solo la huella `sh` = sha256 de `"delta9:" + Steam ID`, en hexadecimal, recortada a 20 letras (la misma que ya usa `/api/steam/me`).
+
+**Qué debe generar cada script:**
+
+| Campo | Qué es |
+|---|---|
+| `players[]` | **uno por Steam ID**. `name` = su nombre **más reciente**; `id` = número estable para siempre para esa cuenta (no cambia si se cambia el nombre); `sh` = su huella. Opcional: `aliases` = nombres anteriores. |
+| `matches[].red[]/blue[].sh` | huella de quien jugó. `name` puede quedar con el nombre que usó en esa partida. |
+| `matches[].mvpSh`, `matches[].leastDmgSh` | huellas del MVP y del de menos daño (además de `mvp` y `leastDmg`). |
+| `members[].sh` | huella de cada integrante. |
+| `playstyles.bySh` | `{ "<sh>": "<tipo principal>" }` (puede seguir viniendo `byName`). |
+| `players[].style` | calculado con **todas** las partidas de esa cuenta en Amistosos THC, con cualquier nombre que haya usado. |
+| `botTraining.players[].sh`, `botTraining.recent[]/history[].players[].sh` | huellas en Bot Training. |
+| `jugadores/<id>.json` | historial con el `id` estable de la cuenta (ver "Historial por jugador"). |
+
+**Qué hace la página** (`ids.js`, en `stats.html` y `bot.html`): al cargar `stats.json`, reemplaza el nombre de cada partida, MVP, miembro y tipo de jugador por el **nombre actual** de la cuenta, buscándolo por `sh`. Así un jugador que se cambió el nombre ve todas sus partidas en su perfil, y en las tablas sale siempre con el nombre de hoy. Mientras los datos no traigan `sh`, la página sigue uniendo por nombre como antes.
+
+**Síntoma de que falta esto:** jugadores con partidas suficientes en Amistosos que quedan sin tipo de jugador o con estadísticas partidas (por ejemplo s1mpmato y brave, del clan vzx., y iSuckNiKnow, que perdió su tipo el 17/12).
