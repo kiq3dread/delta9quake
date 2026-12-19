@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T02:24:35Z",
+ "updated": "2026-12-19T02:26:30Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6176,7 +6176,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-19T02:18:23Z",
+   "lastPlayed": "2026-12-19T02:26:28Z",
    "favMode": "ca",
    "aliases": [
     "Mikrov",
@@ -24729,19 +24729,19 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 7,
+  "matches": 8,
   "players": [
    {
     "id": 33,
     "name": "kikedread",
     "sh": "8fc3b30c653723c0fa39",
-    "matches": 2,
-    "wins": 2,
+    "matches": 3,
+    "wins": 3,
     "losses": 0,
-    "kills": 25,
-    "deaths": 10,
-    "dmgPerRound": 299,
-    "acc": 37.0,
+    "kills": 35,
+    "deaths": 14,
+    "dmgPerRound": 291,
+    "acc": 36.4,
     "nivelMax": 5,
     "rank": 0,
     "rankName": "Sin rango",
@@ -24813,6 +24813,30 @@
    }
   ],
   "recent": [
+   {
+    "date": "2026-12-19T02:26:28Z",
+    "map": "thunderstruck",
+    "scoreRed": 4,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 389,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 33,
+      "name": "kikedread",
+      "sh": "8fc3b30c653723c0fa39",
+      "kills": 10,
+      "deaths": 4,
+      "dmg": 3824,
+      "dmgTaken": 3327,
+      "acc": 34.8,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
    {
     "date": "2026-12-19T02:18:23Z",
     "map": "thunderstruck",
@@ -24923,6 +24947,71 @@
    }
   ],
   "history": [
+   {
+    "n": 8,
+    "date": "2026-12-19T02:26:28Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 4,
+    "scoreHum": 10,
+    "scoreRed": 4,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 389,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 33,
+      "name": "kikedread",
+      "sh": "8fc3b30c653723c0fa39",
+      "kills": 10,
+      "deaths": 4,
+      "dmg": 3824,
+      "dmgTaken": 3327,
+      "acc": 34.8,
+      "pts": 45,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 3,
+       "COMBOKILL": 1,
+       "IMPRESSIVE": 1
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        32.6,
+        3,
+        1038
+       ],
+       "rg": [
+        54.5,
+        3,
+        480
+       ],
+       "rl": [
+        49.5,
+        4,
+        2306
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 7,
     "date": "2026-12-19T02:18:23Z",
