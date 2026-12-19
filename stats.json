@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T02:18:25Z",
+ "updated": "2026-12-19T02:24:35Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -5942,7 +5942,13 @@
      "ca": 1549,
      "games": 333
     },
-    "bot": null
+    "bot": {
+     "elo": 816.9272862681192,
+     "rango": 0,
+     "partidas": 1,
+     "ganadas": 1,
+     "nivelMax": 5
+    }
    },
    "modes": {
     "ca": {
@@ -24636,7 +24642,13 @@
    "verified": true,
    "clan": "^2『^0Δ9^2』",
    "elo": 1549,
-   "bot": null
+   "bot": {
+    "elo": 816.9272862681192,
+    "rango": 0,
+    "partidas": 1,
+    "ganadas": 1,
+    "nivelMax": 5
+   }
   },
   {
    "name": "yisus",
@@ -24730,10 +24742,10 @@
     "deaths": 10,
     "dmgPerRound": 299,
     "acc": 37.0,
-    "nivelMax": null,
+    "nivelMax": 5,
     "rank": 0,
     "rankName": "Sin rango",
-    "elo": null,
+    "elo": 817,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -24808,7 +24820,7 @@
     "scoreBlue": 10,
     "bots": 1,
     "duration": 365,
-    "level": 10,
+    "level": 5,
     "quit": null,
     "players": [
      {
@@ -24918,8 +24930,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 10,
-    "levelSrc": "servidor",
+    "level": 5,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
