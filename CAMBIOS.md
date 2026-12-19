@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-19
 
+**El simulador ya está a la vista (`stats.html`, `bot.html`, `index.html`)**
+- "Simulador" se agregó al menú de Estadísticas y al de Bot Training.
+- En la portada, bajo los botones, hay un recuadro que lleva al simulador: dos mini personajes peleando, con nombres al azar de jugadores y diálogos inventados en broma (`anuncio.js`). Se detiene cuando no está a la vista y queda quieto si el equipo pide menos movimiento.
+
 **Simular una partida jugada y retar a otro jugador (`stats.html`, `simulador.html`)**
 - En el detalle de una partida de CA hay un botón "Simular este match": pelean los mismos jugadores, con sus estadísticas actuales, y se ve el resultado real para comparar. Sirve con equipos desparejos y de más de 4.
 - En el perfil de otro jugador hay un botón "Retar en el simulador": 1 vs 1 contra el jugador de quien mira. Es obligatorio entrar con Steam; se reconoce por la huella `sh`, nunca se muestra el Steam ID. Si falta la sesión, al volver de Steam el reto se abre solo.
