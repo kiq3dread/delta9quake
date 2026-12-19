@@ -250,7 +250,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
       <li><b>Con qué arma:</b> usa más las armas con que más mata.</li>
       <li><b>Cuánto aguanta:</b> sus muertes por round. Quien muere menos, recibe menos daño.</li>
       <li>Con pocas partidas, sus números se acercan al promedio del servidor (para que una buena noche no lo haga invencible).</li>
-      <li><b>Arquetipo:</b> su tipo de jugador le da una habilidad de ataque y una de defensa, pequeñas a propósito (ver arriba). Quien no tiene tipo todavía se mueve según su arma principal, sin habilidad. Apaga <b>✨ Habilidades</b> para que pelee solo con sus números.</li>
+      <li><b>Arquetipo:</b> su tipo de jugador le da una habilidad de ataque y una de defensa (ver arriba). Cambian <b>cómo</b> pelea, no cuánto vale: lo que dan por un lado se descuenta de su daño, así que con las mismas estadísticas ningún tipo le gana a otro. Quien no tiene tipo todavía se mueve según su arma principal, sin habilidad. Apaga <b>✨ Habilidades</b> para que pelee solo con sus números.</li>
       <li>Todos parten cada round con la misma vida, como en CA. Gana el primero en llegar a <b>10 rounds</b>. El pronóstico juega <b id="nsim">500</b> partidas completas.</li>
     </ul>
   </section>
@@ -276,18 +276,23 @@ const ARMAS = {      // c: segundos entre disparos, d: daño por acierto, vuelo:
 // dist: distancia que busca (x la de su arma) · alto: cuánto busca las plataformas · salta: cuánto salta · emb: embiste al empezar a pelear
 const ARQ = {
   demoledor:     {dist: .55, alto: 0, salta: .6, emb: 1, hA: 'Avalancha', ata: 'entra de frente y el primer segundo de cada pelea pega 15% más.', hD: 'Sin freno', def: 'pelea en tramos largos y no retrocede.'},
-  muralla:       {dist: .7, alto: 0, salta: .3, emb: 0, hA: 'Primera línea', ata: 'se planta delante de su equipo.', hD: 'Escudo', def: 'recibe 20% menos de daño y atrae 15% de los disparos rivales.'},
+  muralla:       {dist: .7, alto: 0, salta: .3, emb: 0, hA: 'Primera línea', ata: 'se planta delante de su equipo.', hD: 'Escudo', def: 'recibe 6% menos de daño y atrae 15% de los disparos rivales.'},
   ablandador:    {dist: 1, alto: .3, salta: .8, emb: 0, hA: 'Marca', ata: 'va por el rival más sano; al que toca, su equipo le pega 10% más por 3 s.', hD: 'Retaguardia', def: 'abre la pelea y deja que otros rematen.'},
   francotirador: {dist: 1.7, alto: 1, salta: 1, emb: 0, hA: 'A la cabeza', ata: '15% de sus aciertos con rail pegan 25% más.', hD: 'Distancia', def: 'se aleja y busca las plataformas altas.'},
   electricista:  {dist: .85, alto: 0, salta: .7, emb: 0, hA: 'Rayo sostenido', ata: 'mantiene la LG 60% más tiempo antes de cambiar de arma.', hD: 'Strafe', def: 'gira alrededor del rival para no dar un blanco fijo.'},
   artillero:     {dist: 1, alto: .4, salta: 1.4, emb: 0, hA: 'Splash', ata: '30% de sus rockets también tocan a otro rival.', hD: 'Rocket jump', def: 'cuando le pegan fuerte, salta lejos con su propio rocket.'},
   impresionante: {dist: 1.4, alto: .7, salta: 1, emb: 0, hA: 'Racha de rail', ata: 'dos rails seguidos son Impressive y el siguiente sale 25% antes.', hD: 'De lejos', def: 'pelea a distancia y desde lo alto.'},
-  todoterreno:   {dist: 1, alto: .4, salta: 1, emb: 0, hA: 'Arma justa', ata: '5% más de precisión con todas las armas.', hD: 'Se adapta', def: 'cambia de arma y de distancia en cada pelea.'},
-  asesino:       {dist: .8, alto: .2, salta: 1, emb: 1, hA: 'Remate', ata: 'va por el más herido y le pega 20% más si le queda menos de 30% de vida.', hD: 'Se esconde', def: 'herido, se retira 1,5 s y la mitad de los disparos le fallan.'},
+  todoterreno:   {dist: 1, alto: .4, salta: 1, emb: 0, hA: 'Arma justa', ata: '3% más de precisión con todas las armas.', hD: 'Se adapta', def: 'cambia de arma y de distancia en cada pelea.'},
+  asesino:       {dist: .8, alto: .2, salta: 1, emb: 1, hA: 'Remate', ata: 'va por el más herido y le pega 10% más si le queda menos de 30% de vida.', hD: 'Se esconde', def: 'herido, se retira 1,5 s y un cuarto de los disparos le fallan.'},
   ojo:           {dist: 1.3, alto: .6, salta: .8, emb: 0, hA: 'Pulso firme', ata: 'sus rockets y su shotgun pegan más parejo.', hD: 'Mira encima', def: 'no le pierde la pista a su blanco.'},
-  talisman:      {dist: 1, alto: .3, salta: .8, emb: 0, hA: 'Juego de equipo', ata: 'pelea junto a los suyos.', hD: 'Amuleto', def: 'mientras siga vivo, sus compañeros reciben 5% menos de daño.'},
-  pro:           {dist: 1, alto: .5, salta: 1.3, emb: 1, hA: 'Remate', ata: 'le pega 20% más a quien le queda menos de 30% de vida.', hD: 'Esquiva', def: '12% de los disparos no le llegan.'}
+  talisman:      {dist: 1, alto: .3, salta: .8, emb: 0, hA: 'Juego de equipo', ata: 'pelea junto a los suyos.', hD: 'Amuleto', def: 'mientras siga vivo, sus compañeros reciben 3% menos de daño.'},
+  pro:           {dist: 1, alto: .5, salta: 1.3, emb: 1, hA: 'Remate', ata: 'le pega 10% más a quien le queda menos de 30% de vida.', hD: 'Esquiva', def: '6% de los disparos no le llegan.'}
 };
+// Las habilidades cambian cómo pelea cada uno, no cuánto vale: lo que dan por un lado se descuenta del daño,
+// para que con las mismas estadísticas todos los tipos ganen la mitad de los rounds. [1 vs 1, 4 vs 4], medido con miles de rounds entre jugadores iguales; si cambias una habilidad, hay que volver a medir.
+const AJUSTE = {demoledor: [.946, .949], ablandador: [1, 1.081], francotirador: [.988, .971], electricista: [1, .995], artillero: [1, .965], impresionante: [.992, .984],
+  todoterreno: [.973, .971], ojo: [.979, .97], muralla: [.936, .903], talisman: [1, .942], asesino: [.931, .88], pro: [.917, .88]};
+const ajuste = f => { const a = AJUSTE[f.p.tipo]; return a ? a[0] + (a[1] - a[0]) * (f.lado.mates.length - 1) / 3 : 1; };
 let HAB = true;                                   // habilidades de arquetipo encendidas
 const hab = (f, id) => HAB && f.p.tipo === id;
 let D = null, JUG = [], POR_ID = {}, TIPOS = {}, MED = null;
@@ -356,11 +361,11 @@ function dañar(r, de, a, d, arma, ev) {
   }
 }
 function elegirBlanco(f, rivales, R) {
-  const vis = rivales.filter(x => !(x.oculto > 0)), pool = vis.length ? vis : rivales;
+  const pool = rivales;
   const min = () => pool.reduce((a, b) => a.hp <= b.hp ? a : b), max = () => pool.reduce((a, b) => a.hp >= b.hp ? a : b);
   const mur = pool.filter(x => hab(x, 'muralla'));
   if (mur.length && R() < .15) return mur[Math.floor(R() * mur.length)];          // la muralla atrae los disparos
-  if ((hab(f, 'asesino') || hab(f, 'pro')) && R() < .7) return min();             // remate: el más herido
+  if ((hab(f, 'asesino') || hab(f, 'pro')) && R() < .25) return min();             // remate: el más herido
   if (hab(f, 'ablandador') && R() < .7) return max();                             // marca: el más sano
   return R() < .35 ? min() : pool[Math.floor(R() * pool.length)];
 }
@@ -392,11 +397,12 @@ function paso(r, R, ev) {
     }
     f.quedan--;
     const T = f.tgt, A = ARMAS[f.arma], firme = hab(f, 'ojo');
-    const p = f.p.punt[f.arma] * (hab(f, 'todoterreno') ? 1.05 : 1);
+    const p = f.p.punt[f.arma] * (hab(f, 'todoterreno') ? 1.03 : 1);
     let d, tag = null;
     if (f.arma === 'sg') { const fr = clamp(p + (R() - .5) * (firme ? .17 : .35), 0, 1); d = fr > .08 ? A.d * fr : 0; }
     else if (R() < p) d = (f.arma === 'rl' || f.arma === 'gl') ? A.d * (R() < (firme ? .65 : .45) ? 1.15 : .55 + R() * .35) : A.d;
     else d = (f.arma === 'rl' && R() < .35) ? 20 + R() * 25 : 0;      // salpicadura del rocket
+    if (HAB && f.p.tipo) d *= ajuste(f);
     // habilidades de ataque
     if (f.arma === 'rg') {
       if (d > 0) {
@@ -404,14 +410,14 @@ function paso(r, R, ev) {
         if (hab(f, 'impresionante') && ++f.racha >= 2) { f.racha = 0; tag = 'impressive'; }
       } else f.racha = 0;
     }
-    if (d > 0 && (hab(f, 'asesino') || hab(f, 'pro')) && T.hp < EHP * .3) { d *= 1.2; tag = tag || 'remate'; }
+    if (d > 0 && (hab(f, 'asesino') || hab(f, 'pro')) && T.hp < EHP * .3) { d *= 1.1; tag = tag || 'remate'; }
     if (d > 0 && hab(f, 'demoledor') && f.ini > 0) d *= 1.15;
     if (d > 0 && T.marca > 0 && !hab(f, 'ablandador')) d *= 1.1;
     // habilidades de defensa del que recibe
-    if (d > 0 && hab(T, 'pro') && R() < .12) { d = 0; tag = 'esquiva'; }
-    if (d > 0 && T.oculto > 0 && R() < .5) { d = 0; tag = 'falla'; }
-    if (d > 0 && hab(T, 'muralla')) { d *= .8; tag = tag || 'escudo'; }
-    if (d > 0 && T.lado.mates.some(x => x !== T && x.vivo && hab(x, 'talisman'))) d *= .95;
+    if (d > 0 && hab(T, 'pro') && R() < .06) { d = 0; tag = 'esquiva'; }
+    if (d > 0 && T.oculto > 0 && R() < .25) { d = 0; tag = 'falla'; }
+    if (d > 0 && hab(T, 'muralla')) { d *= .94; tag = tag || 'escudo'; }
+    if (d > 0 && T.lado.mates.some(x => x !== T && x.vivo && hab(x, 'talisman'))) d *= .97;
     d = d / T.p.aguante;
     if (d > 0 && hab(f, 'ablandador')) T.marca = 3;
     f.cd = A.c * (.9 + R() * .2) * (tag === 'impressive' ? .75 : 1);
@@ -637,7 +643,7 @@ function nuevaRondaVisual() {
   A.ronda = nuevaRonda(A.E, A.R); A.n++;
   const pone = (lista, izq) => lista.forEach((f, i) => {
     const b = f.cuerpo;
-    b.x = izq ? 45 + i * 58 : AW - 45 - i * 58; b.y = SUELO; b.vx = 0; b.vy = 0; b.suelo = true; b.mira = izq ? 1 : -1; b.fx = b.x; b.flash = 0; b.dash = 0; b.trail = []; b.escudo = 0; b.golpe = 0;
+    b.x = izq ? 45 + i * 58 : AW - 45 - i * 58; b.y = SUELO; b.vx = 0; b.vy = 0; b.suelo = true; b.mira = izq ? 1 : -1; b.fx = b.x; b.flash = 0; b.dash = 0; b.trail = []; b.escudo = 0; b.golpe = 0; b.meta = AW / 2; b.tm = .2 + Math.random() * .5; b.rincon = -1; b.huye = false;
   });
   pone(A.E.r, true); pone(A.E.b, false);
   A.efectos = []; A.textos = [];
@@ -685,21 +691,39 @@ function sobre(b, nx, ny) {     // plataforma bajo los pies al caer
   for (const p of PLAT) if (nx > p.x && nx < p.x + p.w && b.y <= p.y + .5 && ny >= p.y) return p;
   return null;
 }
+// punto al que quiere ir: pelea a la distancia de su arma y su arquetipo; si ahí no hay espacio, cruza al otro lado del rival
+function destino(f, o, borde) {
+  const b = f.cuerpo, Q = ARQ[f.p.arq], az = (a, c) => a + Math.random() * (c - a), lejos = AW - borde;
+  if (f.oculto > 0) return o.x > AW / 2 ? az(borde, AW * .3) : az(AW * .7, lejos);          // se esconde donde el rival no está
+  if (f.fase !== 'pelea' && Math.random() < .5) {                                           // entre peleas recorre el mapa
+    const x = az(borde, lejos); return Math.abs(x - b.x) > AW * .2 ? x : AW - x;
+  }
+  const dist = Math.min(({lg: 170, rg: 420, rl: 260, sg: 120, gl: 240, pg: 220, mg: 300}[f.arma] || 250) * Q.dist * AW / 960, AW * .42) * az(.8, 1.2);
+  const lado = Math.sign(b.x - o.x) || (Math.random() < .5 ? 1 : -1);
+  let x = o.x + lado * dist;
+  if (x < borde || x > lejos) x = o.x - lado * dist;
+  if (f.p.arq === 'talisman') {                                                            // juega cerca de los suyos
+    const m = f.lado.mates.filter(c => c !== f && c.vivo);
+    if (m.length) x = x * .5 + m.reduce((s, c) => s + c.cuerpo.x, 0) / m.length * .5;
+  }
+  return clamp(x, borde, lejos);
+}
 function moverCuerpos(dt) {
   const t = A.ronda;
   for (const f of A.E.todos) {
     if (!f.vivo) continue;
     const b = f.cuerpo, Q = ARQ[f.p.arq], obj = f.tgt && f.tgt.vivo ? f.tgt : f.lado.rival.find(x => x.vivo);
     if (!obj) continue;
-    const o = obj.cuerpo, arma = f.arma || 'rl';
-    const dist = ({lg: 170, rg: 420, rl: 260, sg: 120, gl: 240, pg: 220, mg: 300}[arma] || 250) * Q.dist;
-    const dx = o.x - b.x, lado = Math.sign(dx || 1);
-    // distancia de su arquetipo, con strafe (el electricista gira más ancho y más rápido)
-    const amp = f.p.arq === 'electricista' ? 120 : 70, frec = f.p.arq === 'electricista' ? 2.6 : 1.7;
-    let quiere = o.x - lado * dist + Math.sin((t.t + f.p.id) * frec) * amp;
-    if (f.oculto > 0) quiere = b.x - lado * 400;                 // se esconde: se aleja del rival
-    quiere = clamp(quiere, 25, AW - 25);
+    const o = obj.cuerpo, dx = o.x - b.x, borde = Math.min(70, AW * .1);
+    // elige un punto al que ir y lo cambia seguido; nunca se queda arrinconado
+    b.tm -= dt; b.rincon = b.x < borde || b.x > AW - borde ? b.rincon + dt : 0;
+    if (b.rincon > .5) { b.meta = AW * (.3 + Math.random() * .4); b.tm = 1.2; b.rincon = 0; if (b.suelo) { b.vy = -560; b.suelo = false; } }
+    else if (b.tm <= 0 || (f.oculto > 0) !== b.huye) { b.huye = f.oculto > 0; b.meta = destino(f, o, borde); b.tm = .7 + Math.random() * 1.1; }
+    const amp = f.p.arq === 'electricista' ? 90 : 45, frec = f.p.arq === 'electricista' ? 2.6 : 1.7;      // strafe
+    const quiere = clamp(b.meta + Math.sin((t.t + f.p.id) * frec) * amp, borde * .8, AW - borde * .8);
     const dir = Math.sign(quiere - b.x);
+    for (const c of f.lado.mates) if (c !== f && c.vivo && Math.abs(c.cuerpo.x - b.x) < 34 * U && Math.abs(c.cuerpo.y - b.y) < 30)      // no se enciman
+      b.vx += (b.x === c.cuerpo.x ? (f.p.id > c.p.id ? 1 : -1) : Math.sign(b.x - c.cuerpo.x)) * 500 * dt;
     let vmax = f.fase === 'pelea' ? 170 : 240;
     if (b.dash > 0) { vmax = 560; b.dash -= dt; }                // embestida
     b.vx += (dir * vmax - b.vx) * Math.min(1, dt * (b.dash > 0 ? 12 : 6));

@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-18
 
+**Simulador: más peso a las estadísticas y sin atascos en las esquinas (`simulador.html`)**
+- Las habilidades de arquetipo ya no regalan rounds. Antes Muralla ganaba unos 16 puntos de probabilidad por round y Asesino unos 6, y eso daba vuelta duelos. Ahora son más suaves y lo que dan se descuenta del daño (tabla `AJUSTE`): con las mismas estadísticas todos los tipos ganan cerca del 50%. Si se cambia una habilidad, hay que volver a medir.
+- Revisado con las partidas reales de CA: el daño y las muertes por round predicen quién gana; agregar el ELO no mejora el pronóstico, así que no se usa.
+- Los personajes cambian de posición seguido, cruzan al otro lado cuando no tienen espacio y se separan de sus compañeros. Antes podían pasar más de 30 s en un borde; ahora menos de 1 s.
+
 **Simulador de encuentros CA, página oculta (`simulador.html`, `personajes.js`, `mapas.js`, `api/personaje.js`)**
 - Mini juego de 1 vs 1 a 4 vs 4, solo Clan Arena: se arman dos equipos con jugadores reales (3 o más partidas de CA), se simulan 500 partidas a 10 rounds con sus estadísticas y se ve la pelea animada. El tipo de jugador decide cómo ataca y cómo se defiende; se puede apagar con "Habilidades".
 - 12 personajes y 3 arenas (Bastión, Fundición, Observatorio) **propios de Delta 9**, dibujados con código. No usar modelos, texturas ni mapas de Quake: son de sus autores.
