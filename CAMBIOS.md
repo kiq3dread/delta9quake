@@ -2,6 +2,17 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-19
+
+**Simular una partida jugada y retar a otro jugador (`stats.html`, `simulador.html`)**
+- En el detalle de una partida de CA hay un botón "Simular este match": pelean los mismos jugadores, con sus estadísticas actuales, y se ve el resultado real para comparar. Sirve con equipos desparejos y de más de 4.
+- En el perfil de otro jugador hay un botón "Retar en el simulador": 1 vs 1 contra el jugador de quien mira. Es obligatorio entrar con Steam; se reconoce por la huella `sh`, nunca se muestra el Steam ID. Si falta la sesión, al volver de Steam el reto se abre solo.
+- Los dos se abren en una ventana pequeña sobre Estadísticas (`simulador.html?mini=1`, con `&partida=ID&r=…&b=…` o `&reto=ID`). Ahí el pronóstico usa 200 partidas y acepta a quienes tienen menos de 3, avisando que pelean casi con el promedio.
+
+**Simulador: pantalla final de estadísticas (`simulador.html`)**
+- Al terminar la pelea aparece un marcador como el del juego: ganador, resultado, rounds y duración; por jugador, kills/muertes, daño, daño recibido, precisión, mejor arma y MVP. Al tocar un jugador se ven sus armas (precisión, daño y kills) y sus medallas: Impressive, Excellent, First frag y Perfect.
+- Los datos salen de esa pelea, no del historial. El motor los registra solo en la pelea que se ve (`E.det`), no en las 500 del pronóstico.
+
 ## 2026-12-18
 
 **Simulador: más peso a las estadísticas y sin atascos en las esquinas (`simulador.html`)**

@@ -488,6 +488,19 @@ footer img{height:26px;width:auto;opacity:.8}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
 .skill{display:flex;gap:.6rem;align-items:center;padding:.55rem .65rem;border:1px solid rgba(255,210,63,.3);border-radius:8px;background:linear-gradient(135deg,rgba(255,210,63,.08),transparent)}
 .skill b{display:block;font-size:.86rem;color:#fff}.skill span{font-size:.7rem;color:var(--muted)}
+/* ventana del simulador: se abre desde una partida o desde el perfil de otro jugador */
+.simb{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:8px;border:1px solid #e0533f;background:linear-gradient(180deg,#c83a2c,#9c2a1f);color:#fff;font:700 .78rem var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px -8px rgba(222,52,36,.8)}
+.simb:hover{filter:brightness(1.1)}
+.simb:disabled{filter:grayscale(1);opacity:.55;cursor:not-allowed}
+.simrow{display:flex;align-items:center;gap:.5rem .8rem;flex-wrap:wrap;margin:-.4rem 0 1.4rem}.simrow small{color:var(--muted);font-size:.78rem}
+.simwin{width:min(780px,calc(100vw - 16px));max-width:none;height:min(830px,calc(100vh - 24px));height:min(830px,calc(100dvh - 24px));max-height:none;padding:0;margin:auto;border:1px solid var(--line2,#30363f);border-radius:12px;background:#0b0c0f;color:var(--fg);overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.75)}
+.simwin.chica{height:340px}
+.simwin[open]{display:flex;flex-direction:column}
+.simwin::backdrop{background:rgba(0,0,0,.72)}
+.simwin header{display:flex;align-items:center;justify-content:space-between;padding:.35rem .4rem .35rem .9rem;border-bottom:1px solid var(--line)}
+.simwin header b{font:700 .82rem var(--display);letter-spacing:.12em;text-transform:uppercase}
+.simwin header button{width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer}.simwin header button:hover{color:var(--fg)}
+.simwin iframe{flex:1;width:100%;min-height:0;border:0;display:block;background:#0b0c0f}
 .ckmodal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:1rem}
 .ckmodal[hidden]{display:none}
 .ckmodal .cosk{position:relative;margin:0;width:min(860px,100%);max-height:88vh;overflow:auto;background:#120d0b;box-shadow:0 20px 60px rgba(0,0,0,.7)}
@@ -1207,6 +1220,42 @@ function loadHist(id) {
     if (h === 'p-' + id || h === 'pb-' + id || (h === 'yo' && myP()?.id === id)) render();
   });
 }
+// ===== Simulador en una ventana pequeña (simulador.html?mini=1) =====
+// Por Steam ID (huella sh); si la partida no la trae, por nombre.
+const simId = j => ((j.sh && D.players.find(p => p.sh === j.sh)) || byName[j.name] || {}).id;
+function simPartida(m) {
+  if (m.mode !== 'ca' || !m.red.length || !m.blue.length) return '';
+  const r = m.red.map(simId), b = m.blue.map(simId), faltan = [...m.red, ...m.blue].filter(j => !simId(j));
+  const dis = faltan.length > 0;
+  return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="partida=${m.id}&amp;r=${r}&amp;b=${b}" data-simt="Simular partida"`}>▶ Simular este match</button>
+    <small>${dis ? 'No se puede: falta ' + esc(faltan.map(j => j.name).join(', ')) + ' en las estadísticas.' : 'Los mismos jugadores, con sus estadísticas de hoy. ¿Se repetiría el resultado?'}</small></div>`;
+}
+function simReto(p) {
+  if (isMe(p.name)) return '';
+  const ca = D.players.find(x => x.id === p.id)?.modes?.ca, dis = !(ca?.rounds > 0);
+  return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="reto=${p.id}" data-simt="Reto"`}>⚔ Retar en el simulador</button>
+    <small>${dis ? 'Todavía no tiene partidas de Clan Arena en nuestros servidores.' : ME.logged ? '1 vs 1 de Clan Arena contra tu personaje.' : '1 vs 1 contra tu personaje. Necesitas entrar con Steam.'}</small></div>`;
+}
+function abrirSim(q, titulo) {
+  let d = document.getElementById('simwin');
+  if (!d) {
+    d = Object.assign(document.createElement('dialog'), {id: 'simwin', className: 'simwin'});
+    d.setAttribute('aria-labelledby', 'simwin-t');
+    d.innerHTML = '<header><b id="simwin-t"></b><button type="button" aria-label="Cerrar">×</button></header>';
+    d.addEventListener('close', () => { d.querySelector('iframe')?.remove(); document.documentElement.style.overflow = ''; });   // al quitar el marco se detiene la pelea
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('header button')) d.close(); });
+    addEventListener('message', e => { if (e.origin !== location.origin) return;
+      if (e.data?.d9 === 'cerrar-simulador') d.close(); if (e.data?.d9 === 'aviso-simulador') d.classList.add('chica'); });
+    document.body.append(d);
+  }
+  if (d.open) return;
+  d.classList.remove('chica');
+  d.querySelector('#simwin-t').textContent = titulo;
+  d.append(Object.assign(document.createElement('iframe'), {title: titulo, src: 'simulador.html?mini=1&' + q}));
+  document.documentElement.style.overflow = 'hidden';
+  d.showModal();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) abrirSim(b.dataset.sim, b.dataset.simt); });
 function vMatch(id) {
   const m = D.matches.find(x => x.id === id) || XM[id];
   if (!m) return `<div class="empty">Esa partida ya no está en las últimas ${D.matches.length}.</div>`;
@@ -1223,6 +1272,7 @@ function vMatch(id) {
       ${m.mode==='ra3' ? (() => { const c = m.red.find(j => j.won); return c ? `<div class="champ big">${CROWN}<div><small>Campeón</small><b>${esc(c.name)}</b></div><strong>${c.rounds ?? 0}<span>rondas</span></strong></div>` : ''; })()
         : `<div class="bigscore"><span style="color:#ff6b5b;opacity:${bw?.45:1}">${sc(m.scoreRed)}</span><span class="dim">–</span><span style="color:var(--blue);opacity:${rw?.45:1}">${sc(m.scoreBlue)}</span></div>`}
     </div>
+    ${simPartida(m)}
     ${teamTable(m.red, m, m.mode==='ra3' ? 'Arena · el que gana la ronda se queda, el que pierde vuelve a la cola' : m.blue.length ? 'Equipo rojo' : 'Jugadores', m.mode==='ra3'?'ra3':'red', m.mode==='ra3'?false:rw)}
     ${m.blue.length ? teamTable(m.blue, m, 'Equipo azul', 'blue', bw) : ''}
     <section class="sec"><h2>Mejor precisión por arma <small>en esta partida</small></h2>
@@ -1535,6 +1585,7 @@ function vPlayer(id, yo) {
         <div class="eyebrow">${p.country?esc(p.country.toUpperCase())+' · ':''}${p.favMode?'Modo favorito '+esc(p.favMode.toUpperCase())+' · ':''}Última vez ${fecha(p.lastPlayed)}</div>
         <h1>${av(p.name, 'xl')}${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}${skBadge(p, true)}</h1></div>
       <div>${form(p.last5)}</div></div>
+    ${yo ? '' : simReto(p)}
     <p class="origin"><b>ELO QC</b> y <b>partidas en QuakeClub</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás (ganadas, daño, precisión, armas, medallas y partidas) es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
     <div class="grid cards sec">
       <div class="box stat hl"><small>ELO QuakeClub (${modo.toUpperCase()})</small><strong>${p.elo != null ? nf(p.elo) : '<span class="muted" style="font-size:1rem">sin ELO</span>'}</strong><div class="muted" style="font-size:.75rem">${nf(p.ratings?.quakeclub?.games ?? 0)} partidas en QuakeClub${p.elo == null ? ` · se muestra con ${QC_MIN} o más` : ''}</div></div>
@@ -1795,6 +1846,9 @@ fetch('stats.json').then(r => r.json()).then(d => {
     if (me) ME = me; if (a?.avatars) AV = a.avatars;
     const nuevos = sumarPlantillaQC(clan);
     renderLogin(); if (me?.logged || Object.keys(AV).length || nuevos) render();
+    // vuelve de Steam después de tocar "Retar": se abre el reto que quedó pendiente
+    const reto = +new URLSearchParams(location.search).get('reto');
+    if (reto) { history.replaceState(null, '', location.pathname + location.hash); if (ME.logged) abrirSim('reto=' + reto, 'Reto'); }
   });
 }).catch(() => { app.innerHTML = '<div class="empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
 })();

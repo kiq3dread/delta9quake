@@ -24,6 +24,7 @@
   --display:'Chakra Petch',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{overflow-x:clip}
 body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--body);margin:0;position:relative;min-height:100vh}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
@@ -142,12 +143,68 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .tw{overflow-x:auto}
 .tipo{display:inline-block;font:600 .62rem var(--mono);letter-spacing:.04em;padding:.05rem .35rem;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
 
+/* ventana pequeña (?mini=1): la abren los botones de stats.html; solo equipos, pronóstico y pelea */
+.mini .top,.mini .cover,.mini .bgfix,.mini #arma,.mini #mio,.mini #leyenda,.mini .nota,.mini #pron .tw{display:none!important}
+.mini main .gut{padding:.7rem;gap:.6rem}
+.mini .card{backdrop-filter:none}.mini .pron,.mini .arena{padding:.6rem .7rem;gap:.5rem}.mini #kv span:nth-child(n+3){display:none}
+.cab{padding:.7rem;display:flex;flex-direction:column;gap:.5rem}
+
+.cab p{margin:0;font-size:.8rem;color:var(--muted)}.cab p b{color:var(--fg)}.cab a:not(.btn){color:var(--gold);text-decoration:underline}
+.cab-eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.6rem;align-items:center}
+.cab-eq>div{display:flex;flex-wrap:wrap;gap:.35rem .8rem}.cab-eq>div.b{justify-content:flex-end}
+.cab-eq span{display:inline-flex;align-items:center;gap:.35rem;min-width:0;max-width:100%;font:700 .82rem var(--display);color:var(--tr)}.cab-eq .b span{color:var(--tb);flex-direction:row-reverse}
+.cab-eq span u{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cab-eq canvas{width:27px;height:33px;flex:none;image-rendering:pixelated}
+.cab-eq.duelo span{font-size:1rem}.cab-eq.duelo canvas{width:45px;height:55px}
+.cab-eq i{font:700 1.1rem var(--display);color:var(--gold)}
+.cab.aviso{align-items:center;text-align:center;gap:.9rem;padding:2.2rem 1.2rem}.cab.aviso p{font-size:.92rem;max-width:440px}
+
 /* arena */
 .arena{padding:.8rem;display:flex;flex-direction:column;gap:.6rem}
 .arena-h{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
 .lienzo{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:#07080a}
 .lienzo canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #mapas{align-self:flex-start;max-width:100%}
+/* marcador final: tapa la arena, que queda oscura detrás; crece si le falta alto */
+.lienzo.fin{aspect-ratio:auto}
+.lienzo.fin>canvas{object-fit:cover;filter:brightness(.35) blur(2px)}
+.marcador{position:relative;padding:.9rem;display:flex;flex-direction:column;gap:.7rem;background:rgba(7,8,10,.55);animation:mk .35s ease-out}
+.marcador[hidden]{display:none}
+@keyframes mk{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.marcador{animation:none}}
+.mk-top{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.55rem .8rem;border-radius:9px;border:1px solid var(--line2);background:linear-gradient(90deg,rgba(190,52,38,.55),rgba(12,14,18,.75) 70%)}
+.mk-top.b{background:linear-gradient(90deg,rgba(45,107,192,.55),rgba(12,14,18,.75) 70%)}
+.mk-top h3{margin:0;font:700 clamp(1.1rem,4vw,1.6rem)/1.1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.mk-top p{margin:.15rem 0 0;font:500 .7rem var(--mono);color:#b9bec6}
+.mk-sc{display:flex;align-items:center;gap:.4rem;font:700 clamp(1.6rem,6vw,2.4rem)/1 var(--mono);white-space:nowrap}
+.mk-sc i{font-style:normal;color:var(--dim);font-size:.7em}.mk-sc .r{color:var(--tr)}.mk-sc .b{color:var(--tb)}
+.mk-eqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.mk-eq{border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:rgba(12,14,18,.82)}
+.mk-eh{display:flex;align-items:center;gap:.6rem;padding:.35rem .6rem;font:700 .78rem var(--display);letter-spacing:.1em;text-transform:uppercase}
+.mk-eh span{font:500 .64rem var(--mono);letter-spacing:0;text-transform:none;color:#d5d8dd;margin-left:auto}.mk-eh strong{font:700 1rem var(--mono)}
+.mk-eq.r .mk-eh{background:rgba(190,52,38,.6)}.mk-eq.b .mk-eh{background:rgba(45,107,192,.6)}
+.mk-eq table{width:100%;border-collapse:collapse;table-layout:auto}
+.mk-eq th{font:600 .58rem var(--mono);color:var(--muted);text-transform:uppercase;text-align:right;padding:.3rem .35rem}
+.mk-eq td{font:500 .74rem var(--mono);text-align:right;padding:.12rem .35rem;border-top:1px solid rgba(255,255,255,.05);white-space:nowrap}
+.mk-eq th:first-child,.mk-eq td:first-child{text-align:left;width:99%;max-width:0}
+.mk-eq .dm{font-weight:700;color:var(--gold)}
+.mk-eq tr[data-i]{cursor:pointer}.mk-eq tr[data-i]:hover{background:rgba(255,255,255,.05)}.mk-eq tr.on{background:rgba(255,176,32,.14)}
+.mk-eq td button{display:flex;align-items:center;gap:.4rem;width:100%;min-width:0;min-height:30px;text-align:left;font:600 .78rem var(--body)}
+.mk-eq td button span{overflow:hidden;text-overflow:ellipsis}
+.mk-eq td em{font:700 .54rem var(--mono);color:#15120a;background:var(--gold);border-radius:3px;padding:.06rem .25rem}
+.marcador canvas{position:static;width:22px;height:27px;flex:none;image-rendering:pixelated}
+.mk-det{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.5rem 1.1rem;align-items:center;padding:.6rem .7rem;border:1px solid var(--line2);border-radius:9px;background:rgba(12,14,18,.82)}
+.mk-dh{display:flex;align-items:center;gap:.6rem;min-width:0}.mk-dh canvas{width:45px;height:55px}
+.mk-dh b{display:block;font:700 .95rem var(--display)}.mk-dh.r b{color:var(--tr)}.mk-dh.b b{color:var(--tb)}
+.mk-dh span{font:500 .68rem var(--mono);color:var(--muted)}
+.mk-a{display:grid;grid-template-columns:2rem minmax(30px,1fr) 3.4rem 3.6rem 4rem;gap:.5rem;align-items:center;font:500 .72rem/1.65 var(--mono);text-align:right}
+.mk-a>b{text-align:left}.mk-a .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.mk-a .bar i{display:block;height:100%}
+.mk-md{display:flex;flex-direction:column;gap:.25rem;align-items:flex-start;font:600 .72rem var(--display)}
+.mk-md span{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}.mk-md i{font-style:normal;color:var(--gold);width:1.1em;text-align:center}.mk-md b{font-family:var(--mono);color:var(--gold)}.mk-md .no{color:var(--muted);font-weight:500}
+.mk-bt{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+@media (max-width:1000px){.mk-eq .op{display:none}}
+@media (max-width:820px){.mk-eqs{grid-template-columns:minmax(0,1fr)}.mk-eq .op{display:table-cell}.mk-det{grid-template-columns:minmax(0,1fr)}.mk-md{flex-direction:row;flex-wrap:wrap;gap:.3rem .9rem}}
+@media (max-width:480px){.marcador{padding:.5rem}.mk-eq .op{display:none}.mk-eq th,.mk-eq td{padding-left:.25rem;padding-right:.25rem}.mk-a{grid-template-columns:1.8rem minmax(20px,1fr) 3.1rem 3rem 3.4rem;gap:.35rem;font-size:.68rem}}
 .ctl{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
 .vel{display:flex;gap:.2rem}
 .vel button{padding:.35rem .55rem;border-radius:7px;border:1px solid var(--line2);font:700 .72rem var(--mono);color:var(--muted)}
@@ -168,6 +225,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 </style>
 </head>
 <body>
+<script>if (/[?&]mini=1\b/.test(location.search)) document.body.className = 'mini';</script>
 <div class="bgfix" aria-hidden="true"></div>
 <header class="top"><div class="gut">
   <a class="brand" href="index.html"><img src="img/thc-emblem-menu.webp" alt="THC Δ9"><span class="bt" aria-label="Delta9 Quake"><span class="bt-r"><span class="bt-d g" data-t="DELTA9">DELTA<b>9</b></span></span> <span class="bt-q g" data-t="QUAKE">QUAKE</span></span></a>
@@ -187,6 +245,8 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 
 <main><div class="gut">
   <div class="card cargando" id="cargando">Cargando jugadores…</div>
+
+  <section class="card cab" id="cab" hidden></section>
 
   <section class="card arma" id="arma" hidden>
     <div class="arma-top">
@@ -232,7 +292,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
       </div>
     </div>
     <div class="tabs" id="mapas" role="group" aria-label="Mapa"></div>
-    <div class="lienzo"><canvas id="cv" width="960" height="540" aria-label="Arena de la simulación"></canvas></div>
+    <div class="lienzo" id="lienzo"><canvas id="cv" width="960" height="540" aria-label="Arena de la simulación"></canvas><div class="marcador" id="marcador" role="region" aria-label="Estadísticas finales" hidden></div></div>
   </section>
 
   <section class="card leyenda" id="leyenda" hidden>
@@ -262,7 +322,8 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 <script>
 'use strict';
 // ===================== datos =====================
-const MIN_PARTIDAS = 3, PRIOR = 5, ROUNDS = 10, EHP = 325, T_ROUND = 28, MAX_T = 120, DT = 0.1, NSIM = 500;
+const PARAM = new URLSearchParams(location.search), MINI = PARAM.get('mini') === '1';
+const MIN_PARTIDAS = 3, PRIOR = 5, ROUNDS = 10, EHP = 325, T_ROUND = 28, MAX_T = 120, DT = 0.1, NSIM = MINI ? 200 : 500;
 const ARMAS = {      // c: segundos entre disparos, d: daño por acierto, vuelo: segundos hasta llegar (0 = instantánea)
   lg: {c: .1, d: 14, vuelo: 0, nom: 'LG', col: '#9fd8ff'},
   rg: {c: 1.5, d: 80, vuelo: 0, nom: 'RG', col: '#5ef08a'},
@@ -292,7 +353,7 @@ const ARQ = {
 // para que con las mismas estadísticas todos los tipos ganen la mitad de los rounds. [1 vs 1, 4 vs 4], medido con miles de rounds entre jugadores iguales; si cambias una habilidad, hay que volver a medir.
 const AJUSTE = {demoledor: [.946, .949], ablandador: [1, 1.081], francotirador: [.988, .971], electricista: [1, .995], artillero: [1, .965], impresionante: [.992, .984],
   todoterreno: [.973, .971], ojo: [.979, .97], muralla: [.936, .903], talisman: [1, .942], asesino: [.931, .88], pro: [.917, .88]};
-const ajuste = f => { const a = AJUSTE[f.p.tipo]; return a ? a[0] + (a[1] - a[0]) * (f.lado.mates.length - 1) / 3 : 1; };
+const ajuste = f => { const a = AJUSTE[f.p.tipo]; return a ? a[0] + (a[1] - a[0]) * Math.min(3, f.lado.mates.length - 1) / 3 : 1; };
 let HAB = true;                                   // habilidades de arquetipo encendidas
 const hab = (f, id) => HAB && f.p.tipo === id;
 let D = null, JUG = [], POR_ID = {}, TIPOS = {}, MED = null;
@@ -302,14 +363,15 @@ const limpio = s => String(s || '').replace(/\^[0-9]/g, '');
 const mediana = a => { const b = [...a].sort((x, y) => x - y); return b.length ? (b.length % 2 ? b[(b.length - 1) / 2] : (b[b.length / 2 - 1] + b[b.length / 2]) / 2) : 0; };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
-function perfiles(d) {
+function perfiles(d, ids) {            // ids: solo esos jugadores, aunque tengan menos de 3 partidas (ventana pequeña)
   const ca = (d.players || []).filter(p => p.modes && p.modes.ca && p.modes.ca.matches >= MIN_PARTIDAS && p.modes.ca.rounds > 0);
   MED = {
     dpr: mediana(ca.map(p => p.modes.ca.dmgPerRound)),
     dth: mediana(ca.map(p => p.modes.ca.deaths / p.modes.ca.rounds)),
     acc: mediana(ca.map(p => p.modes.ca.acc || 0).filter(Boolean))
   };
-  return ca.map(p => {
+  const lista = ids ? (d.players || []).filter(p => ids.includes(p.id) && p.modes && p.modes.ca && p.modes.ca.rounds > 0) : ca;
+  return lista.map(p => {
     const c = p.modes.ca, n = c.matches, w = n / (n + PRIOR), mez = (x, m) => w * x + (1 - w) * m;
     const dpr = mez(c.dmgPerRound, MED.dpr), dth = Math.max(.05, mez(c.deaths / c.rounds, MED.dth));
     const acc = c.acc || MED.acc;
@@ -343,19 +405,29 @@ function elegirArma(f, R) { let x = R(); for (const [k, v] of f.p.mix) { if ((x 
 const RAFAGA = {lg: [10, 24], rg: [2, 4], rl: [3, 6], sg: [2, 4], gl: [2, 4], pg: [8, 20], mg: [8, 16]};
 
 function nuevaRonda(E, R) {
-  const r = {t: 0, vuelos: [], fin: null, eq: E};
+  const r = {t: 0, vuelos: [], fin: null, eq: E, primera: false};
   for (const f of E.todos) {
     Object.assign(f, {hp: EHP, vivo: true, tgt: null, quedan: 0, arma: elegirArma(f, R), cd: .3 + R() * .8,
                       fase: R() < .5 ? 'pelea' : 'mueve', tf: R() * 1.5,
-                      marca: 0, racha: 0, oculto: 0, yaOculto: false, ini: 0});
+                      marca: 0, racha: 0, oculto: 0, yaOculto: false, ini: 0, recR: 0, ultK: -9});
   }
   return r;
 }
 function dañar(r, de, a, d, arma, ev) {
   if (!a.vivo || d <= 0) return;
   d = Math.min(d, a.hp); a.hp -= d; de.m.dmg += d; de.r.dmg += d; a.m.rec += d;
+  const det = r.eq.det;
+  if (det) { de.m.arm[arma].d += d; a.recR += d; }
   ev && ev('golpe', de, a, arma, d);
-  if (a.hp <= 0) { a.vivo = false; de.m.k++; de.r.k++; a.m.d++; ev && ev('muerte', de, a, arma); }
+  if (a.hp <= 0) {
+    a.vivo = false; de.m.k++; de.r.k++; a.m.d++;
+    if (det) {
+      de.m.arm[arma].k++;
+      if (!r.primera) { r.primera = true; de.m.med.primera++; }
+      if (r.t - de.ultK <= 2) de.m.med.doble++;
+      de.ultK = r.t;
+    }
+    ev && ev('muerte', de, a, arma); }
   else if (hab(a, 'asesino') && !a.yaOculto && a.hp < EHP * .35) {      // Se esconde (una vez por round)
     a.yaOculto = true; a.oculto = 1.5; a.fase = 'mueve'; a.tf = 1.5; ev && ev('hab', a, a, arma, 'retira');
   }
@@ -398,10 +470,14 @@ function paso(r, R, ev) {
     f.quedan--;
     const T = f.tgt, A = ARMAS[f.arma], firme = hab(f, 'ojo');
     const p = f.p.punt[f.arma] * (hab(f, 'todoterreno') ? 1.03 : 1);
-    let d, tag = null;
-    if (f.arma === 'sg') { const fr = clamp(p + (R() - .5) * (firme ? .17 : .35), 0, 1); d = fr > .08 ? A.d * fr : 0; }
-    else if (R() < p) d = (f.arma === 'rl' || f.arma === 'gl') ? A.d * (R() < (firme ? .65 : .45) ? 1.15 : .55 + R() * .35) : A.d;
+    let d, tag = null, acierto = 0;                          // acierto: 1 si dio; en la escopeta, la parte de perdigones
+    if (f.arma === 'sg') { const fr = clamp(p + (R() - .5) * (firme ? .17 : .35), 0, 1); acierto = fr; d = fr > .08 ? A.d * fr : 0; }
+    else if (R() < p) acierto = 1, d = (f.arma === 'rl' || f.arma === 'gl') ? A.d * (R() < (firme ? .65 : .45) ? 1.15 : .55 + R() * .35) : A.d;
     else d = (f.arma === 'rl' && R() < .35) ? 20 + R() * 25 : 0;      // salpicadura del rocket
+    if (r.eq.det) {
+      const w = f.m.arm[f.arma]; w.t++; w.a += acierto;
+      if (f.arma === 'rg') { if (acierto) { if (++f.m.rails === 2) { f.m.rails = 0; f.m.med.rail++; } } else f.m.rails = 0; }
+    }
     if (HAB && f.p.tipo) d *= ajuste(f);
     // habilidades de ataque
     if (f.arma === 'rg') {
@@ -440,12 +516,20 @@ function paso(r, R, ev) {
     const hr = r.eq.r.reduce((s, f) => s + (f.vivo ? f.hp : 0), 0), hb = r.eq.b.reduce((s, f) => s + (f.vivo ? f.hp : 0), 0);
     r.fin = hr === hb ? (R() < .5 ? 'r' : 'b') : hr > hb ? 'r' : 'b';
   }
+  if (r.fin && r.eq.det) { r.eq.t += r.t; for (const f of r.eq[r.fin]) if (f.vivo && f.recR <= 0) f.m.med.perfecta++; }
   return r.fin;
 }
-function equipo(pr, pb) {
+function equipo(pr, pb, det) {
   const mk = (p, lado) => ({p, lado, m: {dmg: 0, rec: 0, k: 0, d: 0}, r: {dmg: 0, k: 0}});
   const E = {r: pr.map(p => mk(p, 'r')), b: pb.map(p => mk(p, 'b'))};
   E.todos = [...E.r, ...E.b];
+  if (det) {
+    E.det = true; E.t = 0;
+    for (const f of E.todos) {
+      f.m.arm = {}; for (const k in ARMAS) f.m.arm[k] = {t: 0, a: 0, d: 0, k: 0};
+      f.m.rails = 0; f.m.med = {rail: 0, doble: 0, primera: 0, perfecta: 0};
+    }
+  }
   const lr = {rival: E.b, mates: E.r, id: 'r'}, lb = {rival: E.r, mates: E.b, id: 'b'};
   E.r.forEach(f => f.lado = lr); E.b.forEach(f => f.lado = lb);
   return E;
@@ -463,6 +547,7 @@ function partida(pr, pb, R) {
 
 // ===================== pronóstico =====================
 let trabajo = 0;
+let alPronosticar = null;              // se llama una vez al terminar el pronóstico
 function pronosticar() {
   const pr = sel.r.map(id => POR_ID[id]), pb = sel.b.map(id => POR_ID[id]);
   if (pr.some(x => !x) || pb.some(x => !x)) { $('#pron').hidden = true; return; }
@@ -480,13 +565,14 @@ function pronosticar() {
     }
     pintarPron(pr, pb, acum);
     if (acum.n < NSIM) setTimeout(tanda, 0);
+    else if (alPronosticar) { const f = alPronosticar; alPronosticar = null; f(); }
   };
   tanda();
 }
 function pintarPron(pr, pb, a) {
   const pR = a.gr / a.n, pB = 1 - pR;
   $('#br').style.width = (pR * 100) + '%'; $('#bb').style.width = (pB * 100) + '%';
-  $('#br').textContent = Math.round(pR * 100) + '%'; $('#bb').textContent = Math.round(pB * 100) + '%';
+  $('#br').textContent = Math.round(pR * 100) + '%'; $('#bb').textContent = (100 - Math.round(pR * 100)) + '%';
   $('#pron-n').textContent = a.n < NSIM ? `simulando… ${a.n} de ${NSIM}` : `${NSIM} partidas simuladas a ${ROUNDS} rounds`;
   const top = Object.entries(a.marc).sort((x, y) => y[1] - x[1])[0];
   const fav = pR >= .5 ? 'rojo' : 'azul', pf = Math.max(pR, pB);
@@ -577,6 +663,7 @@ function parejos() {
   sel.r = mejor.r; sel.b = ids.filter(id => !mejor.r.includes(id));
 }
 function guardarHash() {
+  if (MINI) return;
   const h = `n=${N}&r=${sel.r.map(x => x ?? '').join(',')}&b=${sel.b.map(x => x ?? '').join(',')}${HAB ? '' : '&h=0'}${MAPA === 'bastion' ? '' : '&m=' + MAPA}`;
   history.replaceState(null, '', '#' + h);
 }
@@ -619,10 +706,10 @@ MOVIL.addEventListener('change', () => { medidas(); reiniciarArena(); });
 const MENSAJE_INICIO = 'Arma los equipos y aprieta "Ver la pelea"';
 
 function reiniciarArena() {
-  cancelAnimationFrame(rafId); A = null;
+  cancelAnimationFrame(rafId); A = null; cerrarStats();
   $('#saltar').disabled = $('#final').disabled = true;
   $('#jugar').textContent = '▶ Ver la pelea';
-  const listo = sel.r.length === N && sel.b.length === N && [...sel.r, ...sel.b].every(id => POR_ID[id]);
+  const listo = (MINI ? sel.r.length && sel.b.length : sel.r.length === N && sel.b.length === N) && [...sel.r, ...sel.b].every(id => POR_ID[id]);
   $('#arena').hidden = !listo;
   dibujarFondo(performance.now() / 1000);
   textoCentro(MENSAJE_INICIO, '#ecebe7', 22);
@@ -630,8 +717,9 @@ function reiniciarArena() {
 function empezar() {
   const pr = sel.r.map(id => POR_ID[id]), pb = sel.b.map(id => POR_ID[id]);
   const R = rng((Math.random() * 4294967296) >>> 0);
-  const E = equipo(pr, pb);
-  A = {E, R, sc: {r: 0, b: 0}, ronda: null, n: 0, acc: 0, efectos: [], parts: [], textos: [], feed: [], pausa: 0, msg: null, fin: false};
+  const E = equipo(pr, pb, true);
+  cerrarStats();
+  A = {E, R, sc: {r: 0, b: 0}, ronda: null, n: 0, acc: 0, efectos: [], parts: [], textos: [], feed: [], pausa: 0, msg: null, fin: false, tFin: 0};
   E.todos.forEach(f => { f.cuerpo = {x: 0, y: 0, vx: 0, vy: 0, suelo: false, fx: 0, mira: 1, pasoT: 0, disp: 0, flash: 0, dash: 0, trail: [], escudo: 0, golpe: 0}; });
   nuevaRondaVisual();
   $('#saltar').disabled = $('#final').disabled = false;
@@ -642,8 +730,8 @@ function empezar() {
 function nuevaRondaVisual() {
   A.ronda = nuevaRonda(A.E, A.R); A.n++;
   const pone = (lista, izq) => lista.forEach((f, i) => {
-    const b = f.cuerpo;
-    b.x = izq ? 45 + i * 58 : AW - 45 - i * 58; b.y = SUELO; b.vx = 0; b.vy = 0; b.suelo = true; b.mira = izq ? 1 : -1; b.fx = b.x; b.flash = 0; b.dash = 0; b.trail = []; b.escudo = 0; b.golpe = 0; b.meta = AW / 2; b.tm = .2 + Math.random() * .5; b.rincon = -1; b.huye = false;
+    const b = f.cuerpo, sep = Math.min(58, (AW / 2 - 90) / Math.max(1, lista.length - 1));
+    b.x = izq ? 45 + i * sep : AW - 45 - i * sep; b.y = SUELO; b.vx = 0; b.vy = 0; b.suelo = true; b.mira = izq ? 1 : -1; b.fx = b.x; b.flash = 0; b.dash = 0; b.trail = []; b.escudo = 0; b.golpe = 0; b.meta = AW / 2; b.tm = .2 + Math.random() * .5; b.rincon = -1; b.huye = false;
   });
   pone(A.E.r, true); pone(A.E.b, false);
   A.efectos = []; A.textos = [];
@@ -778,6 +866,8 @@ function bucle(ahora) {
   }
   efectos(dt, dtV);
   dibujar(ahora / 1000);
+  if (A.fin && !A.desde) A.desde = ahora;
+  if (A.fin && A.tFin >= 0 && A.tFin + (ahora - A.desde) / 1000 > 2.2) { A.tFin = -1; mostrarStats(); return; }      // el resultado en grande y luego el marcador
   rafId = requestAnimationFrame(bucle);
 }
 function efectos(dt, dtV) {
@@ -790,6 +880,48 @@ function efectos(dt, dtV) {
   A.textos = A.textos.filter(x => (x.t += x.big ? dtV : dt) < (x.big ? 1.3 : .9));
   A.feed.forEach(f => f.t -= dtV); A.feed = A.feed.filter(f => f.t > 0);
   if (A.msg) { A.msg.t -= dtV; if (A.msg.t <= 0) A.msg = null; }
+}
+// ===================== marcador final =====================
+const MEDALLAS = [['rail', '⚡', 'Impressive', 'dos rails seguidos'], ['doble', '✦', 'Excellent', 'dos kills en 2 segundos'],
+  ['primera', '➊', 'First frag', 'primera kill del round'], ['perfecta', '◆', 'Perfect', 'ganó el round sin recibir daño']];
+const nfm = x => Math.round(x).toLocaleString('es-CL');
+const pct = (a, t) => t ? (a / t * 100).toFixed(1) + '%' : '–';
+function precision(f) { let t = 0, a = 0; for (const k in f.m.arm) { t += f.m.arm[k].t; a += f.m.arm[k].a; } return pct(a, t); }
+function mejorArma(f) { const [k, w] = Object.entries(f.m.arm).sort((x, y) => y[1].k - x[1].k || y[1].d - x[1].d)[0]; return w.d ? k : null; }
+function cerrarStats() { const c = $('#marcador'); c.hidden = true; c.innerHTML = ''; $('#lienzo').classList.remove('fin'); }
+function mostrarStats() {
+  const E = A.E, g = A.sc.r > A.sc.b ? 'r' : 'b', orden = l => l.slice().sort((x, y) => y.m.dmg - x.m.dmg);
+  const mvp = orden(E.todos)[0], seg = Math.round(E.t), mapa = D9M.POR_ID[MAPA].nombre;
+  const tabla = (l, lado) => {
+    const t = l.reduce((s, f) => ({k: s.k + f.m.k, dmg: s.dmg + f.m.dmg}), {k: 0, dmg: 0});
+    return `<div class="mk-eq ${lado}">
+      <div class="mk-eh"><b>${lado === 'r' ? 'Rojo' : 'Azul'}</b><span>${t.k} kills · ${nfm(t.dmg)} de daño</span><strong>${A.sc[lado]}</strong></div>
+      <table><thead><tr><th>Jugador</th><th title="Kills / muertes">K/M</th><th>Daño</th><th class="op">Recibido</th><th title="Precisión">Prec.</th><th>Arma</th></tr></thead><tbody>
+      ${orden(l).map(f => { const a = mejorArma(f), i = E.todos.indexOf(f);
+        return `<tr data-i="${i}"><td><button type="button" data-i="${i}" title="Ver sus armas"><canvas width="18" height="22"></canvas><span>${esc(f.p.nombre)}</span>${f === mvp ? '<em>MVP</em>' : ''}</button></td>
+        <td>${f.m.k}/${f.m.d}</td><td class="dm">${nfm(f.m.dmg)}</td><td class="op">${nfm(f.m.rec)}</td><td>${precision(f)}</td><td${a ? ` style="color:${ARMAS[a].col}"` : ''}>${a ? ARMAS[a].nom : '–'}</td></tr>`; }).join('')}
+      </tbody></table></div>`;
+  };
+  const c = $('#marcador');
+  c.innerHTML = `
+    <div class="mk-top ${g}"><div><h3>Gana ${g === 'r' ? 'rojo' : 'azul'}</h3><p>Clan Arena · ${esc(mapa)} · ${A.sc.r + A.sc.b} rounds · ${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, '0')}</p></div>
+      <div class="mk-sc"><b class="r">${A.sc.r}</b><i>–</i><b class="b">${A.sc.b}</b></div></div>
+    <div class="mk-eqs">${g === 'r' ? tabla(E.r, 'r') + tabla(E.b, 'b') : tabla(E.b, 'b') + tabla(E.r, 'r')}</div>
+    <div class="mk-det" id="mk-det" aria-live="polite"></div>
+    <div class="mk-bt"><button class="btn main" type="button" data-a="otra">↻ Otra pelea</button><button class="btn" type="button" data-a="cerrar">Ver la arena</button></div>`;
+  c.querySelectorAll('tr[data-i] canvas').forEach(q => { const f = E.todos[+q.closest('tr').dataset.i]; retrato(q, f.lado.id, personajeDe(f.p), f.p.tipo); });
+  c.hidden = false; $('#lienzo').classList.add('fin');
+  detalle(E.todos.indexOf(mvp));
+  if (MINI) c.scrollIntoView({block: 'start'});
+}
+function detalle(i) {            // armas y medallas del jugador elegido
+  const f = A.E.todos[i], ws = Object.entries(f.m.arm).filter(([, w]) => w.t).sort((x, y) => y[1].d - x[1].d);
+  const md = MEDALLAS.filter(([k]) => f.m.med[k] && !(k === 'primera' && A.E.r.length === 1)), max = Math.max(1, ...ws.map(([, w]) => w.d));
+  document.querySelectorAll('#marcador tr[data-i]').forEach(t => { const si = +t.dataset.i === i; t.classList.toggle('on', si); t.querySelector('button').setAttribute('aria-pressed', si); });
+  $('#mk-det').innerHTML = `<div class="mk-dh ${f.lado.id}"><canvas width="18" height="22"></canvas><div><b>${esc(f.p.nombre)}</b><span>${nfm(f.m.dmg / (A.sc.r + A.sc.b))} de daño por round</span></div></div>
+    <div class="mk-ar">${ws.map(([k, w]) => `<div class="mk-a"><b style="color:${ARMAS[k].col}">${ARMAS[k].nom}</b><span class="bar"><i style="width:${(w.d / max * 100).toFixed(1)}%;background:${ARMAS[k].col}"></i></span><span>${pct(w.a, w.t)}</span><span>${nfm(w.d)}</span><span>${w.k} ${w.k === 1 ? 'kill' : 'kills'}</span></div>`).join('')}</div>
+    <div class="mk-md">${md.length ? md.map(([k, ic, n, t]) => `<span title="${t}"><i>${ic}</i>${n} <b>x${f.m.med[k]}</b></span>`).join('') : '<span class="no">Sin medallas en esta pelea</span>'}</div>`;
+  retrato($('#mk-det canvas'), f.lado.id, personajeDe(f.p), f.p.tipo);
 }
 function saltarRonda() {
   if (!A || A.fin) return;
@@ -809,7 +941,7 @@ function verFinal() {
   A.pausa = 0; A.ronda.fin = A.ronda.fin || 'r';
   const g = A.sc.r > A.sc.b ? 'r' : 'b';
   const mvp = A.E.todos.slice().sort((x, y) => y.m.dmg - x.m.dmg)[0];
-  A.fin = true; A.efectos = []; A.feed = [];
+  A.fin = true; A.tFin = 1.2; A.efectos = []; A.feed = [];
   A.msg = {t: 1e9, txt: `¡GANA ${g === 'r' ? 'ROJO' : 'AZUL'} ${A.sc.r}–${A.sc.b}!`, sub: `Más daño: ${mvp.p.nombre} (${Math.round(mvp.m.dmg / Math.max(1, A.n))} por round)`, col: g === 'r' ? '#ff5a4a' : '#4ea1ff'};
   $('#saltar').disabled = $('#final').disabled = true;
 }
@@ -949,8 +1081,8 @@ function dibujar(t) {
   // vivos por equipo
   ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(6, 8, 72 * U, 23 * U); ctx.fillRect(AW - 6 - 72 * U, 8, 72 * U, 23 * U);
   ctx.font = `700 ${12 * U}px "Chakra Petch", sans-serif`;
-  ctx.textAlign = 'left'; ctx.fillStyle = '#ff5a4a'; ctx.fillText(`ROJO ${A.E.r.filter(f => f.vivo).length}/${N}`, 12, 8 + 16 * U);
-  ctx.textAlign = 'right'; ctx.fillStyle = '#4ea1ff'; ctx.fillText(`AZUL ${A.E.b.filter(f => f.vivo).length}/${N}`, AW - 12, 8 + 16 * U);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#ff5a4a'; ctx.fillText(`ROJO ${A.E.r.filter(f => f.vivo).length}/${A.E.r.length}`, 12, 8 + 16 * U);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#4ea1ff'; ctx.fillText(`AZUL ${A.E.b.filter(f => f.vivo).length}/${A.E.b.length}`, AW - 12, 8 + 16 * U);
   // kill feed
   ctx.font = `600 ${12 * U}px Inter, sans-serif`; ctx.textAlign = 'right';
   A.feed.forEach((k, i) => {
@@ -1006,12 +1138,59 @@ async function cargarPersonajes() {
   pintarMio(); pintarRetratos();
 }
 
+// ===================== ventana pequeña =====================
+// ?mini=1&partida=ID&r=1,2&b=3,4 → los mismos jugadores de una partida · ?mini=1&reto=ID → mi jugador (sesión de Steam) contra ese
+const LOGIN = 'Entrar con Steam';
+function aviso(html) { $('#cargando').hidden = true; const c = $('#cab'); c.className = 'card cab aviso'; c.innerHTML = html; c.hidden = false; if (parent !== window) parent.postMessage({d9: 'aviso-simulador'}, location.origin); }
+function cabecera(sub) {
+  const duelo = sel.r.length === 1 && sel.b.length === 1;
+  const eq = l => `<div class="${l}">${sel[l].map(id => `<span><canvas width="18" height="22" data-l="${l}" data-id="${id}"></canvas><u>${esc(POR_ID[id].nombre)}</u></span>`).join('')}</div>`;
+  const todos = [...sel.r, ...sel.b], pocos = todos.map(id => POR_ID[id]).filter(p => p.n < MIN_PARTIDAS);
+  const completo = !pocos.length && sel.r.length === sel.b.length && sel.r.length <= 4 ? ` · <a href="simulador.html#n=${sel.r.length}&r=${sel.r}&b=${sel.b}" target="_top">Abrir el simulador completo</a>` : '';
+  $('#cab').innerHTML = `<div class="cab-eq${duelo ? ' duelo' : ''}">${eq('r')}<i>VS</i>${eq('b')}</div><p>${sub}${completo}</p>` +
+    (pocos.length ? `<p>${esc(pocos.map(p => p.nombre).join(', '))}: menos de ${MIN_PARTIDAS} partidas, por eso ${pocos.length > 1 ? 'pelean' : 'pelea'} casi con los números promedio del servidor.</p>` : '');
+  document.querySelectorAll('#cab canvas').forEach(c => { const p = POR_ID[c.dataset.id]; retrato(c, c.dataset.l, personajeDe(p), p.tipo); });
+  $('#cargando').hidden = true; $('#cab').hidden = false;
+}
+async function arrancarMini() {
+  const reto = +PARAM.get('reto') || 0;
+  await cargarPersonajes();
+  let sub;
+  if (reto) {
+    const rival = (D.players || []).find(p => p.id === reto);
+    if (!rival) return aviso('<p>No encontramos a ese jugador.</p>');
+    const n = esc(limpio(rival.name));
+    if (!YO.logged) return aviso(`<h2>Retar a ${n}</h2><p>Para retar tienes que entrar con tu cuenta de Steam: así sabemos con qué jugador peleas.</p><a class="btn main" target="_top" href="/api/steam/login?next=${encodeURIComponent(`/stats.html?reto=${reto}#p-${reto}`)}">${LOGIN}</a>`);
+    const yo = yoP() || (YO.player && D.players.find(p => limpio(p.name).trim().toLowerCase() === limpio(YO.player).trim().toLowerCase()));
+    if (!yo) return aviso('<h2>Todavía no puedes retar</h2><p>No encontramos partidas tuyas en los servidores de Delta 9. Juega una de Clan Arena y vuelve en un rato.</p>');
+    if (yo.id === reto) return aviso('<p>Este es tu propio perfil. Elige a otro jugador para retarlo.</p>');
+    perfiles(D, [yo.id, reto]).forEach(p => POR_ID[p.id] = p);
+    if (!POR_ID[yo.id]) return aviso('<h2>Todavía no puedes retar</h2><p>Necesitas al menos una partida de Clan Arena en nuestros servidores.</p>');
+    if (!POR_ID[reto]) return aviso(`<p>${n} todavía no tiene partidas de Clan Arena en nuestros servidores.</p>`);
+    sel.r = [yo.id]; sel.b = [reto];
+    sub = `<b>${esc(POR_ID[yo.id].nombre)}</b> reta a <b>${n}</b>`;
+  } else {
+    const ids = k => (PARAM.get(k) || '').split(',').map(Number).filter(Boolean);
+    const r = ids('r'), b = ids('b'), m = (D.matches || []).find(x => x.id === +PARAM.get('partida'));
+    perfiles(D, [...r, ...b]).forEach(p => POR_ID[p.id] = p);
+    if (!r.length || !b.length || [...r, ...b].some(id => !POR_ID[id])) return aviso('<p>No encontramos a todos los jugadores de esa partida.</p>');
+    sel.r = r; sel.b = b;
+    const sc = n => n == null ? '—' : n < 0 ? 'abandonó' : n;
+    sub = m ? `Resultado real en ${esc(m.map)}: <b>rojo ${sc(m.scoreRed)} – ${sc(m.scoreBlue)} azul</b>` : 'Los mismos jugadores de la partida';
+  }
+  N = Math.max(sel.r.length, sel.b.length);
+  cabecera(sub); pintarMapas(); reiniciarArena();
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) alPronosticar = () => { if (!A) { empezar(); $('#lienzo').scrollIntoView({block: 'nearest'}); } };
+  pronosticar();
+}
+
 // ===================== inicio =====================
 function arrancar() {
   fetch('stats.json').then(r => r.json()).then(d => {
     D = d;
     (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
     JUG = perfiles(d); JUG.forEach(p => POR_ID[p.id] = p);
+    if (MINI) return arrancarMini();
     $('#nsim').textContent = NSIM;
     $('#cargando').hidden = true; $('#arma').hidden = false;
     if (JUG.length < 2) { $('#cargando').hidden = false; $('#cargando').textContent = 'Todavía no hay suficientes jugadores con partidas de CA.'; return; }
@@ -1019,6 +1198,7 @@ function arrancar() {
     pintarMapas(); pintarSlots(); cargarPersonajes();
   }).catch(() => { $('#cargando').textContent = 'No se pudieron cargar las estadísticas. Intenta de nuevo en un rato.'; });
 
+  if (MINI) document.addEventListener('keydown', e => { if (e.key === 'Escape' && parent !== window) parent.postMessage({d9: 'cerrar-simulador'}, location.origin); });
   document.addEventListener('change', e => {
     const s = e.target.closest('.slot select'); if (!s) return;
     sel[s.dataset.l][+s.dataset.i] = s.value ? +s.value : null; pintarSlots();
@@ -1042,6 +1222,12 @@ function arrancar() {
   };
   $('#habs').onchange = e => { HAB = e.target.checked; pintarSlots(); };
   $('#mapas').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.m !== MAPA) cambiarMapa(b.dataset.m); });
+  $('#marcador').addEventListener('click', e => {
+    const a = e.target.closest('[data-a]'), f = e.target.closest('tr[data-i]');
+    if (a && a.dataset.a === 'otra') empezar();
+    else if (a) { cerrarStats(); A.tFin = -1; dibujar(performance.now() / 1000); }
+    else if (f) detalle(+f.dataset.i);
+  });
   $('#pjs').addEventListener('click', e => { const b = e.target.closest('.pj'); if (b) elegir(b.dataset.pj); });
   $('#jugar').onclick = empezar;
   $('#saltar').onclick = saltarRonda;
