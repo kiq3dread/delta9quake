@@ -55,6 +55,7 @@ header.top.stm-open{z-index:10001}
           ${me.avatar ? `<img class="sav" src="${esc(me.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="sav none">${STEAM}</span>`}<span class="who2">${quien}</span><svg class="stm-car" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
         <div class="stm-menu" role="menu" hidden><div class="stm-who">${quien}</div>
           <a href="stats.html#yo" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mi perfil</a>
+          ${window.D9TW ? D9TW.item() : ''}
           <a data-ruta="logout" href="${aca('logout')}" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>Cerrar sesión</a>
         </div></div>`
       : `<a class="stm-btn" data-ruta="login" href="${aca('login')}" title="Iniciar sesión con Steam" aria-label="Iniciar sesión con Steam">${STEAM}<span>Entrar con Steam</span></a>`;
@@ -67,5 +68,5 @@ header.top.stm-open{z-index:10001}
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
   pintar({});
-  fetch('/api/steam/me', {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(me => { if (me && me.logged) pintar(me); }).catch(() => {});
+  fetch('/api/steam/me', {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(me => { if (me && me.logged) { if (window.D9TW) D9TW.soy(me.sh); pintar(me); } }).catch(() => {});
 })();

@@ -769,6 +769,7 @@ a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.bot
 <script src="ids.js?v=1"></script>
 <script src="personajes.js?v=4"></script>
 <script src="jugadas.js?v=1"></script>
+<script src="twitch.js?v=1"></script>
 </head>
 <body>
 
@@ -996,6 +997,7 @@ function renderLogin() {
         <div class="stm-menu" role="menu" hidden>
           <div class="stm-who"><b>${esc(ME.name)}</b><small class="${ME.member ? 'mb' : ''}">${rol}</small></div>
           <a href="#yo" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mi perfil</a>
+          ${window.D9TW ? D9TW.item() : ''}
           <a href="/api/steam/logout?next=${encodeURIComponent('/stats.html' + location.hash)}" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>Cerrar sesión</a>
         </div></div>`
     : `<a class="stm-btn" href="${loginUrl()}" title="Iniciar sesión con Steam">${STEAM}<span>Entrar con Steam</span></a>`;
@@ -1699,7 +1701,7 @@ function vPlayer(id, yo) {
     ${yo ? '' : '<a class="back" href="#ranking">← Ranking</a>'}
     <div class="head"><div>
         <div class="eyebrow">${p.country?esc(p.country.toUpperCase())+' · ':''}${p.favMode?'Modo favorito '+esc(p.favMode.toUpperCase())+' · ':''}Última vez ${fecha(p.lastPlayed)}</div>
-        <h1>${av(p.name, 'xl')}${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}${skBadge(p, true)}</h1></div>
+        <h1>${av(p.name, 'xl')}${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}${skBadge(p, true)}</h1>${window.D9TW ? D9TW.perfil(p.sh, isMe(p.name)) : ''}</div>
       <div>${form(p.last5)}</div></div>
     <div class="fila-av">${avatarSim(p)}${modo === 'ca' && JGS.jugadores[p.sh] ? (j => `<div class="box jugh" title="${esc(D9J.detalle(j))}"><div class="avsim-t"><small>Su mejor jugada histórica</small><b>${esc(D9J.titulo(j))}</b><em>${esc(j.map)} · ${fecha(j.date)}</em></div>${jugB(j, 'Verla')}</div>`)(JGS.jugadores[p.sh]) : ''}</div>
     <p class="origin"><b>ELO QC</b> y <b>partidas en QuakeClub</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás (ganadas, daño, precisión, armas, medallas y partidas) es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
@@ -1957,10 +1959,12 @@ Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json
   render();
   renderLogin();
   addEventListener('hashchange', () => { render(); renderLogin(); scrollTo({top:0}); });
+  addEventListener('d9twitch', () => { if (/^#(p-|yo)/.test(location.hash)) render(); });      // llegó la lista de canales, o cambió el mío
   // sesión de Steam y avatares de miembros (funciones de Vercel; si no responden, la página sigue igual)
   const j = u => fetch(u, {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([j('/api/steam/me'), j('/api/steam/avatars'), j('/api/clan')]).then(([me, a, clan]) => {
     if (me) ME = me; if (a?.avatars) AV = a.avatars;
+    if (me?.logged && window.D9TW) D9TW.soy(me.sh);
     const nuevos = sumarPlantillaQC(clan);
     renderLogin(); if (me?.logged || Object.keys(AV).length || nuevos) render();
     // vuelve de Steam después de tocar "Retar": se abre el reto que quedó pendiente

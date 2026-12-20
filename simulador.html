@@ -5,11 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simulador Δ9™ · Encuentros de Clan Arena · Delta9 Quake</title>
 <meta name="description" content="Mini juego del clan THC Δ9: arma un duelo o un 4 vs 4 de Clan Arena con jugadores reales de Delta 9 y mira quién ganaría según sus estadísticas.">
-<!-- Página oculta por ahora: no va en el menú ni en sitemap.xml. Al lanzarla: index,follow + canonical + Open Graph -->
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.delta9quake.com/simulador.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1b1d21">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delta9 Quake">
+<meta property="og:locale" content="es_CL">
+<meta property="og:url" content="https://www.delta9quake.com/simulador.html">
+<meta property="og:title" content="Simulador Δ9™ · Delta9 Quake">
+<meta property="og:description" content="¿Quién ganaría? Arma un duelo o un 4 vs 4 de Clan Arena con jugadores reales de Delta 9, o revive las últimas partidas del server.">
+<meta property="og:image" content="https://www.delta9quake.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clan THC Δ9 · Delta9 Quake">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -510,7 +521,8 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=8"></script>
 <script src="menu.js?v=1"></script>
-<script src="sesion.js?v=1"></script>
+<script src="twitch.js?v=1"></script>
+<script src="sesion.js?v=2"></script>
 <script>if (!document.body.classList.contains('mini')) document.body.append(Object.assign(document.createElement('script'), {src: 'livebar.js?v=2'}));      // barra de servidores; en la ventana pequeña no</script>
 <script>
 'use strict';

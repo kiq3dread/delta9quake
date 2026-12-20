@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**El simulador ya puede aparecer en Google (`simulador.html`, `sitemap.xml`)**
+- Se quitó la marca `noindex` de cuando la página estaba oculta, y se agregaron `canonical`, Open Graph y su línea en el mapa del sitio.
+
+**Twitch en el perfil (`twitch.js`, `api/twitch.js`, `stats.html`, `sesion.js`)**
+- El menú que se abre al tocar el avatar de Steam tiene "Agregar Twitch", en Estadísticas, Bot Training y Simulador. Acepta el nick o el enlace del canal, y se puede cambiar o quitar.
+- El perfil del jugador muestra el ícono de Twitch y su nick, con enlace al canal. Cada uno cambia solo el suyo.
+
 **Bot Training Δ9™ y Simulador Δ9™: nombre en el menú y leyenda de derechos (las 4 páginas)**
 - El menú principal dice "Bot Training Δ9™" y "Simulador Δ9™". El recuadro de la pelea también se titula "Simulador Δ9™", igual que la pestaña del navegador y todas las ventanas que abre desde Estadísticas ("Simulador Δ9™ · Partida real", "· Reto", "· La revancha", "· Mejor jugada"). Se usa ™ porque las marcas no están inscritas: ® solo cuando estén en INAPI.
 - `bot.html` y `simulador.html` llevan al pie una leyenda de propiedad intelectual. El simulador no tenía pie de página.
