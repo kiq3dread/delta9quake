@@ -493,10 +493,9 @@ footer img{height:26px;width:auto;opacity:.8}
 .simb{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:8px;border:1px solid #e0533f;background:linear-gradient(180deg,#c83a2c,#9c2a1f);color:#fff;font:700 .78rem var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px -8px rgba(222,52,36,.8)}
 .simb:hover{filter:brightness(1.1)}
 .simb:disabled{filter:grayscale(1);opacity:.55;cursor:not-allowed}
-.avsim{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,15rem);gap:.4rem 1rem;align-items:center;margin:0 0 1.2rem;padding:.8rem 1rem}.avsim img{image-rendering:pixelated}
-.avsim-t small{display:block;font:600 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.avsim-t b{font:700 1.25rem var(--display);margin-right:.6rem}.avsim-t em{font-style:normal;font-weight:600;font-size:.85rem;color:var(--gold)}.avsim-t p{margin:.25rem 0 0;font-size:.84rem;line-height:1.45;color:var(--muted)}
-.avsim .simrow{margin:0}.avsim a.simb{text-decoration:none;display:inline-block}
-@media(max-width:700px){.avsim{grid-template-columns:auto minmax(0,1fr)}.avsim img{width:72px;height:88px}.avsim-b{grid-column:1/-1}}
+.avsim{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.6rem;margin:-.3rem 0 1.4rem;padding:.3rem .6rem .3rem .45rem}.avsim img{image-rendering:pixelated;flex:none}
+.avsim-t{min-width:0;font-size:.78rem;line-height:1.3}.avsim-t small{display:block;font:600 .58rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.avsim-t b{font:700 .88rem var(--display);margin-right:.4rem}.avsim-t em{font-style:normal;color:var(--gold)}
+.avsim .simrow{margin:0}.avsim .simrow small{display:none}.avsim .simb{flex:none;padding:.35rem .6rem;font-size:.66rem;letter-spacing:.05em;text-decoration:none;box-shadow:none}
 .simrow{display:flex;align-items:center;gap:.5rem .8rem;flex-wrap:wrap;margin:-.4rem 0 1.4rem}.simrow small{color:var(--muted);font-size:.78rem}
 .simwin{width:min(780px,calc(100vw - 16px));max-width:none;height:min(830px,calc(100vh - 24px));height:min(830px,calc(100dvh - 24px));max-height:none;padding:0;margin:auto;border:1px solid var(--line2,#30363f);border-radius:12px;background:#0b0c0f;color:var(--fg);overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.75)}
 .simwin.chica{height:340px}
@@ -1276,14 +1275,14 @@ function avatarSim(p) {
   const suyo = D9P.POR_ID[AVSIM[p.sh]] ? AVSIM[p.sh] : null, a = D9P.POR_ID[suyo || D9P.porDefecto(p.id)], t = p.style && psType(p.style.primary);
   const c = document.createElement('canvas'); c.width = 18; c.height = 22;
   D9P.dibujar(c.getContext('2d'), a.id, 'r', t ? t.color : '#e6ebf2', 1, 1, 1, 0, 1);
-  return `<div class="box avsim" id="avsim" data-id="${p.id}"><img src="${c.toDataURL()}" width="90" height="110" alt="${esc(a.nombre)}">
-    <div class="avsim-t"><small>Avatar en el simulador</small><b>${esc(a.nombre)}</b><em>${esc(a.titulo)}</em><p>${esc(a.historia)}</p></div>
+  return `<div class="box avsim" id="avsim" data-id="${p.id}" title="${esc(a.historia)}"><img src="${c.toDataURL()}" width="36" height="44" alt="${esc(a.nombre)}">
+    <div class="avsim-t"><small>Avatar en el simulador</small><b>${esc(a.nombre)}</b><em>${esc(a.titulo)}</em></div>
     <div class="avsim-b">${isMe(p.name) ? `<a class="simb" href="simulador.html">${suyo ? 'Cambiar avatar' : 'Elegir avatar'}</a>` : simReto(p)}</div></div>`;
 }
 function simReto(p) {
   if (isMe(p.name)) return '';
   const ca = D.players.find(x => x.id === p.id)?.modes?.ca, dis = !(ca?.rounds > 0);
-  return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="reto=${p.id}" data-simt="Reto"`}>⚔ Retar en el simulador</button>
+  return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="reto=${p.id}" data-simt="Reto" title="1 vs 1 de Clan Arena contra tu personaje"`}>⚔ Retar</button>
     <small>${dis ? 'Todavía no tiene partidas de Clan Arena en nuestros servidores.' : ME.logged ? '1 vs 1 de Clan Arena contra tu personaje.' : '1 vs 1 contra tu personaje. Necesitas entrar con Steam.'}</small></div>`;
 }
 function abrirSim(q, titulo) {

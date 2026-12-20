@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Perfil: la sección del avatar del simulador es más chica**
+- Queda en una franja con el dibujo, el nombre, el título y el botón. La leyenda aparece al dejar el mouse encima y se lee completa en el simulador.
+
 **Jugadores del simulador con link a sus stats, y avatar en el perfil (`simulador.html`, `stats.html`)**
 - En el simulador, los nombres de los jugadores llevan a su perfil en otra pestaña. En la pelea, con el mouse encima de un personaje se marca su nombre y el clic abre sus stats.
 - El perfil de Estadísticas muestra el avatar del simulador con su leyenda (el elegido en `/api/personaje` o el que le toca). El botón para retar queda en la misma tarjeta; en el perfil propio, el de cambiar avatar.
