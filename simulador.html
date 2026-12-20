@@ -1380,10 +1380,13 @@ function listaEquipo(l) {                  // los jugadores de un equipo al cost
   ctx.restore(); return y0 + al * eq.length + 4 * U;
 }
 function textoCentro(txt, col, tam, sub) {
-  ctx.save(); ctx.textAlign = 'center'; ctx.font = `700 ${tam}px "Chakra Petch", sans-serif`;
-  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, AH / 2 - tam - 14, AW, tam * 2 + (sub ? 34 : 14));
+  const l = [''], fs = `600 ${U > 1 ? 22 : 18}px Inter, sans-serif`;      // lo que no cabe en una línea baja a la siguiente
+  ctx.save(); ctx.textAlign = 'center'; ctx.font = fs;
+  if (sub) for (const p of sub.split(' ')) { const t = l[l.length - 1] + (l[l.length - 1] && ' ') + p; if (ctx.measureText(t).width > AW - 24 && l[l.length - 1]) l.push(p); else l[l.length - 1] = t; }
+  ctx.font = `700 ${tam}px "Chakra Petch", sans-serif`;
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, AH / 2 - tam - 14, AW, tam * 2 + (sub ? 6 + 28 * l.length : 14));
   ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 16; ctx.fillText(txt, AW / 2, AH / 2 + tam * .2);
-  if (sub) { ctx.shadowBlur = 0; ctx.fillStyle = '#ecebe7'; ctx.font = `600 ${U > 1 ? 22 : 18}px Inter, sans-serif`; ctx.fillText(sub, AW / 2, AH / 2 + tam * .2 + 30); }
+  if (sub) { ctx.shadowBlur = 0; ctx.fillStyle = '#ecebe7'; ctx.font = fs; l.forEach((t, i) => ctx.fillText(t, AW / 2, AH / 2 + tam * .2 + 30 + 28 * i)); }
   ctx.restore();
 }
 // con el mouse encima de un personaje se marca su nombre y el clic abre sus estadísticas
