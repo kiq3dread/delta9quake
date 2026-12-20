@@ -97,7 +97,23 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .slot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem;align-items:center;padding:.35rem .45rem;background:var(--bg2);border:1px solid var(--line);border-radius:9px}
 .eq.r .slot{border-left:3px solid var(--tr)} .eq.b .slot{border-left:3px solid var(--tb)}
 .slot canvas{width:45px;height:55px;image-rendering:pixelated}
-.slot select{width:100%;min-width:0;background:#0f1115;color:var(--fg);border:1px solid var(--line2);border-radius:7px;padding:.42rem .5rem;font:600 .82rem var(--body)}
+#arma{position:relative;z-index:6;overflow:visible}       /* la lista del buscador pasa por encima de las tarjetas de abajo */
+.bus{position:relative;min-width:0}
+.bus input{width:100%;min-width:0;box-sizing:border-box;background:#0f1115;color:var(--fg);border:1px solid var(--line2);border-radius:7px;padding:.42rem 1.8rem .42rem .55rem;font:600 .82rem var(--body)}
+.bus input::placeholder{color:var(--muted);font-weight:500}
+.bus input:focus{outline:2px solid var(--gold);outline-offset:0;border-color:transparent}
+.bus svg{position:absolute;right:.55rem;top:50%;width:14px;height:14px;margin-top:-7px;color:var(--muted);pointer-events:none}
+.sug{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);margin:0;padding:.25rem;list-style:none;max-height:17rem;overflow-y:auto;overscroll-behavior:contain;background:#12151a;border:1px solid var(--line2);border-radius:9px;box-shadow:0 14px 34px rgba(0,0,0,.65)}
+.sug[hidden]{display:none}
+.sug li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .55rem;align-items:center;padding:.3rem .45rem;border-radius:6px;cursor:pointer}
+.sug li.on{background:#242a33}
+.sug li[aria-disabled=true]{opacity:.45;cursor:default}
+.sug li.nada{display:block;color:var(--muted);font-size:.8rem;cursor:default;padding:.5rem}
+.sug canvas{grid-row:1/3;width:27px;height:33px}
+.sug span{font:600 .84rem/1.3 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sug mark{background:none;color:var(--gold)}
+.sug small{font:500 .68rem/1.3 var(--body);color:var(--muted)}
+@media (max-width:860px){.bus input{font-size:16px}}      /* con menos de 16px el iPhone acerca la página al escribir */
 .slot .info{grid-column:2;font:500 .68rem var(--mono);color:var(--muted);display:flex;gap:.6rem;flex-wrap:wrap}
 .slot .info b{color:var(--fg);font-weight:700}
 .slot .hab{grid-column:2;font:500 .68rem var(--body);color:var(--muted);line-height:1.35}
@@ -617,15 +633,86 @@ function pintarPron(pr, pb, a) {
 }
 
 // ===================== armado de equipos =====================
-let N = 4;
+let N = 1;
 const sel = {r: [], b: []};
-function opciones(lado, i) {
-  const usado = new Set([...sel.r, ...sel.b].filter((x, k) => x != null));
-  const yo = sel[lado][i];
-  return '<option value="">— elegir —</option>' + JUG.map(p => {
-    const t = TIPOS[p.tipo];
-    return `<option value="${p.id}" ${p.id === yo ? 'selected' : ''} ${usado.has(p.id) && p.id !== yo ? 'disabled' : ''}>${esc(p.nombre)} · ${p.n} part.${t ? ' · ' + esc(t.name) : ''}</option>`;
-  }).join('');
+// Buscador: compara sin tildes, símbolos ni números usados como letras (k1llgrave = killgrave, «MgL»FiL0ﾒ = mglfilo)
+const IGUAL = {0: 'o', 1: 'i', l: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', '$': 's', '¥': 'y', '乂': 'x'};
+function plano(txt) {                             // t: texto simplificado · de[k]: de qué letra del original salió t[k] · ini: dónde parten las palabras
+  let t = ''; const de = [], ini = new Set([0]), letras = [...txt];
+  letras.forEach((c, i) => {
+    const s = [...c.normalize('NFKD').toLowerCase()].map(x => IGUAL[x] || x).join('').replace(/[^\p{L}\p{N}]/gu, '');
+    if (!s) { ini.add(t.length); return; }
+    if (/\p{Lu}/u.test(c) && i && /\p{Ll}/u.test(letras[i - 1])) ini.add(t.length);
+    for (const x of s) { t += x; de.push(i); }
+  });
+  return {t, de, ini, letras};
+}
+function casi(a, b) {                             // ¿son iguales con una sola letra de más, de menos, cambiada o dos invertidas?
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  const x = a.slice(i), y = b.slice(i);
+  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+}
+function buscar(txt) {                            // devuelve [{p, de, a}] de mejor a peor; de–a: lo que calza, para destacarlo
+  const q = plano(txt).t, porUso = (a, b) => b.p.n - a.p.n;
+  if (!q) return txt.trim() ? [] : JUG.map(p => ({p})).sort(porUso);
+  const out = [];
+  for (const p of JUG) {
+    const P = p.plano || (p.plano = plano(p.nombre)), k = P.t.indexOf(q), t = TIPOS[p.tipo];
+    let nivel, pos = k;
+    if (k === 0) nivel = 0;
+    else if (k > 0) { const w = [...P.ini].find(x => x && P.t.startsWith(q, x)); nivel = w ? 1 : 2; if (w) pos = w; }
+    else if (q.length >= 4 && [q.length - 1, q.length, q.length + 1].some(n => casi(q, P.t.slice(0, n)))) nivel = 3;
+    else if (t && q.length >= 3 && plano(t.name).t.startsWith(q)) nivel = 4;
+    else continue;
+    out.push({p, nivel, de: pos >= 0 ? P.de[pos] : -1, a: pos >= 0 ? P.de[pos + q.length - 1] : -1});
+  }
+  return out.sort((a, b) => a.nivel - b.nivel || porUso(a, b));
+}
+let BUS = null;                                   // buscador abierto: {inp, ul, l, i, res, on}
+function abrirBus(inp, txt) {
+  if (BUS && BUS.inp !== inp) cerrarBus();
+  const l = inp.dataset.l, i = +inp.dataset.i, ul = inp.parentNode.querySelector('.sug'), res = buscar(txt);
+  const ocupa = id => ['r', 'b'].find(x => sel[x].some((y, k) => y === id && !(x === l && k === i)));
+  res.forEach(x => x.ocupa = ocupa(x.p.id));
+  BUS = {inp, ul, l, i, res, on: -1};
+  ul.innerHTML = res.length ? res.map((x, k) => {
+    const t = TIPOS[x.p.tipo], c = [...x.p.nombre];
+    const nom = x.de >= 0 ? esc(c.slice(0, x.de).join('')) + '<mark>' + esc(c.slice(x.de, x.a + 1).join('')) + '</mark>' + esc(c.slice(x.a + 1).join('')) : esc(x.p.nombre);
+    return `<li role="option" id="sug-${l}${i}-${k}" data-k="${k}" aria-selected="false"${x.ocupa ? ' aria-disabled="true"' : ''}><canvas width="18" height="22"></canvas><span>${nom}</span><small>${x.ocupa ? `ya está en el equipo ${x.ocupa === 'r' ? 'rojo' : 'azul'}` : `${x.p.n} part.${t ? ` · <i style="font-style:normal;color:${t.color}">${esc(t.name)}</i>` : ''}`}</small></li>`;
+  }).join('') : '<li class="nada">Nadie con ese nombre. Aparecen quienes tienen 3 o más partidas de CA.</li>';
+  ul.querySelectorAll('canvas').forEach((c, k) => retrato(c, l, personajeDe(res[k].p), res[k].p.tipo));
+  ul.hidden = false; ul.scrollTop = 0; inp.setAttribute('aria-expanded', 'true');
+  const ya = txt ? -1 : res.findIndex(x => x.p.id === sel[l][i]);
+  marcarBus(ya >= 0 ? ya : res.findIndex(x => !x.ocupa));
+}
+function marcarBus(k) {
+  const li = BUS.ul.children; if (BUS.on >= 0) { li[BUS.on].classList.remove('on'); li[BUS.on].setAttribute('aria-selected', 'false'); }
+  BUS.on = k;
+  if (k < 0) return BUS.inp.removeAttribute('aria-activedescendant');
+  const e = li[k], u = BUS.ul; e.classList.add('on'); e.setAttribute('aria-selected', 'true'); BUS.inp.setAttribute('aria-activedescendant', e.id);
+  if (e.offsetTop < u.scrollTop) u.scrollTop = e.offsetTop - 4;
+  else if (e.offsetTop + e.offsetHeight > u.scrollTop + u.clientHeight) u.scrollTop = e.offsetTop + e.offsetHeight - u.clientHeight + 4;
+}
+function cerrarBus() {                            // sin elegir: vuelve el nombre que estaba
+  if (!BUS) return;
+  const {inp, ul, l, i} = BUS, p = POR_ID[sel[l][i]]; BUS = null;
+  ul.hidden = true; ul.innerHTML = ''; inp.value = p ? p.nombre : ''; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant');
+}
+function elegirBus(k, teclado) {
+  const x = BUS && BUS.res[k]; if (!x || x.ocupa) return;
+  const {l, i, inp} = BUS; cerrarBus(); inp.blur();
+  if (sel[l][i] !== x.p.id) { sel[l][i] = x.p.id; pintarSlots(); }
+  if (teclado) { const n = $(`.bus input[data-l="${l}"][data-i="${i}"]`); n.dataset.quieto = '1'; n.focus(); n.select(); delete n.dataset.quieto; }
+}
+function teclaBus(e) {
+  const inp = e.target, n = BUS ? BUS.res.length : 0;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (!BUS) return abrirBus(inp, '');
+    const d = e.key === 'ArrowDown' ? 1 : -1; let k = BUS.on;
+    for (let v = 0; v < n; v++) { k = (k + d + n) % n; if (!BUS.res[k].ocupa) return marcarBus(k); }
+  } else if (e.key === 'Enter' && BUS) { e.preventDefault(); elegirBus(BUS.on, true); }
+  else if (e.key === 'Escape' && BUS) { e.preventDefault(); cerrarBus(); inp.select(); }
 }
 function pintarRetratos() {
   document.querySelectorAll('.slot canvas').forEach(c => {
@@ -634,12 +721,13 @@ function pintarRetratos() {
   });
 }
 function pintarSlots() {
+  BUS = null;
   for (const lado of ['r', 'b']) {
     sel[lado] = Array.from({length: N}, (_, i) => sel[lado][i] ?? null);
     $('#slots-' + lado).innerHTML = sel[lado].map((id, i) => {
       const p = POR_ID[id];
       const info = p ? `<div class="info"><span>daño/r <b>${Math.round(p.dpr)}</b></span><span>prec. <b>${p.acc != null ? p.acc.toFixed(1) : '—'}%</b></span><span>ELO CA <b>${p.elo ?? '—'}</b></span></div>` + habTxt(p) : '';
-      return `<div class="slot"><canvas width="18" height="22" data-l="${lado}" data-i="${i}"></canvas><select data-l="${lado}" data-i="${i}" aria-label="Jugador ${i + 1} del equipo ${lado === 'r' ? 'rojo' : 'azul'}">${opciones(lado, i)}</select>${info}</div>`;
+      return `<div class="slot"><canvas width="18" height="22" data-l="${lado}" data-i="${i}"></canvas><div class="bus"><input type="text" data-l="${lado}" data-i="${i}" value="${p ? esc(p.nombre) : ''}" placeholder="Busca un jugador…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-${lado}${i}" aria-label="Jugador ${i + 1} del equipo ${lado === 'r' ? 'rojo' : 'azul'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><ul class="sug" id="sug-${lado}${i}" role="listbox" aria-label="Jugadores" hidden></ul></div>${info}</div>`;
     }).join('');
   }
   pintarRetratos();
@@ -1272,14 +1360,25 @@ function arrancar() {
     $('#nsim').textContent = NSIM;
     $('#cargando').hidden = true; $('#arma').hidden = false;
     if (JUG.length < 2) { $('#cargando').hidden = false; $('#cargando').textContent = 'Todavía no hay suficientes jugadores con partidas de CA.'; return; }
-    if (!leerHash()) { N = 4; if (JUG.length < 8) N = Math.floor(JUG.length / 2); azar(); }
+    if (!leerHash()) { N = 1; azar(); }
     pintarMapas(); pintarSlots(); cargarPersonajes(); cargarPeleas();
   }).catch(() => { $('#cargando').textContent = 'No se pudieron cargar las estadísticas. Intenta de nuevo en un rato.'; });
 
   if (MINI) document.addEventListener('keydown', e => { if (e.key === 'Escape' && parent !== window) parent.postMessage({d9: 'cerrar-simulador'}, location.origin); });
-  document.addEventListener('change', e => {
-    const s = e.target.closest('.slot select'); if (!s) return;
-    sel[s.dataset.l][+s.dataset.i] = s.value ? +s.value : null; pintarSlots();
+  const eqs = $('.equipos'), esBus = e => e.target.matches('.bus input');
+  eqs.addEventListener('focusin', e => { if (esBus(e) && !e.target.dataset.quieto) {
+    const inp = e.target; inp.select(); abrirBus(inp, '');
+    if (MOVIL.matches) setTimeout(() => {          // en celular sube el buscador, para que el teclado no tape las sugerencias
+      const y = inp.getBoundingClientRect().top; if (BUS && BUS.inp === inp && y > 160) scrollBy({top: y - 90, behavior: 'smooth'});
+    }, 350);
+  } });
+  eqs.addEventListener('focusout', e => { if (esBus(e) && BUS && BUS.inp === e.target) cerrarBus(); });
+  eqs.addEventListener('input', e => { if (esBus(e)) abrirBus(e.target, e.target.value); });
+  eqs.addEventListener('keydown', e => { if (esBus(e)) teclaBus(e); });
+  eqs.addEventListener('mousedown', e => { if (e.target.closest('.sug')) e.preventDefault(); });      // que tocar la lista no le quite el foco al buscador
+  eqs.addEventListener('click', e => {
+    const li = e.target.closest('.sug li[data-k]');
+    if (li) elegirBus(+li.dataset.k); else if (esBus(e) && !BUS) { e.target.select(); abrirBus(e.target, ''); }
   });
   $('#tabs').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;

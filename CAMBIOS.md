@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: parte en 1 vs 1 y buscador de jugadores (`simulador.html`)**
+- Al entrar se arma un 1 vs 1 al azar (antes 4 vs 4). Los links compartidos siguen abriendo con sus equipos.
+- Cada puesto tiene un buscador que sugiere mientras se escribe, en vez de la lista larga. Ignora símbolos y números usados como letras ("filo" encuentra a «MgL»FiL0ﾒ), perdona una letra equivocada y también busca por tipo de jugador ("artillero"). Se maneja con mouse, dedo o teclado.
+
 **Simulador: últimas peleas con sus resultados (`simulador.html`, `api/peleas.js`)**
 - Bajo la arena hay una lista con las últimas peleas simuladas por todos los visitantes: equipos, resultado, mapa, hace cuánto fue, quién hizo más daño y quién la hizo. Muestra 8 y con "Ver más" llega a 30. Arriba van quién ganó más, la más reñida y la mayor paliza de esa lista.
 - Cada pelea que termina se agrega sola, también las de la ventana pequeña ("MATCH" para una partida simulada, "RETO" para un reto con Steam). "Revancha" carga esos equipos y el mapa.
