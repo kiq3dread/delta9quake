@@ -510,8 +510,8 @@ footer img{height:26px;width:auto;opacity:.8}
 .simwin[open]{display:flex;flex-direction:column}
 .simwin::backdrop{background:rgba(0,0,0,.72)}
 .simwin header{display:flex;align-items:center;justify-content:space-between;padding:.35rem .4rem .35rem .9rem;border-bottom:1px solid var(--line)}
-.simwin header b{font:700 .82rem var(--display);letter-spacing:.12em;text-transform:uppercase}
-.simwin header button{width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer}.simwin header button:hover{color:var(--fg)}
+.simwin header b{font:700 .82rem var(--display);letter-spacing:.12em;text-transform:uppercase;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (max-width:480px){.simwin header b{font-size:.74rem;letter-spacing:.05em}}
+.simwin header button{flex:none;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer}.simwin header button:hover{color:var(--fg)}
 .simwin iframe{flex:1;width:100%;min-height:0;border:0;display:block;background:#0b0c0f}
 .ckmodal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:1rem}
 .ckmodal[hidden]{display:none}
@@ -1302,6 +1302,7 @@ function simReto(p) {
   return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="reto=${p.id}" data-simt="Reto" title="1 vs 1 de Clan Arena contra tu personaje"`}>⚔ Retar</button>
     <small>${dis ? 'Todavía no tiene partidas de Clan Arena en nuestros servidores.' : ME.logged ? '1 vs 1 de Clan Arena contra tu personaje.' : '1 vs 1 contra tu personaje. Necesitas entrar con Steam.'}</small></div>`;
 }
+const SIMT = 'Simulador Δ9™ · ';      // todas las ventanas del simulador parten con su nombre
 function abrirSim(q, titulo) {
   let d = document.getElementById('simwin');
   if (!d) {
@@ -1312,14 +1313,14 @@ function abrirSim(q, titulo) {
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('header button')) d.close(); });
     addEventListener('message', e => { if (e.origin !== location.origin) return;
       if (e.data?.d9 === 'cerrar-simulador') d.close(); if (e.data?.d9 === 'aviso-simulador') d.classList.add('chica');
-      if (e.data?.d9 === 'titulo-simulador') d.querySelector('#simwin-t').textContent = String(e.data.t); });
+      if (e.data?.d9 === 'titulo-simulador') d.querySelector('#simwin-t').textContent = SIMT + e.data.t; });
     document.body.append(d);
   }
   if (d.open) return;
   d.classList.remove('chica');
-  d.querySelector('#simwin-t').textContent = titulo;
+  d.querySelector('#simwin-t').textContent = SIMT + titulo;
   const pid = +new URLSearchParams(q).get('partida'); window.D9PARTIDA = D.matches.find(x => x.id === pid) || XM[pid] || null;      // la ventana la lee de aquí
-  d.append(Object.assign(document.createElement('iframe'), {title: titulo, allow: 'fullscreen; autoplay', src: 'simulador.html?mini=1&' + q}));
+  d.append(Object.assign(document.createElement('iframe'), {title: SIMT + titulo, allow: 'fullscreen; autoplay', src: 'simulador.html?mini=1&' + q}));
   document.documentElement.style.overflow = 'hidden';
   d.showModal();
 }
