@@ -5,7 +5,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 ## 2026-12-20
 
 **Bot Training Δ9™ y Simulador Δ9™: nombre en el menú y leyenda de derechos (las 4 páginas)**
-- El menú principal dice "Bot Training Δ9™" y "Simulador Δ9™". Se usa ™ porque las marcas no están inscritas: ® solo cuando estén en INAPI.
+- El menú principal dice "Bot Training Δ9™" y "Simulador Δ9™". El recuadro de la pelea también se titula "Simulador Δ9™". Se usa ™ porque las marcas no están inscritas: ® solo cuando estén en INAPI.
 - `bot.html` y `simulador.html` llevan al pie una leyenda de propiedad intelectual. El simulador no tenía pie de página.
 
 **Simulador: un clic en la pantalla pausa y otro sigue (`simulador.html`)**
