@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: estadísticas de la partida en "Partidas reales" (`simulador.html`)**
+- El cuadro de la partida elegida muestra lo que hizo cada jugador: kills, muertes, daño, daño recibido, precisión, precisión por arma y medallas. Se quitó el botón "Ver la partida en Estadísticas".
+
+**Simulador: barra de servidores en vivo (`simulador.html`)**
+- La misma barra de arriba que ya tienen la portada, Estadísticas y Bot Training (`livebar.js`). En la ventana pequeña no aparece.
+
 **Estadísticas → Simulador: la partida con sus datos reales y su revancha (`stats.html`, `simulador.html`)**
 - El botón de una partida ahora dice "Ver esta pelea animada" y la recrea con los datos que tuvo ese día (antes usaba las estadísticas de hoy). Termina con el marcador real.
 - Botón "¿Qué pasaría en la revancha?" arriba y en el marcador final: los mismos equipos con las estadísticas de todas sus partidas, con pronóstico. Desde ahí se puede volver a la partida real.

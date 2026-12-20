@@ -232,7 +232,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .son input{width:76px;margin:0 .25rem;accent-color:var(--gold)}
 .mini #ultimas{display:none!important}
 /* últimas peleas de todos (api/peleas) */
-#pron{scroll-margin-top:90px}
+#pron{scroll-margin-top:90px}#arena{scroll-margin-top:70px}
 .ult{padding:1rem;display:flex;flex-direction:column;gap:.6rem}
 .ult-h{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem .6rem;flex-wrap:wrap}.ult-h span{font-size:.78rem}
 .ult-res{display:flex;gap:.3rem 1.2rem;flex-wrap:wrap;font-size:.8rem}.ult-res b{color:var(--gold);font-weight:700}
@@ -253,6 +253,10 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 main:not(.real) #reales{display:none!important}.mini .modos{display:none!important}
 .cab{scroll-margin-top:80px}.cab-re{display:flex;align-items:center;justify-content:center;gap:.5rem .9rem;flex-wrap:wrap}.cab-re strong{font:700 1.5rem var(--mono)}.cab-re .r{color:var(--tr)}.cab-re .b{color:var(--tb)}.cab-re i{font-style:normal;color:var(--dim)}
 .cab-bt{display:flex;gap:.4rem;flex-wrap:wrap}
+.cab .mk-eqs{gap:.6rem}.cab .mk-eq th:first-child,.cab .mk-eq td.ret{width:48px;max-width:none;padding:.3rem .2rem .3rem .5rem;vertical-align:top}.cab .mk-eq .ret canvas{display:block;width:36px;height:44px}
+.cab .mk-eq th:nth-child(2),.cab .mk-eq td.nom{text-align:left;width:99%;max-width:0;overflow:hidden;text-overflow:ellipsis}.cab .mk-eq td.nom{font:700 .82rem var(--display)}.cab .mk-eq td.nom em{margin-left:.4rem;font-style:normal}
+.cab .mk-eq tr:first-child td{padding-top:.35rem}.cab .mk-eq td.arm{border:0;text-align:left;white-space:normal;padding:0 .35rem .4rem;font-size:.68rem;line-height:1.5;color:var(--muted);width:auto;max-width:none}
+.cab .arm span{display:inline-block;margin-right:.7rem;white-space:nowrap}.cab .arm b{font-weight:700}.cab .arm i{font-style:normal;color:var(--gold)}
 @media (max-width:760px){.ult-l li{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.ult-l small{grid-column:1/3}.ult-l .btn{justify-self:end}}
 .nota{padding:1rem;font-size:.82rem;color:var(--muted)}
 .nota h2{margin-bottom:.5rem}
@@ -386,6 +390,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 <script src="mapas.js?v=1"></script>
 <script src="sonido.js?v=3"></script>
 <script src="menu.js"></script>
+<script>if (!document.body.classList.contains('mini')) document.body.append(Object.assign(document.createElement('script'), {src: 'livebar.js?v=2'}));      // barra de servidores; en la ventana pequeña no</script>
 <script>
 'use strict';
 // ===================== datos =====================
@@ -1445,20 +1450,30 @@ function revancha() {
   } else { cambiarModo('armar'); $('#pron').scrollIntoView({behavior: 'smooth', block: 'start'}); }
   partirSola();
 }
+function tablaReal(l) {                                    // lo que hizo cada jugador de un equipo en la partida
+  const m = REAL.m, todos = [...m.red, ...m.blue], mvp = todos.slice().sort((x, y) => y.dmg - x.dmg)[0], eq = l === 'r' ? m.red : m.blue, suma = k => eq.reduce((s, j) => s + (j[k] || 0), 0);
+  return `<div class="mk-eq ${l}"><div class="mk-eh"><b>${l === 'r' ? 'Rojo' : 'Azul'}</b><span>${suma('kills')} kills · ${nfm(suma('dmg'))} de daño</span></div>
+    <table><thead><tr><th></th><th>Jugador</th><th title="Kills / muertes">K/M</th><th>Daño</th><th class="op">Recibido</th><th title="Precisión">Prec.</th></tr></thead>
+    ${eq.map((j, i) => [j, i]).sort((x, y) => y[0].dmg - x[0].dmg).map(([j, i]) => {
+      const ws = Object.entries(j.weapons || {}).filter(([k, w]) => ARMAS[k] && w.dmg > 0).sort((x, y) => y[1].dmg - x[1].dmg), md = Object.keys(MED_REAL).filter(k => (j.medals || {})[k]);
+      return `<tbody><tr><td class="ret" rowspan="2"><canvas width="18" height="22" data-l="${l}" data-i="${i}"></canvas></td><td class="nom" title="${esc(limpio(j.name))}">${esc(limpio(j.name))}${j === mvp ? '<em>MVP</em>' : ''}</td><td>${j.kills}/${j.deaths}</td><td class="dm">${nfm(j.dmg)}</td><td class="op">${nfm(j.dmgTaken || 0)}</td><td>${j.acc == null ? '–' : j.acc.toFixed(1) + '%'}</td></tr>
+        <tr><td class="arm" colspan="5">${ws.map(([k, w]) => `<span title="${nfm(w.dmg)} de daño y ${w.kills || 0} kills con esta arma"><b style="color:${ARMAS[k].col}">${ARMAS[k].nom}</b> ${(w.acc || 0).toFixed(1)}%</span>`).join('')}${md.length ? '<br>' : ''}${md.map(k => `<span title="${MED_REAL[k][1]}: ${MED_REAL[k][2]}"><i>${MED_REAL[k][0]}</i> ${MED_REAL[k][1]} x${j.medals[k]}</span>`).join('')}</td></tr></tbody>`;
+    }).join('')}</table></div>`;
+}
 function elegirReal(id, ya) {                              // ya: partir de inmediato (viene de un clic)
   const m = MINI ? PARTIDA : REALES().find(x => x.id === id); if (!m) return false;
   REAL = {m, r: m.red.map((j, i) => perfilReal(j, m, i)), b: m.blue.map((j, i) => perfilReal(j, m, 50 + i))};
   const eq = l => `<div class="${l}">${REAL[l].map((p, i) => `<span><canvas width="18" height="22" data-l="${l}" data-i="${i}"></canvas><u>${esc(p.nombre)}</u></span>`).join('')}</div>`;
   const enLista = (D.matches || []).includes(m);
   $('#cab').className = 'card cab';
-  $('#cab').innerHTML = `<div class="cab-re"><strong><span class="r">${m.scoreRed}</span> <i>–</i> <span class="b">${m.scoreBlue}</span></strong><p>Resultado real en <b>${esc(m.map)}</b> · ${fechaReal(m)} · ${esc(m.server || 'Delta 9')}</p></div>
-    <div class="cab-eq${REAL.r.length + REAL.b.length === 2 ? ' duelo' : ''}">${eq('r')}<i>VS</i>${eq('b')}</div>
-    <div class="cab-bt">${hayRevancha() ? `<button class="btn" type="button" data-cab="revancha" title="Los mismos equipos con sus estadísticas de todas sus partidas: puede ganar cualquiera">${BOTON_REVANCHA}</button>` : ''}${MINI ? (enLista ? `<a class="btn" target="_top" href="simulador.html#partida=${m.id}">Abrir el simulador completo</a>` : '') : `<button class="btn" type="button" data-cab="link" title="Copia un link a esta partida">🔗 Compartir</button><a class="btn" href="stats.html#m-${m.id}">Ver la partida en Estadísticas</a>`}</div>`;
+  $('#cab').innerHTML = `<div class="cab-re"><strong><span class="r">${m.scoreRed}</span> <i>–</i> <span class="b">${m.scoreBlue}</span></strong><p>Resultado real en <b>${esc(m.map)}</b> · ${fechaReal(m)} · ${esc(m.server || 'Delta 9')}${MINI ? '' : ` · ${m.scoreRed + m.scoreBlue} rounds · ${Math.floor(m.duration / 60)}:${String(Math.round(m.duration % 60)).padStart(2, '0')}`}</p></div>
+    ${MINI ? `<div class="cab-eq${REAL.r.length + REAL.b.length === 2 ? ' duelo' : ''}">${eq('r')}<i>VS</i>${eq('b')}</div>` : `<div class="mk-eqs">${tablaReal('r')}${tablaReal('b')}</div>`}
+    <div class="cab-bt">${hayRevancha() ? `<button class="btn" type="button" data-cab="revancha" title="Los mismos equipos con sus estadísticas de todas sus partidas: puede ganar cualquiera">${BOTON_REVANCHA}</button>` : ''}${MINI ? (enLista ? `<a class="btn" target="_top" href="simulador.html#partida=${m.id}">Abrir el simulador completo</a>` : '') : `<button class="btn" type="button" data-cab="link" title="Copia un link a esta partida">🔗 Compartir</button>`}</div>`;
   $('#cab').hidden = false; retratosReales(); trabajo++; alPronosticar = null;
   if (MINI) { document.querySelector('main').classList.add('real'); titulo('Partida real'); }
   else { history.replaceState(null, '', '#partida=' + id); pintarReales(); }
   reiniciarArena();
-  if (ya) { empezar(); if (MINI) $('#lienzo').scrollIntoView({block: 'nearest'}); else $('#cab').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  if (ya) { empezar(); if (MINI) $('#lienzo').scrollIntoView({block: 'nearest'}); else (innerWidth > 820 && REAL.r.length < 3 ? $('#cab') : $('#arena')).scrollIntoView({behavior: 'smooth', block: 'start'}); }      // con tablas largas, directo a la pelea
   return true;
 }
 const retratosReales = () => { if (REAL) document.querySelectorAll('#cab canvas').forEach(c => { const p = REAL[c.dataset.l][+c.dataset.i]; retrato(c, c.dataset.l, personajeDe(p), p.tipo); }); };

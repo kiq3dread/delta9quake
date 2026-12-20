@@ -13,7 +13,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `bot.html` | Bot Training: partidas contra el bot Delta 9. |
 | `stats.json` | Todos los datos de estadísticas. Lo sube solo el PC del clan (commits "Estadisticas Delta 9 (automatico)"). Formato en **`DATOS.md`**. |
 | `live.js` | Estado en vivo de la portada (tarjetas de servidores y barra). |
-| `livebar.js` | La misma barra en vivo para `stats.html` y `bot.html` (se inserta sola). |
+| `livebar.js` | La misma barra en vivo para `stats.html`, `bot.html` y `simulador.html` (se inserta sola). |
 | `anuncio.js` | Mini pelea del anuncio del simulador en la portada (usa los dibujos de `personajes.js`). |
 | `sonido.js` | Música y efectos del simulador, generados por código al estilo de 8 bits (sin archivos de audio): una canción propia por mapa y los sonidos de las armas. Las melodías están en `CANCIONES`. |
 | `voces/` | Las voces de los 12 personajes, un archivo por personaje (11 frases en ADPCM de 4 bits a 16 kHz). Las lee `sonido.js`; el orden de las frases está en `VOCES`. |
