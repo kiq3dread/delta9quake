@@ -4,6 +4,21 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Mejores jugadas en primera persona, y los mapas del simulador en cuadrícula (`jugadas.js`, `stats.html`, `simulador.html`, `rounds/jugadas.json`)**
+- En la lista de partidas, en el resumen y en el detalle hay un botón para ver la mejor jugada de esa partida. Abre la ventana del simulador, por los ojos de quien la hizo, con la última kill en cámara lenta. Solo Clan Arena con grabación.
+- En Resumen, al lado del MVP, la mejor jugada de la semana (últimos 7 días).
+- En cada perfil, en una franja chica junto al avatar, su mejor jugada histórica.
+- Los puntos salen de la grabación: kills seguidas (hasta 6 segundos entre una y otra) y qué tan rápidas, quedar solo contra varios y ganar el round, medallas, poca vida y daño. La fórmula está en `jugadas_web.py`, en el PC del server; no cambia ninguna estadística.
+- El simulador elige el mapa en una cuadrícula con la imagen y el nombre de cada uno, con buscador. Las miniaturas están en `mapas/mini/`.
+- En Partidas reales ya no aparecen el cambio de mapa ni "Cómo se calcula": son repeticiones, en el mapa en que se jugaron.
+
+**Simulador: cámara aérea o primera persona, y pantalla completa (`fps.js`, `simulador.html`, `mapas/3d/`)**
+- En plena pelea o repetición se cambia de cámara: la aérea de siempre o primera persona, eligiendo por los ojos de quién mirar (parte con quien entró con Steam). En primera persona también se elige tocando a un jugador en las listas de los costados. Si cae, sigue con un compañero.
+- Los mapas en primera persona son los del server, con sus paredes, texturas y luces. `mapas/3d/<mapa>.bin` (triángulos) y `.webp` (texturas a 128 px y luces) se generan en el PC del server con `mapas_3d.py`; cada uno se baja solo cuando se usa. Un mapa sin esos archivos queda con la cámara aérea.
+- Pantalla completa: la pelea y los controles, que se esconden solos. Teclas: espacio pausa, C cambia de cámara, flechas cambian de jugador, F o Esc para salir.
+- Botón de pausa, y girar el teléfono ya no reinicia la pelea.
+- Solo cambia cómo se mira: no toca quién gana ni cómo se mueven. En las partidas grabadas el giro es el que hizo cada jugador; la inclinación hacia arriba o abajo se estima, porque no se graba.
+
 **Simulador: mapas reales, jump pads y portales, listas con energía y medallas con sonido (`simulador.html`, `pisos.js`, `sonido.js`)**
 - Los 26 mapas de la lista se dibujan con sus paredes, texturas y luces (`mapas/<mapa>.webp`). Si falta la imagen de un mapa, se usa el piso de antes.
 - Jump pads en verde con su recorrido y portales en morado con su salida; los peleadores de las peleas armadas los usan para moverse.

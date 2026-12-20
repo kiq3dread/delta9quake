@@ -210,6 +210,17 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .jl,.cab a.jl.jl{color:inherit;text-decoration:none;border-radius:3px}.jl:hover,.jl:focus-visible,.cab a.jl.jl:hover{color:var(--gold);text-decoration:underline;text-underline-offset:2px}.info .jl{color:var(--gold);text-decoration:underline;text-underline-offset:2px}.slot>.jl{display:block;line-height:0}.slot>.jl:hover canvas{filter:brightness(1.3)}
 .por-que{margin:0 0 .5rem;font-size:.8rem;color:var(--muted)}.por-que b{color:var(--fg)}
 .mapas{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font:600 .8rem var(--display);letter-spacing:.04em}.mapas small{font:400 .76rem Inter,sans-serif;letter-spacing:0;color:var(--muted)}
+.mapa-b{display:flex;align-items:center;gap:.7rem;padding:.35rem .8rem .35rem .4rem;text-align:left;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:9px;cursor:pointer}.mapa-b:hover,.mapa-b:focus-visible{border-color:var(--gold)}
+.mapa-b img{width:72px;height:46px;object-fit:contain;background:#0d0f14;border-radius:5px}.mapa-b b{display:block;font:700 .92rem var(--display);letter-spacing:.04em}.mapa-b small{color:var(--gold)}
+.elige{width:min(1180px,calc(100vw - 1.2rem));max-width:none;height:min(860px,calc(100dvh - 1.2rem));max-height:none;margin:auto;padding:0;border:1px solid var(--line2);border-radius:14px;background:#0d0f14;color:var(--fg);overflow:hidden}.elige[open]{display:flex;flex-direction:column}.elige::backdrop{background:rgba(0,0,0,.78)}
+.elige header{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.8rem 1rem;border-bottom:1px solid var(--line2)}.elige h2{margin:0;font-size:1.05rem}.elige header input{flex:1 1 200px;min-width:0;padding:.6rem .8rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:8px;font:500 16px Inter,sans-serif}.elige header input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.elige header button{width:44px;height:44px;border:1px solid var(--line2);border-radius:8px;background:none;color:var(--fg);font-size:1.3rem;cursor:pointer}
+.elige-l{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem;padding:1rem;align-content:start}
+.elige-l button{min-width:0;display:flex;flex-direction:column;gap:.4rem;padding:.5rem;background:#12151b;color:var(--fg);border:1px solid var(--line2);border-radius:10px;cursor:pointer;text-align:left;transition:border-color .15s,transform .15s}.elige-l button:hover,.elige-l button:focus-visible{border-color:var(--gold);transform:translateY(-2px);outline:0}.elige-l button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.elige-l img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}.elige-l b{overflow-wrap:anywhere;font:700 .88rem var(--display);letter-spacing:.04em;color:#ffd27a}.elige-l small{font:500 .68rem var(--mono);color:var(--muted)}.elige-l p{grid-column:1/-1;color:var(--muted);margin:0}
+@media(max-width:520px){.elige-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;padding:.6rem}.elige h2{flex:1}.elige header input{order:3;flex-basis:100%}}@media(prefers-reduced-motion:reduce){.elige-l button{transition:none;transform:none!important}}
+/* mejor jugada (?mini=1&jugada=) */
+.jugada #saltar,.jugada #final{display:none}.jugada .arena .lienzo{order:-1}.cab-jug{display:flex;align-items:center;gap:.9rem}.cab-jug canvas{width:45px;height:55px;flex:none;image-rendering:pixelated}.cab-jug h2{margin:0;font:700 1.25rem/1.15 var(--display);color:var(--gold)}.cab-jug strong{font:700 1rem var(--display)}
 .mapas select{max-width:100%;min-width:0;width:19rem;padding:.55rem .6rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:8px;font:600 .9rem Inter,sans-serif}.mapas select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 /* marcador final: tapa la arena, que queda oscura detrás; crece si le falta alto */
 .lienzo.fin{aspect-ratio:auto}
@@ -252,6 +263,16 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 @media (max-width:820px){.mk-eqs{grid-template-columns:minmax(0,1fr)}.mk-eq .op{display:table-cell}.mk-det{grid-template-columns:minmax(0,1fr)}.mk-md{flex-direction:row;flex-wrap:wrap;gap:.3rem .9rem}}
 @media (max-width:480px){.marcador{padding:.5rem}.mk-eq .op{display:none}.mk-eq th,.mk-eq td{padding-left:.25rem;padding-right:.25rem}.mk-a{grid-template-columns:1.8rem minmax(20px,1fr) 3.1rem 3rem 3.4rem;gap:.35rem;font-size:.68rem}}
 .ctl{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.vistas{display:flex;align-items:center;gap:.4rem .5rem;flex-wrap:wrap;font:600 .8rem var(--display);letter-spacing:.04em}.vistas button{padding:.5rem .75rem;border-radius:8px;border:1px solid var(--line2);font:700 .76rem var(--display);color:var(--muted)}.vistas button.on{color:var(--fg);border-color:var(--gold)}.vistas button:disabled{opacity:.45;cursor:not-allowed}.fp-de{display:flex;align-items:center;gap:.35rem;min-width:0;max-width:100%}.fp-de[hidden]{display:none}.vistas .fp-de button{padding:.5rem .6rem}.vistas .pc-b{margin-left:auto;color:var(--fg)}
+.mandos{display:contents}
+/* pantalla completa: la pelea y sus controles, nada más */
+.arena.pc{position:fixed;inset:0;z-index:9999;margin:0;padding:0;border:0;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center;max-width:none;width:100%;height:100%;backdrop-filter:none;gap:0}
+.arena.pc .lienzo{width:min(100vw,calc(100vh*var(--ar)));width:min(100vw,calc(100dvh*var(--ar)));aspect-ratio:var(--ar);border:0;border-radius:0}.arena.pc .lienzo.fin{width:100%;height:100%;aspect-ratio:auto;overflow:auto;padding-bottom:9rem}
+.arena.pc .mandos{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;gap:.45rem;align-items:center;padding:1.6rem .7rem .7rem;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.6) 70%,transparent);transition:opacity .25s}
+.arena.pc h2,.arena.pc .mapas{display:none!important}.arena.pc .ctl,.arena.pc .vistas,.arena.pc .rondas{justify-content:center;margin:0}.arena.pc .vistas .pc-b{margin-left:0}.arena.pc .rondas:not([hidden]){flex-wrap:nowrap;max-width:100%;overflow-x:auto;justify-content:flex-start}
+.arena.pc .rondas button{flex:none}
+.arena.pc.quieto{cursor:none}.arena.pc.quieto .mandos:not(:focus-within){opacity:0;pointer-events:none}.arena.pc.quieto canvas{cursor:none!important}
+@media(max-width:640px){.arena.pc .btn,.arena.pc .vistas button{padding:.45rem .55rem;font-size:.68rem}.arena.pc #vol{width:70px}}.vistas select{min-width:0;max-width:13rem;padding:.45rem .5rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:8px;font:600 .85rem Inter,sans-serif}
 .vel{display:flex;gap:.2rem}
 .vel button{padding:.35rem .55rem;border-radius:7px;border:1px solid var(--line2);font:700 .72rem var(--mono);color:var(--muted)}
 .vel button.on{color:var(--fg);border-color:var(--gold)}
@@ -279,7 +300,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 #real-l li.on{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,176,32,.25) inset}
 /* partidas reales: otro apartado de la misma página */
 .modos{align-self:center}.modos button{flex:1 0 auto!important;padding:.6rem 1rem!important;font-size:.8rem;white-space:nowrap}
-.real #arma,.real #mio,.real #pron,.real #ultimas,.real #leyenda{display:none!important}
+.real #arma,.real #mio,.real #pron,.real #ultimas,.real #leyenda,.real #mapas,.real .nota{display:none!important}
 main:not(.real) #reales{display:none!important}.mini .modos{display:none!important}
 .cab{scroll-margin-top:80px}.cab-re{display:flex;align-items:center;justify-content:center;gap:.5rem .9rem;flex-wrap:wrap}.cab-re strong{font:700 1.5rem var(--mono)}.cab-re .r{color:var(--tr)}.cab-re .b{color:var(--tb)}.cab-re i{font-style:normal;color:var(--dim)}
 .cab-bt{display:flex;gap:.4rem;flex-wrap:wrap}
@@ -382,18 +403,22 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
   </section>
 
   <section class="card arena" id="arena" hidden>
+    <div class="mandos" id="mandos">
     <div class="arena-h">
       <h2>La pelea</h2>
       <div class="ctl">
         <button class="btn main" id="jugar">▶ Ver la pelea</button>
+        <button class="btn" id="pausa" disabled>⏸ Pausa</button>
         <button class="btn" id="saltar" disabled>⏭ Saltar round</button>
         <button class="btn" id="final" disabled>⏩ Ver resultado</button>
         <div class="vel" id="vel" aria-label="Velocidad"><button data-v="1">x1</button><button data-v="2" class="on">x2</button><button data-v="4">x4</button><button data-v="8">x8</button></div>
         <div class="son" id="son" role="group" aria-label="Sonido"><button type="button" data-s="musica">♪ Música</button><button type="button" data-s="efectos">🔊 Efectos</button><button type="button" data-s="voces">🗣 Voces</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Volumen" title="Volumen"></div>
       </div>
     </div>
-    <div class="mapas" id="mapas"><label for="mapa">Mapa</label><select id="mapa"></select><small id="mapa-n"></small></div>
+    <div class="mapas" id="mapas"><span>Mapa</span><button type="button" id="mapa" class="mapa-b" aria-haspopup="dialog"><img id="mapa-i" width="72" height="46" alt=""><span><b id="mapa-t"></b><small>Cambiar mapa ▾</small></span></button><small id="mapa-n"></small></div>
+    <div class="vistas" id="vista" role="group" aria-label="Cámara"><span>Cámara</span><button type="button" data-vista="mapa" class="on">🗺 Aérea</button><button type="button" data-vista="fp">👁 Primera persona</button><span id="fp-de" class="fp-de" hidden><label for="fp-q">Ver a</label><button type="button" data-otro="-1" aria-label="Jugador anterior">◀</button><select id="fp-q"></select><button type="button" data-otro="1" aria-label="Jugador siguiente">▶</button></span><button type="button" id="pc" class="pc-b">⛶ Pantalla completa</button></div>
     <div class="rondas" id="rondas" role="group" aria-label="Rounds de la partida" hidden></div>
+    </div>
     <div class="lienzo" id="lienzo"><canvas id="cv" width="960" height="540" aria-label="Arena de la simulación"></canvas><div class="marcador" id="marcador" role="region" aria-label="Estadísticas finales" hidden></div></div>
   </section>
 
@@ -430,6 +455,8 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 <script src="personajes.js?v=4"></script>
 <script src="mapas.js?v=1"></script>
 <script src="pisos.js?v=2"></script>
+<script src="fps.js?v=1"></script>
+<script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=5"></script>
 <script src="menu.js"></script>
 <script src="sesion.js?v=1"></script>
@@ -942,23 +969,34 @@ async function cargarMapas() {
   Promise.all(otros.map(m => fetch(`rounds/mapas/${m}.json`, {method: 'HEAD'}).then(r => { if (r.ok) PISOS.push(m); }).catch(() => {}))).then(() => { if (PISOS.length > j.aprendidos.length) pintarMapas(); });
 }
 const ESCENARIO = 'fundicion';
+// el dibujo se calcula en AW x AH; con RES 2 tiene el doble de puntos (primera persona y pantalla completa)
+let RES = 1;
+function nitidez(si) {
+  const r = FP.on || FP.llena ? clamp(Math.ceil(cv.clientWidth * (window.devicePixelRatio || 1) / AW - .1), 1, 2) : 1;
+  if (r === RES && !si) return; RES = r; cv.width = AW * r; cv.height = AH * r; ctx.setTransform(r, 0, 0, r, 0, 0); $('#arena').style.setProperty('--ar', AW / AH);
+}
+const FP = {on: false, llena: false, id: null, f: null, p3: [], n: -1, d3: {}};      // primera persona y pantalla completa
+let PAUSA = false;
 let MAPA = MAPA_INICIAL, M, AW, AH, SUELO, U, PLAT, PADS;
 function medidas() {
   M = D9M.medidas(ESCENARIO, MOVIL.matches); ({AW, AH, SUELO, U, PLAT, PADS} = M);
-  cv.width = AW; cv.height = AH; FONDO = null;
+  nitidez(true); FONDO = null;
 }
 let FONDO = null, A = null, vel = 2, velTocada = false, ultimo = 0, rafId = 0;
 const ponerVel = v => { vel = v; document.querySelectorAll('#vel button').forEach(x => x.classList.toggle('on', +x.dataset.v === v)); };
 medidas();
-MOVIL.addEventListener('change', () => { medidas(); reiniciarArena(); });
+MOVIL.addEventListener('change', () => {                  // al girar el teléfono la pelea sigue donde iba
+  medidas(); if (!A || !A.vista || !CAM || !A.E.todos.some(f => f.w && f.vivo)) return reiniciarArena();
+  A.parts = []; A.textos = []; A.efectos = []; CAM = null; camara(0); dibujar(performance.now() / 1000);
+});
 const mensajeInicio = () => REAL ? 'Aprieta "Ver la pelea"' : 'Arma los equipos y aprieta "Ver la pelea"';
 
 function reiniciarArena() {
-  cancelAnimationFrame(rafId); A = null; cerrarStats(); D9S.parar();
-  $('#saltar').disabled = $('#final').disabled = true;
+  cancelAnimationFrame(rafId); A = null; pausar(false); cerrarStats(); D9S.parar();
+  $('#saltar').disabled = $('#final').disabled = $('#pausa').disabled = true;
   $('#jugar').textContent = '▶ Ver la pelea';
   const listo = REAL ? true : MODO === 'armar' && (MINI ? sel.r.length && sel.b.length : sel.r.length === N && sel.b.length === N) && [...sel.r, ...sel.b].every(id => POR_ID[id]);
-  $('#arena').hidden = !listo; pintarRounds();
+  $('#arena').hidden = !listo; pintarRounds(); pintarVista();
   CAM = null;
   const espera = pisos[mapaAhora()] === undefined && !(REAL && REAL.mov) && PISOS.includes(mapaAhora());
   if (espera && listo) { const id = mapaAhora(); cargarPiso(id).then(() => { if (!A && id === mapaAhora() && pisos[id] !== undefined) reiniciarArena(); }); }
@@ -972,23 +1010,24 @@ function empezar(solo) {
   const mov = REAL && REAL.mov, id = mapaAhora();
   if (!mov && pisos[id] === undefined && PISOS.includes(id) && entrando !== id) { entrando = id; const R = REAL; D9S.empezar(otraCancion()); return cargarPiso(id).then(() => { if (entrando !== id || REAL !== R || id !== mapaAhora()) return; empezar(solo); entrando = 0; }); }
   entrando = 0;
-  if (mov && !velTocada) ponerVel(1);
+  if ((mov || FP.on) && !velTocada) ponerVel(1);
   const pr = REAL ? REAL.r : sel.r.map(id => POR_ID[id]), pb = REAL ? REAL.b : sel.b.map(id => POR_ID[id]);
   const R = rng((Math.random() * 4294967296) >>> 0);
   const E = equipo(pr, pb, true);
   cerrarStats();
   A = {E, R, sc: {r: 0, b: 0}, ronda: null, n: 0, acc: 0, efectos: [], parts: [], textos: [], feed: [], pausa: 0, msg: null, fin: false, tFin: 0, guion: REAL && (mov ? mov.r.map(x => x.w) : ordenRounds(REAL.m)), mov, vista: vista(), rayos: [], solo: mov ? solo : null};
   E.todos.forEach(f => { f.cuerpo = {x: 0, y: 0, vx: 0, vy: 0, suelo: false, fx: 0, mira: 1, pasoT: 0, disp: 0, flash: 0, dash: 0, trail: [], escudo: 0, golpe: 0}; });
+  if (REAL && REAL.jug) [A.sc.r, A.sc.b] = REAL.jug.a;
   if (A.solo != null) { A.n = A.solo; for (let i = 0; i < A.n; i++) if (A.guion[i] !== 'e') A.sc[A.guion[i]]++; }
-  D9S.empezar(otraCancion()); cargarVoces(); pintarMapas();
+  D9S.empezar(otraCancion()); cargarVoces(); pintarMapas(); pintarVista();
   nuevaRondaVisual();
-  $('#saltar').disabled = $('#final').disabled = false;
-  $('#jugar').textContent = A.solo != null ? '↻ Repetir round' : REAL ? '↻ Verla de nuevo' : '↻ Otra pelea';
+  $('#saltar').disabled = $('#final').disabled = false; pausar(false); despierta();
+  $('#jugar').textContent = REAL && REAL.jug ? '↻ Verla de nuevo' : A.solo != null ? '↻ Repetir round' : REAL ? '↻ Verla de nuevo' : '↻ Otra pelea';
   ultimo = performance.now();
   cancelAnimationFrame(rafId); rafId = requestAnimationFrame(bucle);
 }
 function nuevaRondaVisual() {
-  if (A.mov) { rondaMov(); A.msg = {t: 1.2, txt: `ROUND ${A.mov.r[A.n].n}`, col: '#ffb020'}; A.n++; pintarRounds(); son('round'); return; }
+  if (A.mov) { rondaMov(); A.msg = {t: 1.2, txt: REAL.jug ? 'MEJOR JUGADA' : `ROUND ${A.mov.r[A.n].n}`, col: '#ffb020'}; A.n++; pintarRounds(); son('round'); return; }
   if (A.guion) rondaReal(); else A.ronda = nuevaRonda(A.E, A.R);
   A.n++;
   const pone = (lista, izq) => lista.forEach((f, i) => {
@@ -1020,7 +1059,7 @@ const MED_ANUNCIO = {MIDAIR: 'ROCKET AIR', HOLYSHIT: 'HOLY SHIT!'};
 function medalla(f, k) {
   const b = f.cuerpo, m = MED_REAL[k] || ['✪', 'Holy shit'];
   const orilla = (MOVIL.matches ? 112 : 158) * U + 75 * U;      // que no quede debajo de las listas
-  A.textos.push({x: clamp(b.x, orilla, AW - orilla), y: Math.max(b.y - 66 * U, 110 * U), t: 0, txt: m[0] + ' ' + (MED_ANUNCIO[k] || m[1].toUpperCase()), col: k === 'HOLYSHIT' ? '#ff6b4a' : '#ffd23f', big: true});
+  A.textos.push({x: clamp(b.x, orilla, AW - orilla), y: Math.max(b.y - 66 * U, 110 * U), t: 0, txt: m[0] + ' ' + (MED_ANUNCIO[k] || m[1].toUpperCase()), col: k === 'HOLYSHIT' ? '#ff6b4a' : '#ffd23f', big: true, f});
   f.medalla = {ic: m[0], t: performance.now()};
   son('medalla', b); D9S.medalla(k);
 }
@@ -1029,6 +1068,7 @@ function ev(tipo, de, a, arma, d) {
   if (tipo === 'medalla') return medalla(de, d);
   const B = de.cuerpo, T = a ? a.cuerpo : null;
   if (tipo === 'impacto' && arma === 'rl' && d >= 60 && a.vivo && !A.mov && (T.alza > 34 || T.salto && T.salto.h > 60 || !A.vista && !T.suelo && Math.abs(T.vy) > 60) && Math.abs(A.ronda.t - (de.aireT ?? -20)) > 12) { de.aireT = A.ronda.t; de.m.med.aire++; medalla(de, 'MIDAIR'); }
+  if (a && FP.on) fpEvento(tipo, de, a, arma, d);
   if (tipo === 'disparo') son(arma, B);
   else if (tipo === 'golpe') { if (a.hp > 0 && !(d >= 25 && decir(a, 'dolor', {corto: d < 75 || Math.random() < .4}))) son('dolor', T, {rate: tono(a), vol: d >= 60 ? 1 : .6}); }
   else if (tipo === 'impacto') { if (arma === 'rl' || arma === 'gl') son('boom', T); }
@@ -1050,11 +1090,11 @@ function ev(tipo, de, a, arma, d) {
     if (arma === 'lg' && de.p.arq === 'electricista' && d && Math.random() < .6)      // chispas del rayo
       for (let i = 0; i < 3; i++) A.parts.push({x: T.x, y: T.y - 24, vx: (Math.random() - .5) * 260, vy: (Math.random() - .5) * 260, t: .25, col: i % 2 ? '#e6f6ff' : '#9fd8ff', s: 2});
   } else if (tipo === 'golpe') {
-    A.textos.push({x: T.x + (Math.random() - .5) * 16, y: T.y - 52 * U, t: 0, txt: Math.round(d), col: d >= 80 ? '#ffd23f' : '#fff'});
+    A.textos.push({x: T.x + (Math.random() - .5) * 16, y: T.y - 52 * U, t: 0, txt: Math.round(d), col: d >= 80 ? '#ffd23f' : '#fff', f: a, de});
     T.flash = .12; if (d >= 60) T.golpe = .25;
     for (let i = 0; i < 3; i++) A.parts.push({x: T.x, y: T.y - 22, vx: (Math.random() - .5) * 160, vy: -Math.random() * 160, t: .5, col: '#b01818', s: 3});
   } else if (tipo === 'impacto') {
-    if (arma === 'rl' || arma === 'gl') explosion(T.x + (d > 0 ? 0 : (Math.random() - .5) * 70), T.y - 18);
+    if (arma === 'rl' || arma === 'gl') explosion(T.x + (d > 0 ? 0 : (Math.random() - .5) * 70), T.y - 18, false, a.w && [a.w[0] + (Math.random() - .5) * (d > 0 ? 24 : 150), a.w[1] + (Math.random() - .5) * (d > 0 ? 24 : 150), a.w[2] + 10]);
   } else if (tipo === 'muerte') {
     for (let i = 0; i < 26; i++) A.parts.push({x: T.x, y: T.y - 24, vx: (Math.random() - .5) * 420, vy: -100 - Math.random() * 380, t: 1.4, col: i % 3 ? '#9e1414' : '#e0d0c0', s: 3 + Math.random() * 3, g: true});
     A.feed.unshift({t: 4, de: de === a ? '' : de.p.nombre, a: a.p.nombre, arma, lr: de.lado.id, la: a.lado.id});
@@ -1068,14 +1108,15 @@ function ev(tipo, de, a, arma, d) {
     if (tag === 'impressive') return;                // ya sale como medalla
     const x = TXT_HAB[tag]; if (!x) return;
     const sobre = tag === 'impressive' ? B : T;
-    A.textos.push({x: sobre.x, y: sobre.y - 78 * U, t: 0, txt: x[0], col: x[1], big: true});
+    A.textos.push({x: sobre.x, y: sobre.y - 78 * U, t: 0, txt: x[0], col: x[1], big: true, f: tag === 'impressive' ? de : a});
     if (tag === 'retira') for (let i = 0; i < 14; i++) A.parts.push({x: T.x, y: T.y - 20, vx: (Math.random() - .5) * 120, vy: -30 - Math.random() * 80, t: .9, col: 'rgba(150,150,160,.55)', s: 6});
     if (tag === 'esquiva') { T.trail = [[T.x - B.mira * 18, T.y, T.mira], [T.x - B.mira * 9, T.y, T.mira]]; T.dash = .15; }
   }
 }
-function explosion(x, y, chica) {
+function explosion(x, y, chica, w) {                        // w: lugar en el mapa, para la primera persona
+  chispas(w, chica ? 6 : 14, ['#ffb347', '#ff5a2a'], 380, .5, 3);
   for (let i = 0; i < (chica ? 8 : 16); i++) A.parts.push({x, y, vx: (Math.random() - .5) * 300, vy: (Math.random() - .5) * (chica ? 120 : 300), t: .45, col: i % 2 ? '#ffb347' : '#ff5a2a', s: 4});
-  A.efectos.push({arma: 'boom', x, y, t: 0, vida: .3, chica});
+  A.efectos.push({arma: 'boom', x, y, t: 0, vida: .3, chica, w});
 }
 function sobre(b, nx, ny) {     // plataforma bajo los pies al caer
   for (const p of PLAT) if (nx > p.x && nx < p.x + p.w && b.y <= p.y + .5 && ny >= p.y) return p;
@@ -1147,7 +1188,7 @@ function celebrarFinal() {                               // habla el que más da
   D9S.olvidar(); decir(f, 'gana', {espera: Math.max(.8, (A.vozFin || 0) - performance.now() / 1000)});
 }
 function bucle(ahora) {
-  const dtR = Math.min(.05, (ahora - ultimo) / 1000); ultimo = ahora;
+  const dtR = PAUSA ? 0 : Math.min(.05, (ahora - ultimo) / 1000); ultimo = ahora;
   if (!A) return;
   const dt = dtR * vel, dtV = dtR * Math.min(vel, 1.5);    // dtV: textos y pausas a ritmo de lectura
   if (A.pausa > 0) {
@@ -1163,16 +1204,17 @@ function bucle(ahora) {
     if (A.vista && !A.mov) { for (let m = dt; m > 1e-6; m -= 1 / 30) moverPiso(Math.min(m, 1 / 30)); camara(dt); }
     else if (!A.mov) for (let m = dt; m > 1e-6; m -= 1 / 60) moverCuerpos(Math.min(m, 1 / 60));   // pasos cortos: no atraviesa plataformas a x8
     if (A.ronda.fin) {
-      const g = A.ronda.fin; if (g !== 'e') A.sc[g]++;
+      const g = A.ronda.fin, J = REAL && REAL.jug; if (g !== 'e' && !J) A.sc[g]++;
       if (A.solo != null) {
         A.fin = true; A.pausa = 0; A.tFin = -1; A.rayos = [];
         A.msg = {t: 3, txt: g === 'e' ? 'EMPATE' : `ROUND PARA ${g === 'r' ? 'ROJO' : 'AZUL'}`, sub: 'Elige otro round o mira la partida completa', col: g === 'r' ? '#ff5a4a' : g === 'b' ? '#4ea1ff' : '#ecebe7'};
-        $('#saltar').disabled = $('#final').disabled = true;
+        if (J) A.msg = {t: 4, txt: D9J.titulo(J.j).toUpperCase(), sub: D9J.detalle(J.j), col: '#ffb020'};
+        $('#saltar').disabled = $('#final').disabled = $('#pausa').disabled = true;
       } else if (A.guion ? A.n >= A.guion.length : A.sc[g] >= ROUNDS) {
         A.fin = true; A.pausa = 0; if (A.guion) datosReales();
         const mvp = A.E.todos.slice().sort((x, y) => y.m.dmg - x.m.dmg)[0];
         A.msg = {t: 1e9, txt: `¡GANA ${g === 'r' ? 'ROJO' : 'AZUL'} ${A.sc.r}–${A.sc.b}!`, sub: `Más daño: ${mvp.p.nombre} (${Math.round(mvp.m.dmg / Math.max(1, A.n))} por round)`, col: g === 'r' ? '#ff5a4a' : '#4ea1ff'};
-        $('#saltar').disabled = $('#final').disabled = true;
+        $('#saltar').disabled = $('#final').disabled = $('#pausa').disabled = true;
       } else {
         A.pausa = 1.6;
         A.rayos = []; A.msg = {t: 1.6, txt: g === 'e' ? 'EMPATE' : `ROUND PARA ${g === 'r' ? 'ROJO' : 'AZUL'}`, col: g === 'r' ? '#ff5a4a' : '#4ea1ff'};
@@ -1186,6 +1228,7 @@ function bucle(ahora) {
   rafId = requestAnimationFrame(bucle);
 }
 function efectos(dt, dtV) {
+  fpPaso(dt, dtV);
   for (const f of A.E.todos) {
     const b = f.cuerpo; b.flash = Math.max(0, b.flash - dt); b.escudo = Math.max(0, b.escudo - dt);
     if ((A.fin || A.pausa > 0) && b.trail.length) b.trail.shift();
@@ -1226,7 +1269,7 @@ function mostrarStats() {
     <div class="mk-det" id="mk-det" aria-live="polite"></div>
     <div class="mk-bt"><button class="btn main" type="button" data-a="otra">${A.guion ? '↻ Verla de nuevo' : '↻ Otra pelea'}</button>${A.guion && hayRevancha() ? `<button class="btn" type="button" data-a="revancha">${BOTON_REVANCHA}</button>` : ''}<button class="btn" type="button" data-a="cerrar">Ver la arena</button></div>`;
   c.querySelectorAll('tr[data-i] canvas').forEach(q => { const f = E.todos[+q.closest('tr').dataset.i]; retrato(q, f.lado.id, personajeDe(f.p), f.p.tipo); });
-  c.hidden = false; $('#lienzo').classList.add('fin');
+  c.hidden = false; $('#lienzo').classList.add('fin'); despierta();
   detalle(E.todos.indexOf(mvp));
   if (MINI) c.scrollIntoView({block: 'start'});
 }
@@ -1261,7 +1304,7 @@ function verFinal() {
   const mvp = A.E.todos.slice().sort((x, y) => y.m.dmg - x.m.dmg)[0];
   A.solo = null; A.rayos = []; A.fin = true; A.tFin = 1.2; A.efectos = []; A.feed = [];
   A.msg = {t: 1e9, txt: `¡GANA ${g === 'r' ? 'ROJO' : 'AZUL'} ${A.sc.r}–${A.sc.b}!`, sub: `Más daño: ${mvp.p.nombre} (${Math.round(mvp.m.dmg / Math.max(1, A.n))} por round)`, col: g === 'r' ? '#ff5a4a' : '#4ea1ff'};
-  $('#saltar').disabled = $('#final').disabled = true;
+  $('#saltar').disabled = $('#final').disabled = $('#pausa').disabled = true;
 }
 
 // --------- dibujo ---------
@@ -1282,8 +1325,28 @@ function cambiarMapa(id) {
 function pintarMapas() {
   $('#son [data-s=musica]').title = CANCION ? `Suena: ${D9S.nombre(CANCION)}` : 'Una canción al azar en cada pelea';
   const de = id => { const n = nombreMapa(id); return n.toLowerCase().replace(/[^a-z0-9]/g, '') === id.replace(/[^a-z0-9]/g, '') ? n : `${n} (${id})`; };
-  $('#mapa').innerHTML = PISOS.slice().sort((a, b) => nombreMapa(a).localeCompare(nombreMapa(b), 'es', {numeric: true})).map(id => `<option value="${id}"${id === MAPA ? ' selected' : ''}>${esc(de(id))}</option>`).join('');
+  $('#mapa-t').textContent = de(MAPA); const i = $('#mapa-i'); if (i.dataset.m !== MAPA) { i.dataset.m = MAPA; fotoMapa(i, MAPA); }
   $('#mapa-n').textContent = `${PISOS.length} mapas del server`; $('#mapas').hidden = !!REAL || !PISOS.length;
+}
+const fotoMapa = (i, id) => { i.onerror = () => { i.onerror = null; i.src = `mapas/${id}.webp?v=1`; }; i.src = `mapas/mini/${id}.webp?v=1`; };
+const sinTildes = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function elegirMapa() {                                    // la cuadrícula con la imagen de cada mapa y un buscador
+  let d = $('#elige');
+  if (!d) {
+    d = document.createElement('dialog'); d.id = 'elige'; d.className = 'elige'; d.setAttribute('aria-labelledby', 'elige-t');
+    d.innerHTML = '<header><h2 id="elige-t">Elige el mapa</h2><input type="search" placeholder="Buscar mapa…" aria-label="Buscar mapa" autocomplete="off"><button type="button" aria-label="Cerrar">×</button></header><div class="elige-l"></div>';
+    const l = d.lastElementChild, q = d.querySelector('input');
+    q.oninput = () => { const t = sinTildes(q.value.trim()); let n = 0; l.querySelectorAll('button').forEach(b => { b.hidden = !b.dataset.q.includes(t); b.style.display = b.hidden ? 'none' : ''; n += !b.hidden; }); l.querySelector('p').hidden = n > 0; };
+    q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const b = l.querySelector('button:not([hidden])'); if (b) b.click(); } };
+    l.onclick = e => { const b = e.target.closest('button'); if (b) { d.close(); if (b.dataset.m !== MAPA) cambiarMapa(b.dataset.m); } };
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('header button')) d.close(); });
+    document.body.append(d);
+  }
+  const l = d.lastElementChild;
+  l.innerHTML = PISOS.slice().sort((a, b) => nombreMapa(a).localeCompare(nombreMapa(b), 'es', {numeric: true})).map(id => `<button type="button" data-m="${id}" data-q="${esc(sinTildes(nombreMapa(id) + ' ' + id))}"${id === MAPA ? ' class="on" aria-current="true"' : ''}><img width="300" height="200" loading="lazy" alt=""><b>${esc(nombreMapa(id))}</b><small>${id}</small></button>`).join('') + '<p hidden>Ningún mapa se llama así.</p>';
+  l.querySelectorAll('button').forEach(b => fotoMapa(b.firstElementChild, b.dataset.m));
+  d.querySelector('input').value = ''; d.showModal(); const on = l.querySelector('.on'); if (on) on.scrollIntoView({block: 'center'});
+  if (matchMedia('(hover:hover)').matches) d.querySelector('input').focus();
 }
 let CANCION = null;
 const otraCancion = () => { if (entrando && CANCION) return CANCION; const l = Object.keys(D9S.CANCIONES).filter(k => k !== 'triunfo' && k !== CANCION); return CANCION = l[Math.floor(Math.random() * l.length)]; };      // al azar, sin repetir la anterior
@@ -1300,6 +1363,7 @@ function listaEquipo(l) {                  // los jugadores de un equipo al cost
   ctx.fillStyle = rojo ? '#ff5a4a' : '#4ea1ff'; ctx.fillRect(rojo ? x0 : x0 + an - 3, y0, 3, al * eq.length + 4 * U);
   eq.forEach((f, i) => {
     const y = y0 + 3 * U + i * al, hp = f.vivo ? Math.max(0, f.hp) : 0, v = Math.min(1, hp / max), xt = x0 + (rojo ? 9 : 5) * U, xb = xt + 20 * U, ab = an - 34 * U, e = (al - 4 * U) / 22;
+    f.lst = [x0, y, an, al]; if (FP.on && f === FP.f) { ctx.fillStyle = 'rgba(255,176,32,.28)'; ctx.fillRect(x0, y - U, an, al); }
     f.hpv = f.hpv === undefined || f.hpv < v ? v : f.hpv + (v - f.hpv) * .08;      // la parte clara que baja de a poco muestra el golpe
     ctx.globalAlpha = f.vivo ? 1 : .42;
     D9P.dibujar(ctx, personajeDe(f.p), l, colorTipo(f.p.tipo), xt, y + e, Math.min(e, U), 0, rojo ? 1 : -1);
@@ -1328,6 +1392,7 @@ function apuntar() {
   let m = null, v = 1e9;
   if (MOUSE && A) for (const f of A.E.todos) {
     if (!f.vivo || !conFicha(f.p.id)) continue;
+    if (fpActiva()) { const q = f !== FP.f && f.fp, d = q ? Math.hypot(MOUSE[0] - q[0], MOUSE[1] - q[1]) : 1e9; if (q && d < Math.max(18, q[2]) && d < v) { v = d; m = f; } continue; }
     const b = f.cuerpo, dx = Math.abs(MOUSE[0] - b.x), dy = b.y - MOUSE[1];
     if (dx < 26 * U && dy > -10 * U && dy < 72 * U && dx + Math.abs(dy - 25 * U) < v) { v = dx + Math.abs(dy - 25 * U); m = f; }
   }
@@ -1336,6 +1401,7 @@ function apuntar() {
 }
 function dibujar(t) {
   apuntar();
+  if (FP.on) { fpCargar(); if (fpActiva() && dibujarFP(t)) return pintarTablero(); }
   dibujarFondo(t);
   const U0 = U; if (A.vista) U = clamp(CAM.k * 1.75, .8, 1.35);
   // disparos
@@ -1438,14 +1504,18 @@ function dibujar(t) {
   }
   ctx.globalAlpha = 1;
   U = U0;
+  pintarTablero();
+}
+function pintarTablero() {
   // marcador: los puntos a los lados y el round al centro
   ctx.fillStyle = 'rgba(0,0,0,.65)'; ctx.fillRect(AW / 2 - 110 * U, 8, 220 * U, 46 * U);
   ctx.font = `700 ${30 * U}px "JetBrains Mono", monospace`; ctx.textAlign = 'center';
   ctx.fillStyle = '#ff5a4a'; ctx.fillText(A.sc.r, AW / 2 - 78 * U, 8 + 34 * U);
   ctx.fillStyle = '#4ea1ff'; ctx.fillText(A.sc.b, AW / 2 + 78 * U, 8 + 34 * U);
   ctx.fillStyle = '#b4bac2'; ctx.font = `600 ${12 * U}px "JetBrains Mono", monospace`;
-  ctx.fillText(`Round ${A.n}`, AW / 2, 8 + 19 * U); ctx.fillText(`${Math.floor(A.ronda.t)} s`, AW / 2, 8 + 36 * U);
+  ctx.fillText(`Round ${REAL && REAL.jug ? REAL.jug.j.r : A.n}`, AW / 2, 8 + 19 * U); ctx.fillText(`${Math.floor(A.ronda.t)} s`, AW / 2, 8 + 36 * U);
   rotuloMapa();
+  if (FP.on && A.vista && FP.d3[mapaAhora()] && !fpActiva()) { ctx.textAlign = 'center'; ctx.font = `600 ${13 * U}px Inter, sans-serif`; ctx.fillStyle = '#ecebe7'; ctx.fillText('Cargando el mapa en 3D…', AW / 2, AH - 18 * U); }
   // vivos por equipo
   ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(6, 8, 72 * U, 23 * U); ctx.fillRect(AW - 6 - 72 * U, 8, 72 * U, 23 * U);
   ctx.font = `700 ${12 * U}px "Chakra Petch", sans-serif`;
@@ -1462,6 +1532,209 @@ function dibujar(t) {
   });
   ctx.globalAlpha = 1;
   if (A.msg) textoCentro(A.msg.txt, A.msg.col, A.fin ? 44 : 34, A.msg.sub);
+}
+
+// ===================== primera persona =====================
+// La misma pelea vista por los ojos de un jugador (fps.js dibuja el mapa). Solo mira: no cambia quién gana ni cómo se mueven.
+// FP.d3: mapa -> su versión en 3D (mapas/3d/), null si no tiene, undefined si aún no se pide
+const fpSirve = () => !!vista() && FP.d3[mapaAhora()] !== null;
+const fpActiva = () => !!(FP.on && A && A.vista && FP.d3[mapaAhora()] && FP.d3[mapaAhora()].seVe && A.E.todos.some(f => f.w) && D9F.sirve());
+function fpCargar() {                                      // pide el mapa en 3D la primera vez que hace falta
+  const id = mapaAhora(); if (!FP.on || !vista() || FP.d3[id] !== undefined) return;
+  FP.d3[id] = {}; D9F.cargar(id).then(e => { FP.d3[id] = e; }, () => { delete FP.d3[id]; FP.on = false; FP.falla = true; }).then(() => { if (id === mapaAhora()) { pintarVista(); if (A && (A.fin || PAUSA)) dibujar(performance.now() / 1000); } });
+}
+const fpEscena = () => FP.d3[mapaAhora()];
+const ojos = f => [f.w[0], f.w[1], f.w[2] + D9F.OJOS], cuerpoDe = f => [f.w[0], f.w[1], f.w[2] + D9F.CUERPO];
+const giroCorto = (a, b) => { const d = (b - a) % (2 * Math.PI); return d > Math.PI ? d - 2 * Math.PI : d < -Math.PI ? d + 2 * Math.PI : d; };
+function fpGiro(f) {                                       // hacia dónde mira: en una grabación, lo que miró de verdad; en una simulada, al rival
+  if (A.mov) {
+    const P = f.pos, x = Math.min(P.length - 1, A.ronda.q / 8), i = Math.floor(x), a = P[i][3], b = P[Math.min(P.length - 1, i + 1)][3];
+    return a + giroCorto(a, b) * (x - i);
+  }
+  const o = rivalDe(f); return o && o.w ? Math.atan2(o.w[1] - f.w[1], o.w[0] - f.w[0]) : f.gira || 0;
+}
+function fpSeguir(f) { FP.f = f; FP.nuevo = true; FP.muerto = 0; FP.dano = FP.pega = 0; }
+function fpElegido() { const T = A.E.todos; return T.find(f => f.p.id === FP.id) || T.find(f => yoP() && f.p.id === yoP().id) || T[0]; }
+function fpCamara(dt) {
+  const e = fpEscena(A.vista);
+  if (FP.A !== A || FP.n !== A.n) { if (FP.A !== A) FP.frag = null; FP.A = A; FP.n = A.n; FP.p3 = []; const q = fpElegido(); fpSeguir(q.w && q.vivo ? q : A.E.todos.find(f => f.vivo && f.w && f.lado === q.lado) || A.E.todos.find(f => f.w)); }
+  let f = FP.f;
+  if (!f.vivo) { FP.muerto += dt; if (FP.muerto > 1.4 && !A.ronda.fin) { const m = f.lado.mates.find(x => x.vivo && x.w); if (m) { fpSeguir(m); f = m; } } }      // si cae, sigue con un compañero, como en el juego
+  const p = ojos(f), v = Math.max(1, vel), T = A.E.todos; let giro = fpGiro(f), sube = 0, rapido = 16;
+  if (!A.mov) {
+    const o = rivalDe(f), ve = o && o.w && e.seVe(p, ojos(o)), r = f.cuerpo.ruta && f.cuerpo.ruta[0];
+    if (ve) sube = Math.atan2(o.w[2] + D9F.CUERPO - p[2], Math.hypot(o.w[0] - p[0], o.w[1] - p[1])); else if (r && Math.hypot(r.p[0] - p[0], r.p[1] - p[1]) > 30) giro = Math.atan2(r.p[1] - p[1], r.p[0] - p[0]);
+    rapido = ve ? 9 : 5;
+  } else {                                                 // la grabación guarda el giro, no la altura: apunta a la del rival que tiene al frente
+    let m = .35;
+    for (const o of T) if (o.vivo && o.w && o.lado !== f.lado) {
+      const dx = o.w[0] - p[0], dy = o.w[1] - p[1], d = Math.abs(giroCorto(giro, Math.atan2(dy, dx)));
+      if (d < m && e.seVe(p, ojos(o))) { m = d; sube = Math.atan2(o.w[2] + D9F.CUERPO - p[2], Math.hypot(dx, dy)); if (d < .16) FP.acerca = Math.atan2(dy, dx); }
+    }
+    if (m < .16 && f.cuerpo.disp > 0) giro = FP.acerca;
+  }
+  sube = clamp(sube, -1, 1);
+  if (!f.vivo) { giro = FP.giro; sube = FP.sube; }
+  if (FP.nuevo) { FP.giro = giro; FP.sube = sube; FP.z = p[2]; FP.nuevo = false; }
+  const s = 1 - Math.exp(-dt * rapido * v); FP.giro += giroCorto(FP.giro, giro) * s; FP.sube += (sube - FP.sube) * (1 - Math.exp(-dt * 7 * v));
+  FP.z = Math.abs(p[2] - FP.z) > 120 ? p[2] : FP.z + (p[2] - FP.z) * (1 - Math.exp(-dt * 22 * v));      // los escalones no sacuden la vista
+  const cae = f.vivo ? 0 : Math.min(1, FP.muerto * 3), paso = f.cuerpo.suelo && !QUIETO ? Math.sin(f.cuerpo.pasoT * 1.1) * 1.3 : 0;
+  return {p: [p[0], p[1], FP.z - cae * 34 + paso], giro: FP.giro, sube: FP.sube, rueda: cae * .55};
+}
+const QUIETO = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function chispas(w, n, cols, fuerza, vida, s, alto = 8) {    // alto: a cuánto del suelo salen
+  if (!w || !fpActiva()) return;
+  for (let i = 0; i < n; i++) FP.p3.push({p: w.slice(), v: [0, 1, 2].map(k => (Math.random() - .5) * fuerza + (k === 2 ? fuerza * .35 : 0)), t: vida * (.5 + Math.random() * .5), vida, col: cols[i % cols.length], s: s * (.6 + Math.random() * .8), piso: w[2] - alto + 1});
+  if (FP.p3.length > 500) FP.p3.splice(0, FP.p3.length - 500);
+}
+function fpEvento(tipo, de, a, arma, d) {                  // lo que le pasa al jugador que se mira
+  if (tipo === 'golpe') {
+    chispas(a.w && cuerpoDe(a), 4, ['#b01818', '#7d1010'], 160, .5, 2.2, D9F.CUERPO);
+    if (a === FP.f) FP.dano = Math.min(1, (FP.dano || 0) + d / 90); else if (de === FP.f) FP.pega = .22;
+  } else if (tipo === 'muerte') {
+    chispas(a.w && cuerpoDe(a), 30, ['#9e1414', '#7d1010', '#e0d0c0'], 420, 1.2, 4, D9F.CUERPO);
+    if (de === FP.f && a !== de) FP.frag = {t: 1.8, txt: `Le diste frag a ${a.p.nombre}`}; else if (a === FP.f) FP.frag = {t: 1.8, txt: de === a ? 'Cayó solo' : `Te dio frag ${de.p.nombre}`};
+  } else if (tipo === 'impacto' && (arma === 'mg' || arma === 'sg')) chispas(a.w && cuerpoDe(a), 3, ['#ffe9a8'], 120, .25, 1.4, D9F.CUERPO);
+}
+function figuraDe(f, cuadro, pj) {                         // el personaje con su arma en la mano, para mostrarlo como figura en el mapa
+  const c = document.createElement('canvas'); c.width = 30; c.height = 22; const g = c.getContext('2d');
+  D9P.dibujar(g, pj, f.lado.id, colorTipo(f.p.tipo), 7, 1, 1, cuadro, 1);
+  g.fillStyle = '#16181c'; g.fillRect(16, 12, 12, 3); g.fillRect(17, 14, 2, 3); g.fillStyle = armaDe(f.arma).col; g.fillRect(17, 12, 10, 1); return c;
+}
+let fpAntes = 0;
+const fpProy = p => { const q = D9F.proy(p); return q && [q[0] / RES, q[1] / RES, q[2]]; };
+function dibujarFP(t) {
+  const dt = clamp(t - fpAntes, 0, .05); fpAntes = t;
+  const cam = fpCamara(dt), e = fpEscena(A.vista), yo = FP.f, T = A.E.todos, mas = D9F.mas;
+  if (!D9F.empieza(e, cam, AW * RES, AH * RES, t)) return false;
+  const {R, U: arr, F} = D9F.ejes(), nav = navDe(A.vista), boca = mas(mas(mas(cam.p, F, 26), R, 9), arr, -8);
+  for (const f of T) {
+    if (!f.w || f === yo || !f.vivo) continue;
+    const b = f.cuerpo, w = f.w.slice(), pj = personajeDe(f.p), flota = D9P.POR_ID[pj].pies === 'flota', g = fpGiro(f), lado = Math.cos(g) * R[0] + Math.sin(g) * R[1];
+    const ax = w[0] - cam.p[0], ay = w[1] - cam.p[1], al = Math.hypot(ax, ay);      // si se cruzan encima, se dibuja un paso más allá para que no tape la pantalla
+    if (al < 95 && Math.abs(w[2] - yo.w[2]) < 70) { const q = al > 1 ? [ax / al, ay / al] : [Math.cos(cam.giro), Math.sin(cam.giro)]; w[0] = cam.p[0] + q[0] * 95; w[1] = cam.p[1] + q[1] * 95; }
+    if (Math.abs(lado) > .25 || !b.fm) b.fm = lado >= 0 ? 1 : -1;
+    const cuadro = flota ? (Math.floor(t * 4) % 2 ? 2 : 0) : b.suelo && Math.abs(b.vx) > 20 ? 1 + Math.floor(b.pasoT) % 2 : 0;
+    const h = nav.piso(w[0], w[1], w[2]); if (h !== null && h <= w[2] + 10) D9F.disco([w[0], w[1], h + 1.5], 20, '#000000', .6);
+    D9F.sprite([pj, f.lado.id, f.p.tipo, cuadro, f.arma].join(), () => figuraDe(f, cuadro, pj), [w[0], w[1], w[2] - 2.8 + (flota ? 5 + Math.sin(t * 5 + f.p.id) * 3 : 0)], 84, 61.6, {espejo: b.fm < 0, tenue: f.oculto > 0, blanco: b.flash > 0 ? .45 : 0});
+    if (b.escudo > 0) D9F.punto(mas([w[0], w[1], w[2] + D9F.CUERPO], F, -14), 40, '#4e8dff', Math.min(.7, b.escudo * 2.5), true);
+    if (b.disp > .12) D9F.punto(mas(mas(w, R, b.fm * 36), [0, 0, 1], 26), 9, '#fff3b0', .9, true);
+  }
+  for (const x of [...A.rayos, ...A.efectos]) {
+    const k = x.t / x.vida;
+    if (x.arma === 'boom') { if (x.w) { const z = x.chica ? .55 : 1; D9F.punto(x.w, (36 + k * 96) * z, '#ff7a2a', (1 - k) * .9, true); D9F.punto(x.w, (26 + k * 30) * z, '#ffe9a8', 1 - k, true); } continue; }
+    if (!x.de.w || !x.a.w) continue;
+    const mio = x.de === yo, col = armaDe(x.arma).col, g = mio ? cam.giro : fpGiro(x.de), de = mio ? boca : [x.de.w[0] + Math.cos(g) * 20, x.de.w[1] + Math.sin(g) * 20, x.de.w[2] + 26];
+    let a = x.hasta; if (a && mio && x.vida === 1) a = mas(cam.p, F, 900);      // rayo que no toca a nadie: derecho al frente
+    if (!a) {
+      a = cuerpoDe(x.a); const d = mas(a, de, -1), L = Math.hypot(d[0], d[1]) || 1;
+      if (!x.golpe) { const o = x.off * 1.5 + Math.sign(x.off) * 16; a = mas([a[0] - d[1] / L * o, a[1] + d[0] / L * o, a[2] + x.off * .3], d, .25); }
+      if (x.a === yo) a[2] -= 6;                            // lo que le llega pasa justo bajo la vista
+    }
+    if (x.arma === 'lg') {
+      let p = de; const d = mas(a, de, -1);
+      for (let i = 1; i <= 9; i++) { const q = mas(de, d, i / 9), r = i < 9 ? 11 * Math.min(1, i / 3) : 0, n = q.map(v => v + (Math.random() - .5) * r); D9F.rayo(p, n, 9, col, .55); D9F.rayo(p, n, 2.5, '#ffffff', 1); p = n; }
+      if (x.golpe) D9F.punto(a, 14, col, .7, true);
+    } else if (x.arma === 'rg') { x.o = x.o || de; D9F.rayo(x.o, a, 12 * (1 - k) + 2, col, (1 - k) * .75); D9F.rayo(x.o, a, 3, '#ffffff', 1 - k); }
+    else if (x.arma === 'sg') { const d = Math.hypot(...mas(a, de, -1)) * .09; for (let i = 0; i < 9; i++) D9F.rayo(de, a.map(v => v + (Math.random() - .5) * d * 2), 1.8, col, (1 - k) * .7); }
+    else if (x.arma === 'mg' || x.arma === 'hmg') D9F.rayo(mas(de, mas(a, de, -1), Math.random() * .5), a, 2, col, .8);
+    else if (x.arma === 'gt') continue;
+    else {                                                  // proyectiles: rocket, granada, plasma
+      x.o = x.o || de;
+      const p = x.mundo ? [0, 1, 2].map(i => x.mundo[i] + (x.mundo[i + 3] - x.mundo[i]) * k) : mas(x.o, mas(a, x.o, -1), k); if (x.arma === 'gl' && !x.mundo) p[2] += Math.sin(k * Math.PI) * 70;
+      const r = x.arma === 'pg' ? 9 : 8; D9F.punto(p, r * 2.4, col, .6, true); D9F.punto(p, r, x.arma === 'pg' ? '#e8ecff' : '#fff0c8', 1, true);
+      if (x.arma === 'rl') FP.p3.push({p: p.slice(), v: [0, 0, 14], t: .5, vida: .5, col: '#8d8a88', s: 7, humo: true});
+    }
+  }
+  const real = A.vista.real;                                // jump pads (verde) y portales (morado)
+  for (const d of real && real.pads || []) { D9F.disco([d[0], d[1], d[2] + 3], 44, '#4ade6b', .55); for (let i = 0; i < 4; i++) { const q = (t * .8 + i / 4) % 1; D9F.punto([d[0], d[1], d[2] + 6 + q * 90], 20 * (1 - q * .6), '#4ade6b', (1 - q) * .35, true); } }
+  for (const d of real && real.tele || []) { const p = [d[0], d[1], d[2] + clamp(d[5] / 2, 40, 64)]; D9F.punto(p, 58, '#a855f7', .6 + .15 * Math.sin(t * 4), true); D9F.punto(p, 30, '#f0e1ff', .55, true); }
+  for (const q of FP.p3) D9F.punto(q.p, q.humo ? q.s * (1.6 - q.t / q.vida) : q.s, q.col, Math.min(1, q.t / q.vida * 1.6) * (q.humo ? .4 : 1), false, !q.humo);
+  ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(D9F.fin(), 0, 0, AW, AH); ctx.restore();
+  const u0 = U, ojo = cam.p; ctx.save(); ctx.textAlign = 'center';
+  // nombres y vida: los compañeros siempre; los rivales, solo si se ven
+  for (const f of T) {
+    f.fp = null; if (!f.w || f === yo || !f.vivo) continue;
+    const mio = f.lado === yo.lado, ve = e.seVe(ojo, ojos(f)); if (!mio && (!ve || f.oculto > 0)) continue;
+    const q = fpProy(mas(f.w, [0, 0, 1], 68)); if (!q || q[0] < 0 || q[0] > AW) continue;
+    const z = U * clamp(420 / q[2], .75, 1.15), y = Math.max(q[1], 84 * U); if (ve) { const c = fpProy(cuerpoDe(f)); if (c) f.fp = [c[0], c[1], 34 * AH / c[2]]; }
+    ctx.globalAlpha = ve ? 1 : .5; ctx.font = `600 ${12 * z}px Inter, sans-serif`; const w = ctx.measureText(f.p.nombre).width + 10 * z;
+    ctx.fillStyle = f === apuntado ? 'rgba(150,100,0,.95)' : 'rgba(0,0,0,.6)'; ctx.fillRect(q[0] - w / 2, y - 20 * z, w, 15 * z); ctx.fillStyle = f.lado.id === 'r' ? '#ffb3aa' : '#b8d8ff'; ctx.fillText(f.p.nombre, q[0], y - 8.5 * z);
+    const v = clamp(f.hp / (A.mov ? 300 : EHP), 0, 1); ctx.fillStyle = '#111'; ctx.fillRect(q[0] - 18 * z, y - 3 * z, 36 * z, 4 * z); ctx.fillStyle = v > .5 ? '#4ade6b' : v > .25 ? '#ffb020' : '#ff5d6c'; ctx.fillRect(q[0] - 18 * z, y - 3 * z, 36 * z * v, 4 * z);
+  }
+  ctx.globalAlpha = 1;
+  for (const x of A.textos) {                               // daño que hace y habilidades
+    if (!x.f || !x.f.w || (!x.big && x.de !== yo)) continue;
+    const suyo = x.f === yo, q = suyo ? [AW / 2, AH * .72] : e.seVe(ojo, ojos(x.f)) && fpProy(mas(x.f.w, [0, 0, 1], x.big ? 96 : 54)); if (!q) continue;
+    ctx.font = x.big ? `700 ${18 * U}px "Chakra Petch", sans-serif` : `700 ${17 * U}px "JetBrains Mono", monospace`; ctx.globalAlpha = x.big ? Math.min(1, (1.3 - x.t) * 2) : 1 - x.t / .9;
+    const y = q[1] - x.t * (x.big ? 18 : 40); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(x.txt, q[0] + (x.big ? 0 : 22 * U), y); ctx.fillStyle = x.col; ctx.fillText(x.txt, q[0] + (x.big ? 0 : 22 * U), y);
+  }
+  ctx.globalAlpha = 1;
+  if (yo.vivo) { armaEnMano(yo, t); mira(yo); }
+  if (FP.dano > 0) { const g = ctx.createRadialGradient(AW / 2, AH / 2, AH * .25, AW / 2, AH / 2, AW * .62); g.addColorStop(0, 'rgba(190,20,10,0)'); g.addColorStop(1, `rgba(190,20,10,${Math.min(.75, FP.dano)})`); ctx.fillStyle = g; ctx.fillRect(0, 0, AW, AH); }
+  if (!yo.vivo) { ctx.fillStyle = `rgba(90,5,5,${Math.min(.45, FP.muerto)})`; ctx.fillRect(0, 0, AW, AH); }
+  tableroFP(yo);
+  if (FP.frag && !A.msg) { ctx.textAlign = 'center'; ctx.globalAlpha = Math.min(1, FP.frag.t * 2); ctx.font = `700 ${17 * U}px "Chakra Petch", sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(FP.frag.txt, AW / 2, AH * .3); ctx.fillStyle = '#ffd23f'; ctx.fillText(FP.frag.txt, AW / 2, AH * .3); }
+  ctx.restore(); U = u0; return true;
+}
+function mira(f) {
+  const x = AW / 2, y = AH / 2, r = 9 * U, g = FP.pega > 0; ctx.lineWidth = 2 * U; ctx.strokeStyle = 'rgba(0,0,0,.6)';
+  for (const c of ['rgba(0,0,0,.7)', g ? '#ff4b3e' : '#f4f6f8']) { ctx.strokeStyle = c; ctx.lineWidth = (c[0] === 'r' ? 4 : 2) * U; ctx.beginPath(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(x + a * 4 * U, y + b * 4 * U); ctx.lineTo(x + a * r, y + b * r); } if (g) for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { ctx.moveTo(x + a * 7 * U, y + b * 7 * U); ctx.lineTo(x + a * 12 * U, y + b * 12 * U); } ctx.stroke(); }
+}
+// el arma en la mano, dibujo propio: [ancho, largo, cañones, anillos]
+const MANO = {rl: [30, .84, 1, 2], rg: [17, 1, 1, 5], lg: [20, .84, 2, 3], sg: [15, .8, 2, 1], gl: [34, .66, 1, 1], pg: [22, .78, 2, 4], mg: [13, .88, 3, 2], hmg: [17, .88, 3, 3], gt: [34, .5, 1, 1]};
+function armaEnMano(f, t) {
+  const [an, la, ca, ri] = MANO[f.arma] || MANO.mg, b = f.cuerpo, col = armaDe(f.arma).col, s = AH / 540, ret = b.disp > 0 ? b.disp / .18 : 0;
+  const bal = b.suelo && !QUIETO ? Math.min(1, Math.abs(b.vx) / 250) : 0, dx = Math.sin(b.pasoT * .55) * 9 * bal * s, dy = (Math.abs(Math.cos(b.pasoT * .55)) * 8 * bal + ret * 16) * s;
+  const A0 = [AW / 2 + 150 * s + dx, AH + 30 * s + dy], B0 = [AW / 2 + (150 - 92 * la) * s + dx * .6, AH - 165 * la * s + dy], w0 = an * 2.5 * s, w1 = an * .95 * s;
+  const en = (k, l) => { const w = (w0 + (w1 - w0) * k) * l; return [A0[0] + (B0[0] - A0[0]) * k + w * .87, A0[1] + (B0[1] - A0[1]) * k + w * .5]; };
+  const tira = (k0, k1, l0, l1, c) => { ctx.fillStyle = c; ctx.beginPath(); [en(k0, l0), en(k1, l0), en(k1, l1), en(k0, l1)].forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.fill(); };
+  ctx.save();
+  tira(0, .62, -1.25, 1.25, '#14161a'); tira(0, .6, -1.1, .2, '#30343c'); tira(0, .6, .2, 1.1, '#1f2228');
+  for (let i = 0; i < ca; i++) { const m = -1 + 2 * i / ca, n = -1 + 2 * (i + 1) / ca, g = (n - m) * .07; tira(.45, 1, m, n, '#0d0f12'); tira(.45, .99, m + g, m + (n - m) * .42, '#6b727d'); tira(.45, .99, m + (n - m) * .42, n - g, '#3a3f48'); }
+  ctx.shadowColor = col; ctx.shadowBlur = 10 + ret * 16; for (let i = 0; i < ri; i++) { const k = .34 + (i + .5) / ri * .6; tira(k, k + .035, -1.08, 1.08, col); }
+  tira(.08, .3, -.35, .05, col); ctx.shadowBlur = 0;
+  if (ret > .3) { const p = en(1.02, 0), r = (an + 26) * s * ret; const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 1.6); g.addColorStop(0, '#fffbe0'); g.addColorStop(.35, col); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(p[0] - r * 2, p[1] - r * 2, r * 4, r * 4); }
+  ctx.restore();
+}
+function tableroFP(f) {                                    // abajo: vida y a quién se está mirando
+  const v = clamp(f.hp / (A.mov ? 300 : EHP), 0, 1), y = AH - 14 * U, n = Math.max(f.vivo ? 1 : 0, Math.round(f.hp)), c = v > .5 ? '#4ade6b' : v > .25 ? '#ffb020' : '#ff5d6c';
+  ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(10, y - 52 * U, 168 * U, 58 * U);
+  ctx.font = `600 ${12 * U}px Inter, sans-serif`; ctx.fillStyle = f.lado.id === 'r' ? '#ffb3aa' : '#b8d8ff'; let s = f.p.nombre; while (s.length > 3 && ctx.measureText(s).width > 150 * U) s = s.slice(0, -1); ctx.fillText(s, 10 + 9 * U, y - 36 * U);
+  ctx.font = `700 ${26 * U}px "JetBrains Mono", monospace`; ctx.fillStyle = c; ctx.fillText(n, 10 + 9 * U, y - 10 * U);
+  ctx.font = `600 ${10 * U}px Inter, sans-serif`; ctx.fillStyle = '#b4bac2'; ctx.fillText('vida + armadura', 10 + 66 * U, y - 18 * U);
+  ctx.fillStyle = '#16181c'; ctx.fillRect(10 + 66 * U, y - 13 * U, 92 * U, 5 * U); ctx.fillStyle = c; ctx.fillRect(10 + 66 * U, y - 13 * U, 92 * U * v, 5 * U);
+}
+function fpPaso(dt, dtV) {
+  if (!FP.on) return;
+  FP.dano = Math.max(0, (FP.dano || 0) - dtV * 1.4); FP.pega = Math.max(0, (FP.pega || 0) - dtV); if (FP.frag && (FP.frag.t -= dtV) <= 0) FP.frag = null;
+  FP.p3 = FP.p3.filter(q => { q.t -= dt; for (let i = 0; i < 3; i++) q.p[i] += q.v[i] * dt; if (!q.humo) { q.v[2] -= 620 * dt; if (q.p[2] < q.piso) { q.p[2] = q.piso; q.v = [0, 0, 0]; } } return q.t > 0; });
+}
+function fpMirar(id) { FP.id = id; FP.A = null; pintarVista(); if (A && (A.fin || PAUSA)) dibujar(performance.now() / 1000); }
+function fpOtro(d) { const o = [...$('#fp-q').options].map(x => +x.value); if (o.length) fpMirar(o[(o.indexOf(FP.id) + d + o.length) % o.length]); }
+function pausar(si) { PAUSA = !!(si && A && !A.fin); const b = $('#pausa'); b.disabled = !A || A.fin; b.textContent = PAUSA ? '▶ Seguir' : '⏸ Pausa'; b.setAttribute('aria-pressed', PAUSA); }
+// pantalla completa: la pelea con sus controles, que se esconden si no se mueve el mouse. Donde no existe (iPhone), llena la ventana
+let quietud = 0;
+function despierta() { const a = $('#arena'); a.classList.remove('quieto'); clearTimeout(quietud); if (FP.llena) quietud = setTimeout(() => { if (!PAUSA && A && !A.fin) a.classList.add('quieto'); }, 2800); }
+function llenar(si) {
+  const a = $('#arena'); if (si === FP.llena) return; FP.llena = si; a.classList.toggle('pc', si); document.documentElement.style.overflow = si ? 'hidden' : '';
+  $('#pc').textContent = si ? '✕ Salir' : '⛶ Pantalla completa';
+  if (si && a.requestFullscreen) a.requestFullscreen().catch(() => {}); else if (!si && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  despierta(); if (!si) a.scrollIntoView({block: 'nearest'}); requestAnimationFrame(reajustar);
+}
+function reajustar() { const r = RES; nitidez(); if (r === RES) return; if (A) { if (A.fin || PAUSA) dibujar(performance.now() / 1000); } else reiniciarArena(); }
+function pintarVista() {                                   // los botones de vista y la lista de jugadores
+  const hay = fpSirve() && !FP.no, l = REAL ? [...REAL.r.map(p => ['r', p]), ...REAL.b.map(p => ['b', p])] : [...sel.r.map(id => ['r', POR_ID[id]]), ...sel.b.map(id => ['b', POR_ID[id]])].filter(x => x[1]), on = FP.on && hay;
+  document.querySelectorAll('#vista [data-vista]').forEach(b => { const si = (b.dataset.vista === 'fp') === on; b.classList.toggle('on', si); b.setAttribute('aria-pressed', si); if (b.dataset.vista === 'fp') { b.disabled = !hay; b.title = hay ? 'Mira la pelea por los ojos de un jugador' : FP.no ? 'Este navegador no puede mostrar gráficos 3D' : 'Este mapa todavía no está en 3D'; b.textContent = '👁 Primera persona' + (FP.no ? ' (este navegador no puede)' : ''); } });
+  if (FP.falla) { FP.falla = false; document.querySelector('[data-vista=fp]').textContent = '👁 Primera persona (no cargó, reintenta)'; }
+  $('#fp-de').hidden = !on; if (!on) return;
+  if (!l.some(x => x[1].id === FP.id)) { const y = yoP(); FP.id = (y && l.find(x => x[1].id === y.id) || l[0] || [0, {}])[1].id; }
+  $('#fp-q').innerHTML = l.map(([k, p]) => `<option value="${p.id}"${p.id === FP.id ? ' selected' : ''}>${esc(p.nombre)} (${k === 'r' ? 'rojo' : 'azul'})</option>`).join('');
+}
+function ponerVista(on) {
+  if (on && !D9F.sirve()) { FP.no = true; return pintarVista(); }
+  FP.on = on; FP.A = null; if (!velTocada) ponerVel(on || REAL && REAL.mov ? 1 : 2);
+  pintarVista(); fpCargar(); const r = RES; nitidez(); if (A) { if (A.fin || PAUSA || r !== RES) dibujar(performance.now() / 1000); } else if (r !== RES) reiniciarArena();
 }
 
 // ===================== tu personaje (sesión de Steam) =====================
@@ -1660,7 +1933,7 @@ async function cargarMov(R) {                              // deja R.mov = null 
   if (R.mov !== undefined) return R.mov;
   return R.espera = R.espera || (async () => {
     const trae = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), m = R.m;
-    const [d, piso, real] = await Promise.all([trae(`rounds/${m.id}-mov.json?v=2`), trae(`rounds/mapas/${idMapa(m.map)}.json`), cargarDibujo(idMapa(m.map))]);
+    const [d, piso, real] = await Promise.all([R.jug || trae(`rounds/${m.id}-mov.json?v=2`), trae(`rounds/mapas/${idMapa(m.map)}.json`), cargarDibujo(idMapa(m.map))]);
     const js = [...m.red, ...m.blue];
     if (!d || d.date !== m.date || !piso || !piso.p.length || js.some(j => !d.p.includes(j.sh))) return R.mov = null;
     d.orden = js.map(j => d.p.indexOf(j.sh)); d.piso = piso; d.real = real;
@@ -1709,7 +1982,12 @@ function rondaMov() {
     Object.assign(f.cuerpo, {flash: 0, dash: 0, trail: [], escudo: 0, golpe: 0, disp: 0, vx: 0, suelo: true});
   });
   CAM = null; A.efectos = []; A.textos = []; A.parts = []; A.rayos = [];
-  ubicar(0, 0); camara(0);
+  const J = REAL.jug, r = A.ronda;
+  if (J) {                                                 // la mejor jugada parte unos segundos antes: lo anterior del round ya pasó
+    r.q = J.t[0];
+    for (; r.i < d.e.length && d.e[r.i][0] < r.q; r.i++) { const e = d.e[r.i], a = A.E.todos[n.indexOf(e[3])]; if (a && e[1] === 'h') a.hp = Math.max(0, a.hp - e[5]); if (a && e[1] === 'k') { a.vivo = false; a.hp = 0; } }
+  }
+  ubicar(r.q, 0); camara(0);
 }
 function ubicar(q, dt) {                                   // dónde está cada uno en el cuadro q (curva suave entre muestras)
   for (const f of A.E.todos) {
@@ -1805,7 +2083,7 @@ function moverPiso(dt) {
         if (r.t !== 'anda') {
           const vuela = r.t === 'vuela', sube = Math.max(0, r.p[2] - w[2]);
           b.salto = {a: w.slice(), b: r.p, t: 0, T: Math.max(vuela ? .75 : .34, d / 420), h: r.t === 'cae' ? 14 : 34 + sube * .35}; b.alza = 0; b.vz = 0;
-          if (vuela) { explosion(b.x, b.y, true); son('pad', b); } else if (r.t === 'salta') son('salto', b, {rate: tono(f)});
+          if (vuela) { explosion(b.x, b.y, true, [w[0], w[1], w[2] + 4]); son('pad', b); } else if (r.t === 'salta') son('salto', b, {rate: tono(f)});
           break;
         }
         if (d <= anda) { w[0] = r.p[0]; w[1] = r.p[1]; anda -= d; b.ruta.shift(); } else { w[0] += dx / d * anda; w[1] += dy / d * anda; anda = 0; }
@@ -1813,7 +2091,7 @@ function moverPiso(dt) {
       const h = nav.piso(w[0], w[1], w[2]); if (h !== null) w[2] += (h - w[2]) * Math.min(1, dt * 14);
       // saltitos: más los que pelean saltando; el artillero, con rocket
       if (!b.alza && !b.vz) {
-        if (f.p.arq === 'artillero' && (b.golpe > 0 || Math.random() < dt * .22)) { b.vz = 520; b.golpe = 0; explosion(b.x, b.y - 4, true); son('boom', b, {vol: .6, rate: 1.15}); if (HAB) decir(f, 'poder'); }
+        if (f.p.arq === 'artillero' && (b.golpe > 0 || Math.random() < dt * .22)) { b.vz = 520; b.golpe = 0; explosion(b.x, b.y - 4, true, [w[0], w[1], w[2] + 4]); son('boom', b, {vol: .6, rate: 1.15}); if (HAB) decir(f, 'poder'); }
         else if (Math.random() < dt * (.3 + .5 * Q.salta)) { b.vz = 270; son('salto', b, {rate: tono(f)}); }
       }
       if (b.vz || b.alza) { b.vz -= 800 * dt; b.alza += b.vz * dt; if (b.alza <= 0) { b.alza = 0; b.vz = 0; } }
@@ -1835,7 +2113,9 @@ function suenaMov(f, arma) { f.cuerpo.disp = .18; son(ARMAS[arma] ? arma : arma 
 function pasoMov(dt) {
   dt = Math.max(0, dt);                                    // el primer cuadro puede venir con la hora de antes de apretar el botón
   const r = A.ronda, d = r.d, T = A.E.todos, quien = k => k < 0 ? null : T[A.mov.orden.indexOf(k)];
-  r.q = Math.min(d.t, r.q + dt * 40); r.t = Math.max(0, (r.q - Math.min(r.primero, d.t)) / 40);
+  const J = REAL.jug, fin = J ? J.t[1] : d.t;
+  if (J && r.q > J.t[2] - 14 && r.q < J.t[2] + 10) dt *= .4;      // la última kill, en cámara lenta
+  r.q = Math.min(fin, r.q + dt * 40); r.t = Math.max(0, (r.q - Math.min(r.primero, d.t)) / 40);
   for (const f of T) { f.cuerpo.disp = Math.max(0, f.cuerpo.disp - dt); f.sonT -= dt; }
   ubicar(r.q, dt); camara(dt);
   while (r.i < d.e.length && d.e[r.i][0] <= r.q) {
@@ -1860,17 +2140,17 @@ function pasoMov(dt) {
       medalla(f, e[3]);
     }
   }
-  r.pend = r.pend.filter(e => { if (e[4] > r.q) return true; const [x, y] = enPantalla(e[8] * 8, e[9] * 8, e[10] * 8); if (e[3] === 'rl' || e[3] === 'gl') { explosion(x, y, CAM.k < .45); son('boom', {x}); } return false; });
+  r.pend = r.pend.filter(e => { if (e[4] > r.q) return true; const [x, y] = enPantalla(e[8] * 8, e[9] * 8, e[10] * 8); if (e[3] === 'rl' || e[3] === 'gl') { explosion(x, y, CAM.k < .45, e.slice(8, 11).map(n => n * 8)); son('boom', {x}); } return false; });
   A.rayos = [];                                            // LG y ametralladoras: mientras aprieta el gatillo
   for (const f of T) if (f.vivo && f.w && f.fuego && r.q >= r.primero - 4 && (f.arma === 'lg' || f.arma === 'mg' || f.arma === 'hmg')) {
     const da = f.toca && f.toca.arma === f.arma && r.q - f.toca.q < 6 && f.toca.a.w ? f.toca.a : null;
     A.rayos.push({arma: f.arma, de: f, a: da || f, t: 0, vida: 1, golpe: 1, hasta: da ? null : [f.w[0] + Math.cos(f.gira) * 600, f.w[1] + Math.sin(f.gira) * 600, f.w[2] + 26]});
     f.cuerpo.disp = .15; if (f.sonT <= 0) { f.sonT = .1; suenaMov(f, f.arma); }
   }
-  if (r.q >= d.t) r.fin = d.w;
+  if (r.q >= fin) r.fin = d.w;
 }
 const pintarRounds = () => {
-  const c = $('#rondas'), d = REAL && REAL.mov; c.hidden = !d; $('#mapas').hidden = !!REAL || !PISOS.length; if (!d) return;
+  const c = $('#rondas'), d = REAL && !REAL.jug && REAL.mov; c.hidden = !d; $('#mapas').hidden = !!REAL || !PISOS.length; if (!d) return;
   const solo = A && A.solo != null, va = A && !(A.fin && !solo) ? A.n - 1 : -1; let r = 0, b = 0;
   c.innerHTML = `<button type="button" data-ronda="todo" class="todo${A && !solo ? ' on' : ''}">▶ Partida completa</button>` + d.r.map((x, i) => { if (x.w === 'r') r++; if (x.w === 'b') b++;
     return `<button type="button" data-ronda="${i}" class="${x.w}${va === i ? ' on' : ''}" aria-pressed="${va === i}" title="Ver el round ${x.n}: ${x.w === 'r' ? 'ganó rojo' : x.w === 'b' ? 'ganó azul' : 'empate'}">${x.n}<small>${r}-${b}</small></button>`; }).join('');
@@ -2004,9 +2284,28 @@ function cabecera(sub) {
   document.querySelectorAll('#cab canvas').forEach(c => { const p = POR_ID[c.dataset.id]; retrato(c, c.dataset.l, personajeDe(p), p.tipo); });
   $('#cargando').hidden = true; $('#cab').hidden = false;
 }
+async function verJugada(c) {                             // ?mini=1&jugada=ARCHIVO → una jugada sola, por los ojos de quien la hizo
+  const J = /^\d+-\d+-\d+$/.test(c) && await fetch(`rounds/jugadas/${c}.json?v=1`).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!J) return aviso('<p>No encontramos esa jugada. Puede que ya haya una mejor: vuelve a cargar la página.</p>');
+  const al = l => l.map(x => ({...x, name: ((D.players || []).find(p => p.sh === x.sh) || x).name}));      // con el nombre que usan hoy
+  const m = {id: J.j.id, date: J.date, map: J.map, server: J.server, mode: 'ca', duration: 0, scoreRed: J.score[0], scoreBlue: J.score[1], red: al(J.red), blue: al(J.blue)};
+  REAL = {m, jug: J, r: m.red.map((j, i) => perfilReal(j, m, i)), b: m.blue.map((j, i) => perfilReal(j, m, 50 + i))};
+  const id = mapaAhora(), yo = [...REAL.r, ...REAL.b][J.q], l = J.q < REAL.r.length ? 'r' : 'b';
+  $('#cargando').hidden = true; document.querySelector('main').classList.add('real', 'jugada'); titulo('Mejor jugada');
+  $('#cab').className = 'card cab';
+  $('#cab').innerHTML = `<div class="cab-jug"><canvas width="18" height="22" data-l="${l}" data-i="${l === 'r' ? J.q : J.q - REAL.r.length}"></canvas><div><strong>${aStats(yo.id, esc(yo.nombre))}</strong><h2>${esc(D9J.titulo(J.j))}</h2><p>${esc(D9J.detalle(J.j))}<br>${esc(nombreMapa(J.map))} · round ${J.j.r} · ${fechaReal(m)}${(D.matches || []).some(x => x.id === m.id && x.date === m.date) ? ` · <a target="_top" href="stats.html#m-${m.id}">Ver la partida</a>` : ''}</p></div></div>`;
+  $('#cab').hidden = false; retratosReales();
+  FP.id = yo.id; FP.on = D9F.sirve(); FP.no = !FP.on;
+  const [d, e] = await Promise.all([cargarMov(REAL), FP.on ? D9F.cargar(id).catch(() => null) : null]);
+  if (!d) return aviso('<p>No pudimos cargar esa jugada.</p>');
+  FP.d3[id] = e; if (!e) FP.on = false;
+  nitidez(); pintarVista(); reiniciarArena();
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) empezar(0);
+}
 async function arrancarMini() {
   const reto = +PARAM.get('reto') || 0;
   await cargarPersonajes();
+  if (PARAM.get('jugada')) return verJugada(PARAM.get('jugada'));
   let sub;
   if (reto) {
     const rival = (D.players || []).find(p => p.id === reto);
@@ -2102,7 +2401,21 @@ function arrancar() {
     setTimeout(() => $('#compartir').textContent = '🔗 Compartir', 1800);
   };
   $('#habs').onchange = e => { HAB = e.target.checked; pintarSlots(); };
-  $('#mapa').onchange = e => cambiarMapa(e.target.value);
+  $('#vista').addEventListener('click', e => { const b = e.target.closest('[data-vista]'); if (b && !b.disabled) ponerVista(b.dataset.vista === 'fp'); });
+  $('#fp-q').onchange = e => fpMirar(+e.target.value);
+  $('#fp-de').addEventListener('click', e => { const b = e.target.closest('[data-otro]'); if (b) fpOtro(+b.dataset.otro); });
+  $('#pausa').onclick = () => pausar(!PAUSA);
+  $('#pc').onclick = () => llenar(!FP.llena);
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) llenar(false); else requestAnimationFrame(reajustar); });
+  addEventListener('resize', reajustar);
+  for (const k of ['pointermove', 'pointerdown', 'focusin']) $('#arena').addEventListener(k, despierta);
+  $('#mandos').addEventListener('click', e => { if (FP.llena && e.detail) { const b = e.target.closest('button'); if (b) b.blur(); } });      // para que la barra espaciadora siga siendo pausa
+  document.addEventListener('keydown', e => {
+    if (!FP.llena || e.ctrlKey || e.metaKey || e.altKey || e.target.closest && e.target.closest('input,select,button')) return;
+    const k = e.key.toLowerCase(), h = {' ': () => pausar(!PAUSA), c: () => { if (fpSirve() && !FP.no) ponerVista(!FP.on); }, arrowleft: () => fpOtro(-1), arrowright: () => fpOtro(1), f: () => llenar(false), escape: () => llenar(false)}[k];
+    if (h) { e.preventDefault(); e.stopImmediatePropagation(); h(); despierta(); }
+  }, true);
+  $('#mapa').onclick = elegirMapa;
   $('#marcador').addEventListener('click', e => {
     const a = e.target.closest('[data-a]'), f = e.target.closest('tr[data-i]');
     if (a && a.dataset.a === 'otra') empezar();
@@ -2125,8 +2438,11 @@ function arrancar() {
   const enLienzo = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * AW / r.width, (e.clientY - r.top) * AH / r.height]; };
   cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { MOUSE = enLienzo(e); apuntar(); } });
   cv.addEventListener('pointerleave', () => { MOUSE = null; apuntar(); });
-  cv.addEventListener('click', e => { if (!MOUSE) return; MOUSE = enLienzo(e); const f = apuntar(); if (f) window.open(`stats.html#p-${f.p.id}`, '_blank', 'noopener'); });
-  $('#jugar').onclick = () => empezar(A && A.solo != null ? A.solo : null);
+  cv.addEventListener('click', e => {
+    const p = enLienzo(e), q = FP.on && A && A.E.todos.find(f => f.lst && p[0] >= f.lst[0] && p[0] <= f.lst[0] + f.lst[2] && p[1] >= f.lst[1] && p[1] < f.lst[1] + f.lst[3]);
+    if (q) return fpMirar(q.p.id);
+    if (!MOUSE || FP.llena) return; MOUSE = enLienzo(e); const f = apuntar(); if (f) window.open(`stats.html#p-${f.p.id}`, '_blank', 'noopener'); });
+  $('#jugar').onclick = () => empezar(REAL && REAL.jug ? 0 : A && A.solo != null ? A.solo : null);
   $('#rondas').addEventListener('click', e => { const b = e.target.closest('[data-ronda]'); if (b) empezar(b.dataset.ronda === 'todo' ? null : +b.dataset.ronda); });
   $('#ult-mas').onclick = () => { verTodas = true; pintarPeleas(); };
   $('#saltar').onclick = saltarRonda;

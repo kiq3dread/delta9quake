@@ -311,6 +311,12 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .mvpw>div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:.2rem;min-width:min(240px,100%)}
 .mvpw .eyebrow{color:var(--gold)}
 .mvpn{font:700 clamp(1.5rem,3.5vw,2.1rem)/1.1 var(--display);letter-spacing:.03em}
+.semana{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}@media (min-width:1000px){.semana.dos{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}.semana .mvpw{height:100%}
+.jugw{display:flex;align-items:center;gap:1rem 1.2rem;flex-wrap:wrap;padding:1.2rem 1.4rem;border-color:rgba(78,161,255,.45);background:linear-gradient(110deg,rgba(78,161,255,.16),rgba(140,80,255,.08) 45%,var(--card) 75%)}
+.jugw canvas,.jugw img{width:54px;height:66px;image-rendering:pixelated;flex:none}.jugw>div{flex:1;min-width:min(200px,100%);display:flex;flex-direction:column;gap:.2rem}.jugw .eyebrow{color:#8cc4ff}.jugw strong{font:700 1.15rem var(--display);color:var(--gold)}
+.jugb{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .65rem;border:1px solid rgba(255,176,32,.55);border-radius:7px;background:rgba(255,176,32,.1);color:var(--gold);font:700 .68rem var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap}.jugb:hover,.jugb:focus-visible{background:rgba(255,176,32,.24)}
+.mrow .jugb{margin-top:.35rem}.awards .jugb{margin-left:0}.awards .jq{display:flex;align-items:center;gap:.7rem}
+.fila-av{display:flex;flex-wrap:wrap;gap:.6rem;margin:-.3rem 0 1.4rem}.fila-av .avsim{margin:0}.jugh{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.8rem;padding:.3rem .6rem;border-color:rgba(255,176,32,.35)}
 .mvps{display:flex;gap:1.4rem}
 .mvps small{display:block;font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .mvps strong{font:700 1.3rem var(--mono)}
@@ -494,6 +500,7 @@ footer img{height:26px;width:auto;opacity:.8}
 .simb:hover{filter:brightness(1.1)}
 .simb:disabled{filter:grayscale(1);opacity:.55;cursor:not-allowed}
 .avsim{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.6rem;margin:-.3rem 0 1.4rem;padding:.3rem .6rem .3rem .45rem}.avsim img{image-rendering:pixelated;flex:none}
+.jugh .avsim-t em{text-transform:capitalize}
 .avsim-t{min-width:0;font-size:.78rem;line-height:1.3}.avsim-t small{display:block;font:600 .58rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.avsim-t b{font:700 .88rem var(--display);margin-right:.4rem}.avsim-t em{font-style:normal;color:var(--gold)}
 .avsim .simrow{margin:0}.avsim .simrow small{display:none}.avsim .simb{flex:none;padding:.35rem .6rem;font-size:.66rem;letter-spacing:.05em;text-decoration:none;box-shadow:none}
 .simrow{display:flex;align-items:center;gap:.5rem .8rem;flex-wrap:wrap;margin:-.4rem 0 1.4rem}.simrow small{color:var(--muted);font-size:.78rem}
@@ -760,6 +767,7 @@ a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.bot
 </style>
 <script src="ids.js?v=1"></script>
 <script src="personajes.js?v=4"></script>
+<script src="jugadas.js?v=1"></script>
 </head>
 <body>
 
@@ -1034,6 +1042,12 @@ function leaderCard(title, list, val, unit) {
   return `<a class="box leader" href="#p-${p.id}"><small>${title}</small><span class="who">${av(p.name)}${skL(p)}${esc(p.name)}${psR(p.name)}</span><span class="val">${val(p)}<span>${unit}</span></span></a>`;
 }
 
+// Mejores jugadas: rounds/jugadas.json (jugadas_web.py; ver DATOS.md). Se ven en la ventana del simulador, en primera persona
+let JGS = {partidas: {}, jugadores: {}};
+const jugDe = m => { const j = JGS.partidas[m.id]; return j && j.date === m.date ? j : null; };
+const jugN = j => (D.players.find(p => p.sh === j.sh) || {}).name || 'Jugador';
+const jugB = (j, txt = 'Mejor jugada', cls = 'jugb') => `<button type="button" class="${cls}" data-sim="jugada=${j.c}" data-simt="Mejor jugada" title="${esc(`${jugN(j)}: ${D9J.titulo(j)} · ${D9J.detalle(j)}`)}">▶ ${txt}</button>`;
+const jugMini = p => { if (!window.D9P) return ''; const c = document.createElement('canvas'); c.width = 18; c.height = 22; D9P.dibujar(c.getContext('2d'), (D9P.POR_ID[(AVSIM || {})[p.sh]] || {}).id || D9P.porDefecto(p.id), 'r', '#e6ebf2', 1, 1, 1, 0, 1); return `<img src="${c.toDataURL()}" width="54" height="66" alt="">`; };
 function matchRow(m) {
   const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed;
   const s = m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
@@ -1041,7 +1055,7 @@ function matchRow(m) {
     <span class="when">${fecha(m.date)}</span>
     <span><span class="map">${esc(m.map)}</span><span class="srv ${s}">${esc(m.server)}</span><br><span class="muted" style="font-size:.75rem">${esc((m.mode||'').toUpperCase())} · ${dur(m.duration)} · ${m.red.length} vs ${m.blue.length}</span></span>
     <span class="score"><span class="r ${bw?'lose':''}">${sc(m.scoreRed)}</span><span class="dim">–</span><span class="b ${rw?'lose':''}">${sc(m.scoreBlue)}</span></span>
-    <span class="who">MVP <b>${psTag(m.mvp)}${esc(m.mvp||'—')}</b><br>Menos daño ${esc(m.leastDmg||'—')}</span>
+    <span class="who">MVP <b>${psTag(m.mvp)}${esc(m.mvp||'—')}</b><br>Menos daño ${esc(m.leastDmg||'—')}${jugDe(m) ? '<br>' + jugB(jugDe(m)) : ''}</span>
   </a>`;
 }
 
@@ -1055,6 +1069,7 @@ function vInicio() {
   const semana = MATCHES.filter(m => new Date(m.date) >= desde);
   semana.forEach(m => [...m.red, ...m.blue].forEach(j => { const t = sem[j.name] ||= {name:j.name, mvp:0, n:0, dmg:0, k:0, won:0};
     t.n++; t.dmg += j.dmg; t.k += j.kills; if (j.won) t.won++; if (j.name === m.mvp) t.mvp++; }));
+  const jugW = semana.map(jugDe).filter(Boolean).sort((a, b) => b.p - a.p)[0];
   const mvpW = Object.values(sem).sort((a,b) => b.mvp - a.mvp || b.dmg - a.dmg)[0];
   const mvpBox = mvpW && mvpW.mvp ? `<a class="box mvpw" ${byName[mvpW.name]?`href="#p-${byName[mvpW.name].id}"`:''}>
       <span class="mvpbig" aria-hidden="true"><svg class="crown" viewBox="0 0 64 44" width="64" height="44"><path d="M4 14l14 12L32 4l14 22 14-12-6 26H10z" fill="currentColor"/><rect x="10" y="38" width="44" height="5" rx="1.5" fill="currentColor"/><circle cx="4" cy="12" r="3.5" fill="currentColor"/><circle cx="32" cy="4" r="3.5" fill="currentColor"/><circle cx="60" cy="12" r="3.5" fill="currentColor"/></svg>MVP</span>
@@ -1063,7 +1078,7 @@ function vInicio() {
       <div class="mvps"><div><small>Daño</small><strong>${nf(mvpW.dmg)}</strong></div><div><small>Kills</small><strong>${nf(mvpW.k)}</strong></div><div><small>Ganadas</small><strong>${mvpW.won}</strong></div></div>
     </a>` : `<div class="box mvpw"><div><span class="eyebrow">MVP de la semana</span><span class="muted">Sin partidas en los últimos 7 días.</span></div></div>`;
   return `
-  <section class="sec">${mvpBox}</section>
+  <section class="sec semana${jugW ? ' dos' : ''}">${mvpBox}${jugW ? `<div class="box jugw">${jugMini(D.players.find(p => p.sh === jugW.sh) || {id: 0})}<div><span class="eyebrow">Mejor jugada de la semana</span><span class="mvpn">${esc(jugN(jugW))}</span><strong>${esc(D9J.titulo(jugW))}</strong><span class="muted">${esc(D9J.detalle(jugW))} · <span style="text-transform:capitalize">${esc(jugW.map)}</span>, ${fecha(jugW.date)}</span></div>${jugB(jugW, 'Ver en primera persona', 'simb')}</div>` : ''}</section>
   <section class="sec"><h2>Líderes <small>con 30 rondas o más</small></h2>
     <div class="grid leaders top5">
       ${leaderCard('Más daño por ronda', by(dpr), p => nf(dpr(p)), 'daño')}
@@ -1214,6 +1229,7 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
       <span><small>MVP</small>${psTag(m.mvp)}${esc(m.mvp||'—')}</span>
       ${acc?`<span><small>Mejor precisión</small>${esc(acc.name)} · ${pct(acc.acc)}</span>`:''}
       <span><small>Menos daño</small>${esc(m.leastDmg||'—')}</span>
+      ${jugDe(m) ? `<span class="jq"><span><small>Mejor jugada</small>${esc(jugN(jugDe(m)))} · ${esc(D9J.titulo(jugDe(m)))}</span>${jugB(jugDe(m), 'Verla')}</span>` : ''}
       <span class="go">Ver detalle →</span>
     </div></a>`;
 }
@@ -1302,11 +1318,11 @@ function abrirSim(q, titulo) {
   d.classList.remove('chica');
   d.querySelector('#simwin-t').textContent = titulo;
   const pid = +new URLSearchParams(q).get('partida'); window.D9PARTIDA = D.matches.find(x => x.id === pid) || XM[pid] || null;      // la ventana la lee de aquí
-  d.append(Object.assign(document.createElement('iframe'), {title: titulo, src: 'simulador.html?mini=1&' + q}));
+  d.append(Object.assign(document.createElement('iframe'), {title: titulo, allow: 'fullscreen; autoplay', src: 'simulador.html?mini=1&' + q}));
   document.documentElement.style.overflow = 'hidden';
   d.showModal();
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) abrirSim(b.dataset.sim, b.dataset.simt); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) e.preventDefault(); if (b) abrirSim(b.dataset.sim, b.dataset.simt); });
 // ===== Round por round: rounds/<id>.json (lo genera rounds_web.py desde las grabaciones del servidor; ver DATOS.md) =====
 const RDS = {}, RDSEL = {};      // RDS[id]: undefined = sin pedir, 'cargando', null = no hay · RDSEL[id] = round elegido (posición)
 const ARMA2 = {hmg:'HMG', gt:'Gauntlet', tf:'Telefrag', cg:'Chaingun', ng:'Nailgun', pl:'Mina', bfg:'BFG', gh:'Gancho', lava:'Lava', acido:'Ácido', vacio:'Caída', caida:'Caída', solo:'Se mató', otro:'Otra'};
@@ -1369,6 +1385,7 @@ function vMatch(id) {
         : `<div class="bigscore"><span style="color:#ff6b5b;opacity:${bw?.45:1}">${sc(m.scoreRed)}</span><span class="dim">–</span><span style="color:var(--blue);opacity:${rw?.45:1}">${sc(m.scoreBlue)}</span></div>`}
     </div>
     ${simPartida(m)}
+    ${jugDe(m) ? `<div class="box jugh" style="margin:0 0 1.2rem"><div class="avsim-t"><small>Mejor jugada de la partida</small><b>${esc(jugN(jugDe(m)))}</b><em>${esc(D9J.titulo(jugDe(m)))}</em></div>${jugB(jugDe(m), 'Verla')}</div>` : ''}
     ${teamTable(m.red, m, m.mode==='ra3' ? 'Arena · el que gana la ronda se queda, el que pierde vuelve a la cola' : m.blue.length ? 'Equipo rojo' : 'Jugadores', m.mode==='ra3'?'ra3':'red', m.mode==='ra3'?false:rw)}
     ${m.blue.length ? teamTable(m.blue, m, 'Equipo azul', 'blue', bw) : ''}
     <section class="sec" id="rds" data-m="${m.id}">${roundsHTML(m)}</section>
@@ -1682,7 +1699,7 @@ function vPlayer(id, yo) {
         <div class="eyebrow">${p.country?esc(p.country.toUpperCase())+' · ':''}${p.favMode?'Modo favorito '+esc(p.favMode.toUpperCase())+' · ':''}Última vez ${fecha(p.lastPlayed)}</div>
         <h1>${av(p.name, 'xl')}${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}${skBadge(p, true)}</h1></div>
       <div>${form(p.last5)}</div></div>
-    ${avatarSim(p)}
+    <div class="fila-av">${avatarSim(p)}${modo === 'ca' && JGS.jugadores[p.sh] ? (j => `<div class="box jugh" title="${esc(D9J.detalle(j))}"><div class="avsim-t"><small>Su mejor jugada histórica</small><b>${esc(D9J.titulo(j))}</b><em>${esc(j.map)} · ${fecha(j.date)}</em></div>${jugB(j, 'Verla')}</div>`)(JGS.jugadores[p.sh]) : ''}</div>
     <p class="origin"><b>ELO QC</b> y <b>partidas en QuakeClub</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás (ganadas, daño, precisión, armas, medallas y partidas) es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
     <div class="grid cards sec">
       <div class="box stat hl"><small>ELO QuakeClub (${modo.toUpperCase()})</small><strong>${p.elo != null ? nf(p.elo) : '<span class="muted" style="font-size:1rem">sin ELO</span>'}</strong><div class="muted" style="font-size:.75rem">${nf(p.ratings?.quakeclub?.games ?? 0)} partidas en QuakeClub${p.elo == null ? ` · se muestra con ${QC_MIN} o más` : ''}</div></div>
@@ -1924,7 +1941,8 @@ function sumarPlantillaQC(clan) {
   }
   return n;
 }
-fetch('stats.json').then(r => r.json()).then(d => {
+Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json').then(r => r.json()).catch(() => null)]).then(([d, jg]) => {
+  if (jg && jg.v === 1) JGS = jg;
   D9IDS.normalizar(d);   // une por Steam ID (huella sh) si los datos la traen, ver ids.js
   D = d;
   setMode(modo);
