@@ -165,6 +165,7 @@ Los escribe `rounds_web.py` (PC del clan, lo llama `publicar_web.py`) desde las 
 - **`rounds/<id>.json`**: `{v, date, map, p: [sh...], mov: 0|1, rounds: [...]}`. Cada round: `n` número, `w` quién ganó (`r`, `b`, `e` empate), `s` segundos desde el primer golpe, `k` kills en orden `[segundo, quién (índice en p, -1 nadie), a quién, arma, 1 si era de su equipo]`, `d` `[daño hecho, recibido]` por jugador (`null` = no jugó) y `m` medallas. El daño es aproximado: la suma puede variar un poco del total de la partida.
 - **`rounds/<id>-mov.json`**: la repetición. Posición de cada jugador 5 veces por segundo, hacia dónde mira (pasos de 9 grados), arma en la mano, proyectiles, disparos, golpes y muertes. El formato exacto está al comienzo de `rounds_web.py`.
 - **`rounds/mapas/<mapa>.json`**: el piso del mapa, hecho con los lugares que pisaron los jugadores; se completa con cada partida.
+- **`mapas-reales.json`** (a mano): `aprendidos` = mapas con piso que salen en la lista del simulador; `nombres` = archivo del mapa → nombre real. Los usan `simulador.html` y `api/peleas.js`.
 - Nunca llevan Steam ID, IP, ping, comandos, puntería exacta ni nada que haya calculado el anticheat.
 
 ## Identidad del jugador: Steam ID, no el nombre

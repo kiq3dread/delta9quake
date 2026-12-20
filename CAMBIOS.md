@@ -4,6 +4,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: peleas en los mapas reales del server**
+- En vez de los 3 escenarios inventados hay una lista con los 26 mapas aprendidos de las partidas grabadas (`rounds/mapas/`), con su nombre real. Parte en Thunderstruck.
+- Los personajes caminan, saltan y buscan su distancia por el piso real del mapa, con la misma vista de las repeticiones (`pisos.js` calcula los caminos). Quién gana se calcula igual que antes.
+- `mapas-reales.json`: los nombres, sacados de los archivos de los mapas del server. Un mapa nuevo con partidas en `stats.json` aparece solo en la lista cuando ya existe su piso.
+- La revancha de una partida real se juega en el mapa de esa partida, si está en la lista.
+- La música es una de las 3 canciones al azar en cada pelea, sin repetir la anterior.
+- Las peleas guardadas con los escenarios antiguos se siguen viendo; `api/peleas.js` acepta los mapas nuevos.
+
 **Simulador: 12 frases más para Jesús**
 - Pasa de 11 a 23 frases. Las nuevas van al final de `voces/jesus.d9v` y se reparten con `EXTRA` en `sonido.js`; los demás personajes siguen con 11.
 

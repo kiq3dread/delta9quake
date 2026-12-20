@@ -12,9 +12,10 @@
 const crypto = require('crypto');
 const { readSession, origin } = require('./_lib/steam');
 const stats = require('../stats.json');
+const reales = require('../mapas-reales.json');
 
 const CLAVE = 'd9:peleas', GUARDA = 30, MAX_EQUIPO = 8, ESPERA = 3;   // ESPERA: segundos mínimos entre peleas del mismo visitante
-const MAPAS = ['bastion', 'fundicion', 'observatorio'];
+const MAPAS = ['bastion', 'fundicion', 'observatorio', ...Object.keys(reales.nombres)];      // los tres primeros son de las peleas antiguas
 const VALIDOS = new Set((stats.players || []).filter((p) => p.sh && p.modes && p.modes.ca && p.modes.ca.rounds > 0).map((p) => p.sh));
 const JUGADORES = new Set((stats.players || []).map((p) => p.sh).filter(Boolean));
 const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
