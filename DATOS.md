@@ -158,6 +158,15 @@ jugadores/<players[].id>.json
 - Si el archivo no existe, el perfil sigue funcionando como antes y lo indica: "Sus partidas · entre las últimas N del sitio".
 - La página lo pide con `?v=<updated>` para no quedarse con una versión vieja en caché.
 
+## Round por round (`rounds/`)
+
+Los escribe `rounds_web.py` (PC del clan, lo llama `publicar_web.py`) desde las grabaciones de los servidores, para las partidas de Clan Arena terminadas que están en `stats.json`. Los jugadores van por su huella `sh`. Cada archivo trae `date`: si no coincide con la partida, la página no lo usa. Los de partidas que ya no están en `stats.json` se borran.
+
+- **`rounds/<id>.json`**: `{v, date, map, p: [sh...], mov: 0|1, rounds: [...]}`. Cada round: `n` número, `w` quién ganó (`r`, `b`, `e` empate), `s` segundos desde el primer golpe, `k` kills en orden `[segundo, quién (índice en p, -1 nadie), a quién, arma, 1 si era de su equipo]`, `d` `[daño hecho, recibido]` por jugador (`null` = no jugó) y `m` medallas. El daño es aproximado: la suma puede variar un poco del total de la partida.
+- **`rounds/<id>-mov.json`**: la repetición. Posición de cada jugador 5 veces por segundo, hacia dónde mira (pasos de 9 grados), arma en la mano, proyectiles, disparos, golpes y muertes. El formato exacto está al comienzo de `rounds_web.py`.
+- **`rounds/mapas/<mapa>.json`**: el piso del mapa, hecho con los lugares que pisaron los jugadores; se completa con cada partida.
+- Nunca llevan Steam ID, IP, ping, comandos, puntería exacta ni nada que haya calculado el anticheat.
+
 ## Identidad del jugador: Steam ID, no el nombre
 
 El nombre se puede cambiar en Steam en cualquier momento, así que **todos los scripts del PC del clan deben agrupar y unir por Steam ID64**, nunca por nombre. Esto vale para `armar_web.py`, `estilos.py`, `avatares.py` y `bot_web.py`. Como el repo es público, **el Steam ID nunca se publica**: en `stats.json` va solo la huella `sh` = sha256 de `"delta9:" + Steam ID`, en hexadecimal, recortada a 20 letras (la misma que ya usa `/api/steam/me`).

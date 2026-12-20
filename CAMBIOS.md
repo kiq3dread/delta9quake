@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Round por round y repetición real de las partidas (`stats.html`, `simulador.html`, carpeta `rounds/`)**
+- Estadísticas: al abrir una partida hay una fila con sus rounds, del color de quien ganó. Cada uno muestra quién quedó vivo, kills, muertes, daño hecho y recibido, y las kills en orden. El botón "Ver este round" abre su repetición.
+- Simulador, "Partidas reales": la partida se repite con los movimientos, armas, disparos, daño, muertes y tiempos que grabó el servidor, sobre un piso armado con los lugares que pisaron los jugadores. Se puede ver completa o por round. Velocidad x1 nueva (tiempo real).
+- Si una partida no tiene grabación, todo queda como antes (la pelea recreada). La revancha no cambia.
+- Los archivos los hace `rounds_web.py` en el PC del clan (ver DATOS.md). Publicar las posiciones de los jugadores lo autorizó kike.
+
 **Portada: tarjeta del simulador y un poco más de brillo (`index.html`)**
 - Tarjeta "Simulador de encuentros" bajo Temporada 1, con botones a "Armar una pelea" y "Ver partidas reales". El dibujo (`img/simulador.webp`) es propio: personajes de `personajes.js` sobre el escenario Fundición de `mapas.js`.
 - "Simulador" en el menú de la portada, como en las demás páginas. Se mantiene el anuncio chico bajo los botones.

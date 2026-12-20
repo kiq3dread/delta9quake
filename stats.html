@@ -724,6 +724,36 @@ a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.bot
 .bmx .medals{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;background:none;border:0}
 @media (max-width:760px){.bmd summary{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"when when when" "mapb score res" "blv num num";gap:.25rem .7rem}
   .bmd .blv{flex-direction:row;align-items:center;gap:.4rem}.bmd summary>.score{justify-content:flex-end}}
+/* Round por round (rounds/<id>.json) */
+.rdt{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:.35rem;margin-bottom:.8rem}
+.rdb{display:grid;gap:.1rem;justify-items:center;min-height:46px;padding:.35rem .2rem;border:1px solid var(--line);border-top:3px solid var(--line2);border-radius:6px;background:var(--card);font:700 .9rem var(--mono);color:var(--fg)}
+.rdb small{font:500 .64rem var(--mono);color:var(--muted)}
+.rdb.r{border-top-color:#ff6b5b}.rdb.b{border-top-color:var(--blue)}
+.rdb:hover{background:var(--card2);border-color:var(--line2)}.rdb.r:hover{border-top-color:#ff6b5b}.rdb.b:hover{border-top-color:var(--blue)}
+.rdb[aria-pressed=true]{background:var(--card2);box-shadow:0 0 0 2px var(--fg)}
+.rdp{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.rdh{display:flex;align-items:center;gap:.3rem 1rem;flex-wrap:wrap;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
+.rdh b{font:700 1rem var(--display);letter-spacing:.06em}.rdh b.r{color:#ff6b5b}.rdh b.b{color:var(--blue)}
+.rdh span{color:var(--muted);font-size:.82rem}
+.rdh .simb{min-width:0;padding:0 .9rem;font:700 .82rem var(--display)}
+.rdh div{margin-left:auto;display:flex;gap:.35rem}
+.rdh button{min-width:40px;min-height:36px;border:1px solid var(--line2);border-radius:6px;font:700 1rem var(--mono)}.rdh button:hover:not(:disabled){background:var(--card2)}.rdh button:disabled{opacity:.3;cursor:default}
+.rdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.95fr)}
+.rdg .sbt th:nth-child(1){width:46%}.rdg .sbt th:nth-child(2),.rdg .sbt th:nth-child(3){width:10%}.rdg .sbt th:nth-child(4),.rdg .sbt th:nth-child(5){width:17%}
+.rdg tr.fuera td{color:var(--dim)}
+.badge.vivo{background:rgba(74,222,107,.15);color:var(--win)}
+.rdk{padding:.7rem .9rem;border-left:1px solid var(--line);min-width:0}
+.rdk h3{font:700 .78rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 .4rem}
+.rdk ol{list-style:none;margin:0;padding:0;font-size:.82rem}
+.rdk li{display:grid;grid-template-columns:2.6rem minmax(0,1fr) 24px minmax(0,1fr);gap:.4rem;align-items:center;min-height:2rem;border-bottom:1px solid rgba(36,41,49,.6)}
+.rdk li:last-child{border-bottom:0}
+.rdk time{font:500 .72rem var(--mono);color:var(--muted)}
+.rdk li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rdk li span.r{color:#ff8a7d}.rdk li span.b{color:#7dbaff}.rdk li span:nth-child(2){text-align:right}
+.rdk li i{font:600 .6rem var(--mono);font-style:normal;color:var(--muted);text-align:center}.rdk li img{display:block;margin:auto}
+#rds:empty{display:none}
+.rdn{color:var(--muted);font-size:.76rem;margin:.6rem 0 0}
+@media (max-width:1240px){.rdg{grid-template-columns:1fr 1fr}.rdk{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:760px){.rdg{grid-template-columns:1fr}.rdg .sb+.sb{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <script src="ids.js?v=1"></script>
 </head>
@@ -1231,7 +1261,7 @@ function simPartida(m) {
   const real = m.scoreRed >= 0 && m.scoreBlue >= 0 && m.scoreRed !== m.scoreBlue;      // terminó: se recrea con sus datos; abandonada: solo se puede simular de nuevo
   const dis = !real && faltan.length > 0;
   return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="partida=${m.id}&amp;r=${r}&amp;b=${b}" data-simt="${real ? 'Partida real' : 'Simular partida'}"`}>▶ ${real ? 'Ver esta pelea animada' : 'Simular este match'}</button>
-    <small>${real ? 'Recreada con los datos reales de la partida. Después puedes simular la revancha.' : dis ? 'No se puede: falta ' + esc(faltan.map(j => j.name).join(', ')) + ' en las estadísticas.' : 'Los mismos jugadores, con sus estadísticas de hoy. ¿Se repetiría el resultado?'}</small></div>`;
+    <small>${real ? 'Si el servidor la grabó, se repite con los movimientos, disparos y daño reales. Después puedes simular la revancha.' : dis ? 'No se puede: falta ' + esc(faltan.map(j => j.name).join(', ')) + ' en las estadísticas.' : 'Los mismos jugadores, con sus estadísticas de hoy. ¿Se repetiría el resultado?'}</small></div>`;
 }
 function simReto(p) {
   if (isMe(p.name)) return '';
@@ -1261,9 +1291,54 @@ function abrirSim(q, titulo) {
   d.showModal();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) abrirSim(b.dataset.sim, b.dataset.simt); });
+// ===== Round por round: rounds/<id>.json (lo genera rounds_web.py desde las grabaciones del servidor; ver DATOS.md) =====
+const RDS = {}, RDSEL = {};      // RDS[id]: undefined = sin pedir, 'cargando', null = no hay · RDSEL[id] = round elegido (posición)
+const ARMA2 = {hmg:'HMG', gt:'Gauntlet', tf:'Telefrag', cg:'Chaingun', ng:'Nailgun', pl:'Mina', bfg:'BFG', gh:'Gancho', lava:'Lava', acido:'Ácido', vacio:'Caída', caida:'Caída', solo:'Se mató', otro:'Otra'};
+function loadRounds(m) {
+  if (RDS[m.id] !== undefined || m.mode !== 'ca') return;
+  RDS[m.id] = 'cargando';
+  fetch(`rounds/${m.id}.json?v=2`).then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+    RDS[m.id] = j?.date === m.date && j.rounds?.length ? j : null;
+    pintarRounds(m);
+  });
+}
+function pintarRounds(m) { const s = document.getElementById('rds'); if (s && +s.dataset.m === m.id) s.innerHTML = roundsHTML(m); }
+function roundsHTML(m) {
+  const R = RDS[m.id];
+  if (!R || R === 'cargando') return '';
+  const sel = Math.min(RDSEL[m.id] ?? 0, R.rounds.length - 1), r = R.rounds[sel], J = [...m.red, ...m.blue], nr = m.red.length;
+  const cual = R.p.map(sh => J.findIndex(j => j.sh === sh));            // posición en el archivo -> jugador de la partida
+  const eq = i => cual[i] < nr ? 'r' : 'b', nom = i => i < 0 || cual[i] < 0 ? '—' : J[cual[i]].name, EQ = {r:'rojo', b:'azul'};
+  let a = 0, z = 0;
+  const tira = R.rounds.map((x, i) => { if (x.w === 'r') a++; if (x.w === 'b') z++;
+    return `<button type="button" class="rdb ${x.w}" data-rd="${i}" aria-pressed="${i === sel}" aria-label="Round ${x.n}: ${EQ[x.w] ? 'ganó ' + EQ[x.w] : 'empate'}, ${a} a ${z}">${x.n}<small>${a}-${z}</small></button>`; }).join('');
+  const filas = R.p.map((_, i) => ({ i, j: J[cual[i]], k: r.k.filter(q => q[1] === i && !q[4]).length, d: r.k.filter(q => q[2] === i).length, x: r.d?.[i] }))
+    .filter(f => f.j).map(f => ({ ...f, jugo: !!(f.x || f.k || f.d) }));
+  const vivos = filas.filter(f => eq(f.i) === r.w && f.jugo && !f.d).length;
+  const lado = (c, nombre) => { const L = filas.filter(f => eq(f.i) === c).sort((p, q) => q.jugo - p.jugo || (q.x?.[0] || 0) - (p.x?.[0] || 0)), n = Math.max(nr, J.length - nr);
+    return `<div class="sb ${c === 'r' ? 'red' : 'blue'}"><div class="sbh"><span>${nombre}</span>${r.w === c ? '<em>GANÓ</em>' : ''}</div>
+      <table class="sbt"><thead><tr><th>Jugador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recib.</th></tr></thead><tbody>
+      ${L.map(f => `<tr class="${f.jugo ? '' : 'fuera'}"><td title="${esc(f.j.name)}">${psTag(f.j.name)}${esc(f.j.name)}${f.jugo && !f.d ? '<span class="badge vivo">vivo</span>' : ''}</td>${f.jugo
+        ? `<td class="n">${f.k}</td><td class="n">${f.d}</td><td class="n"><b>${f.x ? nf(f.x[0]) : '—'}</b></td><td class="n">${f.x ? nf(f.x[1]) : '—'}</td>` : '<td class="n" colspan="4">no jugó este round</td>'}</tr>`).join('')}${'<tr class="pad"><td>·</td><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0, n - L.length))}
+      </tbody></table></div>`; };
+  const bajas = r.k.map(([s, k, v, w, tk]) => { const arma = W()[w] || ARMA2[w] || w;
+    return `<li><time>${s == null ? '' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')}</time><span class="${k < 0 ? '' : eq(k)}" title="${esc(nom(k))}">${k < 0 ? '' : esc(nom(k))}</span>${wicon(w, 20) ? `<b title="${esc(arma)}">${wicon(w, 20)}</b>` : `<i title="${esc(arma)}">${esc(arma.slice(0, 4))}</i>`}<span class="${eq(v)}" title="${esc(nom(v))}">${esc(nom(v))}${tk ? ' (equipo)' : ''}</span></li>`; }).join('');
+  return `<h2>Round por round <small>${R.rounds.length} rounds · toca uno para ver el detalle</small></h2>
+    <div class="rdt">${tira}</div>
+    <div class="rdp"><div class="rdh"><b class="${r.w}">Round ${r.n}: ${EQ[r.w] ? 'ganó ' + EQ[r.w] : 'empate'}</b>
+        <span>${[r.s ? `${r.s} s de pelea` : '', vivos ? `${vivos === 1 ? 'quedó 1 vivo' : `quedaron ${vivos} vivos`}` : ''].filter(Boolean).join(' · ')}</span>
+        <div>${R.mov && m.scoreRed >= 0 && m.scoreBlue >= 0 && m.scoreRed !== m.scoreBlue ? `<button type="button" class="simb" data-sim="partida=${m.id}&amp;round=${sel}" data-simt="Round ${r.n}">▶ Ver este round</button>` : ''}<button type="button" data-rd="${sel - 1}" aria-label="Round anterior" ${sel ? '' : 'disabled'}>‹</button><button type="button" data-rd="${sel + 1}" aria-label="Round siguiente" ${sel < R.rounds.length - 1 ? '' : 'disabled'}>›</button></div></div>
+      <div class="rdg">${lado('r', 'Rojo')}${lado('b', 'Azul')}<div class="rdk"><h3>Kills en orden</h3><ol>${bajas}</ol></div></div></div>
+    <p class="rdn">Sale de la grabación del servidor. El tiempo corre desde el primer golpe del round. El daño es aproximado: la suma de los rounds puede variar un poco del total de la partida.</p>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-rd]'), s = b?.closest('#rds'); if (!s) return;
+  const id = +s.dataset.m, m = D.matches.find(x => x.id === id) || XM[id], flecha = !b.classList.contains('rdb') && b.getAttribute('aria-label');
+  RDSEL[id] = +b.dataset.rd; pintarRounds(m);
+  const n = flecha && s.querySelector(`[aria-label="${flecha}"]:not(:disabled)`) || s.querySelector(`.rdb[data-rd="${RDSEL[id]}"]`); n?.focus({preventScroll: true}); });
 function vMatch(id) {
   const m = D.matches.find(x => x.id === id) || XM[id];
   if (!m) return `<div class="empty">Esa partida ya no está en las últimas ${D.matches.length}.</div>`;
+  loadRounds(m);
   const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed;
   const all = [...m.red, ...m.blue];
   const ws = W(), wt = {};
@@ -1280,6 +1355,7 @@ function vMatch(id) {
     ${simPartida(m)}
     ${teamTable(m.red, m, m.mode==='ra3' ? 'Arena · el que gana la ronda se queda, el que pierde vuelve a la cola' : m.blue.length ? 'Equipo rojo' : 'Jugadores', m.mode==='ra3'?'ra3':'red', m.mode==='ra3'?false:rw)}
     ${m.blue.length ? teamTable(m.blue, m, 'Equipo azul', 'blue', bw) : ''}
+    <section class="sec" id="rds" data-m="${m.id}">${roundsHTML(m)}</section>
     <section class="sec"><h2>Mejor precisión por arma <small>en esta partida</small></h2>
       <div class="grid cards">${bestW.map(([k,b]) => `<div class="box stat"><small>${esc(ws[k]||k)}</small><strong>${pct(b.acc)}</strong><div class="muted" style="font-size:.8rem">${esc(b.name)}</div></div>`).join('')}</div></section>
   </section>`;
