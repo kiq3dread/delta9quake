@@ -276,7 +276,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .vel{display:flex;gap:.2rem}
 .vel button{padding:.35rem .55rem;border-radius:7px;border:1px solid var(--line2);font:700 .72rem var(--mono);color:var(--muted)}
 .vel button.on{color:var(--fg);border-color:var(--gold)}
-.son{display:flex;gap:.2rem;align-items:center}
+.son{display:flex;flex-wrap:wrap;gap:.2rem;align-items:center;min-width:0}
 .son button{padding:.35rem .55rem;border-radius:7px;border:1px solid var(--line2);font:600 .72rem var(--body);color:var(--muted);white-space:nowrap}
 .son button[aria-pressed=false]{opacity:.65;text-decoration:line-through}
 .son button[aria-pressed=true]{color:var(--fg);border-color:var(--gold)}
@@ -412,7 +412,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
         <button class="btn" id="saltar" disabled>⏭ Saltar round</button>
         <button class="btn" id="final" disabled>⏩ Ver resultado</button>
         <div class="vel" id="vel" aria-label="Velocidad"><button data-v="1">x1</button><button data-v="2" class="on">x2</button><button data-v="4">x4</button><button data-v="8">x8</button></div>
-        <div class="son" id="son" role="group" aria-label="Sonido"><button type="button" data-s="musica">♪ Música</button><button type="button" data-s="efectos">🔊 Efectos</button><button type="button" data-s="voces">🗣 Voces</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Volumen" title="Volumen"></div>
+        <div class="son" id="son" role="group" aria-label="Sonido"><button type="button" data-s="musica">♪ Música</button><button type="button" data-s="efectos">🔊 Efectos</button><button type="button" data-s="voces" title="Lo que dicen los personajes">🗣 Voces</button><button type="button" data-s="anunciador" title="Cuenta regresiva, medallas y quién gana">📣 Anunciador</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Volumen" title="Volumen"></div>
       </div>
     </div>
     <div class="mapas" id="mapas"><span>Mapa</span><button type="button" id="mapa" class="mapa-b" aria-haspopup="dialog"><img id="mapa-i" width="72" height="46" alt=""><span><b id="mapa-t"></b><small>Cambiar mapa ▾</small></span></button><small id="mapa-n"></small></div>
@@ -457,7 +457,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 <script src="pisos.js?v=2"></script>
 <script src="fps.js?v=1"></script>
 <script src="jugadas.js?v=1"></script>
-<script src="sonido.js?v=5"></script>
+<script src="sonido.js?v=6"></script>
 <script src="menu.js"></script>
 <script src="sesion.js?v=1"></script>
 <script>if (!document.body.classList.contains('mini')) document.body.append(Object.assign(document.createElement('script'), {src: 'livebar.js?v=2'}));      // barra de servidores; en la ventana pequeña no</script>
@@ -1027,7 +1027,7 @@ function empezar(solo) {
   cancelAnimationFrame(rafId); rafId = requestAnimationFrame(bucle);
 }
 function nuevaRondaVisual() {
-  if (A.mov) { rondaMov(); A.msg = {t: 1.2, txt: REAL.jug ? 'MEJOR JUGADA' : `ROUND ${A.mov.r[A.n].n}`, col: '#ffb020'}; A.n++; pintarRounds(); son('round'); return; }
+  if (A.mov) { rondaMov(); A.msg = {t: 1.2, txt: REAL.jug ? 'MEJOR JUGADA' : `ROUND ${A.mov.r[A.n].n}`, col: '#ffb020'}; A.n++; pintarRounds(); if (REAL.jug) son('round'); else contar(); return; }
   if (A.guion) rondaReal(); else A.ronda = nuevaRonda(A.E, A.R);
   A.n++;
   const pone = (lista, izq) => lista.forEach((f, i) => {
@@ -1037,7 +1037,16 @@ function nuevaRondaVisual() {
   pone(A.E.r, true); pone(A.E.b, false);
   if (A.vista) partirPiso();
   A.efectos = []; A.textos = [];
-  A.msg = {t: 1.4, txt: `ROUND ${A.n}`, col: '#ffb020'}; son('round');
+  A.msg = {t: 1.4, txt: `ROUND ${A.n}`, col: '#ffb020'}; contar();
+}
+// cuenta regresiva de cada round: 3, 2, 1, FIGHT! con todos quietos en su lugar. A x4 o más va directo al FIGHT!
+const CUENTA = ['', 'ONE', 'TWO', 'THREE'];
+function contar() { A.cuenta = {rot: A.msg.txt, q: vel >= 4 ? 0 : 3, t: A.n > 1 ? .25 : .7, espera: 0}; }
+function pasoCuenta(dt) {
+  const c = A.cuenta; if (!c.lista && !D9S.listo() && (c.espera += dt) < 1.8) { A.msg.t = 1; return; }      // la primera vez espera a que cargue la voz
+  c.lista = true; c.t -= dt; if (c.t > 0) { A.msg.t = 1; return; }
+  if (c.q) { A.msg = {t: 1, txt: String(c.q), col: '#ffb020', sub: c.rot, tam: 72}; D9S.locutor(CUENTA[c.q], true); c.q--; c.t = .75; return; }
+  A.cuenta = null; A.msg = {t: .8, txt: 'FIGHT!', col: '#ff5a4a', tam: 60}; D9S.locutor('FIGHT', true); son('round');
 }
 const TXT_HAB = {cabeza: ['¡A LA CABEZA!', '#5ef08a'], impressive: ['IMPRESSIVE', '#ffd23f'], remate: ['REMATE', '#ff4b3e'], esquiva: ['ESQUIVA', '#fff1b8'],
                  falla: ['FALLA', '#8e949d'], splash: ['SPLASH', '#ff7a4d'], retira: ['SE ESCONDE', '#ff4b3e']};
@@ -1073,6 +1082,7 @@ function ev(tipo, de, a, arma, d) {
   else if (tipo === 'golpe') { if (a.hp > 0 && !(d >= 25 && decir(a, 'dolor', {corto: d < 75 || Math.random() < .4}))) son('dolor', T, {rate: tono(a), vol: d >= 60 ? 1 : .6}); }
   else if (tipo === 'impacto') { if (arma === 'rl' || arma === 'gl') son('boom', T); }
   else if (tipo === 'muerte') {
+    if (de !== a) son('frag', T);                          // palitroque en cada frag
     const dura = decir(a, 'muerte');
     if (!dura) son('muerte', T, {rate: tono(a)});
     A.vozFin = performance.now() / 1000 + dura;
@@ -1183,15 +1193,18 @@ function moverCuerpos(dt) {
     b.disp = Math.max(0, b.disp - dt); b.golpe = Math.max(0, b.golpe - dt);
   }
 }
+const GANADOR = {r: 'RED', b: 'BLUE', e: 'DRAW'};       // lo que dice el anunciador al terminar el round
 function celebrarFinal() {                               // habla el que más daño hizo del equipo ganador
   const g = A.sc.r > A.sc.b ? 'r' : 'b', f = A.E[g].slice().sort((x, y) => y.m.dmg - x.m.dmg)[0];
-  D9S.olvidar(); decir(f, 'gana', {espera: Math.max(.8, (A.vozFin || 0) - performance.now() / 1000)});
+  const dice = D9S.locutor(g === 'r' ? 'REDMATCH' : 'BLUEMATCH');
+  D9S.olvidar(); decir(f, 'gana', {espera: Math.max(.8, dice, (A.vozFin || 0) - performance.now() / 1000)});
 }
 function bucle(ahora) {
   const dtR = PAUSA ? 0 : Math.min(.05, (ahora - ultimo) / 1000); ultimo = ahora;
   if (!A) return;
   const dt = dtR * vel, dtV = dtR * Math.min(vel, 1.5);    // dtV: textos y pausas a ritmo de lectura
-  if (A.pausa > 0) {
+  if (A.cuenta) pasoCuenta(dtR);
+  else if (A.pausa > 0) {
     A.pausa -= dtV;
     if (A.pausa <= 0) {
       if (A.fin) A.pausa = 0;
@@ -1208,6 +1221,7 @@ function bucle(ahora) {
       if (A.solo != null) {
         A.fin = true; A.pausa = 0; A.tFin = -1; A.rayos = [];
         A.msg = {t: 3, txt: g === 'e' ? 'EMPATE' : `ROUND PARA ${g === 'r' ? 'ROJO' : 'AZUL'}`, sub: 'Elige otro round o mira la partida completa', col: g === 'r' ? '#ff5a4a' : g === 'b' ? '#4ea1ff' : '#ecebe7'};
+        if (!J) D9S.locutor(GANADOR[g]);
         if (J) A.msg = {t: 4, txt: D9J.titulo(J.j).toUpperCase(), sub: D9J.detalle(J.j), col: '#ffb020'};
         $('#saltar').disabled = $('#final').disabled = $('#pausa').disabled = true;
       } else if (A.guion ? A.n >= A.guion.length : A.sc[g] >= ROUNDS) {
@@ -1216,7 +1230,7 @@ function bucle(ahora) {
         A.msg = {t: 1e9, txt: `¡GANA ${g === 'r' ? 'ROJO' : 'AZUL'} ${A.sc.r}–${A.sc.b}!`, sub: `Más daño: ${mvp.p.nombre} (${Math.round(mvp.m.dmg / Math.max(1, A.n))} por round)`, col: g === 'r' ? '#ff5a4a' : '#4ea1ff'};
         $('#saltar').disabled = $('#final').disabled = $('#pausa').disabled = true;
       } else {
-        A.pausa = 1.6;
+        A.pausa = 1.6; D9S.locutor(GANADOR[g]);
         A.rayos = []; A.msg = {t: 1.6, txt: g === 'e' ? 'EMPATE' : `ROUND PARA ${g === 'r' ? 'ROJO' : 'AZUL'}`, col: g === 'r' ? '#ff5a4a' : '#4ea1ff'};
       }
     }
@@ -1284,6 +1298,7 @@ function detalle(i) {            // armas y medallas del jugador elegido
 }
 function saltarRonda() {
   if (!A || A.fin) return;
+  A.cuenta = null;
   if (A.pausa > 0) { D9S.callar(); A.pausa = .01; return; }
   if (A.mov) A.ronda.q = A.ronda.d.t, A.ronda.i = A.ronda.d.e.length, A.ronda.pend = [];
   else while (!A.ronda.fin) paso(A.ronda, A.R, null);
@@ -1291,6 +1306,7 @@ function saltarRonda() {
 }
 function verFinal() {
   if (!A || A.fin) return;
+  A.cuenta = null;
   if (A.guion) { const m = REAL.m; A.sc = {r: m.scoreRed, b: m.scoreBlue}; A.n = A.guion.length; datosReales(); }
   else if (A.ronda.fin && A.pausa > 0) { A.ronda = nuevaRonda(A.E, A.R); A.n++; }   // ese round ya se contó
   while (!A.guion) {
@@ -1534,7 +1550,7 @@ function pintarTablero() {
     ctx.fillStyle = k.lr === 'r' ? '#ffb3aa' : '#b8d8ff'; ctx.fillText(txt, AW - 20, y);
   });
   ctx.globalAlpha = 1;
-  if (A.msg) textoCentro(A.msg.txt, A.msg.col, A.fin ? 44 : 34, A.msg.sub);
+  if (A.msg) textoCentro(A.msg.txt, A.msg.col, A.msg.tam || (A.fin ? 44 : 34), A.msg.sub);
 }
 
 // ===================== primera persona =====================
@@ -2452,7 +2468,7 @@ function arrancar() {
   $('#final').onclick = verFinal;
   const pintarSon = () => { document.querySelectorAll('#son button').forEach(b => b.setAttribute('aria-pressed', D9S.ajustes[b.dataset.s])); $('#vol').value = Math.round(D9S.ajustes.vol * 100); };
   $('#son').hidden = !D9S.hay; pintarSon();
-  $('#son').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { D9S.ajustar({[b.dataset.s]: !D9S.ajustes[b.dataset.s]}); pintarSon(); if (b.dataset.s === 'voces') cargarVoces(); } });
+  $('#son').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { D9S.ajustar({[b.dataset.s]: !D9S.ajustes[b.dataset.s]}); pintarSon(); if (b.dataset.s === 'voces' || b.dataset.s === 'anunciador') cargarVoces(); } });
   $('#vol').addEventListener('input', e => D9S.ajustar({vol: e.target.value / 100}));
   $('#vel').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;

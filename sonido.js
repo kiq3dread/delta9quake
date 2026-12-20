@@ -3,7 +3,7 @@
      por segundo). Las melodías están más abajo, en CANCIONES.
    - Efectos: armas, quejidos, saltos y explosiones hechos con osciladores y ruido. No son grabaciones de ningún juego.
    El mismo archivo corre en un Worker para calcular sin trabar la página.
-   Uso: D9S.medalla('IMPRESSIVE') · D9S.empezar('bastion') · D9S.parar() · D9S.ganar() · D9S.fx('rg', {x: 0..1, rate}) · D9S.ajustar({musica, efectos, vol}) */
+   Uso: D9S.medalla('IMPRESSIVE') · D9S.locutor('FIGHT') · D9S.empezar('bastion') · D9S.parar() · D9S.ganar() · D9S.fx('rg', {x: 0..1, rate}) · D9S.ajustar({musica, efectos, vol}) */
 (function () {
   const SR = 32000, CUADRO = Math.round(SR / 60), TAU = Math.PI * 2;
 
@@ -210,6 +210,15 @@
     escudo: () => hacer(.35, t => [523, 1237, 1846, 2711].reduce((s, f, i) => s + Math.sin(TAU * f * t) * Math.exp(-t * (9 + i * 5)) / (i + 1), 0), 2, 50),
     hab() { let p = 0; return hacer(.24, t => { p += hz([76, 81, 88][Math.min(2, Math.floor(t * 18))]) / SR; return (p % 1 < .25 ? 1 : -1) * Math.exp(-t * 6); }, 2, 15); },
     medalla() { let p = 0, q = 0; return hacer(.5, t => { const n = hz([72, 79, 84, 91][Math.min(3, Math.floor(t * 22))]); p += n / SR; q += n * 1.5 / SR; return ((p % 1 < .25 ? 1 : -1) * .7 + Math.sin(q * TAU) * .5) * Math.exp(-t * 6); }, 2, 30); },
+    frag() {                                              // palitroque: la bola pega y los pinos de madera se desparraman
+      const r = azar(21), N = 17, pinos = Array.from({length: N}, (_, i) => { const u = i / N, t0 = i < 5 ? .012 + i * .011 : .06 + .62 * Math.pow(u, 1.5) + r() * .025, f = 760 + (r() * .5 + .5) * 900;
+        return {t0, f, v: (i < 5 ? 1 : .85 * (1 - u * .72)) * (.8 + r() * .2), c: 34 + (r() * .5 + .5) * 26, fase: r() * 3}; });
+      const lp = bajo(), l2 = bajo(); let p = 0;
+      return hacer(1.15, t => { p += rampa(t, 150, 52, 18) / SR; const x = r();
+        let s = Math.sin(p * TAU) * 1.5 * Math.exp(-t * 15) + lp(x, rampa(t, 5200, 500, 16)) * 1.3 * Math.exp(-t * 20) + l2(x, 170) * .9 * Math.exp(-t * 4);      // golpe de la bola y la pista que retumba
+        for (const k of pinos) { const u = t - k.t0; if (u < 0 || u > .22) continue; const e = Math.exp(-u * k.c) * k.v;
+          s += e * (Math.sin(TAU * k.f * u + k.fase) + .6 * Math.sin(TAU * k.f * 2.57 * u) * Math.exp(-u * 30) + .3 * Math.sin(TAU * k.f * 4.1 * u) * Math.exp(-u * 70)) + x * .8 * k.v * Math.exp(-u * 420); }
+        return Math.tanh(s * 1.25); }, 1, 500); },
     round() { const r = azar(13), lp = bajo(); let p = 0, q = 0; return hacer(.6, t => { p += 110 / SR; q += 164.8 / SR; return lp(diente(p) + diente(q) + diente(p * 2.005) * .5, rampa(t, 3800, 500, 4)) * Math.exp(-t * 4.5) + r() * .5 * Math.exp(-t * 40); }); },
   };
   const calcular = que => que === 'efectos' ? Object.fromEntries(Object.entries(EFECTOS).map(([k, f]) => [k, [f()]])) : {musica: que === 'triunfo' ? triunfo() : cancion(que)};
@@ -222,20 +231,23 @@
   // ===================== reproducción =====================
   const FUENTE = document.currentScript && document.currentScript.src, CLAVE = 'd9-sonido', AC = window.AudioContext || window.webkitAudioContext;
   // volumen de cada efecto y segundos mínimos entre dos iguales (a x8 se juntarían demasiados)
-  const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .5, muerte: .75, salto: .22, pad: .3, escudo: .25, hab: .28, round: .5, medalla: .3};
+  const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .36, muerte: .5, salto: .18, pad: .3, escudo: .25, hab: .28, round: .55, medalla: .5, frag: 1.05};
+  // volumen de cada grupo: mandan los efectos y el anunciador; la música y las voces de los personajes van atrás
+  const GRUPO = {musica: .62, efectos: .95, voces: .5, anunciador: 1.5}, AGACHA = .3;
   // voces de los personajes (voces/*.d9v): 2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar
   const VOCES = {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6], muerte: [7, 8], gana: [9, 10]}, RANGO = {dolor: 1, poder: 2, celebra: 3, muerte: 4, gana: 5}, V_SR = 16000;
   const habla = new Map(), turno = {}, hablando = new Map();
   const citas = new Set();
-  // anunciador de medallas (voces/locutor.d9v): voz de sintetizador hecha para el sitio, no son los audios del juego
-  const LOCUTOR = ['IMPRESSIVE', 'EXCELLENT', 'HEADSHOT', 'MIDAIR', 'COMBOKILL', 'REVENGE', 'FIRSTFRAG', 'PERFECT', 'PERFORATED', 'HUMILIATION', 'RAMPAGE', 'HOLYSHIT'];
+  // anunciador de medallas, cuenta regresiva y ganador (voces/locutor.d9v): voz de sintetizador hecha para el sitio, no son los audios del juego
+  const LOCUTOR = ['IMPRESSIVE', 'EXCELLENT', 'HEADSHOT', 'MIDAIR', 'COMBOKILL', 'REVENGE', 'FIRSTFRAG', 'PERFECT', 'PERFORATED', 'HUMILIATION', 'RAMPAGE', 'HOLYSHIT',
+    'THREE', 'TWO', 'ONE', 'FIGHT', 'RED', 'BLUE', 'REDMATCH', 'BLUEMATCH', 'DRAW'];
   let anuncia = null, cola = [];
   const EXTRA = {jesus: {dolor: [11, 12], celebra: [13, 14, 15, 16, 17], poder: [18, 19], muerte: [20, 21], gana: [22]}};      // frases de más, al final de su archivo
   const frasesDe = (pj, que) => VOCES[que].concat(EXTRA[pj] ? EXTRA[pj][que] : []);
   const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15}, MAX_VOCES = 18;
-  const aj = {musica: true, efectos: true, voces: true, vol: .6};
+  const aj = {musica: true, efectos: true, voces: true, anunciador: true, vol: .6};
   try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) for (const k in aj) if (typeof g[k] === typeof aj[k]) aj[k] = g[k]; } catch { /* ajustes de fábrica */ }
-  let cx = null, gMaster, gMus, gFx, gVoz, obrero, voces = 0, sonando = null, pedida = null, buf = {};
+  let cx = null, gMaster, gMus, gFx, gVoz, gAnu, obrero, voces = 0, sonando = null, pedida = null, buf = {};
   const hechos = new Map(), ultimo = {};
 
   function pedir(que) {                                   // calcula una sola vez; en el Worker si se puede
@@ -252,14 +264,14 @@
   function aBuffer(canales) { const b = cx.createBuffer(canales.length, canales[0].length, SR); canales.forEach((c, i) => b.copyToChannel(c, i)); return b; }
   function volumenes() {
     if (!cx) return; const t = cx.currentTime;
-    gMaster.gain.setTargetAtTime(aj.vol * aj.vol * 1.6, t, .03); gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(aj.musica ? .8 : 0, t, .05); gFx.gain.setTargetAtTime(aj.efectos ? .62 : 0, t, .02); gVoz.gain.setTargetAtTime(aj.voces ? 1.1 : 0, t, .02);
+    gMaster.gain.setTargetAtTime(aj.vol * aj.vol * 1.6, t, .03); gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(aj.musica ? GRUPO.musica : 0, t, .05); gFx.gain.setTargetAtTime(aj.efectos ? GRUPO.efectos : 0, t, .02); gVoz.gain.setTargetAtTime(aj.voces ? GRUPO.voces : 0, t, .02); gAnu.gain.setTargetAtTime(aj.anunciador ? GRUPO.anunciador : 0, t, .02);
   }
   function abrir() {                                      // los navegadores solo dejan sonar después de un clic
     if (!AC) return false;
     if (!cx) {
-      cx = new AC(); gMaster = cx.createGain(); gMus = cx.createGain(); gFx = cx.createGain(); gVoz = cx.createGain();
+      cx = new AC(); gMaster = cx.createGain(); gMus = cx.createGain(); gFx = cx.createGain(); gVoz = cx.createGain(); gAnu = cx.createGain();
       const c = cx.createDynamicsCompressor(); c.threshold.value = -14; c.ratio.value = 5; c.attack.value = .004; c.release.value = .16;
-      gMaster.gain.value = 0; gMus.connect(gMaster); gFx.connect(gMaster); gVoz.connect(gMaster); gMaster.connect(c); c.connect(cx.destination); volumenes();
+      gMaster.gain.value = 0; gMus.connect(gMaster); gFx.connect(gMaster); gVoz.connect(gMaster); gAnu.connect(gMaster); gMaster.connect(c); c.connect(cx.destination); volumenes();
       pedir('efectos').then(r => { for (const k in r) buf[k] = aBuffer(r[k]); });
       const despertar = () => { if (cx.state !== 'running' && !document.hidden) cx.resume().catch(() => {}); };
       document.addEventListener('pointerdown', despertar); document.addEventListener('keydown', despertar);
@@ -299,19 +311,24 @@
     return {frases, corte: [...corte].map(x => x / V_SR)};
   }
   function cargarVoz(pj) {                                // una sola vez por personaje, y solo los que pelean
-    if (!cx || !aj.voces || habla.has(pj)) return;
+    if (!cx || !(pj === 'locutor' ? aj.anunciador : aj.voces) || habla.has(pj)) return;
     habla.set(pj, null);
-    fetch(new URL('voces/' + pj + '.d9v?v=2', FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
+    fetch(new URL('voces/' + pj + '.d9v?v=' + (pj === 'locutor' ? 3 : 2), FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
   }
-  function anunciar() {
+  function anunciar(en = 0) {                             // en: segundos que espera antes de hablar
     const V = habla.get('locutor'); if (anuncia || !cola.length || !V) return;
-    const k = cola.shift(), s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime; g.gain.value = .85; s.buffer = V.frases[LOCUTOR.indexOf(k)]; s.connect(g); g.connect(gVoz); anuncia = {s, g};
-    s.onended = () => { if (anuncia && anuncia.s === s) { anuncia = null; anunciar(); } }; s.start();
-    if (aj.musica) { gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(.42, t, .05); gMus.gain.setTargetAtTime(.8, t + s.buffer.duration, .25); }
+    const k = cola.shift(), s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime + en; g.gain.value = .85; s.buffer = V.frases[LOCUTOR.indexOf(k)]; s.connect(g); g.connect(gAnu); anuncia = {s, g};
+    s.onended = () => { if (anuncia && anuncia.s === s) { anuncia = null; anunciar(); } }; s.start(t);
+    agachar(t, s.buffer.duration);
   }
-  function callar(seg = .05) {
+  function agachar(t, dura) { if (aj.musica) { gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(AGACHA, t, .05); gMus.gain.setTargetAtTime(GRUPO.musica, t + dura, .25); } }      // la música baja mientras hablan
+  function callarLocutor(seg = .05) {
     cola = []; if (anuncia) { const {s, g} = anuncia; anuncia = null; g.gain.setTargetAtTime(0, cx.currentTime, seg / 3); try { s.stop(cx.currentTime + seg * 1.5); } catch { /* ya terminó */ } }
+  }
+  function callarPersonajes(seg = .05) {
     citas.forEach(clearTimeout); citas.clear(); for (const v of hablando.values()) v.cortar(seg); hablando.clear(); }
+  const callar = seg => { callarLocutor(seg); callarPersonajes(seg); };
+  const puedeLocutor = () => !!cx && aj.anunciador && cx.state === 'running' && !!habla.get('locutor');
 
   window.D9S = {
     hay: !!AC, CANCIONES, ajustes: aj, calcular,
@@ -321,8 +338,15 @@
     parar() { if (cx) { parar(); callar(); } },
     voces(lista) { [...new Set(lista)].forEach(cargarVoz); cargarVoz('locutor'); },
     // medalla: de a una; si se juntan muchas, quedan las 2 más nuevas
-    medalla(k) { if (!cx || !aj.voces || cx.state !== 'running' || !LOCUTOR.includes(k) || cola.includes(k)) return; cola.push(k); if (k === 'HOLYSHIT') cola = [k]; cola = cola.slice(-2); anunciar(); },
-    hablan: () => !!cx && cx.state === 'running' && (hablando.size > 0 || citas.size > 0),      // alguien habla o está por hablar
+    medalla(k) { if (!puedeLocutor() || !LOCUTOR.includes(k) || cola.includes(k)) return; cola.push(k); if (k === 'HOLYSHIT') cola = [k]; cola = cola.slice(-2); anunciar(); },
+    // cuenta regresiva y ganador. ya: corta lo que esté diciendo; si no, espera a que termine la medalla. Devuelve cuánto falta para que termine de decirlo
+    locutor(k, ya) {
+      if (!puedeLocutor()) return 0;
+      if (ya) callarLocutor(.04); const falta = anuncia ? 1 : ya ? 0 : .65; cola = [k]; anunciar(ya ? 0 : .65);      // el ganador deja sonar antes el palitroque de la última kill
+      return falta + habla.get('locutor').frases[LOCUTOR.indexOf(k)].duration;
+    },
+    listo: () => !cx || !aj.anunciador || puedeLocutor(),      // para que la primera cuenta no parta sin voz
+    hablan: () => !!cx && cx.state === 'running' && (hablando.size > 0 || citas.size > 0 || !!anuncia),      // alguien habla o está por hablar
     callar() { if (cx) callar(.15); },
     olvidar() { citas.forEach(clearTimeout); citas.clear(); },      // las frases que quedaron para después
     // quien: cada peleador habla de a una frase; algo más importante corta lo que venía diciendo.
@@ -343,17 +367,17 @@
       if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-.6, Math.min(.6, ((o.x ?? .5) - .5) * 1.1)); g.connect(p); p.connect(gVoz); } else g.connect(gVoz);
       const dura = o.corto ? V.corte[o.i ?? i] || s.buffer.duration : s.buffer.duration, v = {r, cortar(seg) { g.gain.setTargetAtTime(0, cx.currentTime, seg / 3); try { s.stop(cx.currentTime + seg * 1.5); } catch { /* ya terminó */ } }};
       hablando.set(quien, v); s.onended = () => { if (hablando.get(quien) === v) hablando.delete(quien); }; s.start(t, 0, dura);
-      if (r >= 2 && aj.musica) { gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(.42, t, .05); gMus.gain.setTargetAtTime(.8, t + dura, .25); }      // la música baja mientras habla
+      if (r >= 2) agachar(t, dura);
       return dura;
     },
     fx(k, o = {}) {                                       // x: 0 izquierda, 1 derecha · rate: más agudo o más grave · vol
-      if (!cx || !buf[k] || !aj.efectos || cx.state !== 'running' || voces >= MAX_VOCES) return;
+      if (!cx || !buf[k] || !aj.efectos || cx.state !== 'running' || voces >= MAX_VOCES && k !== 'frag') return;
       const t = cx.currentTime; if (t - (ultimo[k] || -9) < (CADA[k] || .04)) return; ultimo[k] = t;
       const s = cx.createBufferSource(), g = cx.createGain(); s.buffer = buf[k]; s.playbackRate.value = (o.rate || 1) * (.97 + Math.random() * .06); g.gain.value = VOL[k] * (o.vol || 1);
       if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, ((o.x ?? .5) - .5) * 1.3)); s.connect(g); g.connect(p); p.connect(gFx); } else { s.connect(g); g.connect(gFx); }
       voces++; s.onended = () => voces--; s.start();
     },
-    ajustar(x) { Object.assign(aj, x); if (cx && !aj.voces) callar(); volumenes(); try { localStorage.setItem(CLAVE, JSON.stringify(aj)); } catch { /* sin guardar */ } },
-    estado: () => ({ctx: cx && cx.state, sonando: sonando && sonando.que, pedida, voces, hablando: [...hablando.keys()], personajes: [...habla].filter(x => x[1]).map(x => x[0]), efectos: Object.keys(buf), salida: cx && {cx, gMaster, gVoz}}),
+    ajustar(x) { Object.assign(aj, x); if (cx && !aj.voces) callarPersonajes(); if (cx && !aj.anunciador) callarLocutor(); volumenes(); try { localStorage.setItem(CLAVE, JSON.stringify(aj)); } catch { /* sin guardar */ } },
+    estado: () => ({ctx: cx && cx.state, sonando: sonando && sonando.que, pedida, voces, hablando: [...hablando.keys()], personajes: [...habla].filter(x => x[1]).map(x => x[0]), efectos: Object.keys(buf), anuncia: !!anuncia, salida: cx && {cx, gMaster, gVoz, gAnu}}),
   };
 })();

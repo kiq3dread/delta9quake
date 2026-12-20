@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: anunciador con cuenta regresiva y ganador, y palitroque en cada frag (`simulador.html`, `sonido.js`, `voces/locutor.d9v`)**
+- Cada round parte con "3, 2, 1, Fight!", con los jugadores quietos en su lugar. A x4 y x8 va directo al "Fight!".
+- Al terminar el round el anunciador dice "Red wins", "Blue wins" o "Round draw", y al final quién ganó la partida.
+- Cada frag suena a palitroque (bola y pinos), hecho por código como los demás efectos.
+- Las voces de los personajes y la música bajan; los efectos y el anunciador suben. Los volúmenes por grupo están en `GRUPO` (`sonido.js`).
+- Botón "Anunciador" aparte del de "Voces": se puede silenciar uno y dejar el otro.
+
 **Historial por jugador, semana completa y mapas automáticos (`armar_web.py`, `publicar_web.py` y `mapas_auto.py`, en el PC del clan)**
 - `armar_web.py` genera `jugadores/<id>.json` con las últimas 52 partidas de cada cuenta por modo, y el perfil ya no muestra solo las que caían entre las últimas 60 del sitio.
 - `stats.json` trae todas las partidas de los últimos 8 días aunque sean más de 60.
