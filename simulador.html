@@ -446,7 +446,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
       <li><b>Cuánto aguanta:</b> sus muertes por round. Quien muere menos, recibe menos daño.</li>
       <li>Con pocas partidas, sus números se acercan al promedio del servidor (para que una buena noche no lo haga invencible).</li>
       <li><b>Arquetipo:</b> su tipo de jugador le da una habilidad de ataque y una de defensa (ver arriba). Cambian <b>cómo</b> pelea, no cuánto vale: lo que dan por un lado se descuenta de su daño, así que con las mismas estadísticas ningún tipo le gana a otro. Quien no tiene tipo todavía se mueve según su arma principal, sin habilidad. Apaga <b>✨ Habilidades</b> para que pelee solo con sus números.</li>
-      <li><b>Partidas reales:</b> el marcador, los kills, el daño, la precisión y las medallas del final son los de esa partida. Si el servidor la grabó, se repite tal cual pasó: los movimientos, las armas, cada disparo, el daño, las muertes y los tiempos son los reales, y puedes ver cada round por separado. Los mapas son los del juego vistos en 3/4, con sus jump pads (verde) y portales (morado); se recortan las paredes que tapan el piso. Si no hay grabación, los movimientos y el orden de los rounds son una recreación.</li>
+      <li><b>Partidas reales:</b> el marcador, los kills, el daño, la precisión y las medallas del final son los de esa partida. Si el servidor la grabó, se repite tal cual pasó: los movimientos, las armas, cada disparo, el daño, las muertes y los tiempos son los reales, y puedes ver cada round por separado. Los mapas son los del juego vistos en 3/4, con sus jump pads (verde) y portales (morado); se abre lo que tapa a un jugador. Si no hay grabación, los movimientos y el orden de los rounds son una recreación.</li>
       <li>Todos parten cada round con la misma vida, como en CA. Gana el primero en llegar a <b>10 rounds</b>. El pronóstico juega <b id="nsim">500</b> partidas completas.</li>
     </ul>
   </section>
@@ -455,7 +455,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 <script src="personajes.js?v=4"></script>
 <script src="mapas.js?v=1"></script>
 <script src="pisos.js?v=2"></script>
-<script src="fps.js?v=1"></script>
+<script src="fps.js?v=2"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=6"></script>
 <script src="menu.js"></script>
@@ -972,9 +972,10 @@ const ESCENARIO = 'fundicion';
 // el dibujo se calcula en AW x AH; con RES 2 tiene el doble de puntos (primera persona y pantalla completa)
 let RES = 1;
 function nitidez(si) {
-  const r = FP.on || FP.llena ? clamp(Math.ceil(cv.clientWidth * (window.devicePixelRatio || 1) / AW - .1), 1, 2) : 1;
+  const r = FP.on || FP.llena || aerea3d() ? clamp(Math.ceil(cv.clientWidth * (window.devicePixelRatio || 1) / AW - .1), 1, 2) : 1;
   if (r === RES && !si) return; RES = r; cv.width = AW * r; cv.height = AH * r; ctx.setTransform(r, 0, 0, r, 0, 0); $('#arena').style.setProperty('--ar', AW / AH);
 }
+const aerea3d = () => { if (!FP.hay) return false; const e = FP.d3[mapaAhora()]; return !!(e && e.seVe && vista() && D9F.sirve()); };      // la cámara aérea con el mapa en 3D; sin él queda el dibujo plano
 const FP = {on: false, llena: false, id: null, f: null, p3: [], n: -1, d3: {}};      // primera persona y pantalla completa
 let PAUSA = false;
 let MAPA = MAPA_INICIAL, M, AW, AH, SUELO, U, PLAT, PADS;
@@ -1560,7 +1561,11 @@ const fpSirve = () => !!vista() && FP.d3[mapaAhora()] !== null;
 const fpActiva = () => !!(FP.on && A && A.vista && FP.d3[mapaAhora()] && FP.d3[mapaAhora()].seVe && A.E.todos.some(f => f.w) && D9F.sirve());
 function fpCargar() {                                      // pide el mapa en 3D la primera vez que hace falta
   const id = mapaAhora(); if (!FP.on || !vista() || FP.d3[id] !== undefined) return;
-  FP.d3[id] = {}; D9F.cargar(id).then(e => { FP.d3[id] = e; }, () => { delete FP.d3[id]; FP.on = false; FP.falla = true; }).then(() => { if (id === mapaAhora()) { pintarVista(); if (A && (A.fin || PAUSA)) dibujar(performance.now() / 1000); } });
+  FP.d3[id] = {}; D9F.cargar(id).then(e => { FP.d3[id] = e; FP.hay = true; }, () => { delete FP.d3[id]; FP.on = false; FP.falla = true; }).then(() => { if (id === mapaAhora()) { pintarVista(); if (A && (A.fin || PAUSA)) dibujar(performance.now() / 1000); } });
+}
+function aereaCargar() {                                   // lo mismo para la cámara aérea: mientras llega se ve el dibujo plano
+  const id = mapaAhora(); if (FP.on || !vista() || FP.d3[id] !== undefined || FP.no3 === id || !D9F.sirve()) return;
+  FP.d3[id] = {}; D9F.cargar(id).then(e => { FP.d3[id] = e; FP.hay = true; }, () => { delete FP.d3[id]; FP.no3 = id; if (FP.on) { FP.on = false; FP.falla = true; } }).then(() => { if (id !== mapaAhora()) return; pintarVista(); const r = RES; nitidez(); if (FP.on) return; if (!A) reiniciarArena(); else if (A.fin || PAUSA || r !== RES) dibujar(performance.now() / 1000); });
 }
 const fpEscena = () => FP.d3[mapaAhora()];
 const ojos = f => [f.w[0], f.w[1], f.w[2] + D9F.OJOS], cuerpoDe = f => [f.w[0], f.w[1], f.w[2] + D9F.CUERPO];
@@ -1919,7 +1924,17 @@ function posiciones(s) {                                   // texto -> [[x, y, z
 }
 let GIRO = false, CAM = null;                              // GIRO: el mapa es más largo de sur a norte y se mira de costado
 const plana = (x, y, z) => GIRO ? [y, x * .55 - z * .8] : [x, -y * .55 - z * .8];      // vista en 3/4, en unidades del juego
-const enPantalla = (x, y, z) => { const [u, v] = plana(x, y, z); return [(u - CAM.x) * CAM.k + AW / 2, (v - CAM.y) * CAM.k + AH / 2 + 22]; };
+// con el mapa en 3D la cámara es en perspectiva: CAM.p es el punto que mira y CAM.d a qué distancia. CAM.x, CAM.y y CAM.k valen lo mismo que en la plana, medidos en ese punto
+const PICA = 52 * Math.PI / 180, BAJA = 22, foco = () => AH / 2 / Math.tan(20 * Math.PI / 180);
+const ejes3 = () => { const c = Math.cos(PICA), s = Math.sin(PICA); return GIRO ? {R: [0, 1, 0], U: [-s, 0, c], F: [-c, 0, -s]} : {R: [1, 0, 0], U: [0, s, c], F: [0, c, -s]}; };
+const por = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function encuadre(P, ma, mb, mu, kMin, kMax) {             // punto y distancia para que entren todos: ma a los lados, mu arriba y mb abajo
+  const {R, U, F} = ejes3(), S = foco(), [cr, cu, cf] = [R, U, F].map(e => { let a = 1e9, b = -1e9; for (const p of P) { const v = por(p, e); a = Math.min(a, v); b = Math.max(b, v); } return (a + b) / 2; }), c = [0, 1, 2].map(i => R[i] * cr + U[i] * cu + F[i] * cf); let d = S / kMax;
+  for (const p of P) { const o = [0, 1, 2].map(i => p[i] - c[i]), r = por(o, R), u = por(o, U), f = por(o, F); d = Math.max(d, (Math.abs(r) + ma) * S / (AW / 2) - f, (u + mu) * S / (AH / 2 + BAJA - 40) - f, (mb - u) * S / (AH / 2 - BAJA) - f); }
+  return con3({p: c, d: Math.min(d, S / kMin)});
+}
+const con3 = c => { const {R, U} = ejes3(); c.k = foco() / c.d; c.x = por(c.p, R); c.y = -por(c.p, U); return c; };
+const enPantalla = (x, y, z) => { if (CAM.p) { const {R, U, F} = ejes3(), o = [x - CAM.p[0], y - CAM.p[1], z - CAM.p[2]], e = foco() / Math.max(60, CAM.d + por(o, F)); return [por(o, R) * e + AW / 2, AH / 2 + BAJA - por(o, U) * e]; } const [u, v] = plana(x, y, z); return [(u - CAM.x) * CAM.k + AW / 2, (v - CAM.y) * CAM.k + AH / 2 + 22]; };
 function prepararPiso(d, celdasDe) {
   const c = d.c, P = d.p, celdas = new Map(), clave = (x, y) => x * 4096 + y;
   const pone = (x, y, z) => { const k = clave(x, y), l = celdas.get(k); if (l) l.push(z); else celdas.set(k, [z]); };
@@ -1959,22 +1974,37 @@ async function cargarMov(R) {                              // deja R.mov = null 
     return R.mov = d;
   })();
 }
+function caja3(d) {                                        // por dónde se juega: lo demás del mapa (otras arenas, cielo) no se dibuja
+  if (d.caja3) return d.caja3; const P = d.piso.p, c = d.piso.c, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9];
+  for (let i = 0; i < P.length; i++) { const k = i % 3, m = k === 2 ? 8 : c; a[k] = Math.min(a[k], P[i] * m); b[k] = Math.max(b[k], (P[i] + (k === 2 ? 0 : 1)) * m); }
+  const zs = P.filter((_, i) => i % 3 === 2).sort((m, n) => m - n), alto = zs[Math.floor(zs.length * .96)] * 8 + 170;      // en la vista quieta: sin los techos de lugares donde casi nadie sube
+  return d.caja3 = {a, b, alto, n0: [a[0] - 190, a[1] - 190, a[2] - 260], n1: [b[0] + 190, b[1] + 190, b[2] + 230]};
+}
+const todoElMapa = d => { const P = d.piso.p, c = d.piso.c, l = []; for (let i = 0; i < P.length; i += 9) l.push([(P[i] + .5) * c, (P[i + 1] + .5) * c, P[i + 2] * 8]); return encuadre(l, 110, 70, 150, .05, .7); };
 const pisoDe = d => { if (!d.dib) d.dib = d.real || prepararPiso(d.piso); GIRO = d.dib.giro; return d.dib; };
 function dibujarPiso() {
   const p = pisoDe(A ? A.vista : vista()), g = ctx.createLinearGradient(0, 0, 0, AH); g.addColorStop(0, '#12161f'); g.addColorStop(1, '#07080b');
   ctx.fillStyle = g; ctx.fillRect(0, 0, AW, AH);
-  if (!CAM || !A) CAM = {k: Math.min((AW - 30) / p.w, (AH - 80) / p.h), x: p.x + p.w / 2, y: p.y + p.h / 2};
-  ctx.save(); ctx.imageSmoothingEnabled = true; ctx.drawImage(p.q, (p.x - CAM.x) * CAM.k + AW / 2, (p.y - CAM.y) * CAM.k + AH / 2 + 22, p.w * CAM.k, p.h * CAM.k); ctx.restore();
+  const d3 = aerea3d(), d = A ? A.vista : vista(); if (CAM && !!CAM.p !== d3) { CAM = null; if (A) { A.parts = []; A.textos = []; A.efectos = []; camara(0); } }
+  if (!CAM || !A) CAM = d3 ? todoElMapa(d) : {k: Math.min((AW - 30) / p.w, (AH - 80) / p.h), x: p.x + p.w / 2, y: p.y + p.h / 2};
+  let m = null;
+  if (d3) {                                                // se abre lo que tapa a los vivos, y las paredes llegan hasta poco más arriba del que está más alto
+    const {n0, n1, alto} = caja3(d), e = ejes3(), v = A ? A.E.todos.filter(f => f.w && f.vivo).map(f => f.w) : []; if (v.length) { const z = Math.max(...v.map(w => w[2])) + 190; CAM.techo = CAM.techo === undefined ? z : CAM.techo + (z - CAM.techo) * .06; }
+    m = D9F.aerea(fpEscena(), {...e, E: [0, 1, 2].map(i => CAM.p[i] - e.F[i] * CAM.d), S: foco(), baja: BAJA}, AW, AH, RES, [n0, [n1[0], n1[1], Math.min(n1[2], CAM.techo ?? alto)]], v, performance.now() / 1000);
+  }
+  if (m) ctx.drawImage(m, 0, 0, AW, AH);
+  else ctx.save(), ctx.imageSmoothingEnabled = true, ctx.drawImage(p.q, (p.x - CAM.x) * CAM.k + AW / 2, (p.y - CAM.y) * CAM.k + AH / 2 + 22, p.w * CAM.k, p.h * CAM.k), ctx.restore();
   if (p.pads) dibujarSaltos(p, performance.now() / 1000);
+  aereaCargar();
 }
 function dibujarSaltos(p, t) {                             // jump pads (verde) y portales (morado), donde están en el mapa
-  const k = CAM.k, elipse = (x, y, rx, ry) => { ctx.beginPath(); ctx.ellipse(x, y, Math.max(.1, rx), Math.max(.1, ry), 0, 0, 7); };
+  const k = CAM.k, AP = CAM.p ? .78 : .55, elipse = (x, y, rx, ry) => { ctx.beginPath(); ctx.ellipse(x, y, Math.max(.1, rx), Math.max(.1, ry), 0, 0, 7); };
   ctx.save();
   for (const d of p.pads) {
     const [x, y] = enPantalla(d[0], d[1], d[2] + 4), r = 34 * k;
-    ctx.fillStyle = 'rgba(74,222,107,.22)'; elipse(x, y, r, r * .55); ctx.fill();
-    ctx.strokeStyle = '#4ade6b'; ctx.lineWidth = Math.max(1.2, 3 * k); elipse(x, y, r, r * .55); ctx.stroke();
-    for (let i = 0; i < 3; i++) { const q = (t * .9 + i / 3) % 1; ctx.globalAlpha = (1 - q) * .8; elipse(x, y - q * 95 * k, r * (1 - q * .45), r * .55 * (1 - q * .45)); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(74,222,107,.22)'; elipse(x, y, r, r * AP); ctx.fill();
+    ctx.strokeStyle = '#4ade6b'; ctx.lineWidth = Math.max(1.2, 3 * k); elipse(x, y, r, r * AP); ctx.stroke();
+    for (let i = 0; i < 3; i++) { const q = (t * .9 + i / 3) % 1; ctx.globalAlpha = (1 - q) * .8; elipse(x, y - q * 95 * k, r * (1 - q * .45), r * AP * (1 - q * .45)); ctx.stroke(); }
     ctx.globalAlpha = 1;
     if (d.length > 6) {                                    // por dónde vuela
       ctx.fillStyle = '#b6ffc6';
@@ -1988,7 +2018,7 @@ function dibujarSaltos(p, t) {                             // jump pads (verde) 
     g.addColorStop(0, 'rgba(240,225,255,.95)'); g.addColorStop(.45, 'rgba(168,85,247,.75)'); g.addColorStop(1, 'rgba(76,29,149,.35)');
     ctx.fillStyle = g; elipse(x, y, rx, ry); ctx.fill(); ctx.strokeStyle = '#d8b4fe'; ctx.lineWidth = Math.max(1.2, 3 * k); ctx.stroke();
     for (let i = 0; i < 3; i++) { const q = 1 - (t * .7 + i / 3) % 1; ctx.globalAlpha = (1 - q) * .9; elipse(x, y, rx * q, ry * q); ctx.stroke(); }
-    ctx.globalAlpha = .55 + .25 * Math.sin(t * 4); const [a, b] = enPantalla(d[6], d[7], d[8]); ctx.setLineDash([5, 4]); elipse(a, b, 30 * k, 17 * k); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;      // por dónde sale
+    ctx.globalAlpha = .55 + .25 * Math.sin(t * 4); const [a, b] = enPantalla(d[6], d[7], d[8]); ctx.setLineDash([5, 4]); elipse(a, b, 30 * k, 30 * AP * k); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;      // por dónde sale
   }
   ctx.restore();
 }
@@ -2026,11 +2056,12 @@ function ubicar(q, dt) {                                   // dónde está cada 
   }
 }
 function camara(dt) {                                      // sigue a los que están vivos
-  const v = A.E.todos.filter(f => f.w && f.vivo).map(f => plana(...f.w)), p = pisoDe(A.vista);
+  const p = pisoDe(A.vista), d3 = aerea3d(), W = A.E.todos.filter(f => f.w && f.vivo).map(f => f.w), v = W.map(w => plana(...w)); if (CAM && !!CAM.p !== d3) CAM = null;
+  if (d3 && !W.length && !CAM) CAM = todoElMapa(A.vista);
   if (v.length) {
     const xs = v.map(a => a[0]), ys = v.map(a => a[1]), x0 = Math.min(...xs) - 170, x1 = Math.max(...xs) + 170, y0 = Math.min(...ys) - 190, y1 = Math.max(...ys) + 110;
-    const todo = Math.min((AW - 30) / p.w, (AH - 80) / p.h), k = clamp(Math.min(AW / (x1 - x0), (AH - 70) / (y1 - y0)), Math.min(todo, .7), .7), c = {k, x: (x0 + x1) / 2, y: (y0 + y1) / 2}, antes = CAM && {...CAM};
-    if (!CAM) CAM = c; else { const s = 1 - Math.exp(-dt * 1.6); CAM.k += (c.k - CAM.k) * s; CAM.x += (c.x - CAM.x) * s; CAM.y += (c.y - CAM.y) * s; }
+    const todo = Math.min((AW - 30) / p.w, (AH - 80) / p.h), k = clamp(Math.min(AW / (x1 - x0), (AH - 70) / (y1 - y0)), Math.min(todo, .7), .7), c = d3 ? encuadre(W, 170, 130, 210, (A.vista.lejos = A.vista.lejos || todoElMapa(A.vista).k), .72) : {k, x: (x0 + x1) / 2, y: (y0 + y1) / 2}, antes = CAM && {...CAM};
+    if (!CAM) CAM = c; else if (d3) { const s = 1 - Math.exp(-dt * 1.6); CAM.d += (c.d - CAM.d) * s; CAM.p = CAM.p.map((q, i) => q + (c.p[i] - q) * s); con3(CAM); } else { const s = 1 - Math.exp(-dt * 1.6); CAM.k += (c.k - CAM.k) * s; CAM.x += (c.x - CAM.x) * s; CAM.y += (c.y - CAM.y) * s; }
     if (antes) for (const o of [...A.parts, ...A.textos, ...A.efectos.filter(e => e.arma === 'boom')]) {      // lo que ya estaba dibujado se queda en su lugar del mapa
       o.x = ((o.x - AW / 2) / antes.k + antes.x - CAM.x) * CAM.k + AW / 2; o.y = ((o.y - AH / 2 - 22) / antes.k + antes.y - CAM.y) * CAM.k + AH / 2 + 22;
       delete o.piso;

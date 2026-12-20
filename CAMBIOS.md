@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: la cámara aérea usa los mapas en 3D (`fps.js`, `simulador.html`, `mapas/3d/`)**
+- La vista aérea se dibuja en vivo con el mismo mapa 3D de la primera persona, en perspectiva y desde más arriba: se ve nítida de cerca y de lejos, con las paredes enteras y la luz del mapa.
+- Si una pared o un techo tapa a un jugador, se abre un hueco alrededor suyo. Las paredes se cortan un poco más arriba del jugador que está más alto.
+- Mientras llega el 3D, o si el navegador no puede, se ve el dibujo plano de antes (`mapas/<mapa>.webp`), que también sigue en la cuadrícula para elegir mapa.
+- Los `.bin` se generaron de nuevo: `mapas_3d.py` dejaba las superficies curvas con el frente al revés. En primera persona se ven igual.
+- Solo cambia cómo se mira: no toca quién gana ni cómo se mueven.
+
 **Simulador: anunciador con cuenta regresiva y ganador, y palitroque en cada frag (`simulador.html`, `sonido.js`, `voces/locutor.d9v`)**
 - Cada round parte con "3, 2, 1, Fight!", con los jugadores quietos en su lugar. A x4 y x8 va directo al "Fight!".
 - Al terminar el round el anunciador dice "Red wins", "Blue wins" o "Round draw", y al final quién ganó la partida.
