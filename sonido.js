@@ -1,0 +1,295 @@
+/* Música y efectos del simulador (simulador.html). Todo se calcula aquí: no hay archivos de audio.
+   - Música: canciones propias, una por mapa, tocadas como en una consola de 8 bits (pulsos, triángulo y ruido a 60 cuadros
+     por segundo). Las melodías están más abajo, en CANCIONES.
+   - Efectos: armas, quejidos, saltos y explosiones hechos con osciladores y ruido. No son grabaciones de ningún juego.
+   El mismo archivo corre en un Worker para calcular sin trabar la página.
+   Uso: D9S.empezar('bastion') · D9S.parar() · D9S.ganar() · D9S.fx('rg', {x: 0..1, rate}) · D9S.ajustar({musica, efectos, vol}) */
+(function () {
+  const SR = 32000, CUADRO = Math.round(SR / 60), TAU = Math.PI * 2;
+
+  // ===================== canciones =====================
+  // Melodía: un texto por compás, "nota:largo" en semicorcheas (16 por compás; r = silencio). Acordes: "Gm A" = medio compás cada uno.
+  // g: guitarra (X suelta, x apagada, - sigue) · b: bajo (r raíz, o octava, f quinta) · k, s, h: bombo, caja, platillo (O abierto)
+  const CANCIONES = {
+    bastion: {nombre: 'Puente levadizo', bpm: 150, partes: {
+      A: {ac: ['Dm', 'Bb', 'C', 'A', 'Dm', 'Bb', 'Gm A', 'Dm'],
+        mel: ['d5:3 f5:3 a5:2 g5:2 f5:2 e5:2 f5:2', 'd5:4 f5:2 bb5:4 a5:2 g5:2 f5:2', 'g5:3 e5:3 c5:2 e5:4 g5:4', 'a5:6 g5:2 e5:4 c#5:4',
+          'd5:3 f5:3 a5:2 d6:4 c6:2 a5:2', 'bb5:6 a5:2 g5:2 f5:2 d5:4', 'g5:3 bb5:3 d6:2 c#6:4 a5:2 e5:2', 'd6:10 r:2 a4:2 c5:2'],
+        g: 'X-xxx-xxX-xxx-xx', b: 'r-rrr-rrr-rro-ro', k: 'x-----x-x-x-----', s: '----x-------x---', h: 'x-x-x-x-x-x-x-O-'},
+      B: {ac: ['F', 'C', 'Gm', 'Dm', 'Bb', 'C', 'A', 'A'],
+        mel: ['c6:4 a5:4 f5:2 g5:2 a5:4', 'g5:6 e5:2 c5:4 e5:4', 'bb5:4 a5:2 g5:2 d5:4 g5:4', 'a5:6 f5:2 d5:8',
+          'd5:2 f5:2 bb5:4 a5:2 bb5:2 d6:4', 'e6:6 d6:2 c6:4 g5:4', 'a5:3 c#6:3 e6:2 g6:4 f6:2 e6:2', 'c#6:4 e6:4 a5:6 r:2'],
+        g: 'X-----X-X---X---', b: 'r-o-r-o-r-o-r-f-', k: 'x---x---x---x---', s: '----x-------x---', h: 'x-O-x-O-x-O-x-O-'},
+      C: {ac: ['Dm', 'Dm', 'Bb', 'Bb', 'Gm', 'Gm', 'A', 'A'], arp: [0, 1, 2, 3, 2, 1, 2, 3, 1, 2, 3, 4, 3, 2, 1, 2],
+        g: 'X-------X-----xx', b: 'r-------r-----ro', k: 'x-------x-----x-', s: '--------x-------', h: 'x---x---x---x---'},
+    }},
+    fundicion: {nombre: 'Cobre vivo', bpm: 166, partes: {
+      A: {ac: ['Em', 'Em', 'F', 'Em', 'Em', 'G', 'F', 'B'],
+        mel: ['e5:2 e5:1 e5:1 g5:4 e5:2 b5:4 a5:2', 'g5:3 a5:3 g5:2 e5:6 r:2', 'f5:2 f5:1 f5:1 a5:4 f5:2 c6:4 a5:2', 'b5:6 g5:2 e5:8',
+          'e5:2 e5:1 e5:1 g5:4 b5:2 e6:4 d6:2', 'd6:3 b5:3 g5:2 b5:4 d6:4', 'c6:4 a5:4 f5:4 a5:4', 'b5:6 a5:2 f#5:4 d#5:4'],
+        g: 'X-xxX-xxX-xxX-X-', b: 'r-rrr-rrr-rrr-o-', k: 'x-xxx-xxx-xxx-x-', s: '----x-------x---', h: 'x---x---x---x---'},
+      B: {ac: ['C', 'D', 'Em', 'Em', 'C', 'D', 'B', 'B'],
+        mel: ['e5:4 g5:4 c6:6 b5:2', 'a5:4 f#5:2 a5:2 d6:6 c6:2', 'b5:8 g5:4 b5:4', 'e6:10 r:2 d6:2 e6:2',
+          'e6:4 c6:4 g5:4 c6:4', 'f#6:4 d6:4 a5:4 d6:4', 'd#6:3 f#6:3 b5:2 a5:4 b5:4', 'f#6:6 e6:2 d#6:6 r:2'],
+        g: 'X---x-X---x-X-X-', b: 'r-r-o-r-r-o-r-o-', k: 'x--x--x-x--x--x-', s: '----x-------x---', h: 'x-x-x-x-x-x-x-O-'},
+      C: {ac: ['Em', 'Em', 'F', 'F', 'Am', 'Am', 'B', 'B'], riff: true,
+        mel: ['e4:1 e4:1 r:1 e4:1 g4:2 e4:2 bb4:2 a4:2 g4:2 e4:2', 'e4:1 e4:1 r:1 e4:1 g4:2 a4:2 b4:4 d5:4',
+          'f4:1 f4:1 r:1 f4:1 a4:2 f4:2 c5:2 bb4:2 a4:2 f4:2', 'f4:1 f4:1 r:1 f4:1 a4:2 c5:2 f5:4 e5:4',
+          'a4:1 a4:1 r:1 a4:1 c5:2 a4:2 e5:2 d5:2 c5:2 a4:2', 'a4:1 a4:1 r:1 a4:1 c5:2 e5:2 a5:4 g5:4',
+          'b4:2 d#5:2 f#5:2 a5:2 b5:2 a5:2 f#5:2 d#5:2', 'b5:4 a5:4 f#5:4 d#5:4'],
+        g: 'xx-xX-X-X-X-X-X-', b: 'rr-rr-r-r-r-r-r-', k: 'xx-x----x-x-----', s: '----x-------x---', h: '----O-------O---'},
+    }},
+    observatorio: {nombre: 'Cielo abierto', bpm: 140, partes: {
+      A: {ac: ['Eb', 'F', 'Gm', 'Gm', 'Eb', 'F', 'Bb', 'D'],
+        mel: ['g5:6 f5:2 eb5:4 g5:4', 'a5:6 g5:2 f5:4 c6:4', 'bb5:8 a5:2 bb5:2 g5:4', 'd5:4 g5:4 a5:4 bb5:4',
+          'g5:4 bb5:4 eb6:6 d6:2', 'c6:4 a5:4 f5:4 a5:4', 'd6:6 c6:2 bb5:4 f5:4', 'a5:4 f#5:4 d5:4 r:2 d5:2'],
+        g: 'X-x-x-X-x-x-X-x-', b: 'r-r-o-r-r-o-r-o-', k: 'x-----x---x-----', s: '----x-------x---', h: 'x-x-x-x-x-x-x-x-'},
+      B: {ac: ['Gm', 'Dm', 'Eb', 'Bb', 'Cm', 'Gm', 'Eb F', 'Gm'],
+        mel: ['g5:2 bb5:2 d6:4 r:2 d6:2 c6:2 bb5:2', 'a5:6 f5:2 d5:4 f5:4', 'g5:2 bb5:2 eb6:4 r:2 eb6:2 d6:2 bb5:2', 'f6:6 d6:2 bb5:8',
+          'eb6:4 c6:4 g5:4 c6:4', 'd6:4 bb5:4 g5:4 bb5:4', 'g5:2 bb5:2 eb6:4 f5:2 a5:2 c6:4', 'd6:12 r:4'],
+        g: 'X---X---X---X-X-', b: 'r-o-r-o-r-o-r-o-', k: 'x---x---x---x-x-', s: '----x-------x---', h: 'x-O-x-O-x-O-x-O-'},
+      C: {ac: ['Gm', 'Gm', 'Eb', 'Eb', 'Cm', 'Cm', 'D', 'D'], arp: [0, 2, 1, 3, 2, 4, 3, 2, 0, 2, 1, 3, 4, 3, 2, 1],
+        g: 'X---------------', b: 'r-------f---o---', k: 'x---------x-----', s: '------------x---', h: '--x---x---x---x-'},
+    }},
+  };
+  // primera vuelta de A una octava abajo; la segunda arriba y con segunda voz
+  const ORDEN = [['A', -12, false], ['B', 0, true], ['A', 0, true], ['C', 0, false]];
+  const TRIUNFO = {bpm: 150, mel: 'a4:1 d5:1 f#5:1 a5:3 g5:2 b5:2 a5:1 c#6:1 d6:12', ac: [[0, 'D'], [6, 'G'], [10, 'A'], [12, 'D']], largo: 26};
+
+  const SEMI = {c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11}, ALT = {'#': 1, b: -1};
+  const midi = n => { const m = /^([a-g])([#b]?)(\d)$/.exec(n); return 12 * (+m[3] + 1) + SEMI[m[1]] + (ALT[m[2]] || 0); };
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  function acorde(txt) {                                // "Bbm" -> {raiz 0-11, notas 0-11}
+    const m = /^([A-G])([#b]?)(m?)$/.exec(txt), raiz = (SEMI[m[1].toLowerCase()] + (ALT[m[2]] || 0) + 12) % 12;
+    return {raiz, notas: [raiz, (raiz + (m[3] ? 3 : 4)) % 12, (raiz + 7) % 12]};
+  }
+  const compas = txt => { let t = 0; return txt.split(' ').map(x => { const [n, l] = x.split(':'), o = {t, n: n === 'r' ? null : midi(n), l: +l}; t += +l; return o; }); };
+  const enPaso = (ac, i) => { const l = ac.split(' '); return acorde(l[Math.floor(i / (16 / l.length))]); };
+
+  // ===================== voces de 8 bits =====================
+  const azar = semilla => { let s = semilla >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 2147483648 - 1; }; };
+  const RUIDO = (() => { const r = azar(9001), b = new Float32Array(SR); for (let i = 0; i < SR; i++) b[i] = r(); return b; })();
+  const blep = (p, d) => p < d ? (p /= d, p + p - p * p - 1) : p > 1 - d ? (p = (p - 1) / d, p * p + p + p + 1) : 0;      // suaviza los saltos del pulso
+  // n: nota · dur: muestras · o: {duty, vol, cae: segundos hasta apagarse (0 = sostenida), vib, sube: entra desde más abajo}
+  function pulso(buf, ini, n, dur, o) {
+    const L = buf.length, cola = Math.min(CUADRO * 2, dur >> 2); let p = 0;
+    for (let i = 0, c = 0; i < dur; c++) {
+      const t = c / 60;
+      let v = o.cae ? Math.max(0, 1 - t / o.cae) : Math.max(.62, 1 - t * .9);
+      if (i > dur - cola) v *= (dur - i) / cola;
+      v = Math.round(v * 15) / 15 * o.vol;                                         // volumen de 16 pasos, como la consola
+      let m = n; if (o.sube && c < 3) m -= (3 - c) * .33; if (o.vib && t > .17) m += Math.sin((t - .17) * TAU * 6) * .22;
+      const d = hz(m) / SR, dc = 2 * o.duty - 1;
+      for (const f = Math.min(dur, i + CUADRO); i < f; i++) {
+        buf[(ini + i) % L] += ((p < o.duty ? 1 : -1) + blep(p, d) - blep((p - o.duty + 1) % 1, d) - dc) * v;
+        p += d; if (p >= 1) p--;
+      }
+    }
+  }
+  function triangulo(buf, ini, n, dur, vol) {
+    const L = buf.length, d = hz(n) / SR, cola = 160; let p = 0;
+    for (let i = 0; i < dur; i++) {
+      const e = i < 40 ? i / 40 : i > dur - cola ? (dur - i) / cola : 1;
+      buf[(ini + i) % L] += (Math.round((p < .5 ? p * 2 : 2 - p * 2) * 15) / 7.5 - 1) * vol * e;       // escalera de 16 peldaños
+      p += d; if (p >= 1) p--;
+    }
+  }
+  function ruido(buf, ini, seg, cada, vol, dec) {         // cada: muestras que dura cada valor (más = más grave)
+    const L = buf.length, N = Math.round(seg * SR);
+    for (let i = 0; i < N; i++) buf[(ini + i) % L] += RUIDO[(Math.floor(i / cada) * 7 + ini) % SR] * vol * Math.exp(-i / SR * dec);
+  }
+  function golpe(buf, ini, f0, f1, seg, vol) {            // bombo y toms: tono que cae
+    const L = buf.length, N = Math.round(seg * SR); let p = 0;
+    for (let i = 0; i < N; i++) { const t = i / SR; p += (f1 + (f0 - f1) * Math.exp(-t * 38)) / SR; buf[(ini + i) % L] += Math.sin(p * TAU) * vol * Math.exp(-t * 5 / seg * .8) * Math.min(1, (N - i) / 200); }
+  }
+  const bombo = (b, i) => { golpe(b, i, 210, 48, .17, .62); ruido(b, i, .012, 2, .25, 200); };
+  const caja = (b, i, v = 1) => { ruido(b, i, .17, 2, .36 * v, 20); golpe(b, i, 260, 175, .09, .3 * v); };
+  const plato = (b, i, ab) => ruido(b, i, ab ? .16 : .04, 1, ab ? .13 : .11, ab ? 16 : 70);
+
+  function mezclar(L, izq, der, rms) {                   // mismo volumen en todas las canciones, sin saturar feo
+    let s = 0; for (let i = 0; i < L; i++) s += izq[i] * izq[i] + der[i] * der[i];
+    const g = rms / Math.sqrt(s / (2 * L) || 1);
+    for (let i = 0; i < L; i++) { izq[i] = Math.tanh(izq[i] * g * 1.15) / 1.15; der[i] = Math.tanh(der[i] * g * 1.15) / 1.15; }
+    return [izq, der];
+  }
+  function cancion(id) {
+    const S = CANCIONES[id], paso = 60 / S.bpm / 4 * SR, n16 = ORDEN.reduce((s, [p]) => s + S.partes[p].ac.length * 16, 0), L = Math.round(n16 * paso);
+    const lead = new Float32Array(L), eco = new Float32Array(L), dos = new Float32Array(L), gui = new Float32Array(L), base = new Float32Array(L);
+    const en = k => Math.round(k * paso);
+    let c0 = 0;
+    for (const [nom, oct, voz] of ORDEN) {
+      const P = S.partes[nom], nC = P.ac.length;
+      ruido(base, en(c0), .9, 1, .2, 5);                  // platillazo al entrar a cada parte
+      for (let c = 0; c < nC; c++) {
+        const k0 = c0 + c * 16, ult = c === nC - 1;
+        if (P.mel) for (const x of compas(P.mel[c])) {
+          if (x.n == null) continue;
+          const m = x.n + oct, ini = en(k0 + x.t), dur = en(k0 + x.t + x.l) - ini - 60, largo = x.l >= 4;
+          pulso(lead, ini, m, dur, {duty: P.riff ? .5 : .25, vol: .35, vib: largo, sube: x.l >= 3});
+          pulso(eco, en(k0 + x.t + 3), m, dur, {duty: .125, vol: .11, vib: largo});
+          if (voz) {                                      // segunda voz: la nota del acorde que queda justo debajo
+            const ac = enPaso(P.ac[c], x.t).notas; let h = m - 3; while (!ac.includes(h % 12)) h--;
+            pulso(dos, ini, h, dur, {duty: .25, vol: .15, vib: largo});
+          }
+        }
+        for (let i = 0; i < 16; i++) {
+          const ac = enPaso(P.ac[c], i), ini = en(k0 + i);
+          if (P.arp) {
+            const r = 60 + ac.raiz, esc = [r, ...ac.notas.slice(1).map(x => r + (x - ac.raiz + 12) % 12), r + 12, r + 12 + (ac.notas[1] - ac.raiz + 12) % 12];
+            const m = esc[P.arp[i]] + (c % 2 ? 12 : 0), d = en(k0 + i + 1) - ini;
+            pulso(lead, ini, m, d, {duty: .25, vol: .24, cae: .22}); pulso(eco, en(k0 + i + 3), m, d, {duty: .125, vol: .1, cae: .2});
+          }
+          let l = 1; while (i + l < 16 && P.g[i + l] === '-') l++;
+          if (P.g[i] !== '-') {                           // guitarra: raíz, quinta y octava, distorsionadas más abajo
+            const mudo = P.g[i] === 'x', r = 40 + (ac.raiz - 4 + 12) % 12, d = mudo ? Math.round(paso * .8) : en(k0 + i + l) - ini - 80;
+            for (const [s, v] of [[0, 1], [7, .8], [12, .5]]) pulso(gui, ini, r + s, d, {duty: s ? .25 : .5, vol: .3 * v * (mudo ? .8 : 1), cae: mudo ? .09 : 1.6});
+          }
+          const b = P.b[i]; l = 1; while (i + l < 16 && P.b[i + l] === '-') l++;
+          if (b !== '-') triangulo(base, ini, 28 + (ac.raiz - 4 + 12) % 12 + (b === 'o' ? 12 : b === 'f' ? 7 : 0), en(k0 + i + Math.min(l, 4)) - ini - 120, .5);
+          if (ult) {                                      // último compás: redoble
+            if (i % 8 === 0) bombo(base, ini);
+            if ('----x--x--x-xxxx'[i] === 'x') caja(base, ini, i < 12 ? .85 : 1);
+            if (i === 9 || i === 11) golpe(base, ini, 320 - i * 12, 120 - i * 3, .2, .4);
+          } else {
+            if (P.k[i] === 'x') bombo(base, ini); if (P.s[i] === 'x') caja(base, ini);
+            if (P.h[i] !== '-') plato(base, ini, P.h[i] === 'O');
+          }
+        }
+      }
+      c0 += nC * 16;
+    }
+    const izq = new Float32Array(L), der = new Float32Array(L); let f1 = 0, f2 = 0;
+    for (let v = 0; v < 2; v++) for (let i = v ? 0 : L - 4000; i < L; i++) {       // parte con el final ya sonando: al repetir no se nota el corte
+      const x = Math.tanh(gui[i] * 2.6); f1 += (x - f1) * .5; f2 += (f1 - f2) * .5;
+      if (v) { const c = lead[i] + base[i]; izq[i] = c + f2 * .3 + dos[i] * .9 + eco[i] * .4; der[i] = c + f2 * .22 + dos[i] * .4 + eco[i]; }
+    }
+    return mezclar(L, izq, der, .17);
+  }
+  function triunfo() {
+    const T = TRIUNFO, paso = 60 / T.bpm / 4 * SR, L = Math.round(T.largo * paso), a = new Float32Array(L), b = new Float32Array(L), en = k => Math.round(k * paso);
+    for (const x of compas(T.mel)) { const d = en(x.t + x.l) - en(x.t) - 60; pulso(a, en(x.t), x.n, d, {duty: .25, vol: .3, vib: x.l > 3}); pulso(b, en(x.t), x.n - (x.l > 3 ? 5 : 12), d, {duty: .5, vol: .16, vib: x.l > 3}); caja(b, en(x.t), .6); }
+    T.ac.forEach(([t, ac], i) => { const r = acorde(ac).raiz, fin = T.ac[i + 1] ? T.ac[i + 1][0] : 24; triangulo(a, en(t), 28 + (r - 4 + 12) % 12, en(fin) - en(t) - 200, .5); bombo(a, en(t)); });
+    ruido(b, en(12), .9, 1, .22, 5);
+    const izq = new Float32Array(L), der = new Float32Array(L);
+    for (let i = 0; i < L; i++) { izq[i] = a[i] + b[i] * .7; der[i] = a[i] * .85 + b[i]; }
+    return mezclar(L, izq, der, .17);
+  }
+
+  // ===================== efectos =====================
+  const bajo = () => { let a = 0, b = 0; return (x, f) => { const k = 1 - Math.exp(-TAU * Math.min(f, SR * .45) / SR); a += (x - a) * k; b += (a - b) * k; return b; }; };
+  const reson = () => { let a = 0, b = 0; return (x, f, q) => { const w = 2 * Math.sin(Math.PI * f / SR); b += w * a; a += w * (x - b - a / q); return a / q; }; };
+  const rampa = (t, a, b, vel) => b + (a - b) * Math.exp(-t * vel);
+  const diente = p => 2 * (p % 1) - 1;
+  function hacer(seg, fn, grano = 2, pasos = 90) {        // grano y pasos: le quitan calidad, para que suene a juego de los 90
+    const N = Math.round(seg * SR), b = new Float32Array(N); let h = 0, max = 0;
+    for (let i = 0; i < N; i++) { const t = i / SR; const x = fn(t, i); if (i % grano === 0) h = Math.round(x * pasos) / pasos; b[i] = h * Math.min(1, (N - i) / (SR * .012)); max = Math.max(max, Math.abs(b[i])); }
+    for (let i = 0; i < N; i++) b[i] *= .9 / (max || 1);
+    return b;
+  }
+  function voz(seg, f0, f1, vel, F, env, aire) {          // quejido: cuerda vocal áspera más dos resonancias de la boca
+    const r = azar(77), a = reson(), b = reson(), lp = bajo(); let p = 0;
+    return hacer(seg, t => { p += rampa(t, f0, f1, vel) * (1 + r() * .03) / SR; const x = diente(p) * .7 + r() * aire, k = rampa(t, 1, F[2], vel);
+      return lp(Math.tanh((a(x, F[0] * k, 5) * 1.6 + b(x, F[1] * k, 7)) * 2.2), 3600) * env(t); });
+  }
+  const EFECTOS = {
+    rg() { const r = azar(3), lp = bajo(); let p = 0, q = 0; return hacer(.95, t => { p += rampa(t, 2600, 190, 9) / SR; q += rampa(t, 1500, 880, 3) / SR;       // latigazo y zumbido que queda
+      return Math.tanh((r() * .6 * Math.exp(-t * 55) + lp(diente(p), rampa(t, 7000, 900, 6)) * .9 * Math.exp(-t * 5) + Math.sin(q * TAU) * Math.sin(t * TAU * 37) * .45 * Math.exp(-t * 3) + Math.sin(TAU * 62 * t) * .7 * Math.exp(-t * 16)) * 2.2); }, 1); },
+    rl() { const r = azar(5), lp = bajo(); let p = 0; return hacer(.5, t => { p += rampa(t, 190, 55, 14) / SR; return lp(r(), 500 + 2600 * Math.min(1, t * 6) * Math.exp(-t * 4)) * 1.5 * Math.exp(-t * 6) + Math.sin(p * TAU) * Math.exp(-t * 13); }); },
+    boom() { const r = azar(6), lp = bajo(), l2 = bajo(); let p = 0; return hacer(1.05, t => { p += rampa(t, 130, 30, 9) / SR; const x = r();
+      return Math.tanh((lp(x, rampa(t, 4200, 150, 7)) * 2.4 * Math.exp(-t * 4.5) + l2(x, 220) * 2 * Math.exp(-t * 2.8) + Math.sin(p * TAU) * 1.1 * Math.exp(-t * 5)) * 1.5); }); },
+    lg() { const r = azar(7); let p = 0, h = 0; return hacer(.17, (t, i) => { p += (118 + h * 26) / SR; if (i % 46 === 0) h = r(); return (diente(p) * .6 + diente(p * 3.02) * .3) * (.65 + h * .35) + (i % 3 ? 0 : r() * .35); }, 2, 40); },
+    sg() { const r = azar(8), lp = bajo(); let p = 0; const clic = (t, a) => t > a && t < a + .03 ? Math.exp(-(t - a) * 130) : 0;                                // disparo y bombeo
+      return hacer(.55, t => { p += rampa(t, 170, 48, 22) / SR; const x = r(); return Math.tanh((lp(x, rampa(t, 8000, 350, 13)) * 1.7 * Math.exp(-t * 11) + Math.sin(p * TAU) * .9 * Math.exp(-t * 16)) * 2.4) + x * .22 * (clic(t, .3) + clic(t, .39)); }); },
+    gl() { const r = azar(9), lp = bajo(); let p = 0; return hacer(.3, t => { p += rampa(t, 330, 96, 17) / SR; return Math.sin(p * TAU) * Math.exp(-t * 12) + lp(r(), 1400) * .9 * Math.exp(-t * 32); }); },
+    pg() { let p = 0, q = 0; return hacer(.16, t => { p += rampa(t, 1250, 240, 20) / SR; q += 2.01 * rampa(t, 1250, 240, 20) / SR; return ((p % 1 < .25 ? 1 : -1) * .6 + Math.sin(q * TAU) * .5) * Math.exp(-t * 15); }, 2, 30); },
+    mg() { const r = azar(11), lp = bajo(); let p = 0; return hacer(.1, t => { p += rampa(t, 260, 85, 40) / SR; return lp(r(), rampa(t, 7000, 900, 45)) * 1.4 * Math.exp(-t * 42) + Math.sin(p * TAU) * .7 * Math.exp(-t * 36); }); },
+    dolor: () => voz(.24, 175, 112, 12, [720, 1180, .8], t => Math.min(1, t * 90) * Math.exp(-t * 11), .25),
+    muerte: () => voz(.72, 190, 62, 4.2, [760, 1120, .55], t => Math.min(1, t * 60) * Math.exp(-t * 4) * (1 + .3 * Math.sin(t * TAU * 17)), .45),
+    salto: () => voz(.13, 120, 190, 16, [520, 980, 1.15], t => Math.min(1, t * 120) * Math.exp(-t * 20), .3),
+    pad() { let p = 0; return hacer(.32, t => { p += (160 + 900 * t * t * 9) / SR; return (p % 1 < .5 ? 1 : -1) * Math.exp(-t * 8); }, 2, 15); },
+    escudo: () => hacer(.35, t => [523, 1237, 1846, 2711].reduce((s, f, i) => s + Math.sin(TAU * f * t) * Math.exp(-t * (9 + i * 5)) / (i + 1), 0), 2, 50),
+    hab() { let p = 0; return hacer(.24, t => { p += hz([76, 81, 88][Math.min(2, Math.floor(t * 18))]) / SR; return (p % 1 < .25 ? 1 : -1) * Math.exp(-t * 6); }, 2, 15); },
+    round() { const r = azar(13), lp = bajo(); let p = 0, q = 0; return hacer(.6, t => { p += 110 / SR; q += 164.8 / SR; return lp(diente(p) + diente(q) + diente(p * 2.005) * .5, rampa(t, 3800, 500, 4)) * Math.exp(-t * 4.5) + r() * .5 * Math.exp(-t * 40); }); },
+  };
+  const calcular = que => que === 'efectos' ? Object.fromEntries(Object.entries(EFECTOS).map(([k, f]) => [k, [f()]])) : {musica: que === 'triunfo' ? triunfo() : cancion(que)};
+
+  if (typeof document === 'undefined') {                 // dentro del Worker
+    onmessage = e => { const r = calcular(e.data); postMessage({que: e.data, r}, Object.values(r).flat().map(b => b.buffer)); };
+    return;
+  }
+
+  // ===================== reproducción =====================
+  const FUENTE = document.currentScript && document.currentScript.src, CLAVE = 'd9-sonido', AC = window.AudioContext || window.webkitAudioContext;
+  // volumen de cada efecto y segundos mínimos entre dos iguales (a x8 se juntarían demasiados)
+  const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .5, muerte: .75, salto: .22, pad: .3, escudo: .25, hab: .28, round: .5};
+  const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15}, MAX_VOCES = 18;
+  const aj = {musica: true, efectos: true, vol: .6};
+  try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) for (const k in aj) if (typeof g[k] === typeof aj[k]) aj[k] = g[k]; } catch { /* ajustes de fábrica */ }
+  let cx = null, gMaster, gMus, gFx, obrero, voces = 0, sonando = null, pedida = null, buf = {};
+  const hechos = new Map(), ultimo = {};
+
+  function pedir(que) {                                   // calcula una sola vez; en el Worker si se puede
+    if (!hechos.has(que)) hechos.set(que, new Promise(ok => {
+      const aca = () => setTimeout(() => ok(calcular(que)), 0);
+      try {
+        const w = obrero || (obrero = new Worker(FUENTE));
+        w.addEventListener('message', e => { if (e.data.que === que) ok(e.data.r); }); w.addEventListener('error', aca, {once: true});
+        w.postMessage(que);
+      } catch { aca(); }
+    }));
+    return hechos.get(que);
+  }
+  function aBuffer(canales) { const b = cx.createBuffer(canales.length, canales[0].length, SR); canales.forEach((c, i) => b.copyToChannel(c, i)); return b; }
+  function volumenes() {
+    if (!cx) return; const t = cx.currentTime;
+    gMaster.gain.setTargetAtTime(aj.vol * aj.vol * 1.6, t, .03); gMus.gain.setTargetAtTime(aj.musica ? .8 : 0, t, .05); gFx.gain.setTargetAtTime(aj.efectos ? .62 : 0, t, .02);
+  }
+  function abrir() {                                      // los navegadores solo dejan sonar después de un clic
+    if (!AC) return false;
+    if (!cx) {
+      cx = new AC(); gMaster = cx.createGain(); gMus = cx.createGain(); gFx = cx.createGain();
+      const c = cx.createDynamicsCompressor(); c.threshold.value = -14; c.ratio.value = 5; c.attack.value = .004; c.release.value = .16;
+      gMaster.gain.value = 0; gMus.connect(gMaster); gFx.connect(gMaster); gMaster.connect(c); c.connect(cx.destination); volumenes();
+      pedir('efectos').then(r => { for (const k in r) buf[k] = aBuffer(r[k]); });
+      const despertar = () => { if (cx.state !== 'running' && !document.hidden) cx.resume().catch(() => {}); };
+      document.addEventListener('pointerdown', despertar); document.addEventListener('keydown', despertar);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) cx.suspend().catch(() => {}); else cx.resume().catch(() => {}); });
+    }
+    if (cx.state !== 'running') cx.resume().catch(() => {});
+    return true;
+  }
+  function parar(seg = .35) {
+    pedida = null; if (!sonando) return;
+    const {src, g} = sonando, t = cx.currentTime; sonando = null;
+    g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, seg / 3); src.stop(t + seg * 1.5);
+  }
+  function poner(que, b, loop) {
+    const src = cx.createBufferSource(), g = cx.createGain(); src.buffer = b; src.loop = loop; src.connect(g); g.connect(gMus); src.start();
+    const s = {src, g, que}; sonando = s; src.onended = () => { if (sonando === s) sonando = null; };
+  }
+  async function tocar(que, loop) {
+    parar(.2); pedida = que;
+    if (!buf['m-' + que]) {
+      const r = await pedir(que); hechos.delete(que);
+      if (loop) for (const k in buf) if (k.startsWith('m-') && k !== 'm-triunfo') delete buf[k];      // una sola canción en memoria
+      buf['m-' + que] = aBuffer(r.musica);
+    }
+    if (pedida === que && !sonando) { pedida = null; poner(que, buf['m-' + que], loop); }
+  }
+  window.D9S = {
+    hay: !!AC, CANCIONES, ajustes: aj, calcular,
+    nombre: id => CANCIONES[id] ? CANCIONES[id].nombre : '',
+    empezar(id) { if (!abrir() || !CANCIONES[id]) return; if (sonando && sonando.que === id) return; tocar(id, true); if (!buf['m-triunfo']) pedir('triunfo'); },
+    ganar() { if (cx) tocar('triunfo', false); },
+    parar() { if (cx) parar(); },
+    fx(k, o = {}) {                                       // x: 0 izquierda, 1 derecha · rate: más agudo o más grave · vol
+      if (!cx || !buf[k] || !aj.efectos || cx.state !== 'running' || voces >= MAX_VOCES) return;
+      const t = cx.currentTime; if (t - (ultimo[k] || -9) < (CADA[k] || .04)) return; ultimo[k] = t;
+      const s = cx.createBufferSource(), g = cx.createGain(); s.buffer = buf[k]; s.playbackRate.value = (o.rate || 1) * (.97 + Math.random() * .06); g.gain.value = VOL[k] * (o.vol || 1);
+      if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, ((o.x ?? .5) - .5) * 1.3)); s.connect(g); g.connect(p); p.connect(gFx); } else { s.connect(g); g.connect(gFx); }
+      voces++; s.onended = () => voces--; s.start();
+    },
+    ajustar(x) { Object.assign(aj, x); volumenes(); try { localStorage.setItem(CLAVE, JSON.stringify(aj)); } catch { /* sin guardar */ } },
+    estado: () => ({ctx: cx && cx.state, sonando: sonando && sonando.que, pedida, voces, efectos: Object.keys(buf), salida: cx && {cx, gMaster}}),
+  };
+})();

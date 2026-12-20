@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: música y sonidos (`simulador.html`, `sonido.js`)**
+- Cada mapa tiene su canción propia, rock de consola de 8 bits: "Puente levadizo" (Bastión), "Cobre vivo" (Fundición) y "Cielo abierto" (Observatorio). Parte con la pelea, se repite sin corte y al terminar suena una fanfarria.
+- Las armas, explosiones, saltos y quejidos tienen sonido, y cada jugador su propio tono de voz. Se oyen del lado de la arena donde pasan.
+- Botones "Música" y "Efectos" y control de volumen junto a la velocidad; lo elegido queda guardado en el navegador. Se calla al cambiar de pestaña.
+- Todo es original y se genera por código: no hay audios ni melodías de otros juegos.
+
 **Simulador: parte en 1 vs 1 y buscador de jugadores (`simulador.html`)**
 - Al entrar se arma un 1 vs 1 al azar (antes 4 vs 4). Los links compartidos siguen abriendo con sus equipos.
 - Cada puesto tiene un buscador que sugiere mientras se escribe, en vez de la lista larga. Ignora símbolos y números usados como letras ("filo" encuentra a «MgL»FiL0ﾒ), perdona una letra equivocada y también busca por tipo de jugador ("artillero"). Se maneja con mouse, dedo o teclado.

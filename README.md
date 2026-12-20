@@ -15,6 +15,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `live.js` | Estado en vivo de la portada (tarjetas de servidores y barra). |
 | `livebar.js` | La misma barra en vivo para `stats.html` y `bot.html` (se inserta sola). |
 | `anuncio.js` | Mini pelea del anuncio del simulador en la portada (usa los dibujos de `personajes.js`). |
+| `sonido.js` | Música y efectos del simulador, generados por código al estilo de 8 bits (sin archivos de audio): una canción propia por mapa y los sonidos de las armas. Las melodías están en `CANCIONES`. |
 | `menu.js` | Menú desplegable en celular para todas las páginas (botón ☰, hasta 860 px). |
 | `discord.js` | Pestañas fijas de Discord y Reclutamiento (borde derecho) en todas las páginas. |
 | `api/servers.js` | Función de Vercel que consulta los servidores de juego (`/api/servers`). |

@@ -225,6 +225,11 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .vel{display:flex;gap:.2rem}
 .vel button{padding:.35rem .55rem;border-radius:7px;border:1px solid var(--line2);font:700 .72rem var(--mono);color:var(--muted)}
 .vel button.on{color:var(--fg);border-color:var(--gold)}
+.son{display:flex;gap:.2rem;align-items:center}
+.son button{padding:.35rem .55rem;border-radius:7px;border:1px solid var(--line2);font:600 .72rem var(--body);color:var(--muted);white-space:nowrap}
+.son button[aria-pressed=false]{opacity:.65;text-decoration:line-through}
+.son button[aria-pressed=true]{color:var(--fg);border-color:var(--gold)}
+.son input{width:76px;margin:0 .25rem;accent-color:var(--gold)}
 .mini #ultimas{display:none!important}
 /* últimas peleas de todos (api/peleas) */
 #pron{scroll-margin-top:90px}
@@ -322,6 +327,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
         <button class="btn" id="saltar" disabled>⏭ Saltar round</button>
         <button class="btn" id="final" disabled>⏩ Ver resultado</button>
         <div class="vel" id="vel" aria-label="Velocidad"><button data-v="2">x2</button><button data-v="4" class="on">x4</button><button data-v="8">x8</button></div>
+        <div class="son" id="son" role="group" aria-label="Sonido"><button type="button" data-s="musica">♪ Música</button><button type="button" data-s="efectos">🔊 Efectos</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Volumen" title="Volumen"></div>
       </div>
     </div>
     <div class="tabs" id="mapas" role="group" aria-label="Mapa"></div>
@@ -359,6 +365,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 
 <script src="personajes.js?v=1"></script>
 <script src="mapas.js?v=1"></script>
+<script src="sonido.js?v=1"></script>
 <script src="menu.js"></script>
 <script>
 'use strict';
@@ -819,7 +826,7 @@ MOVIL.addEventListener('change', () => { medidas(); reiniciarArena(); });
 const MENSAJE_INICIO = 'Arma los equipos y aprieta "Ver la pelea"';
 
 function reiniciarArena() {
-  cancelAnimationFrame(rafId); A = null; cerrarStats();
+  cancelAnimationFrame(rafId); A = null; cerrarStats(); D9S.parar();
   $('#saltar').disabled = $('#final').disabled = true;
   $('#jugar').textContent = '▶ Ver la pelea';
   const listo = (MINI ? sel.r.length && sel.b.length : sel.r.length === N && sel.b.length === N) && [...sel.r, ...sel.b].every(id => POR_ID[id]);
@@ -834,6 +841,7 @@ function empezar() {
   cerrarStats();
   A = {E, R, sc: {r: 0, b: 0}, ronda: null, n: 0, acc: 0, efectos: [], parts: [], textos: [], feed: [], pausa: 0, msg: null, fin: false, tFin: 0};
   E.todos.forEach(f => { f.cuerpo = {x: 0, y: 0, vx: 0, vy: 0, suelo: false, fx: 0, mira: 1, pasoT: 0, disp: 0, flash: 0, dash: 0, trail: [], escudo: 0, golpe: 0}; });
+  D9S.empezar(MAPA);
   nuevaRondaVisual();
   $('#saltar').disabled = $('#final').disabled = false;
   $('#jugar').textContent = '↻ Otra pelea';
@@ -848,13 +856,21 @@ function nuevaRondaVisual() {
   });
   pone(A.E.r, true); pone(A.E.b, false);
   A.efectos = []; A.textos = [];
-  A.msg = {t: 1.4, txt: `ROUND ${A.n}`, col: '#ffb020'};
+  A.msg = {t: 1.4, txt: `ROUND ${A.n}`, col: '#ffb020'}; son('round');
 }
 const TXT_HAB = {cabeza: ['¡A LA CABEZA!', '#5ef08a'], impressive: ['IMPRESSIVE', '#ffd23f'], remate: ['REMATE', '#ff4b3e'], esquiva: ['ESQUIVA', '#fff1b8'],
                  falla: ['FALLA', '#8e949d'], splash: ['SPLASH', '#ff7a4d'], retira: ['SE ESCONDE', '#ff4b3e']};
+// sonidos (sonido.js): salen del lado de la arena donde pasan; cada jugador tiene su propio tono de voz
+const son = (k, b, o) => D9S.fx(k, Object.assign({x: b ? b.x / AW : .5}, o));
+const tono = f => .84 + (f.p.id * 37 % 100) / 100 * .36;
 function ev(tipo, de, a, arma, d) {
   if (!A) return;
   const B = de.cuerpo, T = a ? a.cuerpo : null;
+  if (tipo === 'disparo') son(arma, B);
+  else if (tipo === 'golpe') { if (a.hp > 0) son('dolor', T, {rate: tono(a), vol: d >= 60 ? 1 : .6}); }
+  else if (tipo === 'impacto') { if (arma === 'rl' || arma === 'gl') son('boom', T); }
+  else if (tipo === 'muerte') son('muerte', T, {rate: tono(a)});
+  else if (tipo === 'hab') son(d === 'escudo' ? 'escudo' : 'hab', T, {rate: d === 'falla' || d === 'retira' ? .6 : d === 'impressive' ? 1.25 : 1});
   if (tipo === 'disparo') {
     B.disp = .18; B.mira = T.x >= B.x ? 1 : -1;
     const o = {arma, de, a, t: 0, vida: ARMAS[arma].vuelo || (arma === 'rg' ? .5 : arma === 'lg' ? .12 : arma === 'sg' ? .15 : .08), golpe: d,
@@ -918,7 +934,7 @@ function moverCuerpos(dt) {
     const o = obj.cuerpo, dx = o.x - b.x, borde = Math.min(70, AW * .1);
     // elige un punto al que ir y lo cambia seguido; nunca se queda arrinconado
     b.tm -= dt; b.rincon = b.x < borde || b.x > AW - borde ? b.rincon + dt : 0;
-    if (b.rincon > .5) { b.meta = AW * (.3 + Math.random() * .4); b.tm = 1.2; b.rincon = 0; if (b.suelo) { b.vy = -560; b.suelo = false; } }
+    if (b.rincon > .5) { b.meta = AW * (.3 + Math.random() * .4); b.tm = 1.2; b.rincon = 0; if (b.suelo) { b.vy = -560; b.suelo = false; son('salto', b, {rate: tono(f)}); } }
     else if (b.tm <= 0 || (f.oculto > 0) !== b.huye) { b.huye = f.oculto > 0; b.meta = destino(f, o, borde); b.tm = .7 + Math.random() * 1.1; }
     const amp = f.p.arq === 'electricista' ? 90 : 45, frec = f.p.arq === 'electricista' ? 2.6 : 1.7;      // strafe
     const quiere = clamp(b.meta + Math.sin((t.t + f.p.id) * frec) * amp, borde * .8, AW - borde * .8);
@@ -931,11 +947,11 @@ function moverCuerpos(dt) {
     if (b.suelo) {
       const enPlat = b.y < SUELO;
       const pad = PADS.find(p => Math.abs(p.x - b.x) < 18 && b.y === SUELO);
-      if (pad) { b.vy = -820; b.suelo = false; }
+      if (pad) { b.vy = -820; b.suelo = false; son('pad', b); }
       else if (f.p.arq === 'artillero' && (b.golpe > 0 || Math.random() < dt * .3)) {      // rocket jump
-        b.vy = -800; b.vx = dir * 320; b.suelo = false; b.golpe = 0; explosion(b.x, b.y - 4, true);
+        b.vy = -800; b.vx = dir * 320; b.suelo = false; b.golpe = 0; explosion(b.x, b.y - 4, true); son('boom', b, {vol: .6, rate: 1.15});
       }
-      else if ((o.y < b.y - 40 && Math.random() < dt * 2.5) || Math.random() < dt * (.5 * Q.salta + (enPlat ? 0 : 1.6 * Q.alto))) { b.vy = -560; b.suelo = false; }
+      else if ((o.y < b.y - 40 && Math.random() < dt * 2.5) || Math.random() < dt * (.5 * Q.salta + (enPlat ? 0 : 1.6 * Q.alto))) { b.vy = -560; b.suelo = false; son('salto', b, {rate: tono(f)}); }
       else if (o.y > b.y + 40 && enPlat && Math.random() < dt * 2 * (1 - Q.alto)) { b.y += 2; b.suelo = false; }   // baja de la plataforma
     }
     b.vy += GRAV * dt;
@@ -979,7 +995,7 @@ function bucle(ahora) {
   }
   efectos(dt, dtV);
   dibujar(ahora / 1000);
-  if (A.fin && !A.desde) { A.desde = ahora; registrarPelea(); }
+  if (A.fin && !A.desde) { A.desde = ahora; D9S.ganar(); registrarPelea(); }
   if (A.fin && A.tFin >= 0 && A.tFin + (ahora - A.desde) / 1000 > 2.2) { A.tFin = -1; mostrarStats(); return; }      // el resultado en grande y luego el marcador
   rafId = requestAnimationFrame(bucle);
 }
@@ -1074,6 +1090,7 @@ function cambiarMapa(id) {
   MAPA = id; medidas(); pintarMapas(); guardarHash(); reiniciarArena();
 }
 function pintarMapas() {
+  $('#son [data-s=musica]').title = `Canción de este mapa: ${D9S.nombre(MAPA)}`;
   $('#mapas').innerHTML = D9M.LISTA.map(m => `<button type="button" data-m="${m.id}" class="${m.id === MAPA ? 'on' : ''}" aria-pressed="${m.id === MAPA}" title="${esc(m.frase)}">${esc(m.nombre)}</button>`).join('');
 }
 function textoCentro(txt, col, tam, sub) {
@@ -1410,6 +1427,10 @@ function arrancar() {
   $('#ult-mas').onclick = () => { verTodas = true; pintarPeleas(); };
   $('#saltar').onclick = saltarRonda;
   $('#final').onclick = verFinal;
+  const pintarSon = () => { document.querySelectorAll('#son button').forEach(b => b.setAttribute('aria-pressed', D9S.ajustes[b.dataset.s])); $('#vol').value = Math.round(D9S.ajustes.vol * 100); };
+  $('#son').hidden = !D9S.hay; pintarSon();
+  $('#son').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { D9S.ajustar({[b.dataset.s]: !D9S.ajustes[b.dataset.s]}); pintarSon(); } });
+  $('#vol').addEventListener('input', e => D9S.ajustar({vol: e.target.value / 100}));
   $('#vel').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     vel = +b.dataset.v; document.querySelectorAll('#vel button').forEach(x => x.classList.toggle('on', x === b));
