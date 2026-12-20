@@ -1,15 +1,16 @@
 /* Caminos sobre los mapas reales del server, para las peleas simuladas (simulador.html).
    El piso (rounds/mapas/<mapa>.json) son las celdas que pisaron los jugadores en las partidas grabadas.
-   D9N.crear(celdas, lado) -> nav · nav.ruta(a, b) -> tramos · nav.piso(x, y, z) -> altura del suelo · nav.abierto(p, q) -> 0 a 1 */
+   D9N.crear(celdas, lado, {pads, tele}) -> nav · nav.ruta(a, b) -> tramos · nav.piso(x, y, z) -> altura del suelo · nav.abierto(p, q) -> 0 a 1 */
 (function () {
   'use strict';
   const ALTO = 8, DIR = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
-  function crear(L, c) {                                   // L: [[x, y, z]...] en celdas; z en pasos de 8 unidades
+  // extra: {pads: [[x, y, z, cima x, y, z, cae x, y, z, segundos]], tele: [[x, y, z, ancho, fondo, alto, sale x, y, z]]} (mapas/indice.json)
+  function crear(L, c, extra) {                                   // L: [[x, y, z]...] en celdas; z en pasos de 8 unidades
     const n = L.length, en = new Map(), clave = (x, y) => x * 4096 + y, sale = L.map(() => []);
     L.forEach(([x, y], i) => { const k = clave(x, y), l = en.get(k); if (l) l.push(i); else en.set(k, [i]); });
     const P = L.map(([x, y, z]) => [(x + .5) * c, (y + .5) * c, z * ALTO]);
     const lejos = (i, j) => Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]);
-    const une = (i, j, tipo, extra) => sale[i].push([j, lejos(i, j) + Math.abs(P[i][2] - P[j][2]) * .5 + extra, tipo]);
+    const une = (i, j, tipo, mas, dato) => sale[i].push([j, lejos(i, j) + Math.abs(P[i][2] - P[j][2]) * .5 + mas, tipo, dato]);
     L.forEach(([x, y, z], i) => {
       for (const [dx, dy] of DIR) {
         let sigue = false;
@@ -23,6 +24,12 @@
         }
       }
     });
+    // jump pads y portales: del lugar donde están al lugar donde dejan
+    const junto = (x, y, z, r) => { let m = -1, v = r; P.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y) + Math.abs(p[2] - z) * .7; if (d < v) { v = d; m = i; } }); return m; };
+    for (const p of extra && extra.pads || []) if (p.length > 6) {
+      const i = junto(p[0], p[1], p[2], 150), j = junto(p[6], p[7], p[8], 110); if (i >= 0 && j >= 0 && i !== j) sale[i].push([j, 130, 'pad', p]);
+    }
+    for (const p of extra && extra.tele || []) { const i = junto(p[0], p[1], p[2], 170), j = junto(p[6], p[7], p[8], 170); if (i >= 0 && j >= 0 && i !== j) sale[i].push([j, 60, 'portal', p]); }
     // zona más grande donde desde cualquier punto se llega a cualquier otro
     const alcanza = (desde, red) => { const v = new Uint8Array(n), p = [desde]; v[desde] = 1; while (p.length) for (const [j] of red[p.pop()]) if (!v[j]) { v[j] = 1; p.push(j); } return v; };
     const alReves = () => { const r = L.map(() => []); sale.forEach((l, i) => l.forEach(e => r[e[0]].push([i]))); return r; };
@@ -63,9 +70,9 @@
       const mete = (i, f) => { let k = M.push([f, i]) - 1; while (k) { const p = (k - 1) >> 1; if (M[p][0] <= M[k][0]) break; [M[p], M[k]] = [M[k], M[p]]; k = p; } };
       const saca = () => { const r = M[0], u = M.pop(); if (M.length) { M[0] = u; let k = 0; for (;;) { let h = 2 * k + 1; if (h >= M.length) break; if (h + 1 < M.length && M[h + 1][0] < M[h][0]) h++; if (M[k][0] <= M[h][0]) break; [M[h], M[k]] = [M[k], M[h]]; k = h; } } return r[1]; };
       g[a] = 0; mete(a, 0);
-      while (M.length) { const i = saca(); if (i === b) break; if (listo[i]) continue; listo[i] = 1; for (const [j, v, t] of sale[i]) if (vale[j] && g[i] + v < g[j]) { g[j] = g[i] + v; de[j] = i; tp[j] = t; mete(j, g[j] + lejos(j, b)); } }
+      while (M.length) { const i = saca(); if (i === b) break; if (listo[i]) continue; listo[i] = 1; for (const [j, v, t, dato] of sale[i]) if (vale[j] && g[i] + v < g[j]) { g[j] = g[i] + v; de[j] = i; tp[j] = [t, dato]; mete(j, g[j] + lejos(j, b)); } }
       if (a !== b && de[b] < 0) return [];
-      const R = []; for (let i = b; i !== a; i = de[i]) R.push({p: P[i], t: tp[i]}); R.reverse();
+      const R = []; for (let i = b; i !== a; i = de[i]) R.push({p: P[i], t: tp[i][0], dato: tp[i][1]}); R.reverse();
       const S = []; let desde = P[a];
       for (let i = 0; i < R.length; i++) {
         if (R[i].t === 'anda') while (i + 1 < R.length && R[i + 1].t === 'anda' && recto(desde, R[i + 1].p)) i++;

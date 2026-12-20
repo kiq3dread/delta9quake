@@ -421,7 +421,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
       <li><b>Cuánto aguanta:</b> sus muertes por round. Quien muere menos, recibe menos daño.</li>
       <li>Con pocas partidas, sus números se acercan al promedio del servidor (para que una buena noche no lo haga invencible).</li>
       <li><b>Arquetipo:</b> su tipo de jugador le da una habilidad de ataque y una de defensa (ver arriba). Cambian <b>cómo</b> pelea, no cuánto vale: lo que dan por un lado se descuenta de su daño, así que con las mismas estadísticas ningún tipo le gana a otro. Quien no tiene tipo todavía se mueve según su arma principal, sin habilidad. Apaga <b>✨ Habilidades</b> para que pelee solo con sus números.</li>
-      <li><b>Partidas reales:</b> el marcador, los kills, el daño, la precisión y las medallas del final son los de esa partida. Si el servidor la grabó, se repite tal cual pasó: los movimientos, las armas, cada disparo, el daño, las muertes y los tiempos son los reales, y puedes ver cada round por separado. El piso del mapa se arma con los lugares que pisaron los jugadores. Si no hay grabación, los movimientos y el orden de los rounds son una recreación.</li>
+      <li><b>Partidas reales:</b> el marcador, los kills, el daño, la precisión y las medallas del final son los de esa partida. Si el servidor la grabó, se repite tal cual pasó: los movimientos, las armas, cada disparo, el daño, las muertes y los tiempos son los reales, y puedes ver cada round por separado. Los mapas son los del juego vistos en 3/4, con sus jump pads (verde) y portales (morado); se recortan las paredes que tapan el piso. Si no hay grabación, los movimientos y el orden de los rounds son una recreación.</li>
       <li>Todos parten cada round con la misma vida, como en CA. Gana el primero en llegar a <b>10 rounds</b>. El pronóstico juega <b id="nsim">500</b> partidas completas.</li>
     </ul>
   </section>
@@ -429,8 +429,8 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 
 <script src="personajes.js?v=4"></script>
 <script src="mapas.js?v=1"></script>
-<script src="pisos.js?v=1"></script>
-<script src="sonido.js?v=4"></script>
+<script src="pisos.js?v=2"></script>
+<script src="sonido.js?v=5"></script>
 <script src="menu.js"></script>
 <script src="sesion.js?v=1"></script>
 <script>if (!document.body.classList.contains('mini')) document.body.append(Object.assign(document.createElement('script'), {src: 'livebar.js?v=2'}));      // barra de servidores; en la ventana pequeña no</script>
@@ -524,7 +524,7 @@ function nuevaRonda(E, R) {
   for (const f of E.todos) {
     Object.assign(f, {hp: EHP, vivo: true, tgt: null, quedan: 0, arma: elegirArma(f, R), cd: .3 + R() * .8,
                       fase: R() < .5 ? 'pelea' : 'mueve', tf: R() * 1.5,
-                      marca: 0, racha: 0, oculto: 0, yaOculto: false, ini: 0, recR: 0, ultK: -9});
+                      marca: 0, racha: 0, ks: [], oculto: 0, yaOculto: false, ini: 0, recR: 0, ultK: -9});
   }
   return r;
 }
@@ -538,8 +538,10 @@ function dañar(r, de, a, d, arma, ev) {
     a.vivo = false; de.m.k++; de.r.k++; a.m.d++;
     if (det) {
       de.m.arm[arma].k++;
-      if (!r.primera) { r.primera = true; de.m.med.primera++; }
-      if (r.t - de.ultK <= 2) de.m.med.doble++;
+      if (!r.primera) { r.primera = true; de.m.med.primera++; if (ev && r.eq.r.length > 1) ev('medalla', de, de, arma, 'FIRSTFRAG'); }
+      de.ks = de.ks.filter(t => r.t - t <= 4); de.ks.push(r.t);
+      const doble = r.t - de.ultK <= 2; if (doble) de.m.med.doble++;
+      if (de.ks.length === 3) { de.m.med.santa++; ev && ev('medalla', de, de, arma, 'HOLYSHIT'); } else if (doble && ev) ev('medalla', de, de, arma, 'EXCELLENT');
       de.ultK = r.t;
     }
     ev && ev('muerte', de, a, arma); }
@@ -591,7 +593,7 @@ function paso(r, R, ev) {
     else d = (f.arma === 'rl' && R() < .35) ? 20 + R() * 25 : 0;      // salpicadura del rocket
     if (r.eq.det) {
       const w = f.m.arm[f.arma]; w.t++; w.a += acierto;
-      if (f.arma === 'rg') { if (acierto) { if (++f.m.rails === 2) { f.m.rails = 0; f.m.med.rail++; } } else f.m.rails = 0; }
+      if (f.arma === 'rg') { if (acierto) { if (++f.m.rails === 2) { f.m.rails = 0; f.m.med.rail++; ev && ev('medalla', f, f, 'rg', 'IMPRESSIVE'); } } else f.m.rails = 0; }
     }
     if (HAB && f.p.tipo) d *= ajuste(f);
     // habilidades de ataque
@@ -631,7 +633,7 @@ function paso(r, R, ev) {
     const hr = r.eq.r.reduce((s, f) => s + (f.vivo ? f.hp : 0), 0), hb = r.eq.b.reduce((s, f) => s + (f.vivo ? f.hp : 0), 0);
     r.fin = hr === hb ? (R() < .5 ? 'r' : 'b') : hr > hb ? 'r' : 'b';
   }
-  if (r.fin && r.eq.det) { r.eq.t += r.t; for (const f of r.eq[r.fin]) if (f.vivo && f.recR <= 0) f.m.med.perfecta++; }
+  if (r.fin && r.eq.det) { r.eq.t += r.t; for (const f of r.eq[r.fin]) if (f.vivo && f.recR <= 0) { f.m.med.perfecta++; ev && ev('medalla', f, f, f.arma, 'PERFECT'); } }
   return r.fin;
 }
 function equipo(pr, pb, det) {
@@ -642,7 +644,7 @@ function equipo(pr, pb, det) {
     E.det = true; E.t = 0;
     for (const f of E.todos) {
       f.m.arm = {}; for (const k in ARMAS) f.m.arm[k] = {t: 0, a: 0, d: 0, k: 0};
-      f.m.rails = 0; f.m.med = {rail: 0, doble: 0, primera: 0, perfecta: 0};
+      f.m.rails = 0; f.m.med = {rail: 0, doble: 0, primera: 0, perfecta: 0, aire: 0, santa: 0};
     }
   }
   const lr = {rival: E.b, mates: E.r, id: 'r'}, lb = {rival: E.r, mates: E.b, id: 'b'};
@@ -920,7 +922,17 @@ async function cargarPiso(id) {
   if (!PISOS.includes(id)) return pisos[id] = null;
   const d = await fetch(`rounds/mapas/${id}.json`).then(r => r.ok ? r.json() : null).catch(() => undefined);
   if (d === undefined) return null;                // sin conexión: se vuelve a intentar
-  return pisos[id] = d && d.p && d.p.length ? {piso: d} : null;
+  const real = await cargarDibujo(id);
+  return pisos[id] = d && d.p && d.p.length ? {piso: d, real} : null;
+}
+// el dibujo del mapa verdadero (mapas/<mapa>.webp) con sus jump pads y portales; si falta, se ve el piso de baldosas
+let INDICE = null;
+const dibujos = {};
+function cargarDibujo(id) {
+  INDICE = INDICE || fetch('mapas/indice.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => { INDICE = null; return {}; });
+  return dibujos[id] = dibujos[id] || INDICE.then(t => t[id] ? new Promise(si => {
+    const q = new Image(); q.onload = () => si({...t[id], q, giro: !!t[id].giro}); q.onerror = () => { delete dibujos[id]; si(null); }; q.src = `mapas/${id}.webp?v=1`;
+  }) : (delete dibujos[id], null));
 }
 async function cargarMapas() {
   const j = await fetch('mapas-reales.json').then(r => r.json()).catch(() => null); if (!j) return;
@@ -1003,9 +1015,20 @@ function decir(f, que, o = {}) {
   if (va) u[que] = t;
   return va;
 }
+// medallas: el nombre sobre el jugador, su ícono en la lista de su equipo y la voz del anunciador
+const MED_ANUNCIO = {MIDAIR: 'ROCKET AIR', HOLYSHIT: 'HOLY SHIT!'};
+function medalla(f, k) {
+  const b = f.cuerpo, m = MED_REAL[k] || ['✪', 'Holy shit'];
+  const orilla = (MOVIL.matches ? 112 : 158) * U + 75 * U;      // que no quede debajo de las listas
+  A.textos.push({x: clamp(b.x, orilla, AW - orilla), y: Math.max(b.y - 66 * U, 110 * U), t: 0, txt: m[0] + ' ' + (MED_ANUNCIO[k] || m[1].toUpperCase()), col: k === 'HOLYSHIT' ? '#ff6b4a' : '#ffd23f', big: true});
+  f.medalla = {ic: m[0], t: performance.now()};
+  son('medalla', b); D9S.medalla(k);
+}
 function ev(tipo, de, a, arma, d) {
   if (!A) return;
+  if (tipo === 'medalla') return medalla(de, d);
   const B = de.cuerpo, T = a ? a.cuerpo : null;
+  if (tipo === 'impacto' && arma === 'rl' && d >= 60 && a.vivo && !A.mov && (T.alza > 34 || T.salto && T.salto.h > 60 || !A.vista && !T.suelo && Math.abs(T.vy) > 60) && Math.abs(A.ronda.t - (de.aireT ?? -20)) > 12) { de.aireT = A.ronda.t; de.m.med.aire++; medalla(de, 'MIDAIR'); }
   if (tipo === 'disparo') son(arma, B);
   else if (tipo === 'golpe') { if (a.hp > 0 && !(d >= 25 && decir(a, 'dolor', {corto: d < 75 || Math.random() < .4}))) son('dolor', T, {rate: tono(a), vol: d >= 60 ? 1 : .6}); }
   else if (tipo === 'impacto') { if (arma === 'rl' || arma === 'gl') son('boom', T); }
@@ -1041,6 +1064,8 @@ function ev(tipo, de, a, arma, d) {
   } else if (tipo === 'hab') {
     const tag = d;
     if (tag === 'escudo') { T.escudo = .3; return; }
+    if (tag === 'cabeza') return medalla(de, 'HEADSHOT');
+    if (tag === 'impressive') return;                // ya sale como medalla
     const x = TXT_HAB[tag]; if (!x) return;
     const sobre = tag === 'impressive' ? B : T;
     A.textos.push({x: sobre.x, y: sobre.y - 78 * U, t: 0, txt: x[0], col: x[1], big: true});
@@ -1173,7 +1198,8 @@ function efectos(dt, dtV) {
 }
 // ===================== marcador final =====================
 const MEDALLAS = [['rail', '⚡', 'Impressive', 'dos rails seguidos'], ['doble', '✦', 'Excellent', 'dos kills en 2 segundos'],
-  ['primera', '➊', 'First frag', 'primera kill del round'], ['perfecta', '◆', 'Perfect', 'ganó el round sin recibir daño']];
+  ['primera', '➊', 'First frag', 'primera kill del round'], ['perfecta', '◆', 'Perfect', 'ganó el round sin recibir daño'],
+  ['aire', '➹', 'Rocket air', 'rocket directo a un rival en el aire'], ['santa', '✪', 'Holy shit', '3 kills en 4 segundos']];
 const nfm = x => Math.round(x).toLocaleString('es-CL');
 const pct = (a, t) => t ? (a / t * 100).toFixed(1) + '%' : '–';
 function precision(f) { if (f.m.acc !== undefined) return f.m.acc == null ? '–' : f.m.acc.toFixed(1) + '%'; let t = 0, a = 0; for (const k in f.m.arm) { t += f.m.arm[k].t; a += f.m.arm[k].a; } return pct(a, t); }
@@ -1267,6 +1293,27 @@ function rotuloMapa() {                   // el mapa, bajo el marcador (o arriba
   const w = Math.max(ctx.measureText(txt).width + 20 * U, A ? 220 * U : 0);
   ctx.fillStyle = 'rgba(0,0,0,.65)'; ctx.fillRect(AW / 2 - w / 2, y, w, 20 * U);
   ctx.fillStyle = '#ffb020'; ctx.fillText(txt, AW / 2, y + 14.5 * U); ctx.restore();
+}
+function listaEquipo(l) {                  // los jugadores de un equipo al costado, con la energía que les queda; devuelve dónde termina
+  const eq = A.E[l], rojo = l === 'r', an = (MOVIL.matches ? 112 : 158) * U, al = Math.min(30, 250 / eq.length) * U, x0 = rojo ? 6 : AW - 6 - an, y0 = 8 + 23 * U + 3, max = A.mov ? 300 : EHP, ahora = performance.now();
+  ctx.save(); ctx.fillStyle = 'rgba(6,8,12,.62)'; ctx.fillRect(x0, y0, an, al * eq.length + 4 * U);
+  ctx.fillStyle = rojo ? '#ff5a4a' : '#4ea1ff'; ctx.fillRect(rojo ? x0 : x0 + an - 3, y0, 3, al * eq.length + 4 * U);
+  eq.forEach((f, i) => {
+    const y = y0 + 3 * U + i * al, hp = f.vivo ? Math.max(0, f.hp) : 0, v = Math.min(1, hp / max), xt = x0 + (rojo ? 9 : 5) * U, xb = xt + 20 * U, ab = an - 34 * U, e = (al - 4 * U) / 22;
+    f.hpv = f.hpv === undefined || f.hpv < v ? v : f.hpv + (v - f.hpv) * .08;      // la parte clara que baja de a poco muestra el golpe
+    ctx.globalAlpha = f.vivo ? 1 : .42;
+    D9P.dibujar(ctx, personajeDe(f.p), l, colorTipo(f.p.tipo), xt, y + e, Math.min(e, U), 0, rojo ? 1 : -1);
+    ctx.font = `600 ${11 * U}px Inter, sans-serif`; ctx.textAlign = 'left'; ctx.fillStyle = rojo ? '#ffc9c2' : '#cfe4ff';
+    const med = f.medalla && ahora - f.medalla.t < 2600, sitio = ab - (med ? 40 : 26) * U; let n = f.p.nombre;
+    if (ctx.measureText(n).width > sitio) { while (n.length > 1 && ctx.measureText(n + '…').width > sitio) n = n.slice(0, -1); n += '…'; }
+    ctx.fillText(n, xb, y + 11 * U);
+    ctx.textAlign = 'right'; ctx.font = `700 ${11 * U}px "JetBrains Mono", monospace`; ctx.fillStyle = f.vivo ? '#fff' : '#9aa0a8'; ctx.fillText(f.vivo ? Math.ceil(hp) : '✖', xb + ab, y + 11 * U);
+    if (med) { ctx.globalAlpha = 1; ctx.fillStyle = '#ffd23f'; ctx.font = `700 ${14 * U}px sans-serif`; ctx.fillText(f.medalla.ic, xb + ab - 24 * U, y + 12 * U); }
+    const yb = y + 15 * U, hb = Math.min(7 * U, al - 18 * U); ctx.fillStyle = '#1b1f27'; ctx.fillRect(xb, yb, ab, hb);
+    ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.fillRect(xb, yb, ab * f.hpv, hb);
+    ctx.fillStyle = v > .5 ? '#4ade6b' : v > .25 ? '#ffb020' : '#ff5d6c'; ctx.fillRect(xb, yb, ab * v, hb);
+  });
+  ctx.restore(); return y0 + al * eq.length + 4 * U;
 }
 function textoCentro(txt, col, tam, sub) {
   ctx.save(); ctx.textAlign = 'center'; ctx.font = `700 ${tam}px "Chakra Petch", sans-serif`;
@@ -1404,10 +1451,11 @@ function dibujar(t) {
   ctx.font = `700 ${12 * U}px "Chakra Petch", sans-serif`;
   ctx.textAlign = 'left'; ctx.fillStyle = '#ff5a4a'; ctx.fillText(`ROJO ${A.E.r.filter(f => f.vivo).length}/${A.E.r.length}`, 12, 8 + 16 * U);
   ctx.textAlign = 'right'; ctx.fillStyle = '#4ea1ff'; ctx.fillText(`AZUL ${A.E.b.filter(f => f.vivo).length}/${A.E.b.length}`, AW - 12, 8 + 16 * U);
+  listaEquipo('r'); const bajoB = listaEquipo('b');
   // kill feed
   ctx.font = `600 ${12 * U}px Inter, sans-serif`; ctx.textAlign = 'right';
   A.feed.forEach((k, i) => {
-    const y = 76 * U + i * 20 * U, txt = `${k.de}  [${armaDe(k.arma).nom}]  ${k.a}`;
+    const y = bajoB + 20 * U + i * 20 * U, txt = `${k.de}  [${armaDe(k.arma).nom}]  ${k.a}`;
     const w = ctx.measureText(txt).width + 12;
     ctx.globalAlpha = Math.min(1, k.t); ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(AW - 14 - w, y - 13 * U, w, 18 * U);
     ctx.fillStyle = k.lr === 'r' ? '#ffb3aa' : '#b8d8ff'; ctx.fillText(txt, AW - 20, y);
@@ -1612,26 +1660,52 @@ async function cargarMov(R) {                              // deja R.mov = null 
   if (R.mov !== undefined) return R.mov;
   return R.espera = R.espera || (async () => {
     const trae = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), m = R.m;
-    const [d, piso] = await Promise.all([trae(`rounds/${m.id}-mov.json?v=2`), trae(`rounds/mapas/${m.map.toLowerCase().replace(/[^a-z0-9_-]/g, '_')}.json`)]);
+    const [d, piso, real] = await Promise.all([trae(`rounds/${m.id}-mov.json?v=2`), trae(`rounds/mapas/${idMapa(m.map)}.json`), cargarDibujo(idMapa(m.map))]);
     const js = [...m.red, ...m.blue];
     if (!d || d.date !== m.date || !piso || !piso.p.length || js.some(j => !d.p.includes(j.sh))) return R.mov = null;
-    d.orden = js.map(j => d.p.indexOf(j.sh)); d.piso = piso;
+    d.orden = js.map(j => d.p.indexOf(j.sh)); d.piso = piso; d.real = real;
     return R.mov = d;
   })();
 }
-const pisoDe = d => { if (!d.dib) d.dib = prepararPiso(d.piso); GIRO = d.dib.giro; return d.dib; };
+const pisoDe = d => { if (!d.dib) d.dib = d.real || prepararPiso(d.piso); GIRO = d.dib.giro; return d.dib; };
 function dibujarPiso() {
   const p = pisoDe(A ? A.vista : vista()), g = ctx.createLinearGradient(0, 0, 0, AH); g.addColorStop(0, '#12161f'); g.addColorStop(1, '#07080b');
   ctx.fillStyle = g; ctx.fillRect(0, 0, AW, AH);
   if (!CAM || !A) CAM = {k: Math.min((AW - 30) / p.w, (AH - 80) / p.h), x: p.x + p.w / 2, y: p.y + p.h / 2};
   ctx.save(); ctx.imageSmoothingEnabled = true; ctx.drawImage(p.q, (p.x - CAM.x) * CAM.k + AW / 2, (p.y - CAM.y) * CAM.k + AH / 2 + 22, p.w * CAM.k, p.h * CAM.k); ctx.restore();
+  if (p.pads) dibujarSaltos(p, performance.now() / 1000);
+}
+function dibujarSaltos(p, t) {                             // jump pads (verde) y portales (morado), donde están en el mapa
+  const k = CAM.k, elipse = (x, y, rx, ry) => { ctx.beginPath(); ctx.ellipse(x, y, Math.max(.1, rx), Math.max(.1, ry), 0, 0, 7); };
+  ctx.save();
+  for (const d of p.pads) {
+    const [x, y] = enPantalla(d[0], d[1], d[2] + 4), r = 34 * k;
+    ctx.fillStyle = 'rgba(74,222,107,.22)'; elipse(x, y, r, r * .55); ctx.fill();
+    ctx.strokeStyle = '#4ade6b'; ctx.lineWidth = Math.max(1.2, 3 * k); elipse(x, y, r, r * .55); ctx.stroke();
+    for (let i = 0; i < 3; i++) { const q = (t * .9 + i / 3) % 1; ctx.globalAlpha = (1 - q) * .8; elipse(x, y - q * 95 * k, r * (1 - q * .45), r * .55 * (1 - q * .45)); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+    if (d.length > 6) {                                    // por dónde vuela
+      ctx.fillStyle = '#b6ffc6';
+      for (let i = 0; i < 9; i++) { const q = (i + t * 1.2 % 1) / 9, s = q * d[9], T = Math.sqrt((d[5] - d[2]) / 400), z = d[2] + T * 800 * s - 400 * s * s, [a, b] = enPantalla(d[0] + (d[6] - d[0]) * q, d[1] + (d[7] - d[1]) * q, Math.max(z, Math.min(d[2], d[8])));
+        ctx.globalAlpha = .55 * Math.sin(q * Math.PI); const l = Math.max(1.5, 5 * k); ctx.fillRect(a - l / 2, b - l / 2, l, l); }
+      ctx.globalAlpha = 1;
+    }
+  }
+  for (const d of p.tele) {
+    const [x, y0] = enPantalla(d[0], d[1], d[2]), rx = clamp(Math.max(d[3], d[4]) / 2, 26, 60) * k, ry = clamp(d[5] / 2, 40, 64) * .8 * k, y = y0 - ry, g = ctx.createRadialGradient(x, y, 0, x, y, Math.max(1, ry));
+    g.addColorStop(0, 'rgba(240,225,255,.95)'); g.addColorStop(.45, 'rgba(168,85,247,.75)'); g.addColorStop(1, 'rgba(76,29,149,.35)');
+    ctx.fillStyle = g; elipse(x, y, rx, ry); ctx.fill(); ctx.strokeStyle = '#d8b4fe'; ctx.lineWidth = Math.max(1.2, 3 * k); ctx.stroke();
+    for (let i = 0; i < 3; i++) { const q = 1 - (t * .7 + i / 3) % 1; ctx.globalAlpha = (1 - q) * .9; elipse(x, y, rx * q, ry * q); ctx.stroke(); }
+    ctx.globalAlpha = .55 + .25 * Math.sin(t * 4); const [a, b] = enPantalla(d[6], d[7], d[8]); ctx.setLineDash([5, 4]); elipse(a, b, 30 * k, 17 * k); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;      // por dónde sale
+  }
+  ctx.restore();
 }
 function rondaMov() {
   const d = A.mov.r[A.n], n = A.mov.orden;
   A.ronda = {d, t: 0, q: 0, i: 0, fin: null, pend: [], primero: Math.min(...d.e.filter(e => e[1] === 'p' || e[1] === 'h').map(e => e[0]))};
   A.E.todos.forEach((f, i) => {
     const k = n[i], s = d.j[k];
-    Object.assign(f, {k, pos: s ? posiciones(s) : null, hp: d.h[k], vivo: !!s, armas: d.a[k], ai: -3, arma: 'rl', fuego: 0, fase: 'mov', tgt: null, oculto: 0, marca: 0, toca: null, sonT: 0});
+    Object.assign(f, {k, pos: s ? posiciones(s) : null, hp: d.h[k], vivo: !!s, armas: d.a[k], ai: -3, arma: 'rl', fuego: 0, ks: [], fase: 'mov', tgt: null, oculto: 0, marca: 0, toca: null, sonT: 0});
     Object.assign(f.cuerpo, {flash: 0, dash: 0, trail: [], escudo: 0, golpe: 0, disp: 0, vx: 0, suelo: true});
   });
   CAM = null; A.efectos = []; A.textos = []; A.parts = []; A.rayos = [];
@@ -1669,7 +1743,7 @@ function camara(dt) {                                      // sigue a los que es
 }
 // --------- pelea simulada sobre un mapa real: cada uno busca su distancia caminando por el piso aprendido (pisos.js) ---------
 const LEJOS = {lg: 380, rg: 850, rl: 500, sg: 230, gl: 430, pg: 420, mg: 600};      // a qué distancia pelea con cada arma, en unidades del juego
-const navDe = v => v.nav || (v.nav = D9N.crear(prepararPiso(v.piso, true), v.piso.c));
+const navDe = v => { if (!v.nav) { v.nav = D9N.crear(prepararPiso(v.piso, true), v.piso.c, v.real); pisoDe(v); } return v.nav; };
 const rivalDe = f => f.tgt && f.tgt.vivo ? f.tgt : f.lado.rival.find(x => x.vivo);
 const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) + Math.abs(a[2] - b[2]) * .6;
 const alguno = l => l[Math.floor(Math.random() * l.length)];
@@ -1720,6 +1794,14 @@ function moverPiso(dt) {
       let anda = b.va * dt;
       while (anda > 0 && b.ruta.length) {
         const r = b.ruta[0], dx = r.p[0] - w[0], dy = r.p[1] - w[1], d = Math.hypot(dx, dy);
+        if (r.t === 'portal') {                            // entra por un lado y aparece en el otro
+          for (const q of [w, r.p]) { const [x, y] = enPantalla(q[0], q[1], q[2] + 30); for (let i = 0; i < 14; i++) A.parts.push({x, y, vx: (Math.random() - .5) * 160, vy: (Math.random() - .7) * 160, t: .6, col: i % 2 ? '#d8b4fe' : '#a855f7', s: 4}); }
+          w[0] = r.p[0]; w[1] = r.p[1]; w[2] = r.p[2]; b.trail = []; b.ruta.shift(); son('pad', b, {rate: 1.5}); break;
+        }
+        if (r.t === 'pad') {
+          const T = r.dato[9], cima = r.dato[5]; son('pad', b); b.alza = 0; b.vz = 0;
+          b.salto = {a: w.slice(), b: r.p, t: 0, T, h: Math.max(40, cima - (w[2] + r.p[2]) / 2)}; break;
+        }
         if (r.t !== 'anda') {
           const vuela = r.t === 'vuela', sube = Math.max(0, r.p[2] - w[2]);
           b.salto = {a: w.slice(), b: r.p, t: 0, T: Math.max(vuela ? .75 : .34, d / 420), h: r.t === 'cae' ? 14 : 34 + sube * .35}; b.alza = 0; b.vz = 0;
@@ -1773,8 +1855,9 @@ function pasoMov(dt) {
       const a = quien(e[3]); if (!a) continue;
       a.vivo = false; a.hp = 0; a.m.d++; if (f) f.m.k++;
       ev('muerte', f || a, a, e[4]);
+      if (f && f !== a) { f.ks = (f.ks || []).filter(t => r.t >= t && r.t - t <= 4); f.ks.push(r.t); if (f.ks.length === 3) medalla(f, 'HOLYSHIT'); }
     } else if (tipo === 'm' && f && MED_VER.has(e[3]) && MED_REAL[e[3]]) {
-      const b = f.cuerpo; A.textos.push({x: b.x, y: b.y - 62, t: 0, txt: MED_REAL[e[3]][1].toUpperCase(), col: '#ffd23f', big: true});
+      medalla(f, e[3]);
     }
   }
   r.pend = r.pend.filter(e => { if (e[4] > r.q) return true; const [x, y] = enPantalla(e[8] * 8, e[9] * 8, e[10] * 8); if (e[3] === 'rl' || e[3] === 'gl') { explosion(x, y, CAM.k < .45); son('boom', {x}); } return false; });

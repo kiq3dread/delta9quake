@@ -3,7 +3,7 @@
      por segundo). Las melodías están más abajo, en CANCIONES.
    - Efectos: armas, quejidos, saltos y explosiones hechos con osciladores y ruido. No son grabaciones de ningún juego.
    El mismo archivo corre en un Worker para calcular sin trabar la página.
-   Uso: D9S.empezar('bastion') · D9S.parar() · D9S.ganar() · D9S.fx('rg', {x: 0..1, rate}) · D9S.ajustar({musica, efectos, vol}) */
+   Uso: D9S.medalla('IMPRESSIVE') · D9S.empezar('bastion') · D9S.parar() · D9S.ganar() · D9S.fx('rg', {x: 0..1, rate}) · D9S.ajustar({musica, efectos, vol}) */
 (function () {
   const SR = 32000, CUADRO = Math.round(SR / 60), TAU = Math.PI * 2;
 
@@ -209,6 +209,7 @@
     pad() { let p = 0; return hacer(.32, t => { p += (160 + 900 * t * t * 9) / SR; return (p % 1 < .5 ? 1 : -1) * Math.exp(-t * 8); }, 2, 15); },
     escudo: () => hacer(.35, t => [523, 1237, 1846, 2711].reduce((s, f, i) => s + Math.sin(TAU * f * t) * Math.exp(-t * (9 + i * 5)) / (i + 1), 0), 2, 50),
     hab() { let p = 0; return hacer(.24, t => { p += hz([76, 81, 88][Math.min(2, Math.floor(t * 18))]) / SR; return (p % 1 < .25 ? 1 : -1) * Math.exp(-t * 6); }, 2, 15); },
+    medalla() { let p = 0, q = 0; return hacer(.5, t => { const n = hz([72, 79, 84, 91][Math.min(3, Math.floor(t * 22))]); p += n / SR; q += n * 1.5 / SR; return ((p % 1 < .25 ? 1 : -1) * .7 + Math.sin(q * TAU) * .5) * Math.exp(-t * 6); }, 2, 30); },
     round() { const r = azar(13), lp = bajo(); let p = 0, q = 0; return hacer(.6, t => { p += 110 / SR; q += 164.8 / SR; return lp(diente(p) + diente(q) + diente(p * 2.005) * .5, rampa(t, 3800, 500, 4)) * Math.exp(-t * 4.5) + r() * .5 * Math.exp(-t * 40); }); },
   };
   const calcular = que => que === 'efectos' ? Object.fromEntries(Object.entries(EFECTOS).map(([k, f]) => [k, [f()]])) : {musica: que === 'triunfo' ? triunfo() : cancion(que)};
@@ -221,11 +222,14 @@
   // ===================== reproducción =====================
   const FUENTE = document.currentScript && document.currentScript.src, CLAVE = 'd9-sonido', AC = window.AudioContext || window.webkitAudioContext;
   // volumen de cada efecto y segundos mínimos entre dos iguales (a x8 se juntarían demasiados)
-  const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .5, muerte: .75, salto: .22, pad: .3, escudo: .25, hab: .28, round: .5};
+  const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .5, muerte: .75, salto: .22, pad: .3, escudo: .25, hab: .28, round: .5, medalla: .3};
   // voces de los personajes (voces/*.d9v): 2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar
   const VOCES = {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6], muerte: [7, 8], gana: [9, 10]}, RANGO = {dolor: 1, poder: 2, celebra: 3, muerte: 4, gana: 5}, V_SR = 16000;
   const habla = new Map(), turno = {}, hablando = new Map();
   const citas = new Set();
+  // anunciador de medallas (voces/locutor.d9v): voz de sintetizador hecha para el sitio, no son los audios del juego
+  const LOCUTOR = ['IMPRESSIVE', 'EXCELLENT', 'HEADSHOT', 'MIDAIR', 'COMBOKILL', 'REVENGE', 'FIRSTFRAG', 'PERFECT', 'PERFORATED', 'HUMILIATION', 'RAMPAGE', 'HOLYSHIT'];
+  let anuncia = null, cola = [];
   const EXTRA = {jesus: {dolor: [11, 12], celebra: [13, 14, 15, 16, 17], poder: [18, 19], muerte: [20, 21], gana: [22]}};      // frases de más, al final de su archivo
   const frasesDe = (pj, que) => VOCES[que].concat(EXTRA[pj] ? EXTRA[pj][que] : []);
   const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15}, MAX_VOCES = 18;
@@ -299,7 +303,15 @@
     habla.set(pj, null);
     fetch(new URL('voces/' + pj + '.d9v?v=2', FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
   }
-  function callar(seg = .05) { citas.forEach(clearTimeout); citas.clear(); for (const v of hablando.values()) v.cortar(seg); hablando.clear(); }
+  function anunciar() {
+    const V = habla.get('locutor'); if (anuncia || !cola.length || !V) return;
+    const k = cola.shift(), s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime; g.gain.value = .85; s.buffer = V.frases[LOCUTOR.indexOf(k)]; s.connect(g); g.connect(gVoz); anuncia = {s, g};
+    s.onended = () => { if (anuncia && anuncia.s === s) { anuncia = null; anunciar(); } }; s.start();
+    if (aj.musica) { gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(.42, t, .05); gMus.gain.setTargetAtTime(.8, t + s.buffer.duration, .25); }
+  }
+  function callar(seg = .05) {
+    cola = []; if (anuncia) { const {s, g} = anuncia; anuncia = null; g.gain.setTargetAtTime(0, cx.currentTime, seg / 3); try { s.stop(cx.currentTime + seg * 1.5); } catch { /* ya terminó */ } }
+    citas.forEach(clearTimeout); citas.clear(); for (const v of hablando.values()) v.cortar(seg); hablando.clear(); }
 
   window.D9S = {
     hay: !!AC, CANCIONES, ajustes: aj, calcular,
@@ -307,7 +319,9 @@
     empezar(id) { if (!abrir() || !CANCIONES[id]) return; if (sonando && sonando.que === id) return; tocar(id, true); if (!buf['m-triunfo']) pedir('triunfo'); },
     ganar() { if (cx) tocar('triunfo', false); },
     parar() { if (cx) { parar(); callar(); } },
-    voces(lista) { [...new Set(lista)].forEach(cargarVoz); },
+    voces(lista) { [...new Set(lista)].forEach(cargarVoz); cargarVoz('locutor'); },
+    // medalla: de a una; si se juntan muchas, quedan las 2 más nuevas
+    medalla(k) { if (!cx || !aj.voces || cx.state !== 'running' || !LOCUTOR.includes(k) || cola.includes(k)) return; cola.push(k); if (k === 'HOLYSHIT') cola = [k]; cola = cola.slice(-2); anunciar(); },
     hablan: () => !!cx && cx.state === 'running' && (hablando.size > 0 || citas.size > 0),      // alguien habla o está por hablar
     callar() { if (cx) callar(.15); },
     olvidar() { citas.forEach(clearTimeout); citas.clear(); },      // las frases que quedaron para después

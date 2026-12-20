@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: mapas reales, jump pads y portales, listas con energía y medallas con sonido (`simulador.html`, `pisos.js`, `sonido.js`)**
+- Los 26 mapas de la lista se dibujan con sus paredes, texturas y luces (`mapas/<mapa>.webp`). Si falta la imagen de un mapa, se usa el piso de antes.
+- Jump pads en verde con su recorrido y portales en morado con su salida; los peleadores de las peleas armadas los usan para moverse.
+- A los costados, la lista de cada equipo con personaje, nombre, energía en número y barra.
+- Medallas en la pelea, con el nombre sobre el jugador y un anunciador: Impressive, Excellent, Rocket air, First frag, Perfect, Headshot y Holy shit (3 kills en 4 segundos). En las partidas reales salen las que se ganaron de verdad; Holy shit se calcula con la misma regla.
+- La voz del anunciador (`voces/locutor.d9v`) es de sintetizador, hecha para el sitio; no es el audio del juego. Se apaga con las voces de los personajes.
+
 **Perfil: la sección del avatar del simulador es más chica**
 - Queda en una franja con el dibujo, el nombre, el título y el botón. La leyenda aparece al dejar el mouse encima y se lee completa en el simulador.
 
