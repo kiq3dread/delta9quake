@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: tres personajes exclusivos para miembros THC**
+- Rastaman, Metalero y Jesús en `personajes.js` (`thc: true`), dibujos propios. Solo cambian el aspecto: no tocan estadísticas ni tipos de jugador, y nadie los recibe por defecto.
+- `/api/personaje` solo los guarda y los muestra para cuentas de `DELTA9_MIEMBROS`; quien sale de la lista vuelve a su personaje fijo. Los demás los ven bloqueados con la marca THC.
+- Voces propias: 11 frases cada uno (`voces/rastaman.d9v`, `metalero.d9v`, `jesus.d9v`), hechas con voces de catálogo, sin imitar a nadie: eco dub, gutural con distorsión y eco de catedral.
+- Portada: se quitó el recuadro chico con la pelea animada bajo los botones (y `anuncio.js`). Queda la tarjeta grande del simulador.
+
 **Round por round y repetición real de las partidas (`stats.html`, `simulador.html`, carpeta `rounds/`)**
 - Estadísticas: al abrir una partida hay una fila con sus rounds, del color de quien ganó. Cada uno muestra quién quedó vivo, kills, muertes, daño hecho y recibido, y las kills en orden. El botón "Ver este round" abre su repetición.
 - Simulador, "Partidas reales": la partida se repite con los movimientos, armas, disparos, daño, muertes y tiempos que grabó el servidor, sobre un piso armado con los lugares que pisaron los jugadores. Se puede ver completa o por round. Velocidad x1 nueva (tiempo real).

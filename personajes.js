@@ -42,7 +42,14 @@
       'HHCCcCCYCCcCCC..', 'HH.CCCCCCCC.CC..', 'HH.CCCCCCCC.CC..', 'HH.cKKKYKKc.KK..', '.H..CCCCCCC.....', '....CCC.CCC.....', '....CCC.CCC.....', '....cCC.cCC.....', '....KKK.KKK.....', '...KKKK.KKKKK...']},
     {id: 'mantis', nombre: 'Mantis', frase: 'Cuchillas en vez de manos', pies: 'anda', pal: {N: '#8fbf3f', n: '#567a20', W: '#e8f2d0'}, px: [
       '...N......N.....', '....N....N......', '.....NNNN.......', '...VVNNNNVV.....', '...VVNNNNVV.....', '....NNnnNN......', '......NN........', '...CCCCCCCC.....', '..NCCCCCCCCNN...', '..N.cCCCCc..NN..',
-      '.NN..CCCC....NN.', '.N...cCCc.....N.', '.WW...NN....WWW.', '..W..NNNN..WW...', '....NNNNNN......', '....NN..NN......', '...NN....NN.....', '...N......N.....', '...NN.....NN....', '...nn.....nnn...']}
+      '.NN..CCCC....NN.', '.N...cCCc.....N.', '.WW...NN....WWW.', '..W..NNNN..WW...', '....NNNNNN......', '....NN..NN......', '...NN....NN.....', '...N......N.....', '...NN.....NN....', '...nn.....nnn...']},
+    // exclusivos para miembros del clan (thc: true): nadie los recibe por defecto y /api/personaje los reserva
+    {id: 'rastaman', nombre: 'Rastaman', frase: 'Dreadlocks, humo y cero apuro', thc: true, pies: 'anda', pal: {G: '#2f9a48', Y: '#f0c030', R: '#c8322b', P: '#8f5d3c', D: '#33221a', W: '#f1ead8', L: '#ff8a3c', J: '#4f6288', j: '#34415c', K: '#5a3d24'}, px: [
+      '.....GGGGG......', '....GGGGGGG.....', '...YYYYYYYYY....', '...RRRRRRRRR....', '..DDPPPPPPP.....', '..DDPPVPPVP.....', '.DDDPPPPPPP.....', '.DDDDDPPDDWWL...', '.DD.DDDDDD......', '.DDCCCCCCCCC....', '.DPCCCCCCCCPP...', '.DPPCCYGRCC.PP..', '.D.PCCYGRCC.PP..', '...PcCCCCCc.P...', '....JJJJJJJ.....', '....JJJ.JJJ.....', '....JJJ.JJJ.....', '....jJJ.jJJ.....', '....KKK.KKK.....', '....KKKK.KKKK...']},
+    {id: 'metalero', nombre: 'Metalero', frase: 'Melena, púas y guitarra', thc: true, pies: 'anda', pal: {H: '#5a3a24', F: '#ece6dc', K: '#2d2c36', M: '#c9d0d8', B: '#8a5a30'}, px: [
+      '.....HHHHH......', '....HHHHHHH.....', '...HHHHHHHHH....', '...HHFFFFFFH....', '..HHFKVFKVF.....', '..HHFFKFFKF.....', '..HHFFFKKKF.....', '..HHHFFKKF......', '.HHMCKKKKCMH....', '.HHCCKKMKCCM....', '.HFCCKMMKCCFF...', '.HFFCKKKKCC.FF..', '..MM.KKKKK.MMM.M', '..FFBBBBBBBBBBMM', '.CCCCCKMKK......', '..CC.KKK.KKK....', '.CC.KKK.KKK.....', '....KKK.KKK.....', '....MKK.MKK.....', '....KKKK.KKKK...']},
+    {id: 'jesus', nombre: 'Jesús', frase: 'El jefe final: ira y paz', thc: true, pies: 'flota', pal: {A: '#ffe27a', H: '#6b4224', P: '#d9a880', W: '#f4efe2', w: '#c9bfa8'}, px: [
+      '....AAAAAAA.....', '...A.......A....', '....AAAAAAA.....', '....HHHHHHH.....', '...HHPPPPPP.....', '...HHPVPPVP.....', '...HHPPPPPP.....', '...HHHHPPHH.....', '...HHHHHHH......', '..WHHWHHHWWW....', '.WWWCWWWWWWWW...', '.WWwCCWWWWwWWW..', '.WW.WCCWWW..WWP.', '.PP.WWCCWW...P..', '....wWWCCw......', '...WWWWWCCW.....', '...WWwWWwCC.....', '...WWwWWwWW.....', '..WWWwWWwWWW....', '....PP..PP......']}
   ];
   const POR_ID = {}; LISTA.forEach(p => POR_ID[p.id] = p);
 
@@ -110,7 +117,7 @@
     g.forEach((f, j) => { for (let i = 0; i < 7; i++) if (f[i] === '1') ctx.fillRect(x + i * esc, y + j * esc, esc + .3, esc + .3); });
   }
   // quien no ha elegido recibe uno fijo según su id de jugador
-  const porDefecto = pid => LISTA[(Number(pid) || 0) % LISTA.length].id;
+  const LIBRES = LISTA.filter(p => !p.thc), porDefecto = pid => LIBRES[(Number(pid) || 0) % LIBRES.length].id;
 
   window.D9P = {W, H, LISTA, POR_ID, ICONOS, dibujar, icono, porDefecto};
 })();

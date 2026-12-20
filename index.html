@@ -406,20 +406,6 @@
   .t1-tag{background:#c99a48}
   .t1-sub b{color:var(--green)}
   .t1-go{color:#d9ad5b}
-  /* anuncio del simulador bajo los botones: mini pelea con nombres y diálogos (anuncio.js) */
-  .nuevo{display:block;width:314px;max-width:100%;box-sizing:border-box;margin:1.1rem auto 0;border:1px solid rgba(74,222,107,.4);border-radius:10px;overflow:hidden;background:rgba(12,14,17,.82);font:500 .82rem 'Inter',system-ui,sans-serif;color:#c9cdd3;text-decoration:none;text-align:center;transition:border-color .2s}
-  .nv-a{position:relative;display:block}
-  .nv-n,.nv-d{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap}
-  .nv-n[hidden],.nv-d[hidden]{display:none}
-  .nv-n{max-width:46%;overflow:hidden;text-overflow:ellipsis;font:600 .68rem/1.25 'Chakra Petch',system-ui,sans-serif;letter-spacing:.02em;text-shadow:0 1px 3px #000}
-  .nv-n.r{color:#ff8578}.nv-n.b{color:#7dbbff}
-  .nv-d{padding:.16rem .5rem;border-radius:8px;background:#ecebe7;color:#15171b;font:600 .72rem/1.35 'Inter',system-ui,sans-serif}
-  .nv-d.r{border-bottom:2px solid #ff5a4a}.nv-d.b{border-bottom:2px solid #4ea1ff}
-  .nv-t{display:block;padding:.4rem .5rem;border-bottom:1px solid rgba(74,222,107,.18)}
-  .nuevo canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
-  .nuevo b{color:#7fcf93;font-weight:600}
-  .nuevo:hover{color:#ecebe7;border-color:rgba(74,222,107,.8)}
-  .nuevo+.line{margin-top:1.2rem}
   body .side-tabs .dc-tab{background:#4c56ad;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 6px 18px -8px rgba(0,0,0,.7)}
   body .side-tabs .dc-tab:hover{background:#434c9c;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 8px 20px -8px rgba(0,0,0,.8)}
   body .side-tabs .rc-tab{background:#9e3329;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 6px 18px -8px rgba(0,0,0,.7)}
@@ -492,7 +478,6 @@
     <a class="btn primary" href="stats.html">Ver estadísticas</a>
     <a class="btn" id="connectMain" href="steam://connect/181.43.46.10:27962">▶ Entrar al servidor</a>
   </div>
-  <a class="nuevo" href="simulador.html"><span class="nv-t"><b>¡Nuevo!!!</b> Simulador de duelos animados :O!</span><span class="nv-a" aria-hidden="true"><canvas width="156" height="54"></canvas><i class="nv-n r" hidden></i><i class="nv-n b" hidden></i><span class="nv-d" hidden></span></span></a>
   <div class="line"></div>
   </div>
 </section>
@@ -646,8 +631,6 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
 })();
 </script>
 <script src="live.js?v=8"></script>
-<script src="personajes.js?v=1"></script>
-<script src="anuncio.js?v=1"></script>
 <script src="menu.js?v=1"></script>
 <script src="discord.js?v=5"></script>
 <script>

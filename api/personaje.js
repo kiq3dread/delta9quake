@@ -7,10 +7,11 @@
 // Necesita una base Redis de Upstash conectada al proyecto en Vercel (Storage → Upstash → Redis), que crea sola
 // las variables KV_REST_API_URL y KV_REST_API_TOKEN. Sin ellas responde configured: false y la página avisa.
 const crypto = require('crypto');
-const { readSession, origin } = require('./_lib/steam');
+const { readSession, origin, miembros } = require('./_lib/steam');
 const stats = require('../stats.json');
 
 const PERSONAJES = ['centinela', 'minero', 'condor', 'puma', 'chatarra', 'espectro', 'medusa', 'hongo', 'bandolero', 'golem', 'buzo', 'mantis'];
+const SOLO_THC = ['rastaman', 'metalero', 'jesus'];          // exclusivos: solo para la lista DELTA9_MIEMBROS
 const CLAVE = 'd9:personajes';
 const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
 const base = () => ({
@@ -41,7 +42,8 @@ module.exports = async (req, res) => {
     if (req.method === 'GET') {
       if (!configured) return fin(200, { configured, elegidos: {} });
       const plano = (await redis(['HGETALL', CLAVE])) || [], elegidos = {};
-      for (let i = 0; i < plano.length; i += 2) if (PERSONAJES.includes(plano[i + 1])) elegidos[plano[i]] = plano[i + 1];
+      const clan = new Set([...miembros().keys()].map(huella));      // quien sale del clan pierde el exclusivo
+      for (let i = 0; i < plano.length; i += 2) if (PERSONAJES.includes(plano[i + 1]) || (SOLO_THC.includes(plano[i + 1]) && clan.has(plano[i]))) elegidos[plano[i]] = plano[i + 1];
       return fin(200, { configured, elegidos }, 'public, s-maxage=20, stale-while-revalidate=60');
     }
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return fin(405, { error: 'método no permitido' }); }
@@ -53,7 +55,8 @@ module.exports = async (req, res) => {
     if (!(stats.players || []).some((p) => p.sh === sh)) return fin(403, { error: 'todavía no tienes partidas en nuestros servidores' });
     let cuerpo; try { cuerpo = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { cuerpo = null; }
     const personaje = cuerpo && cuerpo.personaje;
-    if (personaje !== '' && !PERSONAJES.includes(personaje)) return fin(400, { error: 'personaje desconocido' });
+    if (SOLO_THC.includes(personaje)) { if (!miembros().has(s.sid)) return fin(403, { error: 'ese personaje es solo para miembros de THC' }); }
+    else if (personaje !== '' && !PERSONAJES.includes(personaje)) return fin(400, { error: 'personaje desconocido' });
     if (!configured) return fin(503, { configured, error: 'falta conectar la base de datos' });
     await redis(personaje ? ['HSET', CLAVE, sh, personaje] : ['HDEL', CLAVE, sh]);
     return fin(200, { configured, sh, personaje: personaje || null });

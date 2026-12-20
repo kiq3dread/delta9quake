@@ -139,6 +139,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .pj canvas{width:54px;height:66px;image-rendering:pixelated}
 .pj:not([disabled]):hover{border-color:var(--muted)}
 .pj[disabled]{cursor:default}
+.pj{position:relative}.pj.thc{border-color:rgba(74,222,107,.5);background:linear-gradient(180deg,rgba(74,222,107,.1),var(--bg2) 60%)}.pj em{position:absolute;top:.25rem;right:.25rem;font:700 .52rem var(--mono);color:#0b0c0f;background:#4ade6b;border-radius:3px;padding:.08rem .25rem}.pj.no canvas{opacity:.45}
 .pj.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 @media (max-width:420px){.pjs{grid-template-columns:repeat(4,minmax(0,1fr))}.pj canvas{width:45px;height:55px}.pj{font-size:.64rem;letter-spacing:0}}
 
@@ -394,7 +395,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
   </section>
 </div></main>
 
-<script src="personajes.js?v=1"></script>
+<script src="personajes.js?v=2"></script>
 <script src="mapas.js?v=1"></script>
 <script src="sonido.js?v=3"></script>
 <script src="menu.js"></script>
@@ -1313,13 +1314,13 @@ function pintarMio(aviso) {
   if (aviso) txt.textContent = aviso;
   else if (!YO.logged) txt.innerHTML = '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para elegir con cuál peleas. Mientras tanto, a cada jugador le toca uno fijo.';
   else if (!p) txt.textContent = 'Todavía no tienes partidas en nuestros servidores. Juega una y podrás elegir tu personaje.';
-  else txt.textContent = 'Toca uno para pelear con él.' + (GUARDA ? ' Todos te verán así en el simulador.' : ' Por ahora solo se guarda en este navegador.');
+  else txt.textContent = 'Toca uno para pelear con él.' + (YO.member ? '' : ' Los marcados THC son solo para miembros del clan.') + (GUARDA ? ' Todos te verán así en el simulador.' : ' Por ahora solo se guarda en este navegador.');
   const mio = p && personajeDe(p), st = p && p.style && p.style.primary;
-  $('#pjs').innerHTML = D9P.LISTA.map(x => `<button type="button" class="pj${x.id === mio ? ' on' : ''}" data-pj="${x.id}" title="${esc(x.frase)}" aria-pressed="${x.id === mio}" ${p && !guardando ? '' : 'disabled'}><canvas width="18" height="22"></canvas>${esc(x.nombre)}</button>`).join('');
-  document.querySelectorAll('.pj').forEach((b, i) => retrato(b.firstChild, i % 2 ? 'b' : 'r', b.dataset.pj, st));
+  $('#pjs').innerHTML = D9P.LISTA.map(x => `<button type="button" class="pj${x.thc ? ' thc' : ''}${x.thc && !YO.member ? ' no' : ''}${x.id === mio ? ' on' : ''}" data-pj="${x.id}" title="${esc(x.frase)}${x.thc ? ' · exclusivo para miembros THC' : ''}" aria-pressed="${x.id === mio}" ${p && !guardando && (!x.thc || YO.member) ? '' : 'disabled'}>${x.thc ? '<em>THC</em>' : ''}<canvas width="18" height="22"></canvas>${esc(x.nombre)}</button>`).join('');
+  document.querySelectorAll('.pj').forEach((b, i) => retrato(b.querySelector('canvas'), i % 2 ? 'b' : 'r', b.dataset.pj, st));
 }
 async function elegir(pj) {
-  const p = yoP(); if (!p || guardando || personajeDe(p) === pj) return;
+  const p = yoP(); if (!p || guardando || personajeDe(p) === pj || D9P.POR_ID[pj].thc && !YO.member) return;
   const antes = ELEGIDOS[p.sh], nombre = D9P.POR_ID[pj].nombre;
   let aviso;
   ELEGIDOS[p.sh] = pj;
