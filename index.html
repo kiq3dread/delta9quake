@@ -445,18 +445,30 @@
 
   @media(min-width:861px) and (max-width:1020px){.nav{font-size:.7rem;letter-spacing:.07em}}
   .nav a{white-space:nowrap}@media(min-width:861px) and (max-width:960px){.nav{gap:1rem;letter-spacing:.03em}}
-  /* tarjeta del simulador (dibujo propio con los personajes y el escenario del juego) */
-  .simp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:stretch;margin:0 0 1.6rem;border:1px solid rgba(92,203,124,.55);border-radius:12px;overflow:hidden;background:#171b20}
-  .simp-art{order:2;display:block;position:relative;min-height:300px}
-  .simp-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .simp-art::after{content:"";position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,#171b20,transparent)}
-  .simp-x{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.7rem;padding:1.6rem 1rem 1.6rem 1.6rem}
-  .simp-n{font:700 .68rem 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#0b0c0f;background:var(--green);padding:.22rem .6rem;border-radius:4px}
-  .simp h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase}
-  .simp p{color:#cfcdc8;font-size:.95rem}
-  .simp-b{display:flex;gap:.6rem;flex-wrap:wrap}
+  /* tarjeta del simulador: escenas reales grabadas del simulador, en video corto y sin sonido (img/sim-*.mp4) */
+  .simp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.72fr);align-items:stretch;margin:0 0 1.6rem;border:1px solid rgba(92,203,124,.55);border-radius:12px;overflow:hidden;background:#171b20}
+  .simp-v{order:2;display:flex;flex-direction:column;min-width:0;background:#0b0d12}
+  .simp-art{display:block;position:relative;flex:1 0 auto;aspect-ratio:16/9;overflow:hidden;background:#0b0d12}
+  .simp-art img,.simp-art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .simp-art video{opacity:0;transition:opacity .45s}.simp-art video.on{opacity:1}
+  .simp-pie{position:absolute;right:.7rem;bottom:.7rem;font:600 .74rem/1.3 var(--body);color:#ecebe7;background:rgba(8,10,13,.82);padding:.3rem .6rem;border-radius:5px}
+  .simp-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 44px;gap:1px;background:#2a3038;margin-top:auto}
+  .simp-tabs button{position:relative;display:flex;align-items:center;gap:.6rem;min-width:0;min-height:58px;padding:.4rem .55rem;border:0;background:#171b20;color:#b4bac2;font:600 .78rem/1.2 var(--body);text-align:left;cursor:pointer}
+  .simp-tabs button img{width:64px;height:36px;object-fit:cover;border-radius:4px;flex:none;opacity:.65}
+  .simp-tabs button:hover{color:#fff;background:#1e242b}.simp-tabs button:hover img,.simp-tabs [aria-pressed=true] img{opacity:1}
+  .simp-tabs button[aria-pressed=true]{color:#fff;background:#20272e}
+  .simp-tabs button:focus-visible,.simp-art:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+  .simp-tabs i{position:absolute;left:0;top:0;height:3px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:0 0}
+  .simp-tabs .simp-p{justify-content:center;font-size:.95rem;padding:0}
+  .simp-x{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.85rem;padding:1.6rem 1.5rem}
+  .simp-n{font:700 .74rem var(--body);color:#0b0c0f;background:var(--green);padding:.24rem .6rem;border-radius:4px}
+  .simp h2{font:700 clamp(1.5rem,2.7vw,2.05rem)/1.1 var(--display);letter-spacing:.03em;text-wrap:balance}
+  .simp p{color:#cfcdc8;font-size:.95rem}.simp .simp-g{color:#fff;font:600 1.12rem/1.4 var(--body)}.simp-g b{color:var(--green);white-space:nowrap}
+  .simp-b{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.2rem}
   .simp .btn{font-size:.76rem;letter-spacing:.1em;padding:.8rem 1.1rem}.simp .btn:not(.primary){border-color:rgba(236,235,231,.4);background:none}
-  @media(max-width:860px){.simp{grid-template-columns:minmax(0,1fr)}.simp-art{order:0;min-height:0;aspect-ratio:1120/500}.simp-art::after{inset:auto 0 0 0;width:auto;height:22%;background:linear-gradient(0deg,#171b20,transparent)}.simp-x{padding:1rem 1.1rem 1.3rem}}
+  @media(max-width:1020px){.simp-tabs button:not(.simp-p){flex-direction:column;align-items:flex-start;gap:.35rem}.simp-tabs button img{width:100%;height:auto;aspect-ratio:16/9}}
+  @media(max-width:860px){.simp{grid-template-columns:minmax(0,1fr)}.simp-v{order:0}.simp-x{padding:1.1rem 1.1rem 1.3rem}}
+  @media(max-width:560px){.simp-tabs{grid-template-columns:repeat(4,minmax(0,1fr)) 36px}.simp-tabs button:not(.simp-p){font-size:.72rem;padding:.4rem .35rem;gap:.3rem}.simp-pie{font-size:.7rem;right:.45rem;bottom:.45rem;padding:.2rem .45rem}}
 </style>
 </head>
 <body>
@@ -492,11 +504,21 @@
     <span class="t1-go">Entrar al desafío →</span>
   </a>
   <section class="simp" aria-labelledby="simp-t">
-    <a class="simp-art" href="simulador.html" aria-label="Abrir el simulador"><img src="img/simulador.webp" width="1120" height="500" alt="Dos equipos de personajes de pixeles pelean en una fundición" loading="lazy"></a>
+    <div class="simp-v" id="simp">
+      <a class="simp-art" href="simulador.html#partidas" aria-label="Abrir el simulador"><img src="img/sim-primera.webp" width="960" height="540" alt="Una pelea del simulador vista en primera persona" loading="lazy"><span class="simp-pie">Partida real en Thunderstruck</span></a>
+      <div class="simp-tabs" role="group" aria-label="Escenas del simulador">
+        <button type="button" data-v="primera" data-pie="Partida real en Thunderstruck" data-va="simulador.html#partidas" aria-pressed="true"><i></i><img src="img/sim-primera-mini.webp" width="320" height="180" alt="" loading="lazy"><span>Primera persona</span></button>
+        <button type="button" data-v="aerea" data-pie="Partida real en Drunken Mummy" data-va="simulador.html#partidas" aria-pressed="false"><i></i><img src="img/sim-aerea-mini.webp" width="320" height="180" alt="" loading="lazy"><span>Cámara aérea</span></button>
+        <button type="button" data-v="cuatro" data-pie="Simulación en Evolution" data-va="simulador.html" aria-pressed="false"><i></i><img src="img/sim-cuatro-mini.webp" width="320" height="180" alt="" loading="lazy"><span>4 vs 4</span></button>
+        <button type="button" data-v="jugada" data-pie="Triple kill en Caffeine" data-va="stats.html#partidas" aria-pressed="false"><i></i><img src="img/sim-jugada-mini.webp" width="320" height="180" alt="" loading="lazy"><span>Mejor jugada</span></button>
+        <button type="button" class="simp-p" aria-label="Pausar el video">⏸</button>
+      </div>
+    </div>
     <div class="simp-x">
-      <span class="simp-n">Nuevo</span>
+      <span class="simp-n">Nueva versión</span>
       <h2 id="simp-t">Simulador de encuentros</h2>
-      <p>¿Quién ganaría? Arma un duelo o un 4 vs 4 con jugadores de Delta 9 y mira la pelea según sus estadísticas. También puedes revivir las últimas partidas del server y simular la revancha.</p>
+      <p class="simp-g">¡Revisa tus partidas reales y haz simulaciones de <b>1v1 hasta 4vs4</b>!</p>
+      <p>Míralas por los ojos de cualquier jugador o desde arriba, en los mismos mapas del server.</p>
       <div class="simp-b"><a class="btn primary" href="simulador.html">▶ Armar una pelea</a><a class="btn" href="simulador.html#partidas">Ver partidas reales</a></div>
     </div>
   </section>
@@ -629,6 +651,39 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
   up.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
   addEventListener('scroll', estado, { passive: true }); addEventListener('resize', estado);
   setTimeout(estado, 300); estado();
+})();
+</script>
+<script>
+// banner del simulador: las escenas pasan solas; cada video se baja recién cuando le toca y solo corre a la vista
+(() => {
+  const c = document.getElementById('simp'); if (!c) return;
+  const art = c.querySelector('.simp-art'), foto = art.querySelector('img'), pie = art.querySelector('.simp-pie'), B = [...c.querySelectorAll('[data-v]')], P = c.querySelector('.simp-p'), V = [];
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.connection || {}).saveData;
+  let va = 0, corre = !quieto, seVe = false;
+  const video = i => {
+    if (V[i]) return V[i];
+    const v = V[i] = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true'); v.src = `img/sim-${B[i].dataset.v}.mp4`;
+    v.addEventListener('playing', () => { if (i !== va) return; V.forEach((o, k) => o && o.classList.toggle('on', k === i)); video((i + 1) % B.length); });      // el siguiente se va bajando mientras tanto
+    v.addEventListener('ended', () => { if (i === va) ir((i + 1) % B.length); });
+    art.insertBefore(v, pie); return v;
+  };
+  const anda = () => {
+    P.textContent = corre ? '⏸' : '▶'; P.setAttribute('aria-label', corre ? 'Pausar el video' : 'Reproducir el video');
+    V.forEach((v, i) => { if (v && (i !== va || !corre || !seVe)) v.pause(); });
+    if (corre && seVe) video(va).play().catch(e => { if (e.name === 'NotAllowedError') { corre = false; anda(); } });      // el navegador no deja (ahorro de batería): queda la foto
+  };
+  function ir(i) {
+    va = i; B.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.firstChild.style.transform = ''; });
+    pie.textContent = B[i].dataset.pie; art.href = B[i].dataset.va; if (V[i]) V[i].currentTime = 0;
+    if (!corre) { foto.src = `img/sim-${B[i].dataset.v}.webp`; V.forEach(v => v && v.classList.remove('on')); }
+    anda();
+  }
+  B.forEach((b, i) => b.onclick = () => ir(i));
+  P.onclick = () => { corre = !corre; anda(); };
+  let cuadro = 0;
+  const barra = () => { cuadro = 0; const v = V[va]; if (v && v.duration) B[va].firstChild.style.transform = `scaleX(${v.currentTime / v.duration})`; if (corre && seVe) cuadro = requestAnimationFrame(barra); };
+  new IntersectionObserver(e => { seVe = e[e.length - 1].isIntersecting; anda(); if (!cuadro) barra(); }, {threshold: .25}).observe(art);
+  P.addEventListener('click', () => { if (!cuadro) barra(); });
 })();
 </script>
 <script src="live.js?v=8"></script>

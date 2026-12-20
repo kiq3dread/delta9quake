@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Portada: banner del simulador con escenas reales animadas (`index.html`, `img/sim-*`)**
+- Cuatro videos cortos sin sonido, grabados del simulador: primera persona, cámara aérea, 4 vs 4 y mejor jugada. Pasan solos; también se eligen abajo, y hay botón de pausa.
+- El texto invita a revisar las partidas reales y a simular de 1v1 hasta 4vs4.
+- Cada video (0,9 MB) se baja cuando le toca y solo corre a la vista. Con ahorro de datos o movimiento reducido quedan las fotos.
+- Se quitó `img/simulador.webp`, que ya no se usa.
+
 **El simulador ya puede aparecer en Google (`simulador.html`, `sitemap.xml`)**
 - Se quitó la marca `noindex` de cuando la página estaba oculta, y se agregaron `canonical`, Open Graph y su línea en el mapa del sitio.
 
