@@ -222,10 +222,14 @@
   const FUENTE = document.currentScript && document.currentScript.src, CLAVE = 'd9-sonido', AC = window.AudioContext || window.webkitAudioContext;
   // volumen de cada efecto y segundos mínimos entre dos iguales (a x8 se juntarían demasiados)
   const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .5, muerte: .75, salto: .22, pad: .3, escudo: .25, hab: .28, round: .5};
+  // voces de los personajes (voces/*.d9v): 2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar
+  const VOCES = {dolor: [0, 2], celebra: [2, 3], poder: [5, 2], muerte: [7, 2], gana: [9, 2]}, RANGO = {dolor: 1, poder: 2, celebra: 3, muerte: 4, gana: 5}, V_SR = 16000;
+  const habla = new Map(), turno = {}, hablando = new Map();
+  let citas = [];
   const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15}, MAX_VOCES = 18;
-  const aj = {musica: true, efectos: true, vol: .6};
+  const aj = {musica: true, efectos: true, voces: true, vol: .6};
   try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) for (const k in aj) if (typeof g[k] === typeof aj[k]) aj[k] = g[k]; } catch { /* ajustes de fábrica */ }
-  let cx = null, gMaster, gMus, gFx, obrero, voces = 0, sonando = null, pedida = null, buf = {};
+  let cx = null, gMaster, gMus, gFx, gVoz, obrero, voces = 0, sonando = null, pedida = null, buf = {};
   const hechos = new Map(), ultimo = {};
 
   function pedir(que) {                                   // calcula una sola vez; en el Worker si se puede
@@ -242,14 +246,14 @@
   function aBuffer(canales) { const b = cx.createBuffer(canales.length, canales[0].length, SR); canales.forEach((c, i) => b.copyToChannel(c, i)); return b; }
   function volumenes() {
     if (!cx) return; const t = cx.currentTime;
-    gMaster.gain.setTargetAtTime(aj.vol * aj.vol * 1.6, t, .03); gMus.gain.setTargetAtTime(aj.musica ? .8 : 0, t, .05); gFx.gain.setTargetAtTime(aj.efectos ? .62 : 0, t, .02);
+    gMaster.gain.setTargetAtTime(aj.vol * aj.vol * 1.6, t, .03); gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(aj.musica ? .8 : 0, t, .05); gFx.gain.setTargetAtTime(aj.efectos ? .62 : 0, t, .02); gVoz.gain.setTargetAtTime(aj.voces ? 1.1 : 0, t, .02);
   }
   function abrir() {                                      // los navegadores solo dejan sonar después de un clic
     if (!AC) return false;
     if (!cx) {
-      cx = new AC(); gMaster = cx.createGain(); gMus = cx.createGain(); gFx = cx.createGain();
+      cx = new AC(); gMaster = cx.createGain(); gMus = cx.createGain(); gFx = cx.createGain(); gVoz = cx.createGain();
       const c = cx.createDynamicsCompressor(); c.threshold.value = -14; c.ratio.value = 5; c.attack.value = .004; c.release.value = .16;
-      gMaster.gain.value = 0; gMus.connect(gMaster); gFx.connect(gMaster); gMaster.connect(c); c.connect(cx.destination); volumenes();
+      gMaster.gain.value = 0; gMus.connect(gMaster); gFx.connect(gMaster); gVoz.connect(gMaster); gMaster.connect(c); c.connect(cx.destination); volumenes();
       pedir('efectos').then(r => { for (const k in r) buf[k] = aBuffer(r[k]); });
       const despertar = () => { if (cx.state !== 'running' && !document.hidden) cx.resume().catch(() => {}); };
       document.addEventListener('pointerdown', despertar); document.addEventListener('keydown', despertar);
@@ -276,12 +280,54 @@
     }
     if (pedida === que && !sonando) { pedida = null; poner(que, buf['m-' + que], loop); }
   }
+  // archivo de voces: 'D9V1', cuántas, largo de cada una, dónde termina el quejido de las de dolor y el audio en ADPCM de 4 bits
+  const SUBE = [-1, -1, -1, -1, 2, 4, 6, 8], PASOS = Array.from({length: 89}, (_, i) => Math.round(7 * Math.pow(1.1, i)));
+  function leerVoces(ab) {
+    const h = new Uint32Array(ab, 0, 2); if (h[0] !== 0x31563944) throw new Error('voces');
+    const n = h[1], largos = new Uint32Array(ab, 8, n), corte = new Uint32Array(ab, 8 + n * 4, 2), datos = new Uint8Array(ab, 16 + n * 4); let k = 0;
+    const frases = [...largos].map(L => {
+      const b = cx.createBuffer(1, L, V_SR), y = b.getChannelData(0); let p = 0, q = 0;
+      for (let i = 0; i < L; i++) { const c = i & 1 ? datos[k + (i >> 1)] >> 4 : datos[k + (i >> 1)] & 15, m = c & 7, d = (m * 2 + 1) * PASOS[q] / 8; p = Math.max(-32768, Math.min(32767, p + (c & 8 ? -d : d))); q = Math.max(0, Math.min(88, q + SUBE[m])); y[i] = p / 32768; }
+      k += Math.ceil(L / 2); return b;
+    });
+    return {frases, corte: [...corte].map(x => x / V_SR)};
+  }
+  function cargarVoz(pj) {                                // una sola vez por personaje, y solo los que pelean
+    if (!cx || !aj.voces || habla.has(pj)) return;
+    habla.set(pj, null);
+    fetch(new URL('voces/' + pj + '.d9v?v=1', FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
+  }
+  function callar(seg = .05) { citas.forEach(clearTimeout); citas = []; for (const v of hablando.values()) v.cortar(seg); hablando.clear(); }
+
   window.D9S = {
     hay: !!AC, CANCIONES, ajustes: aj, calcular,
     nombre: id => CANCIONES[id] ? CANCIONES[id].nombre : '',
     empezar(id) { if (!abrir() || !CANCIONES[id]) return; if (sonando && sonando.que === id) return; tocar(id, true); if (!buf['m-triunfo']) pedir('triunfo'); },
     ganar() { if (cx) tocar('triunfo', false); },
-    parar() { if (cx) parar(); },
+    parar() { if (cx) { parar(); callar(); } },
+    voces(lista) { [...new Set(lista)].forEach(cargarVoz); },
+    olvidar() { citas.forEach(clearTimeout); citas = []; },      // las frases que quedaron para después
+    // quien: cada peleador habla de a una frase; algo más importante corta lo que venía diciendo.
+    // Devuelve cuántos segundos va a hablar, o 0 si no habla.
+    // o: x (lado), corto (solo el quejido), espera (segundos), i (cuál frase).
+    decir(pj, que, quien, o = {}) {
+      const V = habla.get(pj); if (!cx || !V || !aj.voces || cx.state !== 'running') return 0;
+      if (o.espera) { citas.push(setTimeout(() => D9S.decir(pj, que, quien, {...o, espera: 0}), o.espera * 1000)); return 1; }
+      const ya = hablando.get(quien), r = RANGO[que];
+      if (ya && ya.r >= r) return 0;
+      if (!ya && hablando.size >= 2) {                    // más de dos a la vez no se entiende
+        const [k, menor] = [...hablando].sort((a, b) => a[1].r - b[1].r)[0];
+        if (menor.r >= r) return 0; menor.cortar(.05); hablando.delete(k);
+      }
+      if (ya) ya.cortar(.04);
+      const [i0, n] = VOCES[que], c = pj + que, i = turno[c] = turno[c] === undefined ? Math.floor(Math.random() * n) : (turno[c] + 1) % n;      // se turnan: no repite la misma
+      const s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime; s.buffer = V.frases[i0 + (o.i ?? i)]; s.connect(g);
+      if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-.6, Math.min(.6, ((o.x ?? .5) - .5) * 1.1)); g.connect(p); p.connect(gVoz); } else g.connect(gVoz);
+      const dura = o.corto ? V.corte[o.i ?? i] : s.buffer.duration, v = {r, cortar(seg) { g.gain.setTargetAtTime(0, cx.currentTime, seg / 3); try { s.stop(cx.currentTime + seg * 1.5); } catch { /* ya terminó */ } }};
+      hablando.set(quien, v); s.onended = () => { if (hablando.get(quien) === v) hablando.delete(quien); }; s.start(t, 0, dura);
+      if (r >= 2 && aj.musica) { gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(.42, t, .05); gMus.gain.setTargetAtTime(.8, t + dura, .25); }      // la música baja mientras habla
+      return dura;
+    },
     fx(k, o = {}) {                                       // x: 0 izquierda, 1 derecha · rate: más agudo o más grave · vol
       if (!cx || !buf[k] || !aj.efectos || cx.state !== 'running' || voces >= MAX_VOCES) return;
       const t = cx.currentTime; if (t - (ultimo[k] || -9) < (CADA[k] || .04)) return; ultimo[k] = t;
@@ -289,7 +335,7 @@
       if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, ((o.x ?? .5) - .5) * 1.3)); s.connect(g); g.connect(p); p.connect(gFx); } else { s.connect(g); g.connect(gFx); }
       voces++; s.onended = () => voces--; s.start();
     },
-    ajustar(x) { Object.assign(aj, x); volumenes(); try { localStorage.setItem(CLAVE, JSON.stringify(aj)); } catch { /* sin guardar */ } },
-    estado: () => ({ctx: cx && cx.state, sonando: sonando && sonando.que, pedida, voces, efectos: Object.keys(buf), salida: cx && {cx, gMaster}}),
+    ajustar(x) { Object.assign(aj, x); if (cx && !aj.voces) callar(); volumenes(); try { localStorage.setItem(CLAVE, JSON.stringify(aj)); } catch { /* sin guardar */ } },
+    estado: () => ({ctx: cx && cx.state, sonando: sonando && sonando.que, pedida, voces, hablando: [...hablando.keys()], personajes: [...habla].filter(x => x[1]).map(x => x[0]), efectos: Object.keys(buf), salida: cx && {cx, gMaster, gVoz}}),
   };
 })();

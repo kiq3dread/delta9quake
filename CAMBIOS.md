@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: voces de los personajes (`voces/`, `sonido.js`, `simulador.html`)**
+- Los 12 personajes hablan, cada uno con su voz y 11 frases propias: al recibir un golpe fuerte, al eliminar a un rival, al usar la habilidad de su tipo de jugador, al caer y al ganar la pelea.
+- Hablan dos a la vez como máximo, y la música baja mientras tanto. Botón "Voces" para apagarlas; solo se descargan las de los personajes que pelean.
+- Frases originales con actitud de juego de los 90, dichas por voces sintéticas: no hay voces ni frases de otros juegos.
+
 **Simulador: música y sonidos (`simulador.html`, `sonido.js`)**
 - Cada mapa tiene su canción propia, rock de consola de 8 bits: "Puente levadizo" (Bastión), "Cobre vivo" (Fundición) y "Cielo abierto" (Observatorio). Parte con la pelea, se repite sin corte y al terminar suena una fanfarria.
 - Las armas, explosiones, saltos y quejidos tienen sonido, y cada jugador su propio tono de voz. Se oyen del lado de la arena donde pasan.
