@@ -142,7 +142,7 @@ Se calcula **en el navegador** (`stats.html`, función `playStyle`), con los dat
 
 ## Historial por jugador (`jugadores/<id>.json`)
 
-`stats.json` trae solo las partidas más recientes del sitio (unas 52 por modo). Para que el perfil muestre **las últimas 52 partidas de cada jugador** (y no solo las suyas que caen entre las últimas 52 del sitio), `armar_web.py` debe escribir además un archivo por jugador:
+`stats.json` trae las últimas 60 partidas del sitio, o todas las de los últimos 8 días si son más (tope 200), para que el MVP y la mejor jugada de la semana no pierdan ninguna. Para que el perfil muestre **las últimas 52 partidas de cada jugador** (y no solo las suyas que caen entre las últimas 52 del sitio), `armar_web.py` escribe además un archivo por jugador (solo los que cambiaron):
 
 ```
 jugadores/<players[].id>.json
@@ -157,6 +157,10 @@ jugadores/<players[].id>.json
 - Igual que `stats.json`: solo partidas de los servidores Delta 9, sin Steam ID ni nada del anticheat.
 - Si el archivo no existe, el perfil sigue funcionando como antes y lo indica: "Sus partidas · entre las últimas N del sitio".
 - La página lo pide con `?v=<updated>` para no quedarse con una versión vieja en caché.
+
+## Mapas nuevos del simulador (`mapas/`, `mapas-reales.json`)
+
+`mapas_auto.py` (PC del clan, lo llama `publicar_web.py` al final) dibuja la imagen y el 3D de los mapas que ya tienen piso aprendido (`rounds/mapas/<mapa>.json`, 350 lugares o más) y los suma a `mapas/indice.json` y `mapas-reales.json`. Para no molestar a los servidores: un mapa a la vez, con prioridad mínima y solo si no hay ninguna persona conectada. Si alguien entra, se corta y queda para después. Un mapa se vuelve a dibujar si su piso conocido creció un 40 % o más.
 
 ## Round por round (`rounds/`)
 
@@ -192,7 +196,7 @@ El nombre se puede cambiar en Steam en cualquier momento, así que **todos los s
 
 **Qué hace la página** (`ids.js`, en `stats.html` y `bot.html`): al cargar `stats.json`, reemplaza el nombre de cada partida, MVP, miembro y tipo de jugador por el **nombre actual** de la cuenta, buscándolo por `sh`. Así un jugador que se cambió el nombre ve todas sus partidas en su perfil, y en las tablas sale siempre con el nombre de hoy. Mientras los datos no traigan `sh`, la página sigue uniendo por nombre como antes.
 
-**Estado (2026-12-18): hecho.** Los cuatro scripts del PC del clan ya publican todo lo de la tabla, salvo `jugadores/<id>.json`, que `armar_web.py` todavía no genera. Reglas que se decidieron al hacerlo:
+**Estado (2026-12-18): hecho.** Los cuatro scripts del PC del clan ya publican todo lo de la tabla, y desde el 2026-12-20 también `jugadores/<id>.json`. Reglas que se decidieron al hacerlo:
 - `name` es el último nombre con que la cuenta jugó en los servidores Delta 9. Solo si nunca jugó (por ejemplo, un miembro que aún no entra) se usa su nombre de QuakeClub. `aliases` trae los nombres anteriores, el más reciente primero.
 - El `id` de cada cuenta se guarda en `ids_jugadores.json`, en la carpeta de datos del PC del clan (privada, nunca va a este repo). Una cuenta nueva recibe el número siguiente. Al empezar, se llenó con los ids que había, así que ningún perfil cambió de número.
 - `estilos.py` y `bot_web.py` cruzan con `players[]` por `sh`. El nombre se usa solo como respaldo, si un jugador viniera sin `sh`.

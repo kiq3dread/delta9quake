@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Historial por jugador, semana completa y mapas automáticos (`armar_web.py`, `publicar_web.py` y `mapas_auto.py`, en el PC del clan)**
+- `armar_web.py` genera `jugadores/<id>.json` con las últimas 52 partidas de cada cuenta por modo, y el perfil ya no muestra solo las que caían entre las últimas 60 del sitio.
+- `stats.json` trae todas las partidas de los últimos 8 días aunque sean más de 60.
+- `mapas_auto.py` (nuevo) dibuja la imagen y el 3D de los mapas nuevos, de a uno y solo con los servidores vacíos.
+
 **Mejores jugadas en primera persona, y los mapas del simulador en cuadrícula (`jugadas.js`, `stats.html`, `simulador.html`, `rounds/jugadas.json`)**
 - En la lista de partidas, en el resumen y en el detalle hay un botón para ver la mejor jugada de esa partida. Abre la ventana del simulador, por los ojos de quien la hizo, con la última kill en cámara lenta. Solo Clan Arena con grabación.
 - En Resumen, al lado del MVP, la mejor jugada de la semana (últimos 7 días).
