@@ -64,6 +64,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav a{padding:.5rem .8rem;border-radius:6px;font:600 .78rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .nav a:hover{color:var(--fg);background:var(--card)}
 .nav a.on{color:var(--fg);background:var(--card2);box-shadow:inset 0 -2px 0 var(--red)}
+@media (min-width:861px) and (max-width:1400px){.nav a{padding:.5rem .55rem;letter-spacing:.07em}}
+@media (min-width:861px) and (max-width:960px){.nav a{padding:.5rem .4rem;letter-spacing:.02em}}
+@media (min-width:1441px){.nav a{padding:.5rem .48rem;letter-spacing:.06em}} /* deja lugar al nombre de Steam junto al avatar */
+  /* electricidad animada entre los items del menu */
+  .nav a{position:relative}
+  .nav a+a::before{content:"";position:absolute;left:-.1rem;top:50%;width:12px;height:28px;transform:translate(-50%,-50%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 2px #4ade6b) drop-shadow(0 0 7px #4ade6b) drop-shadow(0 0 14px rgba(74,222,107,.6));opacity:.18;animation:zap 3.2s infinite steps(1)}
+  .nav a:nth-child(3)::before{animation-delay:-.9s;animation-duration:3.8s}
+  .nav a:nth-child(4)::before{animation-delay:-2.1s;animation-duration:2.9s}
+  .nav a:nth-child(5)::before{animation-delay:-1.4s;animation-duration:4.3s}
+  .nav a:nth-child(6)::before{animation-delay:-.4s;animation-duration:3.5s}
+  .nav a:nth-child(7)::before{animation-delay:-2.7s;animation-duration:3.1s}
+  .nav a:nth-child(8)::before{animation-delay:-1.8s;animation-duration:4s}
+  .nav a::after{content:"";position:absolute;left:12%;right:12%;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#4ade6b,#d8ffe0,#4ade6b,transparent);box-shadow:0 0 8px #4ade6b,0 0 16px rgba(74,222,107,.6);opacity:0;transform:scaleX(.2);transition:opacity .2s,transform .25s}
+  .nav a:hover::after{opacity:1;transform:scaleX(1);animation:zap-line .35s infinite steps(2)}
+  .nav a:hover{text-shadow:0 0 10px rgba(74,222,107,.75)}
+  @keyframes zap{
+    0%{opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    46%{opacity:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='4,0 8,9 3,14 7,17 4,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    48%{opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    50%{opacity:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='5,0 3,7 7,10 2,19 6,21 5,28' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    53%{opacity:.85;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='4,0 8,9 3,14 7,17 4,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    56%{opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    82%{opacity:.6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='5,0 3,7 7,10 2,19 6,21 5,28' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+    84%{opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 28'%3E%3Cpolyline points='6,0 2,11 7,12 3,28' fill='none' stroke='%23b9ffc8' stroke-width='1.9' stroke-linejoin='bevel'/%3E%3C/svg%3E")}
+  }
+  @keyframes zap-line{0%{opacity:1}50%{opacity:.55}}
+  @media (prefers-reduced-motion:reduce){.nav a+a::before,.nav a:hover::after{animation:none}}
 
 /* portada */
 .cover{border-bottom:1px solid var(--line)}
@@ -338,7 +365,11 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
   <a class="brand" href="index.html"><img src="img/thc-emblem-menu.webp" alt="THC Δ9"><span class="bt" aria-label="Delta9 Quake"><span class="bt-r"><span class="bt-d g" data-t="DELTA9">DELTA<b>9</b></span></span> <span class="bt-q g" data-t="QUAKE">QUAKE</span></span></a>
   <nav class="nav" id="nav">
     <a href="index.html">Portada</a>
-    <a href="stats.html">Estadísticas</a>
+    <a href="stats.html#inicio">Resumen</a>
+    <a href="stats.html#ranking">Ranking</a>
+    <a href="stats.html#partidas">Partidas</a>
+    <a href="stats.html#armas">Armas</a>
+    <a href="stats.html#miembros">Miembros</a>
     <a href="bot.html">Bot Training</a>
     <a href="simulador.html" class="on" aria-current="page">Simulador</a>
   </nav>
@@ -458,7 +489,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 <script src="fps.js?v=2"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=8"></script>
-<script src="menu.js"></script>
+<script src="menu.js?v=1"></script>
 <script src="sesion.js?v=1"></script>
 <script>if (!document.body.classList.contains('mini')) document.body.append(Object.assign(document.createElement('script'), {src: 'livebar.js?v=2'}));      // barra de servidores; en la ventana pequeña no</script>
 <script>

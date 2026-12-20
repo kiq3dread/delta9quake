@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: el mismo menú de las páginas de estadísticas (`simulador.html`)**
+- El menú principal tiene los mismos 8 enlaces, en el mismo orden y con los mismos estilos que Estadísticas y Bot Training. Antes tenía 4.
+
 **Simulador: el anunciador con más energía (`voces/locutor.d9v`)**
 - Las 21 frases suenan a grito, más fuertes y con un golpe grave debajo; "Fight!", "Holy shit!" y los ganadores llevan un acorde. La cuenta regresiva quedó más corta.
 
