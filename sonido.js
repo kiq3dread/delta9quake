@@ -313,7 +313,7 @@
   function cargarVoz(pj) {                                // una sola vez por personaje, y solo los que pelean
     if (!cx || !(pj === 'locutor' ? aj.anunciador : aj.voces) || habla.has(pj)) return;
     habla.set(pj, null);
-    fetch(new URL('voces/' + pj + '.d9v?v=' + (pj === 'locutor' ? 3 : 2), FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
+    fetch(new URL('voces/' + pj + '.d9v?v=' + (pj === 'locutor' ? 4 : 2), FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
   }
   function anunciar(en = 0) {                             // en: segundos que espera antes de hablar
     const V = habla.get('locutor'); if (anuncia || !cola.length || !V) return;

@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: voz del anunciador mucho más grave (`voces/locutor.d9v`)**
+- Las 21 frases pasan de unos 120 a unos 84 Hz, con más cuerpo y eco. Sigue siendo voz de sintetizador hecha para el sitio.
+
 **Simulador: la cámara aérea usa los mapas en 3D (`fps.js`, `simulador.html`, `mapas/3d/`)**
 - La vista aérea se dibuja en vivo con el mismo mapa 3D de la primera persona, en perspectiva y desde más arriba: se ve nítida de cerca y de lejos, con las paredes enteras y la luz del mapa.
 - Si una pared o un techo tapa a un jugador, se abre un hueco alrededor suyo. Las paredes se cortan un poco más arriba del jugador que está más alto.
