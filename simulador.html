@@ -161,7 +161,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 
 /* ventana pequeña (?mini=1): la abren los botones de stats.html; solo equipos, pronóstico y pelea */
 .mini .top,.mini .cover,.mini .bgfix,.mini #arma,.mini #mio,.mini #leyenda,.mini .nota,.mini #pron .tw{display:none!important}
-.mini main .gut{padding:.7rem;gap:.6rem}
+.mini main .gut{padding:.7rem;gap:.6rem}.mini #vol{width:60px}
 .mini .card{backdrop-filter:none}.mini .pron,.mini .arena{padding:.6rem .7rem;gap:.5rem}.mini #kv span:nth-child(n+3){display:none}
 .cab{padding:.7rem;display:flex;flex-direction:column;gap:.5rem}
 
@@ -747,7 +747,7 @@ function pintarRetratos() {
   });
 }
 function pintarSlots() {
-  BUS = null;
+  BUS = null; alPronosticar = null;
   for (const lado of ['r', 'b']) {
     sel[lado] = Array.from({length: N}, (_, i) => sel[lado][i] ?? null);
     $('#slots-' + lado).innerHTML = sel[lado].map((id, i) => {
@@ -1084,7 +1084,7 @@ function mostrarStats() {
       <div class="mk-sc"><b class="r">${A.sc.r}</b><i>–</i><b class="b">${A.sc.b}</b></div></div>
     <div class="mk-eqs">${g === 'r' ? tabla(E.r, 'r') + tabla(E.b, 'b') : tabla(E.b, 'b') + tabla(E.r, 'r')}</div>
     <div class="mk-det" id="mk-det" aria-live="polite"></div>
-    <div class="mk-bt"><button class="btn main" type="button" data-a="otra">${A.guion ? '↻ Verla de nuevo' : '↻ Otra pelea'}</button><button class="btn" type="button" data-a="cerrar">Ver la arena</button></div>`;
+    <div class="mk-bt"><button class="btn main" type="button" data-a="otra">${A.guion ? '↻ Verla de nuevo' : '↻ Otra pelea'}</button>${A.guion && hayRevancha() ? `<button class="btn" type="button" data-a="revancha">${BOTON_REVANCHA}</button>` : ''}<button class="btn" type="button" data-a="cerrar">Ver la arena</button></div>`;
   c.querySelectorAll('tr[data-i] canvas').forEach(q => { const f = E.todos[+q.closest('tr').dataset.i]; retrato(q, f.lado.id, personajeDe(f.p), f.p.tipo); });
   c.hidden = false; $('#lienzo').classList.add('fin');
   detalle(E.todos.indexOf(mvp));
@@ -1372,7 +1372,8 @@ function pintarPeleas() {
 // ===================== partidas reales =====================
 // Se recrea una partida ya jugada: cada jugador pelea con su puntería, su daño y sus armas de esa partida, y los rounds los gana quien los ganó.
 let REAL = null, MODO = 'armar', verReales = 8;            // REAL: {m: partida, r: [perfiles], b: [perfiles]}
-const REALES = () => (D.matches || []).filter(m => m.mode === 'ca' && m.red.length && m.blue.length && m.scoreRed >= 0 && m.scoreBlue >= 0 && m.scoreRed + m.scoreBlue > 0);
+const recreable = m => m.mode === 'ca' && m.red.length && m.blue.length && m.scoreRed >= 0 && m.scoreBlue >= 0 && m.scoreRed !== m.scoreBlue;      // sin las abandonadas
+const REALES = () => (D.matches || []).filter(recreable);
 const fechaReal = m => new Date(m.date).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
 const MED_REAL = {IMPRESSIVE: ['⚡', 'Impressive', 'dos rails seguidos'], EXCELLENT: ['✦', 'Excellent', 'dos kills en 2 segundos'], HEADSHOT: ['◎', 'Headshot', 'tiro a la cabeza con rail'], MIDAIR: ['➹', 'Midair', 'rocket a un rival en el aire'],
   COMBOKILL: ['⚔', 'Combo kill', 'kill combinando dos armas'], ACCURACY: ['⌖', 'Accuracy', 'alta precisión'], REVENGE: ['↺', 'Revenge', 'le ganó a quien lo venía matando'], FIRSTFRAG: ['➊', 'First frag', 'primera kill'], PERFECT: ['◆', 'Perfect', 'ganó el round sin recibir daño'],
@@ -1428,19 +1429,36 @@ function pintarReales() {
   }).join('') : '<li>Todavía no hay partidas de Clan Arena para mostrar.</li>';
   $('#real-mas').hidden = l.length <= verReales;
 }
+// la revancha: los mismos equipos con sus estadísticas de todas sus partidas (en la página completa, hasta 4 vs 4 como el armador)
+const hayRevancha = () => REAL && [...REAL.r, ...REAL.b].every(p => POR_ID[p.id]) && (MINI || REAL.r.length === REAL.b.length && REAL.r.length <= 4);
+const BOTON_REVANCHA = '🎲 ¿Qué pasaría en la revancha?';
+const partirSola = () => alPronosticar = () => { if (!A) { empezar(); $('#lienzo').scrollIntoView({block: 'nearest'}); } };
+const titulo = t => { if (parent !== window) parent.postMessage({d9: 'titulo-simulador', t}, location.origin); };
+function revancha() {
+  if (!hayRevancha()) return;
+  const m = REAL.m; sel.r = REAL.r.map(p => p.id); sel.b = REAL.b.map(p => p.id); N = Math.max(sel.r.length, sel.b.length);
+  if (MINI) {
+    REAL = null; document.querySelector('main').classList.remove('real'); titulo('La revancha');
+    cabecera(`La revancha, con las estadísticas de todas sus partidas. En la partida real: <b>rojo ${m.scoreRed} – ${m.scoreBlue} azul</b>`);
+    $('#cab').insertAdjacentHTML('beforeend', '<div class="cab-bt"><button class="btn" type="button" data-cab="volver">↩ Ver la partida real</button></div>');
+    reiniciarArena(); pronosticar(); scrollTo(0, 0);
+  } else { cambiarModo('armar'); $('#pron').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  partirSola();
+}
 function elegirReal(id, ya) {                              // ya: partir de inmediato (viene de un clic)
-  const m = REALES().find(x => x.id === id); if (!m) return false;
+  const m = MINI ? PARTIDA : REALES().find(x => x.id === id); if (!m) return false;
   REAL = {m, r: m.red.map((j, i) => perfilReal(j, m, i)), b: m.blue.map((j, i) => perfilReal(j, m, 50 + i))};
   const eq = l => `<div class="${l}">${REAL[l].map((p, i) => `<span><canvas width="18" height="22" data-l="${l}" data-i="${i}"></canvas><u>${esc(p.nombre)}</u></span>`).join('')}</div>`;
-  const hoy = REAL.r.length === REAL.b.length && REAL.r.length <= 4 && [...REAL.r, ...REAL.b].every(p => POR_ID[p.id]);
+  const enLista = (D.matches || []).includes(m);
   $('#cab').className = 'card cab';
   $('#cab').innerHTML = `<div class="cab-re"><strong><span class="r">${m.scoreRed}</span> <i>–</i> <span class="b">${m.scoreBlue}</span></strong><p>Resultado real en <b>${esc(m.map)}</b> · ${fechaReal(m)} · ${esc(m.server || 'Delta 9')}</p></div>
     <div class="cab-eq${REAL.r.length + REAL.b.length === 2 ? ' duelo' : ''}">${eq('r')}<i>VS</i>${eq('b')}</div>
-    <div class="cab-bt">${hoy ? '<button class="btn" type="button" data-cab="hoy" title="Los mismos equipos con sus estadísticas de todas sus partidas: puede ganar cualquiera">🎲 ¿Y si la juegan de nuevo?</button>' : ''}<button class="btn" type="button" data-cab="link" title="Copia un link a esta partida">🔗 Compartir</button><a class="btn" href="stats.html#m-${m.id}">Ver la partida en Estadísticas</a></div>`;
-  $('#cab').hidden = false; retratosReales();
-  history.replaceState(null, '', '#partida=' + id);
-  pintarReales(); reiniciarArena();
-  if (ya) { empezar(); $('#cab').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    <div class="cab-bt">${hayRevancha() ? `<button class="btn" type="button" data-cab="revancha" title="Los mismos equipos con sus estadísticas de todas sus partidas: puede ganar cualquiera">${BOTON_REVANCHA}</button>` : ''}${MINI ? (enLista ? `<a class="btn" target="_top" href="simulador.html#partida=${m.id}">Abrir el simulador completo</a>` : '') : `<button class="btn" type="button" data-cab="link" title="Copia un link a esta partida">🔗 Compartir</button><a class="btn" href="stats.html#m-${m.id}">Ver la partida en Estadísticas</a>`}</div>`;
+  $('#cab').hidden = false; retratosReales(); trabajo++; alPronosticar = null;
+  if (MINI) { document.querySelector('main').classList.add('real'); titulo('Partida real'); }
+  else { history.replaceState(null, '', '#partida=' + id); pintarReales(); }
+  reiniciarArena();
+  if (ya) { empezar(); if (MINI) $('#lienzo').scrollIntoView({block: 'nearest'}); else $('#cab').scrollIntoView({behavior: 'smooth', block: 'start'}); }
   return true;
 }
 const retratosReales = () => { if (REAL) document.querySelectorAll('#cab canvas').forEach(c => { const p = REAL[c.dataset.l][+c.dataset.i]; retrato(c, c.dataset.l, personajeDe(p), p.tipo); }); };
@@ -1452,8 +1470,9 @@ function cambiarModo(x) {
 }
 
 // ===================== ventana pequeña =====================
-// ?mini=1&partida=ID&r=1,2&b=3,4 → los mismos jugadores de una partida · ?mini=1&reto=ID → mi jugador (sesión de Steam) contra ese
+// ?mini=1&partida=ID&r=1,2&b=3,4 → una partida con sus datos reales, y su revancha (si quedó abandonada, solo la revancha) · ?mini=1&reto=ID → mi jugador (sesión de Steam) contra ese
 const LOGIN = 'Entrar con Steam';
+let PARTIDA = null;                                       // la partida que abrió Estadísticas
 function aviso(html) { $('#cargando').hidden = true; const c = $('#cab'); c.className = 'card cab aviso'; c.innerHTML = html; c.hidden = false; if (parent !== window) parent.postMessage({d9: 'aviso-simulador'}, location.origin); }
 function cabecera(sub) {
   const duelo = sel.r.length === 1 && sel.b.length === 1;
@@ -1484,8 +1503,14 @@ async function arrancarMini() {
     sub = `<b>${esc(POR_ID[yo.id].nombre)}</b> reta a <b>${n}</b>`;
   } else {
     const ids = k => (PARAM.get(k) || '').split(',').map(Number).filter(Boolean);
-    const r = ids('r'), b = ids('b'), m = (D.matches || []).find(x => x.id === +PARAM.get('partida'));
+    const r = ids('r'), b = ids('b'), pid = +PARAM.get('partida');
+    let m = (D.matches || []).find(x => x.id === pid);
+    try { if (!m && parent !== window && parent.D9PARTIDA && parent.D9PARTIDA.id === pid) m = parent.D9PARTIDA; } catch { /* otra página */ }      // las antiguas vienen del historial del jugador
     perfiles(D, [...r, ...b]).forEach(p => POR_ID[p.id] = p);
+    if (m && recreable(m)) {
+      PARTIDA = m; $('#cargando').hidden = true; pintarMapas();
+      return elegirReal(pid, !matchMedia('(prefers-reduced-motion:reduce)').matches);
+    }
     if (!r.length || !b.length || [...r, ...b].some(id => !POR_ID[id])) return aviso('<p>No encontramos a todos los jugadores de esa partida.</p>');
     sel.r = r; sel.b = b;
     const sc = n => n == null ? '—' : n < 0 ? 'abandonó' : n;
@@ -1493,7 +1518,7 @@ async function arrancarMini() {
   }
   N = Math.max(sel.r.length, sel.b.length);
   cabecera(sub); pintarMapas(); reiniciarArena();
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) alPronosticar = () => { if (!A) { empezar(); $('#lienzo').scrollIntoView({block: 'nearest'}); } };
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) partirSola();
   pronosticar();
 }
 
@@ -1552,6 +1577,7 @@ function arrancar() {
   $('#marcador').addEventListener('click', e => {
     const a = e.target.closest('[data-a]'), f = e.target.closest('tr[data-i]');
     if (a && a.dataset.a === 'otra') empezar();
+    else if (a && a.dataset.a === 'revancha') revancha();
     else if (a) { cerrarStats(); A.tFin = -1; dibujar(performance.now() / 1000); }
     else if (f) detalle(+f.dataset.i);
   });
@@ -1560,7 +1586,8 @@ function arrancar() {
   $('#real-mas').onclick = () => { verReales += 12; pintarReales(); };
   $('#cab').addEventListener('click', async e => {
     const b = e.target.closest('[data-cab]'); if (!b) return;
-    if (b.dataset.cab === 'hoy') { N = REAL.r.length; sel.r = REAL.r.map(p => p.id); sel.b = REAL.b.map(p => p.id); cambiarModo('armar'); return $('#pron').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    if (b.dataset.cab === 'revancha') return revancha();
+    if (b.dataset.cab === 'volver') return elegirReal(PARTIDA.id, true);
     try { await navigator.clipboard.writeText(location.href); b.textContent = '✔ Link copiado'; } catch { b.textContent = '✖ No se pudo copiar'; }
     setTimeout(() => b.textContent = '🔗 Compartir', 1800);
   });

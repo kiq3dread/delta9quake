@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Estadísticas → Simulador: la partida con sus datos reales y su revancha (`stats.html`, `simulador.html`)**
+- El botón de una partida ahora dice "Ver esta pelea animada" y la recrea con los datos que tuvo ese día (antes usaba las estadísticas de hoy). Termina con el marcador real.
+- Botón "¿Qué pasaría en la revancha?" arriba y en el marcador final: los mismos equipos con las estadísticas de todas sus partidas, con pronóstico. Desde ahí se puede volver a la partida real.
+- El mismo botón está en "Partidas reales" (reemplaza a "¿Y si la juegan de nuevo?").
+- Una partida abandonada no tiene marcador: ahí queda "Simular este match", como antes.
+
 **Simulador: apartado "Partidas reales" (`simulador.html`)**
 - Lista de las últimas partidas de Clan Arena del server. Al elegir una, la pelea la recrea con la puntería, el daño y las armas que cada jugador tuvo en esa partida, y termina con el marcador real.
 - El marcador del final muestra los datos reales: kills, daño, precisión, armas y medallas. El orden de los rounds y los movimientos son recreados, porque `stats.json` no los trae.

@@ -1228,9 +1228,10 @@ const simId = j => ((j.sh && D.players.find(p => p.sh === j.sh)) || byName[j.nam
 function simPartida(m) {
   if (m.mode !== 'ca' || !m.red.length || !m.blue.length) return '';
   const r = m.red.map(simId), b = m.blue.map(simId), faltan = [...m.red, ...m.blue].filter(j => !simId(j));
-  const dis = faltan.length > 0;
-  return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="partida=${m.id}&amp;r=${r}&amp;b=${b}" data-simt="Simular partida"`}>▶ Simular este match</button>
-    <small>${dis ? 'No se puede: falta ' + esc(faltan.map(j => j.name).join(', ')) + ' en las estadísticas.' : 'Los mismos jugadores, con sus estadísticas de hoy. ¿Se repetiría el resultado?'}</small></div>`;
+  const real = m.scoreRed >= 0 && m.scoreBlue >= 0 && m.scoreRed !== m.scoreBlue;      // terminó: se recrea con sus datos; abandonada: solo se puede simular de nuevo
+  const dis = !real && faltan.length > 0;
+  return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="partida=${m.id}&amp;r=${r}&amp;b=${b}" data-simt="${real ? 'Partida real' : 'Simular partida'}"`}>▶ ${real ? 'Ver esta pelea animada' : 'Simular este match'}</button>
+    <small>${real ? 'Recreada con los datos reales de la partida. Después puedes simular la revancha.' : dis ? 'No se puede: falta ' + esc(faltan.map(j => j.name).join(', ')) + ' en las estadísticas.' : 'Los mismos jugadores, con sus estadísticas de hoy. ¿Se repetiría el resultado?'}</small></div>`;
 }
 function simReto(p) {
   if (isMe(p.name)) return '';
@@ -1247,12 +1248,14 @@ function abrirSim(q, titulo) {
     d.addEventListener('close', () => { d.querySelector('iframe')?.remove(); document.documentElement.style.overflow = ''; });   // al quitar el marco se detiene la pelea
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('header button')) d.close(); });
     addEventListener('message', e => { if (e.origin !== location.origin) return;
-      if (e.data?.d9 === 'cerrar-simulador') d.close(); if (e.data?.d9 === 'aviso-simulador') d.classList.add('chica'); });
+      if (e.data?.d9 === 'cerrar-simulador') d.close(); if (e.data?.d9 === 'aviso-simulador') d.classList.add('chica');
+      if (e.data?.d9 === 'titulo-simulador') d.querySelector('#simwin-t').textContent = String(e.data.t); });
     document.body.append(d);
   }
   if (d.open) return;
   d.classList.remove('chica');
   d.querySelector('#simwin-t').textContent = titulo;
+  const pid = +new URLSearchParams(q).get('partida'); window.D9PARTIDA = D.matches.find(x => x.id === pid) || XM[pid] || null;      // la ventana la lee de aquí
   d.append(Object.assign(document.createElement('iframe'), {title: titulo, src: 'simulador.html?mini=1&' + q}));
   document.documentElement.style.overflow = 'hidden';
   d.showModal();
