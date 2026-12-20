@@ -58,7 +58,7 @@ module.exports = async (req, res) => {
     if (req.method === 'GET') {
       if (!configured) return fin(200, { configured, peleas: [] });
       const peleas = ((await redis(['LRANGE', CLAVE, 0, GUARDA - 1])) || []).map((x) => { try { return JSON.parse(x); } catch { return null; } }).filter(Boolean);
-      return fin(200, { configured, peleas }, 'public, s-maxage=10, stale-while-revalidate=30');
+      return fin(200, { configured, peleas }, 'public, max-age=0, s-maxage=2');
     }
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return fin(405, { error: 'método no permitido' }); }
 
