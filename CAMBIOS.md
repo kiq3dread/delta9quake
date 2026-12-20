@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: apartado "Partidas reales" (`simulador.html`)**
+- Lista de las últimas partidas de Clan Arena del server. Al elegir una, la pelea la recrea con la puntería, el daño y las armas que cada jugador tuvo en esa partida, y termina con el marcador real.
+- El marcador del final muestra los datos reales: kills, daño, precisión, armas y medallas. El orden de los rounds y los movimientos son recreados, porque `stats.json` no los trae.
+- Cada partida tiene su link (`simulador.html#partida=ID`; `#partidas` abre la lista). "¿Y si la juegan de nuevo?" lleva los mismos equipos al simulador normal.
+- Estas recreaciones no se guardan en "Últimas peleas".
+
 **Simulador: valores de fábrica (`simulador.html`)**
 - Parte en el mapa Fundición y a velocidad x2 (antes Bastión y x4).
 

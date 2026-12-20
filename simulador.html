@@ -245,7 +245,14 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .ult-l small{color:var(--muted);font-size:.72rem;line-height:1.4}.ult-l small b{color:var(--fg);font-weight:600}
 .ult-l em{font:600 .6rem var(--mono);font-style:normal;color:var(--gold);border:1px solid rgba(255,176,32,.5);border-radius:4px;padding:.02rem .3rem;margin-right:.3rem}
 .ult-l .btn{padding:.35rem .6rem;font-size:.68rem}
-#ult-mas{align-self:center}
+#ult-mas,#real-mas{align-self:center}
+#real-l li.on{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,176,32,.25) inset}
+/* partidas reales: otro apartado de la misma página */
+.modos{align-self:center}.modos button{flex:1 0 auto!important;padding:.6rem 1rem!important;font-size:.8rem;white-space:nowrap}
+.real #arma,.real #mio,.real #pron,.real #ultimas,.real #leyenda{display:none!important}
+main:not(.real) #reales{display:none!important}.mini .modos{display:none!important}
+.cab{scroll-margin-top:80px}.cab-re{display:flex;align-items:center;justify-content:center;gap:.5rem .9rem;flex-wrap:wrap}.cab-re strong{font:700 1.5rem var(--mono)}.cab-re .r{color:var(--tr)}.cab-re .b{color:var(--tb)}.cab-re i{font-style:normal;color:var(--dim)}
+.cab-bt{display:flex;gap:.4rem;flex-wrap:wrap}
 @media (max-width:760px){.ult-l li{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.ult-l small{grid-column:1/3}.ult-l .btn{justify-self:end}}
 .nota{padding:1rem;font-size:.82rem;color:var(--muted)}
 .nota h2{margin-bottom:.5rem}
@@ -283,6 +290,17 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 
 <main><div class="gut">
   <div class="card cargando" id="cargando">Cargando jugadores…</div>
+
+  <div class="tabs modos" id="modos" role="tablist" aria-label="Qué quieres simular" hidden>
+    <button type="button" data-modo="armar" role="tab">Armar pelea</button><button type="button" data-modo="real" role="tab">Partidas reales</button>
+  </div>
+
+  <section class="card ult" id="reales" hidden>
+    <div class="ult-h"><h2>Últimas partidas del server</h2><span class="muted">Clan Arena en los servidores de Delta 9</span></div>
+    <p class="muted ult-yo">Elige una y mírala pelear: usa la puntería, el daño y las armas que cada jugador tuvo en esa partida, y termina con el marcador real.</p>
+    <ol class="ult-l" id="real-l"></ol>
+    <button class="btn" type="button" id="real-mas" hidden>Ver más</button>
+  </section>
 
   <section class="card cab" id="cab" hidden></section>
 
@@ -358,6 +376,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
       <li><b>Cuánto aguanta:</b> sus muertes por round. Quien muere menos, recibe menos daño.</li>
       <li>Con pocas partidas, sus números se acercan al promedio del servidor (para que una buena noche no lo haga invencible).</li>
       <li><b>Arquetipo:</b> su tipo de jugador le da una habilidad de ataque y una de defensa (ver arriba). Cambian <b>cómo</b> pelea, no cuánto vale: lo que dan por un lado se descuenta de su daño, así que con las mismas estadísticas ningún tipo le gana a otro. Quien no tiene tipo todavía se mueve según su arma principal, sin habilidad. Apaga <b>✨ Habilidades</b> para que pelee solo con sus números.</li>
+      <li><b>Partidas reales:</b> el marcador, los kills, el daño, la precisión y las medallas del final son los de esa partida. El servidor no guarda cómo fue cada round, así que el orden de los rounds y los movimientos son una recreación.</li>
       <li>Todos parten cada round con la misma vida, como en CA. Gana el primero en llegar a <b>10 rounds</b>. El pronóstico juega <b id="nsim">500</b> partidas completas.</li>
     </ul>
   </section>
@@ -783,7 +802,7 @@ function parejos() {
   sel.r = mejor.r; sel.b = ids.filter(id => !mejor.r.includes(id));
 }
 function guardarHash() {
-  if (MINI) return;
+  if (MINI || MODO === 'real') return;
   const h = `n=${N}&r=${sel.r.map(x => x ?? '').join(',')}&b=${sel.b.map(x => x ?? '').join(',')}${HAB ? '' : '&h=0'}${MAPA === MAPA_INICIAL ? '' : '&m=' + MAPA}`;
   history.replaceState(null, '', '#' + h);
 }
@@ -824,33 +843,34 @@ function medidas() {
 let FONDO = null, A = null, vel = 2, ultimo = 0, rafId = 0;
 medidas();
 MOVIL.addEventListener('change', () => { medidas(); reiniciarArena(); });
-const MENSAJE_INICIO = 'Arma los equipos y aprieta "Ver la pelea"';
+const mensajeInicio = () => REAL ? 'Aprieta "Ver la pelea"' : 'Arma los equipos y aprieta "Ver la pelea"';
 
 function reiniciarArena() {
   cancelAnimationFrame(rafId); A = null; cerrarStats(); D9S.parar();
   $('#saltar').disabled = $('#final').disabled = true;
   $('#jugar').textContent = '▶ Ver la pelea';
-  const listo = (MINI ? sel.r.length && sel.b.length : sel.r.length === N && sel.b.length === N) && [...sel.r, ...sel.b].every(id => POR_ID[id]);
+  const listo = REAL ? true : MODO === 'armar' && (MINI ? sel.r.length && sel.b.length : sel.r.length === N && sel.b.length === N) && [...sel.r, ...sel.b].every(id => POR_ID[id]);
   $('#arena').hidden = !listo;
   dibujarFondo(performance.now() / 1000);
-  textoCentro(MENSAJE_INICIO, '#ecebe7', 22);
+  textoCentro(mensajeInicio(), '#ecebe7', 22);
 }
 function empezar() {
-  const pr = sel.r.map(id => POR_ID[id]), pb = sel.b.map(id => POR_ID[id]);
+  const pr = REAL ? REAL.r : sel.r.map(id => POR_ID[id]), pb = REAL ? REAL.b : sel.b.map(id => POR_ID[id]);
   const R = rng((Math.random() * 4294967296) >>> 0);
   const E = equipo(pr, pb, true);
   cerrarStats();
-  A = {E, R, sc: {r: 0, b: 0}, ronda: null, n: 0, acc: 0, efectos: [], parts: [], textos: [], feed: [], pausa: 0, msg: null, fin: false, tFin: 0};
+  A = {E, R, sc: {r: 0, b: 0}, ronda: null, n: 0, acc: 0, efectos: [], parts: [], textos: [], feed: [], pausa: 0, msg: null, fin: false, tFin: 0, guion: REAL && ordenRounds(REAL.m)};
   E.todos.forEach(f => { f.cuerpo = {x: 0, y: 0, vx: 0, vy: 0, suelo: false, fx: 0, mira: 1, pasoT: 0, disp: 0, flash: 0, dash: 0, trail: [], escudo: 0, golpe: 0}; });
   D9S.empezar(MAPA); cargarVoces();
   nuevaRondaVisual();
   $('#saltar').disabled = $('#final').disabled = false;
-  $('#jugar').textContent = '↻ Otra pelea';
+  $('#jugar').textContent = REAL ? '↻ Verla de nuevo' : '↻ Otra pelea';
   ultimo = performance.now();
   cancelAnimationFrame(rafId); rafId = requestAnimationFrame(bucle);
 }
 function nuevaRondaVisual() {
-  A.ronda = nuevaRonda(A.E, A.R); A.n++;
+  if (A.guion) rondaReal(); else A.ronda = nuevaRonda(A.E, A.R);
+  A.n++;
   const pone = (lista, izq) => lista.forEach((f, i) => {
     const b = f.cuerpo, sep = Math.min(58, (AW / 2 - 90) / Math.max(1, lista.length - 1));
     b.x = izq ? 45 + i * sep : AW - 45 - i * sep; b.y = SUELO; b.vx = 0; b.vy = 0; b.suelo = true; b.mira = izq ? 1 : -1; b.fx = b.x; b.flash = 0; b.dash = 0; b.trail = []; b.escudo = 0; b.golpe = 0; b.meta = AW / 2; b.tm = .2 + Math.random() * .5; b.rincon = -1; b.huye = false;
@@ -1009,8 +1029,8 @@ function bucle(ahora) {
     for (let m = dt; m > 1e-6; m -= 1 / 60) moverCuerpos(Math.min(m, 1 / 60));   // pasos cortos: no atraviesa plataformas a x8
     if (A.ronda.fin) {
       const g = A.ronda.fin; A.sc[g]++;
-      if (A.sc[g] >= ROUNDS) {
-        A.fin = true; A.pausa = 0;
+      if (A.guion ? A.n >= A.guion.length : A.sc[g] >= ROUNDS) {
+        A.fin = true; A.pausa = 0; if (A.guion) datosReales();
         const mvp = A.E.todos.slice().sort((x, y) => y.m.dmg - x.m.dmg)[0];
         A.msg = {t: 1e9, txt: `¡GANA ${g === 'r' ? 'ROJO' : 'AZUL'} ${A.sc.r}–${A.sc.b}!`, sub: `Más daño: ${mvp.p.nombre} (${Math.round(mvp.m.dmg / Math.max(1, A.n))} por round)`, col: g === 'r' ? '#ff5a4a' : '#4ea1ff'};
         $('#saltar').disabled = $('#final').disabled = true;
@@ -1022,7 +1042,7 @@ function bucle(ahora) {
   }
   efectos(dt, dtV);
   dibujar(ahora / 1000);
-  if (A.fin && !A.desde) { A.desde = ahora; D9S.ganar(); celebrarFinal(); registrarPelea(); }
+  if (A.fin && !A.desde) { A.desde = ahora; D9S.ganar(); celebrarFinal(); if (!A.guion) registrarPelea(); }      // una partida real ya está en las estadísticas
   if (A.fin && A.tFin >= 0 && A.tFin + (ahora - A.desde) / 1000 > 2.2) { A.tFin = -1; mostrarStats(); return; }      // el resultado en grande y luego el marcador
   rafId = requestAnimationFrame(bucle);
 }
@@ -1042,12 +1062,12 @@ const MEDALLAS = [['rail', '⚡', 'Impressive', 'dos rails seguidos'], ['doble',
   ['primera', '➊', 'First frag', 'primera kill del round'], ['perfecta', '◆', 'Perfect', 'ganó el round sin recibir daño']];
 const nfm = x => Math.round(x).toLocaleString('es-CL');
 const pct = (a, t) => t ? (a / t * 100).toFixed(1) + '%' : '–';
-function precision(f) { let t = 0, a = 0; for (const k in f.m.arm) { t += f.m.arm[k].t; a += f.m.arm[k].a; } return pct(a, t); }
+function precision(f) { if (f.m.acc !== undefined) return f.m.acc == null ? '–' : f.m.acc.toFixed(1) + '%'; let t = 0, a = 0; for (const k in f.m.arm) { t += f.m.arm[k].t; a += f.m.arm[k].a; } return pct(a, t); }
 function mejorArma(f) { const [k, w] = Object.entries(f.m.arm).sort((x, y) => y[1].k - x[1].k || y[1].d - x[1].d)[0]; return w.d ? k : null; }
 function cerrarStats() { const c = $('#marcador'); c.hidden = true; c.innerHTML = ''; $('#lienzo').classList.remove('fin'); }
 function mostrarStats() {
   const E = A.E, g = A.sc.r > A.sc.b ? 'r' : 'b', orden = l => l.slice().sort((x, y) => y.m.dmg - x.m.dmg);
-  const mvp = orden(E.todos)[0], seg = Math.round(E.t), mapa = D9M.POR_ID[MAPA].nombre;
+  const mvp = orden(E.todos)[0], seg = Math.round(E.t), mapa = A.guion ? REAL.m.map : D9M.POR_ID[MAPA].nombre;
   const tabla = (l, lado) => {
     const t = l.reduce((s, f) => ({k: s.k + f.m.k, dmg: s.dmg + f.m.dmg}), {k: 0, dmg: 0});
     return `<div class="mk-eq ${lado}">
@@ -1060,11 +1080,11 @@ function mostrarStats() {
   };
   const c = $('#marcador');
   c.innerHTML = `
-    <div class="mk-top ${g}"><div><h3>Gana ${g === 'r' ? 'rojo' : 'azul'}</h3><p>Clan Arena · ${esc(mapa)} · ${A.sc.r + A.sc.b} rounds · ${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, '0')}</p></div>
+    <div class="mk-top ${g}"><div><h3>Gana ${g === 'r' ? 'rojo' : 'azul'}</h3><p>${A.guion ? 'Partida real' : 'Clan Arena'} · ${esc(mapa)} · ${A.sc.r + A.sc.b} rounds · ${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, '0')}${A.guion ? ' · ' + fechaReal(REAL.m) : ''}</p></div>
       <div class="mk-sc"><b class="r">${A.sc.r}</b><i>–</i><b class="b">${A.sc.b}</b></div></div>
     <div class="mk-eqs">${g === 'r' ? tabla(E.r, 'r') + tabla(E.b, 'b') : tabla(E.b, 'b') + tabla(E.r, 'r')}</div>
     <div class="mk-det" id="mk-det" aria-live="polite"></div>
-    <div class="mk-bt"><button class="btn main" type="button" data-a="otra">↻ Otra pelea</button><button class="btn" type="button" data-a="cerrar">Ver la arena</button></div>`;
+    <div class="mk-bt"><button class="btn main" type="button" data-a="otra">${A.guion ? '↻ Verla de nuevo' : '↻ Otra pelea'}</button><button class="btn" type="button" data-a="cerrar">Ver la arena</button></div>`;
   c.querySelectorAll('tr[data-i] canvas').forEach(q => { const f = E.todos[+q.closest('tr').dataset.i]; retrato(q, f.lado.id, personajeDe(f.p), f.p.tipo); });
   c.hidden = false; $('#lienzo').classList.add('fin');
   detalle(E.todos.indexOf(mvp));
@@ -1072,11 +1092,11 @@ function mostrarStats() {
 }
 function detalle(i) {            // armas y medallas del jugador elegido
   const f = A.E.todos[i], ws = Object.entries(f.m.arm).filter(([, w]) => w.t).sort((x, y) => y[1].d - x[1].d);
-  const md = MEDALLAS.filter(([k]) => f.m.med[k] && !(k === 'primera' && A.E.r.length === 1)), max = Math.max(1, ...ws.map(([, w]) => w.d));
+  const md = f.m.reales || MEDALLAS.filter(([k]) => f.m.med[k] && !(k === 'primera' && A.E.r.length === 1)), max = Math.max(1, ...ws.map(([, w]) => w.d));
   document.querySelectorAll('#marcador tr[data-i]').forEach(t => { const si = +t.dataset.i === i; t.classList.toggle('on', si); t.querySelector('button').setAttribute('aria-pressed', si); });
   $('#mk-det').innerHTML = `<div class="mk-dh ${f.lado.id}"><canvas width="18" height="22"></canvas><div><b>${esc(f.p.nombre)}</b><span>${nfm(f.m.dmg / (A.sc.r + A.sc.b))} de daño por round</span></div></div>
     <div class="mk-ar">${ws.map(([k, w]) => `<div class="mk-a"><b style="color:${ARMAS[k].col}">${ARMAS[k].nom}</b><span class="bar"><i style="width:${(w.d / max * 100).toFixed(1)}%;background:${ARMAS[k].col}"></i></span><span>${pct(w.a, w.t)}</span><span>${nfm(w.d)}</span><span>${w.k} ${w.k === 1 ? 'kill' : 'kills'}</span></div>`).join('')}</div>
-    <div class="mk-md">${md.length ? md.map(([k, ic, n, t]) => `<span title="${t}"><i>${ic}</i>${n} <b>x${f.m.med[k]}</b></span>`).join('') : '<span class="no">Sin medallas en esta pelea</span>'}</div>`;
+    <div class="mk-md">${md.length ? md.map(([k, ic, n, t]) => `<span title="${t}"><i>${ic}</i>${n} <b>x${f.m.med[k]}</b></span>`).join('') : `<span class="no">Sin medallas en esta ${A.guion ? 'partida' : 'pelea'}</span>`}</div>`;
   retrato($('#mk-det canvas'), f.lado.id, personajeDe(f.p), f.p.tipo);
 }
 function saltarRonda() {
@@ -1087,8 +1107,9 @@ function saltarRonda() {
 }
 function verFinal() {
   if (!A || A.fin) return;
-  if (A.ronda.fin && A.pausa > 0) { A.ronda = nuevaRonda(A.E, A.R); A.n++; }   // ese round ya se contó
-  while (true) {
+  if (A.guion) { const m = REAL.m; A.sc = {r: m.scoreRed, b: m.scoreBlue}; A.n = A.guion.length; datosReales(); }
+  else if (A.ronda.fin && A.pausa > 0) { A.ronda = nuevaRonda(A.E, A.R); A.n++; }   // ese round ya se contó
+  while (!A.guion) {
     if (!A.ronda.fin) while (!paso(A.ronda, A.R, null)) { /* */ }
     const g = A.ronda.fin; A.sc[g]++;
     if (A.sc[g] >= ROUNDS) break;
@@ -1292,7 +1313,7 @@ async function cargarPersonajes() {
   if (me.ok) { YO = me.j; if (!$('#ultimas').hidden) pintarPeleas(); }
   if (pj.ok) { GUARDA = !!pj.j.configured; ELEGIDOS = Object.assign({}, pj.j.elegidos); }
   if (!GUARDA) try { const l = JSON.parse(localStorage.getItem(LOCAL)); if (l && l.sh && l.sh === YO.sh) ELEGIDOS[l.sh] = l.pj; } catch { /* sin respaldo */ }
-  pintarMio(); pintarRetratos();
+  pintarMio(); pintarRetratos(); retratosReales();
 }
 
 // ===================== últimas peleas (de todos los visitantes) =====================
@@ -1346,6 +1367,88 @@ function pintarPeleas() {
     pintarSlots(); $('#pron').scrollIntoView({behavior: 'smooth', block: 'start'});
   };
   $('#ult-mas').hidden = verTodas || l.length <= 8;
+}
+
+// ===================== partidas reales =====================
+// Se recrea una partida ya jugada: cada jugador pelea con su puntería, su daño y sus armas de esa partida, y los rounds los gana quien los ganó.
+let REAL = null, MODO = 'armar', verReales = 8;            // REAL: {m: partida, r: [perfiles], b: [perfiles]}
+const REALES = () => (D.matches || []).filter(m => m.mode === 'ca' && m.red.length && m.blue.length && m.scoreRed >= 0 && m.scoreBlue >= 0 && m.scoreRed + m.scoreBlue > 0);
+const fechaReal = m => new Date(m.date).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
+const MED_REAL = {IMPRESSIVE: ['⚡', 'Impressive', 'dos rails seguidos'], EXCELLENT: ['✦', 'Excellent', 'dos kills en 2 segundos'], HEADSHOT: ['◎', 'Headshot', 'tiro a la cabeza con rail'], MIDAIR: ['➹', 'Midair', 'rocket a un rival en el aire'],
+  COMBOKILL: ['⚔', 'Combo kill', 'kill combinando dos armas'], ACCURACY: ['⌖', 'Accuracy', 'alta precisión'], REVENGE: ['↺', 'Revenge', 'le ganó a quien lo venía matando'], FIRSTFRAG: ['➊', 'First frag', 'primera kill'], PERFECT: ['◆', 'Perfect', 'ganó el round sin recibir daño'],
+  PERFORATED: ['✺', 'Perforated', 'varios rivales con un solo rail'], HUMILIATION: ['☠', 'Humiliation', 'kill con el gauntlet'], RAMPAGE: ['✹', 'Rampage', 'varias kills seguidas'], ASSISTS: ['✚', 'Assist', 'ayudó a un compañero']};
+function perfilReal(j, m, i) {                             // un jugador con lo que hizo en esa partida
+  const ficha = (D.players || []).find(p => j.sh ? p.sh === j.sh : limpio(p.name) === limpio(j.name)), n = m.scoreRed + m.scoreBlue;
+  const base = (ficha && perfiles(D, [ficha.id])[0]) || {id: ficha ? ficha.id : 9000 + i, sh: j.sh || null, tipo: null, arq: 'todoterreno', aguante: 1}, dps = {}, punt = {}, peso = {};
+  const ws = j.weapons || {}, usa = Object.keys(ARMAS).filter(k => ws[k] && ws[k].dmg > 0);
+  for (const k in ARMAS) { punt[k] = clamp(((ws[k] && ws[k].acc) || j.acc || 30) / 100, .03, .85); dps[k] = punt[k] * ARMAS[k].d / ARMAS[k].c; }
+  // cuántas veces saca cada arma para que su daño se reparta como en la partida (una ráfaga de LG dura menos que una de rockets)
+  const lista = usa.length ? usa : ['rl'], tiempo = k => (usa.length ? ws[k].dmg : 1) / dps[k];
+  lista.forEach(k => peso[k] = tiempo(k) / ((RAFAGA[k][0] + RAFAGA[k][1]) / 2 * ARMAS[k].c));
+  const tot = lista.reduce((s, k) => s + peso[k], 0), seg = lista.reduce((s, k) => s + tiempo(k), 0), medio = lista.reduce((s, k) => s + tiempo(k) * dps[k], 0) / seg;
+  return Object.assign({}, base, {nombre: limpio(j.name), real: j, dpr: j.dmg / n, acc: j.acc, punt, mix: lista.map(k => [k, peso[k] / tot]), ataque: clamp(j.dmg / n / T_ROUND / medio, .05, .9), aguante: 1});
+}
+function ordenRounds(m) {                                  // quién gana cada round: al azar, pero el último lo gana el que ganó la partida
+  const g = m.scoreRed > m.scoreBlue ? 'r' : 'b', l = [...'r'.repeat(m.scoreRed), ...'b'.repeat(m.scoreBlue)]; l.splice(l.indexOf(g), 1);
+  for (let i = l.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [l[i], l[k]] = [l[k], l[i]]; }
+  return [...l, g];
+}
+function rondaReal() {
+  // ensaya el round sin dibujarlo con varias semillas; de las que gana quien corresponde, usa la que deja los números más cerca de los reales
+  const quiere = A.guion[A.n], parte = (A.n + 1) / A.guion.length, t0 = performance.now(), salir = (r, v) => { if (v < 1) for (const f of r.eq.todos) if (f.lado.id !== quiere) f.hp *= v; return r; };
+  let mejor = null;
+  for (let i = 0, buenas = 0; i < 600 && buenas < 40; i++) {
+    if (mejor && performance.now() - t0 > 45) break;
+    const s = (Math.random() * 4294967296) >>> 0, v = i < 150 ? 1 : i < 300 ? .7 : .4;      // si casi nunca lo gana, el otro equipo parte con menos vida
+    const E = equipo(REAL.r, REAL.b), R = rng(s), r = salir(nuevaRonda(E, R), v);
+    while (!paso(r, R, null)) { /* sigue */ }
+    if (r.fin !== quiere) continue;
+    buenas++;
+    let dif = 0;
+    E.todos.forEach((f, k) => { const m = A.E.todos[k].m, j = f.p.real; dif += Math.abs(m.k + f.m.k - j.kills * parte) + Math.abs(m.d + f.m.d - j.deaths * parte) + Math.abs(m.dmg + f.m.dmg - j.dmg * parte) / 120; });
+    if (!mejor || dif < mejor.dif) mejor = {s, v, dif};
+  }
+  mejor = mejor || {s: 1, v: .2};
+  A.R = rng(mejor.s); A.ronda = salir(nuevaRonda(A.E, A.R), mejor.v);
+}
+function datosReales() {                                   // al terminar, el marcador muestra lo que pasó de verdad
+  A.E.t = REAL.m.duration;
+  for (const f of A.E.todos) {
+    const j = f.p.real, arm = {}; for (const k in ARMAS) { const w = (j.weapons || {})[k]; arm[k] = w ? {t: 100, a: w.acc || 0, d: w.dmg || 0, k: w.kills || 0} : {t: 0, a: 0, d: 0, k: 0}; }
+    f.m = {dmg: j.dmg, rec: j.dmgTaken || 0, k: j.kills, d: j.deaths, acc: j.acc, arm, med: j.medals || {}, reales: Object.keys(j.medals || {}).filter(k => MED_REAL[k] && j.medals[k]).map(k => [k, ...MED_REAL[k]])};
+  }
+}
+function pintarReales() {
+  const l = REALES(), nom = x => x.map(j => esc(limpio(j.name))).join(', ');
+  $('#reales').hidden = false;
+  $('#real-l').innerHTML = l.length ? l.slice(0, verReales).map(m => {
+    const gr = m.scoreRed > m.scoreBlue, mvp = [...m.red, ...m.blue].sort((x, y) => y.dmg - x.dmg)[0];
+    return `<li${REAL && REAL.m === m ? ' class="on"' : ''}><span class="eqn r${gr ? '' : ' pierde'}">${nom(m.red)}</span><span class="mar"><span class="r">${m.scoreRed}</span> <i>–</i> <span class="b">${m.scoreBlue}</span></span><span class="eqn b${gr ? ' pierde' : ''}">${nom(m.blue)}</span>` +
+      `<small>${hace(Date.parse(m.date))} · ${esc(m.server || 'Delta 9')}<br>${esc(m.map)} · ${Math.round(m.duration / 60)} min<br>Más daño: <b>${esc(limpio(mvp.name))}</b></small><button class="btn" type="button" data-real="${m.id}">▶ Ver pelea</button></li>`;
+  }).join('') : '<li>Todavía no hay partidas de Clan Arena para mostrar.</li>';
+  $('#real-mas').hidden = l.length <= verReales;
+}
+function elegirReal(id, ya) {                              // ya: partir de inmediato (viene de un clic)
+  const m = REALES().find(x => x.id === id); if (!m) return false;
+  REAL = {m, r: m.red.map((j, i) => perfilReal(j, m, i)), b: m.blue.map((j, i) => perfilReal(j, m, 50 + i))};
+  const eq = l => `<div class="${l}">${REAL[l].map((p, i) => `<span><canvas width="18" height="22" data-l="${l}" data-i="${i}"></canvas><u>${esc(p.nombre)}</u></span>`).join('')}</div>`;
+  const hoy = REAL.r.length === REAL.b.length && REAL.r.length <= 4 && [...REAL.r, ...REAL.b].every(p => POR_ID[p.id]);
+  $('#cab').className = 'card cab';
+  $('#cab').innerHTML = `<div class="cab-re"><strong><span class="r">${m.scoreRed}</span> <i>–</i> <span class="b">${m.scoreBlue}</span></strong><p>Resultado real en <b>${esc(m.map)}</b> · ${fechaReal(m)} · ${esc(m.server || 'Delta 9')}</p></div>
+    <div class="cab-eq${REAL.r.length + REAL.b.length === 2 ? ' duelo' : ''}">${eq('r')}<i>VS</i>${eq('b')}</div>
+    <div class="cab-bt">${hoy ? '<button class="btn" type="button" data-cab="hoy" title="Los mismos equipos con sus estadísticas de todas sus partidas: puede ganar cualquiera">🎲 ¿Y si la juegan de nuevo?</button>' : ''}<button class="btn" type="button" data-cab="link" title="Copia un link a esta partida">🔗 Compartir</button><a class="btn" href="stats.html#m-${m.id}">Ver la partida en Estadísticas</a></div>`;
+  $('#cab').hidden = false; retratosReales();
+  history.replaceState(null, '', '#partida=' + id);
+  pintarReales(); reiniciarArena();
+  if (ya) { empezar(); $('#cab').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  return true;
+}
+const retratosReales = () => { if (REAL) document.querySelectorAll('#cab canvas').forEach(c => { const p = REAL[c.dataset.l][+c.dataset.i]; retrato(c, c.dataset.l, personajeDe(p), p.tipo); }); };
+function cambiarModo(x) {
+  MODO = x; document.querySelector('main').classList.toggle('real', x === 'real');
+  document.querySelectorAll('#modos button').forEach(b => { const si = b.dataset.modo === x; b.classList.toggle('on', si); b.setAttribute('aria-selected', si); });
+  if (x === 'real') { pintarReales(); if (!REAL) { trabajo++; reiniciarArena(); history.replaceState(null, '', '#partidas'); } }
+  else { REAL = null; $('#cab').hidden = true; pintarSlots(); }
 }
 
 // ===================== ventana pequeña =====================
@@ -1404,8 +1507,11 @@ function arrancar() {
     $('#nsim').textContent = NSIM;
     $('#cargando').hidden = true; $('#arma').hidden = false;
     if (JUG.length < 2) { $('#cargando').hidden = false; $('#cargando').textContent = 'Todavía no hay suficientes jugadores con partidas de CA.'; return; }
+    const va = location.hash.slice(1);                     // #partidas abre el apartado; #partida=ID, además, esa partida
     if (!leerHash()) { N = 1; azar(); }
-    pintarMapas(); pintarSlots(); cargarPersonajes(); cargarPeleas();
+    $('#modos').hidden = false; pintarMapas(); cambiarModo('armar');
+    if (va.startsWith('partida')) { cambiarModo('real'); elegirReal(+new URLSearchParams(va).get('partida')); }
+    cargarPersonajes(); cargarPeleas();
   }).catch(() => { $('#cargando').textContent = 'No se pudieron cargar las estadísticas. Intenta de nuevo en un rato.'; });
 
   if (MINI) document.addEventListener('keydown', e => { if (e.key === 'Escape' && parent !== window) parent.postMessage({d9: 'cerrar-simulador'}, location.origin); });
@@ -1449,6 +1555,15 @@ function arrancar() {
     else if (a) { cerrarStats(); A.tFin = -1; dibujar(performance.now() / 1000); }
     else if (f) detalle(+f.dataset.i);
   });
+  $('#modos').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.modo !== MODO) cambiarModo(b.dataset.modo); });
+  $('#real-l').addEventListener('click', e => { const b = e.target.closest('[data-real]'); if (b) elegirReal(+b.dataset.real, true); });
+  $('#real-mas').onclick = () => { verReales += 12; pintarReales(); };
+  $('#cab').addEventListener('click', async e => {
+    const b = e.target.closest('[data-cab]'); if (!b) return;
+    if (b.dataset.cab === 'hoy') { N = REAL.r.length; sel.r = REAL.r.map(p => p.id); sel.b = REAL.b.map(p => p.id); cambiarModo('armar'); return $('#pron').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    try { await navigator.clipboard.writeText(location.href); b.textContent = '✔ Link copiado'; } catch { b.textContent = '✖ No se pudo copiar'; }
+    setTimeout(() => b.textContent = '🔗 Compartir', 1800);
+  });
   $('#pjs').addEventListener('click', e => { const b = e.target.closest('.pj'); if (b) elegir(b.dataset.pj); });
   $('#jugar').onclick = empezar;
   $('#ult-mas').onclick = () => { verTodas = true; pintarPeleas(); };
@@ -1462,7 +1577,7 @@ function arrancar() {
     const b = e.target.closest('button'); if (!b) return;
     vel = +b.dataset.v; document.querySelectorAll('#vel button').forEach(x => x.classList.toggle('on', x === b));
   });
-  document.fonts && document.fonts.ready.then(() => { FONDO = null; if (!A) { dibujarFondo(0); if (!$('#arena').hidden) textoCentro(MENSAJE_INICIO, '#ecebe7', 22); } });
+  document.fonts && document.fonts.ready.then(() => { FONDO = null; if (!A) { dibujarFondo(0); if (!$('#arena').hidden) textoCentro(mensajeInicio(), '#ecebe7', 22); } });
 }
 arrancar();
 </script>
