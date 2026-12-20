@@ -251,6 +251,10 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .mapas select{max-width:100%;min-width:0;width:19rem;padding:.55rem .6rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:8px;font:600 .9rem Inter,sans-serif}.mapas select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 /* marcador final: tapa la arena, que queda oscura detrás; crece si le falta alto */
 .lienzo.fin{aspect-ratio:auto}
+.lienzo>canvas{cursor:pointer}.lienzo.fin>canvas{cursor:default}
+.pz{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(7,8,10,.68);border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;pointer-events:none;opacity:0;transform:scale(1.35);transition:opacity .18s,transform .18s}
+.pz svg{width:38px;height:38px;fill:#fff;margin-left:6px}.lienzo.pausado .pz{opacity:1;transform:none}
+@media (max-width:640px){.pz{width:64px;height:64px;margin:-32px 0 0 -32px}.pz svg{width:28px;height:28px;margin-left:4px}}@media (prefers-reduced-motion:reduce){.pz{transition:none}}
 .lienzo.fin>canvas{object-fit:cover;filter:brightness(.35) blur(2px)}
 .marcador{position:relative;padding:.9rem;display:flex;flex-direction:column;gap:.7rem;background:rgba(7,8,10,.55);animation:mk .35s ease-out}
 .marcador[hidden]{display:none}
@@ -450,7 +454,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
     <div class="vistas" id="vista" role="group" aria-label="Cámara"><span>Cámara</span><button type="button" data-vista="mapa" class="on">🗺 Aérea</button><button type="button" data-vista="fp">👁 Primera persona</button><span id="fp-de" class="fp-de" hidden><label for="fp-q">Ver a</label><button type="button" data-otro="-1" aria-label="Jugador anterior">◀</button><select id="fp-q"></select><button type="button" data-otro="1" aria-label="Jugador siguiente">▶</button></span><button type="button" id="pc" class="pc-b">⛶ Pantalla completa</button></div>
     <div class="rondas" id="rondas" role="group" aria-label="Rounds de la partida" hidden></div>
     </div>
-    <div class="lienzo" id="lienzo"><canvas id="cv" width="960" height="540" aria-label="Arena de la simulación"></canvas><div class="marcador" id="marcador" role="region" aria-label="Estadísticas finales" hidden></div></div>
+    <div class="lienzo" id="lienzo"><canvas id="cv" width="960" height="540" aria-label="Arena de la simulación"></canvas><div class="pz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></div><div class="marcador" id="marcador" role="region" aria-label="Estadísticas finales" hidden></div></div>
   </section>
 
   <section class="card ult" id="ultimas" hidden>
@@ -1021,7 +1025,7 @@ MOVIL.addEventListener('change', () => {                  // al girar el teléfo
   medidas(); if (!A || !A.vista || !CAM || !A.E.todos.some(f => f.w && f.vivo)) return reiniciarArena();
   A.parts = []; A.textos = []; A.efectos = []; CAM = null; camara(0); dibujar(performance.now() / 1000);
 });
-const mensajeInicio = () => REAL ? 'Aprieta "Ver la pelea"' : 'Arma los equipos y aprieta "Ver la pelea"';
+const mensajeInicio = () => REAL ? 'Toca aquí para ver la pelea' : 'Arma los equipos y toca aquí para empezar';
 
 function reiniciarArena() {
   cancelAnimationFrame(rafId); A = null; pausar(false); cerrarStats(); D9S.parar();
@@ -1437,7 +1441,7 @@ function textoCentro(txt, col, tam, sub) {
   if (sub) { ctx.shadowBlur = 0; ctx.fillStyle = '#ecebe7'; ctx.font = fs; l.forEach((t, i) => ctx.fillText(t, AW / 2, AH / 2 + tam * .2 + 30 + 28 * i)); }
   ctx.restore();
 }
-// con el mouse encima de un personaje se marca su nombre y el clic abre sus estadísticas
+// con el mouse encima de un personaje se marca su nombre; el clic en la pantalla pausa y sigue
 let MOUSE = null, apuntado = null;
 function apuntar() {
   let m = null, v = 1e9;
@@ -1447,7 +1451,6 @@ function apuntar() {
     const b = f.cuerpo, dx = Math.abs(MOUSE[0] - b.x), dy = b.y - MOUSE[1];
     if (dx < 26 * U && dy > -10 * U && dy < 72 * U && dx + Math.abs(dy - 25 * U) < v) { v = dx + Math.abs(dy - 25 * U); m = f; }
   }
-  if (m !== apuntado) { cv.style.cursor = m ? 'pointer' : ''; cv.title = m ? `Ver las estadísticas de ${m.p.nombre}` : ''; }
   return apuntado = m;
 }
 function dibujar(t) {
@@ -1767,7 +1770,7 @@ function fpPaso(dt, dtV) {
 }
 function fpMirar(id) { FP.id = id; FP.A = null; pintarVista(); if (A && (A.fin || PAUSA)) dibujar(performance.now() / 1000); }
 function fpOtro(d) { const o = [...$('#fp-q').options].map(x => +x.value); if (o.length) fpMirar(o[(o.indexOf(FP.id) + d + o.length) % o.length]); }
-function pausar(si) { PAUSA = !!(si && A && !A.fin); const b = $('#pausa'); b.disabled = !A || A.fin; b.textContent = PAUSA ? '▶ Seguir' : '⏸ Pausa'; b.setAttribute('aria-pressed', PAUSA); }
+function pausar(si) { PAUSA = !!(si && A && !A.fin); const b = $('#pausa'); b.disabled = !A || A.fin; b.textContent = PAUSA ? '▶ Seguir' : '⏸ Pausa'; b.setAttribute('aria-pressed', PAUSA); $('#lienzo').classList.toggle('pausado', PAUSA); }
 // pantalla completa: la pelea con sus controles, que se esconden si no se mueve el mouse. Donde no existe (iPhone), llena la ventana
 let quietud = 0;
 function despierta() { const a = $('#arena'); a.classList.remove('quieto'); clearTimeout(quietud); if (FP.llena) quietud = setTimeout(() => { if (!PAUSA && A && !A.fin) a.classList.add('quieto'); }, 2800); }
@@ -2522,7 +2525,7 @@ function arrancar() {
   cv.addEventListener('click', e => {
     const p = enLienzo(e), q = FP.on && A && A.E.todos.find(f => f.lst && p[0] >= f.lst[0] && p[0] <= f.lst[0] + f.lst[2] && p[1] >= f.lst[1] && p[1] < f.lst[1] + f.lst[3]);
     if (q) return fpMirar(q.p.id);
-    if (!MOUSE || FP.llena) return; MOUSE = enLienzo(e); const f = apuntar(); if (f) window.open(`stats.html#p-${f.p.id}`, '_blank', 'noopener'); });
+    if (!A) { if (!$('#jugar').disabled) $('#jugar').click(); } else if (!A.fin) { pausar(!PAUSA); despierta(); } });
   $('#jugar').onclick = () => empezar(REAL && REAL.jug ? 0 : A && A.solo != null ? A.solo : null);
   $('#rondas').addEventListener('click', e => { const b = e.target.closest('[data-ronda]'); if (b) empezar(b.dataset.ronda === 'todo' ? null : +b.dataset.ronda); });
   $('#ult-mas').onclick = () => { verTodas = true; pintarPeleas(); };

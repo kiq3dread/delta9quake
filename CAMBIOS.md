@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: un clic en la pantalla pausa y otro sigue (`simulador.html`)**
+- Vale en las dos cámaras, en pantalla completa y en el celular. En pausa se ve un ▶ grande. Antes de empezar, el clic parte la pelea.
+- El clic sobre un personaje ya no abre sus estadísticas en otra pestaña: pausa, como en el resto de la pantalla. Siguen en "Ver stats" y en la tabla final.
+
 **Simulador: el mismo menú de las páginas de estadísticas (`simulador.html`)**
 - El menú principal tiene los mismos 8 enlaces, en el mismo orden y con los mismos estilos que Estadísticas y Bot Training. Antes tenía 4.
 
