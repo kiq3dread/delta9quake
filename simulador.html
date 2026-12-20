@@ -209,6 +209,23 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .vel{display:flex;gap:.2rem}
 .vel button{padding:.35rem .55rem;border-radius:7px;border:1px solid var(--line2);font:700 .72rem var(--mono);color:var(--muted)}
 .vel button.on{color:var(--fg);border-color:var(--gold)}
+.mini #ultimas{display:none!important}
+/* últimas peleas de todos (api/peleas) */
+#pron{scroll-margin-top:90px}
+.ult{padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.ult-h{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem .6rem;flex-wrap:wrap}.ult-h span{font-size:.78rem}
+.ult-res{display:flex;gap:.3rem 1.2rem;flex-wrap:wrap;font-size:.8rem}.ult-res b{color:var(--gold);font-weight:700}
+.ult-yo{margin:0;font-size:.78rem}.ult-yo a,.ult-l small a{color:var(--gold);font-weight:600}
+.ult-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+.ult-l li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 12.5rem auto;gap:.2rem .8rem;align-items:center;padding:.5rem .7rem;background:var(--bg2);border:1px solid var(--line);border-radius:9px;font-size:.82rem}
+.ult-l .eqn{font-weight:600;overflow-wrap:anywhere;line-height:1.35}.ult-l .r{color:var(--tr);text-align:right}.ult-l .b{color:var(--tb)}
+.ult-l .pierde{opacity:.65;font-weight:500}
+.ult-l .mar{font:700 1.05rem var(--mono);white-space:nowrap;text-align:center}.ult-l .mar i{font-style:normal;color:var(--dim)}.ult-l .mar .r,.ult-l .mar .b{text-align:center}
+.ult-l small{color:var(--muted);font-size:.72rem;line-height:1.4}.ult-l small b{color:var(--fg);font-weight:600}
+.ult-l em{font:600 .6rem var(--mono);font-style:normal;color:var(--gold);border:1px solid rgba(255,176,32,.5);border-radius:4px;padding:.02rem .3rem;margin-right:.3rem}
+.ult-l .btn{padding:.35rem .6rem;font-size:.68rem}
+#ult-mas{align-self:center}
+@media (max-width:760px){.ult-l li{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.ult-l small{grid-column:1/3}.ult-l .btn{justify-self:end}}
 .nota{padding:1rem;font-size:.82rem;color:var(--muted)}
 .nota h2{margin-bottom:.5rem}
 .nota ul{margin:.3rem 0 0;padding-left:1.1rem}
@@ -293,6 +310,14 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
     </div>
     <div class="tabs" id="mapas" role="group" aria-label="Mapa"></div>
     <div class="lienzo" id="lienzo"><canvas id="cv" width="960" height="540" aria-label="Arena de la simulación"></canvas><div class="marcador" id="marcador" role="region" aria-label="Estadísticas finales" hidden></div></div>
+  </section>
+
+  <section class="card ult" id="ultimas" hidden>
+    <div class="ult-h"><h2>Últimas peleas</h2><span class="muted" id="ult-sub"></span></div>
+    <div class="ult-res" id="ult-res"></div>
+    <p class="muted ult-yo" id="ult-yo"></p>
+    <ol class="ult-l" id="ult-l"></ol>
+    <button class="btn" type="button" id="ult-mas" hidden>Ver más</button>
   </section>
 
   <section class="card leyenda" id="leyenda" hidden>
@@ -866,7 +891,7 @@ function bucle(ahora) {
   }
   efectos(dt, dtV);
   dibujar(ahora / 1000);
-  if (A.fin && !A.desde) A.desde = ahora;
+  if (A.fin && !A.desde) { A.desde = ahora; registrarPelea(); }
   if (A.fin && A.tFin >= 0 && A.tFin + (ahora - A.desde) / 1000 > 2.2) { A.tFin = -1; mostrarStats(); return; }      // el resultado en grande y luego el marcador
   rafId = requestAnimationFrame(bucle);
 }
@@ -1132,10 +1157,63 @@ async function elegir(pj) {
 async function cargarPersonajes() {
   pintarMio();
   const [me, pj] = await Promise.all([pedir('/api/steam/me'), pedir('/api/personaje')]);
-  if (me.ok) YO = me.j;
+  if (me.ok) { YO = me.j; if (!$('#ultimas').hidden) pintarPeleas(); }
   if (pj.ok) { GUARDA = !!pj.j.configured; ELEGIDOS = Object.assign({}, pj.j.elegidos); }
   if (!GUARDA) try { const l = JSON.parse(localStorage.getItem(LOCAL)); if (l && l.sh && l.sh === YO.sh) ELEGIDOS[l.sh] = l.pj; } catch { /* sin respaldo */ }
   pintarMio(); pintarRetratos();
+}
+
+// ===================== últimas peleas (de todos los visitantes) =====================
+let PELEAS = [], verTodas = false, peleasAca = false;      // peleasAca: sin base de datos, la lista es solo de este navegador
+const LOCAL_P = 'd9-peleas', porSh = sh => (D.players || []).find(p => p.sh === sh);
+async function cargarPeleas() {
+  const x = await pedir('/api/peleas');
+  if (x.ok && x.j.configured) PELEAS = x.j.peleas || [];
+  else if (x.ok) { peleasAca = true; try { PELEAS = JSON.parse(localStorage.getItem(LOCAL_P)) || []; } catch { PELEAS = []; } }
+  else PELEAS = null;                                      // no respondió: no se puede decir que no haya peleas
+  pintarPeleas();
+}
+async function registrarPelea() {
+  const E = A.E, sh = l => l.map(f => f.p.sh), mvp = E.todos.slice().sort((x, y) => y.m.dmg - x.m.dmg)[0];
+  const pelea = {r: sh(E.r), b: sh(E.b), s: [A.sc.r, A.sc.b], m: MAPA, mvp: mvp.p.sh, k: MINI ? (PARAM.get('reto') ? 'reto' : 'partida') : ''};
+  if ([...pelea.r, ...pelea.b].some(x => !x)) return;
+  const mia = Object.assign({t: Date.now()}, pelea, !YO.logged ? {} : yoP() ? {q: YO.sh} : {qn: YO.name});      // el servidor lo decide por la sesión
+  PELEAS = [mia, ...(PELEAS || [])].slice(0, 30); pintarPeleas();
+  if (peleasAca) { try { localStorage.setItem(LOCAL_P, JSON.stringify(PELEAS)); } catch { /* sin espacio */ } return; }
+  const x = await pedir('/api/peleas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(pelea)});
+  if (x.ok && x.j.pelea) { delete mia.q; delete mia.qn; Object.assign(mia, x.j.pelea); } else mia.sola = true;
+  pintarPeleas();
+}
+const hace = t => { const s = Math.max(0, (Date.now() - t) / 1000);
+  return s < 60 ? 'recién' : s < 3600 ? `hace ${Math.floor(s / 60)} min` : s < 86400 ? `hace ${Math.floor(s / 3600)} h` : s < 172800 ? 'ayer' : `hace ${Math.floor(s / 86400)} días`; };
+const quien = p => { const j = p.q && porSh(p.q);          // reconocido por su sesión de Steam; nunca se muestra el Steam ID
+  return j ? `<a href="stats.html#p-${j.id}" title="Entró con Steam. Ver su perfil">${esc(limpio(j.name))}</a>` : p.qn ? `<b title="Entró con Steam">${esc(limpio(p.qn))}</b>` : 'visitante sin Steam'; };
+function pintarPeleas() {
+  if (MINI) return;
+  $('#ultimas').hidden = false;
+  const l = (PELEAS || []).filter(p => [...p.r, ...p.b].every(porSh) && D9M.POR_ID[p.m]), nom = sh => esc(limpio(porSh(sh).name));
+  $('#ult-sub').textContent = peleasAca ? 'Simuladas en este navegador' : 'Simuladas por todos los visitantes, no son partidas reales';
+  $('#ult-yo').innerHTML = YO.logged ? `Las que hagas salen a nombre de <b>${esc(limpio((yoP() || YO).name))}</b>.` : YO.configured ? '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para que tus peleas salgan con tu nombre.' : '';
+  if (!l.length) { $('#ult-res').textContent = PELEAS ? 'Todavía no hay peleas. ¡Haz la primera!' : 'No se pudieron cargar. Intenta de nuevo en un rato.'; $('#ult-l').innerHTML = ''; $('#ult-mas').hidden = true; return; }
+  const g = {}; l.forEach(p => (p.s[0] > p.s[1] ? p.r : p.b).forEach(x => g[x] = (g[x] || 0) + 1));
+  const top = Math.max(...Object.values(g)), lid = Object.keys(g).filter(x => g[x] === top);
+  const justa = l.slice().sort((x, y) => Math.abs(x.s[0] - x.s[1]) - Math.abs(y.s[0] - y.s[1]))[0], paliza = l.slice().sort((x, y) => Math.abs(y.s[0] - y.s[1]) - Math.abs(x.s[0] - x.s[1]))[0];
+  $('#ult-res').innerHTML = `<span>Peleas en la lista: <b>${l.length}</b></span>` + (l.length < 3 ? '' :
+    `<span>Más victorias: <b>${lid.slice(0, 2).map(nom).join(', ')}${lid.length > 2 ? ` y ${lid.length - 2} más` : ''}</b> (${top})</span><span>La más reñida: <b>${justa.s.join(' – ')}</b></span><span>La mayor paliza: <b>${paliza.s.join(' – ')}</b></span>`);
+  $('#ult-l').innerHTML = l.slice(0, verTodas ? 30 : 8).map(p => {
+    const gr = p.s[0] > p.s[1], rep = p.r.length === p.b.length && p.r.length <= 4 && [...p.r, ...p.b].every(x => POR_ID[porSh(x).id]);
+    return `<li><span class="eqn r${gr ? '' : ' pierde'}">${p.r.map(nom).join(', ')}</span><span class="mar"><span class="r">${p.s[0]}</span> <i>–</i> <span class="b">${p.s[1]}</span></span><span class="eqn b${gr ? ' pierde' : ''}">${p.b.map(nom).join(', ')}</span>` +
+      `<small>${p.k === 'reto' ? '<em>RETO</em>' : p.k === 'partida' ? '<em title="Los mismos jugadores de una partida real">MATCH</em>' : ''}${hace(p.t)} · ${esc(D9M.POR_ID[p.m].nombre)}<br>Más daño: <b>${nom(p.mvp)}</b><br>La hizo: ${quien(p)}${p.sola ? ' · no se guardó' : ''}</small>` +
+      (rep ? `<button class="btn" type="button" data-rep="${l.indexOf(p)}" title="Cargar estos equipos en el simulador">↻ Revancha</button>` : '<span></span>') + '</li>';
+  }).join('');
+  $('#ult-l').onclick = e => {
+    const b = e.target.closest('[data-rep]'); if (!b) return;
+    const p = l[+b.dataset.rep], ids = k => p[k].map(x => porSh(x).id);
+    N = p.r.length; sel.r = ids('r'); sel.b = ids('b');
+    if (p.m !== MAPA) { MAPA = p.m; medidas(); pintarMapas(); }
+    pintarSlots(); $('#pron').scrollIntoView({behavior: 'smooth', block: 'start'});
+  };
+  $('#ult-mas').hidden = verTodas || l.length <= 8;
 }
 
 // ===================== ventana pequeña =====================
@@ -1195,7 +1273,7 @@ function arrancar() {
     $('#cargando').hidden = true; $('#arma').hidden = false;
     if (JUG.length < 2) { $('#cargando').hidden = false; $('#cargando').textContent = 'Todavía no hay suficientes jugadores con partidas de CA.'; return; }
     if (!leerHash()) { N = 4; if (JUG.length < 8) N = Math.floor(JUG.length / 2); azar(); }
-    pintarMapas(); pintarSlots(); cargarPersonajes();
+    pintarMapas(); pintarSlots(); cargarPersonajes(); cargarPeleas();
   }).catch(() => { $('#cargando').textContent = 'No se pudieron cargar las estadísticas. Intenta de nuevo en un rato.'; });
 
   if (MINI) document.addEventListener('keydown', e => { if (e.key === 'Escape' && parent !== window) parent.postMessage({d9: 'cerrar-simulador'}, location.origin); });
@@ -1230,6 +1308,7 @@ function arrancar() {
   });
   $('#pjs').addEventListener('click', e => { const b = e.target.closest('.pj'); if (b) elegir(b.dataset.pj); });
   $('#jugar').onclick = empezar;
+  $('#ult-mas').onclick = () => { verTodas = true; pintarPeleas(); };
   $('#saltar').onclick = saltarRonda;
   $('#final').onclick = verFinal;
   $('#vel').addEventListener('click', e => {

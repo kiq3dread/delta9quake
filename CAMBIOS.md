@@ -2,6 +2,14 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-20
+
+**Simulador: últimas peleas con sus resultados (`simulador.html`, `api/peleas.js`)**
+- Bajo la arena hay una lista con las últimas peleas simuladas por todos los visitantes: equipos, resultado, mapa, hace cuánto fue, quién hizo más daño y quién la hizo. Muestra 8 y con "Ver más" llega a 30. Arriba van quién ganó más, la más reñida y la mayor paliza de esa lista.
+- Cada pelea que termina se agrega sola, también las de la ventana pequeña ("MATCH" para una partida simulada, "RETO" para un reto con Steam). "Revancha" carga esos equipos y el mapa.
+- Son de entretención: no cuentan para el ranking ni tocan `stats.json`. La pelea se juega en el navegador, así que `/api/peleas` solo revisa que el resultado sea posible (jugadores de `stats.json`, 10 rounds para el ganador) y acepta una cada 3 segundos por visitante. Guarda huellas `sh`, nunca Steam ID ni IP.
+- "La hizo" sale de la sesión de Steam: el nombre del jugador, con enlace a su perfil, o su nombre de Steam si no tiene partidas en nuestros servidores. Sin sesión dice "visitante sin Steam".
+
 ## 2026-12-19
 
 **El simulador ya está a la vista (`stats.html`, `bot.html`, `index.html`)**
