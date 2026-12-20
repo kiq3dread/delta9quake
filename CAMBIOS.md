@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Ícono de Steam en Bot Training y Simulador (`sesion.js`, `bot.html`, `simulador.html`)**
+- El mismo botón y menú de Estadísticas: entrar con Steam (vuelve a la misma página), "Mi perfil" y "Cerrar sesión". En la ventana pequeña del simulador no aparece.
+- Está en un archivo compartido, `sesion.js`; Estadísticas sigue con el suyo, porque su sesión también abre el Entrenador.
+
 **Simulador: tres personajes exclusivos para miembros THC**
 - Rastaman, Metalero y Jesús en `personajes.js` (`thc: true`), dibujos propios. Solo cambian el aspecto: no tocan estadísticas ni tipos de jugador, y nadie los recibe por defecto.
 - `/api/personaje` solo los guarda y los muestra para cuentas de `DELTA9_MIEMBROS`; quien sale de la lista vuelve a su personaje fijo. Los demás los ven bloqueados con la marca THC.
