@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: la pelea inicial es la tuya**
+- Quien entró con Steam parte en 1 vs 1 contra el jugador con quien más partidas de CA comparte en `stats.json` (juntos o en contra; si empatan, con quien más se enfrentó). Si no tiene partidas en esa lista, contra el de ELO más parecido. Sin sesión sigue al azar.
+- Al pasar a 2, 3 o 4 por lado se quedan los jugadores que ya estaban y el resto se completa al azar.
+- Esa pelea no se escribe en la dirección, así se calcula de nuevo en cada visita. Los links compartidos y las peleas que uno arma se respetan.
+
 **Simulador: leyendas nuevas para los 15 personajes**
 - Ahora son cómicas y cuentan cómo cada guerrero llegó a la arena; se quitó el tema de la música y el rock.
 

@@ -207,6 +207,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .arena-h{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
 .lienzo{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:#07080a}
 .lienzo canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.por-que{margin:0 0 .5rem;font-size:.8rem;color:var(--muted)}.por-que b{color:var(--fg)}
 .mapas{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font:600 .8rem var(--display);letter-spacing:.04em}.mapas small{font:400 .76rem Inter,sans-serif;letter-spacing:0;color:var(--muted)}
 .mapas select{max-width:100%;min-width:0;width:19rem;padding:.55rem .6rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:8px;font:600 .9rem Inter,sans-serif}.mapas select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 /* marcador final: tapa la arena, que queda oscura detrás; crece si le falta alto */
@@ -356,6 +357,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
         <label class="btn chk" title="Apágalo para que peleen solo con sus números, sin habilidades de arquetipo"><input type="checkbox" id="habs" checked> ✨ Habilidades</label>
       </div>
     </div>
+    <p class="por-que" id="por-que" hidden></p>
     <div class="equipos">
       <div class="eq r"><h3><i></i>Equipo rojo</h3><div class="slots" id="slots-r"></div></div>
       <div class="vs">VS</div>
@@ -846,8 +848,29 @@ function parejos() {
   comb(0, []);
   sel.r = mejor.r; sel.b = ids.filter(id => !mejor.r.includes(id));
 }
-function guardarHash() {
+// pelea inicial: quien entró con Steam contra el jugador de CA con quien más partidas comparte (juntos o en contra)
+let INICIAL = null;                                // {r, b, n}: mientras siga puesta no se escribe en la dirección, para que al volver se calcule de nuevo
+const esInicial = () => INICIAL && N === 1 && sel.r[0] === INICIAL.r && sel.b[0] === INICIAL.b;
+function peleaInicial() {
+  const yo = yoP(); if (!yo || !POR_ID[yo.id]) return false;
+  const c = {};
+  for (const m of D.matches || []) {
+    const r = m.red.map(x => x.sh), b = m.blue.map(x => x.sh), rojo = r.includes(yo.sh);
+    if (m.mode !== 'ca' || !rojo && !b.includes(yo.sh)) continue;
+    for (const s of new Set([...r, ...b])) if (s && s !== yo.sh) { const x = c[s] || (c[s] = {n: 0, contra: 0}); x.n++; if ((rojo ? b : r).includes(s)) x.contra++; }
+  }
+  const l = (D.players || []).filter(p => c[p.sh] && POR_ID[p.id]).sort((x, y) => c[y.sh].n - c[x.sh].n || c[y.sh].contra - c[x.sh].contra || x.id - y.id);      // si empatan, con quien más se ha enfrentado
+  const e = POR_ID[yo.id].elo ?? 1500, rival = l[0] || JUG.filter(p => p.id !== yo.id && p.n >= 5).sort((x, y) => Math.abs((x.elo ?? 1500) - e) - Math.abs((y.elo ?? 1500) - e) || x.id - y.id)[0];      // sin partidas recientes: el de ELO más parecido
+  if (!rival) return false;
+  N = 1; sel.r = [yo.id]; sel.b = [rival.id]; INICIAL = {r: yo.id, b: rival.id, n: l.length ? c[rival.sh].n : 0};
+  return true;
+}
+function guardarHash(siempre) {
   if (MINI || MODO === 'real') return;
+  const ini = esInicial();
+  $('#por-que').hidden = !ini;
+  if (ini) $('#por-que').innerHTML = `Tu pelea inicial: <b>${esc(POR_ID[INICIAL.b].nombre)}</b> ` + (INICIAL.n ? `es con quien más partidas de Clan Arena compartes (${INICIAL.n} entre las últimas del server).` : 'tiene el ELO más parecido al tuyo. No hay partidas tuyas entre las últimas del server.');
+  if (ini && siempre !== true && HAB && MAPA === MAPA_INICIAL) { history.replaceState(null, '', location.pathname + location.search); return; }
   const h = `n=${N}&r=${sel.r.map(x => x ?? '').join(',')}&b=${sel.b.map(x => x ?? '').join(',')}${HAB ? '' : '&h=0'}${MAPA === MAPA_INICIAL ? '' : '&m=' + MAPA}`;
   history.replaceState(null, '', '#' + h);
 }
@@ -1456,9 +1479,10 @@ async function elegir(pj) {
   }
   pintarMio(aviso); $('#mio-cambiar').focus({preventScroll: true}); pintarRetratos(); if (!A) reiniciarArena();
 }
+const SESION = pedir('/api/steam/me').then(me => { if (me.ok) YO = me.j; return me; });
 async function cargarPersonajes() {
   pintarMio();
-  const [me, pj] = await Promise.all([pedir('/api/steam/me'), pedir('/api/personaje')]);
+  const [me, pj] = await Promise.all([SESION, pedir('/api/personaje')]);
   if (me.ok) { YO = me.j; if (!$('#ultimas').hidden) pintarPeleas(); }
   if (pj.ok) { GUARDA = !!pj.j.configured; ELEGIDOS = Object.assign({}, pj.j.elegidos); }
   if (!GUARDA) try { const l = JSON.parse(localStorage.getItem(LOCAL)); if (l && l.sh && l.sh === YO.sh) ELEGIDOS[l.sh] = l.pj; } catch { /* sin respaldo */ }
@@ -1929,7 +1953,7 @@ function arrancar() {
     $('#cargando').hidden = true; $('#arma').hidden = false;
     if (JUG.length < 2) { $('#cargando').hidden = false; $('#cargando').textContent = 'Todavía no hay suficientes jugadores con partidas de CA.'; return; }
     const va = location.hash.slice(1);                     // #partidas abre el apartado; #partida=ID, además, esa partida
-    if (!leerHash()) { N = 1; azar(); }
+    if (!leerHash()) { N = 1; await Promise.race([SESION, new Promise(r => setTimeout(r, 2500))]); if (!peleaInicial()) azar(); }      // si la sesión no responde, al azar
     $('#modos').hidden = false; pintarMapas(); cambiarModo('armar');
     if (va.startsWith('partida')) { cambiarModo('real');
       if (elegirReal(+new URLSearchParams(va).get('partida'))) document.fonts.ready.then(() => setTimeout(() => { if (scrollY < 40) $('#cab').scrollIntoView({block: 'start'}); }, 150));      // un link a una partida baja hasta ella
@@ -1957,7 +1981,13 @@ function arrancar() {
     const b = e.target.closest('button'); if (!b) return;
     const n = +b.dataset.n; if (n === N) return;
     N = n;
-    if ([...sel.r, ...sel.b].filter(id => POR_ID[id]).length < 2 * N) azar();
+    if ([...sel.r, ...sel.b].filter(id => POR_ID[id]).length < 2 * N) {      // se quedan los que ya estaban y el resto se completa al azar
+      const r = sel.r.filter(id => POR_ID[id]), b = sel.b.filter(id => POR_ID[id]); azar();
+      const libres = [...sel.r, ...sel.b, ...JUG.map(p => p.id)].filter((id, i, l) => l.indexOf(id) === i && !r.includes(id) && !b.includes(id));
+      while (r.length < N && libres.length) r.push(libres.shift()); while (b.length < N && libres.length) b.push(libres.shift());
+      sel.r = r; sel.b = b;
+    }
+    else if ([sel.r, sel.b].every(l => l.slice(0, N).filter(id => POR_ID[id]).length === N)) { sel.r = sel.r.slice(0, N); sel.b = sel.b.slice(0, N); }      // equipos más chicos: cada uno sigue en su lado
     else { const todos = [...sel.r, ...sel.b].filter(id => POR_ID[id]); sel.r = todos.slice(0, N); sel.b = todos.slice(N, 2 * N); }
     pintarSlots();
   });
@@ -1965,7 +1995,7 @@ function arrancar() {
   $('#parejos').onclick = () => { parejos(); pintarSlots(); };
   $('#cambiar').onclick = () => { [sel.r, sel.b] = [sel.b, sel.r]; pintarSlots(); };
   $('#compartir').onclick = async () => {
-    guardarHash();
+    guardarHash(true);
     try { await navigator.clipboard.writeText(location.href); $('#compartir').textContent = '✔ Link copiado'; }
     catch { $('#compartir').textContent = '✖ No se pudo copiar'; }
     setTimeout(() => $('#compartir').textContent = '🔗 Compartir', 1800);
