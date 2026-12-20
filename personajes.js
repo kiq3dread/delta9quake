@@ -117,6 +117,25 @@
     g.forEach((f, j) => { for (let i = 0; i < 7; i++) if (f[i] === '1') ctx.fillRect(x + i * esc, y + j * esc, esc + .3, esc + .3); });
   }
   // quien no ha elegido recibe uno fijo según su id de jugador
+  // la leyenda de cada uno: [título, historia]
+  const HISTORIAS = {
+    centinela: ['El último de la muralla', 'Aguantó solo tres noches de asedio con un parlante pegado a la espalda. Cuando el enemigo se rindió, pidió una sola cosa: que por favor bajara el volumen. Lo subió.'],
+    minero: ['Dinamita en compás de 4/4', 'Bajó a buscar oro y encontró un riff enterrado a mil metros. Desde entonces pica la roca a doble bombo, y cuando la montaña tiembla, la gente de arriba prende encendedores.'],
+    condor: ['Solista de los Andes', 'Nació donde el aire no alcanza ni para gritar, y gritó igual. Baja en picada a 200 por hora con el solo ya empezado, y solo aterriza cuando alguien pide otra.'],
+    puma: ['Garra, colmillo y distorsión', 'Le cerraron la puerta de todos los bares de la cordillera, así que tocó en el techo. Esa noche hubo avalancha. Dice que fue el público saltando.'],
+    chatarra: ['Cien por ciento fierro', 'Lo armaron con un tractor, dos amplificadores quemados y la batería de un camión. No siente miedo ni dolor, pero si suena un buen riff se le escapa una gota de aceite.'],
+    espectro: ['El fantasma del bis', 'Murió en la última canción del mejor concierto de la historia y nadie se atrevió a avisarle. Sigue saliendo al escenario todas las noches. Las luces se apagan solas.'],
+    medusa: ['Cabellera de alto voltaje', 'Cada pelo es un cable y cada cable va a un amplificador distinto. Una vez se sacudió la melena y dejó sin luz a tres comunas. Nadie reclamó: todos pedían otra.'],
+    hongo: ['Pequeño, psicodélico, letal', 'Brotó debajo de un escenario, regado con cerveza y pogo. Mide medio metro y lo subestiman siempre, justo hasta que empieza el viaje y el piso se pone a cantar.'],
+    bandolero: ['Seis cuerdas y seis balas', 'Entró a un duelo al mediodía con una guitarra en la funda equivocada. Tocó un acorde, el otro soltó la pistola y lloró. Hoy recorre el desierto cobrando deudas en aplausos.'],
+    golem: ['Roca, pero de verdad', 'Durmió diez mil años dentro de un volcán hasta que una banda ensayó en la ladera. Despertó de golpe, con lava en las venas, y preguntó quién se atrevía a tocar más fuerte.'],
+    buzo: ['El bajo más profundo', 'Bajó al fondo del mar a rescatar el bajo perdido de un barco hundido. Volvió treinta años después, con el bajo afinado y un kraken en los coros.'],
+    mantis: ['Dos cuchillas, cero perdón', 'Corta el aire tan rápido que suena a solo de guitarra. Rezó una sola vez en su vida: por el alma del que le pidió que tocara una balada.'],
+    rastaman: ['El humo que pega', 'Plantó una semilla en la arena y creció una nube. Pelea sin apuro: deja que el rival se canse, que el bajo retumbe y que el tornado verde haga el resto. Después invita a todos.'],
+    metalero: ['Siete infiernos de gira', 'Lo echaron del infierno por ruidoso. Volvió al otro día con más parlantes y tres bises. Se amarra la melena solo para dormir, y los vecinos todavía escuchan el eco.'],
+    jesus: ['El regreso más esperado', 'Cayó un viernes y volvió el domingo, el mejor bis de todos los tiempos. Convierte el agua en vino, el vino en fiesta y a los fariseos en frags. Después, eso sí, los perdona.']
+  };
+  LISTA.forEach(p => { [p.titulo, p.historia] = HISTORIAS[p.id]; });
   const LIBRES = LISTA.filter(p => !p.thc), porDefecto = pid => LIBRES[(Number(pid) || 0) % LIBRES.length].id;
 
   window.D9P = {W, H, LISTA, POR_ID, ICONOS, dibujar, icono, porDefecto};

@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: "Tu personaje" con nick, avatar, resumen y leyendas**
+- El nick sale grande, con el rango de skill, el tipo de jugador y el enlace al perfil. El dibujo se llama "Avatar" y lleva su leyenda.
+- Resumen de Clan Arena: números principales, las 4 armas con más kills y su precisión, skills, medallas y el hexágono con los mismos 6 atributos de Estadísticas. Si cambia `RX` o `SK_TIERS` en `stats.html`, hay que cambiar `EJES` o `RANGOS` en `simulador.html`.
+- Cada uno de los 15 personajes tiene título e historia (`HISTORIAS` en `personajes.js`); también se leen al elegir avatar.
+
 **Simulador: peleas en los mapas reales del server**
 - En vez de los 3 escenarios inventados hay una lista con los 26 mapas aprendidos de las partidas grabadas (`rounds/mapas/`), con su nombre real. Parte en Thunderstruck.
 - Los personajes caminan, saltan y buscan su distancia por el piso real del mapa, con la misma vista de las repeticiones (`pisos.js` calcula los caminos). Quién gana se calcula igual que antes.
