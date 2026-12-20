@@ -46,7 +46,7 @@
     // exclusivos para miembros del clan (thc: true): nadie los recibe por defecto y /api/personaje los reserva
     {id: 'rastaman', nombre: 'Rastaman', frase: 'Dreadlocks, humo y cero apuro', thc: true, pies: 'anda', pal: {G: '#2f9a48', Y: '#f0c030', R: '#c8322b', P: '#8f5d3c', D: '#33221a', W: '#f1ead8', L: '#ff8a3c', J: '#4f6288', j: '#34415c', K: '#5a3d24'}, px: [
       '.....GGGGG......', '....GGGGGGG.....', '...YYYYYYYYY....', '...RRRRRRRRR....', '..DDPPPPPPP.....', '..DDPPVPPVP.....', '.DDDPPPPPPP.....', '.DDDDDPPDDWWL...', '.DD.DDDDDD......', '.DDCCCCCCCCC....', '.DPCCCCCCCCPP...', '.DPPCCYGRCC.PP..', '.D.PCCYGRCC.PP..', '...PcCCCCCc.P...', '....JJJJJJJ.....', '....JJJ.JJJ.....', '....JJJ.JJJ.....', '....jJJ.jJJ.....', '....KKK.KKK.....', '....KKKK.KKKK...']},
-    {id: 'metalero', nombre: 'Metalero', frase: 'Melena, púas y guitarra', thc: true, pies: 'anda', pal: {H: '#5a3a24', F: '#ece6dc', K: '#2d2c36', M: '#c9d0d8', B: '#8a5a30'}, px: [
+    {id: 'metalero', nombre: 'Metalero', frase: 'Melena, púas y mal genio', thc: true, pies: 'anda', pal: {H: '#5a3a24', F: '#ece6dc', K: '#2d2c36', M: '#c9d0d8', B: '#8a5a30'}, px: [
       '.....HHHHH......', '....HHHHHHH.....', '...HHHHHHHHH....', '...HHFFFFFFH....', '..HHFKVFKVF.....', '..HHFFKFFKF.....', '..HHFFFKKKF.....', '..HHHFFKKF......', '.HHMCKKKKCMH....', '.HHCCKKMKCCM....', '.HFCCKMMKCCFF...', '.HFFCKKKKCC.FF..', '..MM.KKKKK.MMM.M', '..FFBBBBBBBBBBMM', '.CCCCCKMKK......', '..CC.KKK.KKK....', '.CC.KKK.KKK.....', '....KKK.KKK.....', '....MKK.MKK.....', '....KKKK.KKKK...']},
     {id: 'jesus', nombre: 'Jesús', frase: 'El jefe final: ira y paz', thc: true, pies: 'flota', pal: {A: '#ffe27a', H: '#6b4224', P: '#d9a880', W: '#f4efe2', w: '#c9bfa8'}, px: [
       '....AAAAAAA.....', '...A.......A....', '....AAAAAAA.....', '....HHHHHHH.....', '...HHPPPPPP.....', '...HHPVPPVP.....', '...HHPPPPPP.....', '...HHHHPPHH.....', '...HHHHHHH......', '..WHHWHHHWWW....', '.WWWCWWWWWWWW...', '.WWwCCWWWWwWWW..', '.WW.WCCWWW..WWP.', '.PP.WWCCWW...P..', '....wWWCCw......', '...WWWWWCCW.....', '...WWwWWwCC.....', '...WWwWWwWW.....', '..WWWwWWwWWW....', '....PP..PP......']}
@@ -119,21 +119,21 @@
   // quien no ha elegido recibe uno fijo según su id de jugador
   // la leyenda de cada uno: [título, historia]
   const HISTORIAS = {
-    centinela: ['El último de la muralla', 'Aguantó solo tres noches de asedio con un parlante pegado a la espalda. Cuando el enemigo se rindió, pidió una sola cosa: que por favor bajara el volumen. Lo subió.'],
-    minero: ['Dinamita en compás de 4/4', 'Bajó a buscar oro y encontró un riff enterrado a mil metros. Desde entonces pica la roca a doble bombo, y cuando la montaña tiembla, la gente de arriba prende encendedores.'],
-    condor: ['Solista de los Andes', 'Nació donde el aire no alcanza ni para gritar, y gritó igual. Baja en picada a 200 por hora con el solo ya empezado, y solo aterriza cuando alguien pide otra.'],
-    puma: ['Garra, colmillo y distorsión', 'Le cerraron la puerta de todos los bares de la cordillera, así que tocó en el techo. Esa noche hubo avalancha. Dice que fue el público saltando.'],
-    chatarra: ['Cien por ciento fierro', 'Lo armaron con un tractor, dos amplificadores quemados y la batería de un camión. No siente miedo ni dolor, pero si suena un buen riff se le escapa una gota de aceite.'],
-    espectro: ['El fantasma del bis', 'Murió en la última canción del mejor concierto de la historia y nadie se atrevió a avisarle. Sigue saliendo al escenario todas las noches. Las luces se apagan solas.'],
-    medusa: ['Cabellera de alto voltaje', 'Cada pelo es un cable y cada cable va a un amplificador distinto. Una vez se sacudió la melena y dejó sin luz a tres comunas. Nadie reclamó: todos pedían otra.'],
-    hongo: ['Pequeño, psicodélico, letal', 'Brotó debajo de un escenario, regado con cerveza y pogo. Mide medio metro y lo subestiman siempre, justo hasta que empieza el viaje y el piso se pone a cantar.'],
-    bandolero: ['Seis cuerdas y seis balas', 'Entró a un duelo al mediodía con una guitarra en la funda equivocada. Tocó un acorde, el otro soltó la pistola y lloró. Hoy recorre el desierto cobrando deudas en aplausos.'],
-    golem: ['Roca, pero de verdad', 'Durmió diez mil años dentro de un volcán hasta que una banda ensayó en la ladera. Despertó de golpe, con lava en las venas, y preguntó quién se atrevía a tocar más fuerte.'],
-    buzo: ['El bajo más profundo', 'Bajó al fondo del mar a rescatar el bajo perdido de un barco hundido. Volvió treinta años después, con el bajo afinado y un kraken en los coros.'],
-    mantis: ['Dos cuchillas, cero perdón', 'Corta el aire tan rápido que suena a solo de guitarra. Rezó una sola vez en su vida: por el alma del que le pidió que tocara una balada.'],
-    rastaman: ['El humo que pega', 'Plantó una semilla en la arena y creció una nube. Pelea sin apuro: deja que el rival se canse, que el bajo retumbe y que el tornado verde haga el resto. Después invita a todos.'],
-    metalero: ['Siete infiernos de gira', 'Lo echaron del infierno por ruidoso. Volvió al otro día con más parlantes y tres bises. Se amarra la melena solo para dormir, y los vecinos todavía escuchan el eco.'],
-    jesus: ['El regreso más esperado', 'Cayó un viernes y volvió el domingo, el mejor bis de todos los tiempos. Convierte el agua en vino, el vino en fiesta y a los fariseos en frags. Después, eso sí, los perdona.']
+    centinela: ['El guardia que nadie relevó', 'Le dijeron "cuida esta puerta, vuelvo al tiro" y pasaron 400 años. Entró a la arena a buscar a su relevo y ya lleva 9.000 frags preguntando. La armadura no se la saca: se le trabó el cierre.'],
+    minero: ['Cavó hasta la arena', 'Buscaba oro, se pasó de largo y salió por el piso en pleno Clan Arena. Creyó que los rockets eran dinamita gratis y se quedó. Todavía manda a pedir que le paguen las horas extra.'],
+    condor: ['Terror de las alturas', 'Nunca aprendió a aterrizar, así que todos sus ataques son accidentes. Una vez lo mandaron a volar de un rocket y dio las gracias por el impulso. Tiene 200 víctimas y cero aterrizajes limpios.'],
+    puma: ['Nueve vidas, ocho gastadas', 'Las primeras ocho las perdió haciendo rocket jump en el mismo rincón. Con la novena juega serio. Es el cazador más temido de la cordillera, hasta que alguien le apunta al piso con un láser.'],
+    chatarra: ['Garantía vencida', 'Lo construyeron para lavar platos, pero le instalaron el brazo al revés y salió lanzacohetes. Ganó su primer torneo buscando la cocina. Cuando muere no explota: se reinicia y pide actualizar.'],
+    espectro: ['Murió y no se enteró', 'Se cayó al vacío en su primera partida y le dio tanta vergüenza que volvió como fantasma a decir que fue lag. Atraviesa paredes, pero igual se queda pegado en las puertas.'],
+    medusa: ['Mirada que congela el ping', 'Quien la mira a los ojos queda de piedra. Quien no la mira recibe un rail en la nuca. En mil años nadie encontró la tercera opción. Sus serpientes votan el mapa y siempre gana el mismo.'],
+    hongo: ['Medio metro de pura maldad', 'Nació en el rincón húmedo donde campeaban todos y los echó a uno por uno. Es tan chico que los rails le pasan por arriba. Los que se rieron de él hoy son su abono.'],
+    bandolero: ['Se busca, vivo o en respawn', 'Robó el quad damage, lo escondió debajo del poncho y negó todo mientras brillaba azul. Ofrecen recompensa por él en doce mapas. Ya la cobró dos veces entregándose solo.'],
+    golem: ['Pesa tres toneladas y salta', 'Durmió diez mil años hasta que alguien le practicó rocket jumps en la espalda. Despertó de mal humor y sigue igual. No esquiva los rockets: los rockets le piden permiso.'],
+    buzo: ['Se equivocó de lava', 'Vio algo líquido y se tiró un piquero: era lava. Salió caminando, dijo "está rica" y nadie volvió a discutirle nada. Pelea con 80 kilos de bronce encima y todavía no encuentra el mar.'],
+    mantis: ['Reza antes de cortarte', 'Parece que está rezando, pero está eligiendo por dónde empezar. Tuvo siete novios y ningún testigo. En la arena saluda siempre con educación, y es lo último que alcanzas a ver.'],
+    rastaman: ['El guerrero sin apuro', 'Llegó veinte minutos tarde a su primera batalla y ya habían muerto todos: ganó. Desde entonces usa la misma táctica. Su humo verde confunde al rival, al árbitro y a él mismo, que a veces celebra el round contrario.'],
+    metalero: ['El bárbaro que asustó al infierno', 'Cayó a la lava y el diablo lo devolvió con una carta de reclamo. Ataca con la melena en la cara, así que no ve a quién le pega, pero le pega a todos. Se peina solo para los funerales ajenos.'],
+    jesus: ['El respawn más famoso', 'Le hicieron frag un viernes y reapareció el domingo con la vida llena. Camina sobre la lava, multiplica los rockets y pone la otra mejilla solo para medirte la distancia. Te perdona siempre, pero después del frag.']
   };
   LISTA.forEach(p => { [p.titulo, p.historia] = HISTORIAS[p.id]; });
   const LIBRES = LISTA.filter(p => !p.thc), porDefecto = pid => LIBRES[(Number(pid) || 0) % LIBRES.length].id;

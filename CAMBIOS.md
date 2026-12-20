@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: leyendas nuevas para los 15 personajes**
+- Ahora son cómicas y cuentan cómo cada guerrero llegó a la arena; se quitó el tema de la música y el rock.
+
 **Simulador: "Tu personaje" con nick, avatar, resumen y leyendas**
 - El nick sale grande, con el rango de skill, el tipo de jugador y el enlace al perfil. El dibujo se llama "Avatar" y lleva su leyenda.
 - Resumen de Clan Arena: números principales, las 4 armas con más kills y su precisión, skills, medallas y el hexágono con los mismos 6 atributos de Estadísticas. Si cambia `RX` o `SK_TIERS` en `stats.html`, hay que cambiar `EJES` o `RANGOS` en `simulador.html`.
