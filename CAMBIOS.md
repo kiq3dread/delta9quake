@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: 12 frases más para Jesús**
+- Pasa de 11 a 23 frases. Las nuevas van al final de `voces/jesus.d9v` y se reparten con `EXTRA` en `sonido.js`; los demás personajes siguen con 11.
+
 **Simulador: tu personaje y mapa de la pelea (`simulador.html`)**
 - "Tu personaje" muestra el personaje en grande con las estadísticas de CA de quien inició sesión, su arquetipo y sus habilidades. La lista se abre con el botón "Cambiar".
 - Los exclusivos THC solo aparecen en la lista de los miembros del clan (antes los demás los veían apagados).

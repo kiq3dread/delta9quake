@@ -223,9 +223,11 @@
   // volumen de cada efecto y segundos mínimos entre dos iguales (a x8 se juntarían demasiados)
   const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .5, muerte: .75, salto: .22, pad: .3, escudo: .25, hab: .28, round: .5};
   // voces de los personajes (voces/*.d9v): 2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar
-  const VOCES = {dolor: [0, 2], celebra: [2, 3], poder: [5, 2], muerte: [7, 2], gana: [9, 2]}, RANGO = {dolor: 1, poder: 2, celebra: 3, muerte: 4, gana: 5}, V_SR = 16000;
+  const VOCES = {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6], muerte: [7, 8], gana: [9, 10]}, RANGO = {dolor: 1, poder: 2, celebra: 3, muerte: 4, gana: 5}, V_SR = 16000;
   const habla = new Map(), turno = {}, hablando = new Map();
   const citas = new Set();
+  const EXTRA = {jesus: {dolor: [11, 12], celebra: [13, 14, 15, 16, 17], poder: [18, 19], muerte: [20, 21], gana: [22]}};      // frases de más, al final de su archivo
+  const frasesDe = (pj, que) => VOCES[que].concat(EXTRA[pj] ? EXTRA[pj][que] : []);
   const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15}, MAX_VOCES = 18;
   const aj = {musica: true, efectos: true, voces: true, vol: .6};
   try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) for (const k in aj) if (typeof g[k] === typeof aj[k]) aj[k] = g[k]; } catch { /* ajustes de fábrica */ }
@@ -295,7 +297,7 @@
   function cargarVoz(pj) {                                // una sola vez por personaje, y solo los que pelean
     if (!cx || !aj.voces || habla.has(pj)) return;
     habla.set(pj, null);
-    fetch(new URL('voces/' + pj + '.d9v?v=1', FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
+    fetch(new URL('voces/' + pj + '.d9v?v=2', FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
   }
   function callar(seg = .05) { citas.forEach(clearTimeout); citas.clear(); for (const v of hablando.values()) v.cortar(seg); hablando.clear(); }
 
@@ -322,10 +324,10 @@
         if (menor.r >= r) return 0; menor.cortar(.05); hablando.delete(k);
       }
       if (ya) ya.cortar(.04);
-      const [i0, n] = VOCES[que], c = pj + que, i = turno[c] = turno[c] === undefined ? Math.floor(Math.random() * n) : (turno[c] + 1) % n;      // se turnan: no repite la misma
-      const s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime; s.buffer = V.frases[i0 + (o.i ?? i)]; s.connect(g);
+      const cuales = frasesDe(pj, que), n = cuales.length, c = pj + que, i = turno[c] = turno[c] === undefined ? Math.floor(Math.random() * n) : (turno[c] + 1) % n;      // se turnan: no repite la misma
+      const s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime; s.buffer = V.frases[cuales[o.i ?? i]]; s.connect(g);
       if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-.6, Math.min(.6, ((o.x ?? .5) - .5) * 1.1)); g.connect(p); p.connect(gVoz); } else g.connect(gVoz);
-      const dura = o.corto ? V.corte[o.i ?? i] : s.buffer.duration, v = {r, cortar(seg) { g.gain.setTargetAtTime(0, cx.currentTime, seg / 3); try { s.stop(cx.currentTime + seg * 1.5); } catch { /* ya terminó */ } }};
+      const dura = o.corto ? V.corte[o.i ?? i] || s.buffer.duration : s.buffer.duration, v = {r, cortar(seg) { g.gain.setTargetAtTime(0, cx.currentTime, seg / 3); try { s.stop(cx.currentTime + seg * 1.5); } catch { /* ya terminó */ } }};
       hablando.set(quien, v); s.onended = () => { if (hablando.get(quien) === v) hablando.delete(quien); }; s.start(t, 0, dura);
       if (r >= 2 && aj.musica) { gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(.42, t, .05); gMus.gain.setTargetAtTime(.8, t + dura, .25); }      // la música baja mientras habla
       return dura;
