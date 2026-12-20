@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Jugadores del simulador con link a sus stats, y avatar en el perfil (`simulador.html`, `stats.html`)**
+- En el simulador, los nombres de los jugadores llevan a su perfil en otra pestaña. En la pelea, con el mouse encima de un personaje se marca su nombre y el clic abre sus stats.
+- El perfil de Estadísticas muestra el avatar del simulador con su leyenda (el elegido en `/api/personaje` o el que le toca). El botón para retar queda en la misma tarjeta; en el perfil propio, el de cambiar avatar.
+
 **Simulador: la pelea inicial es la tuya**
 - Quien entró con Steam parte en 1 vs 1 contra el jugador con quien más partidas de CA comparte en `stats.json` (juntos o en contra; si empatan, con quien más se enfrentó). Si no tiene partidas en esa lista, contra el de ELO más parecido. Sin sesión sigue al azar.
 - Al pasar a 2, 3 o 4 por lado se quedan los jugadores que ya estaban y el resto se completa al azar.

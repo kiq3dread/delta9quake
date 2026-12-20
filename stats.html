@@ -493,6 +493,10 @@ footer img{height:26px;width:auto;opacity:.8}
 .simb{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:8px;border:1px solid #e0533f;background:linear-gradient(180deg,#c83a2c,#9c2a1f);color:#fff;font:700 .78rem var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px -8px rgba(222,52,36,.8)}
 .simb:hover{filter:brightness(1.1)}
 .simb:disabled{filter:grayscale(1);opacity:.55;cursor:not-allowed}
+.avsim{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,15rem);gap:.4rem 1rem;align-items:center;margin:0 0 1.2rem;padding:.8rem 1rem}.avsim img{image-rendering:pixelated}
+.avsim-t small{display:block;font:600 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.avsim-t b{font:700 1.25rem var(--display);margin-right:.6rem}.avsim-t em{font-style:normal;font-weight:600;font-size:.85rem;color:var(--gold)}.avsim-t p{margin:.25rem 0 0;font-size:.84rem;line-height:1.45;color:var(--muted)}
+.avsim .simrow{margin:0}.avsim a.simb{text-decoration:none;display:inline-block}
+@media(max-width:700px){.avsim{grid-template-columns:auto minmax(0,1fr)}.avsim img{width:72px;height:88px}.avsim-b{grid-column:1/-1}}
 .simrow{display:flex;align-items:center;gap:.5rem .8rem;flex-wrap:wrap;margin:-.4rem 0 1.4rem}.simrow small{color:var(--muted);font-size:.78rem}
 .simwin{width:min(780px,calc(100vw - 16px));max-width:none;height:min(830px,calc(100vh - 24px));height:min(830px,calc(100dvh - 24px));max-height:none;padding:0;margin:auto;border:1px solid var(--line2,#30363f);border-radius:12px;background:#0b0c0f;color:var(--fg);overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.75)}
 .simwin.chica{height:340px}
@@ -756,6 +760,7 @@ a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.bot
 @media (max-width:760px){.rdg{grid-template-columns:1fr}.rdg .sb+.sb{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <script src="ids.js?v=1"></script>
+<script src="personajes.js?v=4"></script>
 </head>
 <body>
 
@@ -1263,6 +1268,18 @@ function simPartida(m) {
   return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="partida=${m.id}&amp;r=${r}&amp;b=${b}" data-simt="${real ? 'Partida real' : 'Simular partida'}"`}>▶ ${real ? 'Ver esta pelea animada' : 'Simular este match'}</button>
     <small>${real ? 'Si el servidor la grabó, se repite con los movimientos, disparos y daño reales. Después puedes simular la revancha.' : dis ? 'No se puede: falta ' + esc(faltan.map(j => j.name).join(', ')) + ' en las estadísticas.' : 'Los mismos jugadores, con sus estadísticas de hoy. ¿Se repetiría el resultado?'}</small></div>`;
 }
+// Avatar del simulador: el que eligió el jugador (/api/personaje) o el que le toca, con su leyenda (personajes.js)
+let AVSIM = null;
+function avatarSim(p) {
+  if (!window.D9P) return simReto(p);
+  if (!AVSIM) { AVSIM = {}; fetch('/api/personaje').then(r => r.json()).then(j => { AVSIM = j.elegidos || {}; const c = document.querySelector('#avsim'), q = c && byId[c.dataset.id]; if (q) c.outerHTML = avatarSim(q); }).catch(() => {}); }
+  const suyo = D9P.POR_ID[AVSIM[p.sh]] ? AVSIM[p.sh] : null, a = D9P.POR_ID[suyo || D9P.porDefecto(p.id)], t = p.style && psType(p.style.primary);
+  const c = document.createElement('canvas'); c.width = 18; c.height = 22;
+  D9P.dibujar(c.getContext('2d'), a.id, 'r', t ? t.color : '#e6ebf2', 1, 1, 1, 0, 1);
+  return `<div class="box avsim" id="avsim" data-id="${p.id}"><img src="${c.toDataURL()}" width="90" height="110" alt="${esc(a.nombre)}">
+    <div class="avsim-t"><small>Avatar en el simulador</small><b>${esc(a.nombre)}</b><em>${esc(a.titulo)}</em><p>${esc(a.historia)}</p></div>
+    <div class="avsim-b">${isMe(p.name) ? `<a class="simb" href="simulador.html">${suyo ? 'Cambiar avatar' : 'Elegir avatar'}</a>` : simReto(p)}</div></div>`;
+}
 function simReto(p) {
   if (isMe(p.name)) return '';
   const ca = D.players.find(x => x.id === p.id)?.modes?.ca, dis = !(ca?.rounds > 0);
@@ -1666,7 +1683,7 @@ function vPlayer(id, yo) {
         <div class="eyebrow">${p.country?esc(p.country.toUpperCase())+' · ':''}${p.favMode?'Modo favorito '+esc(p.favMode.toUpperCase())+' · ':''}Última vez ${fecha(p.lastPlayed)}</div>
         <h1>${av(p.name, 'xl')}${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}${skBadge(p, true)}</h1></div>
       <div>${form(p.last5)}</div></div>
-    ${yo ? '' : simReto(p)}
+    ${avatarSim(p)}
     <p class="origin"><b>ELO QC</b> y <b>partidas en QuakeClub</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás (ganadas, daño, precisión, armas, medallas y partidas) es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
     <div class="grid cards sec">
       <div class="box stat hl"><small>ELO QuakeClub (${modo.toUpperCase()})</small><strong>${p.elo != null ? nf(p.elo) : '<span class="muted" style="font-size:1rem">sin ELO</span>'}</strong><div class="muted" style="font-size:.75rem">${nf(p.ratings?.quakeclub?.games ?? 0)} partidas en QuakeClub${p.elo == null ? ` · se muestra con ${QC_MIN} o más` : ''}</div></div>

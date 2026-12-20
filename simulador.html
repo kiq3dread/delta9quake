@@ -207,6 +207,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .arena-h{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
 .lienzo{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:#07080a}
 .lienzo canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.jl,.cab a.jl.jl{color:inherit;text-decoration:none;border-radius:3px}.jl:hover,.jl:focus-visible,.cab a.jl.jl:hover{color:var(--gold);text-decoration:underline;text-underline-offset:2px}.info .jl{color:var(--gold);text-decoration:underline;text-underline-offset:2px}.slot>.jl{display:block;line-height:0}.slot>.jl:hover canvas{filter:brightness(1.3)}
 .por-que{margin:0 0 .5rem;font-size:.8rem;color:var(--muted)}.por-que b{color:var(--fg)}
 .mapas{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font:600 .8rem var(--display);letter-spacing:.04em}.mapas small{font:400 .76rem Inter,sans-serif;letter-spacing:0;color:var(--muted)}
 .mapas select{max-width:100%;min-width:0;width:19rem;padding:.55rem .6rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:8px;font:600 .9rem Inter,sans-serif}.mapas select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
@@ -234,7 +235,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .mk-eq th:first-child,.mk-eq td:first-child{text-align:left;width:99%;max-width:0}
 .mk-eq .dm{font-weight:700;color:var(--gold)}
 .mk-eq tr[data-i]{cursor:pointer}.mk-eq tr[data-i]:hover{background:rgba(255,255,255,.05)}.mk-eq tr.on{background:rgba(255,176,32,.14)}
-.mk-eq td button{display:flex;align-items:center;gap:.4rem;width:100%;min-width:0;min-height:30px;text-align:left;font:600 .78rem var(--body)}
+.mk-eq td button+.jl{display:inline-block;width:1.2rem;text-align:center;vertical-align:middle;color:var(--muted)}.mk-eq td button{display:inline-flex;vertical-align:middle;align-items:center;gap:.4rem;width:calc(100% - 1.3rem);min-width:0;min-height:30px;text-align:left;font:600 .78rem var(--body)}
 .mk-eq td button span{overflow:hidden;text-overflow:ellipsis}
 .mk-eq td em{font:700 .54rem var(--mono);color:#15120a;background:var(--gold);border-radius:3px;padding:.06rem .25rem}
 .marcador canvas{position:static;width:22px;height:27px;flex:none;image-rendering:pixelated}
@@ -693,11 +694,11 @@ function pintarPron(pr, pb, a) {
   const desc = pf > .85 ? 'muy favorito' : pf > .65 ? 'favorito' : pf > .55 ? 'apenas favorito' : 'parejo, cualquiera gana';
   const mvp = [...pr, ...pb].map(p => [p, a.j[p.id].dmg / a.n]).sort((x, y) => y[1] - x[1])[0];
   $('#kv').innerHTML = `<span>Equipo ${fav}: <b>${desc}</b></span><span>Marcador más común: <b>${top ? top[0].replace('-', ' – ') : '—'}</b></span>` +
-    `<span>Rounds por partida: <b>${(a.rondas / a.n).toFixed(1)}</b></span><span>Más daño en la simulación: <b>${esc(mvp[0].nombre)}</b></span>`;
+    `<span>Rounds por partida: <b>${(a.rondas / a.n).toFixed(1)}</b></span><span>Más daño en la simulación: <b>${aStats(mvp[0].id, esc(mvp[0].nombre))}</b></span>`;
   const fila = (p, lado) => {
     const j = a.j[p.id], t = TIPOS[p.tipo];
     const armas = p.mix.slice().sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k, v]) => `${ARMAS[k].nom} ${Math.round(v * 100)}%`).join(' · ');
-    return `<tr class="${lado}"><td><b>${esc(p.nombre)}</b> ${t ? `<span class="tipo" style="color:${t.color}">${esc(t.name)}</span>` : `<span class="dim">sin tipo</span>`}</td>` +
+    return `<tr class="${lado}"><td><b>${aStats(p.id, esc(p.nombre))}</b> ${t ? `<span class="tipo" style="color:${t.color}">${esc(t.name)}</span>` : `<span class="dim">sin tipo</span>`}</td>` +
       `<td class="n">${p.n}</td><td class="n">${Math.round(p.dpr)}</td><td class="n">${p.acc != null ? p.acc.toFixed(1) + '%' : '—'}</td>` +
       `<td class="n">${p.dth.toFixed(2)}</td><td>${armas}</td><td class="n">${Math.round(j.dmg / a.n)}</td><td class="n">${(j.k / (j.rondas || 1)).toFixed(2)}</td></tr>`;
   };
@@ -799,8 +800,8 @@ function pintarSlots() {
     sel[lado] = Array.from({length: N}, (_, i) => sel[lado][i] ?? null);
     $('#slots-' + lado).innerHTML = sel[lado].map((id, i) => {
       const p = POR_ID[id];
-      const info = p ? `<div class="info"><span>daño/r <b>${Math.round(p.dpr)}</b></span><span>prec. <b>${p.acc != null ? p.acc.toFixed(1) : '—'}%</b></span><span>ELO CA <b>${p.elo ?? '—'}</b></span></div>` + habTxt(p) : '';
-      return `<div class="slot"><canvas width="18" height="22" data-l="${lado}" data-i="${i}"></canvas><div class="bus"><input type="text" data-l="${lado}" data-i="${i}" value="${p ? esc(p.nombre) : ''}" placeholder="Busca un jugador…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-${lado}${i}" aria-label="Jugador ${i + 1} del equipo ${lado === 'r' ? 'rojo' : 'azul'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><ul class="sug" id="sug-${lado}${i}" role="listbox" aria-label="Jugadores" hidden></ul></div>${info}</div>`;
+      const info = p ? `<div class="info"><span>daño/r <b>${Math.round(p.dpr)}</b></span><span>prec. <b>${p.acc != null ? p.acc.toFixed(1) : '—'}%</b></span><span>ELO CA <b>${p.elo ?? '—'}</b></span>${aStats(p.id, 'Ver stats')}</div>` + habTxt(p) : '';
+      return `<div class="slot">${(c => p ? aStats(p.id, c) : c)(`<canvas width="18" height="22" data-l="${lado}" data-i="${i}"></canvas>`)}<div class="bus"><input type="text" data-l="${lado}" data-i="${i}" value="${p ? esc(p.nombre) : ''}" placeholder="Busca un jugador…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-${lado}${i}" aria-label="Jugador ${i + 1} del equipo ${lado === 'r' ? 'rojo' : 'azul'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><ul class="sug" id="sug-${lado}${i}" role="listbox" aria-label="Jugadores" hidden></ul></div>${info}</div>`;
     }).join('');
   }
   pintarRetratos();
@@ -865,11 +866,15 @@ function peleaInicial() {
   N = 1; sel.r = [yo.id]; sel.b = [rival.id]; INICIAL = {r: yo.id, b: rival.id, n: l.length ? c[rival.sh].n : 0};
   return true;
 }
+// el nombre de un jugador lleva a sus estadísticas, en otra pestaña para no cortar la pelea
+const conFicha = id => (D.players || []).some(p => p.id === id);
+const aStats = (id, txt) => conFicha(id) ? `<a class="jl" href="stats.html#p-${id}" target="_blank" rel="noopener" title="Ver sus estadísticas">${txt}</a>` : txt;
+const idDe = j => ((D.players || []).find(p => j.sh ? p.sh === j.sh : limpio(p.name) === limpio(j.name)) || {}).id;
 function guardarHash(siempre) {
   if (MINI || MODO === 'real') return;
   const ini = esInicial();
   $('#por-que').hidden = !ini;
-  if (ini) $('#por-que').innerHTML = `Tu pelea inicial: <b>${esc(POR_ID[INICIAL.b].nombre)}</b> ` + (INICIAL.n ? `es con quien más partidas de Clan Arena compartes (${INICIAL.n} entre las últimas del server).` : 'tiene el ELO más parecido al tuyo. No hay partidas tuyas entre las últimas del server.');
+  if (ini) $('#por-que').innerHTML = `Tu pelea inicial: <b>${aStats(INICIAL.b, esc(POR_ID[INICIAL.b].nombre))}</b> ` + (INICIAL.n ? `es con quien más partidas de Clan Arena compartes (${INICIAL.n} entre las últimas del server).` : 'tiene el ELO más parecido al tuyo. No hay partidas tuyas entre las últimas del server.');
   if (ini && siempre !== true && HAB && MAPA === MAPA_INICIAL) { history.replaceState(null, '', location.pathname + location.search); return; }
   const h = `n=${N}&r=${sel.r.map(x => x ?? '').join(',')}&b=${sel.b.map(x => x ?? '').join(',')}${HAB ? '' : '&h=0'}${MAPA === MAPA_INICIAL ? '' : '&m=' + MAPA}`;
   history.replaceState(null, '', '#' + h);
@@ -1183,7 +1188,7 @@ function mostrarStats() {
       <div class="mk-eh"><b>${lado === 'r' ? 'Rojo' : 'Azul'}</b><span>${t.k} kills · ${nfm(t.dmg)} de daño</span><strong>${A.sc[lado]}</strong></div>
       <table><thead><tr><th>Jugador</th><th title="Kills / muertes">K/M</th><th>Daño</th><th class="op">Recibido</th><th title="Precisión">Prec.</th><th>Arma</th></tr></thead><tbody>
       ${orden(l).map(f => { const a = mejorArma(f), i = E.todos.indexOf(f);
-        return `<tr data-i="${i}"><td><button type="button" data-i="${i}" title="Ver sus armas"><canvas width="18" height="22"></canvas><span>${esc(f.p.nombre)}</span>${f === mvp ? '<em>MVP</em>' : ''}</button></td>
+        return `<tr data-i="${i}"><td><button type="button" data-i="${i}" title="Ver sus armas"><canvas width="18" height="22"></canvas><span>${esc(f.p.nombre)}</span>${f === mvp ? '<em>MVP</em>' : ''}</button>${conFicha(f.p.id) ? aStats(f.p.id, '↗') : ''}</td>
         <td>${f.m.k}/${f.m.d}</td><td class="dm">${nfm(f.m.dmg)}</td><td class="op">${nfm(f.m.rec)}</td><td>${precision(f)}</td><td${a ? ` style="color:${ARMAS[a].col}"` : ''}>${a ? ARMAS[a].nom : '–'}</td></tr>`; }).join('')}
       </tbody></table></div>`;
   };
@@ -1203,7 +1208,7 @@ function detalle(i) {            // armas y medallas del jugador elegido
   const f = A.E.todos[i], ws = Object.entries(f.m.arm).filter(([, w]) => w.t).sort((x, y) => y[1].d - x[1].d);
   const md = f.m.reales || MEDALLAS.filter(([k]) => f.m.med[k] && !(k === 'primera' && A.E.r.length === 1)), max = Math.max(1, ...ws.map(([, w]) => w.d));
   document.querySelectorAll('#marcador tr[data-i]').forEach(t => { const si = +t.dataset.i === i; t.classList.toggle('on', si); t.querySelector('button').setAttribute('aria-pressed', si); });
-  $('#mk-det').innerHTML = `<div class="mk-dh ${f.lado.id}"><canvas width="18" height="22"></canvas><div><b>${esc(f.p.nombre)}</b><span>${nfm(f.m.dmg / (A.sc.r + A.sc.b))} de daño por round</span></div></div>
+  $('#mk-det').innerHTML = `<div class="mk-dh ${f.lado.id}"><canvas width="18" height="22"></canvas><div><b>${aStats(f.p.id, esc(f.p.nombre))}</b><span>${nfm(f.m.dmg / (A.sc.r + A.sc.b))} de daño por round</span></div></div>
     <div class="mk-ar">${ws.map(([k, w]) => `<div class="mk-a"><b style="color:${ARMAS[k].col}">${ARMAS[k].nom}</b><span class="bar"><i style="width:${(w.d / max * 100).toFixed(1)}%;background:${ARMAS[k].col}"></i></span><span>${pct(w.a, w.t)}</span><span>${nfm(w.d)}</span><span>${w.k} ${w.k === 1 ? 'kill' : 'kills'}</span></div>`).join('')}</div>
     <div class="mk-md">${md.length ? md.map(([k, ic, n, t]) => `<span title="${t}"><i>${ic}</i>${n} <b>x${f.m.med[k]}</b></span>`).join('') : `<span class="no">Sin medallas en esta ${A.guion ? 'partida' : 'pelea'}</span>`}</div>`;
   retrato($('#mk-det canvas'), f.lado.id, personajeDe(f.p), f.p.tipo);
@@ -1270,7 +1275,20 @@ function textoCentro(txt, col, tam, sub) {
   if (sub) { ctx.shadowBlur = 0; ctx.fillStyle = '#ecebe7'; ctx.font = `600 ${U > 1 ? 22 : 18}px Inter, sans-serif`; ctx.fillText(sub, AW / 2, AH / 2 + tam * .2 + 30); }
   ctx.restore();
 }
+// con el mouse encima de un personaje se marca su nombre y el clic abre sus estadísticas
+let MOUSE = null, apuntado = null;
+function apuntar() {
+  let m = null, v = 1e9;
+  if (MOUSE && A) for (const f of A.E.todos) {
+    if (!f.vivo || !conFicha(f.p.id)) continue;
+    const b = f.cuerpo, dx = Math.abs(MOUSE[0] - b.x), dy = b.y - MOUSE[1];
+    if (dx < 26 * U && dy > -10 * U && dy < 72 * U && dx + Math.abs(dy - 25 * U) < v) { v = dx + Math.abs(dy - 25 * U); m = f; }
+  }
+  if (m !== apuntado) { cv.style.cursor = m ? 'pointer' : ''; cv.title = m ? `Ver las estadísticas de ${m.p.nombre}` : ''; }
+  return apuntado = m;
+}
 function dibujar(t) {
+  apuntar();
   dibujarFondo(t);
   const U0 = U; if (A.vista) U = clamp(CAM.k * 1.75, .8, 1.35);
   // disparos
@@ -1350,7 +1368,7 @@ function dibujar(t) {
     if (b.disp > .12) { ctx.fillStyle = '#fff3b0'; ctx.fillRect(b.mira > 0 ? b.x + 26 : b.x - 31, b.y - 23, 5, 6); }
     // nombre y vida
     ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(0,0,0,.6)'; const ic = f.p.tipo ? 13 : 0, tw = ctx.measureText(f.p.nombre).width + 8 + ic;
+    ctx.fillStyle = f === apuntado ? 'rgba(150,100,0,.95)' : 'rgba(0,0,0,.6)'; const ic = f.p.tipo ? 13 : 0, tw = ctx.measureText(f.p.nombre).width + 8 + ic;
     const nx = b.x + (clamp(b.x, tw / 2 * U + 4, AW - tw / 2 * U - 4) - b.x) / U;      // que el nombre no se corte en los bordes
     ctx.fillRect(nx - tw / 2, y - 22, tw, 14);
     if (ic) D9P.icono(ctx, f.p.tipo, visor, nx - tw / 2 + 3, y - 20, 1.45);
@@ -1517,7 +1535,7 @@ const quien = p => { const j = p.q && porSh(p.q);          // reconocido por su 
 function pintarPeleas() {
   if (MINI) return;
   $('#ultimas').hidden = false;
-  const l = (PELEAS || []).filter(p => [...p.r, ...p.b].every(porSh) && (D9M.POR_ID[p.m] || NOMBRES[p.m])), nom = sh => esc(limpio(porSh(sh).name));
+  const l = (PELEAS || []).filter(p => [...p.r, ...p.b].every(porSh) && (D9M.POR_ID[p.m] || NOMBRES[p.m])), nom = sh => aStats(porSh(sh).id, esc(limpio(porSh(sh).name)));
   $('#ult-sub').textContent = peleasAca ? 'Simuladas en este navegador' : 'Simuladas por todos los visitantes, no son partidas reales';
   $('#ult-yo').innerHTML = YO.logged ? `Las que hagas salen a nombre de <b>${esc(limpio((yoP() || YO).name))}</b>.` : YO.configured ? '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para que tus peleas salgan con tu nombre.' : '';
   if (!l.length) { $('#ult-res').textContent = PELEAS ? 'Todavía no hay peleas. ¡Haz la primera!' : 'No se pudieron cargar. Intenta de nuevo en un rato.'; $('#ult-l').innerHTML = ''; $('#ult-mas').hidden = true; return; }
@@ -1827,12 +1845,12 @@ function datosReales() {                                   // al terminar, el ma
   }
 }
 function pintarReales() {
-  const l = REALES(), nom = x => x.map(j => esc(limpio(j.name))).join(', ');
+  const l = REALES(), uno = j => aStats(idDe(j), esc(limpio(j.name))), nom = x => x.map(uno).join(', ');
   $('#reales').hidden = false;
   $('#real-l').innerHTML = l.length ? l.slice(0, verReales).map(m => {
     const gr = m.scoreRed > m.scoreBlue, mvp = [...m.red, ...m.blue].sort((x, y) => y.dmg - x.dmg)[0];
     return `<li${REAL && REAL.m === m ? ' class="on"' : ''}><span class="eqn r${gr ? '' : ' pierde'}">${nom(m.red)}</span><span class="mar"><span class="r">${m.scoreRed}</span> <i>–</i> <span class="b">${m.scoreBlue}</span></span><span class="eqn b${gr ? ' pierde' : ''}">${nom(m.blue)}</span>` +
-      `<small>${hace(Date.parse(m.date))} · ${esc(m.server || 'Delta 9')}<br>${esc(m.map)} · ${Math.round(m.duration / 60)} min<br>Más daño: <b>${esc(limpio(mvp.name))}</b></small><button class="btn" type="button" data-real="${m.id}">▶ Ver pelea</button></li>`;
+      `<small>${hace(Date.parse(m.date))} · ${esc(m.server || 'Delta 9')}<br>${esc(m.map)} · ${Math.round(m.duration / 60)} min<br>Más daño: <b>${uno(mvp)}</b></small><button class="btn" type="button" data-real="${m.id}">▶ Ver pelea</button></li>`;
   }).join('') : '<li>Todavía no hay partidas de Clan Arena para mostrar.</li>';
   $('#real-mas').hidden = l.length <= verReales;
 }
@@ -1858,14 +1876,14 @@ function tablaReal(l) {                                    // lo que hizo cada j
     <table><thead><tr><th></th><th>Jugador</th><th title="Kills / muertes">K/M</th><th>Daño</th><th class="op">Recibido</th><th title="Precisión">Prec.</th></tr></thead>
     ${eq.map((j, i) => [j, i]).sort((x, y) => y[0].dmg - x[0].dmg).map(([j, i]) => {
       const ws = Object.entries(j.weapons || {}).filter(([k, w]) => ARMAS[k] && w.dmg > 0).sort((x, y) => y[1].dmg - x[1].dmg), md = Object.keys(MED_REAL).filter(k => (j.medals || {})[k]);
-      return `<tbody><tr><td class="ret" rowspan="2"><canvas width="18" height="22" data-l="${l}" data-i="${i}"></canvas></td><td class="nom" title="${esc(limpio(j.name))}">${esc(limpio(j.name))}${j === mvp ? '<em>MVP</em>' : ''}</td><td>${j.kills}/${j.deaths}</td><td class="dm">${nfm(j.dmg)}</td><td class="op">${nfm(j.dmgTaken || 0)}</td><td>${j.acc == null ? '–' : j.acc.toFixed(1) + '%'}</td></tr>
+      return `<tbody><tr><td class="ret" rowspan="2"><canvas width="18" height="22" data-l="${l}" data-i="${i}"></canvas></td><td class="nom" title="${esc(limpio(j.name))}">${aStats(idDe(j), esc(limpio(j.name)))}${j === mvp ? '<em>MVP</em>' : ''}</td><td>${j.kills}/${j.deaths}</td><td class="dm">${nfm(j.dmg)}</td><td class="op">${nfm(j.dmgTaken || 0)}</td><td>${j.acc == null ? '–' : j.acc.toFixed(1) + '%'}</td></tr>
         <tr><td class="arm" colspan="5">${ws.map(([k, w]) => `<span title="${nfm(w.dmg)} de daño y ${w.kills || 0} kills con esta arma"><b style="color:${ARMAS[k].col}">${ARMAS[k].nom}</b> ${(w.acc || 0).toFixed(1)}%</span>`).join('')}${md.length ? '<br>' : ''}${md.map(k => `<span title="${MED_REAL[k][1]}: ${MED_REAL[k][2]}"><i>${MED_REAL[k][0]}</i> ${MED_REAL[k][1]} x${j.medals[k]}</span>`).join('')}</td></tr></tbody>`;
     }).join('')}</table></div>`;
 }
 function elegirReal(id, ya, solo) {                              // ya: partir de inmediato (viene de un clic)
   const m = MINI ? PARTIDA : REALES().find(x => x.id === id); if (!m) return false;
   REAL = {m, r: m.red.map((j, i) => perfilReal(j, m, i)), b: m.blue.map((j, i) => perfilReal(j, m, 50 + i))};
-  const eq = l => `<div class="${l}">${REAL[l].map((p, i) => `<span><canvas width="18" height="22" data-l="${l}" data-i="${i}"></canvas><u>${esc(p.nombre)}</u></span>`).join('')}</div>`;
+  const eq = l => `<div class="${l}">${REAL[l].map((p, i) => `<span><canvas width="18" height="22" data-l="${l}" data-i="${i}"></canvas><u>${aStats(p.id, esc(p.nombre))}</u></span>`).join('')}</div>`;
   const enLista = (D.matches || []).includes(m);
   $('#cab').className = 'card cab';
   $('#cab').innerHTML = `<div class="cab-re"><strong><span class="r">${m.scoreRed}</span> <i>–</i> <span class="b">${m.scoreBlue}</span></strong><p>Resultado real en <b>${esc(m.map)}</b> · ${fechaReal(m)} · ${esc(m.server || 'Delta 9')}${MINI ? '' : ` · ${m.scoreRed + m.scoreBlue} rounds · ${Math.floor(m.duration / 60)}:${String(Math.round(m.duration % 60)).padStart(2, '0')}`}</p></div>
@@ -1895,7 +1913,7 @@ let PARTIDA = null;                                       // la partida que abri
 function aviso(html) { $('#cargando').hidden = true; const c = $('#cab'); c.className = 'card cab aviso'; c.innerHTML = html; c.hidden = false; if (parent !== window) parent.postMessage({d9: 'aviso-simulador'}, location.origin); }
 function cabecera(sub) {
   const duelo = sel.r.length === 1 && sel.b.length === 1;
-  const eq = l => `<div class="${l}">${sel[l].map(id => `<span><canvas width="18" height="22" data-l="${l}" data-id="${id}"></canvas><u>${esc(POR_ID[id].nombre)}</u></span>`).join('')}</div>`;
+  const eq = l => `<div class="${l}">${sel[l].map(id => `<span><canvas width="18" height="22" data-l="${l}" data-id="${id}"></canvas><u>${aStats(id, esc(POR_ID[id].nombre))}</u></span>`).join('')}</div>`;
   const todos = [...sel.r, ...sel.b], pocos = todos.map(id => POR_ID[id]).filter(p => p.n < MIN_PARTIDAS);
   const completo = !pocos.length && sel.r.length === sel.b.length && sel.r.length <= 4 ? ` · <a href="simulador.html#n=${sel.r.length}&r=${sel.r}&b=${sel.b}" target="_top">Abrir el simulador completo</a>` : '';
   $('#cab').innerHTML = `<div class="cab-eq${duelo ? ' duelo' : ''}">${eq('r')}<i>VS</i>${eq('b')}</div><p>${sub}${completo}</p>` +
@@ -1919,7 +1937,7 @@ async function arrancarMini() {
     if (!POR_ID[yo.id]) return aviso('<h2>Todavía no puedes retar</h2><p>Necesitas al menos una partida de Clan Arena en nuestros servidores.</p>');
     if (!POR_ID[reto]) return aviso(`<p>${n} todavía no tiene partidas de Clan Arena en nuestros servidores.</p>`);
     sel.r = [yo.id]; sel.b = [reto];
-    sub = `<b>${esc(POR_ID[yo.id].nombre)}</b> reta a <b>${n}</b>`;
+    sub = `<b>${aStats(yo.id, esc(POR_ID[yo.id].nombre))}</b> reta a <b>${aStats(reto, n)}</b>`;
   } else {
     const ids = k => (PARAM.get(k) || '').split(',').map(Number).filter(Boolean);
     const r = ids('r'), b = ids('b'), pid = +PARAM.get('partida');
@@ -2021,6 +2039,10 @@ function arrancar() {
   });
   $('#pjs').addEventListener('click', e => { const b = e.target.closest('.pj'); if (b) elegir(b.dataset.pj); });
   $('#mio-cambiar').onclick = () => { eligiendo = !eligiendo; pintarMio(); };
+  const enLienzo = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * AW / r.width, (e.clientY - r.top) * AH / r.height]; };
+  cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { MOUSE = enLienzo(e); apuntar(); } });
+  cv.addEventListener('pointerleave', () => { MOUSE = null; apuntar(); });
+  cv.addEventListener('click', e => { if (!MOUSE) return; MOUSE = enLienzo(e); const f = apuntar(); if (f) window.open(`stats.html#p-${f.p.id}`, '_blank', 'noopener'); });
   $('#jugar').onclick = () => empezar(A && A.solo != null ? A.solo : null);
   $('#rondas').addEventListener('click', e => { const b = e.target.closest('[data-ronda]'); if (b) empezar(b.dataset.ronda === 'todo' ? null : +b.dataset.ronda); });
   $('#ult-mas').onclick = () => { verTodas = true; pintarPeleas(); };
