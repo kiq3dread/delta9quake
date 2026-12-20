@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: el link a una partida baja directo hasta ella (`simulador.html`)**
+- Al abrir `simulador.html#partida=ID` la página queda en las estadísticas y la pelea de esa partida, no en la lista.
+
 **Simulador: estadísticas de la partida en "Partidas reales" (`simulador.html`)**
 - El cuadro de la partida elegida muestra lo que hizo cada jugador: kills, muertes, daño, daño recibido, precisión, precisión por arma y medallas. Se quitó el botón "Ver la partida en Estadísticas".
 

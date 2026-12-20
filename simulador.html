@@ -1550,7 +1550,9 @@ function arrancar() {
     const va = location.hash.slice(1);                     // #partidas abre el apartado; #partida=ID, además, esa partida
     if (!leerHash()) { N = 1; azar(); }
     $('#modos').hidden = false; pintarMapas(); cambiarModo('armar');
-    if (va.startsWith('partida')) { cambiarModo('real'); elegirReal(+new URLSearchParams(va).get('partida')); }
+    if (va.startsWith('partida')) { cambiarModo('real');
+      if (elegirReal(+new URLSearchParams(va).get('partida'))) document.fonts.ready.then(() => setTimeout(() => { if (scrollY < 40) $('#cab').scrollIntoView({block: 'start'}); }, 150));      // un link a una partida baja hasta ella
+    }
     cargarPersonajes(); cargarPeleas();
   }).catch(() => { $('#cargando').textContent = 'No se pudieron cargar las estadísticas. Intenta de nuevo en un rato.'; });
 
