@@ -10,6 +10,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - En cada perfil, en una franja chica junto al avatar, su mejor jugada histórica.
 - Los puntos salen de la grabación: kills seguidas (hasta 6 segundos entre una y otra) y qué tan rápidas, quedar solo contra varios y ganar el round, medallas, poca vida y daño. La fórmula está en `jugadas_web.py`, en el PC del server; no cambia ninguna estadística.
 - El simulador elige el mapa en una cuadrícula con la imagen y el nombre de cada uno, con buscador. Las miniaturas están en `mapas/mini/`.
+- El texto al final de una jugada ya no sale cortado en pantallas angostas: baja a la línea siguiente.
 - En Partidas reales ya no aparecen el cambio de mapa ni "Cómo se calcula": son repeticiones, en el mapa en que se jugaron.
 
 **Simulador: cámara aérea o primera persona, y pantalla completa (`fps.js`, `simulador.html`, `mapas/3d/`)**
