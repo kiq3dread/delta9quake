@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: el anunciador con más energía (`voces/locutor.d9v`)**
+- Las 21 frases suenan a grito, más fuertes y con un golpe grave debajo; "Fight!", "Holy shit!" y los ganadores llevan un acorde. La cuenta regresiva quedó más corta.
+
 **Simulador: voz del anunciador mucho más grave (`voces/locutor.d9v`)**
 - Las 21 frases pasan de unos 120 a unos 84 Hz, con más cuerpo y eco. Sigue siendo voz de sintetizador hecha para el sitio.
 
