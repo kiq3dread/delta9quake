@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Simulador: tu personaje y mapa de la pelea (`simulador.html`)**
+- "Tu personaje" muestra el personaje en grande con las estadísticas de CA de quien inició sesión, su arquetipo y sus habilidades. La lista se abre con el botón "Cambiar".
+- Los exclusivos THC solo aparecen en la lista de los miembros del clan (antes los demás los veían apagados).
+- La pelea muestra el nombre del mapa; en las partidas reales, el mapa donde se jugó.
+
 **Ícono de Steam en Bot Training y Simulador (`sesion.js`, `bot.html`, `simulador.html`)**
 - El mismo botón y menú de Estadísticas: entrar con Steam (vuelve a la misma página), "Mi perfil" y "Cerrar sesión". En la ventana pequeña del simulador no aparece.
 - Está en un archivo compartido, `sesion.js`; Estadísticas sigue con el suyo, porque su sesión también abre el Entrenador.

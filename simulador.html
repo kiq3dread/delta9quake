@@ -134,12 +134,22 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .mio{padding:1rem;display:flex;flex-direction:column;gap:.6rem}
 .mio-h{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}
 .mio p{margin:0;font-size:.82rem}.mio p a{color:var(--gold);text-decoration:underline}
+.mio-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;align-items:center}.mio-f[hidden],.mio .btn[hidden],.pjs[hidden]{display:none}
+.mio-c{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.8rem .9rem .6rem;background:var(--bg2);border:1px solid var(--gold);border-radius:11px;font:700 .82rem var(--display);letter-spacing:.06em;text-align:center}
+.mio-c canvas{width:108px;height:132px;image-rendering:pixelated}
+.mio-d{display:flex;flex-direction:column;gap:.55rem;min-width:0}.mio-d .hab{font:500 .78rem/1.45 var(--body);color:var(--muted)}
+.mio-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:.4rem;margin:0}
+.mio-s div{padding:.45rem .55rem;background:var(--bg2);border:1px solid var(--line);border-radius:8px}
+.mio-s dt{font:600 .6rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.mio-s dd{margin:.1rem 0 0;font:700 1.05rem var(--mono);color:var(--fg)}
+.mio>.btn{align-self:flex-start}
+@media (max-width:420px){.mio-f{gap:.6rem}.mio-c{padding:.6rem .5rem .5rem}.mio-c canvas{width:81px;height:99px}.mio-s{grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}.mio-s dd{font-size:.92rem}}
 .pjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:.45rem}
 .pj{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.55rem .25rem .45rem;background:var(--bg2);border:1px solid var(--line);border-radius:9px;font:600 .72rem var(--display);letter-spacing:.04em;color:var(--fg)}
 .pj canvas{width:54px;height:66px;image-rendering:pixelated}
 .pj:not([disabled]):hover{border-color:var(--muted)}
 .pj[disabled]{cursor:default}
-.pj{position:relative}.pj.thc{border-color:rgba(74,222,107,.5);background:linear-gradient(180deg,rgba(74,222,107,.1),var(--bg2) 60%)}.pj em{position:absolute;top:.25rem;right:.25rem;font:700 .52rem var(--mono);color:#0b0c0f;background:#4ade6b;border-radius:3px;padding:.08rem .25rem}.pj.no canvas{opacity:.45}
+.pj{position:relative}.pj.thc{border-color:rgba(74,222,107,.5);background:linear-gradient(180deg,rgba(74,222,107,.1),var(--bg2) 60%)}.pj em{position:absolute;top:.25rem;right:.25rem;font:700 .52rem var(--mono);color:#0b0c0f;background:#4ade6b;border-radius:3px;padding:.08rem .25rem}
 .pj.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 @media (max-width:420px){.pjs{grid-template-columns:repeat(4,minmax(0,1fr))}.pj canvas{width:45px;height:55px}.pj{font-size:.64rem;letter-spacing:0}}
 
@@ -338,8 +348,10 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 
   <section class="card mio" id="mio" hidden>
     <div class="mio-h"><h2>Tu personaje</h2><span class="muted" id="mio-quien"></span></div>
+    <div class="mio-f" id="mio-f" hidden></div>
     <p class="muted" id="mio-txt" role="status"></p>
-    <div class="pjs" id="pjs"></div>
+    <button class="btn" type="button" id="mio-cambiar" aria-expanded="false" aria-controls="pjs">Cambiar</button>
+    <div class="pjs" id="pjs" hidden></div>
   </section>
 
   <section class="card pron" id="pron" hidden>
@@ -868,7 +880,7 @@ function reiniciarArena() {
   const listo = REAL ? true : MODO === 'armar' && (MINI ? sel.r.length && sel.b.length : sel.r.length === N && sel.b.length === N) && [...sel.r, ...sel.b].every(id => POR_ID[id]);
   $('#arena').hidden = !listo; pintarRounds();
   dibujarFondo(performance.now() / 1000);
-  textoCentro(mensajeInicio(), '#ecebe7', 22);
+  rotuloMapa(); textoCentro(mensajeInicio(), '#ecebe7', 22);
 }
 function empezar(solo) {
   solo = typeof solo === 'number' ? solo : null;
@@ -1169,6 +1181,13 @@ function pintarMapas() {
   $('#son [data-s=musica]').title = `Canción de este mapa: ${D9S.nombre(MAPA)}`;
   $('#mapas').innerHTML = D9M.LISTA.map(m => `<button type="button" data-m="${m.id}" class="${m.id === MAPA ? 'on' : ''}" aria-pressed="${m.id === MAPA}" title="${esc(m.frase)}">${esc(m.nombre)}</button>`).join('');
 }
+function rotuloMapa() {                   // el mapa, bajo el marcador (o arriba, si la pelea no ha empezado)
+  const txt = 'MAPA: ' + (REAL ? REAL.m.map : D9M.POR_ID[MAPA].nombre).toUpperCase(), y = A ? 8 + 46 * U : 8;
+  ctx.save(); ctx.font = `700 ${13 * U}px "Chakra Petch", sans-serif`; ctx.textAlign = 'center';
+  const w = Math.max(ctx.measureText(txt).width + 20 * U, A ? 220 * U : 0);
+  ctx.fillStyle = 'rgba(0,0,0,.65)'; ctx.fillRect(AW / 2 - w / 2, y, w, 20 * U);
+  ctx.fillStyle = '#ffb020'; ctx.fillText(txt, AW / 2, y + 14.5 * U); ctx.restore();
+}
 function textoCentro(txt, col, tam, sub) {
   ctx.save(); ctx.textAlign = 'center'; ctx.font = `700 ${tam}px "Chakra Petch", sans-serif`;
   ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, AH / 2 - tam - 14, AW, tam * 2 + (sub ? 34 : 14));
@@ -1286,6 +1305,7 @@ function dibujar(t) {
   ctx.fillStyle = '#4ea1ff'; ctx.fillText(A.sc.b, AW / 2 + 78 * U, 8 + 34 * U);
   ctx.fillStyle = '#b4bac2'; ctx.font = `600 ${12 * U}px "JetBrains Mono", monospace`;
   ctx.fillText(`Round ${A.n}`, AW / 2, 8 + 19 * U); ctx.fillText(`${Math.floor(A.ronda.t)} s`, AW / 2, 8 + 36 * U);
+  rotuloMapa();
   // vivos por equipo
   ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(6, 8, 72 * U, 23 * U); ctx.fillRect(AW - 6 - 72 * U, 8, 72 * U, 23 * U);
   ctx.font = `700 ${12 * U}px "Chakra Petch", sans-serif`;
@@ -1304,10 +1324,19 @@ function dibujar(t) {
 }
 
 // ===================== tu personaje (sesión de Steam) =====================
-let YO = {logged: false}, GUARDA = false, guardando = false;
+let YO = {logged: false}, GUARDA = false, guardando = false, eligiendo = false;
 const LOCAL = 'd9-personaje';                     // respaldo en este navegador si todavía no hay base de datos
 const pedir = (u, o) => fetch(u, Object.assign({credentials: 'same-origin'}, o)).then(r => r.json().catch(() => null).then(j => ({ok: r.ok && !!j, j}))).catch(() => ({ok: false, j: null}));
 const yoP = () => YO.logged && YO.sh ? (D.players || []).find(p => p.sh === YO.sh) || null : null;
+function fichaMia(p, mio) {              // el personaje en grande con las estadísticas de CA de quien inició sesión
+  const c = (p.modes && p.modes.ca) || {}, st = p.style && p.style.primary, pj = D9P.POR_ID[mio];
+  const num = (v, d) => v == null || !isFinite(v) ? '—' : v.toFixed(d), hay = c.matches > 0;
+  const datos = [['Daño/round', hay ? num(c.dmgPerRound, 0) : '—'], ['Precisión', hay && c.acc ? num(c.acc, 1) + '%' : '—'], ['K/D', hay ? num(c.kills / Math.max(1, c.deaths), 2) : '—'],
+    ['Victorias', hay ? num(100 * c.wins / c.matches, 0) + '%' : '—'], ['Partidas', c.matches || 0], ['ELO CA', c.elo ?? p.elo ?? '—']];
+  const hab = TIPOS[st] && ARQ[st] ? `<b style="color:${TIPOS[st].color}">${esc(TIPOS[st].name)}</b> · ⚔ ${esc(ARQ[st].hA)} · 🛡 ${esc(ARQ[st].hD)}` : 'Sin tipo todavía: juega más partidas para descubrirlo.';
+  $('#mio-f').innerHTML = `<div class="mio-c"><canvas width="18" height="22"></canvas>${esc(pj.nombre)}</div><div class="mio-d"><dl class="mio-s">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="hab">${hab}</div></div>`;
+  retrato($('#mio-f canvas'), 'r', mio, st);
+}
 function pintarMio(aviso) {
   const p = yoP(), txt = $('#mio-txt');
   $('#mio').hidden = false;
@@ -1315,15 +1344,22 @@ function pintarMio(aviso) {
   if (aviso) txt.textContent = aviso;
   else if (!YO.logged) txt.innerHTML = '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para elegir con cuál peleas. Mientras tanto, a cada jugador le toca uno fijo.';
   else if (!p) txt.textContent = 'Todavía no tienes partidas en nuestros servidores. Juega una y podrás elegir tu personaje.';
-  else txt.textContent = 'Toca uno para pelear con él.' + (YO.member ? '' : ' Los marcados THC son solo para miembros del clan.') + (GUARDA ? ' Todos te verán así en el simulador.' : ' Por ahora solo se guarda en este navegador.');
+  else if (!eligiendo) txt.textContent = '';
+  else txt.textContent = 'Toca uno para pelear con él.' + (GUARDA ? ' Todos te verán así en el simulador.' : ' Por ahora solo se guarda en este navegador.');
   const mio = p && personajeDe(p), st = p && p.style && p.style.primary;
-  $('#pjs').innerHTML = D9P.LISTA.map(x => `<button type="button" class="pj${x.thc ? ' thc' : ''}${x.thc && !YO.member ? ' no' : ''}${x.id === mio ? ' on' : ''}" data-pj="${x.id}" title="${esc(x.frase)}${x.thc ? ' · exclusivo para miembros THC' : ''}" aria-pressed="${x.id === mio}" ${p && !guardando && (!x.thc || YO.member) ? '' : 'disabled'}>${x.thc ? '<em>THC</em>' : ''}<canvas width="18" height="22"></canvas>${esc(x.nombre)}</button>`).join('');
+  $('#mio-f').hidden = !p; if (p) fichaMia(p, mio);
+  txt.hidden = !txt.textContent;
+  const bot = $('#mio-cambiar'); bot.textContent = eligiendo ? 'Cerrar' : p ? 'Cambiar' : 'Ver personajes'; bot.setAttribute('aria-expanded', eligiendo); bot.disabled = guardando;
+  $('#pjs').hidden = !eligiendo;
+  const disponibles = D9P.LISTA.filter(x => !x.thc || YO.member);      // los exclusivos del clan solo los ven sus miembros
+  $('#pjs').innerHTML = disponibles.map(x => `<button type="button" class="pj${x.thc ? ' thc' : ''}${x.id === mio ? ' on' : ''}" data-pj="${x.id}" title="${esc(x.frase)}${x.thc ? ' · exclusivo para miembros THC' : ''}" aria-pressed="${x.id === mio}" ${p && !guardando ? '' : 'disabled'}>${x.thc ? '<em>THC</em>' : ''}<canvas width="18" height="22"></canvas>${esc(x.nombre)}</button>`).join('');
   document.querySelectorAll('.pj').forEach((b, i) => retrato(b.querySelector('canvas'), i % 2 ? 'b' : 'r', b.dataset.pj, st));
 }
 async function elegir(pj) {
   const p = yoP(); if (!p || guardando || personajeDe(p) === pj || D9P.POR_ID[pj].thc && !YO.member) return;
   const antes = ELEGIDOS[p.sh], nombre = D9P.POR_ID[pj].nombre;
   let aviso;
+  eligiendo = false;
   ELEGIDOS[p.sh] = pj;
   if (GUARDA) {
     guardando = true; pintarMio('Guardando…');
@@ -1335,7 +1371,7 @@ async function elegir(pj) {
     try { localStorage.setItem(LOCAL, JSON.stringify({sh: p.sh, pj})); aviso = `Ahora peleas con ${nombre}. Por ahora solo se guarda en este navegador.`; }
     catch { aviso = `Ahora peleas con ${nombre}, hasta que cierres la página.`; }
   }
-  pintarMio(aviso); pintarRetratos(); if (!A) reiniciarArena();
+  pintarMio(aviso); $('#mio-cambiar').focus({preventScroll: true}); pintarRetratos(); if (!A) reiniciarArena();
 }
 async function cargarPersonajes() {
   pintarMio();
@@ -1787,6 +1823,7 @@ function arrancar() {
     setTimeout(() => b.textContent = '🔗 Compartir', 1800);
   });
   $('#pjs').addEventListener('click', e => { const b = e.target.closest('.pj'); if (b) elegir(b.dataset.pj); });
+  $('#mio-cambiar').onclick = () => { eligiendo = !eligiendo; pintarMio(); };
   $('#jugar').onclick = () => empezar(A && A.solo != null ? A.solo : null);
   $('#rondas').addEventListener('click', e => { const b = e.target.closest('[data-ronda]'); if (b) empezar(b.dataset.ronda === 'todo' ? null : +b.dataset.ronda); });
   $('#ult-mas').onclick = () => { verTodas = true; pintarPeleas(); };
@@ -1800,7 +1837,7 @@ function arrancar() {
     const b = e.target.closest('button'); if (!b) return;
     velTocada = true; ponerVel(+b.dataset.v);
   });
-  document.fonts && document.fonts.ready.then(() => { FONDO = null; if (!A) { dibujarFondo(0); if (!$('#arena').hidden) textoCentro(mensajeInicio(), '#ecebe7', 22); } });
+  document.fonts && document.fonts.ready.then(() => { FONDO = null; if (!A) { dibujarFondo(0); if (!$('#arena').hidden) { rotuloMapa(); textoCentro(mensajeInicio(), '#ecebe7', 22); } } });
 }
 arrancar();
 </script>
