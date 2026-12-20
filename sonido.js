@@ -225,7 +225,7 @@
   // voces de los personajes (voces/*.d9v): 2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar
   const VOCES = {dolor: [0, 2], celebra: [2, 3], poder: [5, 2], muerte: [7, 2], gana: [9, 2]}, RANGO = {dolor: 1, poder: 2, celebra: 3, muerte: 4, gana: 5}, V_SR = 16000;
   const habla = new Map(), turno = {}, hablando = new Map();
-  let citas = [];
+  const citas = new Set();
   const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15}, MAX_VOCES = 18;
   const aj = {musica: true, efectos: true, voces: true, vol: .6};
   try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) for (const k in aj) if (typeof g[k] === typeof aj[k]) aj[k] = g[k]; } catch { /* ajustes de fábrica */ }
@@ -297,7 +297,7 @@
     habla.set(pj, null);
     fetch(new URL('voces/' + pj + '.d9v?v=1', FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
   }
-  function callar(seg = .05) { citas.forEach(clearTimeout); citas = []; for (const v of hablando.values()) v.cortar(seg); hablando.clear(); }
+  function callar(seg = .05) { citas.forEach(clearTimeout); citas.clear(); for (const v of hablando.values()) v.cortar(seg); hablando.clear(); }
 
   window.D9S = {
     hay: !!AC, CANCIONES, ajustes: aj, calcular,
@@ -306,13 +306,15 @@
     ganar() { if (cx) tocar('triunfo', false); },
     parar() { if (cx) { parar(); callar(); } },
     voces(lista) { [...new Set(lista)].forEach(cargarVoz); },
-    olvidar() { citas.forEach(clearTimeout); citas = []; },      // las frases que quedaron para después
+    hablan: () => !!cx && cx.state === 'running' && (hablando.size > 0 || citas.size > 0),      // alguien habla o está por hablar
+    callar() { if (cx) callar(.15); },
+    olvidar() { citas.forEach(clearTimeout); citas.clear(); },      // las frases que quedaron para después
     // quien: cada peleador habla de a una frase; algo más importante corta lo que venía diciendo.
     // Devuelve cuántos segundos va a hablar, o 0 si no habla.
     // o: x (lado), corto (solo el quejido), espera (segundos), i (cuál frase).
     decir(pj, que, quien, o = {}) {
       const V = habla.get(pj); if (!cx || !V || !aj.voces || cx.state !== 'running') return 0;
-      if (o.espera) { citas.push(setTimeout(() => D9S.decir(pj, que, quien, {...o, espera: 0}), o.espera * 1000)); return 1; }
+      if (o.espera) { const c = setTimeout(() => { citas.delete(c); D9S.decir(pj, que, quien, {...o, espera: 0}); }, o.espera * 1000); citas.add(c); return 1; }
       const ya = hablando.get(quien), r = RANGO[que];
       if (ya && ya.r >= r) return 0;
       if (!ya && hablando.size >= 2) {                    // más de dos a la vez no se entiende

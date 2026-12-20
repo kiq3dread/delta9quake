@@ -326,7 +326,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
         <button class="btn main" id="jugar">▶ Ver la pelea</button>
         <button class="btn" id="saltar" disabled>⏭ Saltar round</button>
         <button class="btn" id="final" disabled>⏩ Ver resultado</button>
-        <div class="vel" id="vel" aria-label="Velocidad"><button data-v="2">x2</button><button data-v="4" class="on">x4</button><button data-v="8">x8</button></div>
+        <div class="vel" id="vel" aria-label="Velocidad"><button data-v="2" class="on">x2</button><button data-v="4">x4</button><button data-v="8">x8</button></div>
         <div class="son" id="son" role="group" aria-label="Sonido"><button type="button" data-s="musica">♪ Música</button><button type="button" data-s="efectos">🔊 Efectos</button><button type="button" data-s="voces">🗣 Voces</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Volumen" title="Volumen"></div>
       </div>
     </div>
@@ -365,7 +365,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 
 <script src="personajes.js?v=1"></script>
 <script src="mapas.js?v=1"></script>
-<script src="sonido.js?v=2"></script>
+<script src="sonido.js?v=3"></script>
 <script src="menu.js"></script>
 <script>
 'use strict';
@@ -784,7 +784,7 @@ function parejos() {
 }
 function guardarHash() {
   if (MINI) return;
-  const h = `n=${N}&r=${sel.r.map(x => x ?? '').join(',')}&b=${sel.b.map(x => x ?? '').join(',')}${HAB ? '' : '&h=0'}${MAPA === 'bastion' ? '' : '&m=' + MAPA}`;
+  const h = `n=${N}&r=${sel.r.map(x => x ?? '').join(',')}&b=${sel.b.map(x => x ?? '').join(',')}${HAB ? '' : '&h=0'}${MAPA === MAPA_INICIAL ? '' : '&m=' + MAPA}`;
   history.replaceState(null, '', '#' + h);
 }
 function leerHash() {
@@ -815,12 +815,13 @@ const cv = $('#cv'), ctx = cv.getContext('2d');
 const ESC = 2.2, GRAV = 1500;
 // arena ancha (computador) o casi cuadrada con personajes más grandes (celular). U: tamaño de personajes y textos
 const MOVIL = matchMedia('(max-width:640px)');
-let MAPA = 'bastion', M, AW, AH, SUELO, U, PLAT, PADS;
+const MAPA_INICIAL = 'fundicion';
+let MAPA = MAPA_INICIAL, M, AW, AH, SUELO, U, PLAT, PADS;
 function medidas() {
   M = D9M.medidas(MAPA, MOVIL.matches); ({AW, AH, SUELO, U, PLAT, PADS} = M);
   cv.width = AW; cv.height = AH; FONDO = null;
 }
-let FONDO = null, A = null, vel = 4, ultimo = 0, rafId = 0;
+let FONDO = null, A = null, vel = 2, ultimo = 0, rafId = 0;
 medidas();
 MOVIL.addEventListener('change', () => { medidas(); reiniciarArena(); });
 const MENSAJE_INICIO = 'Arma los equipos y aprieta "Ver la pelea"';
@@ -997,7 +998,11 @@ function bucle(ahora) {
   const dt = dtR * vel, dtV = dtR * Math.min(vel, 1.5);    // dtV: textos y pausas a ritmo de lectura
   if (A.pausa > 0) {
     A.pausa -= dtV;
-    if (A.pausa <= 0) { if (A.fin) { A.pausa = 0; } else nuevaRondaVisual(); }
+    if (A.pausa <= 0) {
+      if (A.fin) A.pausa = 0;
+      else if (D9S.hablan() && (A.oye = (A.oye || 0) + dtR) < 8) { A.pausa = .05; if (A.msg) A.msg.t = Math.max(A.msg.t, .2); }      // el round siguiente espera a que terminen de hablar (8 s de tope)
+      else { A.oye = 0; nuevaRondaVisual(); }
+    }
   } else if (!A.fin) {
     A.acc += dt;
     while (A.acc >= DT && !A.ronda.fin) { A.acc -= DT; paso(A.ronda, A.R, ev); }
@@ -1076,7 +1081,7 @@ function detalle(i) {            // armas y medallas del jugador elegido
 }
 function saltarRonda() {
   if (!A || A.fin) return;
-  if (A.pausa > 0) { A.pausa = .01; return; }
+  if (A.pausa > 0) { D9S.callar(); A.pausa = .01; return; }
   while (!A.ronda.fin) paso(A.ronda, A.R, null);
   A.acc = 0;
 }
