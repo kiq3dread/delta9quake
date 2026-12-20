@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Portada: tarjeta del simulador y un poco más de brillo (`index.html`)**
+- Tarjeta "Simulador de encuentros" bajo Temporada 1, con botones a "Armar una pelea" y "Ver partidas reales". El dibujo (`img/simulador.webp`) es propio: personajes de `personajes.js` sobre el escenario Fundición de `mapas.js`.
+- "Simulador" en el menú de la portada, como en las demás páginas. Se mantiene el anuncio chico bajo los botones.
+- Colores en un punto medio entre el tono sobrio del 18 dic y los de antes: rojo `#d0392a`, verde `#5ccb7c`, dorado `#ecaa38`. Arte de la portada y tarjetas más claros, fondo y textos grises un poco más claros. Sin halos de neón. Todo en el bloque "Un poco más de brillo"; las imágenes no cambian.
+
 **Simulador: el link a una partida baja directo hasta ella (`simulador.html`)**
 - Al abrir `simulador.html#partida=ID` la página queda en las estadísticas y la pelea de esa partida, no en la lista.
 
