@@ -45,68 +45,70 @@
   const css = `
 #d9chat,#d9chat *{box-sizing:border-box}
 #d9chat{--v:#4ade6b;font:400 14px/1.4 Inter,system-ui,sans-serif;color:#e6e4df}
-.dc9-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:.55rem;padding:.9rem .5rem .9rem .45rem;border:0;border-radius:0 10px 10px 0;
-  background:#1f8f3a;color:#fff;cursor:pointer;font:700 .72rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;-webkit-tap-highlight-color:transparent;
-  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 26px -6px rgba(74,222,107,.7);transition:padding .2s,background .2s,box-shadow .2s}
-.dc9-tab:hover{padding-left:.85rem;background:#187530;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 28px rgba(74,222,107,.8)}
-.dc9-tab>svg{width:22px;height:22px;flex:none}
+.dc9-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.65rem .35rem;border:0;border-radius:0 9px 9px 0;
+  background:rgba(31,143,58,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:#fff;cursor:pointer;font:700 .64rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 18px -8px rgba(74,222,107,.6);transition:padding .2s,background .2s,box-shadow .2s}
+.dc9-tab:hover{padding-left:.6rem;background:#187530;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 28px rgba(74,222,107,.8)}
+.dc9-tab>svg{width:18px;height:18px;flex:none}
 .dc9-tab>span{writing-mode:vertical-rl}
-.dc9-tab>b{position:absolute;right:-7px;top:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#de3424;color:#fff;font:700 11px/20px 'JetBrains Mono',monospace;letter-spacing:0;text-align:center;box-shadow:0 0 0 2px #0b0c0f}
+.dc9-tab>b{position:absolute;right:-6px;top:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#de3424;color:#fff;font:700 10px/18px 'JetBrains Mono',monospace;letter-spacing:0;text-align:center;box-shadow:0 0 0 2px #0b0c0f}
 .dc9-tab>b[hidden]{display:none}
 #d9chat :focus-visible{outline:2px solid #fff;outline-offset:2px}
-.dc9{position:fixed;left:12px;bottom:12px;z-index:9000;display:flex;flex-direction:column;width:360px;height:min(600px,calc(100dvh - 90px));overflow:hidden;border:1px solid rgba(74,222,107,.4);border-radius:14px;background:#0e1013;
-  box-shadow:0 24px 60px -14px rgba(0,0,0,.9),0 0 30px -12px rgba(74,222,107,.6)}
+.dc9{position:fixed;left:12px;bottom:12px;z-index:9000;display:flex;flex-direction:column;width:290px;height:min(400px,calc(100dvh - 90px));overflow:hidden;border:1px solid rgba(74,222,107,.35);border-radius:12px;background:rgba(10,12,15,.6);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  box-shadow:0 14px 36px -14px rgba(0,0,0,.8)}
 .dc9[hidden],#d9chat.abierto .dc9-tab{display:none}
-.dc9 header{flex:none;display:flex;align-items:center;gap:.55rem;padding:.6rem .6rem .6rem .85rem;border-bottom:1px solid rgba(74,222,107,.25);background:#111a13}
-.dc9 header .dci{width:22px;height:22px}
-.dc9 h2{margin:0;flex:1;font:700 .95rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
-.dc9 .d9k-x{display:grid;place-items:center;width:40px;height:36px;padding:0;border:0;border-radius:8px;background:none;color:#b9bdc4;cursor:pointer}
+.dc9 header{flex:none;display:flex;align-items:center;gap:.45rem;padding:.2rem .3rem .2rem .65rem;border-bottom:1px solid rgba(74,222,107,.22);background:rgba(20,40,26,.45)}
+.dc9 header .dci{width:17px;height:17px}
+.dc9 h2{margin:0;flex:1;font:700 .78rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.dc9 .d9k-x{display:grid;place-items:center;width:34px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:#b9bdc4;cursor:pointer}
 .dc9 .d9k-x:hover{background:rgba(255,255,255,.08);color:#fff}
-.dc9-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.6rem .75rem;scrollbar-width:thin;scrollbar-color:#3a4049 transparent}
-.dc9-d{margin:.7rem 0 .5rem;text-align:center;font:500 11px 'JetBrains Mono',monospace;color:#8b919b}
-.dc9-m{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:.6rem;padding:.3rem 0}
+.dc9-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.35rem .6rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.dc9-d{margin:.45rem 0 .3rem;text-align:center;font:500 10px 'JetBrains Mono',monospace;color:#b4b9c1}
+.dc9-m{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:.5rem;padding:.2rem 0}
 .dc9-m.d9k-sigue{padding-top:0}
-.dc9-m .d9k-av{grid-row:1/3;width:32px;height:32px;border-radius:7px;object-fit:cover;background:#1b2838;display:grid;place-items:center;color:#c7d5e0;font:700 14px 'Chakra Petch',system-ui,sans-serif}
+.dc9-m .d9k-av{grid-row:1/3;width:24px;height:24px;margin-top:2px;border-radius:5px;object-fit:cover;background:#1b2838;display:grid;place-items:center;color:#c7d5e0;font:700 12px 'Chakra Petch',system-ui,sans-serif}
 .dc9-m .d9k-q{display:flex;align-items:baseline;gap:.45rem;min-width:0}
-.dc9-m .d9k-q a,.dc9-m .d9k-q b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 13px 'Chakra Petch',system-ui,sans-serif;color:#dfe3e8;text-decoration:none}
+.dc9-m .d9k-q a,.dc9-m .d9k-q b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12px 'Chakra Petch',system-ui,sans-serif;color:#e8ebef;text-decoration:none}
 .dc9-m.d9k-clan .d9k-q a,.dc9-m.d9k-clan .d9k-q b{color:var(--v)}
 .dc9-m .d9k-q a:hover{text-decoration:underline}
-.dc9-m time{flex:none;font:500 11px 'JetBrains Mono',monospace;color:#8b919b}
-.dc9-m p{grid-column:2;margin:0;padding-right:1.6rem;overflow-wrap:anywhere;color:#dcdad5}
-.dc9-m .dci{width:22px;height:22px;margin:-3px 1px;vertical-align:middle}
-.dc9-m p.d9k-solo .dci{width:36px;height:36px;margin:2px 3px 2px 0}
-.dc9-m .d9k-del{position:absolute;right:-6px;bottom:0;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:7px;background:none;color:#8b919b;cursor:pointer;opacity:0}
+.dc9-m time{flex:none;font:500 10px 'JetBrains Mono',monospace;color:#b4b9c1}
+.dc9-m p{grid-column:2;margin:0;padding-right:1.6rem;overflow-wrap:anywhere;font-size:13px;line-height:1.35;color:#f0eeea}
+.dc9-m .dci{width:18px;height:18px;margin:-3px 1px;vertical-align:middle}
+.dc9-m p.d9k-solo .dci{width:28px;height:28px;margin:2px 3px 2px 0}
+.dc9-m .d9k-del{position:absolute;right:-6px;bottom:0;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:7px;background:none;color:#b4b9c1;cursor:pointer;opacity:0}
 .dc9-m:hover .d9k-del,.dc9-m .d9k-del:focus-visible{opacity:1}
 .dc9-m .d9k-del:hover{background:rgba(222,52,36,.2);color:#ff8a7c}
 .dc9-m .d9k-del.d9k-ok{opacity:1;width:auto;padding:0 .55rem;background:#de3424;color:#fff;font:600 12px Inter,system-ui,sans-serif}
 @media (hover:none){.dc9-m .d9k-del{opacity:.7}}
-.dc9-v{margin:2.5rem 1rem;text-align:center;color:#a5aab2}
-.dc9-v .dci{width:44px;height:44px;margin-bottom:.5rem}
+.dc9-v{margin:1.6rem .8rem;text-align:center;font-size:13px;color:#c3c7ce}
+.dc9-v .dci{width:34px;height:34px;margin-bottom:.5rem}
 .dc9-n{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-8px);padding:.4rem .8rem;border:0;border-radius:16px;background:#1f8f3a;color:#fff;font:600 12px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px -4px #000}
 .dc9-n[hidden],.dc9-i[hidden],.dc9-e[hidden]{display:none}
-.dc9-p{position:relative;flex:none;padding:.55rem .6rem calc(.6rem + var(--pie,0px));border-top:1px solid rgba(255,255,255,.09);background:#13161a}
-.dc9-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:2px;max-height:172px;overflow-y:auto;margin-bottom:.5rem}
-.dc9-i button{display:grid;place-items:center;height:40px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
+.dc9-p{position:relative;flex:none;padding:.4rem .45rem;border-top:1px solid rgba(255,255,255,.1);background:rgba(10,12,15,.35)}
+.dc9-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:1px;max-height:134px;overflow-y:auto;margin-bottom:.35rem}
+.dc9-i button{display:grid;place-items:center;height:32px;padding:0;border:0;border-radius:7px;background:none;cursor:pointer}
 .dc9-i button:hover{background:rgba(255,255,255,.1)}
-.dc9-i .dci{width:26px;height:26px;pointer-events:none}
-.dc9-f{display:flex;gap:.4rem;align-items:center;margin:0}
-.dc9-f input{flex:1;min-width:0;height:42px;padding:0 .7rem;border:1px solid #333942;border-radius:9px;background:#0a0b0e;color:#fff;font:400 16px Inter,system-ui,sans-serif}
-.dc9-f input::placeholder{color:#8b919b}
+.dc9-i .dci{width:21px;height:21px;pointer-events:none}
+.dc9-f{display:flex;gap:.3rem;align-items:center;margin:0}
+.dc9-f input{flex:1;min-width:0;height:34px;padding:0 .6rem;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(0,0,0,.4);color:#fff;font:400 13px Inter,system-ui,sans-serif}
+.dc9-f input::placeholder{color:#b4b9c1}
 #d9chat .dc9-f input:focus{border-color:var(--v);outline:0}
-.dc9-f button{flex:none;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:9px;background:#22272e;color:#fff;cursor:pointer}
-.dc9-f button:hover,.dc9-f button[aria-expanded="true"]{background:#303741}
-.dc9-f button .dci{width:24px;height:24px;pointer-events:none}
-.dc9-f .d9k-env{background:#1f8f3a}.dc9-f .d9k-env:hover{background:#187530}.dc9-f .d9k-env:disabled{opacity:.45;cursor:default}
-.dc9-e{margin:0 0 .45rem;font-size:13px;color:#ff9d8f}
-.dc9-s{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;padding:.5rem .8rem;border:1px solid rgba(102,192,244,.55);border-radius:9px;background:#1b2838;color:#eaf3fa;text-decoration:none;font:700 .85rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.05em}
+.dc9-f button{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.dc9-f button:hover,.dc9-f button[aria-expanded="true"]{background:rgba(255,255,255,.2)}
+.dc9-f button .dci{width:20px;height:20px;pointer-events:none}
+.dc9-f .d9k-env{background:rgba(31,143,58,.85)}.dc9-f .d9k-env:hover{background:#187530}.dc9-f .d9k-env:disabled{opacity:.45;cursor:default}
+.dc9-e{margin:0 0 .35rem;font-size:12px;color:#ffb0a4}
+.dc9-s{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:36px;padding:.3rem .6rem;border:1px solid rgba(102,192,244,.55);border-radius:8px;background:rgba(27,40,56,.8);color:#eaf3fa;text-decoration:none;font:700 .74rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.05em}
 .dc9-s:hover{border-color:#66c0f4;background:#22344a}
-.dc9-s svg{width:22px;height:22px}
-.dc9-a{margin:.45rem 0 0;text-align:center;font-size:12px;color:#9aa0a9}
+.dc9-s svg{width:18px;height:18px}
+.dc9-a{margin:.3rem 0 0;text-align:center;font-size:11px;color:#c3c7ce}
 @media (max-height:480px){.dc9-tab>span{display:none}.dc9{height:calc(100dvh - 24px)}}
 @media (max-width:560px){
-  .dc9-tab{padding:.65rem .35rem;gap:.4rem;font-size:.62rem}.dc9-tab>svg{width:18px;height:18px}.dc9-tab>b{right:-6px}
-  .dc9{left:0;right:0;bottom:auto;top:var(--arriba,0px);z-index:9998;width:auto;height:var(--alto,100dvh);border:0;border-radius:0;--pie:env(safe-area-inset-bottom,0px);padding-top:env(safe-area-inset-top,0px)}
+  .dc9-tab{padding:.55rem .3rem;font-size:.58rem}.dc9-tab>svg{width:16px;height:16px}
+  .dc9{--h:min(380px,calc(var(--alto,100dvh) - 16px));left:8px;bottom:auto;top:calc(var(--arriba,0px) + var(--alto,100dvh) - var(--h) - 8px - env(safe-area-inset-bottom,0px));width:min(300px,calc(100vw - 16px));height:var(--h)}
 }
+@media (pointer:coarse){.dc9-f input{font-size:16px;height:38px}.dc9-f button{width:38px;height:38px}.dc9-i button{height:36px}}
 body:has(#juego:not([hidden])) #d9chat{display:none}
 @media print{#d9chat{display:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);

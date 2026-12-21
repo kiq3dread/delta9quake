@@ -9,7 +9,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - En celular, Pausa → «Mover y cambiar tamaño»: se arrastra cada botón y se agranda o achica (60% a 200%). «De fábrica» los devuelve. También se guarda.
 
 **Chat flotante en todas las páginas (`chat.js`)**
-- Pestaña verde en el borde izquierdo (Discord y Reclutamiento siguen a la derecha). Leer es libre; para escribir se entra con Steam. En celular ocupa la pantalla completa.
+- Pestaña verde en el borde izquierdo (Discord y Reclutamiento siguen a la derecha). Leer es libre; para escribir se entra con Steam. Ventana chica (290x400) y semitransparente; en celular es una tarjeta abajo a la izquierda, sobre el teclado.
 - 26 iconos de Quake dibujados para el sitio (armas, poderes, armaduras, medallas, GG, EZ). En el mensaje viajan como `:rl:`, `:quad:`, etc.
 - Cada uno borra sus mensajes; los miembros de `DELTA9_MIEMBROS` pueden borrar cualquiera y su nombre sale en verde. Máximo 240 letras y un mensaje cada 3 segundos.
 - Se guardan los últimos 100 mensajes en la misma base Redis (`d9:chat`), sin Steam ID. Se ven los últimos 60.
