@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Portada: el banner del simulador se llama "Simulador Δ9™" (`index.html`)**
+- El título decía "Simulador de encuentros"; ahora usa el mismo nombre que el menú.
+
 **Twitch: arreglo al guardar (`api/canal.js`, `twitch.js`)**
 - La dirección del servidor pasó de `/api/twitch` a `/api/canal`: algunos bloqueadores de anuncios cortan las que dicen "twitch" y la página mostraba "Revisa tu conexión".
 - Si igual falla la conexión, el aviso ahora menciona el bloqueador.
