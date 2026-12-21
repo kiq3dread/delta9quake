@@ -44,6 +44,7 @@
   #capa .bts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
   #capa button{padding:.7rem 1.1rem;border-radius:9px;border:1px solid #333b4d;background:#1a1f2b;color:var(--tinta);font-weight:700;cursor:pointer}
   #capa button.si{background:var(--rojo);border-color:var(--rojo);color:#fff}
+  #capa button:disabled{opacity:.45;cursor:wait}
   #capa table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem}
   #capa td,#capa th{padding:.3rem .4rem;border-bottom:1px solid #232834;text-align:right} #capa td:first-child,#capa th:first-child{text-align:left}
   #tactil{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -429,13 +430,24 @@ addEventListener('keyup', e => { T[e.code] = false; });
 addEventListener('blur', () => { for (const k in T) T[k] = false; ent.fuego = false; });
 cv.addEventListener('mousedown', e => {
   if (!J || TACTIL) return;
-  if (document.pointerLockElement !== cv) { cv.requestPointerLock(); return; }
+  if (document.pointerLockElement !== cv) { tomar(); return; }
   if (e.button === 0) ent.fuego = true;
 });
 addEventListener('mouseup', e => { if (e.button === 0) ent.fuego = false; });
-addEventListener('mousemove', e => { if (J && document.pointerLockElement === cv) { ent.dx += e.movementX; ent.dy += e.movementY; } });
+// Chrome en Windows a veces manda un salto enorme de una vez (sobre todo sin unadjustedMovement): se ignora
+addEventListener('mousemove', e => { if (!J || document.pointerLockElement !== cv || J.pausa) return; if (Math.abs(e.movementX) > 280 || Math.abs(e.movementY) > 280) return; ent.dx += e.movementX; ent.dy += e.movementY; });
 cv.addEventListener('wheel', e => { if (J) { ciclo(e.deltaY > 0 ? 1 : -1); e.preventDefault(); } }, {passive: false});
-document.addEventListener('pointerlockchange', () => { if (!J || TACTIL) return; if (document.pointerLockElement === cv) { if (J.pausa) seguir(); } else if (J.fase !== 'final') pausar(); });
+document.addEventListener('pointerlockchange', () => { if (!J || TACTIL) return; if (document.pointerLockElement === cv) { ent.dx = ent.dy = 0; if (J.pausa) seguir(); } else { soltado = performance.now(); if (J.fase !== 'final') pausar(); } });
+document.addEventListener('pointerlockerror', () => { if (J && !TACTIL) { pausar(); $('#tarj p').textContent = 'No se pudo tomar el mouse. Espera un segundo y toca Seguir.'; } });
+// tomar el mouse: con movimiento sin aceleración de Windows si el navegador lo permite; Chrome no deja volver a tomarlo hasta ~1 s después de soltarlo con Esc
+let soltado = -1e9;
+function tomar() {
+  if (TACTIL) { seguir(); return; }
+  if (document.pointerLockElement === cv) { seguir(); return; }
+  let p = null; try { p = cv.requestPointerLock({unadjustedMovement: true}); } catch { p = null; }
+  const simple = () => { try { const q = cv.requestPointerLock(); if (q && q.catch) q.catch(() => {}); } catch { /* lo avisa pointerlockerror */ } };
+  if (p && p.catch) p.catch(simple); else if (!p && document.pointerLockElement !== cv) simple();
+}
 function cambiar(k) { if (!J || J.yo.arma === k) return; J.yo.arma = k; J.yo.cd = Math.max(J.yo.cd, .25); J.cambio = .6; }
 function ciclo(s) { if (J) cambiar(ORDEN[(ORDEN.indexOf(J.yo.arma) + s + 3) % 3]); }
 // táctil: mitad izquierda camina (palito), mitad derecha mira; botones aparte
@@ -463,11 +475,16 @@ boton('#b-pausa', () => pausar());
 function capa(html) { $('#tarj').innerHTML = html; $('#capa').hidden = !html; }
 $('#capa').addEventListener('click', e => {
   const a = e.target.closest('[data-a]'); if (!a) return;
-  if (a.dataset.a === 'seguir') { if (!TACTIL) cv.requestPointerLock(); seguir(); }
+  if (a.dataset.a === 'seguir') tomar();
   if (a.dataset.a === 'salir') salir();
-  if (a.dataset.a === 'otra') { J.sc = {yo: 0, el: 0}; J.n = 0; J.dmg = {yo: 0, el: 0}; for (const k of ORDEN) { J.st.yo[k] = {t: 0, a: 0}; J.st.el[k] = {t: 0, a: 0}; } nuevoRound(); seguir(); if (!TACTIL) cv.requestPointerLock(); }
+  if (a.dataset.a === 'otra') { J.sc = {yo: 0, el: 0}; J.n = 0; J.dmg = {yo: 0, el: 0}; for (const k of ORDEN) { J.st.yo[k] = {t: 0, a: 0}; J.st.el[k] = {t: 0, a: 0}; } nuevoRound(); if (TACTIL) seguir(); else { J.pausa = true; tomar(); } }
 });
-function pausar() { if (!J || J.fase === 'final') return; J.pausa = true; ent.fuego = false; capa(`<h2>Pausa</h2><p>${J.sc.yo} – ${J.sc.el} contra ${esc(J.p.nombre)}</p><div class="bts"><button class="si" data-a="seguir">Seguir</button><button data-a="salir">Salir</button></div>`); }
+function pausar() {
+  if (!J || J.fase === 'final') return; J.pausa = true; ent.fuego = false; for (const k in T) T[k] = false;
+  capa(`<h2>Pausa</h2><p>${J.sc.yo} – ${J.sc.el} contra ${esc(J.p.nombre)}</p><div class="bts"><button class="si" data-a="seguir">Seguir</button><button data-a="salir">Salir</button></div>`);
+  const b = $('#tarj [data-a=seguir]'), falta = 1150 - (performance.now() - soltado);      // recién soltado: Chrome no lo devuelve todavía
+  if (!TACTIL && falta > 0) { b.disabled = true; setTimeout(() => { b.disabled = false; }, falta); }
+}
 function seguir() { if (!J) return; J.pausa = false; capa(''); ultimo = performance.now(); }
 function salir() {
   J = null; capa(''); if (document.pointerLockElement) document.exitPointerLock(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
