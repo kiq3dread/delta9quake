@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:24:36Z",
+ "updated": "2026-12-21T10:25:38Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -557,23 +557,6 @@
      "elo": 1655,
      "qcGames": 764
     },
-    "tdm": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -626,6 +609,23 @@
      "qcGames": 0
     },
     "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -865,12 +865,12 @@
    "sh": "19f62f160a6c0aa2f2d3",
    "country": "ar",
    "clan": "^5SkF ^1乂",
-   "elo": 1536,
+   "elo": 1518,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1536,
-     "games": 1595
+     "ca": 1518,
+     "games": 1596
     },
     "bot": null
    },
@@ -917,8 +917,8 @@
        "kills": 0
       }
      },
-     "elo": 1536,
-     "qcGames": 1595
+     "elo": 1518,
+     "qcGames": 1596
     },
     "ctf": {
      "matches": 0,
@@ -2364,12 +2364,12 @@
    "sh": "56100e1d60d0fe1e2a9f",
    "country": "cl",
    "clan": null,
-   "elo": 1672,
+   "elo": 1690,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1672,
-     "games": 312
+     "ca": 1690,
+     "games": 313
     },
     "bot": null
    },
@@ -2409,8 +2409,8 @@
        "kills": 0
       }
      },
-     "elo": 1672,
-     "qcGames": 312
+     "elo": 1690,
+     "qcGames": 313
     },
     "ctf": {
      "matches": 0,
@@ -2803,7 +2803,7 @@
      "elo": 1500,
      "qcGames": 1
     },
-    "ft": {
+    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -2820,7 +2820,7 @@
      "elo": 1500,
      "qcGames": 0
     },
-    "tdm": {
+    "ft": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -4601,12 +4601,12 @@
    "sh": "299fbc3ec1da42442980",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
-   "elo": 1481,
+   "elo": 1500,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1481,
-     "games": 1307
+     "ca": 1500,
+     "games": 1312
     },
     "bot": {
      "elo": 809.371840233631,
@@ -4673,8 +4673,8 @@
        "kills": 16
       }
      },
-     "elo": 1481,
-     "qcGames": 1307
+     "elo": 1500,
+     "qcGames": 1312
     },
     "duel": {
      "matches": 0,
@@ -5661,12 +5661,12 @@
    "sh": "5462a4e0acf45b7b70f8",
    "country": "cl",
    "clan": "^7「Ɍ^0ʂ^7」",
-   "elo": 1972,
+   "elo": 1986,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1972,
-     "games": 2377
+     "ca": 1986,
+     "games": 2378
     },
     "bot": null
    },
@@ -5711,8 +5711,8 @@
        "kills": 2
       }
      },
-     "elo": 1972,
-     "qcGames": 2377
+     "elo": 1986,
+     "qcGames": 2378
     },
     "ctf": {
      "matches": 0,
@@ -6903,12 +6903,12 @@
    "sh": "c839857b8fd2206e7192",
    "country": "cl",
    "clan": null,
-   "elo": 1584,
+   "elo": 1586,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1584,
-     "games": 4404
+     "ca": 1586,
+     "games": 4409
     },
     "bot": null
    },
@@ -6950,8 +6950,8 @@
        "kills": 4
       }
      },
-     "elo": 1584,
-     "qcGames": 4404
+     "elo": 1586,
+     "qcGames": 4409
     }
    },
    "lastPlayed": "2026-11-30T22:21:00Z",
@@ -8252,12 +8252,12 @@
    "sh": "4d9c3fe10b9c275c9634",
    "country": "cl",
    "clan": null,
-   "elo": 1727,
+   "elo": 1749,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1727,
-     "games": 1271
+     "ca": 1749,
+     "games": 1277
     },
     "bot": null
    },
@@ -8318,8 +8318,8 @@
        "kills": 7
       }
      },
-     "elo": 1727,
-     "qcGames": 1271
+     "elo": 1749,
+     "qcGames": 1277
     },
     "duel": {
      "matches": 0,
@@ -8404,12 +8404,12 @@
    "sh": "c05af96363c4ef572072",
    "country": "cl",
    "clan": null,
-   "elo": 1892,
+   "elo": 1916,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1892,
-     "games": 1794
+     "ca": 1916,
+     "games": 1798
     },
     "bot": null
    },
@@ -8470,8 +8470,8 @@
        "kills": 1
       }
      },
-     "elo": 1892,
-     "qcGames": 1794
+     "elo": 1916,
+     "qcGames": 1798
     },
     "duel": {
      "matches": 0,
@@ -9025,12 +9025,12 @@
    "sh": "37f0495586be2d1cba25",
    "country": "cl",
    "clan": "^7rT^1!",
-   "elo": 1698,
+   "elo": 1653,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1698,
-     "games": 1130
+     "ca": 1653,
+     "games": 1132
     },
     "bot": null
    },
@@ -9088,8 +9088,8 @@
        "kills": 2
       }
      },
-     "elo": 1698,
-     "qcGames": 1130
+     "elo": 1653,
+     "qcGames": 1132
     },
     "ffa": {
      "matches": 6,
@@ -9414,23 +9414,6 @@
      "elo": 1500,
      "qcGames": 5
     },
-    "duel": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 3
-    },
     "tdm": {
      "matches": 0,
      "wins": 0,
@@ -9446,6 +9429,23 @@
      "medals": {},
      "weapons": {},
      "elo": 1707,
+     "qcGames": 3
+    },
+    "duel": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
      "qcGames": 3
     }
    },
@@ -9622,6 +9622,23 @@
      "elo": 1500,
      "qcGames": 2
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -9657,23 +9674,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -11400,6 +11400,23 @@
      "elo": 1500,
      "qcGames": 1
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -11435,23 +11452,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -13133,6 +13133,23 @@
      "elo": 1500,
      "qcGames": 16
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -13168,23 +13185,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -13338,6 +13338,23 @@
      "elo": 1466,
      "qcGames": 21
     },
+    "ctf": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -13373,23 +13390,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "ctf": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -13985,23 +13985,6 @@
      "elo": 1446,
      "qcGames": 72
     },
-    "ffa": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 3
-    },
     "tdm": {
      "matches": 0,
      "wins": 0,
@@ -14017,6 +14000,23 @@
      "medals": {},
      "weapons": {},
      "elo": 1662,
+     "qcGames": 3
+    },
+    "ffa": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
      "qcGames": 3
     }
    },
@@ -14734,12 +14734,12 @@
    "sh": "03a6709ee8dc6d59025a",
    "country": "ar",
    "clan": "^7rT^1!",
-   "elo": 1572,
+   "elo": 1575,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1572,
-     "games": 886
+     "ca": 1575,
+     "games": 888
     },
     "bot": null
    },
@@ -14804,8 +14804,8 @@
        "kills": 0
       }
      },
-     "elo": 1572,
-     "qcGames": 886
+     "elo": 1575,
+     "qcGames": 888
     },
     "ra3": {
      "matches": 1,
@@ -15229,12 +15229,12 @@
    "sh": "ef6e3f62e77b2149292a",
    "country": "cl",
    "clan": "^1«^7M^1g^7L^1»",
-   "elo": 1822,
+   "elo": 1834,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1822,
-     "games": 1779
+     "ca": 1834,
+     "games": 1780
     },
     "bot": null
    },
@@ -15284,8 +15284,8 @@
        "kills": 2
       }
      },
-     "elo": 1822,
-     "qcGames": 1779
+     "elo": 1834,
+     "qcGames": 1780
     }
    },
    "lastPlayed": "2026-12-01T03:15:00Z",
@@ -15389,12 +15389,12 @@
    "sh": "c20345358b1ad960e5e5",
    "country": "cl",
    "clan": null,
-   "elo": 1609,
+   "elo": 1555,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1609,
-     "games": 1275
+     "ca": 1555,
+     "games": 1278
     },
     "bot": null
    },
@@ -15439,8 +15439,8 @@
        "kills": 2
       }
      },
-     "elo": 1609,
-     "qcGames": 1275
+     "elo": 1555,
+     "qcGames": 1278
     },
     "ffa": {
      "matches": 1,
@@ -26522,7 +26522,7 @@
    "role": "Miembro",
    "verified": true,
    "clan": "^2『^0Δ9^2』",
-   "elo": 1481,
+   "elo": 1500,
    "bot": {
     "elo": 809.371840233631,
     "rango": 0,
