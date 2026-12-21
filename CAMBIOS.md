@@ -7,6 +7,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 **Thunderstruck y Dead and Gone sin paredes falsas, con choques reales y carteles del clan (`mapas/3d/`, `fps.js`, `choque.js`, `pisos.js`, `/jugar`)**
 - Se quitaron las piezas que no van en Clan Arena y el cielo de Dead and Gone, que se dibujaba como un muro de ladrillos verdes.
 - En `/jugar`, el jugador, el rival y los tiros usan los choques reales del mapa (`choque.js`, datos en la cabecera del `.bin`) y no el piso aprendido por cuadros: ya no explotan tiros en el aire junto a los bordes ni se queda uno metido en un muro. Los tiros solo chocan con lo que se ve.
+- Las escaleras se suben caminando, sin saltar, también partiendo quieto pegado al escalón y a 144 o 240 cuadros por segundo.
 - Carteles con los banners que ya usa el server: los dos de Thunderstruck y, en Dead and Gone (que no tiene), los dos estandartes de las torres. `cartel-2x1.webp` y `cartel-bandera.webp`.
 - Los demás mapas siguen igual. Estos dos se generaron con una versión nueva de `mapas_3d.py` (lista `CHOQUES`): si `mapas_auto.py` los rehace en el PC del clan con la versión anterior, se pierde el arreglo.
 
