@@ -2,6 +2,14 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-21
+
+**Simulador: peleas más fluidas (`simulador.html`)**
+- Antes cada personaje disparaba unos 2 s y pasaba 6 a 13 s solo moviéndose y saltando: en un 1v1, dos tercios del tiempo nadie disparaba.
+- Ahora, mientras se reubica, sigue tirándole a su rival sin acertar. Esos tiros no hacen daño ni cuentan en la precisión, y no usan el azar de la pelea: quién gana y el pronóstico quedan exactamente iguales (comprobado con 800 partidas por cruce).
+- Saltan menos en el mismo lugar: los saltitos son solo para esquivar mientras pelean.
+- En 1v1 la pausa más larga sin disparos bajó de 17 a 5 s.
+
 ## 2026-12-20
 
 **Portada: el banner del simulador se llama "Simulador Δ9™" (`index.html`)**

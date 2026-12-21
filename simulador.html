@@ -648,6 +648,18 @@ function elegirBlanco(f, rivales, R) {
   if (hab(f, 'ablandador') && R() < .7) return max();                             // marca: el más sano
   return R() < .35 ? min() : pool[Math.floor(R() * pool.length)];
 }
+// Solo en pantalla: mientras se reubica sigue tirando a su rival, sin acertar. Esos tiros no pegan ni cuentan en la precisión,
+// y usan Math.random (no R), así que el resultado y el pronóstico son los mismos de siempre.
+function presion(r, f, ev) {
+  f.pz = (f.pz ?? Math.random()) - DT;
+  if (f.pz > 0 || f.oculto > 0) return;
+  const rivales = f.lado.rival.filter(x => x.vivo); if (!rivales.length) return;
+  const T = f.tgt && f.tgt.vivo ? f.tgt : rivales[Math.floor(Math.random() * rivales.length)], W = ARMAS[f.arma];
+  if (W.c < .2) { f.pzq = f.pzq > 0 ? f.pzq - 1 : 3 + Math.floor(Math.random() * 6); f.pz = f.pzq > 0 ? W.c : .8 + Math.random() * 1.2; }      // LG, plasma y MG: ráfagas cortas
+  else f.pz = W.c * (1.4 + Math.random() * 1.2);
+  ev('disparo', f, T, f.arma, false);
+  if (W.vuelo) r.vuelos.push({t: W.vuelo, de: f, a: T, d: 0, arma: f.arma});      // el rocket igual explota cerca
+}
 function paso(r, R, ev) {
   r.t += DT;
   for (let i = r.vuelos.length - 1; i >= 0; i--) {
@@ -664,7 +676,7 @@ function paso(r, R, ev) {
       if (f.fase === 'pelea') { f.fase = 'mueve'; f.tf = (1.2 + R() * 1.6) * (1 / f.p.ataque - 1) * (.6 + R() * .8) * largo; }
       else { f.fase = 'pelea'; f.tf = (1.2 + R() * 1.6) * largo; f.quedan = 0; f.ini = 1; ev && ev('pelea', f); }
     }
-    if (f.fase !== 'pelea') continue;
+    if (f.fase !== 'pelea') { if (ev) presion(r, f, ev); continue; }
     f.cd -= DT;
     if (f.cd > 0) continue;
     const rivales = f.lado.rival.filter(x => x.vivo);
@@ -1239,7 +1251,7 @@ function moverCuerpos(dt) {
       else if (f.p.arq === 'artillero' && (b.golpe > 0 || Math.random() < dt * .3)) {      // rocket jump
         b.vy = -800; b.vx = dir * 320; b.suelo = false; b.golpe = 0; explosion(b.x, b.y - 4, true); son('boom', b, {vol: .6, rate: 1.15}); if (HAB) decir(f, 'poder');
       }
-      else if ((o.y < b.y - 40 && Math.random() < dt * 2.5) || Math.random() < dt * (.5 * Q.salta + (enPlat ? 0 : 1.6 * Q.alto))) { b.vy = -560; b.suelo = false; son('salto', b, {rate: tono(f)}); }
+      else if ((o.y < b.y - 40 && Math.random() < dt * 2.5) || Math.random() < dt * ((f.fase === 'pelea' ? .3 * Q.salta : 0) + (enPlat ? 0 : .8 * Q.alto))) { b.vy = -560; b.suelo = false; son('salto', b, {rate: tono(f)}); }
       else if (o.y > b.y + 40 && enPlat && Math.random() < dt * 2 * (1 - Q.alto)) { b.y += 2; b.suelo = false; }   // baja de la plataforma
     }
     b.vy += GRAV * dt;
@@ -2201,10 +2213,10 @@ function moverPiso(dt) {
         if (d <= anda) { w[0] = r.p[0]; w[1] = r.p[1]; anda -= d; b.ruta.shift(); } else { w[0] += dx / d * anda; w[1] += dy / d * anda; anda = 0; }
       }
       const h = nav.piso(w[0], w[1], w[2]); if (h !== null) w[2] += (h - w[2]) * Math.min(1, dt * 14);
-      // saltitos: más los que pelean saltando; el artillero, con rocket
-      if (!b.alza && !b.vz) {
+      // saltitos: solo esquivando mientras pelea (más los que pelean saltando); el artillero, con rocket
+      if (!b.alza && !b.vz && f.fase === 'pelea') {
         if (f.p.arq === 'artillero' && (b.golpe > 0 || Math.random() < dt * .22)) { b.vz = 520; b.golpe = 0; explosion(b.x, b.y - 4, true, [w[0], w[1], w[2] + 4]); son('boom', b, {vol: .6, rate: 1.15}); if (HAB) decir(f, 'poder'); }
-        else if (Math.random() < dt * (.3 + .5 * Q.salta)) { b.vz = 270; son('salto', b, {rate: tono(f)}); }
+        else if (Math.random() < dt * (.15 + .35 * Q.salta)) { b.vz = 270; son('salto', b, {rate: tono(f)}); }
       }
       if (b.vz || b.alza) { b.vz -= 800 * dt; b.alza += b.vz * dt; if (b.alza <= 0) { b.alza = 0; b.vz = 0; } }
     }
