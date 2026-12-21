@@ -1,4 +1,4 @@
 {
-  "rewrites": [{ "source": "/jugar", "destination": "/api/jugar" }],
+  "redirects": [{ "source": "/jugar", "destination": "/simulador.html#jugar", "permanent": false }],
   "functions": { "api/jugar.js": { "includeFiles": "api/_beta/**" } }
 }

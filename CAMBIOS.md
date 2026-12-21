@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Ya no hay página `/jugar`: el 1v1 se juega solo en la pestaña «Jugar online» del Simulador**
+- `/jugar` ahora lleva a `simulador.html#jugar` (redirección en `vercel.json`), igual que los links viejos y el inicio de sesión.
+- El juego lo sirve `api/jugar.js` solo para el marco de la pestaña (`/api/jugar?dentro=1`, con sesión de Steam); abierto aparte, vuelve a la pestaña.
+
 **El 1v1 se juega dentro de la pestaña «Jugar online», ficha «Tú» con más estadísticas y agacharse**
 - Simulador, pestaña «Jugar online»: con sesión de Steam ya no es solo la presentación: están el rival, el mapa, las opciones y las partidas jugadas. El juego va en un marco (`/jugar?dentro=1`, función `jugarDentro` de `simulador.html`) que ocupa toda la pantalla mientras se juega. `/jugar` sigue funcionando solo. El botón de la portada abre la pestaña.
 - Ficha «Tú»: 8 datos de Clan Arena, cada uno con el promedio de los jugadores con 30 rounds o más; lo que falta para el rango siguiente, las 4 armas con más kills, atributo más fuerte y más débil, últimas 5 partidas, medallas y avatar.

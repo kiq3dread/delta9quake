@@ -7,9 +7,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0d12">
 <title>Jugar · Simulador Δ9™ beta 1.0b</title>
-<script>if (new URLSearchParams(location.search).get('dentro') === '1') document.documentElement.classList.add('dentro');</script>
+<script>if (window.top === window.self) location.replace('/simulador.html#jugar'); else document.documentElement.classList.add('dentro');</script>
 <!-- Simulador Δ9™ · Jugar (beta 1.0b): 1 contra 1 en primera persona contra la simulación de un jugador real del server.
-     Se juega en /jugar y dentro de la pestaña «Jugar online» del Simulador (/jugar?dentro=1, sin título ni chat; ver jugarDentro en simulador.html).
+     Se juega solo dentro de la pestaña «Jugar online» del Simulador, en un marco (/api/jugar?dentro=1, sin título ni chat; ver jugarDentro en simulador.html).
+     Abierto solo (fuera del marco) se va a /simulador.html#jugar: ya no hay página /jugar.
      Usa el motor de fps.js (mapas en 3D), el piso de pisos.js (por dónde se camina), los personajes de personajes.js y los sonidos de sonido.js.
      El rival pelea con su puntería real de cada arma (stats.json): lo que acierta depende de eso, no de trampas. -->
 <style>

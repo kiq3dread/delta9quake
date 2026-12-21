@@ -351,7 +351,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 /* partidas reales: otro apartado de la misma página */
 .modos{align-self:center}.modos button{flex:1 0 auto!important;padding:.6rem 1rem!important;font-size:.8rem;white-space:nowrap}
 .real #arma,.real #mio,.real #pron,.real #ultimas,.real #leyenda,.real #mapas,.real .nota{display:none!important}
-/* jugar online: solo la presentación; el juego está en /jugar */
+/* jugar online: la presentación (sin sesión) y el marco con el juego (#jgo) */
 main.jugar .gut>:not(#modos,#jonline,#jgo),main:not(.jugar) :is(#jonline,#jgo),.mini :is(#jonline,#jgo){display:none!important}
 .jgo[hidden]{display:none}.jgo-t{margin:0 0 .9rem}.jgo-t h2{display:flex;align-items:center;gap:.6rem;font:700 1.3rem var(--display)}.jgo-t h2 em{text-transform:none;letter-spacing:.06em;font:600 .65rem var(--mono);color:var(--gold);border:1px solid rgba(255,176,32,.5);border-radius:4px;padding:.12rem .4rem}.jgo-t p{margin:.35rem 0 0;max-width:46rem;color:var(--muted);line-height:1.5}
 #jgo-c{min-height:420px}#jgo-c iframe{display:block;width:100%;height:100%;border:0;color-scheme:dark}
@@ -2389,10 +2389,10 @@ function elegirReal(id, ya, solo) {                              // ya: partir d
   return true;
 }
 const retratosReales = () => { if (REAL) document.querySelectorAll('#cab canvas').forEach(c => { const p = REAL[c.dataset.l][+c.dataset.i]; retrato(c, c.dataset.l, personajeDe(p), p.tipo); }); };
-// El juego (/jugar) va en un marco: su menú se ve como parte de la página y, al jugar, el marco ocupa toda la pantalla.
+// El juego (api/jugar.js, ya no hay página /jugar aparte) va en un marco: su menú se ve como parte de la página y, al jugar, el marco ocupa toda la pantalla.
 function jugarDentro() {
   const caja = $('#jgo-c'); if (caja.firstChild) return;
-  const f = document.createElement('iframe'); f.title = 'Jugar 1 contra 1'; f.allow = 'fullscreen; autoplay'; f.src = '/jugar?dentro=1';
+  const f = document.createElement('iframe'); f.title = 'Jugar 1 contra 1'; f.allow = 'fullscreen; autoplay'; f.src = '/api/jugar?dentro=1';
   f.onload = () => {
     const d = f.contentDocument, menu = d && d.getElementById('menu'), juego = d && d.getElementById('juego');
     if (!menu || !juego) { f.remove(); $('#jgo').hidden = true; $('#jonline').hidden = false; return; }      // sesión vencida o error: queda la presentación, con su botón
