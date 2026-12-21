@@ -481,6 +481,14 @@ footer img{height:26px;width:auto;opacity:.8}
 .note{font-size:.75rem;color:var(--dim);margin:.6rem 0 0}
 </style>
 <script src="ids.js?v=1"></script>
+<style>/* menú con 9 enlaces: que quepa entero en todos los anchos */
+@media (min-width:861px){.nav{gap:.1rem}.nav a{padding:.5rem .43rem;letter-spacing:.03em;font-size:.76rem}}
+@media (min-width:861px) and (max-width:1240px){.top .gut{gap:1rem}}
+@media (min-width:861px) and (max-width:1120px){.top .brand .bt{display:none}.nav a{padding:.5rem .34rem;letter-spacing:0;font-size:.74rem}}
+@media (min-width:861px) and (max-width:1020px){.nav a{padding:.5rem .28rem;font-size:.67rem}}
+@media (min-width:861px) and (max-width:899px){.nav a{padding:.5rem .22rem;font-size:.65rem}}
+@media (min-width:1701px){.top .gut{max-width:1320px}} /* aquí el botón de Steam lleva texto */
+</style>
 </head>
 <body>
 
@@ -496,6 +504,7 @@ footer img{height:26px;width:auto;opacity:.8}
     <a href="stats.html#miembros">Miembros</a>
     <a href="bot.html" class="on" aria-current="page">Bot Training Δ9™</a>
     <a href="simulador.html">Simulador Δ9™</a>
+    <a href="/jugar">Jugar</a>
   </nav>
 </div></header>
 

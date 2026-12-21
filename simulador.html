@@ -379,6 +379,14 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 .rondas button:hover{background:rgba(48,54,63,.8)}.rondas button.on{box-shadow:0 0 0 2px var(--fg)}
 @media (max-width:640px){.rondas{position:relative;flex-wrap:nowrap;overflow-x:auto;padding:3px}.rondas button{flex:none}}
 </style>
+<style>/* menú con 9 enlaces: que quepa entero en todos los anchos */
+@media (min-width:861px){.nav{gap:.1rem}.nav a{padding:.5rem .43rem;letter-spacing:.03em;font-size:.76rem}}
+@media (min-width:861px) and (max-width:1240px){.top .gut{gap:1rem}}
+@media (min-width:861px) and (max-width:1120px){.top .brand .bt{display:none}.nav a{padding:.5rem .34rem;letter-spacing:0;font-size:.74rem}}
+@media (min-width:861px) and (max-width:1020px){.nav a{padding:.5rem .28rem;font-size:.67rem}}
+@media (min-width:861px) and (max-width:899px){.nav a{padding:.5rem .22rem;font-size:.65rem}}
+@media (min-width:1701px){.top .gut{max-width:1320px}} /* aquí el botón de Steam lleva texto */
+</style>
 </head>
 <body>
 <script>if (/[?&]mini=1\b/.test(location.search)) document.body.className = 'mini';</script>
@@ -394,6 +402,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
     <a href="stats.html#miembros">Miembros</a>
     <a href="bot.html">Bot Training Δ9™</a>
     <a href="simulador.html" class="on" aria-current="page">Simulador Δ9™</a>
+    <a href="/jugar">Jugar</a>
   </nav>
 </div></header>
 

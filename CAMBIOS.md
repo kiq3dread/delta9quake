@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**«Jugar» en el menú de todas las páginas**
+- Lleva a `/jugar`, que pide iniciar sesión con Steam. Dentro del juego hay un enlace para volver al simulador.
+- El menú se ajustó para caber entero en todos los anchos (a 1920 px ya se cortaba con el botón «Entrar con Steam»).
+
 **Jugar, beta 1.0b: abierto a cualquiera con sesión de Steam, y partidas jugadas (`/jugar`)**
 - Se quitó la lista de desarrolladores de `api/jugar.js` (`DELTA9_DEVS` ya no se usa). Sin sesión, la página pide iniciarla. Sigue fuera del menú y de Google.
 - Al final de la página, «Partidas jugadas»: las tuyas, con totales, y las de todos. Se guardan solas al terminar la partida.
