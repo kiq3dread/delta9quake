@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Simulador Δ9™ · Jugar, beta 1.0b solo para desarrolladores (`/jugar`)**
+- 1 contra 1 en primera persona, en PC y celular, contra la simulación de un jugador real del server: recorre el mapa, pelea a su distancia y acierta con su precisión real de cada arma.
+- No está en el menú ni en Google. `/jugar` pasa por `api/jugar.js`: sin sesión de Steam pide iniciarla, y solo entra quien esté en la lista de desarrolladores (huella `sh`, más `DELTA9_DEVS` en Vercel). El juego vive en `api/_beta/jugar.html`.
+- `pisos.js`: `D9N.crear` acepta `extra.pasa` para no unir celdas con una pared entre medio (el simulador no lo usa).
+
 **Simulador: peleas más fluidas (`simulador.html`)**
 - Antes cada personaje disparaba unos 2 s y pasaba 6 a 13 s solo moviéndose y saltando: en un 1v1, dos tercios del tiempo nadie disparaba.
 - Ahora, mientras se reubica, sigue tirándole a su rival sin acertar. Esos tiros no hacen daño ni cuentan en la precisión, y no usan el azar de la pelea: quién gana y el pronóstico quedan exactamente iguales (comprobado con 800 partidas por cruce).

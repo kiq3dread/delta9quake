@@ -1,0 +1,4 @@
+{
+  "rewrites": [{ "source": "/jugar", "destination": "/api/jugar" }],
+  "functions": { "api/jugar.js": { "includeFiles": "api/_beta/**" } }
+}
