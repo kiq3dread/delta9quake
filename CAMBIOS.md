@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**«Jugar» pasa del menú a una pestaña del Simulador, y menú sin cortes**
+- Se quitó «Jugar» del menú de todas las páginas. Ahora es la pestaña «Jugar online» del Simulador (`simulador.html#jugar`), con una captura del juego y el botón a `/jugar`; sin sesión, el botón lleva a entrar con Steam.
+- Portada: el banner del simulador tiene el botón «Juega 1v1 · versión 1.0b».
+- Estadísticas, Bot Training y Simulador: con sesión de Steam y entre 1441 y 1700 px de ancho, el nombre junto al avatar tapaba el final del menú. Ahora el nombre se ve al lado del avatar solo desde 1701 px; en el resto, dentro del menú del avatar (`sesion.js?v=3`).
+
 **Thunderstruck y Dead and Gone sin paredes falsas, con choques reales y carteles del clan (`mapas/3d/`, `fps.js`, `choque.js`, `pisos.js`, `/jugar`)**
 - Se quitaron las piezas que no van en Clan Arena y el cielo de Dead and Gone, que se dibujaba como un muro de ladrillos verdes.
 - En `/jugar`, el jugador, el rival y los tiros usan los choques reales del mapa (`choque.js`, datos en la cabecera del `.bin`) y no el piso aprendido por cuadros: ya no explotan tiros en el aire junto a los bordes ni se queda uno metido en un muro. Los tiros solo chocan con lo que se ve.

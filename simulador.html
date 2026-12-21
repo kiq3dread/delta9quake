@@ -350,6 +350,15 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 /* partidas reales: otro apartado de la misma página */
 .modos{align-self:center}.modos button{flex:1 0 auto!important;padding:.6rem 1rem!important;font-size:.8rem;white-space:nowrap}
 .real #arma,.real #mio,.real #pron,.real #ultimas,.real #leyenda,.real #mapas,.real .nota{display:none!important}
+/* jugar online: solo la presentación; el juego está en /jugar */
+main.jugar .gut>:not(#modos,#jonline),main:not(.jugar) #jonline,.mini #jonline{display:none!important}
+.jon{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden}.jon[hidden]{display:none}
+.jon img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover}
+.jon-t{display:flex;flex-direction:column;justify-content:center;gap:.8rem;padding:1.4rem 1.5rem}.jon-t p{margin:0;line-height:1.55}.jon-t p.muted{font-size:.85rem}
+.jon h2{margin:0;display:flex;align-items:center;gap:.6rem;font:700 1.4rem var(--display)}.jon h2 em{font:600 .65rem var(--mono);color:var(--gold);border:1px solid rgba(255,176,32,.5);border-radius:4px;padding:.12rem .4rem}
+.jon-b{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.3rem}.jon-b .btn{padding:.75rem 1.3rem;font-size:.85rem}.jon-b .muted{font-size:.8rem}
+@media (max-width:760px){.jon{grid-template-columns:1fr}.jon img{height:auto;min-height:0;aspect-ratio:16/9}.jon-t{padding:1.1rem 1rem 1.2rem}}
+@media (max-width:460px){.modos{align-self:stretch}.modos button{padding:.6rem .3rem!important;font-size:.68rem;letter-spacing:.04em}}
 main:not(.real) #reales{display:none!important}.mini .modos{display:none!important}
 .cab{scroll-margin-top:80px}.cab-re{display:flex;align-items:center;justify-content:center;gap:.5rem .9rem;flex-wrap:wrap}.cab-re strong{font:700 1.5rem var(--mono)}.cab-re .r{color:var(--tr)}.cab-re .b{color:var(--tb)}.cab-re i{font-style:normal;color:var(--dim)}
 .cab-bt{display:flex;gap:.4rem;flex-wrap:wrap}
@@ -402,7 +411,6 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
     <a href="stats.html#miembros">Miembros</a>
     <a href="bot.html">Bot Training Δ9™</a>
     <a href="simulador.html" class="on" aria-current="page">Simulador Δ9™</a>
-    <a href="/jugar">Jugar</a>
   </nav>
 </div></header>
 
@@ -416,8 +424,18 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
   <div class="card cargando" id="cargando">Cargando jugadores…</div>
 
   <div class="tabs modos" id="modos" role="tablist" aria-label="Qué quieres simular" hidden>
-    <button type="button" data-modo="armar" role="tab">Armar pelea</button><button type="button" data-modo="real" role="tab">Partidas reales</button>
+    <button type="button" data-modo="armar" role="tab">Armar pelea</button><button type="button" data-modo="real" role="tab">Partidas reales</button><button type="button" data-modo="jugar" role="tab">Jugar online</button>
   </div>
+
+  <section class="card jon" id="jonline" aria-label="Jugar online" hidden>
+    <img src="img/jugar.webp" width="960" height="540" alt="El juego en primera persona: el rival al frente, con la mira, la vida y las armas en pantalla" loading="lazy">
+    <div class="jon-t">
+      <h2>Jugar online <em>Beta</em></h2>
+      <p>Entra tú a la arena, en primera persona y sin instalar nada. Peleas 1 contra 1 en los mapas del server contra la simulación del jugador que elijas: se mueve por el mapa y dispara con su puntería real de cada arma.</p>
+      <p class="muted">Funciona en PC y en celular. El rival lo maneja el simulador; todavía no se juega contra otra persona conectada.</p>
+      <div class="jon-b"><a class="btn main" id="jon-ir" href="/jugar">▶ Jugar ahora</a><span class="muted" id="jon-n"></span></div>
+    </div>
+  </section>
 
   <section class="card ult" id="reales" hidden>
     <div class="ult-h"><h2>Últimas partidas del server</h2><span class="muted">Clan Arena en los servidores de Delta 9</span></div>
@@ -531,7 +549,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 <script src="sonido.js?v=8"></script>
 <script src="menu.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
-<script src="sesion.js?v=2"></script>
+<script src="sesion.js?v=3"></script>
 <script src="chat.js?v=2"></script>
 <script>if (!document.body.classList.contains('mini')) document.body.append(Object.assign(document.createElement('script'), {src: 'livebar.js?v=2'}));      // barra de servidores; en la ventana pequeña no</script>
 <script>
@@ -985,7 +1003,7 @@ const conFicha = id => (D.players || []).some(p => p.id === id);
 const aStats = (id, txt) => conFicha(id) ? `<a class="jl" href="stats.html#p-${id}" target="_blank" rel="noopener" title="Ver sus estadísticas">${txt}</a>` : txt;
 const idDe = j => ((D.players || []).find(p => j.sh ? p.sh === j.sh : limpio(p.name) === limpio(j.name)) || {}).id;
 function guardarHash(siempre) {
-  if (MINI || MODO === 'real') return;
+  if (MINI || MODO !== 'armar') return;
   const ini = esInicial();
   $('#por-que').hidden = !ini;
   if (ini) $('#por-que').innerHTML = `Tu pelea inicial: <b>${aStats(INICIAL.b, esc(POR_ID[INICIAL.b].nombre))}</b> ` + (INICIAL.n ? `es con quien más partidas de Clan Arena compartes (${INICIAL.n} entre las últimas del server).` : 'tiene el ELO más parecido al tuyo. No hay partidas tuyas entre las últimas del server.');
@@ -2397,9 +2415,11 @@ function elegirReal(id, ya, solo) {                              // ya: partir d
 }
 const retratosReales = () => { if (REAL) document.querySelectorAll('#cab canvas').forEach(c => { const p = REAL[c.dataset.l][+c.dataset.i]; retrato(c, c.dataset.l, personajeDe(p), p.tipo); }); };
 function cambiarModo(x) {
-  MODO = x; document.querySelector('main').classList.toggle('real', x === 'real');
+  MODO = x; const cl = document.querySelector('main').classList; cl.toggle('real', x === 'real'); cl.toggle('jugar', x === 'jugar');
   document.querySelectorAll('#modos button').forEach(b => { const si = b.dataset.modo === x; b.classList.toggle('on', si); b.setAttribute('aria-selected', si); });
-  if (x === 'real') { pintarReales(); if (!REAL) { trabajo++; reiniciarArena(); history.replaceState(null, '', '#partidas'); } }
+  if (x === 'jugar') { REAL = null; $('#cab').hidden = true; $('#jonline').hidden = false; trabajo++; reiniciarArena(); history.replaceState(null, '', '#jugar');
+    SESION.then(() => { const a = $('#jon-ir'); if (!YO.logged) { a.href = '/api/steam/login?next=/jugar'; $('#jon-n').textContent = 'Para jugar se entra con Steam.'; } }); }
+  else if (x === 'real') { pintarReales(); if (!REAL) { trabajo++; reiniciarArena(); history.replaceState(null, '', '#partidas'); } }
   else { REAL = null; $('#cab').hidden = true; pintarSlots(); }
 }
 
@@ -2489,6 +2509,7 @@ function arrancar() {
     const va = location.hash.slice(1);                     // #partidas abre el apartado; #partida=ID, además, esa partida
     if (!leerHash()) { N = 1; await Promise.race([SESION, new Promise(r => setTimeout(r, 2500))]); if (!peleaInicial()) azar(); }      // si la sesión no responde, al azar
     $('#modos').hidden = false; pintarMapas(); cambiarModo('armar');
+    if (va === 'jugar') cambiarModo('jugar');
     if (va.startsWith('partida')) { cambiarModo('real');
       if (elegirReal(+new URLSearchParams(va).get('partida'))) document.fonts.ready.then(() => setTimeout(() => { if (scrollY < 40) $('#cab').scrollIntoView({block: 'start'}); }, 150));      // un link a una partida baja hasta ella
     }
