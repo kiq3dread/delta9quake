@@ -945,10 +945,17 @@ function hud(t, u) {
   if (J.marca > 0) { ctx.strokeStyle = '#ff4b3e'; ctx.lineWidth = 2.5 * u; const a = 14 * u, b = 7 * u; ctx.beginPath(); for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { ctx.moveTo(cx + sx * b, cy + sy * b); ctx.lineTo(cx + sx * a, cy + sy * a); } ctx.stroke(); }
   if (J.zoom > 0) { const g = ctx.createRadialGradient(cx, cy, H * .3, cx, cy, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${.7 * J.zoom})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   // vida, armor, arma y marcador
-  const base = TACTIL ? H - 26 * u : H - 22 * u, izq = TACTIL ? 24 * u : 28 * u;
-  ctx.textAlign = 'left'; ctx.font = `800 ${38 * u}px Inter, system-ui, sans-serif`;
-  ctx.fillStyle = yo.vida > 100 ? '#ffffff' : yo.vida > 50 ? '#ffd23f' : '#ff4b3e'; ctx.fillText(Math.max(0, Math.round(yo.vida)), izq, TACTIL ? 70 * u : base);
-  ctx.fillStyle = '#ffd23f'; ctx.font = `700 ${18 * u}px Inter, system-ui, sans-serif`; ctx.fillText(`${Math.round(yo.armor)} ARMOR`, izq + 2 * u, (TACTIL ? 70 * u : base) - 42 * u);
+  // al centro: energía (roja) hacia la izquierda y armadura (azul) hacia la derecha; se vacían hacia el medio
+  const hy = TACTIL ? H - 34 * u : H - 96 * u, hg = (TACTIL ? 50 : 76) * u, hb = (TACTIL ? 104 : 202) * u, ha = (TACTIL ? 14 : 18) * u;
+  for (const [s, v, tope, c1, c2, nom] of [[-1, yo.vida, VIDA, '#ff6a55', '#c9201a', 'ENERGÍA'], [1, yo.armor, ARMOR, '#6cb6ff', '#1f6fe0', 'ARMADURA']]) {
+    const q = clamp(v / tope, 0, 1), x0 = cx + s * hg, bajo = s < 0 && v > 0 && v <= 50, w = hb * q;
+    ctx.fillStyle = 'rgba(8,10,15,.62)'; ctx.fillRect(Math.min(x0, x0 + s * hb) - 2 * u, hy - 2 * u, hb + 4 * u, ha + 4 * u);
+    const g = ctx.createLinearGradient(0, hy, 0, hy + ha); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.globalAlpha = bajo ? .65 + .35 * Math.sin(t * 9) : 1; ctx.fillRect(Math.min(x0, x0 + s * w), hy, w, ha); ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(8,10,15,.55)'; for (let k = 1; k < 4; k++) ctx.fillRect(x0 + s * hb * k / 4 - u * .5, hy, u, ha);
+    ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.textAlign = 'center'; ctx.font = `800 ${(TACTIL ? 22 : 34) * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 4 * u;
+    const n = Math.max(0, Math.round(v)), nx = cx + s * hg / 2, ny = hy + ha / 2 + (TACTIL ? 8 : 12) * u; ctx.strokeText(n, nx, ny); ctx.fillStyle = s < 0 ? (v > 50 ? '#ffffff' : '#ff6a55') : '#cfe5ff'; ctx.fillText(n, nx, ny);
+    ctx.textAlign = s < 0 ? 'right' : 'left'; ctx.font = `700 ${(TACTIL ? 9 : 11) * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 3 * u; ctx.strokeText(nom, x0, hy - 6 * u); ctx.fillStyle = c1; ctx.fillText(nom, x0, hy - 6 * u);
+  }
   ctx.textAlign = 'center'; ctx.font = `700 ${13 * u}px Inter, system-ui, sans-serif`;
   const an = TACTIL ? 47 : 62; J.sitios = [];
   ORDEN.forEach((k, i) => {

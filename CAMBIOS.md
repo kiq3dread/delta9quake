@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Jugar: energía y armadura al centro (`/jugar`)**
+- Abajo al medio, una barra roja a la izquierda (energía) y una azul a la derecha (armadura), con su número. La roja parpadea con 50 o menos.
+
 **«Jugar» en el menú de todas las páginas**
 - Lleva a `/jugar`, que pide iniciar sesión con Steam. Dentro del juego hay un enlace para volver al simulador.
 - El menú se ajustó para caber entero en todos los anchos (a 1920 px ya se cortaba con el botón «Entrar con Steam»).
