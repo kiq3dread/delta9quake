@@ -15,7 +15,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `live.js` | Estado en vivo de la portada (tarjetas de servidores y barra). |
 | `livebar.js` | La misma barra en vivo para `stats.html`, `bot.html` y `simulador.html` (se inserta sola). |
 | `sonido.js` | Música y efectos del simulador, generados por código al estilo de 8 bits (sin archivos de audio): una canción propia por mapa y los sonidos de las armas. Las melodías están en `CANCIONES`. |
-| `buscador.js` | Buscador de jugadores con avatar de Steam, nivel de skill y ELO, común al simulador (Armar pelea) y a `/jugar` (rival). Necesita `nivel.js`. |
+| `buscador.js` | Buscador de jugadores con avatar de Steam, nivel de skill y ELO, para elegir rival en `/jugar`. Necesita `nivel.js`. |
 | `voces/` | `locutor.d9v` es el anunciador (21 frases, orden en `LOCUTOR`). Las voces de los 15 personajes, un archivo por personaje (11 frases, 23 Jesús, en ADPCM de 4 bits a 16 kHz). Las lee `sonido.js`; el orden de las frases está en `VOCES`. |
 | `menu.js` | Menú desplegable en celular para todas las páginas (botón ☰, hasta 860 px). |
 | `discord.js` | Pestañas fijas de Discord y Reclutamiento (borde derecho) en todas las páginas. |
