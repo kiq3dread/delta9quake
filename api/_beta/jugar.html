@@ -95,6 +95,14 @@
   #b-pausa{right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;border-radius:10px!important;font-size:.9rem}
   #palo{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);display:none}
   #palo i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(255,255,255,.35)}
+  #tactil #b-pausa{z-index:2}
+  #tactil.edita button{border-style:dashed;border-color:rgba(255,255,255,.8)!important;cursor:move} #tactil.edita button.sel{border:3px solid var(--oro)!important;box-shadow:0 0 0 3px rgba(255,176,32,.3)}
+  #edit{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:4;width:min(94vw,430px);padding:8px 12px;background:rgba(18,21,28,.94);border:1px solid #2a3040;border-radius:12px;color:#cfd5de;font-size:.82rem;text-align:center} #edit[hidden]{display:none}
+  #edit.abajo{top:auto;bottom:8px} #edit.mueve{opacity:.2;pointer-events:none} #edit p{margin:0 0 6px} #edit .ch,#edit .fin{display:flex;gap:6px;justify-content:center}
+  #edit button{min-height:36px;padding:.3rem .6rem;border-radius:8px;border:1px solid #333b4d;background:#1a1f2b;color:var(--tinta);font-weight:700;font-size:.76rem;cursor:pointer} #edit .ch button[aria-pressed=true]{border-color:var(--oro);color:var(--oro)} #edit .fin .si{background:var(--rojo);border-color:var(--rojo);color:#fff}
+  #edit label{display:grid;grid-template-columns:auto 1fr 3.2em;gap:10px;align-items:center;margin:4px 0;font-weight:600} #edit input{width:100%;min-width:0;height:32px;margin:0;accent-color:var(--oro)} #edit output{text-align:right;font-variant-numeric:tabular-nums}
+  .sen{display:grid;grid-template-columns:40px minmax(0,1fr) 2.4em 40px;gap:8px;align-items:center} .sen input{width:100%;min-width:0;height:34px;margin:0;padding:0;accent-color:var(--oro)} .sen output{text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+  .sen button,#capa #ops .sen button{height:38px;padding:0;border-radius:9px;border:1px solid #333b4d;background:#1a1f2b;color:var(--tinta);font:800 1.2rem/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
   #girar{position:absolute;inset:0;z-index:6;display:none;place-items:center;background:#0b0d12;text-align:center;padding:24px;color:#cfd5de}
   @media (orientation:portrait) and (pointer:coarse){#juego.activo #girar{display:grid}}
 </style>
@@ -116,12 +124,12 @@
     <div><label for="mapa">Mapa</label><select id="mapa"><option>Cargando mapas…</option></select></div>
     <div><label for="rounds">Gana quien llega a</label><select id="rounds"><option value="3">3 rounds</option><option value="5" selected>5 rounds</option><option value="7">7 rounds</option></select></div>
     <div><label for="dif">Puntería del rival</label><select id="dif"><option value=".6">Fácil (60% de la real)</option><option value="1" selected>Real</option><option value="1.25">Difícil (125%)</option></select></div>
-    <div><label for="sens">Sensibilidad</label><select id="sens"><option value=".6">Baja</option><option value="1" selected>Normal</option><option value="1.5">Alta</option><option value="2.2">Muy alta</option></select></div>
+    <div><label for="sens">Sensibilidad (0 a 10)</label><div id="sens0"></div></div>
   </div>
   <button id="jugar" disabled>Cargando…</button>
   <div class="caja ayuda" style="margin-top:14px">
-    <div><b>PC</b><br>Haz clic en la pantalla para apuntar con el mouse.<br><span id="ay-pc"></span><br><kbd>Esc</kbd> pausa: ahí cambias las teclas y el sonido.</div>
-    <div><b>Celular</b> (de lado)<br>Mitad izquierda: mueve el dedo para caminar.<br>Mitad derecha: arrastra para mirar.<br>Toca un arma de la lista para sacarla.<br>Toca el marcador para ver las estadísticas en vivo.<br>Botones: disparar, saltar, zoom, arma siguiente y pausa (ahí está el sonido).</div>
+    <div><b>PC</b><br>Haz clic en la pantalla para apuntar con el mouse.<br><span id="ay-pc"></span><br><kbd>Esc</kbd> pausa: ahí cambias las teclas, la sensibilidad y el sonido.</div>
+    <div><b>Celular</b> (de lado)<br>Mitad izquierda: mueve el dedo para caminar.<br>Mitad derecha: arrastra para mirar.<br>Toca un arma de la lista para sacarla.<br>Toca el marcador para ver las estadísticas en vivo.<br>Botones: disparar, saltar, zoom, arma siguiente y pausa.<br>En la pausa cambias la sensibilidad, el sonido y el lugar y tamaño de los botones.</div>
   </div>
   <section class="caja" id="jugadas" aria-label="Partidas jugadas">
     <div class="jt"><h2>Partidas jugadas</h2><div class="jp"><button data-l="mias" aria-pressed="true">Mías</button><button data-l="todas" aria-pressed="false">De todos</button></div></div>
@@ -139,6 +147,7 @@
     <button id="b-zoom" aria-label="Zoom">ZOOM</button>
     <button id="b-pausa" aria-label="Pausa">II</button>
   </div>
+  <div id="edit" role="group" aria-label="Acomodar los botones" hidden></div>
   <div id="vivo" hidden></div>
   <div id="capa" hidden><div class="tarj" id="tarj"></div></div>
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
@@ -296,10 +305,10 @@ async function empezar() {
     // sin pared entre dos celdas vecinas (el piso viene de donde pisaron los jugadores, y a los dos lados de una pared delgada hay piso)
     const pasa = (a, b) => { const z = Math.max(a[2], b[2]); return e.seVe([a[0], a[1], z + 30], [b[0], b[1], z + 30]) && e.seVe([a[0], a[1], z + 50], [b[0], b[1], z + 50]); };
     const nav = D9N.crear(celdas(piso), piso.c, Object.assign({}, m.real || {}, {pasa}));
-    J = {e, nav, m, p, real: m.real || {}, meta: +$('#rounds').value, dif: +$('#dif').value, sens: +$('#sens').value, sc: {yo: 0, el: 0}, n: 0, med: {yo: {}, el: {}}, avisos: [], medEl: null, zoom: 0, parts: [], marcas: [], racha: {yo: 0, el: 0},
+    J = {e, nav, m, p, real: m.real || {}, meta: +$('#rounds').value, dif: +$('#dif').value, sc: {yo: 0, el: 0}, n: 0, med: {yo: {}, el: {}}, avisos: [], medEl: null, zoom: 0, parts: [], marcas: [], racha: {yo: 0, el: 0},
          st: {yo: {}, el: {}}, dmg: {yo: 0, el: 0}, efectos: [], cohetes: [], numeros: [], t: 0};
     for (const k of ORDEN) { J.st.yo[k] = {t: 0, a: 0}; J.st.el[k] = {t: 0, a: 0}; }
-    $('#menu').hidden = true; $('#juego').hidden = false; $('#juego').classList.add('activo'); $('#tactil').hidden = !TACTIL;
+    $('#menu').hidden = true; $('#juego').hidden = false; $('#juego').classList.add('activo'); $('#tactil').hidden = !TACTIL; ponBotones();
     Object.assign(CAL, {k: 1, l: [], antes: 0, malas: 0, listo: false}); medir();
     if (TACTIL) { try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch { /* el navegador no deja */ } medir(); }
     nuevoRound();
@@ -699,7 +708,7 @@ function ciclo(s) { if (J) cambiar(ORDEN[(ORDEN.indexOf(J.yo.arma) + s + ORDEN.l
 // táctil: mitad izquierda camina (palito), mitad derecha mira; botones aparte
 const toques = new Map(), palo = $('#palo');
 cv.addEventListener('pointerdown', e => {
-  if (!J || !TACTIL || e.pointerType === 'mouse') return; try { cv.setPointerCapture(e.pointerId); } catch { /* sin captura */ }
+  if (!J || !TACTIL || edita || e.pointerType === 'mouse') return; try { cv.setPointerCapture(e.pointerId); } catch { /* sin captura */ }
   const arma = (J.sitios || []).find(q => Math.abs(e.clientX * RES - q[1]) < q[3] && Math.abs(e.clientY * RES - q[2]) < q[3]); if (arma) { cambiar(arma[0]); return; }
   if (e.clientY * RES < J.marcaY && Math.abs(e.clientX - innerWidth / 2) < 170) { ent.stats = !ent.stats; return; }      // el marcador: abre y cierra las estadísticas
   const izq = e.clientX < innerWidth * .45;
@@ -713,20 +722,77 @@ cv.addEventListener('pointermove', e => {
 });
 const suelta = e => { const t = toques.get(e.pointerId); if (!t) return; toques.delete(e.pointerId); if (t.izq) { ent.mx = ent.my = 0; palo.style.display = 'none'; } };
 cv.addEventListener('pointerup', suelta); cv.addEventListener('pointercancel', suelta);
-const boton = (id, al, suelta2) => { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch { /* sin captura */ } al(); }); if (suelta2) { b.addEventListener('pointerup', suelta2); b.addEventListener('pointercancel', suelta2); } };
+const boton = (id, al, suelta2) => { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); if (edita) return; try { b.setPointerCapture(e.pointerId); } catch { /* sin captura */ } al(); }); if (suelta2) { b.addEventListener('pointerup', suelta2); b.addEventListener('pointercancel', suelta2); } };
 boton('#b-fuego', () => ent.fuego = true, () => ent.fuego = false);
 boton('#b-salto', () => ent.salto = true);
 boton('#b-arma', () => ciclo(1));
 boton('#b-zoom', () => { ent.zoom = !ent.zoom; $('#b-zoom').classList.toggle('si', ent.zoom); });
 boton('#b-pausa', () => pausar());
+// lugar y tamaño de los botones: cada uno guarda su centro (parte del ancho y del alto) y su escala; el que no se toca sigue el estilo de fábrica
+const CLAVE_B = 'd9-jugar-botones', BOTS = [['fuego', 'Fuego'], ['salto', 'Salto'], ['arma', 'Arma'], ['zoom', 'Zoom'], ['pausa', 'Pausa']];
+let edita = false, sel = 'fuego', arr = null, BT = {};
+try { const g = JSON.parse(localStorage.getItem(CLAVE_B)); if (g) for (const [k] of BOTS) { const q = g[k]; if (q && [q.x, q.y, q.s].every(Number.isFinite)) BT[k] = {x: clamp(q.x, 0, 1), y: clamp(q.y, 0, 1), s: clamp(q.s, .6, 2)}; } } catch { /* de fábrica */ }
+const guardaBotones = () => { try { localStorage.setItem(CLAVE_B, JSON.stringify(BT)); } catch { /* sin guardar */ } };
+function ponBoton(k) {
+  const b = $('#b-' + k), q = BT[k]; b.style.cssText = ''; if (!q || !b.offsetWidth) return;
+  const W = $('#juego').clientWidth, H = $('#juego').clientHeight, d = Math.max(36, b.offsetWidth * q.s), f = parseFloat(getComputedStyle(b).fontSize) * q.s;
+  b.style.cssText = `right:auto;bottom:auto;width:${d}px;height:${d}px;font-size:${f}px;left:${clamp(q.x * W - d / 2, 4, Math.max(4, W - d - 4))}px;top:${clamp(q.y * H - d / 2, 4, Math.max(4, H - d - 4))}px`;      // nunca fuera de la pantalla
+}
+function ponBotones() { for (const [k] of BOTS) ponBoton(k); if (edita) panel(); }
+addEventListener('resize', ponBotones);
+function propio(k) {                              // al tocarlo por primera vez parte de donde está
+  if (!BT[k]) { const b = $('#b-' + k), W = $('#juego').clientWidth, H = $('#juego').clientHeight; BT[k] = {x: (b.offsetLeft + b.offsetWidth / 2) / W, y: (b.offsetTop + b.offsetHeight / 2) / H, s: 1}; }
+  return BT[k];
+}
+function panel() {                                // marca el elegido y corre el panel si lo tapa
+  for (const [k] of BOTS) $('#b-' + k).classList.toggle('sel', k === sel);
+  document.querySelectorAll('#edit [data-b]').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === sel));
+  const v = Math.round((BT[sel] ? BT[sel].s : 1) * 100); $('#tam').value = v; $('#tam').nextElementSibling.textContent = v + '%';
+  const e = $('#edit'), a = $('#b-' + sel).getBoundingClientRect(), tapa = () => { const p = e.getBoundingClientRect(); return a.left < p.right && a.right > p.left && a.top < p.bottom && a.bottom > p.top; };
+  if (tapa()) { e.classList.toggle('abajo'); if (tapa()) e.classList.toggle('abajo'); }
+}
+function editar() {
+  edita = true; sel = 'fuego'; capa(''); $('#tactil').classList.add('edita'); const e = $('#edit'); e.className = ''; e.hidden = false;
+  e.innerHTML = `<p>Arrastra un botón para moverlo. Tócalo para cambiar su tamaño.</p><div class="ch">${BOTS.map(([k, n]) => `<button type="button" data-b="${k}">${n}</button>`).join('')}</div><label>Tamaño<input type="range" id="tam" min="60" max="200" step="5"><output></output></label><div class="fin"><button type="button" data-e="fabrica">De fábrica</button><button type="button" class="si" data-e="listo">Listo</button></div>`;
+  panel();
+}
+function finEditar() { edita = false; arr = null; $('#tactil').classList.remove('edita'); $('#edit').hidden = true; guardaBotones(); pausar(); }
+$('#edit').addEventListener('input', e => { if (e.target.id !== 'tam') return; propio(sel).s = e.target.value / 100; ponBoton(sel); e.target.nextElementSibling.textContent = e.target.value + '%'; guardaBotones(); });
+$('#edit').addEventListener('change', panel);
+$('#edit').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.b) { sel = b.dataset.b; panel(); } else if (b.dataset.e === 'fabrica') { BT = {}; guardaBotones(); ponBotones(); } else finEditar();
+});
+$('#tactil').addEventListener('pointerdown', e => {
+  const b = edita && !arr && e.target.closest('button'); if (!b) return; try { b.setPointerCapture(e.pointerId); } catch { /* sin captura */ }
+  sel = b.id.slice(2); const r = b.getBoundingClientRect(); arr = {id: e.pointerId, x: e.clientX, y: e.clientY, cx: r.left + r.width / 2, cy: r.top + r.height / 2, ya: false}; panel();
+});
+$('#tactil').addEventListener('pointermove', e => {
+  if (!arr || e.pointerId !== arr.id) return; const dx = e.clientX - arr.x, dy = e.clientY - arr.y; if (!arr.ya && Math.hypot(dx, dy) < 5) return;      // un toque no lo mueve
+  arr.ya = true; const q = propio(sel), b = $('#b-' + sel), m = b.offsetWidth / 2 + 4, W = $('#juego').clientWidth, H = $('#juego').clientHeight;
+  q.x = clamp(arr.cx + dx, m, W - m) / W; q.y = clamp(arr.cy + dy, m, H - m) / H; ponBoton(sel); $('#edit').classList.add('mueve');
+});
+const finArr = e => { if (!arr || e.pointerId !== arr.id) return; arr = null; $('#edit').classList.remove('mueve'); guardaBotones(); panel(); };
+$('#tactil').addEventListener('pointerup', finArr); $('#tactil').addEventListener('pointercancel', finArr);
 
 // ===================== pausa y pantallas =====================
 function capa(html) { oye = null; $('#tarj').innerHTML = html; $('#tarj').classList.toggle('ancha', html.includes('class="eqs"')); $('#capa').hidden = !html; }
 const SONIDOS = [['musica', '♪ Música'], ['efectos', '🔊 Efectos'], ['voces', '🗣 Voces'], ['anunciador', '📣 Anunciador']];
+// sensibilidad de 0 a 10, de a 0.1, con la escala de Quake (0.022 grados por punto del mouse); 5.7 es la «Normal» de antes. Se guarda en este navegador
+const CLAVE_S = 'd9-jugar-sens'; let SENS = 5.7;
+try { const g = localStorage.getItem(CLAVE_S); if (g !== null && g !== '' && Number.isFinite(+g)) SENS = clamp(Math.round(+g * 10) / 10, 0, 10); } catch { /* la normal */ }
+const barraSens = id => `<div class="sen"><button type="button" data-sen="-1" aria-label="Bajar sensibilidad">−</button><input type="range" id="${id}" class="rs" min="0" max="10" step="0.1" value="${SENS}" aria-label="Sensibilidad de la mira"><output>${SENS.toFixed(1)}</output><button type="button" data-sen="1" aria-label="Subir sensibilidad">+</button></div>`;
+function ponSens(v) {
+  SENS = clamp(Math.round(v * 10) / 10, 0, 10); try { localStorage.setItem(CLAVE_S, SENS); } catch { /* sin guardar */ }
+  document.querySelectorAll('.rs').forEach(q => { q.value = SENS; q.nextElementSibling.textContent = SENS.toFixed(1); });
+}
+$('#sens0').innerHTML = barraSens('sens');
+document.addEventListener('input', e => { if (e.target.matches('.rs')) ponSens(+e.target.value); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-sen]'); if (b) ponSens(SENS + b.dataset.sen / 10); });
 function opciones() {                             // sonido (los mismos ajustes del simulador, se guardan juntos) y teclas
   const o = $('#ops'); if (!o) return; const aj = D9S.ajustes, v = Math.round(aj.vol * 100);
   const barra = (id, val, nom) => `<input type="range" ${id} min="0" max="100" step="5" value="${val}" aria-label="Volumen: ${nom}"><output>${val}%</output>`;
-  o.innerHTML = `<h3>Sonido</h3><div class="son" role="group" aria-label="Sonido"><div><span>General</span>${barra('id="vol"', v, 'general')}</div>${SONIDOS.map(([k, n]) => `<div class="${aj[k] ? '' : 'no'}"><button type="button" data-s="${k}" aria-pressed="${aj[k]}" title="Prender o apagar">${n}</button>${barra(`data-n="${k}"`, NIV[k], k)}</div>`).join('')}</div>` +
+  o.innerHTML = `<h3>Sensibilidad</h3>${barraSens('sens2')}${TACTIL ? '<h3>Botones</h3><button type="button" data-ed="1">Mover y cambiar tamaño</button>' : ''}<h3>Sonido</h3><div class="son" role="group" aria-label="Sonido"><div><span>General</span>${barra('id="vol"', v, 'general')}</div>${SONIDOS.map(([k, n]) => `<div class="${aj[k] ? '' : 'no'}"><button type="button" data-s="${k}" aria-pressed="${aj[k]}" title="Prender o apagar">${n}</button>${barra(`data-n="${k}"`, NIV[k], k)}</div>`).join('')}</div>` +
     (TACTIL ? '' : `<h3>Teclas</h3><div class="teclas">${ACC.map(([a, n]) => `<div><span${ARMAS[a] ? ` style="color:${ARMAS[a].col}"` : ''}>${n}</span><button type="button" data-t="${a}" class="${oye === a ? 'oye' : ''}" aria-label="Tecla de ${n}: ${esc(B[a].n)}">${oye === a ? 'Aprieta…' : esc(B[a].n)}</button></div>`).join('')}</div>
     <p class="pista" role="status">${oye ? 'Aprieta una tecla, un botón del mouse o la rueda. Esc cancela.' : 'Toca una para cambiarla.'}</p><button type="button" data-t="fabrica">Volver a las teclas de fábrica</button>`);
 }
@@ -747,6 +813,7 @@ $('#capa').addEventListener('change', e => {      // para oír cómo quedó
 $('#capa').addEventListener('click', e => {
   const b = e.target.closest('#ops button'); if (!b || !J) return;
   if (b.dataset.s) { D9S.ajustar({[b.dataset.s]: !D9S.ajustes[b.dataset.s]}); D9S.voces([personaje(J.p), mio()]); opciones(); const q = $(`#ops [data-s=${b.dataset.s}]`); if (q) q.focus(); return; }
+  if (b.dataset.ed) { editar(); return; } if (!b.dataset.t) return;
   if (b.dataset.t === 'fabrica') { deFabrica(); guardaTeclas(); opciones(); pista('Listo: teclas de fábrica.'); return; }
   oye = b.dataset.t; opciones();
 });
@@ -816,7 +883,7 @@ function paso(dt) {
   const yo = J.yo; J.t += dt;
   // mirar
   J.zoom = clamp(J.zoom + (ent.zoom || baja('zoom') ? 1 : -1) * dt * 8, 0, 1);
-  const s = .0022 * J.sens * Math.tan(fov() * Math.PI / 360) / Math.tan(FOV() * Math.PI / 360);      // con zoom la mira gira más lento
+  const s = .022 * Math.PI / 180 * SENS * Math.tan(fov() * Math.PI / 360) / Math.tan(FOV() * Math.PI / 360);      // con zoom la mira gira más lento
   yo.giro -= ent.dx * s; yo.sube = clamp(yo.sube - ent.dy * s, -1.45, 1.45); ent.dx = ent.dy = 0;
   if (J.msg) { J.msg.t -= dt; if (J.msg.t <= 0) J.msg = null; }
   if (J.avisos.length) { const m = J.avisos[0]; m.t += dt; if (m.t > (J.avisos.length > 1 ? .9 : 2)) J.avisos.shift(); }      // de a una; si hay más esperando, dura menos

@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Jugar: sensibilidad de 0 a 10 y botones a gusto en celular (`/jugar`)**
+- Barra de sensibilidad de 0 a 10, de a 0.1, con botones − y +, antes de jugar y en la pausa (PC y celular). Usa la escala de Quake; 5.7 es la «Normal» de antes. Se guarda en el navegador.
+- En celular, Pausa → «Mover y cambiar tamaño»: se arrastra cada botón y se agranda o achica (60% a 200%). «De fábrica» los devuelve. También se guarda.
+
 **Jugar: estadísticas por equipo, con nivel, rango y arquetipo (`/jugar`)**
 - Tab y pantalla final: equipo rojo (tú) y azul (rival) por separado, con foto, nombre y rounds grandes, arquetipo, hexágono, nivel de skill y rango.
 - El nivel y el rango salen también en el marcador, sobre el rival, en la pausa, al elegir rival, en tu ficha y en las partidas jugadas.
