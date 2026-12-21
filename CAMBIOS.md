@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Jugar: detalle de cada partida y volver a verla (`/jugar`, `api/jugadas.js`)**
+- En «Partidas jugadas», «Detalle» abre la partida round por round (quién lo ganó, cuánto duró, con cuánto quedó, daño), la precisión y el daño con cada arma y las medallas de los dos.
+- «▶ Ver» (también al terminar) repite la partida en 3D: pausa, barra de tiempo, round anterior y siguiente, velocidad de x¼ a x4, y tres vistas (los ojos de cada uno o desde atrás). Teclas: espacio, flechas, V y Esc.
+- La grabación son posiciones y tiros dentro del juego, comprimidos en el navegador; nada de la cuenta de Steam. Se guardan las últimas 100, hasta 90 días. Las partidas de antes no tienen detalle ni grabación.
+
 **Elegir la música, buscador con avatar, skill y ELO, y avatar de Steam en las fichas (`buscador.js`, `sonido.js`, `simulador.html`, `/jugar`)**
 - Se puede elegir entre las 3 canciones (Puente levadizo, Cobre vivo, Cielo abierto) o dejarla al azar: en el simulador, junto al botón Música; en `/jugar`, antes de empezar y en la pausa. Cambia al momento y vale para las dos páginas (se guarda en el navegador).
 - La lista del buscador muestra avatar de Steam, nivel de skill, ELO y tipo. `/jugar` usa ese mismo buscador para elegir rival; el código es común (`buscador.js`).
