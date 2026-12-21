@@ -56,17 +56,21 @@
   #capa button:disabled{opacity:.45;cursor:wait}
   #ops{text-align:left;margin-top:16px;border-top:1px solid #232834}
   #ops h3{font:700 .72rem/1 monospace;letter-spacing:.1em;color:#8b93a0;text-transform:uppercase;margin:16px 0 8px}
-  #ops .son{display:flex;flex-wrap:wrap;gap:6px}
+  #ops .son{display:grid;gap:6px} #ops .son div{display:grid;grid-template-columns:132px 1fr 3.2em;align-items:center;gap:12px;font-size:.88rem;color:#b9c0ca} #ops .son span{padding-left:.7rem;font-weight:600}
+  #ops .son input{width:100%;min-width:0;height:30px;margin:0;accent-color:var(--oro)} #ops .son output{text-align:right;color:var(--tinta);font-variant-numeric:tabular-nums} #ops .son .no input,#ops .son .no output{opacity:.4} #capa #ops .son button{text-align:left}
   #capa #ops button{padding:.5rem .7rem;font-size:.85rem;font-weight:600}
   #capa #ops .son button[aria-pressed=false]{opacity:.6;text-decoration:line-through} #capa #ops .son button[aria-pressed=true]{border-color:var(--oro)}
-  #ops .vol{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.88rem;color:#b9c0ca} #ops .vol input{flex:1;accent-color:var(--oro);height:26px} #ops .vol output{width:3.2em;text-align:right;color:var(--tinta)}
   #ops .teclas{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
   #ops .teclas div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.88rem;color:#b9c0ca}
   #capa #ops .teclas button{min-width:104px;padding:.4rem .5rem;font:600 .82rem monospace} #capa #ops .teclas button.oye{border-color:var(--oro);color:var(--oro)}
   #ops .pista{min-height:1.4em;margin:8px 0;font-size:.82rem;color:#9aa2ad}
   @media (max-width:480px){#ops .teclas{grid-template-columns:1fr}}
-  #capa table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem}
+  #vivo{position:absolute;left:50%;top:max(76px,14%);transform:translateX(-50%);width:min(92vw,520px);max-height:66%;overflow:hidden;padding:10px 16px 12px;background:rgba(10,13,19,.8);border:1px solid #2a3040;border-radius:12px;pointer-events:none;z-index:3}
+  #vivo[hidden]{display:none} #vivo p{margin:0;text-align:center;font-size:.85rem;color:#b9c0ca} #vivo small{color:#8b93a0;margin-right:.4rem}
+  #vivo td,#vivo th{padding:.24rem .4rem;border-bottom:1px solid rgba(255,255,255,.08);text-align:right;font-variant-numeric:tabular-nums} #vivo td:first-child,#vivo th:first-child{text-align:left}
+  #vivo table,#capa table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem}
   #capa td,#capa th{padding:.3rem .4rem;border-bottom:1px solid #232834;text-align:right} #capa td:first-child,#capa th:first-child{text-align:left}
+  @media (max-height:480px){#vivo{top:102px;left:14px;transform:none;width:min(56vw,400px);max-height:calc(100% - 150px);padding:5px 10px} #vivo p{font-size:.68rem} #vivo table{font-size:.66rem;line-height:1.2;margin-top:0} #vivo td,#vivo th{padding:0 .3rem} #vivo br{display:none}}
   #tactil{position:absolute;inset:0;z-index:3;pointer-events:none}
   #tactil[hidden]{display:none}
   #tactil button{pointer-events:auto;position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(20,24,34,.45);color:#fff;font-weight:800;touch-action:none}
@@ -103,7 +107,7 @@
   <button id="jugar" disabled>Cargando…</button>
   <div class="caja ayuda" style="margin-top:14px">
     <div><b>PC</b><br>Haz clic en la pantalla para apuntar con el mouse.<br><span id="ay-pc"></span><br><kbd>Esc</kbd> pausa: ahí cambias las teclas y el sonido.</div>
-    <div><b>Celular</b> (de lado)<br>Mitad izquierda: mueve el dedo para caminar.<br>Mitad derecha: arrastra para mirar.<br>Toca un arma de la lista para sacarla.<br>Botones: disparar, saltar, zoom, arma siguiente y pausa (ahí está el sonido).</div>
+    <div><b>Celular</b> (de lado)<br>Mitad izquierda: mueve el dedo para caminar.<br>Mitad derecha: arrastra para mirar.<br>Toca un arma de la lista para sacarla.<br>Toca el marcador para ver las estadísticas en vivo.<br>Botones: disparar, saltar, zoom, arma siguiente y pausa (ahí está el sonido).</div>
   </div>
   <section class="caja" id="jugadas" aria-label="Partidas jugadas">
     <div class="jt"><h2>Partidas jugadas</h2><div class="jp"><button data-l="mias" aria-pressed="true">Mías</button><button data-l="todas" aria-pressed="false">De todos</button></div></div>
@@ -121,13 +125,14 @@
     <button id="b-zoom" aria-label="Zoom">ZOOM</button>
     <button id="b-pausa" aria-label="Pausa">II</button>
   </div>
+  <div id="vivo" hidden></div>
   <div id="capa" hidden><div class="tarj" id="tarj"></div></div>
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
 </div>
 <script src="personajes.js?v=4"></script>
 <script src="pisos.js?v=3"></script>
 <script src="fps.js?v=3"></script>
-<script src="sonido.js?v=8"></script>
+<script src="sonido.js?v=9"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -578,16 +583,16 @@ function seguirRuta(o, dt, vel) {
 // ===================== controles =====================
 const T = {}, ent = {mx: 0, my: 0, fuego: false, salto: false, dx: 0, dy: 0};
 // teclas: cada acción guarda {c: código, n: nombre}; el mouse es Mouse0..4 y la rueda WheelUp / WheelDown
-const ACC = [...ORDEN.map(k => [k, ARMAS[k].nom]), ['ant', 'Arma anterior'], ['sig', 'Arma siguiente'], ['fuego', 'Disparar'], ['zoom', 'Zoom (mantener)'], ['salto', 'Saltar'],
+const ACC = [...ORDEN.map(k => [k, ARMAS[k].nom]), ['ant', 'Arma anterior'], ['sig', 'Arma siguiente'], ['fuego', 'Disparar'], ['zoom', 'Zoom (mantener)'], ['salto', 'Saltar'], ['stats', 'Estadísticas (mantener)'],
   ['adel', 'Adelante'], ['atras', 'Atrás'], ['izq', 'Izquierda'], ['der', 'Derecha']];
-const FABRICA = {ant: ['KeyQ', 'Q'], sig: ['KeyE', 'E'], fuego: ['Mouse0', 'Clic izq.'], zoom: ['Mouse2', 'Clic der.'], salto: ['Space', 'Espacio'],
+const FABRICA = {ant: ['KeyQ', 'Q'], sig: ['KeyE', 'E'], fuego: ['Mouse0', 'Clic izq.'], zoom: ['Mouse2', 'Clic der.'], salto: ['Space', 'Espacio'], stats: ['Tab', 'Tab'],
   adel: ['KeyW', 'W'], atras: ['KeyS', 'S'], izq: ['KeyA', 'A'], der: ['KeyD', 'D']};      // las armas, en el orden de Quake: 1 gauntlet, 2 MG... 9 HMG
 ORDEN.forEach((k, i) => FABRICA[k] = ['Digit' + (i + 1), String(i + 1)]);
-const CLAVE_T = 'd9-jugar-teclas', MANTIENE = ['fuego', 'zoom', 'adel', 'atras', 'izq', 'der'];      // estas se mantienen apretadas: la rueda no sirve
+const CLAVE_T = 'd9-jugar-teclas', MANTIENE = ['fuego', 'zoom', 'stats', 'adel', 'atras', 'izq', 'der'];      // estas se mantienen apretadas: la rueda no sirve
 let B = {};
 function deFabrica() { B = {}; for (const [a] of ACC) B[a] = {c: FABRICA[a][0], n: FABRICA[a][1]}; }
 deFabrica();
-try { const g = JSON.parse(localStorage.getItem(CLAVE_T)); if (g) for (const [a] of ACC) if (g[a] && typeof g[a].c === 'string' && typeof g[a].n === 'string') B[a] = {c: g[a].c, n: g[a].n.slice(0, 14)}; } catch { /* las de fábrica */ }
+try { const g = JSON.parse(localStorage.getItem(CLAVE_T)); if (g) for (const [a] of ACC) if (g[a] && typeof g[a].c === 'string' && typeof g[a].n === 'string') B[a] = {c: g[a].c, n: g[a].n.slice(0, 14)};   if (g && !g.stats && ACC.some(([a]) => a !== 'stats' && B[a].c === 'Tab')) B.stats = {c: '', n: '–'}; } catch { /* las de fábrica */ }      // Tab ya era de otra acción
 const accion = c => { const a = ACC.find(([k]) => B[k].c === c); return a && a[0]; };
 const baja = a => !!T[B[a].c];
 const CORTAS = {Mouse0: 'M1', Mouse2: 'M2', Mouse1: 'M3', Mouse3: 'M4', Mouse4: 'M5', WheelUp: 'R↑', WheelDown: 'R↓', Space: 'Esp', '': ''}, corta = b => b.c in CORTAS ? CORTAS[b.c] : b.n.slice(0, 4);
@@ -601,7 +606,7 @@ function apreta(c) {                              // lo que pasa una vez al apre
 }
 function ayudaTeclas() {
   const k = a => `<kbd>${esc(B[a].n || '–')}</kbd>`;
-  $('#ay-pc').innerHTML = `${k('adel')} ${k('izq')} ${k('atras')} ${k('der')} moverse · ${k('salto')} saltar<br>${k('fuego')} disparar · ${k('zoom')} zoom<br>${ORDEN.map(a => `${k(a)} ${ARMAS[a].corto}`).join(' ')} (o la rueda)<br>Strafe jump: mantén saltar, camina en diagonal y gira la mira hacia ese lado.`;
+  $('#ay-pc').innerHTML = `${k('adel')} ${k('izq')} ${k('atras')} ${k('der')} moverse · ${k('salto')} saltar<br>${k('fuego')} disparar · ${k('zoom')} zoom · ${k('stats')} estadísticas en vivo<br>${ORDEN.map(a => `${k(a)} ${ARMAS[a].corto}`).join(' ')} (o la rueda)<br>Strafe jump: mantén saltar, camina en diagonal y gira la mira hacia ese lado.`;
 }
 ayudaTeclas();
 // cambiar una tecla: se toca la acción y se aprieta la nueva; si otra acción la usaba, se intercambian
@@ -668,6 +673,7 @@ const toques = new Map(), palo = $('#palo');
 cv.addEventListener('pointerdown', e => {
   if (!J || !TACTIL || e.pointerType === 'mouse') return; try { cv.setPointerCapture(e.pointerId); } catch { /* sin captura */ }
   const arma = (J.sitios || []).find(q => Math.abs(e.clientX * RES - q[1]) < q[3] && Math.abs(e.clientY * RES - q[2]) < q[3]); if (arma) { cambiar(arma[0]); return; }
+  if (e.clientY * RES < J.marcaY && Math.abs(e.clientX - innerWidth / 2) < 170) { ent.stats = !ent.stats; return; }      // el marcador: abre y cierra las estadísticas
   const izq = e.clientX < innerWidth * .45;
   toques.set(e.pointerId, {izq, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY});
   if (izq) { palo.style.display = 'block'; palo.style.left = e.clientX + 'px'; palo.style.top = e.clientY + 'px'; palo.firstChild.style.transform = ''; }
@@ -691,13 +697,25 @@ function capa(html) { oye = null; $('#tarj').innerHTML = html; $('#capa').hidden
 const SONIDOS = [['musica', '♪ Música'], ['efectos', '🔊 Efectos'], ['voces', '🗣 Voces'], ['anunciador', '📣 Anunciador']];
 function opciones() {                             // sonido (los mismos ajustes del simulador, se guardan juntos) y teclas
   const o = $('#ops'); if (!o) return; const aj = D9S.ajustes, v = Math.round(aj.vol * 100);
-  o.innerHTML = `<h3>Sonido</h3><div class="son" role="group" aria-label="Sonido">${SONIDOS.map(([k, n]) => `<button type="button" data-s="${k}" aria-pressed="${aj[k]}">${n}</button>`).join('')}</div>
-    <label class="vol" style="text-transform:none;letter-spacing:0;font:inherit">Volumen <input type="range" id="vol" min="0" max="100" step="5" value="${v}"><output>${v}%</output></label>` +
+  const barra = (id, val, nom) => `<input type="range" ${id} min="0" max="100" step="5" value="${val}" aria-label="Volumen: ${nom}"><output>${val}%</output>`;
+  o.innerHTML = `<h3>Sonido</h3><div class="son" role="group" aria-label="Sonido"><div><span>General</span>${barra('id="vol"', v, 'general')}</div>${SONIDOS.map(([k, n]) => `<div class="${aj[k] ? '' : 'no'}"><button type="button" data-s="${k}" aria-pressed="${aj[k]}" title="Prender o apagar">${n}</button>${barra(`data-n="${k}"`, NIV[k], k)}</div>`).join('')}</div>` +
     (TACTIL ? '' : `<h3>Teclas</h3><div class="teclas">${ACC.map(([a, n]) => `<div><span${ARMAS[a] ? ` style="color:${ARMAS[a].col}"` : ''}>${n}</span><button type="button" data-t="${a}" class="${oye === a ? 'oye' : ''}" aria-label="Tecla de ${n}: ${esc(B[a].n)}">${oye === a ? 'Aprieta…' : esc(B[a].n)}</button></div>`).join('')}</div>
     <p class="pista" role="status">${oye ? 'Aprieta una tecla, un botón del mouse o la rueda. Esc cancela.' : 'Toca una para cambiarla.'}</p><button type="button" data-t="fabrica">Volver a las teclas de fábrica</button>`);
 }
-$('#capa').addEventListener('input', e => { if (e.target.id === 'vol') { D9S.ajustar({vol: e.target.value / 100}); e.target.nextElementSibling.textContent = e.target.value + '%'; } });
-$('#capa').addEventListener('change', e => { if (e.target.id === 'vol') D9S.fx('medalla'); });      // para oír cómo quedó
+// nivel de cada sonido: 50 es la mezcla normal, 100 casi el triple y 0 silencio. Se guarda en este navegador
+const CLAVE_N = 'd9-jugar-niveles', NIV = {musica: 50, efectos: 50, voces: 50, anunciador: 50};
+try { const g = JSON.parse(localStorage.getItem(CLAVE_N)); if (g) for (const k in NIV) if (Number.isFinite(g[k])) NIV[k] = clamp(Math.round(g[k]), 0, 100); } catch { /* de fábrica */ }
+const ponNiveles = () => D9S.niveles(Object.fromEntries(Object.entries(NIV).map(([k, n]) => [k, Math.pow(n / 50, 1.5)])));
+ponNiveles();
+$('#capa').addEventListener('input', e => {
+  const q = e.target, k = q.dataset.n; if (q.id !== 'vol' && !k) return; q.nextElementSibling.textContent = q.value + '%';
+  if (!k) { D9S.ajustar({vol: q.value / 100}); return; }
+  NIV[k] = +q.value; ponNiveles(); try { localStorage.setItem(CLAVE_N, JSON.stringify(NIV)); } catch { /* sin guardar */ }
+  if (!D9S.ajustes[k] && NIV[k] > 0) { D9S.ajustar({[k]: true}); if (J) D9S.voces([personaje(J.p), mio()]); const f = q.parentElement; f.classList.remove('no'); f.querySelector('button').setAttribute('aria-pressed', true); }      // mover la barra lo prende
+});
+$('#capa').addEventListener('change', e => {      // para oír cómo quedó
+  const k = e.target.dataset.n; if (e.target.id === 'vol') D9S.fx('medalla'); else if (k === 'efectos') D9S.fx('rl'); else if (k === 'anunciador') D9S.locutor('IMPRESSIVE', true); else if (k === 'voces' && J) D9S.decir(mio(), 'celebra', 'yo', {});
+});
 $('#capa').addEventListener('click', e => {
   const b = e.target.closest('#ops button'); if (!b || !J) return;
   if (b.dataset.s) { D9S.ajustar({[b.dataset.s]: !D9S.ajustes[b.dataset.s]}); D9S.voces([personaje(J.p), mio()]); opciones(); const q = $(`#ops [data-s=${b.dataset.s}]`); if (q) q.focus(); return; }
@@ -721,16 +739,26 @@ function salir() {
   J = null; capa(''); if (document.pointerLockElement) document.exitPointerLock(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   D9S.parar(); $('#juego').hidden = true; $('#juego').classList.remove('activo'); $('#menu').hidden = false; $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar';
 }
+function tablaJuego(vivo) {                       // las estadísticas de la partida: al final y, con Tab, mientras juegas
+  const pc = s => s.t ? (vivo ? `<small>${s.a}/${s.t}</small> ` : '') + Math.round(s.a / s.t * 100) + '%' : '–';
+  const meds = q => Object.keys(MED).filter(k => J.med[q][k]).map(k => `<span title="${MED[k][2]}" style="white-space:nowrap">${MED[k][0]} ${MED[k][1]}${J.med[q][k] > 1 ? ' x' + J.med[q][k] : ''}</span>`).join('<br>') || '–';
+  return `<table><tr><th></th><th>Tú</th><th>${esc(J.p.nombre)}</th></tr>
+    ${vivo ? `<tr><td>Rounds ganados</td><td>${J.sc.yo}</td><td>${J.sc.el}</td></tr>` : ''}<tr><td>Daño hecho</td><td>${Math.round(J.dmg.yo)}</td><td>${Math.round(J.dmg.el)}</td></tr>
+    ${ORDEN.filter(k => J.st.yo[k].t || J.st.el[k].t).map(k => `<tr><td style="color:${ARMAS[k].col}">Precisión ${ARMAS[k].corto}</td><td>${pc(J.st.yo[k])}</td><td>${pc(J.st.el[k])}</td></tr>`).join('')}
+    <tr style="vertical-align:top"><td style="color:var(--oro)">Medallas</td><td>${meds('yo')}</td><td>${meds('el')}</td></tr></table>`;
+}
+let vivoT = 0;
+function verVivo(ahora) {                         // mientras se mantiene la tecla; el juego sigue
+  const v = $('#vivo'), si = !J.pausa && J.fase !== 'final' && (baja('stats') || !!ent.stats);
+  if (si && (v.hidden || ahora - vivoT > 200)) { vivoT = ahora; v.innerHTML = `<p><b>Round ${J.n}</b> · ${esc(J.m.nombre)} · gana quien llega a ${J.meta}</p>${tablaJuego(true)}`; }
+  if (v.hidden === si) v.hidden = !si;
+}
 function pantallaFinal() {
   J.fase = 'final'; if (document.pointerLockElement) document.exitPointerLock();
-  const gano = J.sc.yo > J.sc.el, pc = s => s.t ? Math.round(s.a / s.t * 100) + '%' : '–';
+  const gano = J.sc.yo > J.sc.el;
   if (gano) D9S.ganar(); D9S.decir(voz(gano ? J.yo : J.el), 'gana', gano ? 'yo' : 'el', {espera: .4});
-  const meds = q => Object.keys(MED).filter(k => J.med[q][k]).map(k => `<span title="${MED[k][2]}" style="white-space:nowrap">${MED[k][0]} ${MED[k][1]}${J.med[q][k] > 1 ? ' x' + J.med[q][k] : ''}</span>`).join('<br>') || '–';
   capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--rojo)'}">${gano ? '¡Ganaste!' : 'Ganó ' + esc(J.p.nombre)}</h2><p><b>${J.sc.yo} – ${J.sc.el}</b> · ${esc(J.m.nombre)}</p>
-    <table><tr><th></th><th>Tú</th><th>${esc(J.p.nombre)}</th></tr>
-    <tr><td>Daño hecho</td><td>${J.dmg.yo}</td><td>${J.dmg.el}</td></tr>
-    ${ORDEN.filter(k => J.st.yo[k].t || J.st.el[k].t).map(k => `<tr><td style="color:${ARMAS[k].col}">Precisión ${ARMAS[k].corto}</td><td>${pc(J.st.yo[k])}</td><td>${pc(J.st.el[k])}</td></tr>`).join('')}
-    <tr style="vertical-align:top"><td style="color:var(--oro)">Medallas</td><td>${meds('yo')}</td><td>${meds('el')}</td></tr></table>
+    ${tablaJuego()}
     <p style="font-size:.82rem">La precisión del rival en sus partidas reales: ${J.p.real.map(k => `${ARMAS[k].corto} ${Math.round(J.p.punt[k] * 100)}%`).join(' · ')}</p>
     <p id="guardada" role="status" style="font-size:.82rem">Guardando…</p>
     <div class="bts"><button class="si" data-a="otra">Otra vez</button><button data-a="salir">Cambiar rival o mapa</button></div>`);
@@ -748,7 +776,7 @@ function bucle(ahora) {
   if (!J) return;
   const dt = Math.min(.1, (ahora - ultimo) / 1000); if (!J.pausa) calidad(ahora - ultimo); ultimo = ahora;
   if (!J.pausa && dt > 0) { const n = Math.max(1, Math.ceil(dt * 60 - .15)); for (let i = 0; i < n; i++) paso(dt / n); }      // el juego avanza a 60 pasos por segundo o más, aunque se caiga un cuadro
-  dibujar(ahora / 1000);
+  dibujar(ahora / 1000); if (J) verVivo(ahora);
   requestAnimationFrame(bucle);
 }
 function paso(dt) {
@@ -964,7 +992,7 @@ function hud(t, u) {
   });
   if (!TACTIL) { const v = Math.hypot(yo.v[0], yo.v[1]); ctx.fillStyle = v > 340 ? '#5ef08a' : 'rgba(255,255,255,.55)'; ctx.fillText(`${Math.round(v)} ups`, cx, H - 52 * u); }
   ctx.font = `800 ${22 * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = 'rgba(0,0,0,.55)'; const nom = `${J.sc.el} ${J.p.nombre.slice(0, 12).toUpperCase()}`, am = Math.max(120 * u, ctx.measureText(nom).width + 24 * u); ctx.fillRect(cx - am, 10 * u, am * 2, 34 * u);
-  ctx.fillStyle = '#ff7a6e'; ctx.textAlign = 'right'; ctx.fillText(`TÚ ${J.sc.yo}`, cx - 10 * u, 35 * u); ctx.fillStyle = '#7fb8ff'; ctx.textAlign = 'left'; ctx.fillText(nom, cx + 10 * u, 35 * u);
+  J.marcaY = 62 * u; ctx.fillStyle = '#ff7a6e'; ctx.textAlign = 'right'; ctx.fillText(`TÚ ${J.sc.yo}`, cx - 10 * u, 35 * u); ctx.fillStyle = '#7fb8ff'; ctx.textAlign = 'left'; ctx.fillText(nom, cx + 10 * u, 35 * u);
   ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('–', cx, 35 * u);
   if (J.fase === 'pelea') { ctx.font = `600 ${12 * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText(`Round ${J.n} · ${Math.max(0, Math.ceil(T_MAX - J.t))} s`, cx, 58 * u); }
   ctx.font = `700 ${10 * u}px monospace`; ctx.fillStyle = 'rgba(255,176,32,.7)'; ctx.textAlign = 'left'; ctx.fillText(`SIMULADOR Δ9™ · BETA 1.0b · ${CAL.fps} fps`, 12 * u, TACTIL ? H - 10 * u : 18 * u);

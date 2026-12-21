@@ -233,7 +233,7 @@
   // volumen de cada efecto y segundos mínimos entre dos iguales (a x8 se juntarían demasiados)
   const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .36, muerte: .5, salto: .18, pad: .3, escudo: .25, hab: .28, round: .55, medalla: .5, frag: 1.05};
   // volumen de cada grupo: mandan los efectos y el anunciador; la música y las voces de los personajes van atrás
-  const GRUPO = {musica: .62, efectos: .95, voces: .5, anunciador: 1.5}, AGACHA = .3;
+  const GRUPO = {musica: .62, efectos: .95, voces: .5, anunciador: 1.5}, AGACHA = .3, NIVEL = {musica: 1, efectos: 1, voces: 1, anunciador: 1};      // NIVEL: cuánto sube o baja cada grupo (solo jugar.html lo cambia)
   // voces de los personajes (voces/*.d9v): 2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar
   const VOCES = {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6], muerte: [7, 8], gana: [9, 10]}, RANGO = {dolor: 1, poder: 2, celebra: 3, muerte: 4, gana: 5}, V_SR = 16000;
   const habla = new Map(), turno = {}, hablando = new Map();
@@ -264,7 +264,7 @@
   function aBuffer(canales) { const b = cx.createBuffer(canales.length, canales[0].length, SR); canales.forEach((c, i) => b.copyToChannel(c, i)); return b; }
   function volumenes() {
     if (!cx) return; const t = cx.currentTime;
-    gMaster.gain.setTargetAtTime(aj.vol * aj.vol * 1.6, t, .03); gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(aj.musica ? GRUPO.musica : 0, t, .05); gFx.gain.setTargetAtTime(aj.efectos ? GRUPO.efectos : 0, t, .02); gVoz.gain.setTargetAtTime(aj.voces ? GRUPO.voces : 0, t, .02); gAnu.gain.setTargetAtTime(aj.anunciador ? GRUPO.anunciador : 0, t, .02);
+    gMaster.gain.setTargetAtTime(aj.vol * aj.vol * 1.6, t, .03); gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(aj.musica ? GRUPO.musica * NIVEL.musica : 0, t, .05); gFx.gain.setTargetAtTime(aj.efectos ? GRUPO.efectos * NIVEL.efectos : 0, t, .02); gVoz.gain.setTargetAtTime(aj.voces ? GRUPO.voces * NIVEL.voces : 0, t, .02); gAnu.gain.setTargetAtTime(aj.anunciador ? GRUPO.anunciador * NIVEL.anunciador : 0, t, .02);
   }
   function abrir() {                                      // los navegadores solo dejan sonar después de un clic
     if (!AC) return false;
@@ -321,7 +321,7 @@
     s.onended = () => { if (anuncia && anuncia.s === s) { anuncia = null; anunciar(); } }; s.start(t);
     agachar(t, s.buffer.duration);
   }
-  function agachar(t, dura) { if (aj.musica) { gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(AGACHA, t, .05); gMus.gain.setTargetAtTime(GRUPO.musica, t + dura, .25); } }      // la música baja mientras hablan
+  function agachar(t, dura) { if (aj.musica) { gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(AGACHA * NIVEL.musica, t, .05); gMus.gain.setTargetAtTime(GRUPO.musica * NIVEL.musica, t + dura, .25); } }      // la música baja mientras hablan
   function callarLocutor(seg = .05) {
     cola = []; if (anuncia) { const {s, g} = anuncia; anuncia = null; g.gain.setTargetAtTime(0, cx.currentTime, seg / 3); try { s.stop(cx.currentTime + seg * 1.5); } catch { /* ya terminó */ } }
   }
@@ -377,6 +377,7 @@
       if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, ((o.x ?? .5) - .5) * 1.3)); s.connect(g); g.connect(p); p.connect(gFx); } else { s.connect(g); g.connect(gFx); }
       voces++; s.onended = () => voces--; s.start();
     },
+    niveles(x) { Object.assign(NIVEL, x); volumenes(); return NIVEL; },
     ajustar(x) { Object.assign(aj, x); if (cx && !aj.voces) callarPersonajes(); if (cx && !aj.anunciador) callarLocutor(); volumenes(); try { localStorage.setItem(CLAVE, JSON.stringify(aj)); } catch { /* sin guardar */ } },
     estado: () => ({ctx: cx && cx.state, sonando: sonando && sonando.que, pedida, voces, hablando: [...hablando.keys()], personajes: [...habla].filter(x => x[1]).map(x => x[0]), efectos: Object.keys(buf), anuncia: !!anuncia, salida: cx && {cx, gMaster, gVoz, gAnu}}),
   };

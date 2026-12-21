@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Jugar: estadísticas en vivo con Tab (`/jugar`)**
+- Manteniendo Tab (se puede cambiar) se ven rounds, daño, precisión por arma y medallas de los dos, sin pausar. En celular, tocando el marcador.
+
+**Jugar: una barra de volumen por sonido (`/jugar`)**
+- En la pausa: general, música, efectos, voces y anunciador. 50% es la mezcla de siempre; al soltar la barra se oye una muestra. Se guarda en el navegador.
+- `sonido.js?v=9`: agrega `D9S.niveles()`. El simulador no lo usa y suena igual.
+
 **Jugar: energía y armadura al centro (`/jugar`)**
 - Abajo al medio, una barra roja a la izquierda (energía) y una azul a la derecha (armadura), con su número. La roja parpadea con 50 o menos.
 
