@@ -9,9 +9,6 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Ficha «Tú»: 8 datos de Clan Arena, cada uno con el promedio de los jugadores con 30 rounds o más; lo que falta para el rango siguiente, las 4 armas con más kills, atributo más fuerte y más débil, últimas 5 partidas, medallas y avatar.
 - Agacharse: tecla C (se puede cambiar) y botón «Agacha» en celular. Como en Quake: 40 de alto en vez de 56, la vista 14 más abajo y a un cuarto de la velocidad; con techo encima no se puede parar (`choque.js?v=3`). El rival todavía no se agacha.
 
-**Simulador (Armar pelea): vuelve a como estaba (`simulador.html`)**
-- Se quitaron del Simulador el selector de canción, la lista del buscador con avatar, skill y ELO, y los avatares de Steam en los jugadores y en «Tu personaje»: eran para `/jugar`, donde se quedan.
-
 **Jugar: detalle de cada partida y volver a verla (`/jugar`, `api/jugadas.js`)**
 - En «Partidas jugadas», «Detalle» abre la partida round por round (quién lo ganó, cuánto duró, con cuánto quedó, daño), la precisión y el daño con cada arma y las medallas de los dos.
 - «▶ Ver» (también al terminar) repite la partida en 3D: pausa, barra de tiempo, round anterior y siguiente, velocidad de x¼ a x4, y tres vistas (los ojos de cada uno o desde atrás). Teclas: espacio, flechas, V y Esc.

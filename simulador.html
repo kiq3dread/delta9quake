@@ -150,12 +150,12 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .bus svg{position:absolute;right:.55rem;top:50%;width:14px;height:14px;margin-top:-7px;color:var(--muted);pointer-events:none}
 .sug{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);margin:0;padding:.25rem;list-style:none;max-height:17rem;overflow-y:auto;overscroll-behavior:contain;background:#12151a;border:1px solid var(--line2);border-radius:9px;box-shadow:0 14px 34px rgba(0,0,0,.65)}
 .sug[hidden]{display:none}
-.sug li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .55rem;align-items:center;padding:.3rem .45rem;border-radius:6px;cursor:pointer}
+.sug li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 .55rem;align-items:center;padding:.3rem .45rem;border-radius:6px;cursor:pointer}
 .sug li.on{background:#242a33}
 .sug li[aria-disabled=true]{opacity:.45;cursor:default}
 .sug li.nada{display:block;color:var(--muted);font-size:.8rem;cursor:default;padding:.5rem}
-.sug canvas{grid-row:1/3;width:27px;height:33px}
-.sug span{font:600 .84rem/1.3 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sug canvas{width:27px;height:33px}
+.sug .d9n{font:600 .84rem/1.3 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sug mark{background:none;color:var(--gold)}
 .sug small{font:500 .68rem/1.3 var(--body);color:var(--muted)}
 @media (max-width:860px){.bus input{font-size:16px}}      /* con menos de 16px el iPhone acerca la página al escribir */
@@ -252,7 +252,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .arena-h{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
 .lienzo{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:#07080a}
 .lienzo canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.jl,.cab a.jl.jl{color:inherit;text-decoration:none;border-radius:3px}.jl:hover,.jl:focus-visible,.cab a.jl.jl:hover{color:var(--gold);text-decoration:underline;text-underline-offset:2px}.info .jl{color:var(--gold);text-decoration:underline;text-underline-offset:2px}.slot>.jl{display:block;line-height:0}.slot>.jl:hover canvas{filter:brightness(1.3)}
+.jl,.cab a.jl.jl{color:inherit;text-decoration:none;border-radius:3px}.jl:hover,.jl:focus-visible,.cab a.jl.jl:hover{color:var(--gold);text-decoration:underline;text-underline-offset:2px}.info .jl{color:var(--gold);text-decoration:underline;text-underline-offset:2px}.slot>.jl{display:flex;align-items:center;gap:.5rem;line-height:0}.slot>.jl .d9f{width:46px;height:46px}.info .nv b{color:#0b0c0f}.mio-n>div:first-child{flex-wrap:nowrap;gap:.8rem;min-width:0}.mio-n .d9f{width:64px;height:64px;padding:0;border:0;color:#8b93a0;font-size:1.5rem}@media (max-width:480px){.slot>.jl{gap:.35rem}.slot>.jl .d9f{width:38px;height:38px}}.slot>.jl:hover canvas{filter:brightness(1.3)}
 .por-que{margin:0 0 .5rem;font-size:.8rem;color:var(--muted)}.por-que b{color:var(--fg)}
 .mapas{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font:600 .8rem var(--display);letter-spacing:.04em}.mapas small{font:400 .76rem Inter,sans-serif;letter-spacing:0;color:var(--muted)}
 .mapa-b{display:flex;align-items:center;gap:.7rem;padding:.35rem .8rem .35rem .4rem;text-align:left;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:9px;cursor:pointer}.mapa-b:hover,.mapa-b:focus-visible{border-color:var(--gold)}
@@ -329,6 +329,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .son button{padding:.35rem .55rem;border-radius:7px;border:1px solid var(--line2);font:600 .72rem var(--body);color:var(--muted);white-space:nowrap}
 .son button[aria-pressed=false]{opacity:.65;text-decoration:line-through}
 .son button[aria-pressed=true]{color:var(--fg);border-color:var(--gold)}
+.son select{max-width:11.5rem;min-width:0;padding:.33rem .4rem;border-radius:7px;border:1px solid var(--line2);background:#0f1115;color:var(--fg);font:600 .72rem var(--body)}
 .son input{width:76px;margin:0 .25rem;accent-color:var(--gold)}
 .mini #ultimas{display:none!important}
 /* últimas peleas de todos (api/peleas) */
@@ -499,7 +500,7 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
         <button class="btn" id="saltar" disabled>⏭ Saltar round</button>
         <button class="btn" id="final" disabled>⏩ Ver resultado</button>
         <div class="vel" id="vel" aria-label="Velocidad"><button data-v="1">x1</button><button data-v="2" class="on">x2</button><button data-v="4">x4</button><button data-v="8">x8</button></div>
-        <div class="son" id="son" role="group" aria-label="Sonido"><button type="button" data-s="musica">♪ Música</button><button type="button" data-s="efectos">🔊 Efectos</button><button type="button" data-s="voces" title="Lo que dicen los personajes">🗣 Voces</button><button type="button" data-s="anunciador" title="Cuenta regresiva, medallas y quién gana">📣 Anunciador</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Volumen" title="Volumen"></div>
+        <div class="son" id="son" role="group" aria-label="Sonido"><button type="button" data-s="musica">♪ Música</button><select id="cancion" aria-label="Qué canción suena" title="Elige la canción"></select><button type="button" data-s="efectos">🔊 Efectos</button><button type="button" data-s="voces" title="Lo que dicen los personajes">🗣 Voces</button><button type="button" data-s="anunciador" title="Cuenta regresiva, medallas y quién gana">📣 Anunciador</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Volumen" title="Volumen"></div>
       </div>
     </div>
     <div class="mapas" id="mapas"><span>Mapa</span><button type="button" id="mapa" class="mapa-b" aria-haspopup="dialog"><img id="mapa-i" width="72" height="46" alt=""><span><b id="mapa-t"></b><small>Cambiar mapa ▾</small></span></button><small id="mapa-n"></small></div>
@@ -554,6 +555,8 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 <script src="fps.js?v=4"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=10"></script>
+<script src="nivel.js?v=1"></script>
+<script src="buscador.js?v=1"></script>
 <script src="menu.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
 <script src="sesion.js?v=3"></script>
@@ -848,40 +851,7 @@ function pintarPron(pr, pb, a) {
 // ===================== armado de equipos =====================
 let N = 1;
 const sel = {r: [], b: []};
-// Buscador: compara sin tildes, símbolos ni números usados como letras (k1llgrave = killgrave, «MgL»FiL0ﾒ = mglfilo)
-const IGUAL = {0: 'o', 1: 'i', l: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', '$': 's', '¥': 'y', '乂': 'x'};
-function plano(txt) {                             // t: texto simplificado · de[k]: de qué letra del original salió t[k] · ini: dónde parten las palabras
-  let t = ''; const de = [], ini = new Set([0]), letras = [...txt];
-  letras.forEach((c, i) => {
-    const s = [...c.normalize('NFKD').toLowerCase()].map(x => IGUAL[x] || x).join('').replace(/[^\p{L}\p{N}]/gu, '');
-    if (!s) { ini.add(t.length); return; }
-    if (/\p{Lu}/u.test(c) && i && /\p{Ll}/u.test(letras[i - 1])) ini.add(t.length);
-    for (const x of s) { t += x; de.push(i); }
-  });
-  return {t, de, ini, letras};
-}
-function casi(a, b) {                             // ¿son iguales con una sola letra de más, de menos, cambiada o dos invertidas?
-  if (Math.abs(a.length - b.length) > 1) return false;
-  let i = 0; while (i < a.length && a[i] === b[i]) i++;
-  const x = a.slice(i), y = b.slice(i);
-  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
-}
-function buscar(txt) {                            // devuelve [{p, de, a}] de mejor a peor; de–a: lo que calza, para destacarlo
-  const q = plano(txt).t, porUso = (a, b) => b.p.n - a.p.n;
-  if (!q) return txt.trim() ? [] : JUG.map(p => ({p})).sort(porUso);
-  const out = [];
-  for (const p of JUG) {
-    const P = p.plano || (p.plano = plano(p.nombre)), k = P.t.indexOf(q), t = TIPOS[p.tipo];
-    let nivel, pos = k;
-    if (k === 0) nivel = 0;
-    else if (k > 0) { const w = [...P.ini].find(x => x && P.t.startsWith(q, x)); nivel = w ? 1 : 2; if (w) pos = w; }
-    else if (q.length >= 4 && [q.length - 1, q.length, q.length + 1].some(n => casi(q, P.t.slice(0, n)))) nivel = 3;
-    else if (t && q.length >= 3 && plano(t.name).t.startsWith(q)) nivel = 4;
-    else continue;
-    out.push({p, nivel, de: pos >= 0 ? P.de[pos] : -1, a: pos >= 0 ? P.de[pos + q.length - 1] : -1});
-  }
-  return out.sort((a, b) => a.nivel - b.nivel || porUso(a, b));
-}
+const buscar = txt => D9B.buscar(JUG, txt, TIPOS);      // buscador.js: el mismo de Jugar
 let BUS = null;                                   // buscador abierto: {inp, ul, l, i, res, on}
 function abrirBus(inp, txt) {
   if (BUS && BUS.inp !== inp) cerrarBus();
@@ -890,9 +860,7 @@ function abrirBus(inp, txt) {
   res.forEach(x => x.ocupa = ocupa(x.p.id));
   BUS = {inp, ul, l, i, res, on: -1};
   ul.innerHTML = res.length ? res.map((x, k) => {
-    const t = TIPOS[x.p.tipo], c = [...x.p.nombre];
-    const nom = x.de >= 0 ? esc(c.slice(0, x.de).join('')) + '<mark>' + esc(c.slice(x.de, x.a + 1).join('')) + '</mark>' + esc(c.slice(x.a + 1).join('')) : esc(x.p.nombre);
-    return `<li role="option" id="sug-${l}${i}-${k}" data-k="${k}" aria-selected="false"${x.ocupa ? ' aria-disabled="true"' : ''}><canvas width="18" height="22"></canvas><span>${nom}</span><small>${x.ocupa ? `ya está en el equipo ${x.ocupa === 'r' ? 'rojo' : 'azul'}` : `${x.p.n} part.${t ? ` · <i style="font-style:normal;color:${t.color}">${esc(t.name)}</i>` : ''}`}</small></li>`;
+    return `<li role="option" id="sug-${l}${i}-${k}" data-k="${k}" aria-selected="false"${x.ocupa ? ' aria-disabled="true"' : ''}>${D9B.fila(x, TIPOS, x.ocupa ? `ya está en el equipo ${x.ocupa === 'r' ? 'rojo' : 'azul'}` : '')}</li>`;
   }).join('') : '<li class="nada">Nadie con ese nombre. Aparecen quienes tienen 3 o más partidas de CA.</li>';
   ul.querySelectorAll('canvas').forEach((c, k) => retrato(c, l, personajeDe(res[k].p), res[k].p.tipo));
   ul.hidden = false; ul.scrollTop = 0; inp.setAttribute('aria-expanded', 'true');
@@ -939,8 +907,8 @@ function pintarSlots() {
     sel[lado] = Array.from({length: N}, (_, i) => sel[lado][i] ?? null);
     $('#slots-' + lado).innerHTML = sel[lado].map((id, i) => {
       const p = POR_ID[id];
-      const info = p ? `<div class="info"><span>daño/r <b>${Math.round(p.dpr)}</b></span><span>prec. <b>${p.acc != null ? p.acc.toFixed(1) : '—'}%</b></span><span>ELO CA <b>${p.elo ?? '—'}</b></span>${aStats(p.id, 'Ver stats')}</div>` + habTxt(p) : '';
-      return `<div class="slot">${(c => p ? aStats(p.id, c) : c)(`<canvas width="18" height="22" data-l="${lado}" data-i="${i}"></canvas>`)}<div class="bus"><input type="text" data-l="${lado}" data-i="${i}" value="${p ? esc(p.nombre) : ''}" placeholder="Busca un jugador…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-${lado}${i}" aria-label="Jugador ${i + 1} del equipo ${lado === 'r' ? 'rojo' : 'azul'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><ul class="sug" id="sug-${lado}${i}" role="listbox" aria-label="Jugadores" hidden></ul></div>${info}</div>`;
+      const info = p ? `<div class="info">${D9NV.placa(D9NV.de(p.id))}<span>daño/r <b>${Math.round(p.dpr)}</b></span><span>prec. <b>${p.acc != null ? p.acc.toFixed(1) : '—'}%</b></span><span>ELO CA <b>${p.elo ?? '—'}</b></span>${aStats(p.id, 'Ver stats')}</div>` + habTxt(p) : '';
+      return `<div class="slot">${(c => p ? aStats(p.id, c) : c)(`<canvas width="18" height="22" data-l="${lado}" data-i="${i}"></canvas>${p ? D9B.foto(p.id, p.nombre) : ''}`)}<div class="bus"><input type="text" data-l="${lado}" data-i="${i}" value="${p ? esc(p.nombre) : ''}" placeholder="Busca un jugador…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-${lado}${i}" aria-label="Jugador ${i + 1} del equipo ${lado === 'r' ? 'rojo' : 'azul'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><ul class="sug" id="sug-${lado}${i}" role="listbox" aria-label="Jugadores" hidden></ul></div>${info}</div>`;
     }).join('');
   }
   pintarRetratos();
@@ -1450,7 +1418,7 @@ function cambiarMapa(id) {
   MAPA = id; pintarMapas(); guardarHash(); reiniciarArena();
 }
 function pintarMapas() {
-  $('#son [data-s=musica]').title = CANCION ? `Suena: ${D9S.nombre(CANCION)}` : 'Una canción al azar en cada pelea';
+  $('#son [data-s=musica]').title = CANCION ? `Suena: ${D9S.nombre(CANCION)}` : 'Prender o apagar la música';
   const de = id => { const n = nombreMapa(id); return n.toLowerCase().replace(/[^a-z0-9]/g, '') === id.replace(/[^a-z0-9]/g, '') ? n : `${n} (${id})`; };
   $('#mapa-t').textContent = de(MAPA); const i = $('#mapa-i'); if (i.dataset.m !== MAPA) { i.dataset.m = MAPA; fotoMapa(i, MAPA); }
   $('#mapa-n').textContent = `${PISOS.length} mapas del server`; $('#mapas').hidden = !!REAL || !PISOS.length;
@@ -1476,7 +1444,7 @@ function elegirMapa() {                                    // la cuadrícula con
   if (matchMedia('(hover:hover)').matches) d.querySelector('input').focus();
 }
 let CANCION = null;
-const otraCancion = () => { if (entrando && CANCION) return CANCION; const l = Object.keys(D9S.CANCIONES).filter(k => k !== 'triunfo' && k !== CANCION); return CANCION = l[Math.floor(Math.random() * l.length)]; };      // al azar, sin repetir la anterior
+const otraCancion = () => { if (entrando && CANCION) return CANCION; return CANCION = D9S.cual(CANCION); };      // la elegida, o al azar sin repetir la anterior
 function rotuloMapa() {                   // el mapa, bajo el marcador (o arriba, si la pelea no ha empezado)
   const txt = 'MAPA: ' + nombreMapa(REAL ? REAL.m.map : MAPA).toUpperCase(), y = A ? 8 + 46 * U : 8;
   ctx.save(); ctx.font = `700 ${13 * U}px "Chakra Petch", sans-serif`; ctx.textAlign = 'center';
@@ -1906,7 +1874,7 @@ function fichaMia(p, mio) {              // nick, avatar con su leyenda y el res
   if (T) skills.push(['⚔', ARQ[st].hA, ARQ[st].ata], ['🛡', ARQ[st].hD, ARQ[st].def]);
   if (h) { const m = Math.max(...h.v.map(x => x || 0)), i = h.v.indexOf(m); if (i >= 0) skills.push(['★', 'Tu fuerte', `${EJES[i][0].toLowerCase()} (${EJES[i][2]}), mejor que el ${m}% del servidor.`]); }
   const med = Object.entries(c.medals || {}).filter(([k, n]) => MED_REAL[k] && n).sort((x, y) => y[1] - x[1]).slice(0, 4);
-  $('#mio-f').innerHTML = `<div class="mio-n"><strong>${esc(limpio(p.name))}</strong><div>${h ? `<span style="--c:${h.rango[2]}" title="Nivel de skill: la suma del hexágono, máximo 594">${h.rango[1]} <b>${h.total}</b></span>` : ''}${T ? `<span style="--c:${T.color}" title="Tipo de jugador">${esc(T.name)}</span>` : ''}<a href="stats.html#p-${p.id}">Ver perfil completo</a></div></div>
+  $('#mio-f').innerHTML = `<div class="mio-n"><div>${D9B.foto(p.id, limpio(p.name))}<strong>${esc(limpio(p.name))}</strong></div><div>${h ? `<span style="--c:${h.rango[2]}" title="Nivel de skill: la suma del hexágono, máximo 594">${h.rango[1]} <b>${h.total}</b></span>` : ''}${T ? `<span style="--c:${T.color}" title="Tipo de jugador">${esc(T.name)}</span>` : ''}<a href="stats.html#p-${p.id}">Ver perfil completo</a></div></div>
     <div class="mio-c"><small>Avatar</small><canvas width="18" height="22"></canvas><b>${esc(pj.nombre)}</b><em>${esc(pj.titulo)}</em><p>${esc(pj.historia)}</p></div>
     <div class="mio-d"><dl class="mio-s">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${armas.length ? `<h3>Armas <small>precisión y parte de sus kills</small></h3><ul class="mio-a">${armas.slice(0, 4).map(([k, w]) => `<li style="--c:${ARMAS[k].col}"><b>${ARMAS[k].nom}</b><i><i style="width:${Math.min(100, w.acc || 0)}%"></i></i><span>${num(w.acc, 1)}%</span><small>${Math.round(100 * w.kills / kills)}% kills</small></li>`).join('')}</ul>` : ''}
@@ -2517,7 +2485,7 @@ async function arrancarMini() {
 // ===================== inicio =====================
 function arrancar() {
   fetch('stats.json').then(r => r.json()).then(async d => {
-    D = d;
+    D = d; D9NV.preparar(d); D9B.preparar(d);
     (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
     JUG = perfiles(d); JUG.forEach(p => POR_ID[p.id] = p);
     await cargarMapas();
@@ -2621,7 +2589,9 @@ function arrancar() {
   $('#ult-mas').onclick = () => { verTodas = true; pintarPeleas(); };
   $('#saltar').onclick = saltarRonda;
   $('#final').onclick = verFinal;
-  const pintarSon = () => { document.querySelectorAll('#son button').forEach(b => b.setAttribute('aria-pressed', D9S.ajustes[b.dataset.s])); $('#vol').value = Math.round(D9S.ajustes.vol * 100); };
+  const pintarSon = () => { document.querySelectorAll('#son button').forEach(b => b.setAttribute('aria-pressed', D9S.ajustes[b.dataset.s])); $('#vol').value = Math.round(D9S.ajustes.vol * 100); $('#cancion').value = D9S.CANCIONES[D9S.ajustes.cancion] ? D9S.ajustes.cancion : 'azar'; };
+  $('#cancion').innerHTML = '<option value="azar">Al azar</option>' + D9S.temas().map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('');
+  $('#cancion').addEventListener('change', e => { D9S.elegirCancion(e.target.value); if (e.target.value !== 'azar') CANCION = e.target.value; pintarSon(); });
   $('#son').hidden = !D9S.hay; pintarSon();
   $('#son').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { D9S.ajustar({[b.dataset.s]: !D9S.ajustes[b.dataset.s]}); pintarSon(); if (b.dataset.s === 'voces' || b.dataset.s === 'anunciador') cargarVoces(); } });
   $('#vol').addEventListener('input', e => D9S.ajustar({vol: e.target.value / 100}));
