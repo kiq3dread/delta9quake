@@ -351,7 +351,10 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .modos{align-self:center}.modos button{flex:1 0 auto!important;padding:.6rem 1rem!important;font-size:.8rem;white-space:nowrap}
 .real #arma,.real #mio,.real #pron,.real #ultimas,.real #leyenda,.real #mapas,.real .nota{display:none!important}
 /* jugar online: solo la presentación; el juego está en /jugar */
-main.jugar .gut>:not(#modos,#jonline),main:not(.jugar) #jonline,.mini #jonline{display:none!important}
+main.jugar .gut>:not(#modos,#jonline,#jgo),main:not(.jugar) :is(#jonline,#jgo),.mini :is(#jonline,#jgo){display:none!important}
+.jgo[hidden]{display:none}.jgo-t{margin:0 0 .9rem}.jgo-t h2{display:flex;align-items:center;gap:.6rem;font:700 1.3rem var(--display)}.jgo-t h2 em{text-transform:none;letter-spacing:.06em;font:600 .65rem var(--mono);color:var(--gold);border:1px solid rgba(255,176,32,.5);border-radius:4px;padding:.12rem .4rem}.jgo-t p{margin:.35rem 0 0;max-width:46rem;color:var(--muted);line-height:1.5}
+#jgo-c{min-height:420px}#jgo-c iframe{display:block;width:100%;height:100%;border:0;color-scheme:dark}
+.en-juego{overflow:hidden}.en-juego body>:not(main),.en-juego main>:not(:has(#jgo)){visibility:hidden}.en-juego #jgo-c iframe{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:9999;background:#000}.en-juego main,.en-juego main .gut{z-index:auto}
 .jon{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden}.jon[hidden]{display:none}
 .jon img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover}
 .jon-t{display:flex;flex-direction:column;justify-content:center;gap:.8rem;padding:1.4rem 1.5rem}.jon-t p{margin:0;line-height:1.55}.jon-t p.muted{font-size:.85rem}
@@ -435,6 +438,10 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
       <p class="muted">Funciona en PC y en celular. El rival lo maneja el simulador; todavía no se juega contra otra persona conectada.</p>
       <div class="jon-b"><a class="btn main" id="jon-ir" href="/jugar">▶ Jugar ahora</a><span class="muted" id="jon-n"></span></div>
     </div>
+  </section>
+  <section class="jgo" id="jgo" aria-label="Jugar online" hidden>
+    <div class="jgo-t"><h2>Jugar online <em>Beta 1.0b</em></h2><p>Tú contra la simulación de un jugador del server, en primera persona. Elige rival y mapa. El rival lo maneja el simulador; todavía no se juega contra otra persona conectada.</p></div>
+    <div id="jgo-c"></div>
   </section>
 
   <section class="card ult" id="reales" hidden>
@@ -2414,11 +2421,23 @@ function elegirReal(id, ya, solo) {                              // ya: partir d
   return true;
 }
 const retratosReales = () => { if (REAL) document.querySelectorAll('#cab canvas').forEach(c => { const p = REAL[c.dataset.l][+c.dataset.i]; retrato(c, c.dataset.l, personajeDe(p), p.tipo); }); };
+// El juego (/jugar) va en un marco: su menú se ve como parte de la página y, al jugar, el marco ocupa toda la pantalla.
+function jugarDentro() {
+  const caja = $('#jgo-c'); if (caja.firstChild) return;
+  const f = document.createElement('iframe'); f.title = 'Jugar 1 contra 1'; f.allow = 'fullscreen; autoplay'; f.src = '/jugar?dentro=1';
+  f.onload = () => {
+    const d = f.contentDocument, menu = d && d.getElementById('menu'), juego = d && d.getElementById('juego');
+    if (!menu || !juego) { f.remove(); $('#jgo').hidden = true; $('#jonline').hidden = false; return; }      // sesión vencida o error: queda la presentación, con su botón
+    const alto = () => { if (menu.offsetHeight) caja.style.height = menu.offsetHeight + 'px'; }; new f.contentWindow.ResizeObserver(alto).observe(menu); alto();
+    let y = 0; new f.contentWindow.MutationObserver(() => { const ya = !juego.hidden, r = document.documentElement; if (ya === r.classList.contains('en-juego')) return; if (ya) y = scrollY; r.classList.toggle('en-juego', ya); if (!ya) scrollTo({top: y, behavior: 'instant'}); }).observe(juego, {attributes: true, attributeFilter: ['hidden']});
+  };
+  $('#jonline').hidden = true; $('#jgo').hidden = false; caja.append(f);
+}
 function cambiarModo(x) {
   MODO = x; const cl = document.querySelector('main').classList; cl.toggle('real', x === 'real'); cl.toggle('jugar', x === 'jugar');
   document.querySelectorAll('#modos button').forEach(b => { const si = b.dataset.modo === x; b.classList.toggle('on', si); b.setAttribute('aria-selected', si); });
-  if (x === 'jugar') { REAL = null; $('#cab').hidden = true; $('#jonline').hidden = false; trabajo++; reiniciarArena(); history.replaceState(null, '', '#jugar');
-    SESION.then(() => { const a = $('#jon-ir'); if (!YO.logged) { a.href = '/api/steam/login?next=/jugar'; $('#jon-n').textContent = 'Para jugar se entra con Steam.'; } }); }
+  if (x === 'jugar') { REAL = null; $('#cab').hidden = true; $('#jonline').hidden = !!$('#jgo-c').firstChild; trabajo++; reiniciarArena(); history.replaceState(null, '', '#jugar');
+    SESION.then(() => { if (YO.logged) return jugarDentro(); $('#jon-ir').href = '/api/steam/login?next=' + encodeURIComponent('/simulador.html#jugar'); $('#jon-n').textContent = 'Para jugar se entra con Steam.'; }); }
   else if (x === 'real') { pintarReales(); if (!REAL) { trabajo++; reiniciarArena(); history.replaceState(null, '', '#partidas'); } }
   else { REAL = null; $('#cab').hidden = true; pintarSlots(); }
 }

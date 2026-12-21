@@ -1,15 +1,15 @@
 /* Choques reales del jugador con el mapa, para jugar.html. Los datos vienen en la cabecera de mapas/3d/<mapa>.bin ("c", ver mapas_3d.py);
    un mapa sin ellos sigue con el piso aprendido (pisos.js).
    D9C.crear(d.c) -> {traza(p, q) -> {t: 0 a 1, n: hacia dónde mira} o null, libre(p), piso(p, sube, baja) -> altura o null, mover(o, dt, gravedad) -> chocó, saca(p) -> lugar libre o null}
-   Las posiciones son las de los pies; el cuerpo es la caja del jugador de Quake: 30 x 30 x 56. */
+   Las posiciones son las de los pies; el cuerpo es la caja del jugador de Quake: 30 x 30 x 56, o 40 de alto agachado (o.agachado; en libre y saca, el último dato). */
 (function () {
   'use strict';
-  const LADO = 15, ALTO = 56, CEL = 128, EPS = .125, SUBE = 18;
+  const LADO = 15, ALTO = 56, BAJO = 40, CEL = 128, EPS = .125, SUBE = 18;
   function crear(c) {
-    const S = [], grid = new Map(), clave = (x, y) => (x + 512) * 1024 + y + 512;
+    const S = [], SA = [], grid = new Map(), clave = (x, y) => (x + 512) * 1024 + y + 512;
     // P: planos [x, y, z, d] que miran hacia afuera, ya corridos por el tamaño del cuerpo: basta con mover un punto
     const suma = (P, x0, x1, y0, y1) => {
-      const i = S.push(P.map(([x, y, z, d]) => [x, y, z, d + LADO * (Math.abs(x) + Math.abs(y)) + (z < 0 ? -z * ALTO : 0)])) - 1, f = v => Math.floor(v / CEL);
+      const corre = alto => P.map(([x, y, z, d]) => [x, y, z, d + LADO * (Math.abs(x) + Math.abs(y)) + (z < 0 ? -z * alto : 0)]); SA.push(corre(BAJO)); const i = S.push(corre(ALTO)) - 1, f = v => Math.floor(v / CEL);
       for (let x = f(x0 - LADO - 1); x <= f(x1 + LADO + 1); x++) for (let y = f(y0 - LADO - 1); y <= f(y1 + LADO + 1); y++) { const k = clave(x, y), l = grid.get(k); if (l) l.push(i); else grid.set(k, [i]); }
     };
     for (const b of c.b) {
@@ -24,10 +24,11 @@
       for (let k = 0; k < 3; k++) { const a = [0, 0, 0], b = [0, 0, 0]; a[k] = 1; b[k] = -1; P.push([...a, M[k][1]], [...b, -M[k][0]]); }
       suma(P, M[0][0], M[0][1], M[1][0], M[1][1]);
     }
-    const marca = new Int32Array(S.length); let vez = 0;
+    const marca = new Int32Array(S.length); let vez = 0, A = S;      // A: con qué cuerpo se está midiendo, de pie o agachado
+    const con = (ag, f) => { if (!ag) return f(); A = SA; try { return f(); } finally { A = S; } };
     const cada = (p, q, f) => {
       vez++; const F = v => Math.floor(v / CEL);
-      for (let x = F(Math.min(p[0], q[0])); x <= F(Math.max(p[0], q[0])); x++) for (let y = F(Math.min(p[1], q[1])); y <= F(Math.max(p[1], q[1])); y++) for (const i of grid.get(clave(x, y)) || []) if (marca[i] !== vez) { marca[i] = vez; if (f(S[i])) return true; }
+      for (let x = F(Math.min(p[0], q[0])); x <= F(Math.max(p[0], q[0])); x++) for (let y = F(Math.min(p[1], q[1])); y <= F(Math.max(p[1], q[1])); y++) for (const i of grid.get(clave(x, y)) || []) if (marca[i] !== vez) { marca[i] = vez; if (f(A[i])) return true; }
       return false;
     };
     const libre = p => !cada(p, p, P => { for (const n of P) if (n[0] * p[0] + n[1] * p[1] + n[2] * p[2] - n[3] > -.01) return false; return true; });
@@ -81,7 +82,7 @@
       for (const q of L) { const x = (q[0] + .5) * lado, y = (q[1] + .5) * lado, z = q[2] * alto; for (const [i, j] of O) { const h = piso([x + i, y + j, z], 20, 24); if (h !== null && (!vale || vale([x + i, y + j, h]))) { M.push(q); C.push([x + i, y + j, h]); break; } } }
       return [M, C];
     }
-    return {traza, libre, piso, mover, saca, celdas, hasta, n: S.length};
+    return {traza, libre: (p, ag) => con(ag, () => libre(p)), piso, mover: (o, dt, grav) => con(o.agachado, () => mover(o, dt, grav)), saca: (p, ag) => con(ag, () => saca(p)), celdas, hasta, n: S.length};
   }
   const punto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], resta = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const unidad = a => { const m = Math.hypot(...a); return m < 1e-6 ? null : [a[0] / m, a[1] / m, a[2] / m]; };

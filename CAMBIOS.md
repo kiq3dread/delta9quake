@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**El 1v1 se juega dentro de la pestaña «Jugar online», ficha «Tú» con más estadísticas y agacharse**
+- Simulador, pestaña «Jugar online»: con sesión de Steam ya no es solo la presentación: están el rival, el mapa, las opciones y las partidas jugadas. El juego va en un marco (`/jugar?dentro=1`, función `jugarDentro` de `simulador.html`) que ocupa toda la pantalla mientras se juega. `/jugar` sigue funcionando solo. El botón de la portada abre la pestaña.
+- Ficha «Tú»: 8 datos de Clan Arena, cada uno con el promedio de los jugadores con 30 rounds o más; lo que falta para el rango siguiente, las 4 armas con más kills, atributo más fuerte y más débil, últimas 5 partidas, medallas y avatar.
+- Agacharse: tecla C (se puede cambiar) y botón «Agacha» en celular. Como en Quake: 40 de alto en vez de 56, la vista 14 más abajo y a un cuarto de la velocidad; con techo encima no se puede parar (`choque.js?v=3`). El rival todavía no se agacha.
+
 **Simulador (Armar pelea): vuelve a como estaba (`simulador.html`)**
 - Se quitaron del Simulador el selector de canción, la lista del buscador con avatar, skill y ELO, y los avatares de Steam en los jugadores y en «Tu personaje»: eran para `/jugar`, donde se quedan.
 
