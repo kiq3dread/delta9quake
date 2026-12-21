@@ -11,15 +11,17 @@
     const P = L.map(([x, y, z]) => [(x + .5) * c, (y + .5) * c, z * ALTO]);
     const lejos = (i, j) => Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]);
     const une = (i, j, tipo, mas, dato) => sale[i].push([j, lejos(i, j) + Math.abs(P[i][2] - P[j][2]) * .5 + mas, tipo, dato]);
+    const pasa = (i, j) => !extra || !extra.pasa || extra.pasa(P[i], P[j]);      // extra.pasa: sin pared entre medio (jugar.html lo pide; el simulador no)
     L.forEach(([x, y, z], i) => {
       for (const [dx, dy] of DIR) {
         let sigue = false;
         for (const j of en.get(clave(x + dx, y + dy)) || []) {
           const d = L[j][2] - z;
+          if (!pasa(i, j)) continue;
           if (Math.abs(d) <= 3) { une(i, j, 'anda', 0); sigue = true; } else if (d > 0 && d <= 7) une(i, j, 'salta', 60); else if (d < 0 && d >= -40) une(i, j, 'cae', 30);
         }
         if (!sigue) for (let k = 2; k < 5; k++) {          // salta un hueco
-          const js = (en.get(clave(x + dx * k, y + dy * k)) || []).filter(j => L[j][2] - z <= 4 && L[j][2] - z >= -16);
+          const js = (en.get(clave(x + dx * k, y + dy * k)) || []).filter(j => L[j][2] - z <= 4 && L[j][2] - z >= -16 && pasa(i, j));
           if (js.length) { js.forEach(j => une(i, j, 'salta', 120)); break; }
         }
       }
