@@ -35,6 +35,12 @@
   .ayuda{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.88rem;color:#b9c0ca}
   .ayuda b{color:var(--tinta)} .ayuda kbd{font:600 .78rem monospace;background:#1b2030;border:1px solid #2c3240;border-radius:4px;padding:0 .3rem}
   @media (max-width:560px){.fila,.ayuda{grid-template-columns:1fr}}
+  .jt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap} .jt h2{font:800 1.1rem/1.2 system-ui,sans-serif;margin:0}
+  .jp{display:flex;gap:6px} .jp button{padding:.45rem .8rem;border-radius:8px;border:1px solid #2c3240;background:#0c0f15;color:#aab1bb;font-weight:700;font-size:.85rem;cursor:pointer} .jp button[aria-pressed=true]{border-color:var(--oro);color:var(--oro)}
+  #jr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0} #jr:empty{display:none} #jr div{background:#0c0f15;border:1px solid #232834;border-radius:8px;padding:8px;text-align:center;font-size:.75rem;color:#8b93a0} #jr b{display:block;font-size:1.15rem;color:var(--tinta)}
+  #jl{max-height:340px;overflow:auto;margin-top:10px} #jl table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums} #jl th{position:sticky;top:0;background:#12151c;text-align:left;font:700 .68rem/1 monospace;letter-spacing:.08em;color:#8b93a0;text-transform:uppercase;padding:8px 6px}
+  #jl td{padding:8px 6px;border-top:1px solid #1d2230;overflow-wrap:break-word} #jl small{display:block;color:#8b93a0} #jl .n{text-align:right;white-space:nowrap} #jl td.g{color:var(--verde);font-weight:800;white-space:nowrap} #jl td.p{color:var(--rojo);font-weight:800;white-space:nowrap} .jn{color:#8b93a0;font-size:.8rem;margin:10px 0 0}
+  @media (max-width:700px){#jl .o{display:none}} @media (max-width:560px){#jr{grid-template-columns:1fr 1fr} #jl td,#jl th{padding-left:3px;padding-right:3px} #jl table{font-size:.82rem}}
   #juego{position:fixed;inset:0;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
   #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
   #cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
@@ -77,10 +83,10 @@
 </head>
 <body>
 <main id="menu">
-  <span class="beta">BETA 1.0b · SOLO DESARROLLADORES</span>
+  <span class="beta">BETA 1.0b</span>
   <h1>Simulador Δ9™ · Jugar</h1>
   <p class="sub">Tú contra la simulación de un jugador del server, en primera persona, en los mapas reales. El rival se mueve por el mapa y dispara con su puntería real de cada arma.</p>
-  <div class="dev">Versión de prueba: no aparece en el menú ni en Google, y solo la pueden abrir los desarrolladores con su sesión de Steam. Puede tener errores.</div>
+  <div class="dev">Versión de prueba: la puede jugar cualquiera que inicie sesión con Steam. Puede tener errores.</div>
   <div class="caja">
     <label for="rival">Rival</label>
     <select id="rival"><option>Cargando jugadores…</option></select>
@@ -97,6 +103,11 @@
     <div><b>PC</b><br>Haz clic en la pantalla para apuntar con el mouse.<br><span id="ay-pc"></span><br><kbd>Esc</kbd> pausa: ahí cambias las teclas y el sonido.</div>
     <div><b>Celular</b> (de lado)<br>Mitad izquierda: mueve el dedo para caminar.<br>Mitad derecha: arrastra para mirar.<br>Toca un arma de la lista para sacarla.<br>Botones: disparar, saltar, zoom, arma siguiente y pausa (ahí está el sonido).</div>
   </div>
+  <section class="caja" id="jugadas" aria-label="Partidas jugadas">
+    <div class="jt"><h2>Partidas jugadas</h2><div class="jp"><button data-l="mias" aria-pressed="true">Mías</button><button data-l="todas" aria-pressed="false">De todos</button></div></div>
+    <div id="jr"></div><div id="jl"><p class="jn">Cargando…</p></div>
+    <p class="jn">Solo cuentan las partidas terminadas. Tu nombre y el resultado los ven los demás en «De todos».</p>
+  </section>
 </main>
 <div id="juego" hidden>
   <canvas id="cv"></canvas>
@@ -171,8 +182,32 @@ async function cargar() {
   const r = PERF[Math.floor(Math.random() * PERF.length)]; if (r) $('#rival').value = r.id;
   $('#mapa').innerHTML = MAPAS.map(m => `<option value="${m.id}">${esc(m.nombre)}</option>`).join('');
   if (MAPAS.some(m => m.id === 'thunderstruck')) $('#mapa').value = 'thunderstruck';
-  ficha(); $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar';
+  ficha(); $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; leeJugadas();
 }
+// ===================== partidas jugadas (api/jugadas.js) =====================
+let JUG = null, jLista = 'mias';
+async function leeJugadas() {
+  try { const r = await fetch('/api/jugadas', {credentials: 'same-origin'}); if (!r.ok) throw 0; JUG = await r.json(); } catch { JUG = JUG || {error: true}; }
+  verJugadas();
+}
+async function guardaJugada(j) {
+  const med = Object.values(j.med.yo).reduce((s, x) => s + x, 0), aviso = t => { const e = $('#guardada'); if (e) e.textContent = t; };
+  try {
+    const r = await fetch('/api/jugadas', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({rival: j.p.id, mapa: j.m.id, yo: j.sc.yo, el: j.sc.el, danoYo: Math.round(j.dmg.yo), danoEl: Math.round(j.dmg.el), medallas: med, dif: j.dif})});
+    if (r.status === 401) return aviso('No se guardó: tu sesión de Steam terminó. Vuelve a entrar.');
+    if (!r.ok) throw 0; aviso('Partida guardada.'); leeJugadas();
+  } catch { aviso('No se pudo guardar esta partida.'); }
+}
+function verJugadas() {
+  const L = $('#jl'), R = $('#jr'), mias = jLista === 'mias'; document.querySelectorAll('.jp button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === jLista));
+  R.innerHTML = ''; if (!JUG || JUG.error) { L.innerHTML = `<p class="jn">${JUG ? 'No se pudieron cargar las partidas.' : 'Cargando…'}</p>`; return; }
+  const l = JUG[jLista] || [], t = JUG.total, num = x => x.toLocaleString('es-CL');
+  if (mias && t.j) R.innerHTML = [[t.j, 'jugadas'], [t.g, 'ganadas'], [Math.round(t.g / t.j * 100) + '%', 'victorias'], [num(Math.round(t.d / t.j)), 'daño por partida']].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('');
+  if (!l.length) { L.innerHTML = `<p class="jn">${mias ? 'Todavía no terminas ninguna partida. Cuando juegues una, aparece aquí.' : 'Todavía nadie ha terminado una partida.'}</p>`; return; }
+  const cuando = f => new Date(f).toLocaleString('es-CL', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false}), mapa = id => (MAPAS.find(m => m.id === id) || {nombre: id}).nombre, dif = {'0.6': 'Fácil', '1': 'Real', '1.25': 'Difícil'};
+  L.innerHTML = `<table><tr>${mias ? '' : '<th>Jugador</th>'}<th>Resultado</th><th>Rival y mapa</th><th class="o">Puntería</th><th class="n o">Daño</th><th class="n o">Medallas</th><th class="n">Fecha</th></tr>${l.map(p => `<tr>${mias ? '' : `<td>${p.mia ? '<b>' + esc(p.n) + '</b>' : esc(p.n)}</td>`}<td class="${p.y > p.e ? 'g' : 'p'}">${p.y > p.e ? 'Ganó' : 'Perdió'} ${+p.y}–${+p.e}</td><td>${esc(p.r)}<small>${esc(mapa(p.m))}</small></td><td class="o">${dif[p.dif] || ''}</td><td class="n o">${num(+p.dy)} – ${num(+p.de)}</td><td class="n o">${+p.md}</td><td class="n">${cuando(p.f)}</td></tr>`).join('')}</table>`;
+}
+document.querySelectorAll('.jp button').forEach(b => b.addEventListener('click', () => { jLista = b.dataset.l; verJugadas(); }));
 function ficha() {
   const p = PERF.find(x => x.id === +$('#rival').value); if (!p) return;
   const t = TIPOS[p.tipo];
@@ -695,7 +730,9 @@ function pantallaFinal() {
     ${ORDEN.filter(k => J.st.yo[k].t || J.st.el[k].t).map(k => `<tr><td style="color:${ARMAS[k].col}">Precisión ${ARMAS[k].corto}</td><td>${pc(J.st.yo[k])}</td><td>${pc(J.st.el[k])}</td></tr>`).join('')}
     <tr style="vertical-align:top"><td style="color:var(--oro)">Medallas</td><td>${meds('yo')}</td><td>${meds('el')}</td></tr></table>
     <p style="font-size:.82rem">La precisión del rival en sus partidas reales: ${J.p.real.map(k => `${ARMAS[k].corto} ${Math.round(J.p.punt[k] * 100)}%`).join(' · ')}</p>
+    <p id="guardada" role="status" style="font-size:.82rem">Guardando…</p>
     <div class="bts"><button class="si" data-a="otra">Otra vez</button><button data-a="salir">Cambiar rival o mapa</button></div>`);
+  guardaJugada(J);
 }
 
 // ===================== sonido =====================

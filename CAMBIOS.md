@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Jugar, beta 1.0b: abierto a cualquiera con sesión de Steam, y partidas jugadas (`/jugar`)**
+- Se quitó la lista de desarrolladores de `api/jugar.js` (`DELTA9_DEVS` ya no se usa). Sin sesión, la página pide iniciarla. Sigue fuera del menú y de Google.
+- Al final de la página, «Partidas jugadas»: las tuyas, con totales, y las de todos. Se guardan solas al terminar la partida.
+- `api/jugadas.js` (nuevo): últimas 30 de cada uno, últimas 50 de todos y totales, en la misma base Redis. Sin Steam ID. El resultado lo manda el navegador, así que no sirve para ranking.
+
 **Jugar, beta 1.0b: todas las armas, zoom, strafe jump, teclas, sonido y medallas (`/jugar`, solo desarrolladores)**
 - Las 9 armas (teclas 1 a 9), cada una con su modelo 3D. La granada es una granada: gira, rebota y explota a los 2,5 s; el rocket tiene cuerpo y llama. El rival también las usa todas, con sus favoritas primero.
 - Zoom (clic derecho), salto más alto y física de Quake: el strafe jump gana velocidad (se ve en `ups`, tope 950).
