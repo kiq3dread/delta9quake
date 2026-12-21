@@ -434,19 +434,22 @@ cv.addEventListener('mousedown', e => {
   if (e.button === 0) ent.fuego = true;
 });
 addEventListener('mouseup', e => { if (e.button === 0) ent.fuego = false; });
-// Chrome en Windows a veces manda un salto enorme de una vez (sobre todo sin unadjustedMovement): se ignora
-addEventListener('mousemove', e => { if (!J || document.pointerLockElement !== cv || J.pausa) return; if (Math.abs(e.movementX) > 280 || Math.abs(e.movementY) > 280) return; ent.dx += e.movementX; ent.dy += e.movementY; });
+// Chrome en Windows a veces manda un salto enorme y suelto de una vez: se ignora solo si es muchísimo más grande que los de recién
+let mPrev = 0;
+addEventListener('mousemove', e => {
+  if (!J || document.pointerLockElement !== cv) return;
+  const m = Math.max(Math.abs(e.movementX), Math.abs(e.movementY)); if (m > 400 && m > mPrev * 8 + 60) { mPrev = 0; return; } mPrev = m;
+  ent.dx += e.movementX; ent.dy += e.movementY;
+});
 cv.addEventListener('wheel', e => { if (J) { ciclo(e.deltaY > 0 ? 1 : -1); e.preventDefault(); } }, {passive: false});
 document.addEventListener('pointerlockchange', () => { if (!J || TACTIL) return; if (document.pointerLockElement === cv) { ent.dx = ent.dy = 0; if (J.pausa) seguir(); } else { soltado = performance.now(); if (J.fase !== 'final') pausar(); } });
 document.addEventListener('pointerlockerror', () => { if (J && !TACTIL) { pausar(); $('#tarj p').textContent = 'No se pudo tomar el mouse. Espera un segundo y toca Seguir.'; } });
-// tomar el mouse: con movimiento sin aceleración de Windows si el navegador lo permite; Chrome no deja volver a tomarlo hasta ~1 s después de soltarlo con Esc
+// tomar el mouse (modo normal: el modo sin aceleración de Windows dejaba la mira quieta en algunos PC). Chrome no deja volver a tomarlo hasta ~1 s después de soltarlo con Esc
 let soltado = -1e9;
 function tomar() {
   if (TACTIL) { seguir(); return; }
   if (document.pointerLockElement === cv) { seguir(); return; }
-  let p = null; try { p = cv.requestPointerLock({unadjustedMovement: true}); } catch { p = null; }
-  const simple = () => { try { const q = cv.requestPointerLock(); if (q && q.catch) q.catch(() => {}); } catch { /* lo avisa pointerlockerror */ } };
-  if (p && p.catch) p.catch(simple); else if (!p && document.pointerLockElement !== cv) simple();
+  try { const q = cv.requestPointerLock(); if (q && q.catch) q.catch(() => {}); } catch { /* lo avisa pointerlockerror */ }
 }
 function cambiar(k) { if (!J || J.yo.arma === k) return; J.yo.arma = k; J.yo.cd = Math.max(J.yo.cd, .25); J.cambio = .6; }
 function ciclo(s) { if (J) cambiar(ORDEN[(ORDEN.indexOf(J.yo.arma) + s + 3) % 3]); }
