@@ -8,7 +8,7 @@
   function crear(L, c, extra) {                                   // L: [[x, y, z]...] en celdas; z en pasos de 8 unidades
     const n = L.length, en = new Map(), clave = (x, y) => x * 4096 + y, sale = L.map(() => []);
     L.forEach(([x, y], i) => { const k = clave(x, y), l = en.get(k); if (l) l.push(i); else en.set(k, [i]); });
-    const P = L.map(([x, y, z]) => [(x + .5) * c, (y + .5) * c, z * ALTO]);
+    const P = extra && extra.centros || L.map(([x, y, z]) => [(x + .5) * c, (y + .5) * c, z * ALTO]);      // extra.centros: dónde se puede estar parado en cada celda (choque.js)
     const lejos = (i, j) => Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]);
     const une = (i, j, tipo, mas, dato) => sale[i].push([j, lejos(i, j) + Math.abs(P[i][2] - P[j][2]) * .5 + mas, tipo, dato]);
     const pasa = (i, j) => !extra || !extra.pasa || extra.pasa(P[i], P[j]);      // extra.pasa: sin pared entre medio (jugar.html lo pide; el simulador no)
@@ -59,7 +59,7 @@
     function cerca(x, y, z) { let m = buena[0], v = 1e9; for (const i of buena) { const d = Math.hypot(P[i][0] - x, P[i][1] - y) + Math.abs(P[i][2] - z) * 2; if (d < v) { v = d; m = i; } } return m; }
     function recto(a, b) {                                 // se puede ir caminando derecho
       const d = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.ceil(d / (c / 2)); let z = a[2];
-      for (let i = 1; i <= k; i++) { const h = piso(a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k, z); if (h === null || Math.abs(h - z) > 24) return false; z = h; }
+      for (let i = 1; i <= k; i++) { const h = piso(a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k, z); if (h === null || Math.abs(h - z) > 24 || extra && extra.cabe && !extra.cabe([a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k, h])) return false; z = h; }
       return Math.abs(z - b[2]) <= 24;
     }
     function abierto(a, b) {                               // qué parte de la línea entre dos puntos pasa sobre piso conocido

@@ -8,17 +8,21 @@
 (function () {
   'use strict';
   const CUERPO = 28, OJOS = 50, PASO = 20, CEL = 96;
+  const NUEVOS = {thunderstruck: 3, deadandgone: 3};      // mapas hechos de nuevo: con otra versión, para no usar el guardado en el navegador
+  const imagen = u => new Promise((si, no) => { const q = new Image(); q.onload = () => si(q); q.onerror = no; q.src = u; }).catch(() => null);
   async function cargar(id) {
-    const [z, img] = await Promise.all([fetch(`mapas/3d/${id}.bin?v=2`).then(r => { if (r.status === 404) return null; if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }),
-      new Promise((si, no) => { const q = new Image(); q.onload = () => si(q); q.onerror = no; q.src = `mapas/3d/${id}.webp?v=1`; }).catch(() => null)]);
+    const ver = NUEVOS[id];
+    const [z, img] = await Promise.all([fetch(`mapas/3d/${id}.bin?v=${ver || 2}`).then(r => { if (r.status === 404) return null; if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }),
+      imagen(`mapas/3d/${id}.webp?v=${ver || 1}`)]);
     if (!z || !img) return null;
     const n = new DataView(z).getUint32(0, true), d = JSON.parse(new TextDecoder().decode(new Uint8Array(z, 4, n))), o = 4 + n, v = z.slice(o, o + d.nv * PASO), ix = new Uint32Array(z.slice(o + d.nv * PASO));
-    return {d, v, ix, img, ...vision(d, new Int16Array(v), ix)};
+    const car = {}; await Promise.all([...new Set(d.g.map(g => g[5]).filter(Boolean))].map(async k => { car[k] = await imagen(`mapas/3d/${k}.webp?v=1`); }));      // carteles del clan, a su tamaño
+    return {d, v, ix, img, car, ...vision(d, new Int16Array(v), ix)};
   }
   // si entre dos puntos hay una pared: los triángulos macizos se reparten en cuadros y se prueban solo los del camino
   function vision(d, V, I) {
-    const grid = new Map(), k2 = (x, y) => (x + 4096) * 8192 + y + 4096, C = PASO / 2;
-    for (const [tipo, , , i0, n] of d.g) if (tipo === 0) for (let i = i0; i < i0 + n; i += 3) {
+    const grid = new Map(), k2 = (x, y) => (x + 4096) * 8192 + y + 4096, C = PASO / 2; let una = false;      // una: solo frena el frente de las caras, que es lo que se ve
+    for (const [tipo, , , i0, n, , pasan] of d.g) if (tipo === 0 && !pasan) for (let i = i0; i < i0 + n; i += 3) {
       const a = I[i] * C, b = I[i + 1] * C, c = I[i + 2] * C, f = (m, e) => Math.floor(m(V[a + e], V[b + e], V[c + e]) / CEL);
       for (let x = f(Math.min, 0); x <= f(Math.max, 0); x++) for (let y = f(Math.min, 1); y <= f(Math.max, 1); y++) { const k = k2(x, y), l = grid.get(k); if (l) l.push(i); else grid.set(k, [i]); }
     }
@@ -28,7 +32,7 @@
         const k = k2(Math.floor((p[0] + D[0] * s / N) / CEL), Math.floor((p[1] + D[1] * s / N) / CEL)); if (ya.has(k)) continue; ya.add(k);
         for (const i of grid.get(k) || []) {
           const a = I[i] * C, b = I[i + 1] * C, c = I[i + 2] * C, ux = V[b] - V[a], uy = V[b + 1] - V[a + 1], uz = V[b + 2] - V[a + 2], vx = V[c] - V[a], vy = V[c + 1] - V[a + 1], vz = V[c + 2] - V[a + 2];
-          const hx = D[1] * vz - D[2] * vy, hy = D[2] * vx - D[0] * vz, hz = D[0] * vy - D[1] * vx, det = ux * hx + uy * hy + uz * hz; if (Math.abs(det) < 1e-6) continue;
+          const hx = D[1] * vz - D[2] * vy, hy = D[2] * vx - D[0] * vz, hz = D[0] * vy - D[1] * vx, det = ux * hx + uy * hy + uz * hz; if (Math.abs(det) < 1e-6 || una && det > 0) continue;
           const sx = p[0] - V[a], sy = p[1] - V[a + 1], sz = p[2] - V[a + 2], u = (sx * hx + sy * hy + sz * hz) / det; if (u < 0 || u > 1) continue;
           const gx = sy * uz - sz * uy, gy = sz * ux - sx * uz, gz = sx * uy - sy * ux, w = (D[0] * gx + D[1] * gy + D[2] * gz) / det; if (w < 0 || u + w > 1) continue;
           const t = (vx * gx + vy * gy + vz * gz) / det; if (t > .01 && t < .99) return false;
@@ -44,7 +48,7 @@
         const l = grid.get(k); if (!l) continue;
         for (const i of l) {
           const a = I[i] * C, b = I[i + 1] * C, c = I[i + 2] * C, ux = V[b] - V[a], uy = V[b + 1] - V[a + 1], uz = V[b + 2] - V[a + 2], vx = V[c] - V[a], vy = V[c + 1] - V[a + 1], vz = V[c + 2] - V[a + 2];
-          const hx = dy * vz - dz * vy, hy = dz * vx - dx * vz, hz = dx * vy - dy * vx, det = ux * hx + uy * hy + uz * hz; if (Math.abs(det) < 1e-6) continue;
+          const hx = dy * vz - dz * vy, hy = dz * vx - dx * vz, hz = dx * vy - dy * vx, det = ux * hx + uy * hy + uz * hz; if (Math.abs(det) < 1e-6 || una && det > 0) continue;
           const sx = p[0] - V[a], sy = p[1] - V[a + 1], sz = p[2] - V[a + 2], u = (sx * hx + sy * hy + sz * hz) / det; if (u < 0 || u > 1) continue;
           const gx = sy * uz - sz * uy, gy = sz * ux - sx * uz, gz = sx * uy - sy * ux, w = (dx * gx + dy * gy + dz * gz) / det; if (w < 0 || u + w > 1) continue;
           const t = (vx * gx + vy * gy + vz * gz) / det; if (t >= 0 && t < m) { m = t; mi = i; }
@@ -56,7 +60,7 @@
       const L = (Math.hypot(...n) || 1) * (n[0] * dx + n[1] * dy + n[2] * dz > 0 ? -1 : 1);
       return {t: m, n: [n[0] / L, n[1] / L, n[2] / L]};
     };
-    return {seVe, golpe};
+    return {seVe, golpe, soloFrente: v => { una = v; }};
   }
 
   // ---------- WebGL ----------
@@ -141,7 +145,7 @@
     G.tx.forEach(t => g.deleteTexture(t)); G.tx = [];
     const textura = (rep) => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, c); const m = rep ? g.REPEAT : g.CLAMP_TO_EDGE; g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, m); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, m); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
       if (rep) { g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); const x = g.getExtension('EXT_texture_filter_anisotropic'); if (x) g.texParameterf(g.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 4); } else g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); G.tx.push(t); };
-    c.width = c.height = lado; gr.forEach((_, i) => { q.clearRect(0, 0, lado, lado); q.drawImage(e.img, -(i % col) * lado, -Math.floor(i / col) * lado); textura(true); });
+    c.width = c.height = lado; gr.forEach((_, i) => { q.clearRect(0, 0, lado, lado); q.drawImage(e.img, -(i % col) * lado, -Math.floor(i / col) * lado); const k = e.car[gr[i][5]]; if (k) { c.width = k.width; c.height = k.height; q.drawImage(k, 0, 0); } textura(true); if (k) c.width = c.height = lado; });
     const tope = g.getParameter(g.MAX_TEXTURE_SIZE), k = Math.min(1, tope / Math.max(col * lado, filas * lado)); c.width = col * lado * k; c.height = filas * lado * k; q.drawImage(e.img, 0, 0, c.width, c.height); textura(false);
     g.bindBuffer(g.ARRAY_BUFFER, G.mapa); g.bufferData(g.ARRAY_BUFFER, e.v, g.STATIC_DRAW); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, G.indice); g.bufferData(g.ELEMENT_ARRAY_BUFFER, e.ix, g.STATIC_DRAW); G.de = e;
   }

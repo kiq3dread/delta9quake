@@ -154,8 +154,9 @@
 </div>
 <script src="personajes.js?v=4"></script>
 <script src="nivel.js?v=1"></script>
-<script src="pisos.js?v=3"></script>
-<script src="fps.js?v=3"></script>
+<script src="pisos.js?v=4"></script>
+<script src="fps.js?v=4"></script>
+<script src="choque.js?v=1"></script>
 <script src="sonido.js?v=9"></script>
 <script src="/chat.js?v=2"></script>
 <script>
@@ -304,9 +305,14 @@ async function empezar() {
     const [e, piso] = await Promise.all([D9F.cargar(m.id), fetch(`rounds/mapas/${m.id}.json`).then(r => r.json())]);
     if (!e || !D9F.sirve()) throw new Error('sin 3d');
     // sin pared entre dos celdas vecinas (el piso viene de donde pisaron los jugadores, y a los dos lados de una pared delgada hay piso)
-    const pasa = (a, b) => { const z = Math.max(a[2], b[2]); return e.seVe([a[0], a[1], z + 30], [b[0], b[1], z + 30]) && e.seVe([a[0], a[1], z + 50], [b[0], b[1], z + 50]); };
-    const nav = D9N.crear(celdas(piso), piso.c, Object.assign({}, m.real || {}, {pasa}));
-    J = {e, nav, m, p, real: m.real || {}, meta: +$('#rounds').value, dif: +$('#dif').value, sc: {yo: 0, el: 0}, n: 0, med: {yo: {}, el: {}}, avisos: [], medEl: null, zoom: 0, parts: [], marcas: [], racha: {yo: 0, el: 0},
+    const col = e.d.c ? D9C.crear(e.d.c) : null;      // choques reales del mapa, si los trae
+    // detrás de una pared (en el hueco entre el muro que se ve y el bloque macizo) la primera cara que se ve está al revés
+    const DIRS = Array.from({length: 10}, (_, i) => [Math.cos(i * .628) * 3000, Math.sin(i * .628) * 3000]), afuera = p => DIRS.every(([x, y]) => { const o = [p[0], p[1], p[2] + 46], q = [p[0] + x, p[1] + y, p[2] + 46]; e.soloFrente(false); const a = e.golpe(o, q); e.soloFrente(true); const b = e.golpe(o, q); return !a || b && b.t - a.t < .001; });
+    const pasa = (a, b) => { const z = Math.max(a[2], b[2]); return (!col || !col.traza([a[0], a[1], z + 19], [b[0], b[1], z + 19])) && e.seVe([a[0], a[1], z + 30], [b[0], b[1], z + 30]) && e.seVe([a[0], a[1], z + 50], [b[0], b[1], z + 50]); };
+    let L = celdas(piso), centros = null; if (col) [L, centros] = col.celdas(L, piso.c, 8, afuera); e.soloFrente(false);
+    const nav = D9N.crear(L, piso.c, Object.assign({}, m.real || {}, {pasa, centros, cabe: col && (p => col.libre([p[0], p[1], p[2] + 19]))}));
+    e.soloFrente(!!col);                         // los tiros y las miradas solo chocan con lo que se ve
+    J = {e, nav, col, m, p, real: m.real || {}, meta: +$('#rounds').value, dif: +$('#dif').value, sc: {yo: 0, el: 0}, n: 0, med: {yo: {}, el: {}}, avisos: [], medEl: null, zoom: 0, parts: [], marcas: [], racha: {yo: 0, el: 0},
          st: {yo: {}, el: {}}, dmg: {yo: 0, el: 0}, efectos: [], cohetes: [], numeros: [], t: 0};
     for (const k of ORDEN) { J.st.yo[k] = {t: 0, a: 0}; J.st.el[k] = {t: 0, a: 0}; }
     $('#menu').hidden = true; $('#juego').hidden = false; $('#juego').classList.add('activo'); $('#tactil').hidden = !TACTIL; ponBotones();
@@ -357,6 +363,7 @@ function nuevoRound() {
 function mover(o, dt) {
   const nav = J.nav, w = o.w;
   if (o.salto) { arco(o, dt); return; }
+  if (J.col) return moverReal(o, dt);
   o.v[2] -= GRAV * dt;
   if (o.v[2] > 0 && !J.e.seVe([w[0], w[1], w[2] + 36], [w[0], w[1], w[2] + 62 + o.v[2] * dt])) o.v[2] = 0;      // el techo
   const prueba = (x, y) => {
@@ -375,6 +382,17 @@ function mover(o, dt) {
   else { o.suelo = false; w[2] += o.v[2] * dt; if (w[2] <= h && o.v[2] <= 0) { w[2] = h; o.v[2] = 0; o.suelo = true; } }
   return choca;
 }
+function moverReal(o, dt) {                       // con los choques del mapa de verdad: sin paredes ni pisos invisibles
+  const w = o.w; if (!J.col.libre(w)) { const q = J.col.saca(w); if (q) o.w = q; }
+  if (o === J.el && o.suelo) {                    // el rival no se tira a un hoyo sin querer
+    const x = w[0] + o.v[0] * .12, y = w[1] + o.v[1] * .12, h = J.nav.piso(x, y, w[2]); if (h === null || h < w[2] - 60) { o.v[0] = o.v[1] = 0; J.col.mover(o, dt, GRAV); return true; }
+  }
+  const c = J.col.mover(o, dt, GRAV);
+  if (o.w[2] < (J.fondo ??= Math.min(...J.nav.P.map(p => p[2])) - 300)) { o.w = J.nav.P[J.nav.cerca(...o.w)].slice(); o.v = [0, 0, 0]; }      // se salió del mapa: vuelve
+  return c;
+}
+// la altura del piso debajo de un punto, o null
+function suelo(p, baja = 600) { if (!J.col) return J.nav.piso(p[0], p[1], p[2]); const g = J.e.golpe([p[0], p[1], p[2] + 12], [p[0], p[1], p[2] - baja]); return g ? p[2] + 12 - g.t * (baja + 12) : null; }
 function arco(o, dt) {                            // vuelo de un jump pad o un salto entre pisos
   const s = o.salto; s.t += dt; const k = Math.min(1, s.t / s.T);
   for (let i = 0; i < 3; i++) o.w[i] = s.a[i] + (s.b[i] - s.a[i]) * k; o.w[2] += 4 * s.h * k * (1 - k);
@@ -443,7 +461,7 @@ function medalla(o, k) {
   if (o === J.yo) { J.avisos.push({k, t: 0}); D9S.fx('medalla'); D9S.medalla(k); }
   else { J.medEl = {k, t: 2.2}; son('medalla', o, {vol: .5}); }
 }
-function enAire(o) { if (o.suelo && !o.salto) return false; const h = J.nav.piso(o.w[0], o.w[1], o.w[2]); return h === null || o.w[2] - h > 34; }
+function enAire(o) { if (o.suelo && !o.salto) return false; const h = suelo(o.w); return h === null || o.w[2] - h > 34; }
 
 const boca = (o, d) => mas(mas(ojo(o), d, 26), [Math.sin(o.giro), -Math.cos(o.giro), -.8], 8);      // de dónde se ve salir el tiro
 function disparar(o, apunta) {                    // o: J.yo o J.el; apunta: dirección (yo) o null (el rival, con su puntería)
@@ -531,7 +549,7 @@ function pasoCohetes(dt) {
     c.giro += paso * .014;
     for (const o of [J.yo, J.el]) { if (o === c.de || o.vida <= 0) continue; const t = choque(c.p, d, o, paso); if (t != null) { c.directo = o; explotar(c, mas(c.p, d, t)); return false; } }
     const q = pared(c.p, d, paso + 3); let n = q.n, en = q.n ? mas(c.p, d, Math.max(0, q.L - 3)) : null;
-    if (!n && c.v[2] < 0) { const h = J.nav.piso(sig[0], sig[1], sig[2]); if (h !== null && sig[2] < h + 3 && h - sig[2] < 40) { n = [0, 0, 1]; en = [sig[0], sig[1], h + 4]; } }      // pisos que el mapa 3D no trae
+    if (!n && !J.col && c.v[2] < 0) { const h = J.nav.piso(sig[0], sig[1], sig[2]); if (h !== null && sig[2] < h + 3 && h - sig[2] < 40) { n = [0, 0, 1]; en = [sig[0], sig[1], h + 4]; } }      // pisos que el mapa 3D no trae
     if (n) {
       if (!A.cae) { explotar(c, en, n); return false; }
       const vn = c.v[0] * n[0] + c.v[1] * n[1] + c.v[2] * n[2]; c.v = mas(c.v, n, -2 * vn).map(x => x * .65); c.p = mas(en, n, 1.5);      // rebota y pierde fuerza
@@ -614,7 +632,7 @@ function seguirRuta(o, dt, vel) {
     o.giro = Math.atan2(dy, dx);
     if (d <= anda) { w[0] = r.p[0]; w[1] = r.p[1]; anda -= d; o.ruta.shift(); } else { w[0] += dx / d * anda; w[1] += dy / d * anda; anda = 0; }
   }
-  const h = J.nav.piso(w[0], w[1], w[2]); if (h !== null) w[2] += (h - w[2]) * Math.min(1, dt * 14);
+  const h = J.col ? J.col.piso(w, 24, 60) ?? J.nav.piso(w[0], w[1], w[2]) : J.nav.piso(w[0], w[1], w[2]); if (h !== null) w[2] += (h - w[2]) * Math.min(1, dt * 14);
   o.v = [(w[0] - x0) / dt, (w[1] - y0) / dt, 0]; o.suelo = true;
 }
 
@@ -1005,7 +1023,7 @@ function dibujar(t) {
   if (el.vida > 0 || J.fase === 'fin') {
     const pj = personaje(J.p), muerto = el.vida <= 0, lado = Math.cos(el.giro) * R[0] + Math.sin(el.giro) * R[1];
     const cuadro = muerto ? 0 : el.suelo && Math.hypot(el.v[0], el.v[1]) > 30 ? 1 + Math.floor(el.paso) % 2 : 0;
-    const h = J.nav.piso(el.w[0], el.w[1], el.w[2]); if (h !== null && !muerto) D9F.disco([el.w[0], el.w[1], h + 1.5], 20, '#000000', .55);
+    const h = suelo(el.w); if (h !== null && !muerto) D9F.disco([el.w[0], el.w[1], h + 1.5], 20, '#000000', .55);
     if (!muerto) D9F.sprite(['r', pj, cuadro, el.arma].join(), () => figura(pj, cuadro, el.arma), [el.w[0], el.w[1], el.w[2] - 2.8], 84, 61.6, {espejo: lado < 0, blanco: el.flash > 0 ? .5 : 0});
     if (el.lgT > 0 && el.lgFin) lg(mas(ojo(el), [0, 0, 1], -14), el.lgFin, el.lgPega);
     if (el.pum > 0 && !muerto && el.arma !== 'lg' && el.arma !== 'g') D9F.punto(boca(el, dirDe(el)), 26 * el.pum / .07, '#ffd58a', .9, true);
@@ -1031,7 +1049,7 @@ function dibujar(t) {
     const p = mas(c.p, c.off, Math.max(0, 1 - c.t / .16));      // sale de la boca del arma y se junta con su camino
     if (c.arma === 'pg') { D9F.punto(p, 17, ARMAS.pg.col, .6, true); D9F.punto(p, 8, '#e8edff', 1, true); D9F.rayo(p, mas(p, c.v, -.012), 9, ARMAS.pg.col, .5); }
     else if (c.arma === 'gl') {                     // la granada gira en el aire y su luz parpadea cada vez más rápido
-      const a = c.giro, q = c.giro * .7, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(q), sb = Math.sin(q), h = J.nav.piso(p[0], p[1], p[2]);
+      const a = c.giro, q = c.giro * .7, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(q), sb = Math.sin(q), h = suelo(p);
       D9F.malla(GRANADA, p, [[ca * cb, ca * sb, sa], [-sb, cb, 0], [-sa * cb, -sa * sb, ca]]);
       if (h !== null && p[2] - h < 160) D9F.disco([p[0], p[1], h + 1.2], 9, '#000000', .45 * clamp(1 - (p[2] - h) / 170, 0, 1));
       const on = Math.sin(c.t * c.t * 9 + c.t * 8) > 0; D9F.punto(p, on ? 11 : 7, '#ff4030', on ? .6 : .2, true);
