@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-20
 
+**Twitch: arreglo al guardar (`api/canal.js`, `twitch.js`)**
+- La dirección del servidor pasó de `/api/twitch` a `/api/canal`: algunos bloqueadores de anuncios cortan las que dicen "twitch" y la página mostraba "Revisa tu conexión".
+- Si igual falla la conexión, el aviso ahora menciona el bloqueador.
+
 **Portada: banner del simulador con escenas reales animadas (`index.html`, `img/sim-*`)**
 - Cuatro videos cortos sin sonido, grabados del simulador: primera persona, cámara aérea, 4 vs 4 y mejor jugada. Pasan solos; también se eligen abajo, y hay botón de pausa.
 - El texto invita a revisar las partidas reales y a simular de 1v1 hasta 4vs4.

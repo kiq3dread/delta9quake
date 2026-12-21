@@ -1,4 +1,4 @@
-/* Twitch de cada jugador (api/twitch.js). Da el ítem del menú de Steam, la ventana para agregarlo y el enlace del perfil.
+/* Twitch de cada jugador (api/canal.js). Da el ítem del menú de Steam, la ventana para agregarlo y el enlace del perfil.
    Lo usan stats.html y sesion.js (Bot Training y Simulador). Se abre con cualquier elemento que tenga data-twitch. */
 window.D9TW = (() => {
   const ICONO = '<svg class="tw-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.3 1 1.5 5.3V20h5v3h3l3-3h4.2l5.8-5.8V1H4.3Zm16.2 12.3L17 16.8h-5l-3 3v-3H4.8V3h15.7v10.3ZM17 7v5.6h-2V7h2Zm-5.2 0v5.6h-2V7h2Z"/></svg>';
@@ -7,7 +7,7 @@ window.D9TW = (() => {
   let canales = {}, yo = null, d = null;
   try { const u = JSON.parse(sessionStorage.d9tw || 'null'); if (u && Date.now() - u.t < 120000) canales[u.sh] = u.canal; } catch {}      // la lista llega con hasta 1 min de retraso: lo recién guardado manda
   const avisa = () => { pintarMenu(); dispatchEvent(new Event('d9twitch')); };
-  const lista = fetch('/api/twitch').then(r => r.ok ? r.json() : null).then(j => { if (j && j.canales) { canales = {...j.canales, ...canales}; avisa(); } }).catch(() => {});
+  const lista = fetch('/api/canal').then(r => r.ok ? r.json() : null).then(j => { if (j && j.canales) { canales = {...j.canales, ...canales}; avisa(); } }).catch(() => {});
   const de = sh => sh && NICK.test(canales[sh] || '') ? canales[sh] : null;
 
   const st = document.createElement('style'); st.textContent = `
@@ -53,10 +53,10 @@ window.D9TW = (() => {
   async function guardar(canal) {
     const bs = d.querySelectorAll('button'); bs.forEach(b => b.disabled = true); error('');
     try {
-      const r = await fetch('/api/twitch', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({canal})}), j = await r.json().catch(() => ({}));
+      const r = await fetch('/api/canal', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({canal})}), j = await r.json().catch(() => ({}));
       if (!r.ok) error(r.status === 401 ? 'Tu sesión venció: entra de nuevo con Steam.' : r.status === 403 || r.status === 400 ? `No se guardó: ${j.error || 'revisa el nick'}.` : 'No se pudo guardar. Intenta de nuevo en un rato.');
       else { await lista; canales[yo = j.sh] = j.canal || ''; try { sessionStorage.d9tw = JSON.stringify({sh: j.sh, canal: j.canal || '', t: Date.now()}); } catch {} avisa(); d.close(); }
-    } catch { error('No se pudo guardar. Revisa tu conexión.'); }
+    } catch { error('No se pudo conectar. Revisa tu conexión o desactiva el bloqueador de anuncios en esta página.'); }
     bs.forEach(b => b.disabled = false);
   }
   document.addEventListener('click', e => { const a = e.target.closest('[data-twitch]'); if (a) { e.preventDefault(); abrir(); } });

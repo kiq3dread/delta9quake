@@ -1,6 +1,6 @@
 // Canal de Twitch que agregó cada jugador a su perfil (twitch.js).
-//   GET  /api/twitch                     → { configured, canales: { "<sh>": "<nick>" } }
-//   POST /api/twitch { canal: "nick" }    → guarda el de quien inició sesión con Steam ("" lo quita). Acepta el nick, @nick o el enlace.
+//   GET  /api/canal                     → { configured, canales: { "<sh>": "<nick>" } }
+//   POST /api/canal { canal: "nick" }    → guarda el de quien inició sesión con Steam ("" lo quita). Acepta el nick, @nick o el enlace.
 // Cada uno cambia solo el suyo: la cuenta sale de la cookie firmada, nunca de lo que manda la página.
 // El nick lo escribe el jugador; no se comprueba que el canal sea suyo (eso pediría el login oficial de Twitch).
 // Misma base Redis y misma huella sh que api/personaje.js. Para quitar uno a mano: HDEL d9:twitch <sh> en Upstash.
