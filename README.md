@@ -18,6 +18,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `voces/` | `locutor.d9v` es el anunciador (21 frases, orden en `LOCUTOR`). Las voces de los 15 personajes, un archivo por personaje (11 frases, 23 Jesús, en ADPCM de 4 bits a 16 kHz). Las lee `sonido.js`; el orden de las frases está en `VOCES`. |
 | `menu.js` | Menú desplegable en celular para todas las páginas (botón ☰, hasta 860 px). |
 | `discord.js` | Pestañas fijas de Discord y Reclutamiento (borde derecho) en todas las páginas. |
+| `chat.js`, `api/_lib/chat.js` | Chat flotante (borde izquierdo) de todas las páginas: basta cargar `chat.js`. Lo atiende `/api/peleas?chat=1`, porque el plan gratis de Vercel admite 12 funciones y ya hay 12. Últimos 100 mensajes en Redis, sin Steam ID; se escribe con sesión de Steam y los del clan pueden borrar. |
 | `api/servers.js` | Función de Vercel que consulta los servidores de juego (`/api/servers`). |
 | `api/peleas.js` | Últimas 30 peleas del simulador, de todos los visitantes (`/api/peleas`). Guarda solo huellas `sh` y resultados, en la misma base Redis que los personajes. |
 | `api/canal.js`, `twitch.js` | Canal de Twitch que cada jugador agrega a su perfil desde el menú de Steam (`/api/canal`; sin "twitch" en la dirección porque algunos bloqueadores de anuncios la cortan). Misma base Redis, por huella `sh`. El nick lo escribe el jugador: no se comprueba que el canal sea suyo. |

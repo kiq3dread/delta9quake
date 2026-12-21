@@ -48,6 +48,7 @@ function revisar(c) {
 }
 
 module.exports = async (req, res) => {
+  if (/[?&]chat=/.test(req.url)) return require('./_lib/chat')(req, res);      // el chat del sitio (ver _lib/chat.js)
   const { url, token } = base(), configured = !!(url && token);
   const fin = (code, obj, cache = 'private, no-store') => {
     res.statusCode = code;

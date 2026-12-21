@@ -8,6 +8,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Barra de sensibilidad de 0 a 10, de a 0.1, con botones − y +, antes de jugar y en la pausa (PC y celular). Usa la escala de Quake; 5.7 es la «Normal» de antes. Se guarda en el navegador.
 - En celular, Pausa → «Mover y cambiar tamaño»: se arrastra cada botón y se agranda o achica (60% a 200%). «De fábrica» los devuelve. También se guarda.
 
+**Chat flotante en todas las páginas (`chat.js`)**
+- Pestaña verde en el borde izquierdo (Discord y Reclutamiento siguen a la derecha). Leer es libre; para escribir se entra con Steam. En celular ocupa la pantalla completa.
+- 26 iconos de Quake dibujados para el sitio (armas, poderes, armaduras, medallas, GG, EZ). En el mensaje viajan como `:rl:`, `:quad:`, etc.
+- Cada uno borra sus mensajes; los miembros de `DELTA9_MIEMBROS` pueden borrar cualquiera y su nombre sale en verde. Máximo 240 letras y un mensaje cada 3 segundos.
+- Se guardan los últimos 100 mensajes en la misma base Redis (`d9:chat`), sin Steam ID. Se ven los últimos 60.
+- La API es `/api/peleas?chat=1` (código en `api/_lib/chat.js`) y no un archivo propio, porque ya hay 12 funciones en `/api`, el máximo del plan gratis de Vercel. Otra función nueva también tendría que ir dentro de una existente.
+- No aparece en la ventana pequeña del simulador ni mientras se juega en `/jugar`.
+
 **Jugar: estadísticas por equipo, con nivel, rango y arquetipo (`/jugar`)**
 - Tab y pantalla final: equipo rojo (tú) y azul (rival) por separado, con foto, nombre y rounds grandes, arquetipo, hexágono, nivel de skill y rango.
 - El nivel y el rango salen también en el marcador, sobre el rival, en la pausa, al elegir rival, en tu ficha y en las partidas jugadas.
