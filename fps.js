@@ -2,6 +2,8 @@
    D9F.cargar(mapa) -> promesa de la escena: mapas/3d/<mapa>.bin (triángulos) y .webp (texturas y luces), hechos con mapas_3d.py en el PC del server.
    D9F.empieza(e, cam, ancho, alto, t) · sprite/punto/rayo/disco · D9F.fin() -> canvas · D9F.proy(p) · e.seVe(a, b)
    D9F.aerea(e, cam, ancho, alto, res, caja, jugadores, t) -> canvas: el mapa visto desde arriba, en perspectiva (la cámara la mueve camara() de simulador.html)
+   Para jugar.html (el simulador no los usa): cam.fov (grados), cam.cara (no dibuja el revés de las paredes), e.golpe(a, b) -> {t, n} del primer choque,
+   D9F.malla(modelo, p, ejes, escala, mano), D9F.marca(p, n, radio, color, alfa) y D9F.suave = false antes de empezar (bordes sin suavizar: más rápido).
    Posiciones en unidades del juego, medidas a los pies del jugador: el cuerpo está CUERPO más arriba y los ojos, OJOS. */
 (function () {
   'use strict';
@@ -11,7 +13,7 @@
       new Promise((si, no) => { const q = new Image(); q.onload = () => si(q); q.onerror = no; q.src = `mapas/3d/${id}.webp?v=1`; }).catch(() => null)]);
     if (!z || !img) return null;
     const n = new DataView(z).getUint32(0, true), d = JSON.parse(new TextDecoder().decode(new Uint8Array(z, 4, n))), o = 4 + n, v = z.slice(o, o + d.nv * PASO), ix = new Uint32Array(z.slice(o + d.nv * PASO));
-    return {d, v, ix, img, seVe: vision(d, new Int16Array(v), ix)};
+    return {d, v, ix, img, ...vision(d, new Int16Array(v), ix)};
   }
   // si entre dos puntos hay una pared: los triángulos macizos se reparten en cuadros y se prueban solo los del camino
   function vision(d, V, I) {
@@ -20,7 +22,7 @@
       const a = I[i] * C, b = I[i + 1] * C, c = I[i + 2] * C, f = (m, e) => Math.floor(m(V[a + e], V[b + e], V[c + e]) / CEL);
       for (let x = f(Math.min, 0); x <= f(Math.max, 0); x++) for (let y = f(Math.min, 1); y <= f(Math.max, 1); y++) { const k = k2(x, y), l = grid.get(k); if (l) l.push(i); else grid.set(k, [i]); }
     }
-    return (p, q) => {
+    const seVe = (p, q) => {
       const D = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], N = Math.ceil(Math.hypot(D[0], D[1]) / (CEL / 3)) || 1, ya = new Set();
       for (let s = 0; s <= N; s++) {
         const k = k2(Math.floor((p[0] + D[0] * s / N) / CEL), Math.floor((p[1] + D[1] * s / N) / CEL)); if (ya.has(k)) continue; ya.add(k);
@@ -34,6 +36,27 @@
       }
       return true;
     };
+    // el primer choque entre dos puntos: {t: 0 a 1, n: hacia dónde mira la pared} o null
+    const golpe = (p, q) => {
+      const dx = q[0] - p[0], dy = q[1] - p[1], dz = q[2] - p[2], N = Math.ceil(Math.hypot(dx, dy) / (CEL / 3)) || 1; let k0 = null, m = 1.000001, mi = -1;
+      for (let s = 0; s <= N; s++) {
+        const k = k2(Math.floor((p[0] + dx * s / N) / CEL), Math.floor((p[1] + dy * s / N) / CEL)); if (k === k0) continue; k0 = k;
+        const l = grid.get(k); if (!l) continue;
+        for (const i of l) {
+          const a = I[i] * C, b = I[i + 1] * C, c = I[i + 2] * C, ux = V[b] - V[a], uy = V[b + 1] - V[a + 1], uz = V[b + 2] - V[a + 2], vx = V[c] - V[a], vy = V[c + 1] - V[a + 1], vz = V[c + 2] - V[a + 2];
+          const hx = dy * vz - dz * vy, hy = dz * vx - dx * vz, hz = dx * vy - dy * vx, det = ux * hx + uy * hy + uz * hz; if (Math.abs(det) < 1e-6) continue;
+          const sx = p[0] - V[a], sy = p[1] - V[a + 1], sz = p[2] - V[a + 2], u = (sx * hx + sy * hy + sz * hz) / det; if (u < 0 || u > 1) continue;
+          const gx = sy * uz - sz * uy, gy = sz * ux - sx * uz, gz = sx * uy - sy * ux, w = (dx * gx + dy * gy + dz * gz) / det; if (w < 0 || u + w > 1) continue;
+          const t = (vx * gx + vy * gy + vz * gz) / det; if (t >= 0 && t < m) { m = t; mi = i; }
+        }
+        if (mi >= 0 && m < s / N) break;                  // lo que sigue queda más lejos
+      }
+      if (mi < 0) return null;
+      const a = I[mi] * C, b = I[mi + 1] * C, c = I[mi + 2] * C, n = cruz([V[b] - V[a], V[b + 1] - V[a + 1], V[b + 2] - V[a + 2]], [V[c] - V[a], V[c + 1] - V[a + 1], V[c + 2] - V[a + 2]]);
+      const L = (Math.hypot(...n) || 1) * (n[0] * dx + n[1] * dy + n[2] * dz > 0 ? -1 : 1);
+      return {t: m, n: [n[0] / L, n[1] / L, n[2] / L]};
+    };
+    return {seVe, golpe};
   }
 
   // ---------- WebGL ----------
@@ -52,7 +75,7 @@
         vec3 n=normalize(cross(dFdx(p),dFdy(p)));
         vec2 t=u;if(M>1.5)t+=vec2(sin(T*.7+u.y*5.),cos(T*.6+u.x*5.))*.05;vec4 c=texture2D(X,t);if(M>.5&&M<1.5&&c.a<.45)discard;
         vec3 b=q.a>.5?texture2D(Y,w).rgb:q.rgb;c.rgb=pow(c.rgb*b*1.5,vec3(.78))*mix(.74,1.06,smoothstep(.2,.85,abs(n.z)));gl_FragColor=vec4(c.rgb,M>1.5&&M<2.5?.62:1.);}`],
-    cielo: ['attribute vec2 a;varying vec3 d;uniform vec3 R,U,F;uniform vec4 Q;void main(){d=F+R*a.x/Q.x+U*a.y/Q.y;gl_Position=vec4(a,0.,1.);}',
+    cielo: ['attribute vec2 a;varying vec3 d;uniform vec3 R,U,F;uniform vec4 Q;void main(){d=F+R*a.x/Q.x+U*a.y/Q.y;gl_Position=vec4(a,.99999,1.);}',
       CAB + `varying vec3 d;uniform float T;${RUIDO}void main(){vec3 v=normalize(d);vec2 s=v.xy/(abs(v.z)+.22);s=floor(s*70.)/70.;float n=n2(s*2.2+T*.03)*.6+n2(s*5.-T*.02)*.4;
       vec3 c=mix(vec3(.05,.06,.09),vec3(.2,.21,.27),smoothstep(.35,.9,n))*(.5+.8*clamp(v.z+.3,0.,1.));gl_FragColor=vec4(c,1.);}`],
     figura: ['attribute vec3 a;attribute vec2 b;varying vec2 u;varying float l;' + VER + 'void main(){u=b;l=distance(a,E);gl_Position=ve(a);}',
@@ -61,10 +84,10 @@
     luz: ['attribute vec3 a;attribute vec4 b;attribute vec2 d;varying vec4 c;varying vec2 u;' + VER + 'void main(){c=b;u=d;gl_Position=ve(a);}',
       CAB + 'varying vec4 c;varying vec2 u;void main(){float r=length(u);if(r>1.)discard;gl_FragColor=vec4(c.rgb,c.a*(1.-r*r));}']
   };
-  let G = null, sinGL = false, ahora = null, pila, suma, figs;
+  let G = null, sinGL = false, ahora = null, pila, suma, figs, solido, mano;
   function iniciar() {
     if (G || sinGL) return G;
-    const cv = document.createElement('canvas'), g = cv.getContext('webgl', {antialias: true, alpha: false});
+    const cv = document.createElement('canvas'), g = cv.getContext('webgl', {antialias: D9F.suave, alpha: false, powerPreference: 'high-performance'});
     if (!g || !g.getExtension('OES_element_index_uint') || !g.getExtension('OES_standard_derivatives') || !window.DecompressionStream) { sinGL = true; return null; }
     const P = {};
     for (const k in SH) {
@@ -84,8 +107,8 @@
     if (!iniciar()) return false;
     const cp = Math.cos(cam.sube), F = [Math.cos(cam.giro) * cp, Math.sin(cam.giro) * cp, Math.sin(cam.sube)]; let R = [Math.sin(cam.giro), -Math.cos(cam.giro), 0], U = cruz(R, F);
     if (cam.rueda) { const s = Math.sin(cam.rueda), c = Math.cos(cam.rueda), r = R; R = mas(r.map(v => v * c), U, s); U = mas(U.map(v => v * c), r, -s); }
-    const tan = Math.tan((ancho > alto * 1.3 ? 70 : 82) * Math.PI / 360), n = 2, f = 12000;
-    ahora = {e, E: cam.p, R, U, F, ancho, alto, t, Q: [alto / ancho / tan, 1 / tan, (f + n) / (f - n), -2 * f * n / (f - n)]}; pila = []; suma = []; figs = [];
+    const tan = Math.tan((cam.fov || (ancho > alto * 1.3 ? 70 : 82)) * Math.PI / 360), n = 2, f = 12000;
+    ahora = {e, cara: !!cam.cara, E: cam.p, R, U, F, ancho, alto, t, Q: [alto / ancho / tan, 1 / tan, (f + n) / (f - n), -2 * f * n / (f - n)]}; pila = []; suma = []; figs = []; solido = []; mano = [];
     return true;
   }
   function proy(p) {                                       // [x, y, distancia] en el lienzo, o null si queda atrás
@@ -99,6 +122,17 @@
   function rayo(a, b, w, col, al) {
     const s = cruz(mas(b, a, -1), mas(a, ahora.E, -1)), m = Math.hypot(...s); if (m < 1e-6) return;
     const k = w / 2 / m; cuad(suma, [mas(a, s, -k), mas(b, s, -k), mas(b, s, k), mas(a, s, k)], color(col), al, HAZ);
+  }
+  // una mancha pegada a una pared o al piso (n: hacia dónde mira)
+  function marca(p, n, r, col, a) { const u = Math.abs(n[2]) > .9 ? [1, 0, 0] : cruz(n, [0, 0, 1]), m = Math.hypot(...u) || 1, x = u.map(v => v / m), y = cruz(n, x); cuad(pila, DISCO.map(([i, j]) => mas(mas(p, x, i * r), y, j * r)), color(col), a, DISCO); }
+  // modelo de triángulos: m = [x, y, z, normal x, y, z, r, g, b...]; ejes: adónde apuntan su x, su y y su z. enMano: el arma propia, que va encima de todo
+  function malla(m, p, [X, Y, Z], k = 1, enMano = false) {
+    const l = enMano ? mano : solido;
+    for (let i = 0; i < m.length; i += 9) {
+      const x = m[i] * k, y = m[i + 1] * k, z = m[i + 2] * k, a = m[i + 3], b = m[i + 4], c = m[i + 5];
+      const luz = enMano ? .62 + .5 * Math.max(0, c * .85 - a * .35 - b * .3) + .12 * Math.max(0, -c) : .6 + .5 * Math.max(0, X[2] * a + Y[2] * b + Z[2] * c) + .16 * Math.max(0, X[0] * a + Y[0] * b + Z[0] * c);
+      l.push(p[0] + X[0] * x + Y[0] * y + Z[0] * z, p[1] + X[1] * x + Y[1] * y + Z[1] * z, p[2] + X[2] * x + Y[2] * y + Z[2] * z, m[i + 6] * luz, m[i + 7] * luz, m[i + 8] * luz, 1, 0, 0);
+    }
   }
   // figura de cara a la cámara y siempre derecha. im: () => canvas; pie: posición de los pies
   function sprite(clave, im, pie, ancho, alto, o = {}) { figs.push({clave, im, pie, ancho, alto, o}); }
@@ -117,17 +151,18 @@
     g.viewport(0, 0, ancho, alto); g.clear(g.DEPTH_BUFFER_BIT);
     const usa = k => { const {p, u} = P[k]; g.useProgram(p); for (const n of 'ERUF') if (u[n]) g.uniform3fv(u[n], ahora[n]); if (u.Q) g.uniform4fv(u.Q, ahora.Q); if (u.T) g.uniform1f(u.T, t % 1000); return P[k]; };
     const attr = (x, l) => { for (let i = 0; i < 4; i++) g.disableVertexAttribArray(i); const total = l.reduce((s, [, n]) => s + n, 0) * 4; let d = 0; for (const [n, k] of l) { g.enableVertexAttribArray(x.a[n]); g.vertexAttribPointer(x.a[n], k, g.FLOAT, false, total, d); d += k * 4; } };
-    g.disable(g.BLEND); g.disable(g.DEPTH_TEST);
-    let x = usa('cielo'); g.bindBuffer(g.ARRAY_BUFFER, G.pant); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); attr(x, [['a', 2]]); g.drawArrays(g.TRIANGLES, 0, 3);
-    g.enable(g.DEPTH_TEST);
+    g.disable(g.BLEND); g.enable(g.DEPTH_TEST); let x;
     if (G.de !== e) subir(e);
     const mundo = agua => {
       x = usa('mundo'); g.bindBuffer(g.ARRAY_BUFFER, G.mapa); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, G.indice); for (let i = 0; i < 4; i++) g.disableVertexAttribArray(i);
       for (const [n, k, t, norma, d] of [['a', 3, g.SHORT, false, 0], ['b', 2, g.SHORT, false, 6], ['k', 2, g.UNSIGNED_SHORT, true, 10], ['c', 4, g.UNSIGNED_BYTE, true, 14]]) { g.enableVertexAttribArray(x.a[n]); g.vertexAttribPointer(x.a[n], k, t, norma, PASO, d); }
       g.uniform1i(x.u.X, 0); g.uniform1i(x.u.Y, 1); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, G.tx[e.d.g.length]); g.activeTexture(g.TEXTURE0);
-      e.d.g.forEach(([tipo, , , i0, n], i) => { if ((tipo === 2) !== agua) return; g.bindTexture(g.TEXTURE_2D, G.tx[i]); g.uniform1f(x.u.M, tipo); g.drawElements(g.TRIANGLES, n, g.UNSIGNED_INT, i0 * 4); });
+      e.d.g.forEach(([tipo, , , i0, n], i) => { if ((tipo === 2) !== agua) return; if (ahora.cara) { if (tipo === 0) g.enable(g.CULL_FACE); else g.disable(g.CULL_FACE); } g.bindTexture(g.TEXTURE_2D, G.tx[i]); g.uniform1f(x.u.M, tipo); g.drawElements(g.TRIANGLES, n, g.UNSIGNED_INT, i0 * 4); });
     };
-    mundo(false);
+    if (ahora.cara) { g.frontFace(g.CW); g.cullFace(g.BACK); }
+    mundo(false); g.disable(g.CULL_FACE);
+    const macizo = l => { if (!l.length) return; x = usa('luz'); g.bindBuffer(g.ARRAY_BUFFER, G.din); g.bufferData(g.ARRAY_BUFFER, new Float32Array(l), g.STREAM_DRAW); attr(x, [['a', 3], ['b', 4], ['d', 2]]); g.drawArrays(g.TRIANGLES, 0, l.length / 9); };
+    macizo(solido);
     if (figs.length) {
       x = usa('figura'); g.bindBuffer(g.ARRAY_BUFFER, G.din); g.activeTexture(g.TEXTURE0); g.uniform1i(x.u.X, 0);
       const m = Math.hypot(ahora.R[0], ahora.R[1]) || 1, R = [ahora.R[0] / m, ahora.R[1] / m, 0];
@@ -142,11 +177,14 @@
         g.uniform2f(x.u.O, f.o.tenue ? .5 : 1, f.o.blanco || 0); g.bufferData(g.ARRAY_BUFFER, new Float32Array(v), g.STREAM_DRAW); attr(x, [['a', 3], ['b', 2]]); g.drawArrays(g.TRIANGLES, 0, 6);
       }
     }
-    g.enable(g.BLEND); g.depthMask(false);
-    if (e.d.g.some(q => q[0] === 2)) { g.blendFunc(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA); mundo(true); }
+    // el cielo al final y solo donde no hay nada delante: es lo más caro de pintar
+    g.depthMask(false); x = usa('cielo'); g.bindBuffer(g.ARRAY_BUFFER, G.pant); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); attr(x, [['a', 2]]); g.drawArrays(g.TRIANGLES, 0, 3);
+    g.enable(g.BLEND);
+    if (e.d.g.some(q => q[0] === 2)) { g.blendFunc(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA); mundo(true); g.disable(g.CULL_FACE); }
     x = usa('luz'); g.bindBuffer(g.ARRAY_BUFFER, G.din);
     [[pila, g.ONE_MINUS_SRC_ALPHA], [suma, g.ONE]].forEach(([l, modo]) => { if (!l.length) return; g.blendFunc(g.SRC_ALPHA, modo); g.bufferData(g.ARRAY_BUFFER, new Float32Array(l), g.STREAM_DRAW); attr(x, [['a', 3], ['b', 4], ['d', 2]]); g.drawArrays(g.TRIANGLES, 0, l.length / 9); });
     g.depthMask(true);
+    if (mano.length) { g.disable(g.BLEND); g.clear(g.DEPTH_BUFFER_BIT); macizo(mano); }
     return cv;
   }
   // cam: {E, R, U, F, S: puntos por unidad a distancia 1, baja: puntos que el centro está más abajo}; jug: [[posición de los pies]...] · caja: [mínimos, máximos]
@@ -169,5 +207,5 @@
     g.disable(g.CULL_FACE);
     return cv;
   }
-  window.D9F = {aerea, CUERPO, OJOS, cargar, empieza, sprite, punto, disco, rayo, proy, fin, mas, sirve: () => !!iniciar(), ejes: () => ahora};
+  window.D9F = {suave: true, aerea, CUERPO, OJOS, cargar, empieza, sprite, punto, disco, marca, malla, rayo, proy, fin, mas, sirve: () => !!iniciar(), ejes: () => ahora};
 })();

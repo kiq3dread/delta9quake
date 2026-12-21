@@ -4,6 +4,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Jugar, beta 1.0b: todas las armas, zoom, strafe jump, teclas, sonido y medallas (`/jugar`, solo desarrolladores)**
+- Las 9 armas (teclas 1 a 9), cada una con su modelo 3D. La granada es una granada: gira, rebota y explota a los 2,5 s; el rocket tiene cuerpo y llama. El rival también las usa todas, con sus favoritas primero.
+- Zoom (clic derecho), salto más alto y física de Quake: el strafe jump gana velocidad (se ve en `ups`, tope 950).
+- En la pausa: cambiar cualquier tecla y las opciones de sonido, que son las mismas del simulador. Las teclas quedan guardadas en el navegador.
+- Medallas en pantalla con anunciador y voces, y resumen al final. Explosiones, chispas, humo, sangre y marcas en las paredes.
+- 60 Hz: el 3D se muestra directo, el cielo se pinta solo donde se ve y en tarjetas integradas no se suavizan los bordes (de 16 a 5 ms por cuadro en una Intel HD 530, a 1280x720). Si igual no alcanza, baja sola la resolución.
+- `fps.js?v=3`: agrega `golpe`, `malla`, `marca`, `suave`, `cam.fov` y `cam.cara`; el simulador no los usa y se ve igual.
+
 **Simulador Δ9™ · Jugar, beta 1.0b solo para desarrolladores (`/jugar`)**
 - 1 contra 1 en primera persona, en PC y celular, contra la simulación de un jugador real del server: recorre el mapa, pelea a su distancia y acierta con su precisión real de cada arma.
 - No está en el menú ni en Google. `/jugar` pasa por `api/jugar.js`: sin sesión de Steam pide iniciarla, y solo entra quien esté en la lista de desarrolladores (huella `sh`, más `DELTA9_DEVS` en Vercel). El juego vive en `api/_beta/jugar.html`.
