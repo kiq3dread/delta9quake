@@ -65,12 +65,25 @@
   #capa #ops .teclas button{min-width:104px;padding:.4rem .5rem;font:600 .82rem monospace} #capa #ops .teclas button.oye{border-color:var(--oro);color:var(--oro)}
   #ops .pista{min-height:1.4em;margin:8px 0;font-size:.82rem;color:#9aa2ad}
   @media (max-width:480px){#ops .teclas{grid-template-columns:1fr}}
-  #vivo{position:absolute;left:50%;top:max(76px,14%);transform:translateX(-50%);width:min(92vw,520px);max-height:66%;overflow:hidden;padding:10px 16px 12px;background:rgba(10,13,19,.8);border:1px solid #2a3040;border-radius:12px;pointer-events:none;z-index:3}
-  #vivo[hidden]{display:none} #vivo p{margin:0;text-align:center;font-size:.85rem;color:#b9c0ca} #vivo small{color:#8b93a0;margin-right:.4rem}
-  #vivo td,#vivo th{padding:.24rem .4rem;border-bottom:1px solid rgba(255,255,255,.08);text-align:right;font-variant-numeric:tabular-nums} #vivo td:first-child,#vivo th:first-child{text-align:left}
-  #vivo table,#capa table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem}
-  #capa td,#capa th{padding:.3rem .4rem;border-bottom:1px solid #232834;text-align:right} #capa td:first-child,#capa th:first-child{text-align:left}
-  @media (max-height:480px){#vivo{top:102px;left:14px;transform:none;width:min(56vw,400px);max-height:calc(100% - 150px);padding:5px 10px} #vivo p{font-size:.68rem} #vivo table{font-size:.66rem;line-height:1.2;margin-top:0} #vivo td,#vivo th{padding:0 .3rem} #vivo br{display:none}}
+  .nv{display:inline-flex;align-items:center;gap:.4em;vertical-align:middle;white-space:nowrap;font-size:.82rem} .nv b{min-width:2.9em;padding:.2em .7em;text-align:center;font:800 1em/1.2 monospace;color:#0b0c0f;background:linear-gradient(180deg,var(--c),var(--c2));clip-path:polygon(16% 0,84% 0,100% 50%,84% 100%,16% 100%,0 50%)}
+  .nv i{font-style:normal;font-weight:700;color:var(--c,#9aa2ad)} .nv.prov b{opacity:.6} #jl .nv{font-size:.72rem}
+  .foto{position:relative;flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:8px;overflow:hidden;background:#1b2030;border:2px solid var(--eq,#2c3240);font-weight:800;font-size:1.5rem;color:#8b93a0} .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .quien{flex:1;min-width:0;text-align:left} .nom{display:block;font:800 1.35rem/1.15 Inter,system-ui,sans-serif;overflow-wrap:anywhere} .lin{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:5px} .arq{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;font-weight:600;color:#d5dae2} .arq small{color:#9aa2ad;font-weight:500} .nvi{flex:none} .nvh{display:block;width:150px;height:auto;flex:none}
+  .ficha{flex-wrap:wrap} .ficha .quien{flex:1 1 200px} .ficha .mas{flex:1 1 220px} .roja,.eq.rojo{--eq:#ff5a4a} .azul{--eq:#4f9dff}
+  #vivo{position:absolute;left:50%;top:104px;transform:translateX(-50%);width:min(94vw,900px);max-height:calc(100% - 230px);overflow:hidden;padding:8px 12px 12px;background:rgba(8,10,15,.84);border:1px solid #2a3040;border-radius:12px;pointer-events:none;z-index:3}
+  #vivo[hidden]{display:none} #vivo>p{margin:0 0 8px;text-align:center;font-size:.9rem;color:#b9c0ca}
+  .eqs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0} #vivo .eqs{margin:0} .eq{min-width:0;padding:8px 12px 12px;border-radius:10px;border-top:4px solid var(--eq);background:linear-gradient(180deg,color-mix(in srgb,var(--eq) 20%,transparent),rgba(20,24,34,.5) 55%)}
+  .eq header{text-align:left;font:800 .78rem/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--eq);margin:2px 0 8px} .cab{display:flex;align-items:center;gap:10px} .rds{flex:none;font:800 4rem/.9 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+  .cue{display:flex;gap:10px;align-items:center;margin-top:8px} .din{flex:1;min-width:0} .dano{display:flex;justify-content:space-between;align-items:baseline;font-size:.88rem;color:#b9c0ca} .dano b{font-size:1.35rem;color:#fff;font-variant-numeric:tabular-nums}
+  .armas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0} .armas div{padding:3px 6px;border-radius:5px;background:rgba(0,0,0,.35);border-left:3px solid var(--a);text-align:left;line-height:1.2;white-space:nowrap} .armas span{font:700 .72rem monospace;color:var(--a);margin-right:.35rem} .armas b{font-size:.92rem;color:#fff;font-variant-numeric:tabular-nums} .armas small{display:block;min-height:1.2em;font-size:.7rem;color:#9aa2ad} #juego .armas p{grid-column:1/-1;margin:0;font-size:.82rem;text-align:left}
+  .meds{display:flex;flex-wrap:wrap;gap:2px 10px;min-height:1.3em;font-size:.78rem;font-weight:700;color:var(--oro)} .meds i{font-style:normal;font-weight:500;color:#8b93a0}
+  #capa .tarj.ancha{width:min(96vw,900px)}
+  @media (max-width:820px){#capa .nvh{width:104px} #capa .cue{gap:6px} #capa .eq{padding:8px 8px 10px} #capa .armas div{padding:3px 4px} #capa .armas span{display:block;margin:0} #capa .nom{font-size:1.1rem} #capa .rds{font-size:3.2rem}}
+  @media (max-width:560px){#jl .nv{font-size:.6rem;gap:.25em}}
+  @media (max-width:640px){#capa .eqs{grid-template-columns:1fr}}
+  @media (max-height:480px){#vivo{top:102px;left:10px;transform:none;width:min(calc(100vw - 200px),620px);max-height:calc(100% - 146px);padding:4px 6px 6px} #vivo>p{font-size:.68rem;margin:0 0 3px} #vivo .eqs{gap:6px} #vivo .eq{padding:3px 7px 5px;border-top-width:3px} #vivo header{display:none}
+    #vivo .cab{gap:6px} #vivo .foto{width:32px;height:32px;font-size:1rem} #vivo .nom{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #vivo .lin{gap:1px 8px;margin-top:1px} #vivo .nv{font-size:.64rem} #vivo .arq{font-size:.64rem} #vivo .arq small{display:none} #vivo .nvi{width:12px;height:12px} #vivo .rds{font-size:2.3rem}
+    #vivo .cue{gap:5px;margin-top:3px} #vivo .nvh{width:84px} #vivo .dano{font-size:.66rem} #vivo .dano b{font-size:.9rem} #vivo .armas{gap:2px;margin:2px 0} #vivo .armas div{padding:0 3px;border-left-width:2px} #vivo .armas span{font-size:.58rem;margin-right:.2rem} #vivo .armas b{font-size:.68rem} #vivo .armas small{display:none} #vivo .meds{font-size:.58rem;gap:0 6px}}
   #tactil{position:absolute;inset:0;z-index:3;pointer-events:none}
   #tactil[hidden]{display:none}
   #tactil button{pointer-events:auto;position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(20,24,34,.45);color:#fff;font-weight:800;touch-action:none}
@@ -93,10 +106,11 @@
   <h1>Simulador Δ9™ · Jugar</h1>
   <p class="sub">Tú contra la simulación de un jugador del server, en primera persona, en los mapas reales. El rival se mueve por el mapa y dispara con su puntería real de cada arma.</p>
   <div class="dev">Versión de prueba: la puede jugar cualquiera que inicie sesión con Steam. Puede tener errores.</div>
+  <div class="caja" id="caja-yo" hidden><label>Tú</label><div class="ficha roja" id="tuficha"></div></div>
   <div class="caja">
     <label for="rival">Rival</label>
     <select id="rival"><option>Cargando jugadores…</option></select>
-    <div class="ficha" id="ficha"></div>
+    <div class="ficha azul" id="ficha"></div>
   </div>
   <div class="caja fila">
     <div><label for="mapa">Mapa</label><select id="mapa"><option>Cargando mapas…</option></select></div>
@@ -130,6 +144,7 @@
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
 </div>
 <script src="personajes.js?v=4"></script>
+<script src="nivel.js?v=1"></script>
 <script src="pisos.js?v=3"></script>
 <script src="fps.js?v=3"></script>
 <script src="sonido.js?v=9"></script>
@@ -172,24 +187,33 @@ function perfil(p) {                              // lo que el rival sabe hacer,
 }
 const colorTipo = t => TIPOS[t] ? TIPOS[t].color : '#e6ebf2';
 const personaje = p => D9P.POR_ID[ELEGIDOS[p.sh]] ? ELEGIDOS[p.sh] : D9P.porDefecto(p.id);
-let YO_SH = null;                                 // quien inició sesión con Steam: habla con la voz de su personaje
-const mio = () => personaje((D && D.players || []).find(p => YO_SH && p.sh === YO_SH) || {id: 0, sh: YO_SH});
+let YO_SH = null, YO = null;                      // quien inició sesión con Steam: habla con la voz de su personaje y sale con su ficha
+const enStats = () => { const l = D && D.players || [], n = s => limpio(s).trim().toLowerCase(); return YO_SH && l.find(p => p.sh === YO_SH) || YO && YO.player && l.find(p => n(p.name) === n(YO.player)) || null; };
+const mio = () => personaje(enStats() || {id: 0, sh: YO_SH});
+// los dos lados de la partida: rojo eres tú, azul es el rival
+function lado2(q, p) {
+  if (q === 'el') { const x = (D.players || []).find(y => y.id === p.id) || {}; return {q, eq: 'azul', nombre: p.nombre, foto: x.avatar, d: D9NV.de(p.id)}; }
+  const x = enStats(); return {q, eq: 'rojo', nombre: x ? limpio(x.name) : YO && YO.name || 'Tú', foto: x && x.avatar || YO && YO.avatar, d: D9NV.de(x ? x.id : null)};
+}
+const COL_EQ = {rojo: '#ff5a4a', azul: '#4f9dff'};
+const foto = l => `<span class="foto">${esc((l.nombre.match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase())}${/^https:\/\//.test(l.foto || '') ? `<img src="${esc(l.foto)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
+const quienEs = l => `${foto(l)}<div class="quien"><b class="nom">${esc(l.nombre)}</b><div class="lin">${D9NV.placa(l.d)}<span class="arq">${D9NV.icono(l.d, 18)}${esc(l.d.arq || 'Sin arquetipo')}${l.d.rar ? `<small>${esc(l.d.rar)}</small>` : ''}</span></div></div>`;
 const voz = o => o === J.yo ? mio() : personaje(J.p), quien = o => o === J.yo ? 'yo' : 'el';
 
 async function cargar() {
   const [d, mr, ind] = await Promise.all([fetch('stats.json').then(r => r.json()), fetch('mapas-reales.json').then(r => r.json()), fetch('mapas/indice.json?v=1').then(r => r.json())]);
-  D = d; (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
+  D = d; D9NV.preparar(d); (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
   PERF = (d.players || []).filter(p => p.modes && p.modes.ca && p.modes.ca.matches >= 3 && p.modes.ca.rounds > 0).map(perfil)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', {sensitivity: 'base'}));
   fetch('/api/personaje').then(r => r.ok ? r.json() : null).then(j => { if (j && j.elegidos) { ELEGIDOS = j.elegidos; ficha(); } }).catch(() => {});
-  fetch('/api/steam/me', {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.logged) YO_SH = j.sh; }).catch(() => {});
+  fetch('/api/steam/me', {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.logged) { YO_SH = j.sh; YO = j; if (J) J.lados = null; tuFicha(); } }).catch(() => {});
   const hay = await Promise.all(mr.aprendidos.map(id => fetch(`mapas/3d/${id}.bin?v=2`, {method: 'HEAD'}).then(r => r.ok ? id : null).catch(() => null)));
   MAPAS = hay.filter(Boolean).map(id => ({id, nombre: (mr.nombres || {})[id] || id, real: ind[id] || null}));
-  $('#rival').innerHTML = PERF.map(p => `<option value="${p.id}">${esc(p.nombre)} · ELO ${p.elo || '–'}</option>`).join('');
+  $('#rival').innerHTML = PERF.map(p => `<option value="${p.id}">${esc(p.nombre)} · ${D9NV.de(p.id).v == null ? 'sin nivel' : `${D9NV.de(p.id).t.n} ${D9NV.de(p.id).v}`} · ELO ${p.elo || '–'}</option>`).join('');
   const r = PERF[Math.floor(Math.random() * PERF.length)]; if (r) $('#rival').value = r.id;
   $('#mapa').innerHTML = MAPAS.map(m => `<option value="${m.id}">${esc(m.nombre)}</option>`).join('');
   if (MAPAS.some(m => m.id === 'thunderstruck')) $('#mapa').value = 'thunderstruck';
-  ficha(); $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; leeJugadas();
+  ficha(); tuFicha(); $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; leeJugadas();
 }
 // ===================== partidas jugadas (api/jugadas.js) =====================
 let JUG = null, jLista = 'mias';
@@ -205,6 +229,7 @@ async function guardaJugada(j) {
     if (!r.ok) throw 0; aviso('Partida guardada.'); leeJugadas();
   } catch { aviso('No se pudo guardar esta partida.'); }
 }
+const placaN = n => { const d = D9NV.deNombre(n); return d && d.v != null ? D9NV.placa(d) : ''; };
 function verJugadas() {
   const L = $('#jl'), R = $('#jr'), mias = jLista === 'mias'; document.querySelectorAll('.jp button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === jLista));
   R.innerHTML = ''; if (!JUG || JUG.error) { L.innerHTML = `<p class="jn">${JUG ? 'No se pudieron cargar las partidas.' : 'Cargando…'}</p>`; return; }
@@ -212,15 +237,18 @@ function verJugadas() {
   if (mias && t.j) R.innerHTML = [[t.j, 'jugadas'], [t.g, 'ganadas'], [Math.round(t.g / t.j * 100) + '%', 'victorias'], [num(Math.round(t.d / t.j)), 'daño por partida']].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('');
   if (!l.length) { L.innerHTML = `<p class="jn">${mias ? 'Todavía no terminas ninguna partida. Cuando juegues una, aparece aquí.' : 'Todavía nadie ha terminado una partida.'}</p>`; return; }
   const cuando = f => new Date(f).toLocaleString('es-CL', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false}), mapa = id => (MAPAS.find(m => m.id === id) || {nombre: id}).nombre, dif = {'0.6': 'Fácil', '1': 'Real', '1.25': 'Difícil'};
-  L.innerHTML = `<table><tr>${mias ? '' : '<th>Jugador</th>'}<th>Resultado</th><th>Rival y mapa</th><th class="o">Puntería</th><th class="n o">Daño</th><th class="n o">Medallas</th><th class="n">Fecha</th></tr>${l.map(p => `<tr>${mias ? '' : `<td>${p.mia ? '<b>' + esc(p.n) + '</b>' : esc(p.n)}</td>`}<td class="${p.y > p.e ? 'g' : 'p'}">${p.y > p.e ? 'Ganó' : 'Perdió'} ${+p.y}–${+p.e}</td><td>${esc(p.r)}<small>${esc(mapa(p.m))}</small></td><td class="o">${dif[p.dif] || ''}</td><td class="n o">${num(+p.dy)} – ${num(+p.de)}</td><td class="n o">${+p.md}</td><td class="n">${cuando(p.f)}</td></tr>`).join('')}</table>`;
+  L.innerHTML = `<table><tr>${mias ? '' : '<th>Jugador</th>'}<th>Resultado</th><th>Rival y mapa</th><th class="o">Puntería</th><th class="n o">Daño</th><th class="n o">Medallas</th><th class="n">Fecha</th></tr>${l.map(p => `<tr>${mias ? '' : `<td>${p.mia ? '<b>' + esc(p.n) + '</b>' : esc(p.n)} ${placaN(p.n)}</td>`}<td class="${p.y > p.e ? 'g' : 'p'}">${p.y > p.e ? 'Ganó' : 'Perdió'} ${+p.y}–${+p.e}</td><td>${esc(p.r)} ${placaN(p.r)}<small>${esc(mapa(p.m))}</small></td><td class="o">${dif[p.dif] || ''}</td><td class="n o">${num(+p.dy)} – ${num(+p.de)}</td><td class="n o">${+p.md}</td><td class="n">${cuando(p.f)}</td></tr>`).join('')}</table>`;
 }
 document.querySelectorAll('.jp button').forEach(b => b.addEventListener('click', () => { jLista = b.dataset.l; verJugadas(); }));
 function ficha() {
   const p = PERF.find(x => x.id === +$('#rival').value); if (!p) return;
-  const t = TIPOS[p.tipo];
-  $('#ficha').innerHTML = `<canvas width="16" height="20"></canvas><div><b>${esc(p.nombre)}</b> <small>${t ? esc(t.name || t.nombre || p.tipo) : 'sin tipo'} · ${p.partidas} partidas · ${Math.round(p.dpr)} de daño por round</small>
+  $('#ficha').innerHTML = `${quienEs(lado2('el', p))}<canvas width="16" height="20"></canvas>${D9NV.hex(D9NV.de(p.id), COL_EQ.azul)}<div class="mas"><small>${p.partidas} partidas · ${Math.round(p.dpr)} de daño por round</small>
     <div class="arms">${p.real.map(k => `<span style="color:${ARMAS[k].col}">${ARMAS[k].corto} ${Math.round(p.punt[k] * 100)}%</span>`).join('')}</div></div>`;
   D9P.dibujar($('#ficha canvas').getContext('2d'), personaje(p), 'b', colorTipo(p.tipo), 0, 0, 1, 0, -1);
+}
+function tuFicha() {                              // tu propia ficha: sale cuando ya se sabe quién eres
+  if (!D || !YO) return; const l = lado2('yo'); $('#caja-yo').hidden = false;
+  $('#tuficha').innerHTML = `${quienEs(l)}${l.d.v == null ? '' : D9NV.hex(l.d, COL_EQ.rojo)}${l.d.v == null ? '<div class="mas"><small>Tu nivel aparece cuando juegues 10 rounds de Clan Arena en el server.</small></div>' : ''}`;
 }
 $('#rival').addEventListener('change', ficha);
 
@@ -311,7 +339,7 @@ function nuevoRound() {
     lado: Math.random() < .5 ? 1 : -1, tl: 0, ta: 0, chequeo: 0, flash: 0, paso: 0, lgT: 0, tele: 0});
   J.cohetes = []; J.efectos = []; J.numeros = []; J.parts = []; J.marcas = []; J.t = 0;
   J.fase = 'cuenta'; J.cuenta = {q: 3, t: .6};
-  J.msg = {txt: `ROUND ${J.n}`, sub: `${J.p.nombre} · ${J.m.nombre}`, t: 1.2, col: '#ffb020'};
+  J.msg = {txt: `ROUND ${J.n}`, sub: `${J.p.nombre}${D9NV.de(J.p.id).v == null ? '' : ` (${D9NV.de(J.p.id).t.n} ${D9NV.de(J.p.id).v})`} · ${J.m.nombre}`, t: 1.2, col: '#ffb020'};
 }
 
 // ===================== movimiento =====================
@@ -693,7 +721,7 @@ boton('#b-zoom', () => { ent.zoom = !ent.zoom; $('#b-zoom').classList.toggle('si
 boton('#b-pausa', () => pausar());
 
 // ===================== pausa y pantallas =====================
-function capa(html) { oye = null; $('#tarj').innerHTML = html; $('#capa').hidden = !html; }
+function capa(html) { oye = null; $('#tarj').innerHTML = html; $('#tarj').classList.toggle('ancha', html.includes('class="eqs"')); $('#capa').hidden = !html; }
 const SONIDOS = [['musica', '♪ Música'], ['efectos', '🔊 Efectos'], ['voces', '🗣 Voces'], ['anunciador', '📣 Anunciador']];
 function opciones() {                             // sonido (los mismos ajustes del simulador, se guardan juntos) y teclas
   const o = $('#ops'); if (!o) return; const aj = D9S.ajustes, v = Math.round(aj.vol * 100);
@@ -730,7 +758,7 @@ $('#capa').addEventListener('click', e => {
 });
 function pausar() {
   if (!J || J.fase === 'final') return; J.pausa = true; ent.fuego = false; for (const k in T) T[k] = false;
-  capa(`<h2>Pausa</h2><p>${J.sc.yo} – ${J.sc.el} contra ${esc(J.p.nombre)}</p><div class="bts"><button class="si" data-a="seguir">Seguir</button><button data-a="salir">Salir</button></div><div id="ops"></div>`); opciones();
+  capa(`<h2>Pausa</h2><p>${J.sc.yo} – ${J.sc.el} contra ${esc(J.p.nombre)} ${D9NV.placa(D9NV.de(J.p.id))}</p><div class="bts"><button class="si" data-a="seguir">Seguir</button><button data-a="salir">Salir</button></div><div id="ops"></div>`); opciones();
   const b = $('#tarj [data-a=seguir]'), falta = 1150 - (performance.now() - soltado);      // recién soltado: Chrome no lo devuelve todavía
   if (!TACTIL && falta > 0) { b.disabled = true; setTimeout(() => { b.disabled = false; }, falta); }
 }
@@ -739,26 +767,31 @@ function salir() {
   J = null; capa(''); if (document.pointerLockElement) document.exitPointerLock(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   D9S.parar(); $('#juego').hidden = true; $('#juego').classList.remove('activo'); $('#menu').hidden = false; $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar';
 }
-function tablaJuego(vivo) {                       // las estadísticas de la partida: al final y, con Tab, mientras juegas
-  const pc = s => s.t ? (vivo ? `<small>${s.a}/${s.t}</small> ` : '') + Math.round(s.a / s.t * 100) + '%' : '–';
-  const meds = q => Object.keys(MED).filter(k => J.med[q][k]).map(k => `<span title="${MED[k][2]}" style="white-space:nowrap">${MED[k][0]} ${MED[k][1]}${J.med[q][k] > 1 ? ' x' + J.med[q][k] : ''}</span>`).join('<br>') || '–';
-  return `<table><tr><th></th><th>Tú</th><th>${esc(J.p.nombre)}</th></tr>
-    ${vivo ? `<tr><td>Rounds ganados</td><td>${J.sc.yo}</td><td>${J.sc.el}</td></tr>` : ''}<tr><td>Daño hecho</td><td>${Math.round(J.dmg.yo)}</td><td>${Math.round(J.dmg.el)}</td></tr>
-    ${ORDEN.filter(k => J.st.yo[k].t || J.st.el[k].t).map(k => `<tr><td style="color:${ARMAS[k].col}">Precisión ${ARMAS[k].corto}</td><td>${pc(J.st.yo[k])}</td><td>${pc(J.st.el[k])}</td></tr>`).join('')}
-    <tr style="vertical-align:top"><td style="color:var(--oro)">Medallas</td><td>${meds('yo')}</td><td>${meds('el')}</td></tr></table>`;
-}
+// las estadísticas de la partida, separadas por equipo: al final y, con Tab, mientras juegas
+const datosEq = q => {
+  const usadas = ORDEN.filter(k => J.st.yo[k].t || J.st.el[k].t), meds = Object.keys(MED).filter(k => J.med[q][k]);
+  return `<div class="dano"><span>Daño hecho</span><b>${Math.round(J.dmg[q])}</b></div>
+    <div class="armas">${usadas.length ? usadas.map(k => { const s = J.st[q][k]; return `<div style="--a:${ARMAS[k].col}"><span>${ARMAS[k].corto}</span><b>${s.t ? Math.round(s.a / s.t * 100) + '%' : '–'}</b><small>${s.t ? `${s.a}/${s.t}` : ''}</small></div>`; }).join('') : '<p>Sin disparos todavía</p>'}</div>
+    <div class="meds">${meds.map(k => `<span title="${MED[k][2]}">${MED[k][0]} ${MED[k][1]}${J.med[q][k] > 1 ? ' x' + J.med[q][k] : ''}</span>`).join('') || '<i>Sin medallas</i>'}</div>`;
+};
+const tablero = () => `<div class="eqs">${['yo', 'el'].map(q => { const l = lado2(q, J.p); return `<section class="eq ${l.eq}" aria-label="Equipo ${l.eq}: ${esc(l.nombre)}"><header><span>Equipo ${l.eq}${q === 'yo' ? ' · tú' : ''}</span></header>
+  <div class="cab">${quienEs(l)}<strong class="rds" data-r="${q}" aria-label="Rounds ganados">${J.sc[q]}</strong></div><div class="cue">${D9NV.hex(l.d, COL_EQ[l.eq])}<div class="din" data-d="${q}">${datosEq(q)}</div></div></section>`; }).join('')}</div>`;
 let vivoT = 0;
 function verVivo(ahora) {                         // mientras se mantiene la tecla; el juego sigue
   const v = $('#vivo'), si = !J.pausa && J.fase !== 'final' && (baja('stats') || !!ent.stats);
-  if (si && (v.hidden || ahora - vivoT > 200)) { vivoT = ahora; v.innerHTML = `<p><b>Round ${J.n}</b> · ${esc(J.m.nombre)} · gana quien llega a ${J.meta}</p>${tablaJuego(true)}`; }
+  if (si && v.hidden) { vivoT = ahora; v.innerHTML = `<p></p>${tablero()}`; }
+  if (si && (v.hidden || ahora - vivoT > 200)) {      // solo cambian los números: las fotos no se vuelven a cargar
+    vivoT = ahora; v.firstChild.innerHTML = `<b>Round ${J.n}</b> · ${esc(J.m.nombre)} · gana quien llega a ${J.meta}`;
+    for (const q of ['yo', 'el']) { v.querySelector(`[data-r=${q}]`).textContent = J.sc[q]; v.querySelector(`[data-d=${q}]`).innerHTML = datosEq(q); }
+  }
   if (v.hidden === si) v.hidden = !si;
 }
 function pantallaFinal() {
   J.fase = 'final'; if (document.pointerLockElement) document.exitPointerLock();
   const gano = J.sc.yo > J.sc.el;
   if (gano) D9S.ganar(); D9S.decir(voz(gano ? J.yo : J.el), 'gana', gano ? 'yo' : 'el', {espera: .4});
-  capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--rojo)'}">${gano ? '¡Ganaste!' : 'Ganó ' + esc(J.p.nombre)}</h2><p><b>${J.sc.yo} – ${J.sc.el}</b> · ${esc(J.m.nombre)}</p>
-    ${tablaJuego()}
+  capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--rojo)'}">${gano ? '¡Ganaste!' : 'Ganó ' + esc(J.p.nombre)}</h2><p>${esc(J.m.nombre)} · ganaba quien llegaba a ${J.meta}</p>
+    ${tablero()}
     <p style="font-size:.82rem">La precisión del rival en sus partidas reales: ${J.p.real.map(k => `${ARMAS[k].corto} ${Math.round(J.p.punt[k] * 100)}%`).join(' · ')}</p>
     <p id="guardada" role="status" style="font-size:.82rem">Guardando…</p>
     <div class="bts"><button class="si" data-a="otra">Otra vez</button><button data-a="salir">Cambiar rival o mapa</button></div>`);
@@ -957,8 +990,8 @@ function hud(t, u) {
   // nombre del rival sobre la cabeza, solo si se ve
   if (el.vida > 0 && el.ve !== undefined && J.e.seVe(ojo(yo), ojo(el))) {
     const q = enPant([el.w[0], el.w[1], el.w[2] + 72]);
-    if (q) { const z = clamp(500 / q[2], .7, 1.2) * u; ctx.font = `600 ${13 * z}px Inter, system-ui, sans-serif`; const w = ctx.measureText(J.p.nombre).width + 12 * z;
-      ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(q[0] - w / 2, q[1] - 18 * z, w, 16 * z); ctx.fillStyle = '#b8d8ff'; ctx.fillText(J.p.nombre, q[0], q[1] - 6 * z); }
+    if (q) { const z = clamp(500 / q[2], .7, 1.2) * u; ctx.font = `600 ${13 * z}px Inter, system-ui, sans-serif`; const nv = D9NV.de(J.p.id), pn = nv.v == null ? '' : `  ${nv.t.n} ${nv.v}`, wn = ctx.measureText(J.p.nombre).width, w = wn + ctx.measureText(pn).width + 12 * z;
+      ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(q[0] - w / 2, q[1] - 18 * z, w, 16 * z); ctx.textAlign = 'left'; ctx.fillStyle = '#b8d8ff'; ctx.fillText(J.p.nombre, q[0] - w / 2 + 6 * z, q[1] - 6 * z); if (pn) { ctx.fillStyle = nv.t.c; ctx.fillText(pn, q[0] - w / 2 + 6 * z + wn, q[1] - 6 * z); } ctx.textAlign = 'center'; }
   }
   for (const n of J.numeros) { const q = enPant(mas(n.p, [0, 0, 1], n.t * 50)); if (!q) continue; ctx.globalAlpha = 1 - n.t / .9; ctx.font = `800 ${20 * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = n.col; ctx.strokeStyle = '#000'; ctx.lineWidth = 3 * u; ctx.strokeText(n.txt, q[0], q[1]); ctx.fillText(n.txt, q[0], q[1]); }
   ctx.globalAlpha = 1;
@@ -991,10 +1024,18 @@ function hud(t, u) {
     ctx.fillStyle = k === yo.arma ? ARMAS[k].col : 'rgba(20,24,32,.6)'; ctx.fillRect(x - m, y, m * 2, 22 * u); ctx.fillStyle = k === yo.arma ? '#0b0d12' : '#fff'; ctx.fillText((TACTIL ? '' : corta(B[k]) + ' ') + ARMAS[k].corto, x, y + 15 * u, m * 2 - 4 * u);
   });
   if (!TACTIL) { const v = Math.hypot(yo.v[0], yo.v[1]); ctx.fillStyle = v > 340 ? '#5ef08a' : 'rgba(255,255,255,.55)'; ctx.fillText(`${Math.round(v)} ups`, cx, H - 52 * u); }
-  ctx.font = `800 ${22 * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = 'rgba(0,0,0,.55)'; const nom = `${J.sc.el} ${J.p.nombre.slice(0, 12).toUpperCase()}`, am = Math.max(120 * u, ctx.measureText(nom).width + 24 * u); ctx.fillRect(cx - am, 10 * u, am * 2, 34 * u);
-  J.marcaY = 62 * u; ctx.fillStyle = '#ff7a6e'; ctx.textAlign = 'right'; ctx.fillText(`TÚ ${J.sc.yo}`, cx - 10 * u, 35 * u); ctx.fillStyle = '#7fb8ff'; ctx.textAlign = 'left'; ctx.fillText(nom, cx + 10 * u, 35 * u);
-  ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('–', cx, 35 * u);
-  if (J.fase === 'pelea') { ctx.font = `600 ${12 * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText(`Round ${J.n} · ${Math.max(0, Math.ceil(T_MAX - J.t))} s`, cx, 58 * u); }
+  // marcador: rojo a la izquierda, azul a la derecha; rounds grandes, nombre y su nivel con el rango
+  const L2 = J.lados || (J.lados = [lado2('yo'), lado2('el', J.p)].map(l => ({...l, corto: [...l.nombre].length > 16 ? [...l.nombre].slice(0, 15).join('') + '…' : l.nombre}))), my = (TACTIL ? 6 : 10) * u, mh = (TACTIL ? 40 : 54) * u, f1 = (TACTIL ? 32 : 44) * u, f2 = (TACTIL ? 16 : 22) * u, tope = (TACTIL ? 130 : 230) * u, nx0 = (TACTIL ? 46 : 62) * u;
+  ctx.font = `800 ${f2}px Inter, system-ui, sans-serif`; const an2 = Math.min(tope, Math.max(90 * u, ...L2.map(l => ctx.measureText(l.corto).width))) + nx0 + 14 * u;
+  J.marcaY = 62 * u;
+  L2.forEach((l, i) => {
+    const s = i ? 1 : -1, x = cx + s * nx0, c = COL_EQ[l.eq]; ctx.fillStyle = 'rgba(8,10,15,.62)'; ctx.fillRect(i ? cx : cx - an2, my, an2, mh); ctx.fillStyle = c; ctx.fillRect(i ? cx + an2 - 4 * u : cx - an2, my, 4 * u, mh);
+    ctx.textAlign = 'center'; ctx.font = `800 ${f1}px Inter, system-ui, sans-serif`; ctx.fillStyle = '#fff'; ctx.fillText(J.sc[l.q], cx + s * nx0 * .55, my + mh / 2 + f1 * .36);
+    ctx.textAlign = i ? 'left' : 'right'; ctx.font = `800 ${f2}px Inter, system-ui, sans-serif`; ctx.fillStyle = i ? '#8fc1ff' : '#ff8a7e'; ctx.fillText(l.corto, x, my + mh * .45, tope);
+    ctx.font = `700 ${(TACTIL ? 11 : 14) * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = l.d.v == null ? '#aab1bb' : l.d.t.c; ctx.fillText(l.d.v == null ? 'Sin nivel' : `⬢ ${l.d.v} ${l.d.t.n}`, x, my + mh * .84);
+  });
+  ctx.textAlign = 'center'; ctx.font = `800 ${f2}px Inter, system-ui, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText('–', cx, my + mh / 2 + f2 * .3);
+  if (J.fase === 'pelea') { ctx.font = `600 ${12 * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText(`Round ${J.n} · ${Math.max(0, Math.ceil(T_MAX - J.t))} s`, cx, (TACTIL ? 60 : 82) * u); }
   ctx.font = `700 ${10 * u}px monospace`; ctx.fillStyle = 'rgba(255,176,32,.7)'; ctx.textAlign = 'left'; ctx.fillText(`SIMULADOR Δ9™ · BETA 1.0b · ${CAL.fps} fps`, 12 * u, TACTIL ? H - 10 * u : 18 * u);
   if (J.avisos.length) {                          // medalla: aparece grande, se asienta y se va
     const m = J.avisos[0], [ic, nom, por] = MED[m.k], fin = J.avisos.length > 1 ? .9 : 2, k = 1 + Math.max(0, .18 - m.t) * 3.5, col = m.k === 'HOLYSHIT' ? '#ff6b4a' : '#ffd23f';

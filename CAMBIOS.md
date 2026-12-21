@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Jugar: estadísticas por equipo, con nivel, rango y arquetipo (`/jugar`)**
+- Tab y pantalla final: equipo rojo (tú) y azul (rival) por separado, con foto, nombre y rounds grandes, arquetipo, hexágono, nivel de skill y rango.
+- El nivel y el rango salen también en el marcador, sobre el rival, en la pausa, al elegir rival, en tu ficha y en las partidas jugadas.
+- Nuevo `nivel.js`: copia de los rangos, ejes, íconos y fórmulas de `stats.html` (Clan Arena). Si allá cambian, hay que cambiarlos aquí.
+
 **Jugar: estadísticas en vivo con Tab (`/jugar`)**
 - Manteniendo Tab (se puede cambiar) se ven rounds, daño, precisión por arma y medallas de los dos, sin pausar. En celular, tocando el marcador.
 
