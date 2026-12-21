@@ -245,7 +245,7 @@
   const EXTRA = {jesus: {dolor: [11, 12], celebra: [13, 14, 15, 16, 17], poder: [18, 19], muerte: [20, 21], gana: [22]}};      // frases de más, al final de su archivo
   const frasesDe = (pj, que) => VOCES[que].concat(EXTRA[pj] ? EXTRA[pj][que] : []);
   const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15}, MAX_VOCES = 18;
-  const aj = {musica: true, efectos: true, voces: true, anunciador: true, vol: .6};
+  const aj = {musica: true, efectos: true, voces: true, anunciador: true, vol: .6, cancion: 'azar'};      // cancion: 'azar' o una de CANCIONES
   try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) for (const k in aj) if (typeof g[k] === typeof aj[k]) aj[k] = g[k]; } catch { /* ajustes de fábrica */ }
   let cx = null, gMaster, gMus, gFx, gVoz, gAnu, obrero, voces = 0, sonando = null, pedida = null, buf = {};
   const hechos = new Map(), ultimo = {};
@@ -334,6 +334,14 @@
     hay: !!AC, CANCIONES, ajustes: aj, calcular,
     nombre: id => CANCIONES[id] ? CANCIONES[id].nombre : '',
     empezar(id) { if (!abrir() || !CANCIONES[id]) return; if (sonando && sonando.que === id) return; tocar(id, true); if (!buf['m-triunfo']) pedir('triunfo'); },
+    temas: () => Object.keys(CANCIONES).filter(k => k !== 'triunfo').map(k => [k, CANCIONES[k].nombre]),
+    // la que eligió el visitante o, si es al azar, una distinta de la anterior
+    cual(antes) { if (CANCIONES[aj.cancion]) return aj.cancion; const l = Object.keys(CANCIONES).filter(k => k !== 'triunfo' && k !== antes); return l[Math.floor(Math.random() * l.length)]; },
+    // elegir la canción: si hay una sonando, cambia al tiro (al azar deja la que suena)
+    elegirCancion(id) {
+      D9S.ajustar({cancion: CANCIONES[id] ? id : 'azar', musica: true}); const q = sonando ? sonando.que : pedida;
+      if (cx && CANCIONES[id] && q && q !== 'triunfo' && q !== id) tocar(id, true);
+    },
     ganar() { if (cx) tocar('triunfo', false); },
     parar() { if (cx) { parar(); callar(); } },
     voces(lista) { [...new Set(lista)].forEach(cargarVoz); cargarVoz('locutor'); },

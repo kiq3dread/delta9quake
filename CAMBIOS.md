@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Elegir la música, buscador con avatar, skill y ELO, y avatar de Steam en las fichas (`buscador.js`, `sonido.js`, `simulador.html`, `/jugar`)**
+- Se puede elegir entre las 3 canciones (Puente levadizo, Cobre vivo, Cielo abierto) o dejarla al azar: en el simulador, junto al botón Música; en `/jugar`, antes de empezar y en la pausa. Cambia al momento y vale para las dos páginas (se guarda en el navegador).
+- La lista del buscador muestra avatar de Steam, nivel de skill, ELO y tipo. `/jugar` usa ese mismo buscador para elegir rival; el código es común (`buscador.js`).
+- El avatar de Steam sale también en cada jugador de Armar pelea, con su nivel, y en la ficha "Tu personaje".
+
 **«Jugar» pasa del menú a una pestaña del Simulador, y menú sin cortes**
 - Se quitó «Jugar» del menú de todas las páginas. Ahora es la pestaña «Jugar online» del Simulador (`simulador.html#jugar`), con una captura del juego y el botón a `/jugar`; sin sesión, el botón lleva a entrar con Steam.
 - Portada: el banner del simulador tiene el botón «Juega 1v1 · versión 1.0b».

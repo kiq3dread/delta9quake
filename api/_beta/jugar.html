@@ -26,6 +26,7 @@
   label{display:block;font:700 .72rem/1 monospace;letter-spacing:.1em;color:#8b93a0;text-transform:uppercase;margin:0 0 .45rem}
   select{width:100%;padding:.65rem .7rem;border-radius:8px;border:1px solid #2c3240;background:#0c0f15;color:var(--tinta)}
   .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fila .todo{grid-column:1/-1} #ops .rc{font-size:.88rem;padding:.45rem .5rem}
   .ficha{display:flex;gap:12px;align-items:center;margin-top:12px}
   .ficha canvas{width:48px;height:60px;image-rendering:pixelated;flex:none}
   .ficha small{color:#9aa2ad}
@@ -117,7 +118,7 @@
   <div class="caja" id="caja-yo" hidden><label>Tú</label><div class="ficha roja" id="tuficha"></div></div>
   <div class="caja">
     <label for="rival">Rival</label>
-    <select id="rival"><option>Cargando jugadores…</option></select>
+    <div class="d9c"><input type="text" id="rival" placeholder="Cargando jugadores…" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
     <div class="ficha azul" id="ficha"></div>
   </div>
   <div class="caja fila">
@@ -125,6 +126,7 @@
     <div><label for="rounds">Gana quien llega a</label><select id="rounds"><option value="3">3 rounds</option><option value="5" selected>5 rounds</option><option value="7">7 rounds</option></select></div>
     <div><label for="dif">Puntería del rival</label><select id="dif"><option value=".6">Fácil (60% de la real)</option><option value="1" selected>Real</option><option value="1.25">Difícil (125%)</option></select></div>
     <div><label for="sens">Sensibilidad (0 a 10)</label><div id="sens0"></div></div>
+    <div class="todo"><label for="cancion0">Música</label><select id="cancion0" class="rc"></select></div>
   </div>
   <button id="jugar" disabled>Cargando…</button>
   <div class="caja ayuda" style="margin-top:14px">
@@ -157,7 +159,8 @@
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=4"></script>
 <script src="choque.js?v=2"></script>
-<script src="sonido.js?v=9"></script>
+<script src="sonido.js?v=10"></script>
+<script src="buscador.js?v=1"></script>
 <script src="/chat.js?v=2"></script>
 <script>
 'use strict';
@@ -194,7 +197,7 @@ function perfil(p) {                              // lo que el rival sabe hacer,
     peso[k] = (m[k] != null ? m[k] : 0) + (w.kills || 0) / 60 + ('rl lg rg'.includes(k) ? .08 : k === 'g' ? .03 : 'sg gl pg'.includes(k) ? .035 : .015);      // m[k]: parte de su daño con esa arma
   }
   const suma = ORDEN.reduce((t, k) => t + peso[k], 0); for (const k of ORDEN) peso[k] = peso[k] / suma + .04;      // sus armas favoritas mandan, pero de vez en cuando saca las otras
-  return {real, id: p.id, sh: p.sh, nombre: limpio(p.name), tipo: st.primary || null, punt, peso, dpr: c.dmgPerRound, elo: c.elo, partidas: c.matches};
+  return {real, id: p.id, sh: p.sh, nombre: limpio(p.name), tipo: st.primary || null, punt, peso, dpr: c.dmgPerRound, elo: c.elo, partidas: c.matches, n: c.matches};
 }
 const colorTipo = t => TIPOS[t] ? TIPOS[t].color : '#e6ebf2';
 const personaje = p => D9P.POR_ID[ELEGIDOS[p.sh]] ? ELEGIDOS[p.sh] : D9P.porDefecto(p.id);
@@ -203,25 +206,27 @@ const enStats = () => { const l = D && D.players || [], n = s => limpio(s).trim(
 const mio = () => personaje(enStats() || {id: 0, sh: YO_SH});
 // los dos lados de la partida: rojo eres tú, azul es el rival
 function lado2(q, p) {
-  if (q === 'el') { const x = (D.players || []).find(y => y.id === p.id) || {}; return {q, eq: 'azul', nombre: p.nombre, foto: x.avatar, d: D9NV.de(p.id)}; }
-  const x = enStats(); return {q, eq: 'rojo', nombre: x ? limpio(x.name) : YO && YO.name || 'Tú', foto: x && x.avatar || YO && YO.avatar, d: D9NV.de(x ? x.id : null)};
+  if (q === 'el') { return {q, eq: 'azul', nombre: p.nombre, foto: D9B.url(p.id, p.nombre), d: D9NV.de(p.id)}; }
+  const x = enStats(); return {q, eq: 'rojo', nombre: x ? limpio(x.name) : YO && YO.name || 'Tú', foto: x && D9B.url(x.id, x.name) || YO && YO.avatar, d: D9NV.de(x ? x.id : null)};
 }
 const COL_EQ = {rojo: '#ff5a4a', azul: '#4f9dff'};
 const foto = l => `<span class="foto">${esc((l.nombre.match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase())}${/^https:\/\//.test(l.foto || '') ? `<img src="${esc(l.foto)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
 const quienEs = l => `${foto(l)}<div class="quien"><b class="nom">${esc(l.nombre)}</b><div class="lin">${D9NV.placa(l.d)}<span class="arq">${D9NV.icono(l.d, 18)}${esc(l.d.arq || 'Sin arquetipo')}${l.d.rar ? `<small>${esc(l.d.rar)}</small>` : ''}</span></div></div>`;
 const voz = o => o === J.yo ? mio() : personaje(J.p), quien = o => o === J.yo ? 'yo' : 'el';
 
+let RIVAL = null;                                 // el id del rival elegido
 async function cargar() {
   const [d, mr, ind] = await Promise.all([fetch('stats.json').then(r => r.json()), fetch('mapas-reales.json').then(r => r.json()), fetch('mapas/indice.json?v=1').then(r => r.json())]);
-  D = d; D9NV.preparar(d); (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
+  D = d; D9NV.preparar(d); D9B.preparar(d).then(() => { if (J) J.lados = null; ficha(); tuFicha(); }); (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
   PERF = (d.players || []).filter(p => p.modes && p.modes.ca && p.modes.ca.matches >= 3 && p.modes.ca.rounds > 0).map(perfil)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', {sensitivity: 'base'}));
   fetch('/api/personaje').then(r => r.ok ? r.json() : null).then(j => { if (j && j.elegidos) { ELEGIDOS = j.elegidos; ficha(); } }).catch(() => {});
   fetch('/api/steam/me', {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.logged) { YO_SH = j.sh; YO = j; if (J) J.lados = null; tuFicha(); } }).catch(() => {});
   const hay = await Promise.all(mr.aprendidos.map(id => fetch(`mapas/3d/${id}.bin?v=2`, {method: 'HEAD'}).then(r => r.ok ? id : null).catch(() => null)));
   MAPAS = hay.filter(Boolean).map(id => ({id, nombre: (mr.nombres || {})[id] || id, real: ind[id] || null}));
-  $('#rival').innerHTML = PERF.map(p => `<option value="${p.id}">${esc(p.nombre)} · ${D9NV.de(p.id).v == null ? 'sin nivel' : `${D9NV.de(p.id).t.n} ${D9NV.de(p.id).v}`} · ELO ${p.elo || '–'}</option>`).join('');
-  const r = PERF[Math.floor(Math.random() * PERF.length)]; if (r) $('#rival').value = r.id;
+  const r = PERF[Math.floor(Math.random() * PERF.length)]; if (r) RIVAL = r.id;
+  $('#rival').disabled = false; $('#rival').placeholder = 'Busca un jugador…';
+  D9B.combo($('#rival'), {lista: () => PERF, tipos: () => TIPOS, actual: () => RIVAL, elegir: p => { RIVAL = p.id; ficha(); }, retrato: (c, p) => D9P.dibujar(c.getContext('2d'), personaje(p), 'b', colorTipo(p.tipo), 1, 1, 1, 0, -1)});
   $('#mapa').innerHTML = MAPAS.map(m => `<option value="${m.id}">${esc(m.nombre)}</option>`).join('');
   if (MAPAS.some(m => m.id === 'thunderstruck')) $('#mapa').value = 'thunderstruck';
   ficha(); tuFicha(); $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; leeJugadas();
@@ -252,7 +257,7 @@ function verJugadas() {
 }
 document.querySelectorAll('.jp button').forEach(b => b.addEventListener('click', () => { jLista = b.dataset.l; verJugadas(); }));
 function ficha() {
-  const p = PERF.find(x => x.id === +$('#rival').value); if (!p) return;
+  const p = PERF.find(x => x.id === RIVAL); if (!p) return;
   $('#ficha').innerHTML = `${quienEs(lado2('el', p))}<canvas width="16" height="20"></canvas>${D9NV.hex(D9NV.de(p.id), COL_EQ.azul)}<div class="mas"><small>${p.partidas} partidas · ${Math.round(p.dpr)} de daño por round</small>
     <div class="arms">${p.real.map(k => `<span style="color:${ARMAS[k].col}">${ARMAS[k].corto} ${Math.round(p.punt[k] * 100)}%</span>`).join('')}</div></div>`;
   D9P.dibujar($('#ficha canvas').getContext('2d'), personaje(p), 'b', colorTipo(p.tipo), 0, 0, 1, 0, -1);
@@ -261,7 +266,6 @@ function tuFicha() {                              // tu propia ficha: sale cuand
   if (!D || !YO) return; const l = lado2('yo'); $('#caja-yo').hidden = false;
   $('#tuficha').innerHTML = `${quienEs(l)}${l.d.v == null ? '' : D9NV.hex(l.d, COL_EQ.rojo)}${l.d.v == null ? '<div class="mas"><small>Tu nivel aparece cuando juegues 10 rounds de Clan Arena en el server.</small></div>' : ''}`;
 }
-$('#rival').addEventListener('change', ficha);
 
 // ===================== partida =====================
 let J = null;                                     // el juego en curso
@@ -296,10 +300,11 @@ function partirEn(nav, e) {                          // dos lugares lejos uno de
 }
 const cuerpo = (w, z = 0) => ({w: w.slice(), v: [0, 0, 0], suelo: true, salto: null, z});
 
+let CANCION = null;
 async function empezar() {
-  const p = PERF.find(x => x.id === +$('#rival').value), m = MAPAS.find(x => x.id === $('#mapa').value); if (!p || !m) return;
+  const p = PERF.find(x => x.id === RIVAL), m = MAPAS.find(x => x.id === $('#mapa').value); if (!p || !m) return;
   $('#jugar').disabled = true; $('#jugar').textContent = 'Cargando mapa…';
-  D9S.empezar(Object.keys(D9S.CANCIONES)[1 + Math.floor(Math.random() * (Object.keys(D9S.CANCIONES).length - 1))] || Object.keys(D9S.CANCIONES)[0]);
+  D9S.empezar(CANCION = D9S.cual(CANCION));
   D9S.voces([personaje(p), mio()]);
   try {
     const [e, piso] = await Promise.all([D9F.cargar(m.id), fetch(`rounds/mapas/${m.id}.json`).then(r => r.json())]);
@@ -808,12 +813,16 @@ function ponSens(v) {
 $('#sens0').innerHTML = barraSens('sens');
 document.addEventListener('input', e => { if (e.target.matches('.rs')) ponSens(+e.target.value); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-sen]'); if (b) ponSens(SENS + b.dataset.sen / 10); });
+const cancionAhora = () => D9S.CANCIONES[D9S.ajustes.cancion] ? D9S.ajustes.cancion : 'azar';
+const temas = () => `<option value="azar">Al azar</option>${D9S.temas().map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}`;
+$('#cancion0').innerHTML = temas(); $('#cancion0').value = cancionAhora();
+document.addEventListener('change', e => { if (!e.target.matches('.rc')) return; const v = e.target.value; D9S.elegirCancion(v); document.querySelectorAll('.rc').forEach(q => { q.value = v; }); if ($('#ops')) { opciones(); $('#cancion1').focus(); } });
 function opciones() {                             // sonido (los mismos ajustes del simulador, se guardan juntos) y teclas
   const o = $('#ops'); if (!o) return; const aj = D9S.ajustes, v = Math.round(aj.vol * 100);
   const barra = (id, val, nom) => `<input type="range" ${id} min="0" max="100" step="5" value="${val}" aria-label="Volumen: ${nom}"><output>${val}%</output>`;
-  o.innerHTML = `<h3>Sensibilidad</h3>${barraSens('sens2')}${TACTIL ? '<h3>Botones</h3><button type="button" data-ed="1">Mover y cambiar tamaño</button>' : ''}<h3>Sonido</h3><div class="son" role="group" aria-label="Sonido"><div><span>General</span>${barra('id="vol"', v, 'general')}</div>${SONIDOS.map(([k, n]) => `<div class="${aj[k] ? '' : 'no'}"><button type="button" data-s="${k}" aria-pressed="${aj[k]}" title="Prender o apagar">${n}</button>${barra(`data-n="${k}"`, NIV[k], k)}</div>`).join('')}</div>` +
+  o.innerHTML = `<h3>Sensibilidad</h3>${barraSens('sens2')}${TACTIL ? '<h3>Botones</h3><button type="button" data-ed="1">Mover y cambiar tamaño</button>' : ''}<h3>Sonido</h3><div class="son" role="group" aria-label="Sonido"><div><span>General</span>${barra('id="vol"', v, 'general')}</div>${SONIDOS.map(([k, n]) => `<div class="${aj[k] ? '' : 'no'}"><button type="button" data-s="${k}" aria-pressed="${aj[k]}" title="Prender o apagar">${n}</button>${barra(`data-n="${k}"`, NIV[k], k)}</div>${k === 'musica' ? `<div><span>Canción</span><select id="cancion1" class="rc" aria-label="Qué canción suena">${temas()}</select><i></i></div>` : ''}`).join('')}</div>` +
     (TACTIL ? '' : `<h3>Teclas</h3><div class="teclas">${ACC.map(([a, n]) => `<div><span${ARMAS[a] ? ` style="color:${ARMAS[a].col}"` : ''}>${n}</span><button type="button" data-t="${a}" class="${oye === a ? 'oye' : ''}" aria-label="Tecla de ${n}: ${esc(B[a].n)}">${oye === a ? 'Aprieta…' : esc(B[a].n)}</button></div>`).join('')}</div>
-    <p class="pista" role="status">${oye ? 'Aprieta una tecla, un botón del mouse o la rueda. Esc cancela.' : 'Toca una para cambiarla.'}</p><button type="button" data-t="fabrica">Volver a las teclas de fábrica</button>`);
+    <p class="pista" role="status">${oye ? 'Aprieta una tecla, un botón del mouse o la rueda. Esc cancela.' : 'Toca una para cambiarla.'}</p><button type="button" data-t="fabrica">Volver a las teclas de fábrica</button>`); $('#cancion1').value = cancionAhora();
 }
 // nivel de cada sonido: 50 es la mezcla normal, 100 casi el triple y 0 silencio. Se guarda en este navegador
 const CLAVE_N = 'd9-jugar-niveles', NIV = {musica: 50, efectos: 50, voces: 50, anunciador: 50};
