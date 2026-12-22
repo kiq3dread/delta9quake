@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Jugar online: 1v1 rotativo como Rocket Arena 3, pantalla completa y el logo del clan en los menús (`online.js?v=2`, `api/_beta/jugar.html`)**
+- La sala «Δ9 · Arena #2» ahora es un 1v1 rotativo (hasta 8 jugadores): pelean dos y el resto espera en la cola mirando la pelea. El que pierde el round va al final de la cola y entra el siguiente; el que gana se queda. A los 5 minutos gana quien ganó más rounds (si empatan: menos perdidos, después más daño).
+- Arriba se ven los dos que pelean con sus rounds ganados y el reloj de la partida («QUEDAN 4:12», en rojo los últimos 30 s). En la cola dice cuántos rounds faltan para entrar. Tab y la pantalla final muestran una sola tabla por rounds ganados. La lista de servidores dice quién pelea y quién está en la cola.
+- Si se va uno de los que pelean, entra el siguiente de la cola y el round empieza de nuevo. En el rotativo no se cambia de lado.
+- Pantalla completa: tecla F (se puede cambiar) o el botón «Pantalla completa» en las opciones del menú; se recuerda y se vuelve a poner al tocar Jugar o Seguir. Sirve en el 1v1 contra el rival simulado y en el online. En celular ya era automática.
+- El logo del clan (THC Δ9) arriba de todos los menús del juego (pausa, inicio, fin de partida) y junto a «Servidores online».
+
 **Jugar online de verdad: servidores de Clan Arena en el PC del clan, como en Quake Live (`online.js`, `api/_lib/online.js`)**
 - En la pestaña «Jugar online» hay una lista de servidores como la de Quake Live: nombre, modo, mapa, jugadores y ping, con la foto del mapa y quién está en cada equipo. Se entra con «Entrar» o doble clic, con la sesión de Steam.
 - Dos salas: «Clan Arena #1» (hasta 4 contra 4) y «Clan Arena #2 · Duelo» (1 contra 1). Gana el primer equipo que llega a 7 rounds; después cambia el mapa solo.

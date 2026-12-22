@@ -5,7 +5,10 @@
 // y quién eres lo dice una ficha de un solo uso de /api/steam/me?online=1.
 'use strict';
 (() => {
-  const EQS = ['rojo', 'azul'], NOM_EQ = {rojo: 'Rojo', azul: 'Azul'}, ATRAS = 100;      // los demás se dibujan 100 ms atrás, entre dos estados recibidos
+  const EQS = ['rojo', 'azul'], NOM_EQ = {rojo: 'Rojo', azul: 'Azul'}, ATRAS = 100;
+  // 1v1 rotativo (como Rocket Arena 3): pelean los dos de 'rojo' y 'azul', el resto espera en la cola (eq 'cola'); a los 5 minutos gana quien ganó más rounds
+  const mmss = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`, nomJ = (R, id) => (R.jug.get(id) || {}).n || '?';
+  const lado = (R, q) => [...R.jug.values()].find(b => b.eq === q), puesto = R => (R.cola || []).indexOf(R.yo) + 1;      // los demás se dibujan 100 ms atrás, entre dos estados recibidos
   let BASE = null, SALAS = [], SEL = null, PING = {}, buscando = null;
   const caja = $('#srv'), ahoraMs = () => performance.now();
   const cuerpoDe = n => Object.assign(cuerpo([0, 0, -1e5]), {vida: 0, armor: 0, arma: 'rl', giro: 0, sube: 0, flash: 0, paso: 0, lgT: 0, golpe: 0, pum: 0, cd: 0, buf: [], ...n});
@@ -38,11 +41,12 @@
   function pinta(error) {
     const l = $('#srv-l'), d = $('#srv-d');
     if (error) { l.innerHTML = `<p class="jn">${esc(error)}</p>`; d.innerHTML = ''; return; }
-    l.innerHTML = `<table><tr><th>Servidor</th><th class="o">Modo</th><th>Mapa</th><th class="n"><span class="lg">Jugadores</span><span class="ct">Jug.</span></th><th class="n">Ping</th></tr>${SALAS.map(s => `<tr data-s="${esc(s.id)}" tabindex="0" aria-selected="${s.id === SEL}"><td><b>${esc(s.nombre)}</b></td><td class="o">${esc(s.modo)}${s.max <= 2 ? ' 1v1' : ' 4v4'}</td><td>${esc(nomMapa(s.mapa))}</td><td class="n">${s.jug.length}/${s.max}</td><td class="n">${ping(PING[s.id])}</td></tr>`).join('')}</table>`;
+    l.innerHTML = `<table><tr><th>Servidor</th><th class="o">Modo</th><th>Mapa</th><th class="n"><span class="lg">Jugadores</span><span class="ct">Jug.</span></th><th class="n">Ping</th></tr>${SALAS.map(s => `<tr data-s="${esc(s.id)}" tabindex="0" aria-selected="${s.id === SEL}"><td><b>${esc(s.nombre)}</b></td><td class="o">${s.rota ? 'RA3 1v1' : esc(s.modo) + (s.max <= 2 ? ' 1v1' : ' 4v4')}</td><td>${esc(nomMapa(s.mapa))}</td><td class="n">${s.jug.length}/${s.max}</td><td class="n">${ping(PING[s.id])}</td></tr>`).join('')}</table>`;
     const s = SALAS.find(x => x.id === SEL); if (!s) { d.innerHTML = ''; return; }
-    const eq = q => s.jug.filter(j => j.eq === q).map(j => `<li>${esc(j.n)}</li>`).join('') || '<li class="v">—</li>', lleno = s.jug.length >= s.max;
-    d.innerHTML = `<div class="sd-m"><img alt="" width="160" height="100" data-m="${esc(s.mapa)}"><div><b>${esc(nomMapa(s.mapa))}</b><small>${FASE[s.fase] || ''}${s.ronda && s.fase !== 'espera' ? ` · round ${s.ronda} · ${s.sc.rojo}–${s.sc.azul}` : ''} · gana el equipo que llega a ${s.meta}</small></div></div>
-      <div class="sd-e"><div class="rojo"><h3>Rojo</h3><ul>${eq('rojo')}</ul></div><div class="azul"><h3>Azul</h3><ul>${eq('azul')}</ul></div></div>
+    const eq = q => s.jug.filter(j => j.eq === q).map(j => `<li>${esc(j.n)}${s.rota ? ` <small>${j.rw || 0} ganados</small>` : ''}</li>`).join('') || '<li class="v">—</li>', lleno = s.jug.length >= s.max;
+    const cola = () => (s.cola || []).map(i => s.jug.find(j => j.id === i)).filter(Boolean).map((j, i) => `<li>${i + 1}. ${esc(j.n)}</li>`).join('') || '<li class="v">nadie</li>';
+    d.innerHTML = `<div class="sd-m"><img alt="" width="160" height="100" data-m="${esc(s.mapa)}"><div><b>${esc(nomMapa(s.mapa))}</b><small>${FASE[s.fase] || ''}${s.rota ? `${s.ronda && s.fase !== 'espera' ? ` · round ${s.ronda} · quedan ${mmss(s.reloj)}` : ''} · 1v1 rotativo: el que pierde va a la cola; en ${Math.round(s.rota / 60)} minutos gana quien gane más rounds` : `${s.ronda && s.fase !== 'espera' ? ` · round ${s.ronda} · ${s.sc.rojo}–${s.sc.azul}` : ''} · gana el equipo que llega a ${s.meta}`}</small></div></div>
+      ${s.rota ? `<div class="sd-e"><div class="rojo"><h3>Peleando</h3><ul>${eq('rojo')}${eq('azul')}</ul></div><div class="azul"><h3>En la cola</h3><ul>${cola()}</ul></div></div>` : `<div class="sd-e"><div class="rojo"><h3>Rojo</h3><ul>${eq('rojo')}</ul></div><div class="azul"><h3>Azul</h3><ul>${eq('azul')}</ul></div></div>`}
       <button id="srv-e" ${lleno || !mapaDe(s.mapa) ? 'disabled' : ''}>${lleno ? 'Lleno' : !mapaDe(s.mapa) ? 'Mapa sin 3D' : 'Entrar'}</button>`;
     const i = d.querySelector('img'); if (i) D9L.foto(i, s.mapa);
   }
@@ -78,10 +82,10 @@
     const t = m.t;
     if (t === 'ok') { R.abierto = true; R.yo = m.id; manda(R, {t: 'entrar', s: id}); return; }
     if (t === 'error') { if (J && J.red === R) aviso(R, m.x); else { R.ws.close(); alert(m.x); const b = $('#srv-e'); if (b) { b.disabled = false; b.textContent = 'Entrar'; } } return; }
-    if (t === 'bienvenida') { R.sala = m.sala; R.meta = m.sala.meta; R.sc = m.sc; lista(R, m.jug); await empiezaRed(R, m); return; }
+    if (t === 'bienvenida') { R.sala = m.sala; R.meta = m.sala.meta; R.sc = m.sc; R.rota = m.rota || 0; R.reloj = m.reloj; R.cola = m.cola || []; lista(R, m.jug); await empiezaRed(R, m); return; }
     if (!J || J.red !== R) return;
     if (t === 's') return estados(R, m);
-    if (t === 'lista') return lista(R, m.jug);
+    if (t === 'lista') { if (m.cola) R.cola = m.cola; return lista(R, m.jug); }
     if (t === 'p') { R.ms = Math.round(ahoraMs() - m.c); return; }
     if (t === 'tiro') return tiroDe(R, m);
     if (t === 'boom') return boomDe(R, m);
@@ -92,15 +96,22 @@
     if (t === 'ronda') return ronda(R, m);
     if (t === 'pelea') { J.fase = R.fase = 'pelea'; J.t = 0; J.msg = {txt: 'FIGHT!', t: .8, col: '#ff5a4a', tam: 1.3}; D9S.locutor('FIGHT', true); D9S.fx('round'); return; }
     if (t === 'finRonda') {
-      J.fase = R.fase = 'fin'; R.sc = m.sc; marcador(R); const mio = m.gana && m.gana === eqYo(R);
+      J.fase = R.fase = 'fin'; R.sc = m.sc;
+      if (R.rota) {
+        if (m.rw) for (const [id, n] of Object.entries(m.rw)) { const b = R.jug.get(+id); if (b) b.rw = n; }
+        marcador(R); const yo = m.gj === R.yo, fuera = m.sale === R.yo;
+        J.msg = {txt: m.gj ? (yo ? 'GANASTE EL ROUND' : `${nomJ(R, m.gj).toUpperCase()} GANA EL ROUND`) : 'EMPATE', sub: m.sale ? (fuera ? `Vas a la cola · entra ${nomJ(R, m.entra)}` : m.entra === R.yo ? `${nomJ(R, m.sale)} va a la cola · ¡te toca!` : `${nomJ(R, m.sale)} va a la cola · entra ${nomJ(R, m.entra)}`) : '', t: 2.6, col: !m.gj ? '#ffb020' : yo ? '#5ef08a' : fuera ? '#ff5a4a' : '#ffb020'};
+        return;
+      }
+      marcador(R); const mio = m.gana && m.gana === eqYo(R);
       J.msg = {txt: m.gana ? `${NOM_EQ[m.gana].toUpperCase()} GANA EL ROUND` : 'EMPATE', sub: `${m.sc.rojo} – ${m.sc.azul}`, t: 2.6, col: !m.gana ? '#ffb020' : mio ? '#5ef08a' : '#ff5a4a'};
       if (m.gana) setTimeout(() => { if (J && J.red === R) D9S.locutor(m.gana === 'rojo' ? 'RED' : 'BLUE'); }, 400); return;
     }
     if (t === 'final') return final(R, m);
     if (t === 'mapa') return cambiaMapa(R, m.m);
     if (t === 'espera' || t === 'previa') {
-      J.fase = R.fase = t; R.vivo = true; if (m.sc) R.sc = m.sc; marcador(R); if (t === 'previa') { R.previa = ahoraMs() + m.queda * 1000; D9S.fx('round'); }
-      const yo = J.yo; if (yo.vida <= 0) { yo.vida = VIDA; yo.armor = ARMOR; spawnLibre(); } return;
+      J.fase = R.fase = t; R.vivo = !(R.rota && eqYo(R) === 'cola'); if (m.sc) R.sc = m.sc; marcador(R); if (t === 'previa') { R.previa = ahoraMs() + m.queda * 1000; D9S.fx('round'); }
+      const yo = J.yo; if (yo.vida <= 0 && R.vivo) { yo.vida = VIDA; yo.armor = ARMOR; spawnLibre(); } return;
     }
   }
   const eqYo = R => (R.jug.get(R.yo) || {}).eq;
@@ -110,13 +121,20 @@
     for (const p of l) {
       ya.add(p.id); const st = deStats(p.sh), pj = personaje(st || {id: 0, sh: p.sh});
       let b = R.jug.get(p.id); if (!b) { b = cuerpoDe({id: p.id}); R.jug.set(p.id, b); }
-      Object.assign(b, {n: p.n, sh: p.sh, eq: p.eq, k: p.k, m: p.m, dmg: p.dmg, ping: p.ping, pj, nv: D9NV.de(st ? st.id : null), eqR: p.eq === 'rojo' ? 'r' : 'a'});
+      Object.assign(b, {n: p.n, sh: p.sh, eq: p.eq, k: p.k, m: p.m, dmg: p.dmg, ping: p.ping, rw: p.rw || 0, rl: p.rl || 0, pj, nv: D9NV.de(st ? st.id : null), eqR: p.eq === 'rojo' ? 'r' : 'a'});
     }
     for (const k of [...R.jug.keys()]) if (!ya.has(k)) R.jug.delete(k);
     if (J && J.red === R) { J.yo.pj = (R.jug.get(R.yo) || {}).pj; D9S.voces([...R.jug.values()].map(b => b.pj)); marcador(R); }
   }
   function marcador(R) {                          // el de arriba: rojo a la izquierda, azul a la derecha, con cuántos quedan vivos
     const vivos = q => [...R.jug.values()].filter(b => b.eq === q && (b.id === R.yo ? J.yo.vida > 0 && R.vivo !== false : b.vida > 0)).length, n = q => [...R.jug.values()].filter(b => b.eq === q).length;
+    if (R.rota) {                                 // 1v1 rotativo: arriba los dos que pelean, con sus rounds ganados
+      const f = {rojo: lado(R, 'rojo'), azul: lado(R, 'azul')};
+      J.sc = {yo: f.rojo ? f.rojo.rw : 0, el: f.azul ? f.azul.rw : 0};
+      J.lados = EQS.map((q, i) => ({q: i ? 'el' : 'yo', eq: q, nombre: f[q] ? f[q].n : 'Esperando', corto: f[q] ? f[q].n + (f[q].id === R.yo ? ' · tú' : '') : 'Esperando rival', d: {v: null},
+        sub: f[q] ? `${f[q].rw} ganados · ${f[q].rl} perdidos` : (R.cola || []).length ? 'entra el siguiente' : 'falta un jugador'}));
+      return;
+    }
     J.sc = {yo: R.sc.rojo, el: R.sc.azul};
     J.lados = EQS.map((q, i) => ({q: i ? 'el' : 'yo', eq: q, nombre: NOM_EQ[q], corto: NOM_EQ[q] + (eqYo(R) === q ? ' · tú' : ''), d: {v: null},
       sub: R.fase === 'pelea' || R.fase === 'cuenta' ? `${vivos(q)} de ${n(q)} vivos` : `${n(q)} jugador${n(q) === 1 ? '' : 'es'}`}));
@@ -134,12 +152,12 @@
     R.vivo = m.fase === 'espera' || m.fase === 'previa'; J.n = m.n; J.t = m.fase === 'pelea' ? T_MAX - m.queda : 0;
     if (m.fase === 'previa') R.previa = ahoraMs() + m.queda * 1000;
     spawnLibre(); if (!R.vivo) J.yo.vida = 0;
-    marcador(R); J.msg = {txt: m.sala.nombre.toUpperCase(), sub: `${mp.nombre} · Clan Arena · gana el equipo que llega a ${m.sala.meta}`, t: 3, col: '#ffb020'};
+    marcador(R); J.msg = {txt: m.sala.nombre.toUpperCase(), sub: R.rota ? `${mp.nombre} · 1v1 rotativo · en ${Math.round(R.rota / 60)} minutos gana quien gane más rounds` : `${mp.nombre} · Clan Arena · gana el equipo que llega a ${m.sala.meta}`, t: 3, col: '#ffb020'};
     D9S.voces([...R.jug.values()].map(b => b.pj));
     $('#menu').hidden = true; $('#juego').hidden = false; $('#juego').classList.add('activo'); $('#tactil').hidden = !TACTIL; ponBotones();
     Object.assign(CAL, {k: 1, l: [], antes: 0, malas: 0, listo: false}); medir();
     if (TACTIL) { try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch { /* el navegador no deja */ } medir(); }
-    if (!TACTIL) J.pausa = true, capa(`<h2>${esc(m.sala.nombre)}</h2><p>Estás en el equipo <b style="color:${COL_EQ[eqYo(R)]}">${NOM_EQ[eqYo(R)] || ''}</b>. Haz clic para tomar el mouse. <b>Esc</b> lo suelta (la partida sigue). <b>T</b> escribe en el chat, <b>Tab</b> muestra la tabla.</p><div class="bts"><button class="si" data-a="seguir">Jugar</button><button data-a="salir">Salir</button></div><div id="ops"></div>`), opciones();
+    if (!TACTIL) J.pausa = true, capa(`<h2>${esc(m.sala.nombre)}</h2><p>${R.rota ? (eqYo(R) === 'cola' ? `Estás en la cola: <b>${puesto(R)}º</b>. Mientras esperas miras la pelea; el que pierde el round sale y entra el siguiente.` : 'Te toca pelear: si pierdes el round, vas a la cola.') + ` En ${Math.round(R.rota / 60)} minutos gana quien gane más rounds.` : `Estás en el equipo <b style="color:${COL_EQ[eqYo(R)]}">${NOM_EQ[eqYo(R)] || ''}</b>.`} Haz clic para tomar el mouse. <b>Esc</b> lo suelta (la partida sigue). <b>T</b> escribe en el chat, <b>Tab</b> muestra la tabla.</p><div class="bts"><button class="si" data-a="seguir">Jugar</button><button data-a="salir">Salir</button></div><div id="ops"></div>`), opciones();
     ultimo = ahoraMs(); requestAnimationFrame(bucle);
     const b = $('#srv-e'); if (b) { b.disabled = false; b.textContent = 'Entrar'; }
   }
@@ -169,7 +187,8 @@
       const cerca = B.donde.map(i => [i, Math.hypot(P[i][0] - base[0], P[i][1] - base[1]) + Math.abs(P[i][2] - base[2]) * 2]).sort((x, y) => x[1] - y[1] || x[0] - y[0]);
       ponEn(P[cerca[Math.min(cerca.length - 1, mi[1] * 7)][0]].slice(), otra); R.vivo = true;
     } else { R.vivo = false; J.yo.vida = 0; }
-    marcador(R); J.msg = {txt: `ROUND ${m.n}`, sub: `${R.sc.rojo} – ${R.sc.azul} · ${J.m.nombre}`, t: 1.2, col: '#ffb020'};
+    marcador(R); const ids = Object.keys(m.lados).map(Number);
+    J.msg = {txt: `ROUND ${m.n}`, sub: R.rota ? `${ids.map(i => nomJ(R, i)).join(' contra ')} · quedan ${mmss(R.reloj)}` : `${R.sc.rojo} – ${R.sc.azul} · ${J.m.nombre}`, t: 1.2, col: '#ffb020'};
   }
 
   // ===================== cada cuadro =====================
@@ -217,6 +236,7 @@
   function estados(R, m) {
     const t = ahoraMs(), yo = J.yo;
     if (m.f === 'pelea') J.t = T_MAX - m.q;
+    if (m.r != null) R.reloj = m.r;
     for (const p of m.p) {
       const [id, x, y, z, vx, vy, vz, g, s, a, f, vida, armor, vivo] = p;
       if (id === R.yo) { if (vivo) { if (R.vivo !== false) { yo.vida = vida; yo.armor = armor; } } else if (R.vivo !== false && (J.fase === 'pelea' || J.fase === 'cuenta')) { R.vivo = false; yo.vida = 0; } continue; }
@@ -336,24 +356,34 @@
   // ===================== pantallas =====================
   function final(R, m) {
     J.fase = R.fase = 'final'; R.sc = m.sc; marcador(R); if (document.pointerLockElement) document.exitPointerLock();
+    if (m.rota) {
+      const gano = m.gana === R.yo, c = m.tabla.find(p => p.id === m.gana); if (gano) D9S.ganar(); D9S.decir(voz(J.yo), gano ? 'gana' : 'muerte', 'yo', {espera: .4});
+      capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--oro)'}">${gano ? '¡Ganaste la arena!' : `Ganó ${esc(c ? c.n : '?')}`}</h2><p>${esc(J.m.nombre)} · ${Math.round(m.rota / 60)} minutos · ${c ? `${c.rw} rounds ganados` : ''}</p>${tabla(R, m.tabla)}
+        <p style="font-size:.82rem">En unos segundos sigue en el próximo mapa.</p><div class="bts"><button class="si" data-a="seguir">Seguir aquí</button><button data-a="salir">Salir del servidor</button></div>`);
+      return;
+    }
     const gano = m.gana === eqYo(R); if (gano) D9S.ganar(); D9S.decir(voz(J.yo), gano ? 'gana' : 'muerte', 'yo', {espera: .4});
     capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--rojo)'}">${gano ? '¡Ganó tu equipo!' : 'Ganó el equipo ' + NOM_EQ[m.gana].toLowerCase()}</h2><p>${esc(J.m.nombre)} · <b style="color:${COL_EQ.rojo}">${m.sc.rojo}</b> – <b style="color:${COL_EQ.azul}">${m.sc.azul}</b></p>${tabla(R, m.tabla)}
       <p style="font-size:.82rem">En unos segundos sigue en el próximo mapa.</p><div class="bts"><button class="si" data-a="seguir">Seguir aquí</button><button data-a="salir">Salir del servidor</button></div>`);
   }
   function tabla(R, l) {
+    if (R.rota) {                                   // 1v1 rotativo: una sola tabla, por rounds ganados
+      const est = p => J.fase === 'final' ? '' : p.eq === 'cola' ? `cola ${(R.cola || []).indexOf(p.id) + 1}º` : 'pelea';
+      return `<div class="rt uno"><table class="rojo"><caption>1v1 rotativo · por rounds ganados</caption><tr><th>Jugador</th><th class="n" title="Rounds ganados">G</th><th class="n" title="Rounds perdidos">P</th><th class="n" title="Kills">K</th><th class="n">Daño</th><th class="n">Ping</th></tr>${l.slice().sort((a, b) => b.rw - a.rw || a.rl - b.rl || b.dmg - a.dmg).map(p => `<tr${p.id === R.yo ? ' class="yo"' : ''}><td>${esc(p.n)} <small style="opacity:.6">${est(p)}</small></td><td class="n">${p.rw || 0}</td><td class="n">${p.rl || 0}</td><td class="n">${p.k}</td><td class="n">${p.dmg}</td><td class="n">${p.ping || '–'}</td></tr>`).join('')}</table></div>`;
+    }
     const fila = p => `<tr${p.id === R.yo ? ' class="yo"' : ''}><td>${esc(p.n)}</td><td class="n">${p.k}</td><td class="n">${p.m}</td><td class="n">${p.dmg}</td><td class="n">${p.ping || '–'}</td></tr>`;
     return `<div class="rt">${EQS.map(q => `<table class="${q}"><caption>${NOM_EQ[q]} · ${R.sc[q]}</caption><tr><th>Jugador</th><th class="n" title="Kills">K</th><th class="n" title="Muertes">M</th><th class="n">Daño</th><th class="n">Ping</th></tr>${l.filter(p => p.eq === q).sort((a, b) => b.dmg - a.dmg).map(fila).join('') || '<tr><td colspan="5">—</td></tr>'}</table>`).join('')}</div>`;
   }
   let vivoT = 0;
   function vivo(ahora) {                          // la tabla con Tab (o tocando el marcador)
     const v = $('#vivo'), R = J.red, si = !J.pausa && J.fase !== 'final' && (baja('stats') || !!ent.stats);
-    if (si && (v.hidden || ahora - vivoT > 300)) { vivoT = ahora; v.innerHTML = `<p><b>${esc(R.sala.nombre)}</b> · ${esc(J.m.nombre)} · round ${J.n} · gana el equipo que llega a ${R.meta}</p>${tabla(R, [...R.jug.values()].map(b => ({id: b.id, n: b.n, eq: b.eq, k: b.k, m: b.m, dmg: b.dmg, ping: b.ping})))}`; }
+    if (si && (v.hidden || ahora - vivoT > 300)) { vivoT = ahora; v.innerHTML = `<p><b>${esc(R.sala.nombre)}</b> · ${esc(J.m.nombre)} · round ${J.n} · ${R.rota ? `quedan ${mmss(R.reloj)}` : `gana el equipo que llega a ${R.meta}`}</p>${tabla(R, [...R.jug.values()].map(b => ({id: b.id, n: b.n, eq: b.eq, k: b.k, m: b.m, dmg: b.dmg, ping: b.ping, rw: b.rw, rl: b.rl})))}`; }
     if (v.hidden === si) v.hidden = !si;
   }
   function pausa() {
     const R = J.red; J.pausa = true; ent.fuego = false; for (const k in T) T[k] = false;
     const otro = eqYo(R) === 'rojo' ? 'azul' : 'rojo';
-    capa(`<h2>${esc(R.sala.nombre)}</h2><p>${esc(J.m.nombre)} · ${R.sc.rojo} – ${R.sc.azul} · la partida sigue mientras estás aquí</p><div class="bts"><button class="si" data-a="seguir">Volver al juego</button><button data-eq="${otro}">Pasarme al ${NOM_EQ[otro].toLowerCase()}</button><button data-a="salir">Salir del servidor</button></div><div id="ops"></div>`); opciones();
+    capa(`<h2>${esc(R.sala.nombre)}</h2><p>${esc(J.m.nombre)} · ${R.rota ? `quedan ${mmss(R.reloj)}${eqYo(R) === 'cola' ? ` · estás ${puesto(R)}º en la cola` : ''}` : `${R.sc.rojo} – ${R.sc.azul}`} · la partida sigue mientras estás aquí</p><div class="bts"><button class="si" data-a="seguir">Volver al juego</button>${R.rota ? '' : `<button data-eq="${otro}">Pasarme al ${NOM_EQ[otro].toLowerCase()}</button>`}<button data-a="salir">Salir del servidor</button></div><div id="ops"></div>`); opciones();
     const b = $('#tarj [data-a=seguir]'), falta = 1150 - (ahoraMs() - soltado); if (!TACTIL && falta > 0) { b.disabled = true; setTimeout(() => { b.disabled = false; }, falta); }
   }
   $('#capa').addEventListener('click', e => { const b = e.target.closest('[data-eq]'); if (b && J && J.red) { manda(J.red, {t: 'eq', eq: b.dataset.eq}); tomar(); } });
@@ -385,10 +415,15 @@
     ctx.globalAlpha = 1; ctx.textAlign = 'center';
     // lo que está pasando
     let txt = '', sub = '';
-    if (J.fase === 'espera') { txt = 'CALENTAMIENTO'; sub = 'Falta al menos un jugador en cada equipo para empezar'; }
-    else if (J.fase === 'previa') { txt = 'LA PARTIDA EMPIEZA EN ' + Math.max(0, Math.ceil(((R.previa || 0) - ahoraMs()) / 1000)); sub = `Gana el equipo que llega a ${R.meta} rounds`; }
+    if (J.fase === 'espera') { txt = 'CALENTAMIENTO'; sub = R.rota ? 'Falta un rival para empezar' : 'Falta al menos un jugador en cada equipo para empezar'; }
+    else if (J.fase === 'previa') { txt = 'LA PARTIDA EMPIEZA EN ' + Math.max(0, Math.ceil(((R.previa || 0) - ahoraMs()) / 1000)); sub = R.rota ? `El que pierde el round va a la cola · en ${Math.round(R.rota / 60)} minutos gana quien gane más rounds` : `Gana el equipo que llega a ${R.meta} rounds`; }
+    else if (R.rota && eqYo(R) === 'cola' && J.fase !== 'final') { txt = `EN LA COLA · TE TOCA ${puesto(R) === 1 ? 'EN EL PRÓXIMO ROUND' : `EN ${puesto(R)} ROUNDS`}`; sub = R.mira ? `Mirando a ${R.mira.n} · clic para cambiar` : ''; }
     else if ((yo.vida <= 0 || R.vivo === false) && J.fase !== 'final') { txt = 'FUERA HASTA EL PRÓXIMO ROUND'; sub = R.mira ? `Mirando a ${R.mira.n} · clic para cambiar` : 'No queda nadie vivo de tu equipo'; }
     if (txt && !J.msg) { ctx.font = `800 ${20 * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 4 * u; ctx.strokeStyle = 'rgba(0,0,0,.75)'; const y = cv.height / 2 + 120 * u; ctx.strokeText(txt, cx, y); ctx.fillStyle = '#ffb020'; ctx.fillText(txt, cx, y); ctx.font = `600 ${14 * u}px Inter, system-ui, sans-serif`; ctx.strokeText(sub, cx, y + 22 * u); ctx.fillStyle = '#ecebe7'; ctx.fillText(sub, cx, y + 22 * u); }
+    if (R.rota && R.reloj != null && (J.fase === 'cuenta' || J.fase === 'pelea' || J.fase === 'fin')) {      // el reloj de la partida, bajo el marcador
+      ctx.textAlign = 'center'; ctx.font = `800 ${15 * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 4 * u; ctx.strokeStyle = 'rgba(0,0,0,.8)'; const yr = (TACTIL ? 84 : 104) * u, tx = 'QUEDAN ' + mmss(R.reloj);
+      ctx.strokeText(tx, cx, yr); ctx.fillStyle = R.reloj <= 30 ? '#ff5a4a' : '#ffb020'; ctx.fillText(tx, cx, yr);
+    }
     if (R.ms != null && !TACTIL) { ctx.textAlign = 'right'; ctx.font = `700 ${10 * u}px monospace`; ctx.fillStyle = 'rgba(255,176,32,.7)'; ctx.fillText(`ping ${R.ms} ms`, W - 12 * u, 18 * u); }
     ctx.restore();
   }

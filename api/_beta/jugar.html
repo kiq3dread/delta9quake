@@ -52,6 +52,8 @@
   #cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
   #capa{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,6,9,.72);z-index:5}
   #capa[hidden]{display:none}
+  #capa .tarj::before{content:'';display:block;width:92px;height:72px;margin:-6px auto 6px;background:url(img/thc-icon-160.png) center/contain no-repeat;filter:drop-shadow(0 3px 8px rgba(0,0,0,.65))}      /* logo del clan en los menús */
+  @media (max-height:520px){#capa .tarj::before{width:54px;height:42px;margin:-8px auto 2px}}
   #capa .tarj{width:min(94vw,560px);max-height:94vh;max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;text-align:center;padding:20px 22px;background:#12151c;border:1px solid #2a3040;border-radius:14px}
   #capa h2{margin:.2rem 0 .6rem;font:800 1.7rem/1.1 system-ui,sans-serif}
   #capa p{color:#b9c0ca;margin:.4rem 0}
@@ -77,6 +79,7 @@
   .ficha{flex-wrap:wrap} .ficha .quien{flex:1 1 200px} .ficha .mas{flex:1 1 220px} .roja,.eq.rojo{--eq:#ff5a4a} .azul{--eq:#4f9dff}
   #vivo{position:absolute;left:50%;top:104px;transform:translateX(-50%);width:min(94vw,900px);max-height:calc(100% - 230px);overflow:hidden;padding:8px 12px 12px;background:rgba(8,10,15,.84);border:1px solid #2a3040;border-radius:12px;pointer-events:none;z-index:3}
   /* online: navegador de servidores (como el de Quake Live), tablas y chat */
+  #srv .logo-clan{height:32px;width:auto;vertical-align:-8px;margin-right:8px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
   #srv{border-color:#3a3220;background:linear-gradient(180deg,#191610,#12151c 60%)} #srv .jt h2 em{font:700 .72rem monospace;color:var(--oro);font-style:normal;letter-spacing:.06em;margin-left:.4rem;text-transform:uppercase}
   #srv-r{padding:.45rem .8rem;border-radius:8px;border:1px solid #2c3240;background:#0c0f15;color:#cfd5de;font-weight:700;font-size:.85rem;cursor:pointer} #srv-r:hover{border-color:var(--oro);color:var(--oro)}
   #srv-l{margin-top:10px;overflow-x:auto} #srv-l table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums} #srv-l th{text-align:left;font:700 .68rem/1 monospace;letter-spacing:.06em;text-transform:uppercase;color:#8b93a0;padding:6px}
@@ -90,7 +93,7 @@
   @media (max-width:700px){#srv-l .o{display:none} #srv-d{grid-template-columns:1fr} .sd-m img{width:96px;height:60px} #srv-e{width:100%}}
   .rt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;text-align:left} .rt table{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums} .rt caption{text-align:left;font:800 .8rem monospace;letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-top:4px solid}
   .rt .rojo caption{color:var(--rojo);border-color:var(--rojo)} .rt .azul caption{color:var(--azul);border-color:var(--azul)} .rt th{font:700 .64rem monospace;color:#8b93a0;text-transform:uppercase;text-align:left;padding:3px 6px} .rt td{padding:4px 6px;border-top:1px solid #232834;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:12em} .rt .n{text-align:right}
-  .rt tr.yo td{color:var(--oro);font-weight:700} @media (max-width:560px){.rt{grid-template-columns:1fr}}
+  .rt tr.yo td{color:var(--oro);font-weight:700} .rt.uno{grid-template-columns:1fr} @media (max-width:560px){.rt{grid-template-columns:1fr}}
   #chatj{position:absolute;left:12px;bottom:118px;z-index:6;width:min(520px,calc(100% - 24px))} #chatj[hidden]{display:none} #chatj input{width:100%;margin:0;padding:.55rem .7rem;border-radius:8px;border:1px solid var(--oro);background:rgba(8,10,15,.9);color:var(--tinta);font:600 .95rem system-ui,sans-serif}
   #vivo[hidden]{display:none} #vivo>p{margin:0 0 8px;text-align:center;font-size:.9rem;color:#b9c0ca}
   .eqs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0} #vivo .eqs{margin:0} .eq{min-width:0;padding:8px 12px 12px;border-radius:10px;border-top:4px solid var(--eq);background:linear-gradient(180deg,color-mix(in srgb,var(--eq) 20%,transparent),rgba(20,24,34,.5) 55%)}
@@ -159,7 +162,7 @@
   <p class="sub">Tú contra la simulación de un jugador del server, en primera persona, en los mapas reales. El rival se mueve por el mapa y dispara con su puntería real de cada arma.</p>
   <div class="dev">Versión de prueba: la puede jugar cualquiera que inicie sesión con Steam. Puede tener errores.</div>
   <section class="caja" id="srv" aria-label="Servidores online">
-    <div class="jt"><h2>Servidores online <em>Clan Arena · gente de verdad</em></h2><button id="srv-r" type="button">↻ Actualizar</button></div>
+    <div class="jt"><h2><img class="logo-clan" src="img/thc-icon-160.png" alt="THC Δ9" width="40" height="32">Servidores online <em>Clan Arena · gente de verdad</em></h2><button id="srv-r" type="button">↻ Actualizar</button></div>
     <div id="srv-l"><p class="jn">Buscando el servidor del clan…</p></div>
     <div id="srv-d"></div>
     <p class="jn">Por equipos, hasta 4 contra 4, en el servidor del PC del clan. Elige un servidor y toca Entrar (o doble clic). Si entras con el round empezado, miras hasta el próximo.</p>
@@ -773,9 +776,9 @@ function seguirRuta(o, dt, vel) {
 const T = {}, ent = {mx: 0, my: 0, fuego: false, salto: false, dx: 0, dy: 0};
 // teclas: cada acción guarda {c: código, n: nombre}; el mouse es Mouse0..4 y la rueda WheelUp / WheelDown
 const ACC = [...ORDEN.map(k => [k, ARMAS[k].nom]), ['ant', 'Arma anterior'], ['sig', 'Arma siguiente'], ['fuego', 'Disparar'], ['zoom', 'Zoom (mantener)'], ['salto', 'Saltar'], ['agacha', 'Agacharse (mantener)'], ['stats', 'Estadísticas (mantener)'],
-  ['adel', 'Adelante'], ['atras', 'Atrás'], ['izq', 'Izquierda'], ['der', 'Derecha']];
+  ['adel', 'Adelante'], ['atras', 'Atrás'], ['izq', 'Izquierda'], ['der', 'Derecha'], ['pantalla', 'Pantalla completa']];
 const FABRICA = {ant: ['KeyQ', 'Q'], sig: ['KeyE', 'E'], fuego: ['Mouse0', 'Clic izq.'], zoom: ['Mouse2', 'Clic der.'], salto: ['Space', 'Espacio'], agacha: ['KeyC', 'C'], stats: ['Tab', 'Tab'],
-  adel: ['KeyW', 'W'], atras: ['KeyS', 'S'], izq: ['KeyA', 'A'], der: ['KeyD', 'D']};      // las armas, en el orden de Quake: 1 gauntlet, 2 MG... 9 HMG
+  adel: ['KeyW', 'W'], atras: ['KeyS', 'S'], izq: ['KeyA', 'A'], der: ['KeyD', 'D'], pantalla: ['KeyF', 'F']};      // las armas, en el orden de Quake: 1 gauntlet, 2 MG... 9 HMG
 ORDEN.forEach((k, i) => FABRICA[k] = ['Digit' + (i + 1), String(i + 1)]);
 const CLAVE_T = 'd9-jugar-teclas', MANTIENE = ['fuego', 'zoom', 'agacha', 'stats', 'adel', 'atras', 'izq', 'der'];      // estas se mantienen apretadas: la rueda no sirve
 let B = {};
@@ -795,7 +798,7 @@ function apreta(c) {                              // lo que pasa una vez al apre
 }
 function ayudaTeclas() {
   const k = a => `<kbd>${esc(B[a].n || '–')}</kbd>`;
-  $('#ay-pc').innerHTML = `${k('adel')} ${k('izq')} ${k('atras')} ${k('der')} moverse · ${k('salto')} saltar · ${k('agacha')} agacharse<br>${k('fuego')} disparar · ${k('zoom')} zoom · ${k('stats')} estadísticas en vivo<br>${ORDEN.map(a => `${k(a)} ${ARMAS[a].corto}`).join(' ')} (o la rueda)<br>Strafe jump: mantén saltar, camina en diagonal y gira la mira hacia ese lado.`;
+  $('#ay-pc').innerHTML = `${k('adel')} ${k('izq')} ${k('atras')} ${k('der')} moverse · ${k('salto')} saltar · ${k('agacha')} agacharse<br>${k('fuego')} disparar · ${k('zoom')} zoom · ${k('stats')} estadísticas en vivo · ${k('pantalla')} pantalla completa<br>${ORDEN.map(a => `${k(a)} ${ARMAS[a].corto}`).join(' ')} (o la rueda)<br>Strafe jump: mantén saltar, camina en diagonal y gira la mira hacia ese lado.`;
 }
 ayudaTeclas();
 // cambiar una tecla: se toca la acción y se aprieta la nueva; si otra acción la usaba, se intercambian
@@ -826,6 +829,7 @@ addEventListener('keydown', e => {
   if (!J || J.rep) return;
   const a = accion(e.code);
   if (e.code === 'KeyM' && !e.repeat && (J.pausa || !a)) { D9S.ajustar({musica: !D9S.ajustes.musica}); if (J.pausa) opciones(); }
+  if (a === 'pantalla' && !TACTIL) { if (!e.repeat && !(e.target.closest && e.target.closest('input,textarea'))) { e.preventDefault(); pantalla(); } return; }      // también en pausa
   if (J.pausa) return;
   T[e.code] = true; if (!e.repeat) apreta(e.code);
   if ((a || e.code.startsWith('Arrow')) && !((e.ctrlKey || e.metaKey) && !e.code.startsWith('Control'))) e.preventDefault();
@@ -850,6 +854,15 @@ document.addEventListener('pointerlockchange', () => { if (!J || TACTIL) return;
 document.addEventListener('pointerlockerror', () => { if (J && !TACTIL) { pausar(); $('#tarj p').textContent = 'No se pudo tomar el mouse. Espera un segundo y toca Seguir.'; } });
 // tomar el mouse (modo normal: el modo sin aceleración de Windows dejaba la mira quieta en algunos PC). Chrome no deja volver a tomarlo hasta ~1 s después de soltarlo con Esc
 let soltado = -1e9;
+// pantalla completa (tecla F o en las opciones): la preferencia se guarda y se aplica al tocar Jugar / Seguir
+const CLAVE_PC = 'd9-jugar-pantalla'; let PC_SI = false;
+try { PC_SI = localStorage.getItem(CLAVE_PC) === '1'; } catch { /* sin guardar */ }
+function pantalla(si = !document.fullscreenElement) {
+  if (si === !!document.fullscreenElement || !document.documentElement.requestFullscreen) return;
+  PC_SI = si; try { localStorage.setItem(CLAVE_PC, si ? '1' : '0'); } catch { /* sin guardar */ }
+  (si ? document.documentElement.requestFullscreen({navigationUI: 'hide'}) : document.exitFullscreen()).catch(() => {});
+}
+document.addEventListener('fullscreenchange', () => { const b = $('#ops [data-pc]'); if (b) { b.textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'; b.setAttribute('aria-pressed', !!document.fullscreenElement); } medir(); });
 function tomar() {
   if (TACTIL) { seguir(); return; }
   if (document.pointerLockElement === cv) { seguir(); return; }
@@ -949,7 +962,7 @@ document.addEventListener('change', e => { if (!e.target.matches('.rc')) return;
 function opciones() {                             // sonido (los mismos ajustes del simulador, se guardan juntos) y teclas
   const o = $('#ops'); if (!o) return; const aj = D9S.ajustes, v = Math.round(aj.vol * 100);
   const barra = (id, val, nom) => `<input type="range" ${id} min="0" max="100" step="5" value="${val}" aria-label="Volumen: ${nom}"><output>${val}%</output>`;
-  o.innerHTML = `<h3>Sensibilidad</h3>${barraSens('sens2')}${TACTIL ? '<h3>Botones</h3><button type="button" data-ed="1">Mover y cambiar tamaño</button>' : ''}<h3>Sonido</h3><div class="son" role="group" aria-label="Sonido"><div><span>General</span>${barra('id="vol"', v, 'general')}</div>${SONIDOS.map(([k, n]) => `<div class="${aj[k] ? '' : 'no'}"><button type="button" data-s="${k}" aria-pressed="${aj[k]}" title="Prender o apagar">${n}</button>${barra(`data-n="${k}"`, NIV[k], k)}</div>${k === 'musica' ? `<div><span>Canción</span><select id="cancion1" class="rc" aria-label="Qué canción suena">${temas()}</select><i></i></div>` : ''}`).join('')}</div>` +
+  o.innerHTML = `${TACTIL ? '' : `<h3>Pantalla</h3><button type="button" data-pc aria-pressed="${!!document.fullscreenElement}">${document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'}</button> <span class="pista">o tecla <kbd>${esc(B.pantalla.n || '–')}</kbd></span>`}<h3>Sensibilidad</h3>${barraSens('sens2')}${TACTIL ? '<h3>Botones</h3><button type="button" data-ed="1">Mover y cambiar tamaño</button>' : ''}<h3>Sonido</h3><div class="son" role="group" aria-label="Sonido"><div><span>General</span>${barra('id="vol"', v, 'general')}</div>${SONIDOS.map(([k, n]) => `<div class="${aj[k] ? '' : 'no'}"><button type="button" data-s="${k}" aria-pressed="${aj[k]}" title="Prender o apagar">${n}</button>${barra(`data-n="${k}"`, NIV[k], k)}</div>${k === 'musica' ? `<div><span>Canción</span><select id="cancion1" class="rc" aria-label="Qué canción suena">${temas()}</select><i></i></div>` : ''}`).join('')}</div>` +
     (TACTIL ? '' : `<h3>Teclas</h3><div class="teclas">${ACC.map(([a, n]) => `<div><span${ARMAS[a] ? ` style="color:${ARMAS[a].col}"` : ''}>${n}</span><button type="button" data-t="${a}" class="${oye === a ? 'oye' : ''}" aria-label="Tecla de ${n}: ${esc(B[a].n)}">${oye === a ? 'Aprieta…' : esc(B[a].n)}</button></div>`).join('')}</div>
     <p class="pista" role="status">${oye ? 'Aprieta una tecla, un botón del mouse o la rueda. Esc cancela.' : 'Toca una para cambiarla.'}</p><button type="button" data-t="fabrica">Volver a las teclas de fábrica</button>`); $('#cancion1').value = cancionAhora();
 }
@@ -970,13 +983,13 @@ $('#capa').addEventListener('change', e => {      // para oír cómo quedó
 $('#capa').addEventListener('click', e => {
   const b = e.target.closest('#ops button'); if (!b || !J) return;
   if (b.dataset.s) { D9S.ajustar({[b.dataset.s]: !D9S.ajustes[b.dataset.s]}); D9S.voces([personaje(J.p), mio()]); opciones(); const q = $(`#ops [data-s=${b.dataset.s}]`); if (q) q.focus(); return; }
-  if (b.dataset.ed) { editar(); return; } if (!b.dataset.t) return;
+  if (b.dataset.ed) { editar(); return; } if (b.hasAttribute('data-pc')) { pantalla(); return; } if (!b.dataset.t) return;
   if (b.dataset.t === 'fabrica') { deFabrica(); guardaTeclas(); opciones(); pista('Listo: teclas de fábrica.'); return; }
   oye = b.dataset.t; opciones();
 });
 $('#capa').addEventListener('click', e => {
   const a = e.target.closest('[data-a]'); if (!a) return;
-  if (a.dataset.a === 'seguir') tomar();
+  if (a.dataset.a === 'seguir') { tomar(); if (PC_SI && !TACTIL && !document.fullscreenElement) pantalla(true); }
   if (a.dataset.a === 'salir') salir();
   if (a.dataset.a === 'ver') verRep(JSON.parse(JSON.stringify(cinta(J))), J.p, J.m, lado2('yo'), mio(), a);
   if (a.dataset.a === 'otra') { J.sc = {yo: 0, el: 0}; J.n = 0; J.dmg = {yo: 0, el: 0}; J.med = {yo: {}, el: {}}; J.racha = {yo: 0, el: 0}; J.avisos = []; J.medEl = null; J.rs = []; J.graba = {off: 0, r: []}; for (const k of ORDEN) { J.st.yo[k] = {t: 0, a: 0, d: 0}; J.st.el[k] = {t: 0, a: 0, d: 0}; } nuevoRound(); if (TACTIL) seguir(); else { J.pausa = true; tomar(); } }
@@ -1406,6 +1419,6 @@ function hud(t, u) {
 
 cargar().catch(e => { console.error(e); $('#jugar').textContent = 'No se pudieron cargar los datos'; });
 </script>
-<script src="online.js?v=1"></script>
+<script src="online.js?v=2"></script>
 </body>
 </html>
