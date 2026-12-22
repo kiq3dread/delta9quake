@@ -76,6 +76,22 @@
   .quien{flex:1;min-width:0;text-align:left} .nom{display:block;font:800 1.35rem/1.15 Inter,system-ui,sans-serif;overflow-wrap:anywhere} .lin{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:5px} .arq{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;font-weight:600;color:#d5dae2} .arq small{color:#9aa2ad;font-weight:500} .nvi{flex:none} .nvh{display:block;width:150px;height:auto;flex:none}
   .ficha{flex-wrap:wrap} .ficha .quien{flex:1 1 200px} .ficha .mas{flex:1 1 220px} .roja,.eq.rojo{--eq:#ff5a4a} .azul{--eq:#4f9dff}
   #vivo{position:absolute;left:50%;top:104px;transform:translateX(-50%);width:min(94vw,900px);max-height:calc(100% - 230px);overflow:hidden;padding:8px 12px 12px;background:rgba(8,10,15,.84);border:1px solid #2a3040;border-radius:12px;pointer-events:none;z-index:3}
+  /* online: navegador de servidores (como el de Quake Live), tablas y chat */
+  #srv{border-color:#3a3220;background:linear-gradient(180deg,#191610,#12151c 60%)} #srv .jt h2 em{font:700 .72rem monospace;color:var(--oro);font-style:normal;letter-spacing:.06em;margin-left:.4rem;text-transform:uppercase}
+  #srv-r{padding:.45rem .8rem;border-radius:8px;border:1px solid #2c3240;background:#0c0f15;color:#cfd5de;font-weight:700;font-size:.85rem;cursor:pointer} #srv-r:hover{border-color:var(--oro);color:var(--oro)}
+  #srv-l{margin-top:10px;overflow-x:auto} #srv-l table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums} #srv-l th{text-align:left;font:700 .68rem/1 monospace;letter-spacing:.06em;text-transform:uppercase;color:#8b93a0;padding:6px}
+  #srv-l td{padding:9px 6px;border-top:1px solid #1d2230;white-space:nowrap} #srv-l td:first-child{white-space:normal} #srv-l tr[data-s]{cursor:pointer} #srv-l tr[data-s]:hover td{background:#171b24} #srv-l tr[aria-selected=true] td{background:#2a2412;color:#fff}
+  #srv-l tr[aria-selected=true] td:first-child{box-shadow:inset 3px 0 var(--oro)} #srv-l .n{text-align:right} .pg.b{color:var(--verde)} .pg.m{color:var(--oro)} .pg.x{color:var(--rojo)}
+  #srv-d{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:10px} #srv-d:empty{display:none}
+  .sd-m{display:flex;gap:10px;align-items:center;min-width:0} .sd-m img{width:120px;height:75px;object-fit:cover;border-radius:7px;background:#07090d;flex:none} .sd-m b{display:block} .sd-m small{display:block;color:#9aa2ad;font-size:.8rem;margin-top:2px}
+  .sd-e{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.84rem} .sd-e h3{margin:0 0 3px;font:800 .7rem monospace;letter-spacing:.08em;text-transform:uppercase} .sd-e .rojo h3{color:var(--rojo)} .sd-e .azul h3{color:var(--azul)} .sd-e ul{margin:0;padding:0;list-style:none} .sd-e li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .sd-e .v{color:#5c6370}
+  #srv-e{width:auto;min-width:140px;padding:.75rem 1.4rem;border:0;border-radius:10px;background:var(--rojo);color:#fff;font:800 1rem system-ui,sans-serif;cursor:pointer} #srv-e:disabled{background:#2a2f3a;color:#8b93a0;cursor:default}
+  #srv-l .ct{display:none} @media (max-width:560px){#srv-l .lg{display:none} #srv-l .ct{display:inline} #srv-l table{font-size:.82rem} #srv-l th,#srv-l td{padding-left:4px;padding-right:4px}}
+  @media (max-width:700px){#srv-l .o{display:none} #srv-d{grid-template-columns:1fr} .sd-m img{width:96px;height:60px} #srv-e{width:100%}}
+  .rt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;text-align:left} .rt table{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums} .rt caption{text-align:left;font:800 .8rem monospace;letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-top:4px solid}
+  .rt .rojo caption{color:var(--rojo);border-color:var(--rojo)} .rt .azul caption{color:var(--azul);border-color:var(--azul)} .rt th{font:700 .64rem monospace;color:#8b93a0;text-transform:uppercase;text-align:left;padding:3px 6px} .rt td{padding:4px 6px;border-top:1px solid #232834;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:12em} .rt .n{text-align:right}
+  .rt tr.yo td{color:var(--oro);font-weight:700} @media (max-width:560px){.rt{grid-template-columns:1fr}}
+  #chatj{position:absolute;left:12px;bottom:118px;z-index:6;width:min(520px,calc(100% - 24px))} #chatj[hidden]{display:none} #chatj input{width:100%;margin:0;padding:.55rem .7rem;border-radius:8px;border:1px solid var(--oro);background:rgba(8,10,15,.9);color:var(--tinta);font:600 .95rem system-ui,sans-serif}
   #vivo[hidden]{display:none} #vivo>p{margin:0 0 8px;text-align:center;font-size:.9rem;color:#b9c0ca}
   .eqs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0} #vivo .eqs{margin:0} .eq{min-width:0;padding:8px 12px 12px;border-radius:10px;border-top:4px solid var(--eq);background:linear-gradient(180deg,color-mix(in srgb,var(--eq) 20%,transparent),rgba(20,24,34,.5) 55%)}
   .eq header{text-align:left;font:800 .78rem/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--eq);margin:2px 0 8px} .cab{display:flex;align-items:center;gap:10px} .rds{flex:none;font:800 4rem/.9 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
@@ -142,6 +158,12 @@
   <h1>Simulador Δ9™ · Jugar</h1>
   <p class="sub">Tú contra la simulación de un jugador del server, en primera persona, en los mapas reales. El rival se mueve por el mapa y dispara con su puntería real de cada arma.</p>
   <div class="dev">Versión de prueba: la puede jugar cualquiera que inicie sesión con Steam. Puede tener errores.</div>
+  <section class="caja" id="srv" aria-label="Servidores online">
+    <div class="jt"><h2>Servidores online <em>Clan Arena · gente de verdad</em></h2><button id="srv-r" type="button">↻ Actualizar</button></div>
+    <div id="srv-l"><p class="jn">Buscando el servidor del clan…</p></div>
+    <div id="srv-d"></div>
+    <p class="jn">Por equipos, hasta 4 contra 4, en el servidor del PC del clan. Elige un servidor y toca Entrar (o doble clic). Si entras con el round empezado, miras hasta el próximo.</p>
+  </section>
   <div class="caja" id="caja-yo" hidden><label>Tú</label><div class="tu roja" id="tuficha"></div></div>
   <div class="caja" id="caja-rival">
     <label for="rival">Rival</label>
@@ -248,7 +270,7 @@ function lado2(q, p) {
 const COL_EQ = {rojo: '#ff5a4a', azul: '#4f9dff'};
 const foto = l => `<span class="foto">${esc((l.nombre.match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase())}${/^https:\/\//.test(l.foto || '') ? `<img src="${esc(l.foto)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
 const quienEs = l => `${foto(l)}<div class="quien"><b class="nom">${esc(l.nombre)}</b><div class="lin">${D9NV.placa(l.d)}<span class="arq">${D9NV.icono(l.d, 18)}${esc(l.d.arq || 'Sin arquetipo')}${l.d.rar ? `<small>${esc(l.d.rar)}</small>` : ''}</span></div></div>`;
-const voz = o => o === J.yo ? mio() : personaje(J.p), quien = o => o === J.yo ? 'yo' : 'el';
+const voz = o => o.pj || (o === J.yo ? mio() : personaje(J.p)), quien = o => o === J.yo ? 'yo' : 'el';
 const vis = () => J.rep && J.rep.vista === 'el' ? J.el : J.yo;      // por los ojos de quién se mira: jugando, siempre los tuyos
 const nomDe = o => o === J.el ? J.p.nombre : lado2('yo').nombre;
 
@@ -571,6 +593,7 @@ function lanzar(o, arma, p, v, off, id) { J.cohetes.push({id, arma, p: p.slice()
 function rebota(id, p, v, quieta) { const c = J.cohetes.find(x => x.id === id); if (c) { c.p = p.slice(); c.v = v.slice(); c.quieta = quieta; } }
 function bala(o, fin, d) { J.efectos.push({tipo: 'bala', de: o, a: fin, t: 0, vida: .09, ini: boca(o, d || dirDe(o))}); }
 function disparar(o, apunta) {                    // o: J.yo o J.el; apunta: dirección (yo) o null (el rival, con su puntería)
+  if (J.red) return D9ON.disparar(o, apunta);       // online: a quién le pegaste lo aplica el servidor
   const yo = o === J.yo, k = o.arma, A = ARMAS[k], st = J.st[yo ? 'yo' : 'el'][k], rival = yo ? J.el : J.yo, p = ojo(o), lejos = dist(p, pecho(rival));
   if (!yo && (!J.el.ve || A.alcance && lejos > A.alcance + (k === 'g' ? 10 : 0))) { o.cd = .1; return; }
   o.cd = A.c + Math.max(-.02, Math.min(0, o.cd)); tiro(o, k);
@@ -644,6 +667,7 @@ function explotar(c, p, n) {
   }
 }
 function pasoCohetes(dt) {
+  if (J.red) return;                              // online: online.js los mueve
   J.cohetes = J.cohetes.filter(c => {
     const A = ARMAS[c.arma]; c.t += dt;
     if (A.cae) {
@@ -958,13 +982,14 @@ $('#capa').addEventListener('click', e => {
   if (a.dataset.a === 'otra') { J.sc = {yo: 0, el: 0}; J.n = 0; J.dmg = {yo: 0, el: 0}; J.med = {yo: {}, el: {}}; J.racha = {yo: 0, el: 0}; J.avisos = []; J.medEl = null; J.rs = []; J.graba = {off: 0, r: []}; for (const k of ORDEN) { J.st.yo[k] = {t: 0, a: 0, d: 0}; J.st.el[k] = {t: 0, a: 0, d: 0}; } nuevoRound(); if (TACTIL) seguir(); else { J.pausa = true; tomar(); } }
 });
 function pausar() {
-  if (!J || J.rep || J.fase === 'final') return; J.pausa = true; ent.fuego = false; for (const k in T) T[k] = false;
+  if (!J || J.rep || J.fase === 'final') return; if (J.red) return D9ON.pausa(); J.pausa = true; ent.fuego = false; for (const k in T) T[k] = false;
   capa(`<h2>Pausa</h2><p>${J.sc.yo} – ${J.sc.el} contra ${esc(J.p.nombre)} ${D9NV.placa(D9NV.de(J.p.id))}</p><div class="bts"><button class="si" data-a="seguir">Seguir</button><button data-a="salir">Salir</button></div><div id="ops"></div>`); opciones();
   const b = $('#tarj [data-a=seguir]'), falta = 1150 - (performance.now() - soltado);      // recién soltado: Chrome no lo devuelve todavía
   if (!TACTIL && falta > 0) { b.disabled = true; setTimeout(() => { b.disabled = false; }, falta); }
 }
 function seguir() { if (!J) return; J.pausa = false; capa(''); ultimo = performance.now(); }
 function salir() {
+  if (J && J.red) D9ON.cierra();
   const rep = J && J.rep; $('#rep').hidden = true; J = null; capa(''); if (document.pointerLockElement) document.exitPointerLock(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   D9S.parar(); $('#juego').hidden = true; $('#juego').classList.remove('activo'); $('#menu').hidden = false; $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; if (rep) $('#jugadas').scrollIntoView();
 }
@@ -1008,8 +1033,8 @@ let ultimo = 0;
 function bucle(ahora) {
   if (!J) return;
   const dt = Math.min(.1, (ahora - ultimo) / 1000); if (!J.pausa) calidad(ahora - ultimo); ultimo = ahora;
-  if (!J.pausa && dt > 0) { const n = Math.max(1, Math.ceil(dt * 60 - .15)); for (let i = 0; i < n; i++) J.rep ? pasoRep(dt / n) : paso(dt / n); }      // el juego avanza a 60 pasos por segundo o más, aunque se caiga un cuadro
-  dibujar(ahora / 1000); if (J.rep) barraRep(); else verVivo(ahora);
+  if (dt > 0 && (!J.pausa || J.red)) { const n = Math.max(1, Math.ceil(dt * 60 - .15)); for (let i = 0; i < n; i++) J.rep ? pasoRep(dt / n) : J.red ? D9ON.paso(dt / n) : paso(dt / n); }      // online la partida sigue aunque estés en la pausa      // el juego avanza a 60 pasos por segundo o más, aunque se caiga un cuadro
+  dibujar(ahora / 1000); if (J.rep) barraRep(); else if (J.red) D9ON.vivo(ahora); else verVivo(ahora);
   requestAnimationFrame(bucle);
 }
 function decae(dt) {                              // avisos, efectos y números que se van con el tiempo
@@ -1021,24 +1046,13 @@ function decae(dt) {                              // avisos, efectos y números 
   for (const x of J.efectos) x.t += dt; J.efectos = J.efectos.filter(x => x.t < x.vida);
   for (const x of J.numeros) x.t += dt; J.numeros = J.numeros.filter(x => x.t < .9);
 }
-function paso(dt) {
-  const yo = J.yo; J.t += dt;
-  // mirar
-  J.zoom = clamp(J.zoom + (ent.zoom || baja('zoom') ? 1 : -1) * dt * 8, 0, 1);
+function mirarYo(dt) {                            // el mouse o el dedo: hacia dónde mira
+  const yo = J.yo;
   const s = .022 * Math.PI / 180 * SENS * Math.tan(fov() * Math.PI / 360) / Math.tan(FOV() * Math.PI / 360);      // con zoom la mira gira más lento
   yo.giro -= ent.dx * s; yo.sube = clamp(yo.sube - ent.dy * s, -1.45, 1.45); ent.dx = ent.dy = 0;
-  decae(dt);
-  if (J.fase === 'cuenta') {
-    const c = J.cuenta; c.t -= dt;
-    if (c.t <= 0) {
-      if (c.q) { J.msg = {txt: String(c.q), t: 1, col: '#ffb020', tam: 1.6}; D9S.locutor(['', 'ONE', 'TWO', 'THREE'][c.q], true); c.q--; c.t = .8; }
-      else { J.fase = 'pelea'; J.tp = J.t; J.msg = {txt: 'FIGHT!', t: .8, col: '#ff5a4a', tam: 1.3}; D9S.locutor('FIGHT', true); D9S.fx('round'); }
-    }
-    return;
-  }
-  if (J.fase === 'fin') { J.tFin -= dt; pasoCohetes(dt); if (J.tFin <= 0) { if (J.sc.yo >= J.meta || J.sc.el >= J.meta) pantallaFinal(); else nuevoRound(); } return; }
-  if (J.fase !== 'pelea') return;
-  captura(dt);
+}
+function moverYo(dt, dispara = true) {           // caminar, saltar, agacharse y disparar (también lo usa el juego online)
+  const yo = J.yo;
   // caminar
   let f = (baja('adel') || T.ArrowUp && !accion('ArrowUp') ? 1 : 0) - (baja('atras') || T.ArrowDown && !accion('ArrowDown') ? 1 : 0) + ent.my, l = (baja('der') || T.ArrowRight && !accion('ArrowRight') ? 1 : 0) - (baja('izq') || T.ArrowLeft && !accion('ArrowLeft') ? 1 : 0) + ent.mx;
   const L = Math.hypot(f, l); if (L > 1) { f /= L; l /= L; }
@@ -1059,7 +1073,26 @@ function paso(dt) {
   yo.paso = (yo.paso || 0) + (yo.suelo ? Math.hypot(yo.v[0], yo.v[1]) * dt / 40 : 0);
   // disparar
   yo.cd -= dt;
-  if ((ent.fuego || baja('fuego')) && yo.cd <= 0 && J.cambio < .35) disparar(yo, dirDe(yo));
+  if (dispara && (ent.fuego || baja('fuego')) && yo.cd <= 0 && J.cambio < .35) disparar(yo, dirDe(yo));
+}
+function paso(dt) {
+  const yo = J.yo; J.t += dt;
+  // mirar
+  J.zoom = clamp(J.zoom + (ent.zoom || baja('zoom') ? 1 : -1) * dt * 8, 0, 1);
+  mirarYo(dt);
+  decae(dt);
+  if (J.fase === 'cuenta') {
+    const c = J.cuenta; c.t -= dt;
+    if (c.t <= 0) {
+      if (c.q) { J.msg = {txt: String(c.q), t: 1, col: '#ffb020', tam: 1.6}; D9S.locutor(['', 'ONE', 'TWO', 'THREE'][c.q], true); c.q--; c.t = .8; }
+      else { J.fase = 'pelea'; J.tp = J.t; J.msg = {txt: 'FIGHT!', t: .8, col: '#ff5a4a', tam: 1.3}; D9S.locutor('FIGHT', true); D9S.fx('round'); }
+    }
+    return;
+  }
+  if (J.fase === 'fin') { J.tFin -= dt; pasoCohetes(dt); if (J.tFin <= 0) { if (J.sc.yo >= J.meta || J.sc.el >= J.meta) pantallaFinal(); else nuevoRound(); } return; }
+  if (J.fase !== 'pelea') return;
+  captura(dt);
+  moverYo(dt);
   pasoRival(dt);
   pasoCohetes(dt);
   if (J.t > T_MAX && J.fase === 'pelea') { const a = J.yo.vida + J.yo.armor, b = J.el.vida + J.el.armor; morir(a >= b ? J.el : J.yo, true); }
@@ -1241,7 +1274,7 @@ const figuras = new Map();
 function figura(pj, cuadro, arma, eq = 'b') {
   const k = [pj, cuadro, arma, eq].join(); if (figuras.has(k)) return figuras.get(k);
   const c = document.createElement('canvas'); c.width = 30; c.height = 22; const g = c.getContext('2d');
-  D9P.dibujar(g, pj, eq, eq === 'r' ? '#ff5a4a' : colorTipo(J.p.tipo), 7, 1, 1, cuadro, 1);
+  D9P.dibujar(g, pj, eq === 'a' ? 'b' : eq, eq === 'r' ? '#ff5a4a' : eq === 'a' ? '#4f9dff' : colorTipo(J.p.tipo), 7, 1, 1, cuadro, 1);      // a: equipo azul online
   g.fillStyle = '#16181c'; g.fillRect(16, 12, 12, 3); g.fillRect(17, 14, 2, 3); g.fillStyle = ARMAS[arma].col; g.fillRect(17, 12, 10, 1);
   figuras.set(k, c); return c;
 }
@@ -1253,8 +1286,8 @@ function dibujar(t) {
   const {R, U: arr, F} = D9F.ejes(), punta = fuera ? boca(yo, dirDe(yo)) : enMano(cam, F, R, arr);
   for (const m of J.marcas) D9F.marca(m.p, m.n, m.r, '#0a0908', .75 * clamp((9 - m.t) / 2, 0, 1));
   // el otro (y, mirando desde atrás, los dos)
-  for (const el of fuera ? [J.yo, J.el] : [yo === J.yo ? J.el : J.yo]) if (el.vida > 0 || J.fase === 'fin') {
-    const pj = voz(el), eq = el === J.yo ? 'r' : 'b', muerto = el.vida <= 0, lado = Math.cos(el.giro) * R[0] + Math.sin(el.giro) * R[1];
+  for (const el of J.red ? D9ON.cuerpos() : fuera ? [J.yo, J.el] : [yo === J.yo ? J.el : J.yo]) if (el.vida > 0 || J.fase === 'fin') {
+    const pj = voz(el), eq = el.eqR || (el === J.yo ? 'r' : 'b'), muerto = el.vida <= 0, lado = Math.cos(el.giro) * R[0] + Math.sin(el.giro) * R[1];
     const cuadro = muerto ? 0 : el.suelo && Math.hypot(el.v[0], el.v[1]) > 30 ? 1 + Math.floor(el.paso) % 2 : 0;
     const h = suelo(el.w); if (h !== null && !muerto) D9F.disco([el.w[0], el.w[1], h + 1.5], 20, '#000000', .55);
     if (!muerto) D9F.sprite(['r', pj, cuadro, el.arma, eq].join(), () => figura(pj, cuadro, el.arma, eq), [el.w[0], el.w[1], el.w[2] - 2.8], 84 * (1 - .25 * (el.ag || 0)), 61.6, {espejo: lado < 0, blanco: el.flash > 0 ? .5 : 0});
@@ -1353,7 +1386,7 @@ function hud(t, u) {
     const s = i ? 1 : -1, x = cx + s * nx0, c = COL_EQ[l.eq]; ctx.fillStyle = 'rgba(8,10,15,.62)'; ctx.fillRect(i ? cx : cx - an2, my, an2, mh); ctx.fillStyle = c; ctx.fillRect(i ? cx + an2 - 4 * u : cx - an2, my, 4 * u, mh);
     ctx.textAlign = 'center'; ctx.font = `800 ${f1}px Inter, system-ui, sans-serif`; ctx.fillStyle = '#fff'; ctx.fillText(J.sc[l.q], cx + s * nx0 * .55, my + mh / 2 + f1 * .36);
     ctx.textAlign = i ? 'left' : 'right'; ctx.font = `800 ${f2}px Inter, system-ui, sans-serif`; ctx.fillStyle = i ? '#8fc1ff' : '#ff8a7e'; ctx.fillText(l.corto, x, my + mh * .45, tope);
-    ctx.font = `700 ${(TACTIL ? 11 : 14) * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = l.d.v == null ? '#aab1bb' : l.d.t.c; ctx.fillText(l.d.v == null ? 'Sin nivel' : `⬢ ${l.d.v} ${l.d.t.n}`, x, my + mh * .84);
+    ctx.font = `700 ${(TACTIL ? 11 : 14) * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = l.sub || l.d.v == null ? '#aab1bb' : l.d.t.c; ctx.fillText(l.sub || (l.d.v == null ? 'Sin nivel' : `⬢ ${l.d.v} ${l.d.t.n}`), x, my + mh * .84);
   });
   ctx.textAlign = 'center'; ctx.font = `800 ${f2}px Inter, system-ui, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText('–', cx, my + mh / 2 + f2 * .3);
   if (J.fase === 'pelea') { ctx.font = `600 ${12 * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText(`Round ${J.n} · ${Math.max(0, Math.ceil(T_MAX - J.t))} s`, cx, (TACTIL ? 60 : 82) * u); }
@@ -1368,9 +1401,11 @@ function hud(t, u) {
   if (J.msg) { const k = J.msg.tam || 1; ctx.textAlign = 'center'; ctx.font = `900 ${44 * k * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 6 * u; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(J.msg.txt, cx, cy - 70 * u); ctx.fillStyle = J.msg.col; ctx.fillText(J.msg.txt, cx, cy - 70 * u);
     if (J.msg.sub) { ctx.font = `700 ${18 * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = '#ecebe7'; ctx.strokeText(J.msg.sub, cx, cy - 36 * u); ctx.fillText(J.msg.sub, cx, cy - 36 * u); } }
   ctx.restore();
+  if (J.red) D9ON.hud(t, u);
 }
 
 cargar().catch(e => { console.error(e); $('#jugar').textContent = 'No se pudieron cargar los datos'; });
 </script>
+<script src="online.js?v=1"></script>
 </body>
 </html>

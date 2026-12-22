@@ -54,6 +54,10 @@ Rutas: `/api/steam/login` → Steam → `/api/steam/callback` (verifica con Stea
 | `STEAM_API_KEY` | Opcional. Clave de https://steamcommunity.com/dev/apikey. Sin ella el nombre y el avatar se leen del perfil público de Steam (más lento, y si el perfil es privado se ve el logo). Con ella se usa la API oficial. |
 | `KV_REST_API_URL` y `KV_REST_API_TOKEN` | Opcionales. Las crea Vercel al conectar Upstash Redis (Storage). Guardan el personaje del simulador y el Twitch de cada jugador, y las últimas peleas simuladas; sin ellas, ambas cosas quedan solo en el navegador de cada uno. |
 
+### Jugar online (servidor en el PC del clan)
+
+`servidor_online.py` (en el PC, no en el repo) atiende las salas de Clan Arena por WebSocket y se publica con un túnel de Cloudflare (`cloudflared`). Cada 4 minutos avisa su dirección a `POST /api/servers?online=1` con el encabezado `X-D9-Clave`; la clave está solo en el PC y en `api/_lib/online.js` va su sha256. La página la lee con `GET /api/servers?online=1`. Para entrar, `GET /api/steam/me?online=1` da una ficha de un solo uso (2 minutos) y el servidor la canjea con `POST /api/steam/me` por `{ sh, nombre }`. Usa la misma base Redis (`KV_REST_API_*`); sin ella no se puede jugar online.
+
 ## Respaldos en el servidor de Quake
 
 Además de GitHub, se guarda una copia de la web en el PC del servidor de Quake, por si se pierde el repo o la cuenta de Vercel.

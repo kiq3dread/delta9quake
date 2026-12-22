@@ -5,6 +5,7 @@
 // el programa DUC del PC del clan). Si aun así no aparece la dirección exacta, se busca el
 // mismo puerto con NAME_TAG en el nombre del servidor (el botón Entrar usa la dirección encontrada).
 
+const { direccion } = require('./_lib/online');
 const HOST = 'delta9.servebeer.com';
 const FALLBACK_IP = '181.43.46.10'; // solo si falla el DNS
 const SERVERS = [
@@ -27,6 +28,7 @@ async function hostIp() {
 }
 
 module.exports = async (req, res) => {
+  if (new URL(req.url, 'http://x').searchParams.has('online')) return direccion(req, res);      // dónde está el servidor online (api/_lib/online.js)
   const ip = await hostIp();
   for (const s of SERVERS) s.address = ip + ':' + s.port;
   const wanted = new Set(SERVERS.map((s) => s.address));

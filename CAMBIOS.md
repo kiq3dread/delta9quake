@@ -4,6 +4,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Jugar online de verdad: servidores de Clan Arena en el PC del clan, como en Quake Live (`online.js`, `api/_lib/online.js`)**
+- En la pestaña «Jugar online» hay una lista de servidores como la de Quake Live: nombre, modo, mapa, jugadores y ping, con la foto del mapa y quién está en cada equipo. Se entra con «Entrar» o doble clic, con la sesión de Steam.
+- Dos salas: «Clan Arena #1» (hasta 4 contra 4) y «Clan Arena #2 · Duelo» (1 contra 1). Gana el primer equipo que llega a 7 rounds; después cambia el mapa solo.
+- Como en Quake Live: calentamiento hasta que haya alguien en cada equipo, cuenta 3-2-1, FIGHT, el que muere mira a sus compañeros hasta el round siguiente, tabla con Tab, chat con T, marcador arriba y avisos de quién mató a quién. Esc abre el menú sin parar la partida (volver, cambiarse de equipo o salir).
+- El servidor (`servidor_online.py`, no está en el repo) corre en el PC del clan con prioridad baja para no molestar a los servidores de Quake: con 8 jugadores usa cerca del 3 % de un núcleo y 27 MB de memoria. Él decide el daño (tope por arma, sin pegarse a sí mismo ni a compañeros) y los rounds.
+- La página llega a él por un túnel de Cloudflare: `api/servers.js?online=1` dice dónde está ahora (el PC la avisa con una clave que solo está en el PC; aquí solo va su huella sha256). Para entrar, `api/steam/me?online=1` da una ficha de un solo uso y el servidor la canjea por el nombre y la huella `sh`. El Steam ID nunca sale.
+- Sin funciones nuevas en `/api` (siguen 12). Si el servidor está apagado, la lista lo dice.
+
 **Los 33 mapas sin paredes falsas ni bordes que atrapen, y la ventana de mapas con fotos en todos los modos (`mapas/3d/`, `choque.js`, `mapas_lista.js`)**
 - Todos los mapas se hicieron de nuevo como Thunderstruck y Dead and Gone: sin las piezas que no van en Clan Arena, con el cielo abierto y con los choques reales del mapa. En «Jugar online» el jugador, el rival y los tiros chocan con lo que se ve en los 33 (`fps.js?v=5` los baja de nuevo).
 - `choque.js?v=5`: en la unión de dos pisos que no calzan justo el jugador ya no se queda pegado sin pared (sube como en un escalón).
