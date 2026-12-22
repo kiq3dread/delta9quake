@@ -152,6 +152,28 @@
   .tu-p{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:12px;border-top:1px solid #232834;font-size:.84rem;color:#aab1bb} .tu-p span{white-space:nowrap} .tu-p b{color:var(--tinta)} .tu-p em{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:4px;border-radius:5px;font:800 .72rem/1 monospace;font-style:normal;color:#0b0c0f;background:var(--rojo)} .tu-p em.g{background:var(--verde)} .tu-p a{margin-left:auto;color:#cfd5de}
   @media (max-width:760px){.tu{grid-template-columns:minmax(0,1fr)} .tu-d{grid-template-columns:1fr 1fr} .tu-n{max-width:none} .tu-p a{margin-left:0}}
   @media (max-width:420px){.tu-c .quien{flex-basis:150px} .tu-a li{grid-template-columns:8.8em minmax(0,1fr) 3.2em;gap:8px} .tu-a small{display:none} .tu-c .nom{font-size:1.4rem} .tu-c .foto{width:60px;height:60px}}
+  /* desafío: la Torre Δ9 */
+  #torre{border-color:#33294a;background:linear-gradient(180deg,#17131f,#12151c 60%)} #torre .jt h2 em{font:700 .72rem monospace;color:#c9a8ff;font-style:normal;letter-spacing:.06em;margin-left:.4rem;text-transform:uppercase}
+  #torre .reglas{margin:10px 0 14px;padding-left:1.2em;color:#c3c9d2;font-size:.9rem;line-height:1.55} #torre .reglas b{color:#ecebe7}
+  .tcols{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:18px;align-items:start} @media (max-width:680px){.tcols{grid-template-columns:1fr}}
+  #torre-p{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+  #torre-p li{width:calc(100% - var(--i) * 6%);display:flex;justify-content:space-between;gap:8px;padding:5px 9px;border-radius:6px;background:linear-gradient(90deg,#221b33,#1a1626);border:1px solid #3a2f55;font-size:.76rem;color:#b9b2cc;white-space:nowrap}
+  #torre-p li b{color:#ecebe7} #torre-p li:first-child{border-color:#c9a8ff;background:linear-gradient(90deg,#3a2858,#221a33)}
+  #torre-r h3{font:800 .95rem system-ui,sans-serif;margin:0 0 6px;color:#ecebe7} #torre-r{overflow-x:auto}
+  #torre-r table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums} #torre-r th{text-align:left;font:700 .66rem/1 monospace;letter-spacing:.05em;color:#8b93a0;text-transform:uppercase;padding:0 6px 6px}
+  #torre-r td{padding:6px;border-top:1px solid #1d2230;vertical-align:middle} #torre-r .n{text-align:right;white-space:nowrap} #torre-r small{display:block;color:#8b93a0;font-size:.72rem;font-weight:400}
+  #torre-r .quien2{display:flex;align-items:center;gap:8px;min-width:0} #torre-r .foto{width:28px;height:28px;font-size:.8rem;border-width:1px;border-radius:6px} #torre-r .quien2 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #torre-r tr.mia td{background:rgba(201,168,255,.08)} #torre-r .pis{font-weight:800;color:#c9a8ff;white-space:nowrap} #torre-r .nv{font-size:.66rem}
+  @media (max-width:700px){#torre-r .o{display:none}}
+  @media (max-width:480px){#torre-r table{font-size:.8rem} #torre-r td,#torre-r th{padding:5px 3px} #torre-r .quien2{gap:6px} #torre-r .quien2 b{display:block;max-width:7em} #torre-r .pis small{white-space:normal;max-width:6.5em} #torre-r .foto{width:24px;height:24px}}
+  #torre-e{display:block;width:100%;margin-top:14px;padding:.95rem;border:0;border-radius:10px;background:linear-gradient(90deg,#6d3cff,#a94dff);color:#fff;font:800 1.05rem system-ui,sans-serif;cursor:pointer} #torre-e:disabled{opacity:.55;cursor:default}
+  .thab{display:flex;flex-direction:column;gap:4px;margin:10px 0;padding:10px 12px;border-radius:10px;background:#171320;border:1px solid #3a2f55;font-size:.86rem;text-align:left} .thab span{color:#c3c9d2}
+  .tmini{list-style:none;margin:10px auto;padding:0;display:flex;flex-direction:column;gap:3px;max-width:440px}
+  .tmini li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 8px;border-radius:6px;background:#141820;border:1px solid #232834;font-size:.8rem;text-align:left}
+  .tmini li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .tmini small{color:#8b93a0} .tmini .nv{font-size:.64rem}
+  .tmini li.ok{border-color:#2f6b45;background:#11241a} .tmini li.ok b::after{content:' ✓';color:var(--verde)} .tmini li.aca{border-color:#c9a8ff;background:#221a33} .tmini li.cayo{border-color:#7a2a2a;background:#2a1414}
+  .tres{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0} .tres div{background:#141820;border:1px solid #232834;border-radius:8px;padding:6px 4px;font-size:.7rem;color:#8b93a0} .tres b{display:block;font-size:1.05rem;color:#ecebe7}
+  #capa .tnota{font-size:.85rem;color:#c9a8ff}
 </style>
 </head>
 <body>
@@ -166,6 +188,21 @@
     <div id="srv-l"><p class="jn">Buscando el servidor del clan…</p></div>
     <div id="srv-d"></div>
     <p class="jn">Por equipos, hasta 4 contra 4, en el servidor del PC del clan. Elige un servidor y toca Entrar (o doble clic). Si entras con el round empezado, miras hasta el próximo.</p>
+  </section>
+  <section class="caja" id="torre" aria-label="Desafío: la Torre Δ9">
+    <div class="jt"><h2>Desafío: la Torre Δ9 <em>7 pisos · una sola vida</em></h2></div>
+    <ul class="reglas">
+      <li><b>7 pisos, 7 jugadores del server</b>: del más fácil al más difícil, elegidos al azar según su skill.</li>
+      <li>Cada piso es <b>al mejor de 3 rounds</b>, en un mapa chico distinto. Si ganas, subes al siguiente.</li>
+      <li>Los rivales pelean con las <b>habilidades de su arquetipo</b> encendidas (Artillero, Muralla, Asesino…).</li>
+      <li><b>Una sola oportunidad</b>: si pierdes un piso, la torre se termina y la próxima vez empiezas de cero.</li>
+    </ul>
+    <div class="tcols">
+      <ol id="torre-p" aria-label="Los pisos de la torre y su skill"></ol>
+      <div id="torre-r"><p class="jn">Cargando récords…</p></div>
+    </div>
+    <button id="torre-e" type="button" disabled>Cargando…</button>
+    <p class="jn">En los récords queda la mejor torre de cada uno: gana quien sube más pisos; si empatan, quien perdió menos rounds y después quien tardó menos.</p>
   </section>
   <div class="caja" id="caja-yo" hidden><label>Tú</label><div class="tu roja" id="tuficha"></div></div>
   <div class="caja" id="caja-rival">
@@ -282,7 +319,7 @@ const nomDe = o => o === J.el ? J.p.nombre : lado2('yo').nombre;
 let RIVAL = null;                                 // el id del rival elegido
 async function cargar() {
   const [d, mr, ind] = await Promise.all([fetch('stats.json').then(r => r.json()), fetch('mapas-reales.json').then(r => r.json()), fetch('mapas/indice.json?v=1').then(r => r.json())]);
-  D = d; D9NV.preparar(d); D9B.preparar(d).then(() => { if (J) J.lados = null; ficha(); tuFicha(); }); (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
+  D = d; D9NV.preparar(d); D9B.preparar(d).then(() => { if (J) J.lados = null; ficha(); tuFicha(); pintaTorre(); }); (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
   PERF = (d.players || []).filter(p => p.modes && p.modes.ca && p.modes.ca.matches >= 3 && p.modes.ca.rounds > 0).map(perfil)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', {sensitivity: 'base'}));
   fetch('/api/personaje').then(r => r.ok ? r.json() : null).then(j => { if (j && j.elegidos) { ELEGIDOS = j.elegidos; ficha(); tuFicha(); } }).catch(() => {});
@@ -295,7 +332,7 @@ async function cargar() {
   $('#mapa').innerHTML = MAPAS.map(m => `<option value="${m.id}">${esc(m.nombre)}</option>`).join('');
   if (MAPAS.some(m => m.id === 'thunderstruck')) $('#mapa').value = 'thunderstruck';
   $('#mapa-b').disabled = false; pintaMapa();
-  ficha(); tuFicha(); $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; leeJugadas();
+  ficha(); tuFicha(); $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; leeJugadas(); listaTorre();
   window.D9VER = async i => {                     // el Simulador muestra la lista afuera y pide ver una grabación: i = id de la partida
     const busca = () => [...(JUG && JUG.mias || []), ...(JUG && JUG.todas || [])].find(p => p.i === i);
     if (!busca()) await leeJugadas(); const p = busca(); if (!p) return false;
@@ -425,19 +462,27 @@ let CANCION = null;
 async function empezar() {
   const p = PERF.find(x => x.id === RIVAL), m = MAPAS.find(x => x.id === $('#mapa').value); if (!p || !m) return;
   $('#jugar').disabled = true; $('#jugar').textContent = 'Cargando mapa…';
+  if (!await arrancar(p, m, {meta: +$('#rounds').value, dif: +$('#dif').value})) { $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; }
+}
+async function arrancar(p, m, o) {                 // carga el mapa y empieza: o = {meta, dif, torre}
+  const sigue = !!J;                              // de un piso de la torre al siguiente: el juego ya estaba en pantalla
+  if (sigue) { J = null; D9S.parar(); }           // el cuadro que viene se detiene solo; abajo se echa a andar de nuevo
   D9S.empezar(CANCION = D9S.cual(CANCION));
   D9S.voces([personaje(p), mio()]);
   try {
-    J = Object.assign(await montar(p, m), {meta: +$('#rounds').value, dif: +$('#dif').value, graba: {off: 0, r: []}});
+    J = Object.assign(await montar(p, m), {meta: o.meta, dif: o.dif, torre: o.torre || null, graba: {off: 0, r: []}});
     $('#menu').hidden = true; $('#juego').hidden = false; $('#juego').classList.add('activo'); $('#tactil').hidden = !TACTIL; ponBotones();
     Object.assign(CAL, {k: 1, l: [], antes: 0, malas: 0, listo: false}); medir();
-    if (TACTIL) { try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch { /* el navegador no deja */ } medir(); }
+    if (TACTIL && !document.fullscreenElement) { try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch { /* el navegador no deja */ } medir(); }
     nuevoRound();
-    if (!TACTIL) J.pausa = true, capa(`<h2>¿Listo?</h2><p>Haz clic para tomar el mouse. <b>Esc</b> lo suelta y pausa.</p><div class="bts"><button class="si" data-a="seguir">Empezar</button></div><div id="ops"></div>`), opciones();
+    if (J.torre) J.pausa = true, capa(introPiso()), opciones();      // en la torre, antes de cada piso: contra quién, sus habilidades y cómo vas
+    else if (!TACTIL) J.pausa = true, capa(`<h2>¿Listo?</h2><p>Haz clic para tomar el mouse. <b>Esc</b> lo suelta y pausa.</p><div class="bts"><button class="si" data-a="seguir">Empezar</button></div><div id="ops"></div>`), opciones();
     ultimo = performance.now(); requestAnimationFrame(bucle);
+    return true;
   } catch (err) {
-    console.warn(err); $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar';
+    console.warn(err); if (sigue) salir();
     alert('No se pudo cargar ese mapa en 3D. Prueba otro.');
+    return false;
   }
 }
 async function montar(p, m) {                     // carga el mapa y deja todo en cero: sirve para jugar y para ver una partida
@@ -457,6 +502,143 @@ async function montar(p, m) {                     // carga el mapa y deja todo e
     return j;
 }
 $('#jugar').addEventListener('click', empezar);
+
+// ===================== desafío: la Torre Δ9 =====================
+// 7 pisos, cada uno contra un jugador del server: la lista ordenada por skill se parte en 7 y de cada parte sale uno al azar (primero los que tienen arquetipo),
+// así va del más fácil al más difícil. Cada piso al mejor de 3, en los mapas más chicos, barajados. Una sola vida: si pierdes un piso, se termina.
+// Los rivales pelean con la habilidad de su arquetipo: las del Simulador, adaptadas a un 1 contra 1 (las de equipo cambian). Los récords los guarda api/jugadas.js.
+const TORRE_N = 7, TORRE_META = 2;
+const MAPAS_CHICOS = ['hellsgate', 'ra3mort1c', 'eyetoeye', 'smash', 'ra3map6c', 'ra3map19c', 'evolution', 'eviscerated', 'tetrahydrocannabinol', 'ra3map13b', 'ra3map16b', 'ra3map12b', 'ra3map17b', 'ra3map18c'];      // de menos a más piso caminable (celdas de rounds/mapas)
+// a: habilidad de ataque, d: de defensa · dist: la distancia que busca (x la de su arma) · salta: cuánto salta
+const HAB1 = {
+  demoledor:     {dist: .55, salta: .6, a: ['Avalancha', 'entra de frente: el primer segundo que te ve pega 15% más.'], d: ['Sin freno', 'no retrocede nunca.']},
+  muralla:       {dist: .7, salta: .3, a: ['Primera línea', 'se planta cerca y casi no salta.'], d: ['Escudo', 'recibe 6% menos de daño.']},
+  ablandador:    {dist: 1, salta: .8, a: ['Marca', 'al que toca lo deja marcado 3 s: mientras dure, le pega 10% más.'], d: ['Retaguardia', 'pelea a media distancia.']},
+  francotirador: {dist: 1.7, salta: 1, a: ['A la cabeza', '15% de sus aciertos con rail pegan 25% más.'], d: ['Distancia', 'se aleja para pelear de lejos.']},
+  electricista:  {dist: .85, salta: .7, a: ['Rayo sostenido', 'mantiene la LG 60% más tiempo antes de cambiar de arma.'], d: ['Strafe', 'gira alrededor tuyo para no darte un blanco fijo.']},
+  artillero:     {dist: 1, salta: 1.4, a: ['Splash', 'sus rockets salpican 30% más lejos.'], d: ['Rocket jump', 'cuando le pegas fuerte, salta lejos con su propio rocket.']},
+  impresionante: {dist: 1.4, salta: 1, a: ['Racha de rail', 'dos rails seguidos son Impressive y el siguiente sale 25% antes.'], d: ['De lejos', 'pelea a distancia.']},
+  todoterreno:   {dist: 1, salta: 1, a: ['Arma justa', '3% más de precisión con todas las armas.'], d: ['Se adapta', 'cambia de arma más seguido.']},
+  asesino:       {dist: .8, salta: 1, a: ['Remate', 'si te queda menos de 30% de vida y armor, te pega 10% más.'], d: ['Se esconde', 'herido, se retira 1,5 s y un cuarto de tus disparos le fallan.']},
+  ojo:           {dist: 1.3, salta: .8, a: ['Pulso firme', 'sus rockets y su shotgun pegan más parejo.'], d: ['Mira encima', 'no te pierde la pista y reacciona más rápido.']},
+  talisman:      {dist: 1, salta: .8, a: null, d: ['Amuleto', 'recibe 5% menos de daño.']},
+  pro:           {dist: 1, salta: 1.3, a: ['Remate', 'si te queda menos de 30% de vida y armor, te pega 10% más.'], d: ['Esquiva', '6% de tus disparos no le llegan.']}
+};
+let TORRE = null, TOP = null;                     // TORRE: la que estás subiendo · TOP: los récords
+const habil = id => !!(J && J.torre && !J.rep && J.p.tipo === id), habDe = () => J && J.torre && !J.rep && HAB1[J.p.tipo] || null;
+const puntEl = k => J.p.punt[k] * J.dif * (habil('todoterreno') ? 1.03 : 1) * (habil('ojo') && 'rl gl'.includes(k) ? 1.1 : 1);      // la puntería del rival con sus habilidades
+function habAviso(txt, col) { J.habEl = {txt, col: col || '#c9a8ff', t: 1.6}; }
+function dañoHab(a, d, de, arma) {                // las habilidades del rival cambian el daño (las tuyas no)
+  const el = J.el, yo = J.yo;
+  if (de === el && a === yo) {
+    if (arma === 'rg' && habil('francotirador') && Math.random() < .15) { d *= 1.25; habAviso('¡A LA CABEZA!', '#5ef08a'); }
+    if ((habil('asesino') || habil('pro')) && yo.vida + yo.armor < (VIDA + ARMOR) * .3) { d *= 1.1; if (!el.remato) { el.remato = true; habAviso('REMATE', '#ff4b3e'); } }
+    if (habil('demoledor') && el.aval > 0) d *= 1.15;
+    if (habil('ablandador')) { if (yo.marcado > 0) d *= 1.1; else habAviso('MARCA', '#ffb020'); yo.marcado = 3; }
+  } else if (a === el && de === yo) {
+    if (habil('pro') && Math.random() < .06) { habAviso('ESQUIVA', '#fff1b8'); return 0; }
+    if (el.oculto > 0 && Math.random() < .25) { habAviso('FALLA', '#fff1b8'); return 0; }
+    if (habil('muralla')) d *= .94;
+    if (habil('talisman')) d *= .95;
+  }
+  return d;
+}
+function trasGolpe(o, d) {                        // el rival reacciona a tu golpe
+  if (o.vida <= 0) return;
+  if (habil('artillero') && d >= 50 && !(o.rj > 0)) rocketJump(o);
+  if (habil('asesino') && !o.escondio && o.vida + o.armor < (VIDA + ARMOR) * .35) { o.escondio = true; o.oculto = 1.5; habAviso('SE ESCONDE', '#fff1b8'); }
+}
+function rocketJump(o) {                          // salta lejos de ti con un rocket a sus pies (en CA no se hace daño)
+  const yo = J.yo, ux = o.w[0] - yo.w[0], uy = o.w[1] - yo.w[1], L = Math.hypot(ux, uy) || 1;
+  o.salto = null; o.ruta = []; o.v = [ux / L * 430, uy / L * 430, 540]; o.suelo = false; o.vuela = true; o.rj = 4;
+  estallido(++J.ids, 'rl', [o.w[0], o.w[1], o.w[2] + 6], [0, 0, 1]); habAviso('ROCKET JUMP', '#ff9a3c');
+}
+function ordenSkill() { const yo = enStats(); return PERF.filter(p => !yo || p.id !== yo.id).map(p => ({p, v: D9NV.de(p.id).v})).filter(x => x.v != null).sort((a, b) => a.v - b.v); }
+const tramo = (l, i) => l.slice(Math.floor(i * l.length / TORRE_N), Math.floor((i + 1) * l.length / TORRE_N));
+const chicos = () => MAPAS_CHICOS.map(id => MAPAS.find(m => m.id === id)).filter(Boolean).slice(0, TORRE_N);
+function armarTorre() {
+  const l = ordenSkill(), mapas = chicos();
+  if (l.length < TORRE_N || mapas.length < TORRE_N) return null;
+  for (let i = mapas.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [mapas[i], mapas[k]] = [mapas[k], mapas[i]]; }
+  const pisos = mapas.map((m, i) => { const g = tramo(l, i), con = g.filter(x => HAB1[x.p.tipo]), de = con.length ? con : g; return {p: de[Math.floor(Math.random() * de.length)].p, m}; });
+  return {i: null, pisos, n: 0, rw: 0, rl: 0, d: 0, t: 0, a: 0, s: 0, fin: false};      // n: pisos superados · t/a: tiros y aciertos · s: segundos de pelea
+}
+function listaTorre() {
+  const b = $('#torre-e'), ok = ordenSkill().length >= TORRE_N && chicos().length >= TORRE_N;
+  b.disabled = !ok; b.textContent = ok ? 'Entrar al desafío' : 'Faltan jugadores o mapas para armar la torre'; pintaTorre(); leeTorre();
+}
+async function leeTorre() {
+  try { const r = await fetch('/api/jugadas?torre=1', {credentials: 'same-origin'}); if (!r.ok) throw 0; TOP = await r.json(); } catch { TOP = TOP && !TOP.error ? TOP : {error: true}; }
+  pintaTorre();
+}
+function pintaTorre() {                           // el dibujo de la torre (el skill de cada piso) y los récords
+  const l = PERF.length ? ordenSkill() : [];
+  $('#torre-p').innerHTML = l.length >= TORRE_N ? Array.from({length: TORRE_N}, (_, k) => { const i = TORRE_N - 1 - k, g = tramo(l, i); return `<li style="--i:${i}"><b>Piso ${i + 1}</b><span>skill ${Math.round(g[0].v)}–${Math.round(g[g.length - 1].v)}</span></li>`; }).join('') : '';
+  const R = $('#torre-r'), num = x => (+x || 0).toLocaleString('es-CL');
+  if (!TOP) { R.innerHTML = '<p class="jn">Cargando récords…</p>'; return; }
+  if (TOP.error) { R.innerHTML = '<h3>Récords</h3><p class="jn">No se pudieron cargar los récords.</p>'; return; }
+  const fila = (x, k) => `<tr${x.mia ? ' class="mia"' : ''}><td class="n">${k}</td><td><div class="quien2">${foto({nombre: x.n || '?', foto: x.pi != null ? D9B.url(x.pi, x.n) : ''})}<div><b>${esc(x.n)}</b> ${placaN(x.n)}</div></div></td>
+    <td class="pis">${+x.p === TORRE_N ? '★ 7/7' : `${+x.p}/${TORRE_N}`}<small>${+x.p === TORRE_N ? 'conquistó la torre' : x.x ? 'abandonó' : x.c ? 'lo bajó ' + esc(x.c) : ''}</small></td><td class="n">${+x.rw}–${+x.rl}</td><td class="n o">${num(x.d)}</td><td class="n o">${+x.a}%</td><td class="n">${reloj(+x.s)}</td></tr>`;
+  const mio = TOP.yo && !TOP.top.some(x => x.mia) ? fila(TOP.yo, TOP.yo.puesto || '–') : '';
+  R.innerHTML = '<h3>Récords</h3>' + (TOP.top.length ? `<table><tr><th class="n">#</th><th>Jugador</th><th>Pisos</th><th class="n">Rounds</th><th class="n o">Daño</th><th class="n o">Precisión</th><th class="n">Tiempo</th></tr>${TOP.top.map((x, i) => fila(x, i + 1)).join('')}${mio}</table>`
+    : '<p class="jn">Todavía nadie sube la torre. ¡Sé el primero!</p>') + (TOP.jugadas ? `<p class="jn">${num(TOP.jugadas)} ${TOP.jugadas === 1 ? 'torre jugada' : 'torres jugadas'} por ${num(TOP.jugadores)} ${TOP.jugadores === 1 ? 'jugador' : 'jugadores'}.</p>` : '');
+}
+function habHtml(p) {                             // las habilidades de un rival, en palabras
+  const h = HAB1[p.tipo], tp = TIPOS[p.tipo];
+  if (!h) return '<div class="thab"><span>Sin arquetipo: pelea solo con sus números.</span></div>';
+  return `<div class="thab"><b style="color:${colorTipo(p.tipo)}">${esc(tp ? tp.name : p.tipo)}</b>${[['⚔', h.a], ['🛡', h.d]].filter(x => x[1]).map(([i, [n, d]]) => `<span>${i} <b>${esc(n)}</b>: ${esc(d)}</span>`).join('')}</div>`;
+}
+function pisosHtml(t) {                           // la torre, con el piso de arriba primero: ✓ superados, el que toca y donde caíste
+  return `<ol class="tmini">${t.pisos.map((x, i) => ({x, i})).reverse().map(({x, i}) => `<li class="${i < t.n ? 'ok' : i === t.n ? (t.fin ? 'cayo' : 'aca') : ''}"><b>${i + 1}</b><span>${esc(x.p.nombre)} ${D9NV.placa(D9NV.de(x.p.id))}</span><small>${esc(x.m.nombre)}</small></li>`).join('')}</ol>`;
+}
+function introPiso() {
+  const t = TORRE, x = t.pisos[t.n];
+  return `<h2>Torre Δ9 · piso ${t.n + 1} de ${TORRE_N}</h2><p>Contra <b>${esc(x.p.nombre)}</b> ${D9NV.placa(D9NV.de(x.p.id))} en <b>${esc(x.m.nombre)}</b>, al mejor de 3.</p>${habHtml(x.p)}${pisosHtml(t)}
+    <div class="bts"><button class="si" data-a="seguir">${t.n ? 'Pelear' : 'Empezar la torre'}</button><button data-a="salir">${t.n ? 'Abandonar' : 'Volver'}</button></div><div id="ops"></div>`;
+}
+async function entrarTorre() {
+  const t = armarTorre(), b = $('#torre-e'); if (!t) return;
+  b.disabled = true; b.textContent = 'Armando la torre…';
+  try { const r = await fetch('/api/jugadas', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({torre: 'empieza'})}); if (r.ok) t.i = (await r.json()).i; } catch { /* se juega igual, pero no entra en los récords */ }
+  TORRE = t; const ok = await jugarPiso();
+  b.disabled = false; b.textContent = 'Entrar al desafío'; if (!ok && TORRE === t) TORRE = null;
+}
+function jugarPiso() { const x = TORRE.pisos[TORRE.n]; return arrancar(x.p, x.m, {meta: TORRE_META, dif: 1, torre: TORRE}); }
+function sumaPiso(t) {                            // lo de este piso pasa a la cuenta de la torre
+  t.rw += J.sc.yo; t.rl += J.sc.el; t.d += Math.round(J.dmg.yo); t.s += J.rs.reduce((s, r) => s + r[1], 0);
+  for (const k of ORDEN) { const s = J.st.yo[k]; t.t += s.t; t.a += Math.min(s.a, s.t); }
+}
+function finPiso(gano) {                          // en la torre, cuando alguien llega a 2 rounds
+  const t = TORRE, x = t.pisos[t.n]; sumaPiso(t); if (gano) t.n++;
+  t.fin = !gano || t.n >= TORRE_N;
+  const sig = !t.fin && t.pisos[t.n], res = `<div class="tres">${[[`${t.n}/${TORRE_N}`, 'pisos'], [`${t.rw}–${t.rl}`, 'rounds'], [t.d.toLocaleString('es-CL'), 'daño'], [(t.t ? Math.round(t.a / t.t * 100) : 0) + '%', 'precisión'], [reloj(t.s), 'tiempo']].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>`;
+  const guarda = '<p id="torre-g" role="status" style="font-size:.82rem">Guardando en los récords…</p>';
+  if (!t.fin) capa(`<h2 style="color:var(--verde)">¡Piso ${t.n} superado!</h2><p>Le ganaste a ${esc(x.p.nombre)} ${J.sc.yo}–${J.sc.el}. Sigue el piso ${t.n + 1}: <b>${esc(sig.p.nombre)}</b> ${D9NV.placa(D9NV.de(sig.p.id))} en ${esc(sig.m.nombre)}.</p>${habHtml(sig.p)}${pisosHtml(t)}${tablero()}
+    <div class="bts"><button class="si" data-a="torre-sig">Subir al piso ${t.n + 1}</button><button data-a="salir">Abandonar</button></div>`);
+  else if (gano) capa(`<h2 style="color:var(--oro)">¡Conquistaste la Torre Δ9!</h2><p>Le ganaste a los ${TORRE_N}. El último fue ${esc(x.p.nombre)}, ${J.sc.yo}–${J.sc.el}.</p>${res}${guarda}${tablero()}
+    <div class="bts"><button class="si" data-a="torre-otra">Otra torre</button><button data-a="ver">▶ Ver el último piso</button><button data-a="salir">Salir</button></div>`);
+  else capa(`<h2 style="color:var(--rojo)">Caíste en el piso ${t.n + 1}</h2><p>Te ganó ${esc(x.p.nombre)} ${J.sc.el}–${J.sc.yo} en ${esc(x.m.nombre)}. Subiste ${t.n} de ${TORRE_N} pisos; la próxima torre empieza de cero.</p>${res}${guarda}${pisosHtml(t)}${tablero()}
+    <div class="bts"><button class="si" data-a="torre-otra">Empezar otra torre</button><button data-a="ver">▶ Ver este piso</button><button data-a="salir">Salir</button></div>`);
+  if (t.fin) guardaTorre(t, gano ? '' : x.p.nombre, 0);
+}
+function abandonaTorre() {                        // al salir con la torre a medias: queda en los récords lo que llevabas
+  const t = TORRE; TORRE = null; if (!t || t.fin) return;
+  if (J && J.torre === t && J.fase !== 'final') sumaPiso(t);
+  t.fin = true; if (t.rw + t.rl) guardaTorre(t, '', 1);
+}
+async function guardaTorre(t, ante, x) {
+  const aviso = s => { const e = $('#torre-g'); if (e) e.textContent = s; }, i = t.i; t.i = null;      // una sola vez
+  if (!i) { aviso('Esta torre no entra en los récords: no se pudo avisar al servidor cuando empezó.'); return; }
+  try {
+    const r = await fetch('/api/jugadas', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({torre: {i, p: t.n, rw: t.rw, rl: t.rl, d: Math.round(t.d), a: t.t ? Math.round(t.a / t.t * 100) : 0, s: Math.round(t.s), c: ante, x}})});
+    if (r.status === 401) aviso('No se guardó: tu sesión de Steam terminó. Vuelve a entrar.');
+    else if (!r.ok) throw 0;
+    else { const j = await r.json(); aviso(j.mejor ? `¡Tu mejor torre!${j.puesto ? ` Quedaste #${j.puesto} en los récords.` : ''}` : `Guardada. Tu mejor torre sigue siendo otra${j.puesto ? ` (vas #${j.puesto})` : ''}.`); }
+  } catch { aviso('No se pudo guardar en los récords.'); }
+  leeTorre();
+}
+$('#torre-e').addEventListener('click', entrarTorre);
 
 // el piso: celdas que pisaron los jugadores, con los huecos chicos tapados (lo mismo que el simulador)
 function celdas(d) {
@@ -485,7 +667,7 @@ function nuevoRound() {
     lado: Math.random() < .5 ? 1 : -1, tl: 0, ta: 0, chequeo: 0, flash: 0, paso: 0, lgT: 0, tele: 0});
   J.cohetes = []; J.efectos = []; J.numeros = []; J.parts = []; J.marcas = []; J.t = 0;
   J.fase = 'cuenta'; J.cuenta = {q: 3, t: .6}; J.d0 = {...J.dmg}; J.graba.r.push({e: [], f: []}); J.graba.t = 0; J.graba.u = null;
-  J.msg = {txt: `ROUND ${J.n}`, sub: `${J.p.nombre}${D9NV.de(J.p.id).v == null ? '' : ` (${D9NV.de(J.p.id).t.n} ${D9NV.de(J.p.id).v})`} · ${J.m.nombre}`, t: 1.2, col: '#ffb020'};
+  J.msg = {txt: `ROUND ${J.n}`, sub: `${J.torre ? `Torre · piso ${J.torre.n + 1} de ${TORRE_N} · ` : ''}${J.p.nombre}${D9NV.de(J.p.id).v == null ? '' : ` (${D9NV.de(J.p.id).t.n} ${D9NV.de(J.p.id).v})`} · ${J.m.nombre}`, t: 1.2, col: '#ffb020'};
 }
 
 // ===================== movimiento =====================
@@ -557,9 +739,11 @@ function choque(p, d, o, L) {                     // el rayo toca el cuerpo (un 
 }
 function dañar(a, d, de, arma) {                  // el armor absorbe 2/3 mientras dure
   if (d <= 0 || a.vida <= 0 || J.fase !== 'pelea') return 0;
+  if (J.torre && !J.rep) { d = dañoHab(a, d, de, arma); if (d <= 0) return 0; }      // en la torre, las habilidades del rival
   const ab = Math.min(a.armor, Math.round(d * .66)); a.armor -= ab; a.vida -= d - ab;
   const combo = arma !== 'g' && a.ultimo && a.ultimo.arma !== arma && J.t - a.ultimo.t < 1.5; a.ultimo = {arma, t: J.t};
   golpe(a, d, de, arma);
+  if (J.torre && a === J.el) trasGolpe(a, d);
   if (a.vida <= 0) { if (arma === 'g') medalla(de, 'HUMILIATION'); if (combo) medalla(de, 'COMBOKILL'); morir(a); }
   return d;
 }
@@ -620,7 +804,7 @@ function disparar(o, apunta) {                    // o: J.yo o J.el; apunta: dir
     let d = apunta;
     if (!yo) {                                    // apunta adonde vas a estar; a veces al cuerpo, a veces cerca (splash)
       const t = lejos / A.vel, fut = [rival.w[0] + rival.v[0] * t * .8, rival.w[1] + rival.v[1] * t * .8, rival.w[2]];
-      const directo = Math.random() < J.p.punt[k] * J.dif * (k === 'pg' ? 1.1 : .7), r = directo ? 0 : 40 + Math.random() * 90, ang = Math.random() * 6.283;
+      const directo = Math.random() < puntEl(k) * (k === 'pg' ? 1.1 : .7), r = directo ? 0 : 40 + Math.random() * 90, ang = Math.random() * 6.283;
       const v = mas([fut[0] + Math.cos(ang) * r, fut[1] + Math.sin(ang) * r, fut[2] + (directo ? 30 - 9 * (rival.ag || 0) : k === 'pg' ? 40 : 4)], p, -1), L = Math.hypot(...v), D = Math.hypot(v[0], v[1]) || 1; d = v.map(x => x / L);
       if (A.cae) { const q = A.vel * A.vel, x = q * q - GRAV * (GRAV * D * D + 2 * v[2] * q), an = x > 0 ? Math.atan((q - Math.sqrt(x)) / (GRAV * D)) : .78; d = [v[0] / D * Math.cos(an), v[1] / D * Math.cos(an), Math.sin(an)]; }
     } else if (A.cae) { const v = [d[0], d[1], d[2] + .2], L = Math.hypot(...v); d = v.map(x => x / L); }
@@ -634,7 +818,7 @@ function disparar(o, apunta) {                    // o: J.yo o J.el; apunta: dir
       const d = abrir(apunta, A.abre), q = pared(p, d, 8192), t = choque(p, d, rival, q.L), fin = mas(p, d, t ?? q.L); if (t != null && rival.vida > 0) n++;
       if (i % 3 === 0) bala(o, fin, d); if (t == null && q.n && i % 2) polvo(fin, q.n);
     } else {
-      const c = clamp(J.p.punt.sg * J.dif * (lejos < 220 ? 1.7 : lejos < 450 ? 1 : .35) * (.6 + Math.random() * .8), 0, 1); n = Math.round(A.perd * c);
+      const c = clamp(puntEl('sg') * (lejos < 220 ? 1.7 : lejos < 450 ? 1 : .35) * (habil('ojo') ? .8 + Math.random() * .4 : .6 + Math.random() * .8), 0, 1); n = Math.round(A.perd * c);
       for (let i = 0; i < 6; i++) bala(o, mas(pecho(rival), [Math.random() - .5, Math.random() - .5, Math.random() - .5], i < n / 3 ? 20 : 110), null);
     }
     st.t += A.perd; st.a += n; if (n) { if (yo) sangre(pecho(rival), Math.min(10, n), 160); dañar(rival, n * A.d, o, k); }
@@ -648,17 +832,17 @@ function disparar(o, apunta) {                    // o: J.yo o J.el; apunta: dir
     if (k === 'rg') railes(o, pega);
     if (k !== 'g') rayo(o, fin, k, pega, d);
   } else {
-    const mueve = Math.min(1.2, Math.hypot(rival.v[0], rival.v[1]) / CORRE), pr = k === 'g' ? .8 : J.p.punt[k] * J.dif * (rival.suelo ? 1.08 - .16 * mueve : .88);
+    const mueve = Math.min(1.2, Math.hypot(rival.v[0], rival.v[1]) / CORRE), pr = k === 'g' ? .8 : puntEl(k) * (rival.suelo ? 1.08 - .16 * mueve : .88);
     const pega = Math.random() < pr, b = pecho(rival);
     if (pega) { st.a++; dañar(rival, A.d, o, k); }
-    if (k === 'rg') railes(o, pega);
+    if (k === 'rg' && railes(o, pega) && habil('impresionante')) { o.cd = A.c * .75; habAviso('RACHA DE RAIL', '#ffd23f'); }      // el siguiente rail sale antes
     if (k === 'g') return;
     const off = pega ? [0, 0, -14] : [(Math.random() - .5) * 90, (Math.random() - .5) * 90, (Math.random() - .3) * 50];
     let fin = mas(b, off, 1); const v = mas(p, fin, -1), Lv = Math.hypot(...v) || 1; fin = mas(fin, v, Math.min(60, Lv * .3) / Lv);      // no entra en la cámara
     rayo(o, fin, k, pega, null);
   }
 }
-function railes(o, pega) { o.rails = pega ? (o.rails || 0) + 1 : 0; if (o.rails === 2) { o.rails = 0; medalla(o, 'IMPRESSIVE'); } }
+function railes(o, pega) { o.rails = pega ? (o.rails || 0) + 1 : 0; if (o.rails === 2) { o.rails = 0; medalla(o, 'IMPRESSIVE'); return true; } return false; }
 function rayo(o, fin, arma, pega, d) {
   if (arma === 'lg') { o.lgFin = fin; o.lgT = .08; o.lgPega = pega; }
   else J.efectos.push({tipo: arma === 'rg' ? 'rail' : 'bala', de: o, a: fin, t: 0, vida: arma === 'rg' ? .8 : .08, ini: boca(o, d || dirDe(o))});
@@ -672,13 +856,13 @@ function estallido(id, k, p, n) {                 // lo que se ve y se oye
   }
 }
 function explotar(c, p, n) {
-  const k = c.arma, A = ARMAS[k]; estallido(c.id, k, p, n);
+  const k = c.arma, A = ARMAS[k], radio = A.radio * (c.de === J.el && k === 'rl' && habil('artillero') ? 1.3 : 1); estallido(c.id, k, p, n);      // Splash del artillero
   const aire = c.directo && enAire(c.directo);
   for (const o of [J.yo, J.el]) {
     if (o.vida <= 0) continue;
     const cc = pecho(o), dd = dist(cc, p), propio = o === c.de;
-    if (dd < A.radio + 10 || c.directo === o) {
-      const q = clamp(1 - dd / (A.radio + 10), 0, 1), d = c.directo === o ? A.d : Math.round(A.splash * q);
+    if (dd < radio + 10 || c.directo === o) {
+      const q = clamp(1 - dd / (radio + 10), 0, 1), d = c.directo === o ? A.d : Math.round(A.splash * q);
       if (!propio && d > 0) { if (!c.cuenta) { c.st.a++; c.cuenta = true; } if (dañar(o, d, c.de, k) && c.directo === o && aire && k !== 'pg') { c.de.aires = (c.de.aires || 0) + 1; medalla(c.de, c.de.aires === 2 ? 'HOLYSHIT' : 'MIDAIR'); } }
       const empuje = (propio ? 820 : 420) * Math.max(q, c.directo === o ? .5 : 0) * A.d / 100, v = mas(cc, p, -1), L = Math.hypot(...v) || 1;      // rocket jump: sin daño propio (como en CA)
       if (!o.salto && k !== 'pg') { o.v[0] += v[0] / L * empuje * .6; o.v[1] += v[1] / L * empuje * .6; o.v[2] += Math.max(0, v[2] / L + .6) * empuje; o.suelo = false; }
@@ -742,28 +926,32 @@ function elegirArma(o, d) {
 }
 function pasoRival(dt) {
   const o = J.el, yo = J.yo, nav = J.nav; o.tele = Math.max(0, o.tele - dt); o.flash = Math.max(0, o.flash - dt); o.lgT = Math.max(0, o.lgT - dt); o.pum = Math.max(0, (o.pum || 0) - dt);
-  o.chequeo -= dt;
+  o.chequeo -= dt; const h = habDe(); o.aval = Math.max(0, (o.aval || 0) - dt); o.oculto = Math.max(0, (o.oculto || 0) - dt); o.rj = Math.max(0, (o.rj || 0) - dt);
   if (o.chequeo <= 0) {                           // ¿te ve? (cada 0,1 s, como un humano que no mira todo a la vez)
     o.chequeo = .1; const ve = J.e.seVe(ojo(o), ojo(yo)) || J.e.seVe(ojo(o), pecho(yo));
-    if (ve && !o.ve) o.reac = (.3 + Math.random() * .3) / Math.sqrt(J.dif);
-    o.ve = ve; if (ve) o.visto = yo.w.slice();
+    if (ve && !o.ve) { o.reac = (.3 + Math.random() * .3) / Math.sqrt(J.dif) * (habil('ojo') ? .75 : 1); if (habil('demoledor') && J.fase === 'pelea' && J.t - (o.dejo ?? -9) > 1.5) { o.aval = 1; habAviso('AVALANCHA', '#ff6a1f'); } }
+    if (!ve && o.ve) o.dejo = J.t;
+    o.ve = ve; if (ve || habil('ojo')) o.visto = yo.w.slice();      // Mira encima: el ojo de halcón va adonde estás ahora
   }
   const d = Math.hypot(yo.w[0] - o.w[0], yo.w[1] - o.w[1]);
-  o.ta -= dt; if (o.ta <= 0) { const n = elegirArma(o, d); if (n !== o.arma) { o.arma = n; o.cd = Math.max(o.cd, .35); } o.ta = 2 + Math.random() * 2.2; }
+  o.ta -= dt; if (o.ta <= 0) { const n = elegirArma(o, d); if (n !== o.arma) { o.arma = n; o.cd = Math.max(o.cd, .35); } o.ta = (2 + Math.random() * 2.2) * (o.arma === 'lg' && habil('electricista') ? 1.6 : habil('todoterreno') ? .7 : 1); }
   if (o.ve) {
     o.ruta = []; o.giro = Math.atan2(yo.w[1] - o.w[1], yo.w[0] - o.w[0]);
     // se mueve como en CA: de lado, buscando la distancia de su arma, saltando a ratos
-    o.tl -= dt; if (o.tl <= 0) { o.lado = -o.lado; o.tl = .45 + Math.random() * 1.1; }
-    const ux = (yo.w[0] - o.w[0]) / (d || 1), uy = (yo.w[1] - o.w[1]) / (d || 1), quiere = clamp((d - LEJOS[o.arma]) / 250, -1, 1);
-    let mx = ux * quiere * .7 - uy * o.lado, my = uy * quiere * .7 + ux * o.lado; const L = Math.hypot(mx, my) || 1;
+    const gira = habil('electricista');      // Strafe: gira alrededor tuyo y cambia de lado menos seguido
+    o.tl -= dt; if (o.tl <= 0) { o.lado = -o.lado; o.tl = gira ? .9 + Math.random() * 1.4 : .45 + Math.random() * 1.1; }
+    const ux = (yo.w[0] - o.w[0]) / (d || 1), uy = (yo.w[1] - o.w[1]) / (d || 1); let quiere = clamp((d - LEJOS[o.arma] * (h ? h.dist : 1)) / 250, -1, 1);
+    if (habil('demoledor')) quiere = Math.max(0, quiere); if (o.oculto > 0) quiere = -1;      // Sin freno: no retrocede · Se esconde: se aleja
+    let mx = ux * quiere * (gira ? .35 : .7) - uy * o.lado, my = uy * quiere * (gira ? .35 : .7) + ux * o.lado; const L = Math.hypot(mx, my) || 1;
     acelerar(o, mx / L * CORRE * .92, my / L * CORRE * .92, dt);
-    if (o.suelo && Math.random() < dt * .8) { o.v[2] = SALTO; o.suelo = false; }
+    if (o.suelo && Math.random() < dt * .8 * (h ? h.salta : 1)) { o.v[2] = SALTO; o.suelo = false; }
     if (mover(o, dt)) { o.lado = -o.lado; o.tl = .4 + Math.random() * .6; }
     o.reac -= dt; o.cd -= dt;
-    if (o.reac <= 0 && o.cd <= 0 && yo.vida > 0 && J.fase === 'pelea') disparar(o, null);
+    if (o.reac <= 0 && o.cd <= 0 && yo.vida > 0 && J.fase === 'pelea' && !(o.oculto > 0)) disparar(o, null);
   } else {
     o.cd -= dt;
     if (o.salto) arco(o, dt);
+    else if (o.vuela) mover(o, dt);      // en el aire después de un rocket jump
     else {
       o.tr -= dt;
       if (o.tr <= 0 || !o.ruta.length) { const des = o.visto && dist(o.visto, o.w) > 120 ? o.visto : yo.w; o.ruta = nav.ruta(nav.cerca(...o.w), nav.cerca(...des)); o.tr = 1.2; if (!o.ruta.length) o.visto = null; }
@@ -771,6 +959,7 @@ function pasoRival(dt) {
     }
   }
   if (!o.salto) saltadores(o);
+  if (o.vuela && o.suelo) o.vuela = false;
   o.paso += Math.hypot(o.v[0], o.v[1]) * dt / 40;
 }
 function acelerar(o, vx, vy, dt) { const k = Math.min(1, dt * (o.suelo ? 10 : 1.6)); o.v[0] += (vx - o.v[0]) * k; o.v[1] += (vy - o.v[1]) * k; }
@@ -1010,17 +1199,20 @@ $('#capa').addEventListener('click', e => {
   const a = e.target.closest('[data-a]'); if (!a) return;
   if (a.dataset.a === 'seguir') { tomar(); if (PC_SI && !TACTIL && !document.fullscreenElement) pantalla(true); }
   if (a.dataset.a === 'salir') salir();
+  if (a.dataset.a === 'torre-sig' && TORRE) { a.disabled = true; a.textContent = 'Cargando el piso…'; jugarPiso(); }
+  if (a.dataset.a === 'torre-otra') { a.disabled = true; a.textContent = 'Armando la torre…'; entrarTorre(); }
   if (a.dataset.a === 'ver') verRep(JSON.parse(JSON.stringify(cinta(J))), J.p, J.m, lado2('yo'), mio(), a);
   if (a.dataset.a === 'otra') { J.sc = {yo: 0, el: 0}; J.n = 0; J.dmg = {yo: 0, el: 0}; J.med = {yo: {}, el: {}}; J.racha = {yo: 0, el: 0}; J.avisos = []; J.medEl = null; J.rs = []; J.graba = {off: 0, r: []}; for (const k of ORDEN) { J.st.yo[k] = {t: 0, a: 0, d: 0}; J.st.el[k] = {t: 0, a: 0, d: 0}; } nuevoRound(); if (TACTIL) seguir(); else { J.pausa = true; tomar(); } }
 });
 function pausar() {
   if (!J || J.rep || J.fase === 'final') return; if (J.red) return D9ON.pausa(); J.pausa = true; ent.fuego = false; for (const k in T) T[k] = false;
-  capa(`<h2>Pausa</h2><p>${J.sc.yo} – ${J.sc.el} contra ${esc(J.p.nombre)} ${D9NV.placa(D9NV.de(J.p.id))}</p><div class="bts"><button class="si" data-a="seguir">Seguir</button><button data-a="salir">Salir</button></div><div id="ops"></div>`); opciones();
+  capa(`<h2>Pausa</h2><p>${J.sc.yo} – ${J.sc.el} contra ${esc(J.p.nombre)} ${D9NV.placa(D9NV.de(J.p.id))}</p>${J.torre ? `<p class="tnota">Torre Δ9: piso ${J.torre.n + 1} de ${TORRE_N}. Si sales, la torre termina aquí.</p>` : ''}<div class="bts"><button class="si" data-a="seguir">Seguir</button><button data-a="salir">Salir</button></div><div id="ops"></div>`); opciones();
   const b = $('#tarj [data-a=seguir]'), falta = 1150 - (performance.now() - soltado);      // recién soltado: Chrome no lo devuelve todavía
   if (!TACTIL && falta > 0) { b.disabled = true; setTimeout(() => { b.disabled = false; }, falta); }
 }
 function seguir() { if (!J) return; J.pausa = false; capa(''); ultimo = performance.now(); }
 function salir() {
+  abandonaTorre();
   if (J && J.red) D9ON.cierra();
   const rep = J && J.rep; $('#rep').hidden = true; J = null; capa(''); if (document.pointerLockElement) document.exitPointerLock(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   D9S.parar(); $('#juego').hidden = true; $('#juego').classList.remove('activo'); $('#menu').hidden = false; $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; if (rep) $('#jugadas').scrollIntoView();
@@ -1039,7 +1231,7 @@ function verVivo(ahora) {                         // mientras se mantiene la tec
   const v = $('#vivo'), si = !J.pausa && !J.rep && J.fase !== 'final' && (baja('stats') || !!ent.stats);
   if (si && v.hidden) { vivoT = ahora; v.innerHTML = `<p></p>${tablero()}`; }
   if (si && (v.hidden || ahora - vivoT > 200)) {      // solo cambian los números: las fotos no se vuelven a cargar
-    vivoT = ahora; v.firstChild.innerHTML = `<b>Round ${J.n}</b> · ${esc(J.m.nombre)} · gana quien llega a ${J.meta}`;
+    vivoT = ahora; v.firstChild.innerHTML = `${J.torre ? `<b>Torre · piso ${J.torre.n + 1}/${TORRE_N}</b> · ` : ''}<b>Round ${J.n}</b> · ${esc(J.m.nombre)} · gana quien llega a ${J.meta}`;
     for (const q of ['yo', 'el']) { v.querySelector(`[data-r=${q}]`).textContent = J.sc[q]; v.querySelector(`[data-d=${q}]`).innerHTML = datosEq(q); }
   }
   if (v.hidden === si) v.hidden = !si;
@@ -1048,6 +1240,7 @@ function pantallaFinal() {
   J.fase = 'final'; if (document.pointerLockElement) document.exitPointerLock();
   const gano = J.sc.yo > J.sc.el;
   if (gano) D9S.ganar(); D9S.decir(voz(gano ? J.yo : J.el), 'gana', gano ? 'yo' : 'el', {espera: .4});
+  if (J.torre) return finPiso(gano);
   capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--rojo)'}">${gano ? '¡Ganaste!' : 'Ganó ' + esc(J.p.nombre)}</h2><p>${esc(J.m.nombre)} · ganaba quien llegaba a ${J.meta}</p>
     ${tablero()}
     <p style="font-size:.82rem">La precisión del rival en sus partidas reales: ${J.p.real.map(k => `${ARMAS[k].corto} ${Math.round(J.p.punt[k] * 100)}%`).join(' · ')}</p>
@@ -1074,6 +1267,7 @@ function decae(dt) {                              // avisos, efectos y números 
   if (J.msg) { J.msg.t -= dt; if (J.msg.t <= 0) J.msg = null; }
   if (J.avisos.length) { const m = J.avisos[0]; m.t += dt; if (m.t > (J.avisos.length > 1 ? .9 : 2)) J.avisos.shift(); }      // de a una; si hay más esperando, dura menos
   if (J.medEl && (J.medEl.t -= dt) <= 0) J.medEl = null;
+  if (J.habEl && (J.habEl.t -= dt) <= 0) J.habEl = null; if (yo.marcado) yo.marcado = Math.max(0, yo.marcado - dt);
   J.cambio = Math.max(0, (J.cambio || 0) - dt); J.marca = Math.max(0, (J.marca || 0) - dt); yo.golpe = Math.max(0, yo.golpe - dt * 1.5); yo.tele = Math.max(0, yo.tele - dt); yo.lgT = Math.max(0, yo.lgT - dt); yo.pum = Math.max(0, (yo.pum || 0) - dt); pasoPartes(dt);
   for (const x of J.efectos) x.t += dt; J.efectos = J.efectos.filter(x => x.t < x.vida);
   for (const x of J.numeros) x.t += dt; J.numeros = J.numeros.filter(x => x.t < .9);
@@ -1467,6 +1661,7 @@ function hud(t, u) {
     ctx.font = `600 ${14 * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 4 * u; ctx.strokeText(por, 0, 20 * u); ctx.fillStyle = '#ecebe7'; ctx.fillText(por, 0, 20 * u); ctx.restore();
   }
   if (J.medEl) { const m = MED[J.medEl.k], tx = `${nomDe(el)}: ${m[0]} ${m[1]}`; ctx.save(); ctx.globalAlpha = clamp(J.medEl.t / .4, 0, 1); ctx.textAlign = 'center'; ctx.font = `700 ${17 * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 4 * u; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(tx, cx, cy + 110 * u); ctx.fillStyle = '#9cc8ff'; ctx.fillText(tx, cx, cy + 110 * u); ctx.restore(); }
+  if (J.habEl) { const tx = `${nomDe(el)}: ${J.habEl.txt}`; ctx.save(); ctx.globalAlpha = clamp(J.habEl.t / .4, 0, 1); ctx.textAlign = 'center'; ctx.font = `800 ${17 * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 4 * u; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(tx, cx, cy + 134 * u); ctx.fillStyle = J.habEl.col; ctx.fillText(tx, cx, cy + 134 * u); ctx.restore(); }      // las habilidades del rival en la torre
   if (J.msg) { const k = J.msg.tam || 1; ctx.textAlign = 'center'; ctx.font = `900 ${44 * k * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 6 * u; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(J.msg.txt, cx, cy - 70 * u); ctx.fillStyle = J.msg.col; ctx.fillText(J.msg.txt, cx, cy - 70 * u);
     if (J.msg.sub) { ctx.font = `700 ${18 * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = '#ecebe7'; ctx.strokeText(J.msg.sub, cx, cy - 36 * u); ctx.fillText(J.msg.sub, cx, cy - 36 * u); } }
   ctx.restore();

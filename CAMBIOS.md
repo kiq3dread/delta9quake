@@ -4,6 +4,15 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar: desafío «la Torre Δ9» con récords (`api/_beta/jugar.html`, `api/jugadas.js`)**
+- Panel nuevo debajo de «Servidores online»: las reglas, el dibujo de los 7 pisos con el skill de cada uno, los 5 mejores récords y el botón «Entrar al desafío».
+- 7 pisos contra 7 jugadores del server: la lista de jugadores ordenada por skill se parte en 7 tramos y de cada tramo sale uno al azar (primero los que tienen arquetipo). Cada piso es al mejor de 3 en uno de los 7 mapas más chicos (por piso caminable), barajados en cada torre.
+- Una sola vida: si pierdes un piso, la torre termina y la siguiente empieza de cero. Salir a mitad cuenta como abandono y guarda lo que llevabas.
+- Los rivales pelean con la habilidad de su arquetipo, adaptada al 1 contra 1: Avalancha y Sin freno (Demoledor), Escudo (Muralla), Marca (Ablandador), A la cabeza (Francotirador), Rayo sostenido y Strafe (Electricista), Splash y Rocket jump (Artillero), Racha de rail (Impresionante), Arma justa y Se adapta (Todoterreno), Remate y Se esconde (Asesino), Pulso firme y Mira encima (Ojo de halcón), Amuleto (Talismán), Remate y Esquiva (Pro). Se avisan en pantalla (por ejemplo «ROCKET JUMP» bajo la mira). Solo en la torre: en el modo normal y online no cambia nada.
+- Antes de cada piso: contra quién, sus habilidades, el mapa y cómo vas en la torre. Al final: pisos, rounds, daño, precisión y tiempo.
+- Récords: la mejor torre de cada jugador, ordenada por pisos, después menos rounds perdidos y después menos tiempo. El servidor da un número de torre al empezar (se usa una sola vez y vence en 6 h) y revisa que los números calcen con una torre de verdad. Se guarda solo el nick y la foto del jugador, nunca el Steam ID.
+- Probado en la vista previa: armado de la torre, paso de piso a piso, caída, abandono, conquista, las 12 habilidades y la API con una base de datos de prueba (24 casos).
+
 **Simulador y Jugar: 5 temas nuevos de música (`sonido.js?v=17`)**
 - Se suman a los 3 que había, en el mismo estilo de consola de 8 bits: «Turbina roja» (rock), «Yunque de plasma» (metal), «Sierra eléctrica» (thrash), «Callejón sin ley» (punk) y «Fiesta en el hangar» (ska).
 - Melodías propias, compuestas para el sitio: no copian ninguna canción de juegos ni de bandas.
