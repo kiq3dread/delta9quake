@@ -1063,7 +1063,7 @@ async function cargarPiso(id) {
 let INDICE = null;
 const dibujos = {};
 function cargarDibujo(id) {
-  INDICE = INDICE || fetch('mapas/indice.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => { INDICE = null; return {}; });
+  INDICE = INDICE || fetch('mapas/indice.json?v=2').then(r => r.ok ? r.json() : {}).catch(() => { INDICE = null; return {}; });
   return dibujos[id] = dibujos[id] || INDICE.then(t => t[id] ? new Promise(si => {
     const q = new Image(); q.onload = () => si({...t[id], q, giro: !!t[id].giro}); q.onerror = () => { delete dibujos[id]; si(null); }; q.src = `mapas/${id}.webp?v=1`;
   }) : (delete dibujos[id], null));

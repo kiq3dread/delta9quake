@@ -4,6 +4,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar: los jump pads que faltaban, sobre todo los que están bajo techo (`mapas/indice.json?v=2`, `api/_beta/jugar.html`)**
+- 7 jump pads nuevos: 2 en smash y 1 en awoken, hellsgate, overkill, ra3map13d y ra3mort1c. Faltaban porque el generador solo anotaba los pads cerca del piso que la gente pisó en las partidas grabadas. Ahora también entran los que se ven desde la arena según el mapa original, sin mezclar los de las otras arenas del mismo archivo.
+- 4 que estaban en el mapa y no lanzaban: 1 en asylum y 1 en overkill, metidos en un hueco, y los 2 de ra3map13d.
+- `cajas` en `indice.json` trae la zona exacta de cada pad (mismo orden que `pads`). El jugador salta si la toca, como en Quake, o si está a 70 del centro sin un muro entremedio (`enPad()`).
+- La luz verde va encima del pad también cuando el centro está más arriba que la zona; en los inclinados es un resplandor en vez de un disco cortado (`luzPad()`).
+- hiddenfortress y ra3map13d recuperan sus choques: se habían dibujado de nuevo sin ellos.
+- El generador automático del PC (`mapas_web.py` y `mapas_3d.py`) quedó con estas mismas reglas y ahora guarda los choques de todos los mapas, para que no se pierdan cuando un mapa se dibuja otra vez. `python mapas_web.py <sitio> --saltos` rehace solo los pads y teleports.
+
 **Torre Δ9: celebración al conquistarla y ranking de 5 (`fiesta.js`, `api/_beta/jugar.html`, `api/jugadas.js`, `index.html`)**
 - Al superar los 7 pisos se abre la fiesta: fuegos artificiales (el primero dibuja «Δ9»), «¡GANASTE!» con tu avatar bailando, los 6 avatares exclusivos uno por uno con su baile y su mejor frase, y al final tu puesto entre los 5 mejores. Dura unos 30 segundos. Un clic, Espacio o Enter pasa a lo siguiente; Esc o «Saltar» va al ranking. Después queda la tarjeta de siempre con los números.
 - Todo se dibuja en un lienzo (`D9FIESTA.abrir`), con las voces, efectos y música que ya había. El archivo se baja recién en el último piso. Con «reducir movimiento» no hay destellos ni temblores. Si la torre no se pudo guardar, lo dice y no ofrece elegir avatar.

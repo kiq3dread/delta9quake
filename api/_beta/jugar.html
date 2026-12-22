@@ -385,7 +385,7 @@ const nomDe = o => o === J.el ? J.p.nombre : lado2('yo').nombre;
 
 let RIVAL = null;                                 // el id del rival elegido
 async function cargar() {
-  const [d, mr, ind] = await Promise.all([fetch('stats.json').then(r => r.json()), fetch('mapas-reales.json').then(r => r.json()), fetch('mapas/indice.json?v=1').then(r => r.json())]);
+  const [d, mr, ind] = await Promise.all([fetch('stats.json').then(r => r.json()), fetch('mapas-reales.json').then(r => r.json()), fetch('mapas/indice.json?v=2').then(r => r.json())]);
   D = d; D9NV.preparar(d); D9B.preparar(d).then(() => { if (J) J.lados = null; ficha(); tuFicha(); pintaTorre(); }); (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
   PERF = (d.players || []).filter(p => p.modes && p.modes.ca && p.modes.ca.matches >= 3 && p.modes.ca.rounds > 0).map(perfil)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', {sensitivity: 'base'}));
@@ -1014,9 +1014,17 @@ function mirada(x, y, z) {
   }
   return mejor;
 }
+// en la zona exacta del mapa, como en Quake (sirve para los que están metidos en un hueco o bajo techo), o hasta PAD del centro si no hay un muro entremedio
+function enPad(w, p, q) {
+  if (q && w[0] > q[0] - 15 && w[0] < q[3] + 15 && w[1] > q[1] - 15 && w[1] < q[4] + 15 && w[2] < q[5] + 2 && w[2] + 56 > q[2]) return true;
+  const z = w[2] - p[2]; return z > -26 && z < 48 && Math.hypot(w[0] - p[0], w[1] - p[1]) < PAD && J.e.seVe([w[0], w[1], w[2] + 28], [p[0], p[1], p[2] + 28]);
+}
+function luzPad(p, q) {                           // a qué altura va su luz: encima de lo que haya en el centro, que en algunos está más arriba que la zona; y si es plano, porque en uno inclinado el disco quedaría cortado
+  if (!q) return [p[2], true]; const a = q[5] + 40, b = p[2] - 8, g = J.e.golpe([p[0], p[1], a], [p[0], p[1], b]); return g && g.n[2] > .5 ? [Math.max(p[2], a - g.t * (a - b)), g.n[2] > .97] : [p[2], true];
+}
 function saltadores(o) {                          // jump pads y portales del mapa
   if (o === J.yo) {                               // a ti te agarran de más lejos, y también si vienes cayendo o saltando bajito
-    if (!(o.padT > 0)) for (const p of J.real.pads || []) { const z = o.w[2] - p[2]; if (z > -26 && z < 48 && Math.hypot(o.w[0] - p[0], o.w[1] - p[1]) < PAD && J.e.seVe([o.w[0], o.w[1], o.w[2] + 28], [p[0], p[1], p[2] + 28])) { lanza(o, p); return; } }
+    if (!(o.padT > 0)) for (const [i, p] of (J.real.pads || []).entries()) if (enPad(o.w, p, (J.real.cajas || [])[i])) { lanza(o, p); return; }
   } else for (const p of J.real.pads || []) if (p.length > 6 && o.suelo && Math.hypot(o.w[0] - p[0], o.w[1] - p[1]) < 34 && Math.abs(o.w[2] - p[2]) < 26) {
     o.salto = {a: o.w.slice(), b: [p[6], p[7], p[8]], t: 0, T: p[9] || 1, h: Math.max(40, p[5] - (o.w[2] + p[8]) / 2)}; o.ruta = o.ruta && []; son('pad', o); return;
   }
@@ -1906,7 +1914,7 @@ function dibujar(t) {
       D9F.malla(COHETE, p, [X, Y, Z]); D9F.punto(cola, 20 * f, '#ff7a2a', .75, true); D9F.punto(cola, 9 * f, '#fff0c8', 1, true); D9F.rayo(cola, mas(cola, X, -30 * f), 11, '#ff9a3a', .8);
     }
   }
-  for (const d of J.real.pads || []) { D9F.disco([d[0], d[1], d[2] + 3], PAD, '#4ade6b', .5); for (let i = 0; i < 4; i++) { const q = (t * .8 + i / 4) % 1; D9F.punto([d[0], d[1], d[2] + 6 + q * 90], 20 * (1 - q * .6), '#4ade6b', (1 - q) * .35, true); } }
+  for (const [n, d] of (J.real.pads || []).entries()) { const [zp, plano] = d.luz ??= luzPad(d, (J.real.cajas || [])[n]); if (plano) D9F.disco([d[0], d[1], zp + 3], PAD, '#4ade6b', .5); else D9F.punto([d[0], d[1], zp + 14], 46, '#4ade6b', .45, true); for (let i = 0; i < 4; i++) { const q = (t * .8 + i / 4) % 1; D9F.punto([d[0], d[1], zp + 6 + q * 90], 20 * (1 - q * .6), '#4ade6b', (1 - q) * .35, true); } }
   for (const d of J.real.tele || []) { const p = [d[0], d[1], d[2] + clamp(d[5] / 2, 40, 64)]; D9F.punto(p, 58, '#a855f7', .6 + .15 * Math.sin(t * 4), true); D9F.punto(p, 30, '#f0e1ff', .55, true); }
   const c3 = D9F.fin(); if (c3 !== capa3d) { if (capa3d) capa3d.remove(); capa3d = c3; c3.id = 'gl'; $('#juego').prepend(c3); }      // el 3D se muestra directo; encima va el lienzo de los textos
   ctx.clearRect(0, 0, W, H);
