@@ -214,7 +214,7 @@
   <div id="capa" hidden><div class="tarj" id="tarj"></div></div>
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
 </div>
-<script src="personajes.js?v=6"></script>
+<script src="personajes.js?v=7"></script>
 <script src="nivel.js?v=1"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=5"></script>
@@ -291,7 +291,7 @@ async function cargar() {
   MAPAS = hay.filter(Boolean).map(id => ({id, nombre: (mr.nombres || {})[id] || id, real: ind[id] || null}));
   const r = PERF[Math.floor(Math.random() * PERF.length)]; if (r) RIVAL = r.id;
   $('#rival').disabled = false; $('#rival').placeholder = 'Busca un jugador…';
-  D9B.combo($('#rival'), {lista: () => PERF, tipos: () => TIPOS, actual: () => RIVAL, elegir: p => { RIVAL = p.id; ficha(); }, retrato: (c, p) => D9P.dibujar(c.getContext('2d'), personaje(p), 'b', colorTipo(p.tipo), 1, 1, 1, 0, -1)});
+  D9B.combo($('#rival'), {lista: () => PERF, tipos: () => TIPOS, actual: () => RIVAL, elegir: p => { RIVAL = p.id; ficha(); }, retrato: (c, p) => { D9P.dibujar(c.getContext('2d'), personaje(p), 'b', colorTipo(p.tipo), 1, 1, 1, 0, -1); D9P.rotulo(c, personaje(p)); }});
   $('#mapa').innerHTML = MAPAS.map(m => `<option value="${m.id}">${esc(m.nombre)}</option>`).join('');
   if (MAPAS.some(m => m.id === 'thunderstruck')) $('#mapa').value = 'thunderstruck';
   $('#mapa-b').disabled = false; pintaMapa();
@@ -363,12 +363,12 @@ function ficha() {
   const p = PERF.find(x => x.id === RIVAL); if (!p) return;
   $('#ficha').innerHTML = `${quienEs(lado2('el', p))}<canvas width="16" height="20"></canvas>${D9NV.hex(D9NV.de(p.id), COL_EQ.azul)}<div class="mas"><small>${p.partidas} partidas · ${Math.round(p.dpr)} de daño por round</small>
     <div class="arms">${p.real.map(k => `<span style="color:${ARMAS[k].col}">${ARMAS[k].corto} ${Math.round(p.punt[k] * 100)}%</span>`).join('')}</div></div>`;
-  D9P.dibujar($('#ficha canvas').getContext('2d'), personaje(p), 'b', colorTipo(p.tipo), 0, 0, 1, 0, -1);
+  D9P.dibujar($('#ficha canvas').getContext('2d'), personaje(p), 'b', colorTipo(p.tipo), 0, 0, 1, 0, -1); D9P.rotulo($('#ficha canvas'), personaje(p));
 }
 function tuFicha() {                              // tu propia ficha: sale cuando ya se sabe quién eres
   if (!D || !YO) return; const l = lado2('yo'); $('#caja-yo').hidden = false;
   const x = enStats(), c = x && x.modes && x.modes.ca || {}, d = l.d, hay = c.matches > 0 && c.rounds > 0, num = (v, n = 0) => v == null || !isFinite(v) ? '—' : v.toLocaleString('es-CL', {minimumFractionDigits: n, maximumFractionDigits: n});
-  const cab = `<div class="tu-c">${quienEs(l)}<canvas width="16" height="20" title="Tu avatar en el simulador"></canvas>${d.v == null ? '' : sube(d)}</div>`, pinta = () => D9P.dibujar($('#tuficha canvas').getContext('2d'), mio(), 'r', colorTipo(x && x.style && x.style.primary), 0, 0, 1, 0, 1);
+  const cab = `<div class="tu-c">${quienEs(l)}<canvas width="16" height="20" title="Tu avatar en el simulador"></canvas>${d.v == null ? '' : sube(d)}</div>`, pinta = () => { D9P.dibujar($('#tuficha canvas').getContext('2d'), mio(), 'r', colorTipo(x && x.style && x.style.primary), 0, 0, 1, 0, 1); D9P.rotulo($('#tuficha canvas'), mio()); };
   if (!hay) { $('#tuficha').innerHTML = cab + '<div class="tu-p">Todavía no tienes partidas de Clan Arena en el server. Cuando juegues, aquí salen tu nivel, tus armas y tus estadísticas.</div>'; return pinta(); }
   // cada dato con el promedio de los que tienen 30 rounds o más
   const otros = D.players.map(p => p.modes && p.modes.ca).filter(q => q && q.rounds >= 30), DAT = [['Daño por round', q => q.dmgPerRound, 0], ['Precisión', q => q.acc, 1, '%'], ['Kills por muerte', q => q.kills / Math.max(1, q.deaths), 2], ['Victorias', q => 100 * q.wins / q.matches, 0, '%'],

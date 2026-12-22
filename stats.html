@@ -500,7 +500,7 @@ footer img{height:26px;width:auto;opacity:.8}
 .simb{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:8px;border:1px solid #e0533f;background:linear-gradient(180deg,#c83a2c,#9c2a1f);color:#fff;font:700 .78rem var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px -8px rgba(222,52,36,.8)}
 .simb:hover{filter:brightness(1.1)}
 .simb:disabled{filter:grayscale(1);opacity:.55;cursor:not-allowed}
-.avsim{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.6rem;margin:-.3rem 0 1.4rem;padding:.3rem .6rem .3rem .45rem}.avsim img{image-rendering:pixelated;flex:none}
+.avsim{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.6rem;margin:-.3rem 0 1.4rem;padding:.3rem .6rem .3rem .45rem}.avsim img{image-rendering:pixelated;flex:none}.avsim canvas{image-rendering:pixelated;flex:none}
 .jugh .avsim-t em{text-transform:capitalize}
 .avsim-t{min-width:0;font-size:.78rem;line-height:1.3}.avsim-t small{display:block;font:600 .58rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.avsim-t b{font:700 .88rem var(--display);margin-right:.4rem}.avsim-t em{font-style:normal;color:var(--gold)}
 .avsim .simrow{margin:0}.avsim .simrow small{display:none}.avsim .simb{flex:none;padding:.35rem .6rem;font-size:.66rem;letter-spacing:.05em;text-decoration:none;box-shadow:none}
@@ -768,7 +768,7 @@ a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.bot
 @media (max-width:760px){.rdg{grid-template-columns:1fr}.rdg .sb+.sb{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <script src="ids.js?v=1"></script>
-<script src="personajes.js?v=6"></script>
+<script src="personajes.js?v=7"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
 <style>/* menú con 9 enlaces: que quepa entero en todos los anchos */
@@ -1060,7 +1060,7 @@ let JGS = {partidas: {}, jugadores: {}};
 const jugDe = m => { const j = JGS.partidas[m.id]; return j && j.date === m.date ? j : null; };
 const jugN = j => (D.players.find(p => p.sh === j.sh) || {}).name || 'Jugador';
 const jugB = (j, txt = 'Mejor jugada', cls = 'jugb') => `<button type="button" class="${cls}" data-sim="jugada=${j.c}" data-simt="Mejor jugada" title="${esc(`${jugN(j)}: ${D9J.titulo(j)} · ${D9J.detalle(j)}`)}">▶ ${txt}</button>`;
-const jugMini = p => { if (!window.D9P) return ''; const c = document.createElement('canvas'); c.width = 18; c.height = 22; D9P.dibujar(c.getContext('2d'), (D9P.POR_ID[(AVSIM || {})[p.sh]] || {}).id || D9P.porDefecto(p), 'r', '#e6ebf2', 1, 1, 1, 0, 1); return `<img src="${c.toDataURL()}" width="54" height="66" alt="">`; };
+const jugMini = p => { if (!window.D9P) return ''; const c = document.createElement('canvas'); c.width = 18; c.height = 22; const pj = (D9P.POR_ID[(AVSIM || {})[p.sh]] || {}).id || D9P.porDefecto(p); D9P.dibujar(c.getContext('2d'), pj, 'r', '#e6ebf2', 1, 1, 1, 0, 1); return `<span class="d9av"><img src="${c.toDataURL()}" width="54" height="66" alt="" title="${esc(D9P.POR_ID[pj].nombre)} · avatar en el simulador"><small class="d9pjn">${esc(D9P.POR_ID[pj].nombre)}</small></span>`; };
 function matchRow(m) {
   const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed;
   const s = m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
@@ -1302,9 +1302,8 @@ function avatarSim(p) {
   if (!window.D9P) return simReto(p);
   if (!AVSIM) { AVSIM = {}; fetch('/api/personaje').then(r => r.json()).then(j => { AVSIM = j.elegidos || {}; const c = document.querySelector('#avsim'), q = c && byId[c.dataset.id]; if (q) c.outerHTML = avatarSim(q); }).catch(() => {}); }
   const suyo = D9P.POR_ID[AVSIM[p.sh]] ? AVSIM[p.sh] : null, a = D9P.POR_ID[suyo || D9P.porDefecto(p)], t = p.style && psType(p.style.primary);
-  const c = document.createElement('canvas'); c.width = 18; c.height = 22;
-  D9P.dibujar(c.getContext('2d'), a.id, 'r', t ? t.color : '#e6ebf2', 1, 1, 1, 0, 1);
-  return `<div class="box avsim" id="avsim" data-id="${p.id}" title="${esc(a.historia)}"><img src="${c.toDataURL()}" width="36" height="44" alt="${esc(a.nombre)}">
+  setTimeout(() => { const c = document.querySelector('#avsim canvas'); if (c) D9P.animar(c, a.id, 'r', t ? t.color : '#e6ebf2', 1); });      // haciendo sus poses
+  return `<div class="box avsim" id="avsim" data-id="${p.id}" title="${esc(a.historia)}"><canvas width="18" height="22" style="width:36px;height:44px" aria-label="${esc(a.nombre)}"></canvas>
     <div class="avsim-t"><small>Avatar en el simulador</small><b>${esc(a.nombre)}</b><em>${esc(a.titulo)}</em></div>
     <div class="avsim-b">${isMe(p.name) ? `<a class="simb" href="simulador.html">${suyo ? 'Cambiar avatar' : 'Elegir avatar'}</a>` : simReto(p)}</div></div>`;
 }

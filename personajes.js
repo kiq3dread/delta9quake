@@ -267,5 +267,62 @@
     return id > 0 ? BARAJA[(id - 1) % BARAJA.length] : BARAJA[fnv('avatar:' + (sh || '')) % BARAJA.length];
   };
 
-  window.D9P = {W, H, LISTA, POR_ID, ICONOS, dibujar, icono, porDefecto, cara};
+  // Nombre del avatar al lado de su dibujo (2026-12-22): rotulo(canvas, id) envuelve el canvas y le pone el nombre debajo.
+  const estilo = document.createElement('style');
+  estilo.textContent = '.d9av{display:inline-flex;flex-direction:column;align-items:center;gap:1px;flex:none;vertical-align:middle;line-height:1}' +
+    '.d9pjn{font:700 9px/1.1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9aa2ad;white-space:nowrap;pointer-events:none}';
+  document.head.appendChild(estilo);
+  function rotulo(c, id) {
+    if (!c || !c.parentNode) return;
+    let w = c.parentNode.classList.contains('d9av') ? c.parentNode : null;
+    if (!POR_ID[id]) { if (w) w.querySelector('.d9pjn').textContent = ''; return; }
+    if (!w) { w = document.createElement('span'); w.className = 'd9av'; c.parentNode.insertBefore(w, c); w.appendChild(c); w.insertAdjacentHTML('beforeend', '<small class="d9pjn"></small>'); }
+    w.querySelector('.d9pjn').textContent = POR_ID[id].nombre;
+    if (!c.title) c.title = POR_ID[id].nombre + ' · avatar en el simulador';
+  }
+
+  // Poses al azar en loop (perfil y elección de avatar): animar(canvas, id, lado, visor, mira). Solo redibuja al cambiar de pose.
+  const ANIM = new Map(), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const ACCIONES = [
+    [34, () => [[0, ri(900, 2200)]]],                                                        // quieto
+    [18, () => { const s = []; for (let i = 0; i < ri(3, 5); i++) s.push([1, 170], [2, 170]); return s; }],   // camina
+    [12, () => [[3, ri(700, 1300)]]],                                                        // se agacha
+    [14, () => [[3, 110], [4, 380, -1], [4, 160], [3, 120]]],                                // salta
+    [14, () => { const s = []; for (let i = 0; i < ri(2, 4); i++) s.push([5, 100], [0, 130]); return s; }],   // dispara
+    [8, () => [[7, 240], [0, 160], [7, 200]]],                                               // recibe un golpe
+  ];
+  const TOTAL = ACCIONES.reduce((t, [p]) => t + p, 0);
+  function accion(a) {
+    let r = Math.random() * TOTAL; for (const [p, f] of ACCIONES) if ((r -= p) < 0) { if (Math.random() < .25) a.mira = -a.mira; return f(); }
+    return [[0, 1000]];
+  }
+  function cuadroDe(c, a, cuadro, dy) {
+    const q = c.getContext('2d'); q.clearRect(0, 0, c.width, c.height);
+    dibujar(q, a.id, a.lado, a.visor, Math.round((c.width - W) / 2), Math.round((c.height - H) / 2) + (dy || 0), 1, cuadro, a.mira);
+  }
+  let reloj = 0;
+  function paso() {
+    reloj = 0; if (!ANIM.size) return;
+    if (!document.hidden) {
+      const t = performance.now();
+      for (const [c, a] of ANIM) {
+        if (!c.isConnected) { ANIM.delete(c); continue; }
+        if (t < a.hasta) continue;
+        if (!a.seq.length) a.seq = accion(a);
+        const [cuadro, ms, dy] = a.seq.shift(); a.hasta = t + ms; cuadroDe(c, a, cuadro, dy);
+      }
+    }
+    reloj = setTimeout(paso, 60);
+  }
+  function animar(c, id, lado, visor, mira) {
+    if (!c || !POR_ID[id]) return;
+    const a = {id, lado: lado || 'r', visor, mira: mira || 1, seq: [], hasta: 0};
+    cuadroDe(c, a, 0);
+    if (quieto) return ANIM.delete(c);
+    a.hasta = performance.now() + ri(200, 1500);       // cada uno parte a su tiempo
+    ANIM.set(c, a); if (!reloj) reloj = setTimeout(paso, 60);
+  }
+
+  window.D9P = {W, H, LISTA, POR_ID, ICONOS, dibujar, icono, porDefecto, cara, rotulo, animar};
 })();
