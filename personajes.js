@@ -45,7 +45,7 @@
     {id: 'mantis', nombre: 'Mantis', frase: 'Cuchillas en vez de manos', pies: 'anda', pal: {N: '#8fbf3f', n: '#567a20', W: '#e8f2d0'}, px: [
       '...N......N.....', '....N....N......', '.....NNNN.......', '...VVNNNNVV.....', '...VVNNNNVV.....', '....NNnnNN......', '......NN........', '...CCCCCCCC.....', '..NCCCCCCCCNN...', '..N.cCCCCc..NN..',
       '.NN..CCCC....NN.', '.N...cCCc.....N.', '.WW...NN....WWW.', '..W..NNNN..WW...', '....NNNNNN......', '....NN..NN......', '...NN....NN.....', '...N......N.....', '...NN.....NN....', '...nn.....nnn...']},
-    // serie 2 (2026-12-22): para todos, pero nadie los recibe por defecto (así no le cambia el personaje a quien no ha elegido)
+    // serie 2 (2026-12-22): para todos; también entran en el reparto al azar de quien no ha elegido
     {id: 'rapero', nombre: 'Rapero', frase: 'Gorra al revés, cadena y micrófono', serie: 2, pies: 'anda', pal: {K: '#24232a', P: '#a8714f', p: '#7d5236', Y: '#f2c230', J: '#3b5b8c', j: '#283f63', W: '#f2f2f2', M: '#9aa3ad'}, px: [
       '................', '.....KKKKK......', '....KKKKKKK.....', '.KKKKKKKKKK.....', '....PPPPPPP.....', '....PPVPPVP.....', '....PPPPPPP.....', '.....PPppP......', '...CCYYYYYCC....', '..CCCCYYYCCCC...',
       '.PCCCCCYCCCCPMM.', '.PP.CCCCCCC.PMM.', '.PP.cCCCCCc..M..', '....JJJJJJJ.....', '...JJJJJJJJJ....', '...JJJJ.JJJJ....', '...jJJJ.jJJJ....', '...JJJJ.JJJJ....', '...WWWW.WWWW....', '..WWWWW.WWWWW...']},
@@ -257,7 +257,15 @@
     maraca: ['La reina de la pista', 'Llegó a la arena buscando una fiesta y se quedó porque "aquí hay mejor música". Pelea con dos maracas que suenan antes de cada explosión. Nadie le gana un baile ni un round: los rivales caen mirando la coreografía.']
   };
   LISTA.forEach(p => { [p.titulo, p.historia] = HISTORIAS[p.id]; });
-  const LIBRES = LISTA.filter(p => !p.thc && !p.serie), porDefecto = pid => LIBRES[(Number(pid) || 0) % LIBRES.length].id;
+  // quien nunca eligió personaje recibe uno al azar entre todos los que no son exclusivos del clan (2026-12-22).
+  // Se reparten como cartas: los 26 barajados una vez en un orden fijo y se dan por número de jugador (stats.json, que no cambia),
+  // así quedan parejos (3 o 4 de cada uno) y a cada uno le toca siempre el mismo. Sin número (en línea sin estadísticas): por su huella.
+  const LIBRES = LISTA.filter(p => !p.thc), fnv = k => { let h = 2166136261; for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
+  const BARAJA = LIBRES.map(p => p.id).sort((a, b) => fnv('baraja:' + a) - fnv('baraja:' + b));
+  const porDefecto = j => {
+    const id = Number(j && typeof j === 'object' ? j.id : j) || 0, sh = j && typeof j === 'object' ? j.sh : '';
+    return id > 0 ? BARAJA[(id - 1) % BARAJA.length] : BARAJA[fnv('avatar:' + (sh || '')) % BARAJA.length];
+  };
 
   window.D9P = {W, H, LISTA, POR_ID, ICONOS, dibujar, icono, porDefecto, cara};
 })();

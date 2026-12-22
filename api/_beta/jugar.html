@@ -214,7 +214,7 @@
   <div id="capa" hidden><div class="tarj" id="tarj"></div></div>
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
 </div>
-<script src="personajes.js?v=5"></script>
+<script src="personajes.js?v=6"></script>
 <script src="nivel.js?v=1"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=5"></script>
@@ -262,7 +262,7 @@ function perfil(p) {                              // lo que el rival sabe hacer,
   return {real, id: p.id, sh: p.sh, nombre: limpio(p.name), tipo: st.primary || null, punt, peso, dpr: c.dmgPerRound, elo: c.elo, partidas: c.matches, n: c.matches};
 }
 const colorTipo = t => TIPOS[t] ? TIPOS[t].color : '#e6ebf2';
-const personaje = p => D9P.POR_ID[ELEGIDOS[p.sh]] ? ELEGIDOS[p.sh] : D9P.porDefecto(p.id);
+const personaje = p => D9P.POR_ID[ELEGIDOS[p.sh]] ? ELEGIDOS[p.sh] : D9P.porDefecto(p);
 let YO_SH = null, YO = null;                      // quien inició sesión con Steam: habla con la voz de su personaje y sale con su ficha
 const enStats = () => { const l = D && D.players || [], n = s => limpio(s).trim().toLowerCase(); return YO_SH && l.find(p => p.sh === YO_SH) || YO && YO.player && l.find(p => n(p.name) === n(YO.player)) || null; };
 const mio = () => J && J.rep ? J.rep.pj : personaje(enStats() || {id: 0, sh: YO_SH});

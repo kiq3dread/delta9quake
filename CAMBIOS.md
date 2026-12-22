@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Avatares repartidos al azar a quien no ha elegido (`personajes.js?v=6`)**
+- Quien nunca eligió su personaje en «Cambiar avatar» ahora recibe uno al azar entre los 26 que son para todos (antes eran solo los 12 primeros, en orden de número de jugador). Los 3 exclusivos de THC no entran en el reparto.
+- Se reparten como cartas: los 26 barajados una vez en un orden fijo y se dan por número de jugador, que no cambia. Quedan parejos (3 o 4 jugadores por personaje) y a cada uno le toca siempre el mismo en todas las páginas (estadísticas, simulador y Jugar). Quien juega en línea sin estar en las estadísticas recibe uno por su huella.
+- A quien ya eligió no le cambia nada.
+
 **Simulador y Jugar: elegir la voz del anunciador, nuevo «Vikingo gótico» (`sonido.js?v=13`, `voces/vikingo.d9v`)**
 - En la barra de sonido del Simulador (al lado de 📣 Anunciador) y en Jugar (antes de empezar y en las opciones de la pausa) hay un menú para elegir la voz: 📣 Clásico (la de siempre, queda de fábrica) o 🪓 Vikingo gótico. Al elegirla dice FIGHT para oírla y queda guardada en el navegador.
 - El vikingo es una voz de IA de vidIQ (voz «Harry», las mismas 35 frases del clásico) procesada para el sitio: una sola voz más grave y lenta, rasposa y oscura, en un salón de piedra, con tambor de guerra y un acorde de órgano en re menor en las frases grandes. Sale de `vikingo.py` (fuera del repo), en el mismo formato que `locutor.d9v`.
