@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar online: votación de mapa con F1 y F2, como en Quake Live (`online.js?v=6`, `mapas_lista.js?v=8`, `servidor_online.py` en el PC)**
+- En el menú del juego (Esc) está «🗺 Votar mapa»: abre la cuadrícula de mapas con buscador y se elige cualquiera de los 27 que tienen 3D.
+- A todos les aparece arriba a la izquierda un cuadro con el mapa pedido, quién lo pidió, los votos y los segundos que quedan. Se vota con **F1** (sí) o **F2** (no), o tocando los botones del cuadro en el celular. El que la pide cuenta como sí.
+- Pasa apenas más de la mitad de la sala vota sí y se cae si la mitad o más vota no. A los 20 s gana lo que tenga más votos entre los que votaron: si nadie vota en contra, cambia solo. Si estás solo en la sala, cambia al tiro.
+- Al cambiar empieza una partida nueva en ese mapa; cuando termina, sigue la rotación normal. Una votación a la vez, y quien pidió una que no pasó espera 30 s para pedir otra.
+
 **Sonidos al estilo de Quake, todos propios (`sonido.js?v=11`, `online.js?v=5`, `voces/locutor.d9v` v6)**
 - Nuevo «hit»: el tic cuando le pegas a alguien (en el 1 contra 1 y en Jugar online), más agudo cuanto menos daño, como el hitbeep de Quake Champions. En línea reemplaza al tic de escudo que había.
 - Nuevo «kill»: dos golpes de campana en cada kill tuya. El palitroque de cada frag sigue igual.

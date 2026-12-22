@@ -85,7 +85,7 @@
     const t = m.t;
     if (t === 'ok') { R.abierto = true; R.yo = m.id; manda(R, {t: 'entrar', s: id}); return; }
     if (t === 'error') { if (J && J.red === R) aviso(R, m.x); else { R.ws.close(); alert(m.x); const b = $('#srv-e'); if (b) { b.disabled = false; b.textContent = 'Entrar'; } } return; }
-    if (t === 'bienvenida') { R.sala = m.sala; R.meta = m.sala.meta; R.sc = m.sc; R.rota = m.rota || 0; R.reloj = m.reloj; R.cola = m.cola || []; lista(R, m.jug); await empiezaRed(R, m); return; }
+    if (t === 'bienvenida') { R.sala = m.sala; R.meta = m.sala.meta; R.sc = m.sc; R.rota = m.rota || 0; R.reloj = m.reloj; R.cola = m.cola || []; R.mapa = m.mapa; lista(R, m.jug); await empiezaRed(R, m); if (m.voto) votacion(R, m.voto); return; }
     if (!J || J.red !== R) return;
     if (t === 's') return estados(R, m);
     if (t === 'lista') { if (m.cola) R.cola = m.cola; return lista(R, m.jug); }
@@ -111,13 +111,41 @@
       if (m.gana) setTimeout(() => { if (J && J.red === R) D9S.locutor(m.gana === 'rojo' ? 'RED' : 'BLUE'); }, 400); return;
     }
     if (t === 'final') return final(R, m);
-    if (t === 'mapa') return cambiaMapa(R, m.m);
+    if (t === 'mapa') { R.mapa = m.m; return cambiaMapa(R, m.m); }
+    if (t === 'voto') return votacion(R, m);
+    if (t === 'votoFin') { R.voto = null; pintaVoto(R); aviso(R, m.ok ? `Votación aprobada (${m.si}–${m.no}): se cambia a ${nomMapa(m.m)}` : `Votación rechazada (${m.si}–${m.no}): se sigue en este mapa`); D9S.fx('medalla', {vol: .3, rate: m.ok ? 1.2 : .8}); return; }
     if (t === 'espera' || t === 'previa') {
       J.fase = R.fase = t; R.vivo = !(R.rota && eqYo(R) === 'cola'); if (m.sc) R.sc = m.sc; marcador(R); if (t === 'previa') { R.previa = ahoraMs() + m.queda * 1000; D9S.fx('round'); }
       const yo = J.yo; if (yo.vida <= 0 && R.vivo) { yo.vida = VIDA; yo.armor = ARMOR; spawnLibre(); } return;
     }
   }
   const eqYo = R => (R.jug.get(R.yo) || {}).eq;
+  // ===================== votación de mapa (F1 sí, F2 no) =====================
+  // Se pide desde el menú (Esc) con «Votar mapa». El servidor la cuenta; aquí solo se muestra y se manda el voto.
+  const vj = document.createElement('div'); vj.id = 'votoj'; vj.hidden = true; vj.setAttribute('role', 'status'); $('#juego').append(vj);
+  const vcss = document.createElement('style'); vcss.textContent = `#votoj{position:absolute;left:12px;top:112px;z-index:4;width:min(300px,calc(100vw - 24px));padding:9px 11px 10px;background:rgba(8,10,15,.86);border:1px solid #3a3320;border-left:3px solid #ffb020;border-radius:10px;color:#ecebe7;font:600 .84rem/1.35 Inter,system-ui,sans-serif}
+    #votoj .vt{display:flex;justify-content:space-between;gap:8px;font:800 .7rem/1 monospace;letter-spacing:.08em;color:#ffb020} #votoj .vm{margin:5px 0 7px;font-size:.95rem} #votoj .vm b{color:#fff} #votoj small{display:block;color:#9aa2ad;font-weight:500}
+    #votoj .vb{display:grid;grid-template-columns:1fr 1fr;gap:6px} #votoj button{padding:.42rem .3rem;border-radius:8px;border:1px solid #333b4d;background:#1a1f2b;color:#ecebe7;font:700 .82rem/1 Inter,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+    #votoj button[data-v=si]{border-color:#2f7a48} #votoj button[data-v=no]{border-color:#8a3a33} #votoj button:disabled{opacity:.45;cursor:default} #votoj button.mio{opacity:1;background:#262c3a;outline:2px solid #ffb020}
+    #votoj kbd{font:700 .72rem monospace;color:#ffb020;margin-right:4px} @media (max-height:480px){#votoj{top:96px;padding:6px 9px 7px;font-size:.76rem} #votoj .vm{margin:3px 0 5px}}`; document.head.append(vcss);
+  function votacion(R, m) { const antes = R.voto && R.voto.m === m.m ? R.voto.mio : undefined; R.voto = {...m, mio: antes != null ? antes : m.quien === R.yo || undefined, hasta: ahoraMs() + m.queda * 1000}; pintaVoto(R); }
+  function pintaVoto(R) {
+    const v = R.voto; vj.hidden = !v; if (!v) return;
+    const ya = (v.ya || []).includes(R.yo), mio = v.mio, seg = Math.max(0, Math.ceil((v.hasta - ahoraMs()) / 1000));
+    vj.innerHTML = `<div class="vt"><span>VOTACIÓN DE MAPA</span><span>${seg} s</span></div><div class="vm">Cambiar a <b>${esc(nomMapa(v.m))}</b><small>La pidió ${esc(v.de)} · ${v.si + v.no} de ${v.n} votaron</small></div>
+      <div class="vb"><button type="button" data-v="si"${ya ? ' disabled' : ''}${mio === true ? ' class="mio"' : ''}><kbd>F1</kbd>Sí · ${v.si}</button><button type="button" data-v="no"${ya ? ' disabled' : ''}${mio === false ? ' class="mio"' : ''}><kbd>F2</kbd>No · ${v.no}</button></div>`;
+    vj.dataset.s = seg;
+  }
+  function votar(si) { const R = J && J.red, v = R && R.voto; if (!v || (v.ya || []).includes(R.yo)) return; v.mio = si; v.ya = [...(v.ya || []), R.yo]; v[si ? 'si' : 'no']++; manda(R, {t: 'voto', si}); pintaVoto(R); D9S.fx('medalla', {vol: .2, rate: 1.5}); }
+  vj.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) votar(b.dataset.v === 'si'); });
+  addEventListener('keydown', e => {
+    if (!J || !J.red || (e.code !== 'F1' && e.code !== 'F2')) return;
+    e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && cj.hidden) votar(e.code === 'F1');      // F1 del navegador (ayuda) queda bloqueado mientras se juega online
+  }, true);
+  function pedirMapa() {
+    const R = J && J.red; if (!R) return;
+    D9L.elegir({aqui: true, mapas: MAPAS.filter(x => x.id !== R.mapa), actual: R.mapa, elige: id => { manda(R, {t: 'votar', m: id}); if (!TACTIL) tomar(); }});
+  }
   function aviso(R, x) { R.chat.push({x, t: 0, aviso: true}); }
   function lista(R, l) {
     const ya = new Set();
@@ -160,7 +188,7 @@
     $('#menu').hidden = true; $('#juego').hidden = false; $('#juego').classList.add('activo'); $('#tactil').hidden = !TACTIL; ponBotones();
     Object.assign(CAL, {k: 1, l: [], antes: 0, malas: 0, listo: false}); medir();
     if (TACTIL) { try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch { /* el navegador no deja */ } medir(); }
-    if (!TACTIL) J.pausa = true, capa(`<h2>${esc(m.sala.nombre)}</h2><p>${R.rota ? (eqYo(R) === 'cola' ? `Estás en la cola: <b>${puesto(R)}º</b>. Mientras esperas miras la pelea; el que pierde el round sale y entra el siguiente.` : 'Te toca pelear: si pierdes el round, vas a la cola.') + ` En ${Math.round(R.rota / 60)} minutos gana quien gane más rounds.` : `Estás en el equipo <b style="color:${COL_EQ[eqYo(R)]}">${NOM_EQ[eqYo(R)] || ''}</b>.`} Haz clic para tomar el mouse. <b>Esc</b> lo suelta (la partida sigue). <b>T</b> escribe en el chat, <b>Tab</b> muestra la tabla.</p><div class="bts"><button class="si" data-a="seguir">Jugar</button><button data-a="salir">Salir</button></div><div id="ops"></div>`), opciones();
+    if (!TACTIL) J.pausa = true, capa(`<h2>${esc(m.sala.nombre)}</h2><p>${R.rota ? (eqYo(R) === 'cola' ? `Estás en la cola: <b>${puesto(R)}º</b>. Mientras esperas miras la pelea; el que pierde el round sale y entra el siguiente.` : 'Te toca pelear: si pierdes el round, vas a la cola.') + ` En ${Math.round(R.rota / 60)} minutos gana quien gane más rounds.` : `Estás en el equipo <b style="color:${COL_EQ[eqYo(R)]}">${NOM_EQ[eqYo(R)] || ''}</b>.`} Haz clic para tomar el mouse. <b>Esc</b> lo suelta (la partida sigue). <b>T</b> escribe en el chat, <b>Tab</b> muestra la tabla. Para cambiar de mapa: <b>Esc</b> → «Votar mapa»; los demás votan con <b>F1</b> (sí) o <b>F2</b> (no).</p><div class="bts"><button class="si" data-a="seguir">Jugar</button><button data-a="salir">Salir</button></div><div id="ops"></div>`), opciones();
     ultimo = ahoraMs(); requestAnimationFrame(bucle);
     const b = $('#srv-e'); if (b) { b.disabled = false; b.textContent = 'Entrar'; }
   }
@@ -399,14 +427,15 @@
   function pausa() {
     const R = J.red; J.pausa = true; ent.fuego = false; for (const k in T) T[k] = false;
     const otro = eqYo(R) === 'rojo' ? 'azul' : 'rojo';
-    capa(`<h2>${esc(R.sala.nombre)}</h2><p>${esc(J.m.nombre)} · ${R.rota ? `quedan ${mmss(R.reloj)}${eqYo(R) === 'cola' ? ` · estás ${puesto(R)}º en la cola` : ''}` : `${R.sc.rojo} – ${R.sc.azul}`} · la partida sigue mientras estás aquí</p><div class="bts"><button class="si" data-a="seguir">Volver al juego</button>${R.rota ? '' : `<button data-eq="${otro}">Pasarme al ${NOM_EQ[otro].toLowerCase()}</button>`}<button data-a="salir">Salir del servidor</button></div><div id="ops"></div>`); opciones();
+    capa(`<h2>${esc(R.sala.nombre)}</h2><p>${esc(J.m.nombre)} · ${R.rota ? `quedan ${mmss(R.reloj)}${eqYo(R) === 'cola' ? ` · estás ${puesto(R)}º en la cola` : ''}` : `${R.sc.rojo} – ${R.sc.azul}`} · la partida sigue mientras estás aquí</p><div class="bts"><button class="si" data-a="seguir">Volver al juego</button>${R.rota ? '' : `<button data-eq="${otro}">Pasarme al ${NOM_EQ[otro].toLowerCase()}</button>`}<button data-vm ${R.voto ? 'disabled title="Ya hay una votación"' : ''}>🗺 Votar mapa</button><button data-a="salir">Salir del servidor</button></div><div id="ops"></div>`); opciones();
     const b = $('#tarj [data-a=seguir]'), falta = 1150 - (ahoraMs() - soltado); if (!TACTIL && falta > 0) { b.disabled = true; setTimeout(() => { b.disabled = false; }, falta); }
   }
-  $('#capa').addEventListener('click', e => { const b = e.target.closest('[data-eq]'); if (b && J && J.red) { manda(J.red, {t: 'eq', eq: b.dataset.eq}); tomar(); } });
-  function cierra() { const R = J && J.red; if (R) { R.ws.onclose = null; try { manda(R, {t: 'salir'}); R.ws.close(); } catch { /* ya cerrado */ } } $('#chatj').hidden = true; setTimeout(salas, 300); }
+  $('#capa').addEventListener('click', e => { if (e.target.closest('[data-vm]') && J && J.red) return pedirMapa(); const b = e.target.closest('[data-eq]'); if (b && J && J.red) { manda(J.red, {t: 'eq', eq: b.dataset.eq}); tomar(); } });
+  function cierra() { vj.hidden = true; const R = J && J.red; if (R) { R.ws.onclose = null; try { manda(R, {t: 'salir'}); R.ws.close(); } catch { /* ya cerrado */ } } $('#chatj').hidden = true; setTimeout(salas, 300); }
 
   function hud(t, u) {                            // nombres, muertes, chat y avisos
     const R = J.red, W = cv.width, H = cv.height, cx = W / 2, yo = J.yo, ojoYo = ojo(yo);
+    if (R.voto && +vj.dataset.s !== Math.max(0, Math.ceil((R.voto.hasta - ahoraMs()) / 1000))) pintaVoto(R);
     ctx.save(); ctx.textAlign = 'center';
     for (const b of R.jug.values()) {
       if (b.id === R.yo || b.vida <= 0 || b === R.mira) continue;

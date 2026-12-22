@@ -64,6 +64,6 @@
   }
   // dentro del marco del Simulador se abre en la página de afuera (misma dirección), para que tome toda la pantalla
   const afuera = () => { try { if (window.parent !== window && window.parent.D9L && window.parent.D9L !== D9L) return window.parent.D9L; } catch (e) { /* otro sitio */ } return null; };
-  const D9L = {elegir: o => { const p = afuera(); return p ? p.elegir(o) : elegir(o); }, foto};
+  const D9L = {elegir: o => { const p = !o.aqui && afuera(); return p ? p.elegir(o) : elegir(o); }, foto};      // aqui: en este documento (el juego en pantalla completa)
   window.D9L = D9L;
 })();
