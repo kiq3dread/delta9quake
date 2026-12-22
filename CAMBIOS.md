@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador: las poses nuevas también dentro de la pelea (`personajes.js?v=8`)**
+- En las peleas del simulador (Armar pelea y Partidas reales, cámara aérea y primera persona) los personajes ahora usan las mismas poses de Jugar: se agachan al esconderse o al caer de un salto, recogen las piernas en el aire, retroceden al disparar, echan la cabeza atrás al recibir un golpe y, al morir, quedan tendidos en el piso unos 3 segundos antes de desvanecerse (antes desaparecían al tiro). En primera persona el arma sigue a las manos.
+- Los avatares de los equipos en «Armar pelea», de la cabecera de «Partidas reales» y de las fichas de Jugar también hacen sus poses al azar.
+- Con «reducir movimiento» activado en el equipo, los avatares ya no quedan quietos: cambian de pose despacio.
+
 **Nombre del avatar al lado de su dibujo y poses animadas en el perfil (`personajes.js?v=7`)**
 - Donde sale el avatar del simulador de un jugador ahora va su nombre debajo, en chico: buscador de jugadores, equipos de «Armar pelea», cabecera y tablas de «Partidas reales», marcador final, ficha del rival y tu ficha en Jugar, y la mejor jugada de la semana en Estadísticas.
 - En tu ficha del simulador, en el avatar del perfil de Estadísticas y en la lista para elegir avatar, los personajes hacen sus poses al azar en loop: quieto, caminar, agacharse, saltar, disparar y recibir un golpe, y a veces se dan vuelta. Cada uno parte a su tiempo. Si el equipo pide menos movimiento (accesibilidad del sistema), quedan quietos.

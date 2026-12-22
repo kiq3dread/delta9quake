@@ -559,7 +559,7 @@ main:not(.real) #reales{display:none!important}
   </section>
 </div></footer>
 
-<script src="personajes.js?v=7"></script>
+<script src="personajes.js?v=8"></script>
 <script src="mapas.js?v=1"></script>
 <script src="pisos.js?v=2"></script>
 <script src="fps.js?v=5"></script>
@@ -1016,7 +1016,8 @@ const colorTipo = t => TIPOS[t] ? TIPOS[t].color : '#e6ebf2';
 function retrato(c, lado, pj, tipo, vacio) {       // lienzo de 18x22: el dibujo de 16x20 más su borde
   const q = c.getContext('2d'); q.clearRect(0, 0, 18, 22);
   q.globalAlpha = vacio ? .2 : 1;
-  D9P.dibujar(q, pj, lado, colorTipo(tipo), 1, 1, 1, 0, lado === 'r' ? 1 : -1);
+  if (!vacio && c.closest('.slot, #cab')) D9P.animar(c, pj, lado, colorTipo(tipo), lado === 'r' ? 1 : -1);      // los de los equipos también se mueven
+  else { D9P.animar(c, null); D9P.dibujar(q, pj, lado, colorTipo(tipo), 1, 1, 1, 0, lado === 'r' ? 1 : -1); }
   q.globalAlpha = 1;
   if (!c.closest('.pj, .mio-c')) D9P.rotulo(c, vacio ? '' : pj);      // el nombre del avatar al lado (donde no lo dice ya)
 }
@@ -1553,9 +1554,14 @@ function dibujar(t) {
   // personajes
   const amuleto = {r: A.E.r.some(f => f.vivo && hab(f, 'talisman')), b: A.E.b.some(f => f.vivo && hab(f, 'talisman'))};
   for (const f of A.vista ? A.E.todos.slice().sort((x, y) => x.cuerpo.y - y.cuerpo.y) : A.E.todos) {
-    if (!f.vivo) continue;
+    const tend = tendido(f, t);
+    if (tend !== null) {                                          // recién caído: queda tendido en el piso y se desvanece
+      if (tend >= 0) { const b = f.cuerpo; ctx.save(); ctx.translate(b.x, b.y); ctx.scale(U, U); ctx.translate(-b.x, -b.y); ctx.globalAlpha = tend;
+        D9P.dibujar(ctx, personajeDe(f.p), f.lado.id, colorTipo(f.p.tipo), b.x - 10 * ESC, b.y - 15 * ESC, ESC, 6, b.mira); ctx.restore(); }
+      continue;
+    }
     const b = f.cuerpo, w = 16 * ESC, h = 20 * ESC, x = b.x - w / 2, y = b.y - h, pj = personajeDe(f.p), flota = D9P.POR_ID[pj].pies === 'flota';
-    const cuadro = flota ? (Math.floor(t * 4) % 2 ? 2 : 0) : b.suelo && Math.abs(b.vx) > 20 ? 1 + Math.floor(b.pasoT) % 2 : 0;
+    const cuadro = poseDe(f, t, flota);
     const visor = colorTipo(f.p.tipo);
     // mira láser del francotirador / impresionante antes del rail, y retícula del ojo de halcón sobre su blanco
     if (f.fase === 'pelea' && f.tgt && f.tgt.vivo) {
@@ -1721,8 +1727,27 @@ function fpEvento(tipo, de, a, arma, d) {                  // lo que le pasa al 
 }
 function figuraDe(f, cuadro, pj) {                         // el personaje con su arma en la mano, para mostrarlo como figura en el mapa
   const c = document.createElement('canvas'); c.width = 30; c.height = 22; const g = c.getContext('2d');
+  if (cuadro === 6) { D9P.dibujar(g, pj, f.lado.id, colorTipo(f.p.tipo), 5, 5, 1, 6, 1); return c; }      // tendido: sin arma
   D9P.dibujar(g, pj, f.lado.id, colorTipo(f.p.tipo), 7, 1, 1, cuadro, 1);
-  g.fillStyle = '#16181c'; g.fillRect(16, 12, 12, 3); g.fillRect(17, 14, 2, 3); g.fillStyle = armaDe(f.arma).col; g.fillRect(17, 12, 10, 1); return c;
+  const dx = cuadro === 5 ? -1 : 0, dy = cuadro === 3 ? 3 : 0;      // el arma sigue a las manos
+  g.fillStyle = '#16181c'; g.fillRect(16 + dx, 12 + dy, 12, 3); g.fillRect(17 + dx, 14 + dy, 2, 3); g.fillStyle = armaDe(f.arma).col; g.fillRect(17 + dx, 12 + dy, 10, 1); return c;
+}
+// Poses de la pelea (las mismas de Jugar): agachado al esconderse o al caer de un salto, en el aire, golpe, disparo, caminando y tendido al morir
+function poseDe(f, t, flota) {
+  const b = f.cuerpo;
+  if (b.suelo && b.enAire) b.aterriza = t; b.enAire = !b.suelo;
+  if (b.flash > 0) return 7;
+  if (b.disp > .1) return 5;
+  if (flota) return Math.floor(t * 4) % 2 ? 2 : 0;
+  if (f.oculto > 0 || t - (b.aterriza ?? -9) < .16) return 3;
+  if (!b.suelo) return 4;
+  return Math.abs(b.vx) > 20 ? 1 + Math.floor(b.pasoT) % 2 : 0;
+}
+function tendido(f, t) {             // null si está vivo; si cayó, cuánto se ve todavía (1 → 0 en 3,5 s; -1 ya no se ve)
+  const b = f.cuerpo;
+  if (f.vivo) { b.cayo = null; return null; }
+  if (b.cayo == null || t < b.cayo) b.cayo = t;
+  const d = t - b.cayo; return d < 2.5 ? 1 : d < 3.5 ? 3.5 - d : -1;
 }
 let fpAntes = 0;
 const fpProy = p => { const q = D9F.proy(p); return q && [q[0] / RES, q[1] / RES, q[2]]; };
@@ -1732,12 +1757,14 @@ function dibujarFP(t) {
   if (!D9F.empieza(e, cam, AW * RES, AH * RES, t)) return false;
   const {R, U: arr, F} = D9F.ejes(), nav = navDe(A.vista), boca = mas(mas(mas(cam.p, F, 26), R, 9), arr, -8);
   for (const f of T) {
-    if (!f.w || f === yo || !f.vivo) continue;
+    if (!f.w || f === yo) continue;
+    const tend = tendido(f, t); if (tend !== null && tend < .05) continue;
     const b = f.cuerpo, w = f.w.slice(), pj = personajeDe(f.p), flota = D9P.POR_ID[pj].pies === 'flota', g = fpGiro(f), lado = Math.cos(g) * R[0] + Math.sin(g) * R[1];
     const ax = w[0] - cam.p[0], ay = w[1] - cam.p[1], al = Math.hypot(ax, ay);      // si se cruzan encima, se dibuja un paso más allá para que no tape la pantalla
     if (al < 95 && Math.abs(w[2] - yo.w[2]) < 70) { const q = al > 1 ? [ax / al, ay / al] : [Math.cos(cam.giro), Math.sin(cam.giro)]; w[0] = cam.p[0] + q[0] * 95; w[1] = cam.p[1] + q[1] * 95; }
     if (Math.abs(lado) > .25 || !b.fm) b.fm = lado >= 0 ? 1 : -1;
-    const cuadro = flota ? (Math.floor(t * 4) % 2 ? 2 : 0) : b.suelo && Math.abs(b.vx) > 20 ? 1 + Math.floor(b.pasoT) % 2 : 0;
+    const cuadro = tend !== null ? 6 : poseDe(f, t, flota);
+    if (tend !== null) w[2] -= (1 - tend) * 30;                  // el cuerpo se hunde en el piso antes de desaparecer
     const h = nav.piso(w[0], w[1], w[2]); if (h !== null && h <= w[2] + 10) D9F.disco([w[0], w[1], h + 1.5], 20, '#000000', .6);
     D9F.sprite([pj, f.lado.id, f.p.tipo, cuadro, f.arma].join(), () => figuraDe(f, cuadro, pj), [w[0], w[1], w[2] - 2.8 + (flota ? 5 + Math.sin(t * 5 + f.p.id) * 3 : 0)], 84, 61.6, {espejo: b.fm < 0, tenue: f.oculto > 0, blanco: b.flash > 0 ? .45 : 0});
     if (b.escudo > 0) D9F.punto(mas([w[0], w[1], w[2] + D9F.CUERPO], F, -14), 40, '#4e8dff', Math.min(.7, b.escudo * 2.5), true);

@@ -281,8 +281,8 @@
     if (!c.title) c.title = POR_ID[id].nombre + ' · avatar en el simulador';
   }
 
-  // Poses al azar en loop (perfil y elección de avatar): animar(canvas, id, lado, visor, mira). Solo redibuja al cambiar de pose.
-  const ANIM = new Map(), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Poses al azar en loop (perfil, elección de avatar, equipos y fichas): animar(canvas, id, lado, visor, mira). Solo redibuja al cambiar de pose.
+  const ANIM = new Map(), suave = matchMedia('(prefers-reduced-motion: reduce)');      // con «reducir movimiento»: solo cambios lentos de pose
   const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const ACCIONES = [
     [34, () => [[0, ri(900, 2200)]]],                                                        // quieto
@@ -294,6 +294,7 @@
   ];
   const TOTAL = ACCIONES.reduce((t, [p]) => t + p, 0);
   function accion(a) {
+    if (suave.matches) { if (Math.random() < .3) a.mira = -a.mira; return [[Math.random() < .5 ? 3 : 0, ri(2200, 3800)]]; }
     let r = Math.random() * TOTAL; for (const [p, f] of ACCIONES) if ((r -= p) < 0) { if (Math.random() < .25) a.mira = -a.mira; return f(); }
     return [[0, 1000]];
   }
@@ -316,10 +317,9 @@
     reloj = setTimeout(paso, 60);
   }
   function animar(c, id, lado, visor, mira) {
-    if (!c || !POR_ID[id]) return;
+    if (!c) return; if (!POR_ID[id]) return ANIM.delete(c);
     const a = {id, lado: lado || 'r', visor, mira: mira || 1, seq: [], hasta: 0};
     cuadroDe(c, a, 0);
-    if (quieto) return ANIM.delete(c);
     a.hasta = performance.now() + ri(200, 1500);       // cada uno parte a su tiempo
     ANIM.set(c, a); if (!reloj) reloj = setTimeout(paso, 60);
   }
