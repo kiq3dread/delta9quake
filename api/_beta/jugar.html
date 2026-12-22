@@ -324,7 +324,9 @@ const TACTIL = matchMedia('(pointer: coarse)').matches;
 
 // ===================== reglas (Clan Arena de Quake Live) =====================
 const CAIDO = 4200;      // ms que queda a la vista un cuerpo tendido
-const VIDA = 200, ARMOR = 100, GRAV = 800, CORRE = 320, SALTO = 320, OJOS = D9F.OJOS, RADIO = 18, ALTO = 60, T_MAX = 90;
+const VIDA = 200, ARMOR = 100, GRAV = 800, CAE = 600, CORRE = 320, SALTO = 310, OJOS = D9F.OJOS, RADIO = 18, ALTO = 60, T_MAX = 90;
+// el salto: CAE es la gravedad de los jugadores (los proyectiles usan GRAV); GIRA, cuánto se puede cambiar el rumbo en el aire por segundo (GIRA_PAD, volando de un jump pad); PAD, qué tan lejos del centro agarra el jump pad
+const GIRA = 1400, GIRA_PAD = 500, PAD = 70;
 // c: segundos entre disparos · d: daño · abre: dispersión · perd: perdigones · vel: proyectil · radio y splash: explosión · cae: rebota y explota a los `mecha` segundos
 const ARMAS = {
   g: {nom: 'Gauntlet', corto: 'G', c: .4, d: 50, alcance: 70, col: '#b9c4d4'},
@@ -906,7 +908,7 @@ function mover(o, dt) {
   const nav = J.nav, w = o.w;
   if (o.salto) { arco(o, dt); return; }
   if (J.col) return moverReal(o, dt);
-  o.v[2] -= GRAV * dt;
+  o.v[2] -= CAE * dt;
   if (o.v[2] > 0 && !J.e.seVe([w[0], w[1], w[2] + 36], [w[0], w[1], w[2] + (o.agachado ? 46 : 62) + o.v[2] * dt])) o.v[2] = 0;      // el techo
   const prueba = (x, y) => {
     const h = nav.piso(x, y, w[2]); if (h === null || h > w[2] + (o.suelo ? 22 : 8)) return null;
@@ -927,9 +929,9 @@ function mover(o, dt) {
 function moverReal(o, dt) {                       // con los choques del mapa de verdad: sin paredes ni pisos invisibles
   const w = o.w; if (!J.col.libre(w, o.agachado)) { const q = J.col.saca(w, o.agachado); if (q) o.w = q; }
   if (o === J.el && o.suelo) {                    // el rival no se tira a un hoyo sin querer
-    const x = w[0] + o.v[0] * .12, y = w[1] + o.v[1] * .12, h = J.nav.piso(x, y, w[2]); if (h === null || h < w[2] - 60) { o.v[0] = o.v[1] = 0; J.col.mover(o, dt, GRAV); return true; }
+    const x = w[0] + o.v[0] * .12, y = w[1] + o.v[1] * .12, h = J.nav.piso(x, y, w[2]); if (h === null || h < w[2] - 60) { o.v[0] = o.v[1] = 0; J.col.mover(o, dt, CAE); return true; }
   }
-  const c = J.col.mover(o, dt, GRAV);
+  const c = J.col.mover(o, dt, CAE);
   if (o.w[2] < (J.fondo ??= Math.min(...J.nav.P.map(p => p[2])) - 300)) { o.w = J.nav.P[J.nav.cerca(...o.w)].slice(); o.v = [0, 0, 0]; }      // se salió del mapa: vuelve
   return c;
 }
@@ -940,13 +942,52 @@ function arco(o, dt) {                            // vuelo de un jump pad o un s
   for (let i = 0; i < 3; i++) o.w[i] = s.a[i] + (s.b[i] - s.a[i]) * k; o.w[2] += 4 * s.h * k * (1 - k);
   if (k >= 1) { o.salto = null; o.suelo = true; o.v = [0, 0, 0]; if (s.ruta && o.ruta) o.ruta.shift(); }
 }
+// Un jump pad te lanza con el mismo vuelo que en el mapa de verdad, y desde ahí se puede corregir en el aire. Se prueba antes de lanzar:
+// primero, derecho a donde deja; si roza un borde, un poco más alto; y si el mapa tira casi derecho hacia arriba (no hay piso donde cae solo), sube y tú eliges hacia dónde salir.
+function lanza(o, p) {
+  const b = p.length > 6 ? [p[6], p[7], p[8]] : null, w = o.w; if (!J.col && !b) return '';
+  const k = Math.sqrt(CAE / GRAV), T = b ? p[9] : Math.sqrt(Math.max(16, p[5] - p[2] - 16) / (GRAV / 2)), h = Math.max(40, p[5] - (w[2] + p[8]) / 2);      // k: el mismo vuelo, con la gravedad de los jugadores
+  let va = null; const vz = b ? ((b[2] - p[2]) / T + GRAV / 2 * T) * k : GRAV * T * k;
+  if (J.col) {
+    const centro = b ? [(b[0] - p[0]) / T * k, (b[1] - p[1]) / T * k, vz] : [(p[3] - p[0]) / T * k, (p[4] - p[1]) / T * k, vz];
+    if (b && J.col.piso(b, 20, 40) !== null) {
+      for (const q of [1, 1.05, 1.1, 1.16, 1.24, 0]) {      // el 0: la misma velocidad que desde el centro del pad
+        const z = vz * (q || 1), D = z * z - 2 * CAE * (b[2] - w[2]); if (D < 0) continue;
+        const t = (z + Math.sqrt(D)) / CAE, v = q ? [(b[0] - w[0]) / t, (b[1] - w[1]) / t, z] : centro, r = vuelo(w, v); if (r.suelo && Math.abs(r.w[2] - b[2]) < 40 && Math.hypot(r.w[0] - b[0], r.w[1] - b[1]) < 110) { va = v; break; }
+      }
+    } else {
+      const x = b || [p[3], p[4]], v = [(x[0] - w[0]) / T * k, (x[1] - w[1]) / T * k, vz], pide = w[2] + vz * vz / (2 * CAE) - 40;
+      va = vuelo(w, v).alto > pide || vuelo(w, centro).alto < pide ? v : centro;
+    }
+  }
+  o.padT = .35; o.ruta = o.ruta && []; son('pad', o);
+  if (va) { o.v = va; o.suelo = false; o.vuela = true; return 'vuela'; }
+  o.salto = {a: w.slice(), b, t: 0, T, h}; return 'arco';
+}
+function vuelo(w, v) {                            // dónde termina ese vuelo si nadie lo corrige, y hasta dónde sube
+  const q = {w: w.slice(), v: v.slice(), suelo: false}; let alto = w[2]; for (let i = 0; i < 240 && !q.suelo; i++) { J.col.mover(q, 1 / 60, CAE); alto = Math.max(alto, q.w[2]); }
+  return {w: q.w, suelo: q.suelo, alto};
+}
+// Al salir de un teleport se mira hacia el lado contrario del muro que quedó más cerca, siempre que por ahí haya espacio
+function mirada(x, y, z) {
+  const N = 32, D = 1000, o = [x, y, z + 34], d = Array.from({length: N}, (_, i) => { const a = i * 2 * Math.PI / N, q = [x + Math.cos(a) * D, y + Math.sin(a) * D, z + 34], g = J.e.golpe(o, q); return g ? g.t * D : D; });
+  let vx = 0, vy = 0; d.forEach((L, i) => { const a = i * 2 * Math.PI / N, f = 1 / Math.max(24, L); vx -= Math.cos(a) * f; vy -= Math.sin(a) * f; });
+  const m = Math.hypot(vx, vy) || 1, fuerza = Math.min(1, m / d.reduce((s, L) => s + 1 / Math.max(24, L), 0) * 3); let mejor = 0, punt = -1e9;
+  for (let i = 0; i < N; i++) {
+    const a = i * 2 * Math.PI / N; let libre = 0; for (let j = -3; j <= 3; j++) libre += d[(i + j + N) % N] * (4 - Math.abs(j)) / 16;
+    const s = libre / D + fuerza * (Math.cos(a) * vx + Math.sin(a) * vy) / m - (d[i] < 160 ? 2 : 0) + (i % 8 ? i % 4 ? 0 : .03 : .05); if (s > punt) { punt = s; mejor = a; }
+  }
+  return mejor;
+}
 function saltadores(o) {                          // jump pads y portales del mapa
-  for (const p of J.real.pads || []) if (p.length > 6 && o.suelo && Math.hypot(o.w[0] - p[0], o.w[1] - p[1]) < 34 && Math.abs(o.w[2] - p[2]) < 26) {
+  if (o === J.yo) {                               // a ti te agarran de más lejos, y también si vienes cayendo o saltando bajito
+    if (!(o.padT > 0)) for (const p of J.real.pads || []) { const z = o.w[2] - p[2]; if (z > -26 && z < 48 && Math.hypot(o.w[0] - p[0], o.w[1] - p[1]) < PAD && J.e.seVe([o.w[0], o.w[1], o.w[2] + 28], [p[0], p[1], p[2] + 28])) { lanza(o, p); return; } }
+  } else for (const p of J.real.pads || []) if (p.length > 6 && o.suelo && Math.hypot(o.w[0] - p[0], o.w[1] - p[1]) < 34 && Math.abs(o.w[2] - p[2]) < 26) {
     o.salto = {a: o.w.slice(), b: [p[6], p[7], p[8]], t: 0, T: p[9] || 1, h: Math.max(40, p[5] - (o.w[2] + p[8]) / 2)}; o.ruta = o.ruta && []; son('pad', o); return;
   }
   if (o.tele > 0) return;
   for (const p of J.real.tele || []) if (Math.abs(o.w[0] - p[0]) < p[3] / 2 + 14 && Math.abs(o.w[1] - p[1]) < p[4] / 2 + 14 && o.w[2] > p[2] - 16 && o.w[2] < p[2] + p[5]) {
-    o.w = [p[6], p[7], p[8]]; o.v = [0, 0, 0]; o.tele = 1; o.ruta = o.ruta && []; son('pad', o, {rate: 1.5}); return;
+    o.w = [p[6], p[7], p[8]]; o.v = [0, 0, 0]; o.vuela = false; o.giro = p.mira ??= mirada(p[6], p[7], p[8]); if (o === J.yo) o.sube = 0; o.tele = 1; o.ruta = o.ruta && []; son('pad', o, {rate: 1.5}); return;
   }
 }
 
@@ -1199,7 +1240,7 @@ function pasoRival(dt) {
   if (!o.salto) saltadores(o);
   o.paso += Math.hypot(o.v[0], o.v[1]) * dt / 40;
 }
-function acelerar(o, vx, vy, dt) { const k = Math.min(1, dt * (o.suelo ? 10 : 1.6)); o.v[0] += (vx - o.v[0]) * k; o.v[1] += (vy - o.v[1]) * k; }
+function acelerar(o, vx, vy, dt) { const k = Math.min(1, dt * (o.suelo ? 10 : 3)); o.v[0] += (vx - o.v[0]) * k; o.v[1] += (vy - o.v[1]) * k; }
 function seguirRuta(o, dt, vel) {
   const w = o.w, x0 = w[0], y0 = w[1]; let anda = vel * dt;
   while (anda > 0 && o.ruta.length) {
@@ -1524,13 +1565,21 @@ function mirarYo(dt) {                            // el mouse o el dedo: hacia d
   const s = .022 * Math.PI / 180 * SENS * Math.tan(fov() * Math.PI / 360) / Math.tan(FOV() * Math.PI / 360);      // con zoom la mira gira más lento
   yo.giro -= ent.dx * s; yo.sube = clamp(yo.sube - ent.dy * s, -1.45, 1.45); ent.dx = ent.dy = 0;
 }
+// En el aire el salto va hacia donde te mueves, sin perder la velocidad que traías; soltando las teclas sigue derecho y hacia atrás frena.
+// Con dos teclas a la vez (adelante y un lado) es el empuje de Quake, un poco más fuerte: así el strafe jump sigue ganando velocidad.
+function aire(o, dx, dy, ql, dt, dos) {
+  const s = Math.hypot(o.v[0], o.v[1]), va = o.v[0] * dx + o.v[1] * dy;
+  if (dos && s > 200 && va > s * .2) { const q = clamp(CORRE - va, 0, 1.2 * dt * CORRE); o.v[0] += dx * q; o.v[1] += dy * q; return; }
+  const t = Math.max(s, CORRE * ql), x = dx * t - o.v[0], y = dy * t - o.v[1], L = Math.hypot(x, y); if (L < 1e-6) return;
+  const q = Math.min(1, (o.vuela ? GIRA_PAD : GIRA) * ql * dt / L); o.v[0] += x * q; o.v[1] += y * q;
+}
 function moverYo(dt, dispara = true) {           // caminar, saltar, agacharse y disparar (también lo usa el juego online)
   const yo = J.yo;
   // caminar
   let f = (baja('adel') || T.ArrowUp && !accion('ArrowUp') ? 1 : 0) - (baja('atras') || T.ArrowDown && !accion('ArrowDown') ? 1 : 0) + ent.my, l = (baja('der') || T.ArrowRight && !accion('ArrowRight') ? 1 : 0) - (baja('izq') || T.ArrowLeft && !accion('ArrowLeft') ? 1 : 0) + ent.mx;
   const L = Math.hypot(f, l); if (L > 1) { f /= L; l /= L; }
   const cg = Math.cos(yo.giro), sg = Math.sin(yo.giro);
-  // como en Quake: en el piso frena y acelera fuerte; en el aire solo empuja hacia donde se pide, y ahí nace el strafe jump
+  // en el piso frena y acelera fuerte, como en Quake; en el aire, ver aire()
   const ql = Math.min(1, L), dx = L ? (cg * f + sg * l) / ql : 0, dy = L ? (sg * f - cg * l) / ql : 0;
   // agachado: 40 de alto en vez de 56, la vista 14 más abajo y a un cuarto de la velocidad; con techo encima no se puede parar
   if (baja('agacha') || ent.agacha) yo.agachado = true; else if (yo.agachado && cabeDePie(yo)) yo.agachado = false;
@@ -1539,10 +1588,11 @@ function moverYo(dt, dispara = true) {           // caminar, saltar, agacharse y
     if (baja('salto') || ent.salto) { yo.v[2] = SALTO; yo.suelo = false; son('salto', yo, {vol: .7}); }      // manteniendo saltar no pierde velocidad al caer
     else { const v = Math.hypot(yo.v[0], yo.v[1]), q = v > 1 ? Math.max(0, v - Math.max(v, 100) * 6 * dt) / v : 0; yo.v[0] *= q; yo.v[1] *= q; }
   }
-  const falta = tope * ql - (yo.v[0] * dx + yo.v[1] * dy); if (falta > 0) { const q = Math.min(falta, (yo.suelo ? 10 : 1) * dt * tope * ql); yo.v[0] += dx * q; yo.v[1] += dy * q; }
+  if (yo.suelo) { const falta = tope * ql - (yo.v[0] * dx + yo.v[1] * dy); if (falta > 0) { const q = Math.min(falta, 10 * dt * tope * ql); yo.v[0] += dx * q; yo.v[1] += dy * q; } }
+  else if (L) aire(yo, dx, dy, ql, dt, f && l && !ent.mx && !ent.my);
   const vh = Math.hypot(yo.v[0], yo.v[1]); if (vh > 950) { yo.v[0] *= 950 / vh; yo.v[1] *= 950 / vh; }
   ent.salto = false;
-  mover(yo, dt); if (!yo.salto) saltadores(yo);
+  yo.padT = Math.max(0, (yo.padT || 0) - dt); mover(yo, dt); if (yo.suelo) yo.vuela = false; if (!yo.salto) saltadores(yo);
   yo.paso = (yo.paso || 0) + (yo.suelo ? Math.hypot(yo.v[0], yo.v[1]) * dt / 40 : 0);
   // disparar
   yo.cd -= dt;
@@ -1821,7 +1871,7 @@ function dibujar(t) {
       D9F.malla(COHETE, p, [X, Y, Z]); D9F.punto(cola, 20 * f, '#ff7a2a', .75, true); D9F.punto(cola, 9 * f, '#fff0c8', 1, true); D9F.rayo(cola, mas(cola, X, -30 * f), 11, '#ff9a3a', .8);
     }
   }
-  for (const d of J.real.pads || []) { D9F.disco([d[0], d[1], d[2] + 3], 44, '#4ade6b', .55); for (let i = 0; i < 4; i++) { const q = (t * .8 + i / 4) % 1; D9F.punto([d[0], d[1], d[2] + 6 + q * 90], 20 * (1 - q * .6), '#4ade6b', (1 - q) * .35, true); } }
+  for (const d of J.real.pads || []) { D9F.disco([d[0], d[1], d[2] + 3], PAD, '#4ade6b', .5); for (let i = 0; i < 4; i++) { const q = (t * .8 + i / 4) % 1; D9F.punto([d[0], d[1], d[2] + 6 + q * 90], 20 * (1 - q * .6), '#4ade6b', (1 - q) * .35, true); } }
   for (const d of J.real.tele || []) { const p = [d[0], d[1], d[2] + clamp(d[5] / 2, 40, 64)]; D9F.punto(p, 58, '#a855f7', .6 + .15 * Math.sin(t * 4), true); D9F.punto(p, 30, '#f0e1ff', .55, true); }
   const c3 = D9F.fin(); if (c3 !== capa3d) { if (capa3d) capa3d.remove(); capa3d = c3; c3.id = 'gl'; $('#juego').prepend(c3); }      // el 3D se muestra directo; encima va el lienzo de los textos
   ctx.clearRect(0, 0, W, H);

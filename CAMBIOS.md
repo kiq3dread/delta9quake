@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar: salto manejable, jump pads más grandes y teleports que salen mirando lejos del muro (`api/_beta/jugar.html`)**
+- Salto: los jugadores caen con gravedad 600 en vez de 800 (`CAE`; los proyectiles siguen con `GRAV`). Corriendo, el salto llega a 331 unidades en vez de 256. En el aire va hacia donde te mueves sin perder velocidad y hacia atrás frena (`aire()`); con adelante y un lado a la vez sigue el strafe jump de Quake.
+- Jump pads: agarran a 70 del centro en vez de 34 (`PAD`, lo mismo que mide la base dibujada) y también si vienes saltando bajito. Ya no llevan por un arco fijo: lanzan con la velocidad del mapa y se puede corregir en el vuelo. Los que tiran derecho hacia arriba dejan elegir hacia qué lado salir; antes soltaban en el aire. Solo desde 4 puntos pegados bajo el borde de la plataforma sigue el arco fijo.
+- Teleports: al salir se mira hacia el lado contrario del muro más cercano, hacia donde hay espacio (`mirada()`).
+- El rival de la simulación salta con la misma gravedad y también maneja más en el aire. Lo mismo vale en Jugar online y en la Torre: el servidor no cambia.
+
 **Torre Δ9: 6 avatares exclusivos para quien la conquiste (`personajes.js?v=13`, `api/personaje.js`, `torre.js?v=2`, `torre.css?v=2`, `voces/*.d9v`)**
 - Militar, Lagarto, Hippie, Punk, Cagabundo y Policía. Cada uno tiene su leyenda, su baile, un gesto propio (saludo militar, lengua afuera, paz y amor, cachos, el confort al aire y el alto) y 11 frases con su voz. Dibujos, textos y frases originales; el policía no lleva insignias reales.
 - Se desbloquean solos al superar los 7 pisos y no se pierden. `/api/personaje` lo revisa en los récords de la torre (`d9:torre:d`, con 7 pisos) al guardar y al mostrar; a los demás les responde que falta conquistarla. El resultado de la torre lo manda el navegador y el servidor solo revisa que sea posible: alcanza para un premio de adorno.
