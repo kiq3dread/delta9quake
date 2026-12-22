@@ -246,7 +246,8 @@
   const citas = new Set();
   // anunciador de medallas, cuenta regresiva y ganador (voces/locutor.d9v): voz de sintetizador hecha para el sitio, no son los audios del juego
   const LOCUTOR = ['IMPRESSIVE', 'EXCELLENT', 'HEADSHOT', 'MIDAIR', 'COMBOKILL', 'REVENGE', 'FIRSTFRAG', 'PERFECT', 'PERFORATED', 'HUMILIATION', 'RAMPAGE', 'HOLYSHIT',
-    'THREE', 'TWO', 'ONE', 'FIGHT', 'RED', 'BLUE', 'REDMATCH', 'BLUEMATCH', 'DRAW', 'MULTIKILL', 'DOMINATING', 'UNSTOPPABLE', 'GODLIKE'];
+    'THREE', 'TWO', 'ONE', 'FIGHT', 'RED', 'BLUE', 'REDMATCH', 'BLUEMATCH', 'DRAW', 'MULTIKILL', 'DOMINATING', 'UNSTOPPABLE', 'GODLIKE',
+    'VOTE', 'VOTEYES', 'VOTENO', 'PREPARE', 'LEAD', 'TIED', 'LOSTLEAD', 'LASTSTAND', 'CHALLENGER', 'MATCHPOINT'];
   const LOC_TONO = .93;                                   // el anunciador suena un poco más grave y lento que la grabación: estilo Quake 3
   let anuncia = null, cola = [];
   const EXTRA = {jesus: {dolor: [11, 12], celebra: [13, 14, 15, 16, 17], poder: [18, 19], muerte: [20, 21], gana: [22]}};      // frases de más, al final de su archivo
@@ -330,7 +331,7 @@
   function cargarVoz(pj) {                                // una sola vez por personaje, y solo los que pelean
     if (!cx || !(pj === 'locutor' ? aj.anunciador : aj.voces) || habla.has(pj)) return;
     habla.set(pj, null);
-    fetch(new URL('voces/' + pj + '.d9v?v=' + (pj === 'locutor' ? 6 : 2), FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
+    fetch(new URL('voces/' + pj + '.d9v?v=' + (pj === 'locutor' ? 7 : 2), FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
   }
   function anunciar(en = 0) {                             // en: segundos que espera antes de hablar
     const V = habla.get('locutor'); if (anuncia || !cola.length || !V) return;

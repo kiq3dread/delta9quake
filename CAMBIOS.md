@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar online: 10 frases nuevas del anunciador y arreglo de los sonidos al morir (`online.js?v=8`, `sonido.js?v=12`, `voces/locutor.d9v` v7)**
+- Frases nuevas, con la misma voz de Windows y el mismo proceso que las demás (las 25 de antes quedan idénticas, byte por byte): VOTE CALLED y VOTE PASSED / VOTE FAILED en la votación de mapa; PREPARE TO FIGHT al empezar la previa; MATCH POINT cuando un equipo queda a un round de ganar; LAST ONE STANDING cuando quedas solo en tu equipo en Clan Arena; y en el 1v1 rotativo YOU HAVE TAKEN THE LEAD, TIED FOR THE LEAD, YOU HAVE LOST THE LEAD (por rounds ganados) y NEW CHALLENGER cuando entra el siguiente de la cola.
+- Arreglo: una función del 1v1 rotativo se llamaba igual que la que ubica de qué lado suena una voz, y cada muerte cortaba el aviso a la mitad: no sonaban la campana de tu kill, MULTI KILL, UNSTOPPABLE, HUMILIATION ni la voz del que cae, y los golpes fuertes no se quejaban. Ahora suenan.
+- Todo es propio: no se usó ningún audio de juegos ni de paquetes del Workshop.
+
 **Simulador: los sonidos nuevos también en las peleas de «Armar pelea» y «Partidas reales» (`simulador.html`)**
 - Hasta ahora el «hit», el «kill» y las frases de racha solo sonaban en Jugar y Jugar online. Ahora suenan también cuando pelean los personajes solos.
 - «Hit»: el tic de cada golpe, más agudo cuanto menos daño. Como se ve la pelea entera, suena más bajo y de a uno cada 0,09 s; mirando en primera persona suena solo el del jugador que sigues.

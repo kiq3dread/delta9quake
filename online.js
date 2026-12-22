@@ -8,7 +8,8 @@
   const EQS = ['rojo', 'azul'], NOM_EQ = {rojo: 'Rojo', azul: 'Azul'}, ATRAS = 100;
   // 1v1 rotativo (como Rocket Arena 3): pelean los dos de 'rojo' y 'azul', el resto espera en la cola (eq 'cola'); a los 5 minutos gana quien ganó más rounds
   const mmss = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`, nomJ = (R, id) => (R.jug.get(id) || {}).n || '?';
-  const lado = (R, q) => [...R.jug.values()].find(b => b.eq === q), puesto = R => (R.cola || []).indexOf(R.yo) + 1;      // los demás se dibujan 100 ms atrás, entre dos estados recibidos
+  const delEquipo = (R, q) => [...R.jug.values()].find(b => b.eq === q),      // ojo: no llamarla «lado», que tapa a lado(o) de jugar.html (de qué lado suena una voz)
+    puesto = R => (R.cola || []).indexOf(R.yo) + 1;      // los demás se dibujan 100 ms atrás, entre dos estados recibidos
   let BASE = null, SALAS = [], SEL = null, PING = {}, buscando = null;
   const caja = $('#srv'), ahoraMs = () => performance.now();
   const cuerpoDe = n => Object.assign(cuerpo([0, 0, -1e5]), {vida: 0, armor: 0, arma: 'rl', giro: 0, sube: 0, flash: 0, paso: 0, lgT: 0, golpe: 0, pum: 0, cd: 0, buf: [], ...n});
@@ -98,29 +99,34 @@
     if (t === 'chat') { R.chat.push({n: m.n, eq: m.eq, x: m.x, t: 0}); D9S.fx('medalla', {vol: .25, rate: 1.6}); return; }
     if (t === 'aviso') return aviso(R, m.x);
     if (t === 'ronda') return ronda(R, m);
-    if (t === 'pelea') { J.fase = R.fase = 'pelea'; J.t = 0; J.msg = {txt: 'FIGHT!', t: .8, col: '#ff5a4a', tam: 1.3}; D9S.locutor('FIGHT', true); D9S.fx('round'); return; }
+    if (t === 'pelea') { J.fase = R.fase = 'pelea'; J.t = 0; R.solo = false; J.msg = {txt: 'FIGHT!', t: .8, col: '#ff5a4a', tam: 1.3}; D9S.locutor('FIGHT', true); D9S.fx('round'); return; }
     if (t === 'finRonda') {
       J.fase = R.fase = 'fin'; R.sc = m.sc;
       if (R.rota) {
-        if (m.rw) for (const [id, n] of Object.entries(m.rw)) { const b = R.jug.get(+id); if (b) b.rw = n; }
+        const antes = punta(R); if (m.rw) for (const [id, n] of Object.entries(m.rw)) { const b = R.jug.get(+id); if (b) b.rw = n; }
+        const ahora = punta(R), dice = ahora === antes ? null : ahora === 'va' ? 'LEAD' : ahora === 'iguales' ? 'TIED' : 'LOSTLEAD';      // la punta de los rounds ganados, como en el duelo
+        setTimeout(() => { if (J && J.red === R) { if (dice) D9S.medalla(dice); if (m.entra && m.entra !== m.sale) D9S.medalla('CHALLENGER'); } }, 400);
         marcador(R); const yo = m.gj === R.yo, fuera = m.sale === R.yo;
         J.msg = {txt: m.gj ? (yo ? 'GANASTE EL ROUND' : `${nomJ(R, m.gj).toUpperCase()} GANA EL ROUND`) : 'EMPATE', sub: m.sale ? (fuera ? `Vas a la cola · entra ${nomJ(R, m.entra)}` : m.entra === R.yo ? `${nomJ(R, m.sale)} va a la cola · ¡te toca!` : `${nomJ(R, m.sale)} va a la cola · entra ${nomJ(R, m.entra)}`) : '', t: 2.6, col: !m.gj ? '#ffb020' : yo ? '#5ef08a' : fuera ? '#ff5a4a' : '#ffb020'};
         return;
       }
       marcador(R); const mio = m.gana && m.gana === eqYo(R);
       J.msg = {txt: m.gana ? `${NOM_EQ[m.gana].toUpperCase()} GANA EL ROUND` : 'EMPATE', sub: `${m.sc.rojo} – ${m.sc.azul}`, t: 2.6, col: !m.gana ? '#ffb020' : mio ? '#5ef08a' : '#ff5a4a'};
-      if (m.gana) setTimeout(() => { if (J && J.red === R) D9S.locutor(m.gana === 'rojo' ? 'RED' : 'BLUE'); }, 400); return;
+      const punto = m.gana && Math.max(m.sc.rojo, m.sc.azul) === R.meta - 1;      // a un round de ganar el partido
+      if (m.gana) setTimeout(() => { if (J && J.red === R) { D9S.locutor(m.gana === 'rojo' ? 'RED' : 'BLUE'); if (punto) D9S.medalla('MATCHPOINT'); } }, 400); return;
     }
     if (t === 'final') return final(R, m);
     if (t === 'mapa') { R.mapa = m.m; return cambiaMapa(R, m.m); }
     if (t === 'voto') return votacion(R, m);
-    if (t === 'votoFin') { R.voto = null; pintaVoto(R); aviso(R, m.ok ? `Votación aprobada (${m.si}–${m.no}): se cambia a ${nomMapa(m.m)}` : `Votación rechazada (${m.si}–${m.no}): se sigue en este mapa`); D9S.fx('medalla', {vol: .3, rate: m.ok ? 1.2 : .8}); return; }
+    if (t === 'votoFin') { R.voto = null; pintaVoto(R); aviso(R, m.ok ? `Votación aprobada (${m.si}–${m.no}): se cambia a ${nomMapa(m.m)}` : `Votación rechazada (${m.si}–${m.no}): se sigue en este mapa`); D9S.fx('medalla', {vol: .3, rate: m.ok ? 1.2 : .8}); D9S.medalla(m.ok ? 'VOTEYES' : 'VOTENO'); return; }
     if (t === 'espera' || t === 'previa') {
-      J.fase = R.fase = t; R.vivo = !(R.rota && eqYo(R) === 'cola'); if (m.sc) R.sc = m.sc; marcador(R); if (t === 'previa') { R.previa = ahoraMs() + m.queda * 1000; D9S.fx('round'); }
+      J.fase = R.fase = t; R.vivo = !(R.rota && eqYo(R) === 'cola'); if (m.sc) R.sc = m.sc; marcador(R); if (t === 'previa') { R.previa = ahoraMs() + m.queda * 1000; D9S.fx('round'); D9S.medalla('PREPARE'); }
       const yo = J.yo; if (yo.vida <= 0 && R.vivo) { yo.vida = VIDA; yo.armor = ARMOR; spawnLibre(); } return;
     }
   }
   const eqYo = R => (R.jug.get(R.yo) || {}).eq;
+  // en el 1v1 rotativo: 'va' (vas solo arriba en rounds ganados), 'iguales' (empatado arriba) o 'atras'
+  const punta = R => { const yo = (R.jug.get(R.yo) || {}).rw || 0, otros = Math.max(0, ...[...R.jug.values()].filter(b => b.id !== R.yo).map(b => b.rw || 0)); return yo > otros ? 'va' : yo && yo === otros ? 'iguales' : 'atras'; };
   // ===================== votación de mapa (F1 sí, F2 no) =====================
   // Se pide desde el menú (Esc) con «Votar mapa». El servidor la cuenta; aquí solo se muestra y se manda el voto.
   const vj = document.createElement('div'); vj.id = 'votoj'; vj.hidden = true; vj.setAttribute('role', 'status'); $('#juego').append(vj);
@@ -129,7 +135,7 @@
     #votoj .vb{display:grid;grid-template-columns:1fr 1fr;gap:6px} #votoj button{padding:.42rem .3rem;border-radius:8px;border:1px solid #333b4d;background:#1a1f2b;color:#ecebe7;font:700 .82rem/1 Inter,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
     #votoj button[data-v=si]{border-color:#2f7a48} #votoj button[data-v=no]{border-color:#8a3a33} #votoj button:disabled{opacity:.45;cursor:default} #votoj button.mio{opacity:1;background:#262c3a;outline:2px solid #ffb020}
     #votoj kbd{font:700 .72rem monospace;color:#ffb020;margin-right:4px} @media (max-height:480px){#votoj{top:96px;padding:6px 9px 7px;font-size:.76rem} #votoj .vm{margin:3px 0 5px}}`; document.head.append(vcss);
-  function votacion(R, m) { const antes = R.voto && R.voto.m === m.m ? R.voto.mio : undefined; R.voto = {...m, mio: antes != null ? antes : m.quien === R.yo || undefined, hasta: ahoraMs() + m.queda * 1000}; pintaVoto(R); }
+  function votacion(R, m) { if (!R.voto || R.voto.m !== m.m) D9S.medalla('VOTE'); const antes = R.voto && R.voto.m === m.m ? R.voto.mio : undefined; R.voto = {...m, mio: antes != null ? antes : m.quien === R.yo || undefined, hasta: ahoraMs() + m.queda * 1000}; pintaVoto(R); }
   function pintaVoto(R) {
     const v = R.voto; vj.hidden = !v; if (!v) return;
     const ya = (v.ya || []).includes(R.yo), mio = v.mio, seg = Math.max(0, Math.ceil((v.hasta - ahoraMs()) / 1000));
@@ -161,7 +167,7 @@
   function marcador(R) {                          // el de arriba: rojo a la izquierda, azul a la derecha, con cuántos quedan vivos
     const vivos = q => [...R.jug.values()].filter(b => b.eq === q && (b.id === R.yo ? J.yo.vida > 0 && R.vivo !== false : b.vida > 0)).length, n = q => [...R.jug.values()].filter(b => b.eq === q).length;
     if (R.rota) {                                 // 1v1 rotativo: arriba los dos que pelean, con sus rounds ganados
-      const f = {rojo: lado(R, 'rojo'), azul: lado(R, 'azul')};
+      const f = {rojo: delEquipo(R, 'rojo'), azul: delEquipo(R, 'azul')};
       J.sc = {yo: f.rojo ? f.rojo.rw : 0, el: f.azul ? f.azul.rw : 0};
       J.lados = EQS.map((q, i) => ({q: i ? 'el' : 'yo', eq: q, nombre: f[q] ? f[q].n : 'Esperando', corto: f[q] ? f[q].n + (f[q].id === R.yo ? ' · tú' : '') : 'Esperando rival', d: {v: null},
         sub: f[q] ? `${f[q].rw} ganados · ${f[q].rl} perdidos` : (R.cola || []).length ? 'entra el siguiente' : 'falta un jugador'}));
@@ -384,6 +390,10 @@
     if (de === J.yo && a !== J.yo) {                // tu kill: la campana, y las rachas (dos kills en menos de 3 s, o 3 sin morir)
       D9S.fx('kill'); const t = ahoraMs(); J.yo.kv = (J.yo.kv || 0) + 1;
       if (t - (J.yo.tk || -1e9) < 3000) medalla(J.yo, 'MULTIKILL'); else if (J.yo.kv === 3) medalla(J.yo, 'UNSTOPPABLE'); J.yo.tk = t;
+    }
+    if (!R.rota && J.fase === 'pelea' && !R.solo && a !== J.yo && J.yo.vida > 0 && R.vivo !== false) {      // Clan Arena: quedaste solo en tu equipo y todavía hay rivales
+      const eq = eqYo(R), mios = [...R.jug.values()].filter(b => b.eq === eq && b.id !== R.yo);
+      if (mios.length && mios.every(b => b.vida <= 0) && [...R.jug.values()].some(b => b.eq !== eq && b.eq !== 'cola' && b.vida > 0)) { R.solo = true; D9S.medalla('LASTSTAND'); }
     }
     if (de === J.yo) { if (m.k === 'g') medalla(J.yo, 'HUMILIATION'); D9S.decir(voz(J.yo), 'celebra', 'yo', {espera: Math.max(.9, dura * .85)}); J.yo.aires = 0; }
     marcador(R);
