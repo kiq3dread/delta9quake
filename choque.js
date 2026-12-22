@@ -62,7 +62,7 @@
     function mover(o, dt, grav) {
       const de = o.w.slice(), v0 = o.v.slice(), suelo = o.suelo && o.v[2] <= 0; if (suelo) v0[2] = 0; else v0[2] -= grav * dt;
       let [w, v, pared] = desliza(de, v0, dt);
-      if (pared) {                                        // un escalón: lo mismo, pero desde 18 más arriba
+      if (pared || Math.hypot(w[0] - de[0], w[1] - de[1]) < .05 && Math.hypot(v0[0], v0[1]) > 1) {      // un escalón (o la unión de dos pisos, que frena sin pared): lo mismo, pero desde 18 más arriba
         const avance = q => Math.hypot(q[0] - de[0], q[1] - de[1]), [alto] = hasta(de, [de[0], de[1], de[2] + SUBE]), [w2, v2, p2] = desliza(alto, v0, dt), [baja, g] = hasta(w2, [w2[0], w2[1], w2[2] - (alto[2] - de[2])]);
         if ((!g || g.n[2] >= .7) && (suelo || g) && (avance(baja) > avance(w) + 1e-4 || Math.hypot(v2[0], v2[1]) > Math.hypot(v[0], v[1]) + 1e-3) && v0[2] <= 0) { w = baja; v = v2; pared = p2; }      // aunque avance casi nada se queda con la velocidad: si no, a muchos cuadros por segundo parte de cero cada vez y se pega al escalón
       }

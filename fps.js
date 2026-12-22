@@ -8,10 +8,10 @@
 (function () {
   'use strict';
   const CUERPO = 28, OJOS = 50, PASO = 20, CEL = 96;
-  const NUEVOS = {thunderstruck: 3, deadandgone: 3};      // mapas hechos de nuevo: con otra versión, para no usar el guardado en el navegador
+  const VER3D = 4;      // sube cuando los mapas se hacen de nuevo (4: los 33 limpios, 21-12), para no usar los guardados en el navegador
   const imagen = u => new Promise((si, no) => { const q = new Image(); q.onload = () => si(q); q.onerror = no; q.src = u; }).catch(() => null);
   async function cargar(id) {
-    const ver = NUEVOS[id];
+    const ver = VER3D;
     const [z, img] = await Promise.all([fetch(`mapas/3d/${id}.bin?v=${ver || 2}`).then(r => { if (r.status === 404) return null; if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }),
       imagen(`mapas/3d/${id}.webp?v=${ver || 1}`)]);
     if (!z || !img) return null;

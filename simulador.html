@@ -257,13 +257,6 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .mapas{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font:600 .8rem var(--display);letter-spacing:.04em}.mapas small{font:400 .76rem Inter,sans-serif;letter-spacing:0;color:var(--muted)}
 .mapa-b{display:flex;align-items:center;gap:.7rem;padding:.35rem .8rem .35rem .4rem;text-align:left;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:9px;cursor:pointer}.mapa-b:hover,.mapa-b:focus-visible{border-color:var(--gold)}
 .mapa-b img{width:72px;height:46px;object-fit:contain;background:#0d0f14;border-radius:5px}.mapa-b b{display:block;font:700 .92rem var(--display);letter-spacing:.04em}.mapa-b small{color:var(--gold)}
-.elige{width:min(1180px,calc(100vw - 1.2rem));max-width:none;height:min(860px,calc(100dvh - 1.2rem));max-height:none;margin:auto;padding:0;border:1px solid var(--line2);border-radius:14px;background:#0d0f14;color:var(--fg);overflow:hidden}.elige[open]{display:flex;flex-direction:column}.elige::backdrop{background:rgba(0,0,0,.78)}
-.elige header{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.8rem 1rem;border-bottom:1px solid var(--line2)}.elige h2{margin:0;font-size:1.05rem}.elige header input{flex:1 1 200px;min-width:0;padding:.6rem .8rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:8px;font:500 16px Inter,sans-serif}.elige header input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-.elige header button{width:44px;height:44px;border:1px solid var(--line2);border-radius:8px;background:none;color:var(--fg);font-size:1.3rem;cursor:pointer}
-.elige-l{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem;padding:1rem;align-content:start}
-.elige-l button{min-width:0;display:flex;flex-direction:column;gap:.4rem;padding:.5rem;background:#12151b;color:var(--fg);border:1px solid var(--line2);border-radius:10px;cursor:pointer;text-align:left;transition:border-color .15s,transform .15s}.elige-l button:hover,.elige-l button:focus-visible{border-color:var(--gold);transform:translateY(-2px);outline:0}.elige-l button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.elige-l img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}.elige-l b{overflow-wrap:anywhere;font:700 .88rem var(--display);letter-spacing:.04em;color:#ffd27a}.elige-l small{font:500 .68rem var(--mono);color:var(--muted)}.elige-l p{grid-column:1/-1;color:var(--muted);margin:0}
-@media(max-width:520px){.elige-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;padding:.6rem}.elige h2{flex:1}.elige header input{order:3;flex-basis:100%}}@media(prefers-reduced-motion:reduce){.elige-l button{transition:none;transform:none!important}}
 /* mejor jugada (?mini=1&jugada=) */
 .jugada #saltar,.jugada #final{display:none}.jugada .arena .lienzo{order:-1}.cab-jug{display:flex;align-items:center;gap:.9rem}.cab-jug canvas{width:45px;height:55px;flex:none;image-rendering:pixelated}.cab-jug h2{margin:0;font:700 1.25rem/1.15 var(--display);color:var(--gold)}.cab-jug strong{font:700 1rem var(--display)}
 .mapas select{max-width:100%;min-width:0;width:19rem;padding:.55rem .6rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:8px;font:600 .9rem Inter,sans-serif}.mapas select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
@@ -363,7 +356,8 @@ main.jugar .gut>:not(#modos,#jonline,#jgo),main:not(.jugar) :is(#jonline,#jgo),.
 .jon-b{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.3rem}.jon-b .btn{padding:.75rem 1.3rem;font-size:.85rem}.jon-b .muted{font-size:.8rem}
 @media (max-width:760px){.jon{grid-template-columns:1fr}.jon img{height:auto;min-height:0;aspect-ratio:16/9}.jon-t{padding:1.1rem 1rem 1.2rem}}
 @media (max-width:460px){.modos{align-self:stretch}.modos button{padding:.6rem .3rem!important;font-size:.68rem;letter-spacing:.04em}}
-main:not(.real) #reales{display:none!important}.mini .modos{display:none!important}
+main:not(.real) #reales{display:none!important}
+.rmapa{width:48px;height:32px;object-fit:contain;vertical-align:middle;margin-right:.4rem;background:#0d0f14;border-radius:4px}@media(max-width:760px){.rmapa{display:none}}.mini .modos{display:none!important}
 .cab{scroll-margin-top:80px}.cab-re{display:flex;align-items:center;justify-content:center;gap:.5rem .9rem;flex-wrap:wrap}.cab-re strong{font:700 1.5rem var(--mono)}.cab-re .r{color:var(--tr)}.cab-re .b{color:var(--tb)}.cab-re i{font-style:normal;color:var(--dim)}
 .cab-bt{display:flex;gap:.4rem;flex-wrap:wrap}
 .cab .mk-eqs{gap:.6rem}.cab .mk-eq th:first-child,.cab .mk-eq td.ret{width:48px;max-width:none;padding:.3rem .2rem .3rem .5rem;vertical-align:top}.cab .mk-eq .ret canvas{display:block;width:36px;height:44px}
@@ -552,7 +546,8 @@ main:not(.real) #reales{display:none!important}.mini .modos{display:none!importa
 <script src="personajes.js?v=4"></script>
 <script src="mapas.js?v=1"></script>
 <script src="pisos.js?v=2"></script>
-<script src="fps.js?v=4"></script>
+<script src="fps.js?v=5"></script>
+<script src="mapas_lista.js?v=7"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=10"></script>
 <script src="nivel.js?v=1"></script>
@@ -1420,28 +1415,11 @@ function cambiarMapa(id) {
 function pintarMapas() {
   $('#son [data-s=musica]').title = CANCION ? `Suena: ${D9S.nombre(CANCION)}` : 'Prender o apagar la música';
   const de = id => { const n = nombreMapa(id); return n.toLowerCase().replace(/[^a-z0-9]/g, '') === id.replace(/[^a-z0-9]/g, '') ? n : `${n} (${id})`; };
-  $('#mapa-t').textContent = de(MAPA); const i = $('#mapa-i'); if (i.dataset.m !== MAPA) { i.dataset.m = MAPA; fotoMapa(i, MAPA); }
+  $('#mapa-t').textContent = de(MAPA); const i = $('#mapa-i'); if (i.dataset.m !== MAPA) { i.dataset.m = MAPA; D9L.foto(i, MAPA); }
   $('#mapa-n').textContent = `${PISOS.length} mapas del server`; $('#mapas').hidden = !!REAL || !PISOS.length;
 }
-const fotoMapa = (i, id) => { i.onerror = () => { i.onerror = null; i.src = `mapas/${id}.webp?v=1`; }; i.src = `mapas/mini/${id}.webp?v=1`; };
-const sinTildes = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-function elegirMapa() {                                    // la cuadrícula con la imagen de cada mapa y un buscador
-  let d = $('#elige');
-  if (!d) {
-    d = document.createElement('dialog'); d.id = 'elige'; d.className = 'elige'; d.setAttribute('aria-labelledby', 'elige-t');
-    d.innerHTML = '<header><h2 id="elige-t">Elige el mapa</h2><input type="search" placeholder="Buscar mapa…" aria-label="Buscar mapa" autocomplete="off"><button type="button" aria-label="Cerrar">×</button></header><div class="elige-l"></div>';
-    const l = d.lastElementChild, q = d.querySelector('input');
-    q.oninput = () => { const t = sinTildes(q.value.trim()); let n = 0; l.querySelectorAll('button').forEach(b => { b.hidden = !b.dataset.q.includes(t); b.style.display = b.hidden ? 'none' : ''; n += !b.hidden; }); l.querySelector('p').hidden = n > 0; };
-    q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const b = l.querySelector('button:not([hidden])'); if (b) b.click(); } };
-    l.onclick = e => { const b = e.target.closest('button'); if (b) { d.close(); if (b.dataset.m !== MAPA) cambiarMapa(b.dataset.m); } };
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('header button')) d.close(); });
-    document.body.append(d);
-  }
-  const l = d.lastElementChild;
-  l.innerHTML = PISOS.slice().sort((a, b) => nombreMapa(a).localeCompare(nombreMapa(b), 'es', {numeric: true})).map(id => `<button type="button" data-m="${id}" data-q="${esc(sinTildes(nombreMapa(id) + ' ' + id))}"${id === MAPA ? ' class="on" aria-current="true"' : ''}><img width="300" height="200" loading="lazy" alt=""><b>${esc(nombreMapa(id))}</b><small>${id}</small></button>`).join('') + '<p hidden>Ningún mapa se llama así.</p>';
-  l.querySelectorAll('button').forEach(b => fotoMapa(b.firstElementChild, b.dataset.m));
-  d.querySelector('input').value = ''; d.showModal(); const on = l.querySelector('.on'); if (on) on.scrollIntoView({block: 'center'});
-  if (matchMedia('(hover:hover)').matches) d.querySelector('input').focus();
+function elegirMapa() {                                    // la ventana de mapas, igual en todos los modos (mapas_lista.js)
+  D9L.elegir({mapas: PISOS.map(id => ({id, nombre: nombreMapa(id)})), actual: MAPA, elige: id => { if (id !== MAPA) cambiarMapa(id); }});
 }
 let CANCION = null;
 const otraCancion = () => { if (entrando && CANCION) return CANCION; return CANCION = D9S.cual(CANCION); };      // la elegida, o al azar sin repetir la anterior
@@ -2340,7 +2318,7 @@ function pintarReales() {
   $('#real-l').innerHTML = l.length ? l.slice(0, verReales).map(m => {
     const gr = m.scoreRed > m.scoreBlue, mvp = [...m.red, ...m.blue].sort((x, y) => y.dmg - x.dmg)[0];
     return `<li${REAL && REAL.m === m ? ' class="on"' : ''}><span class="eqn r${gr ? '' : ' pierde'}">${nom(m.red)}</span><span class="mar"><span class="r">${m.scoreRed}</span> <i>–</i> <span class="b">${m.scoreBlue}</span></span><span class="eqn b${gr ? ' pierde' : ''}">${nom(m.blue)}</span>` +
-      `<small>${hace(Date.parse(m.date))} · ${esc(m.server || 'Delta 9')}<br>${esc(m.map)} · ${Math.round(m.duration / 60)} min<br>Más daño: <b>${uno(mvp)}</b></small><button class="btn" type="button" data-real="${m.id}">▶ Ver pelea</button></li>`;
+      `<small>${hace(Date.parse(m.date))} · ${esc(m.server || 'Delta 9')}<br><img class="rmapa" width="48" height="32" alt="" loading="lazy" src="mapas/mini/${esc(idMapa(m.map))}.webp?v=1" onerror="this.remove()">${esc(nombreMapa(m.map))} · ${Math.round(m.duration / 60)} min<br>Más daño: <b>${uno(mvp)}</b></small><button class="btn" type="button" data-real="${m.id}">▶ Ver pelea</button></li>`;
   }).join('') : '<li>Todavía no hay partidas de Clan Arena para mostrar.</li>';
   $('#real-mas').hidden = l.length <= verReales;
 }

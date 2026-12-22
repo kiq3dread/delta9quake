@@ -28,6 +28,8 @@
   label{display:block;font:700 .72rem/1 monospace;letter-spacing:.1em;color:#8b93a0;text-transform:uppercase;margin:0 0 .45rem}
   select{width:100%;padding:.65rem .7rem;border-radius:8px;border:1px solid #2c3240;background:#0c0f15;color:var(--tinta)}
   .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mapa-b{width:100%;display:flex;align-items:center;gap:.7rem;padding:.3rem .7rem .3rem .3rem;text-align:left;background:#0c0f15;color:var(--tinta);border:1px solid #2c3240;border-radius:8px;cursor:pointer}.mapa-b:hover:not(:disabled),.mapa-b:focus-visible{border-color:var(--oro)}
+  .mapa-b img{width:72px;height:46px;object-fit:contain;background:#07090d;border-radius:5px;flex:none}.mapa-b b{display:block;font-size:.95rem}.mapa-b small{color:var(--oro);font-size:.78rem}
   .fila .todo{grid-column:1/-1} #ops .rc{font-size:.88rem;padding:.45rem .5rem}
   .ficha{display:flex;gap:12px;align-items:center;margin-top:12px}
   .ficha canvas{width:48px;height:60px;image-rendering:pixelated;flex:none}
@@ -147,7 +149,7 @@
     <div class="ficha azul" id="ficha"></div>
   </div>
   <div class="caja fila" id="caja-ops">
-    <div><label for="mapa">Mapa</label><select id="mapa"><option>Cargando mapas…</option></select></div>
+    <div><label for="mapa-b">Mapa</label><button type="button" id="mapa-b" class="mapa-b" aria-haspopup="dialog" disabled><img id="mapa-i" width="72" height="46" alt=""><span><b id="mapa-t">Cargando mapas…</b><small>Cambiar mapa ▾</small></span></button><select id="mapa" hidden aria-hidden="true" tabindex="-1"></select></div>
     <div><label for="rounds">Gana quien llega a</label><select id="rounds"><option value="3">3 rounds</option><option value="5" selected>5 rounds</option><option value="7">7 rounds</option></select></div>
     <div><label for="dif">Puntería del rival</label><select id="dif"><option value=".6">Fácil (60% de la real)</option><option value="1" selected>Real</option><option value="1.25">Difícil (125%)</option></select></div>
     <div><label for="sens">Sensibilidad (0 a 10)</label><div id="sens0"></div></div>
@@ -189,8 +191,9 @@
 <script src="personajes.js?v=4"></script>
 <script src="nivel.js?v=1"></script>
 <script src="pisos.js?v=4"></script>
-<script src="fps.js?v=4"></script>
-<script src="choque.js?v=3"></script>
+<script src="fps.js?v=5"></script>
+<script src="mapas_lista.js?v=7"></script>
+<script src="choque.js?v=5"></script>
 <script src="sonido.js?v=10"></script>
 <script src="buscador.js?v=1"></script>
 <script src="/chat.js?v=2"></script>
@@ -264,8 +267,12 @@ async function cargar() {
   D9B.combo($('#rival'), {lista: () => PERF, tipos: () => TIPOS, actual: () => RIVAL, elegir: p => { RIVAL = p.id; ficha(); }, retrato: (c, p) => D9P.dibujar(c.getContext('2d'), personaje(p), 'b', colorTipo(p.tipo), 1, 1, 1, 0, -1)});
   $('#mapa').innerHTML = MAPAS.map(m => `<option value="${m.id}">${esc(m.nombre)}</option>`).join('');
   if (MAPAS.some(m => m.id === 'thunderstruck')) $('#mapa').value = 'thunderstruck';
+  $('#mapa-b').disabled = false; pintaMapa();
   ficha(); tuFicha(); $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; leeJugadas();
 }
+// el mapa: botón con su foto y la ventana de mapas de mapas_lista.js (la misma de Armar pelea; en celular, lista con letras)
+function pintaMapa() { const m = MAPAS.find(x => x.id === $('#mapa').value); if (!m) return; $('#mapa-t').textContent = m.nombre; const i = $('#mapa-i'); if (i.dataset.m !== m.id) { i.dataset.m = m.id; D9L.foto(i, m.id); } }
+$('#mapa-b').addEventListener('click', () => D9L.elegir({mapas: MAPAS, actual: $('#mapa').value, elige: id => { $('#mapa').value = id; pintaMapa(); $('#mapa').dispatchEvent(new Event('change')); }}));
 // ===================== partidas jugadas (api/jugadas.js) =====================
 let JUG = null, jLista = 'mias';
 async function leeJugadas() {

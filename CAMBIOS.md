@@ -4,6 +4,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-21
 
+**Los 33 mapas sin paredes falsas ni bordes que atrapen, y la ventana de mapas con fotos en todos los modos (`mapas/3d/`, `choque.js`, `mapas_lista.js`)**
+- Todos los mapas se hicieron de nuevo como Thunderstruck y Dead and Gone: sin las piezas que no van en Clan Arena, con el cielo abierto y con los choques reales del mapa. En «Jugar online» el jugador, el rival y los tiros chocan con lo que se ve en los 33 (`fps.js?v=5` los baja de nuevo).
+- `choque.js?v=5`: en la unión de dos pisos que no calzan justo el jugador ya no se queda pegado sin pared (sube como en un escalón).
+- Revisión automática (`revisa_bordes.js`): 260 puntos por mapa caminando en 8 direcciones. Antes del arreglo había jugadores pegados en Tetrahydrocannabinol, Mine Entrance y Dead and Gone; ahora en 32 mapas no queda ninguno y en Dead and Gone quedan 3 que son del mapa original (dos rincones en V y la baranda invisible sobre el vacío).
+- Ventana de mapas común (`mapas_lista.js`): la misma de Armar pelea, con la foto de cada mapa, ahora también en «Jugar online» (antes era una lista desplegable). Dentro del juego se abre en la página de afuera, a pantalla completa. En «Partidas reales» cada partida muestra la foto chica de su mapa y su nombre.
+- En celular: solo la lista de nombres, agrupada por letra, con las letras al costado para saltar (tocar o deslizar el dedo). Sin fotos ni buscador.
+- `mapas_3d.py` (no está en el repo) ahora aplica el arreglo a todos los mapas (`CHOQUES = None`). El del PC del clan sigue siendo el antiguo: si hace un mapa nuevo, sale sin el arreglo.
+
 **Ya no hay página `/jugar`: el 1v1 se juega solo en la pestaña «Jugar online» del Simulador**
 - `/jugar` ahora lleva a `simulador.html#jugar` (redirección en `vercel.json`), igual que los links viejos y el inicio de sesión.
 - El juego lo sirve `api/jugar.js` solo para el marco de la pestaña (`/api/jugar?dentro=1`, con sesión de Steam); abierto aparte, vuelve a la pestaña.
