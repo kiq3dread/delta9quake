@@ -7,6 +7,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 **Nombre del avatar al lado de su dibujo y poses animadas en el perfil (`personajes.js?v=7`)**
 - Donde sale el avatar del simulador de un jugador ahora va su nombre debajo, en chico: buscador de jugadores, equipos de «Armar pelea», cabecera y tablas de «Partidas reales», marcador final, ficha del rival y tu ficha en Jugar, y la mejor jugada de la semana en Estadísticas.
 - En tu ficha del simulador, en el avatar del perfil de Estadísticas y en la lista para elegir avatar, los personajes hacen sus poses al azar en loop: quieto, caminar, agacharse, saltar, disparar y recibir un golpe, y a veces se dan vuelta. Cada uno parte a su tiempo. Si el equipo pide menos movimiento (accesibilidad del sistema), quedan quietos.
+
 **Foto de Steam al lado de cada nick en toda la página, menos el Simulador (`live.js?v=9`)**
 - Estadísticas: Resumen (récord de daño, MVP y mejor jugada de la semana, «Más activo» del Bot Training, líderes, campeones, premios), Ranking, Partidas, el detalle de cada partida (tablas, kills en orden, mejor jugada, precisión por arma), Armas, Miembros y el perfil.
 - Bot Training: líderes, récords, partidas, insignias, leyendas y actividad, en las dos temporadas. Si alguien jugó con otro nick se busca su foto por su huella, sin mostrar el Steam ID.
