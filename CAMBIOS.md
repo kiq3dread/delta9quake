@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador y Jugar: 5 temas nuevos de música (`sonido.js?v=17`)**
+- Se suman a los 3 que había, en el mismo estilo de consola de 8 bits: «Turbina roja» (rock), «Yunque de plasma» (metal), «Sierra eléctrica» (thrash), «Callejón sin ley» (punk) y «Fiesta en el hangar» (ska).
+- Melodías propias, compuestas para el sitio: no copian ninguna canción de juegos ni de bandas.
+- Salen en «Al azar» y se pueden elegir en la lista de canciones. La parte de ska usa un pulso más ancho en la melodía para que suene a bronces (`duty` por parte).
+
 **Jugar: el rival también se mueve en la cuenta regresiva (`api/_beta/jugar.html`)**
 - En el 1v1 contra el rival simulado, antes solo tú te podías mover en el 3, 2, 1; el rival esperaba quieto. Ahora los dos se ubican: el rival camina, te busca o se acomoda a la distancia de su arma, pero nadie dispara hasta el FIGHT!
 - Si ya te tenía en la mira, igual tarda una fracción de segundo en reaccionar al FIGHT!, como una persona.

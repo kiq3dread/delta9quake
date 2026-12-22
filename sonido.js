@@ -12,6 +12,7 @@
   // ===================== canciones =====================
   // Melodía: un texto por compás, "nota:largo" en semicorcheas (16 por compás; r = silencio). Acordes: "Gm A" = medio compás cada uno.
   // g: guitarra (X suelta, x apagada, - sigue) · b: bajo (r raíz, o octava, f quinta) · k, s, h: bombo, caja, platillo (O abierto)
+  // duty (opcional): ancho del pulso de la melodía (.5 suena más lleno, como bronces)
   const CANCIONES = {
     bastion: {nombre: 'Puente levadizo', bpm: 150, partes: {
       A: {ac: ['Dm', 'Bb', 'C', 'A', 'Dm', 'Bb', 'Gm A', 'Dm'],
@@ -52,6 +53,75 @@
         g: 'X---X---X---X-X-', b: 'r-o-r-o-r-o-r-o-', k: 'x---x---x---x-x-', s: '----x-------x---', h: 'x-O-x-O-x-O-x-O-'},
       C: {ac: ['Gm', 'Gm', 'Eb', 'Eb', 'Cm', 'Cm', 'D', 'D'], arp: [0, 2, 1, 3, 2, 4, 3, 2, 0, 2, 1, 3, 4, 3, 2, 1],
         g: 'X---------------', b: 'r-------f---o---', k: 'x---------x-----', s: '------------x---', h: '--x---x---x---x-'},
+    }},
+    // 2026-12-22: cinco más, una por estilo (rock, metal, thrash, punk y ska). Melodías propias, compuestas para el sitio.
+    turbina: {nombre: 'Turbina roja', bpm: 152, partes: {                         // rock
+      A: {ac: ['Am', 'F', 'G', 'Em', 'Am', 'F', 'G', 'E'],
+        mel: ['a5:2 c6:2 e6:4 d6:2 c6:2 b5:2 c6:2', 'a5:6 c6:2 f6:4 e6:4', 'd6:3 b5:3 g5:2 b5:2 d6:2 g6:4', 'e6:8 d6:2 b5:2 g5:4',
+          'a5:2 c6:2 e6:4 a6:4 g6:2 e6:2', 'f6:6 e6:2 c6:4 a5:4', 'b5:3 d6:3 g6:2 f6:2 e6:2 d6:4', 'e6:6 g#5:2 b5:4 e6:4'],
+        g: 'X-x-X-x-X-x-X-xx', b: 'r-r-r-r-r-r-o-r-', k: 'x-----x-x-------', s: '----x-------x---', h: 'x-x-x-x-x-x-x-x-'},
+      B: {ac: ['F', 'G', 'Am', 'Am', 'F', 'G', 'C', 'E'],
+        mel: ['c6:4 a5:4 f5:2 a5:2 c6:4', 'd6:4 b5:4 g5:2 b5:2 d6:4', 'e6:6 d6:2 c6:2 b5:2 a5:4', 'c6:2 b5:2 a5:12',
+          'f6:4 e6:2 c6:2 a5:4 c6:4', 'g6:4 f6:2 d6:2 b5:4 d6:4', 'e6:6 c6:2 g5:4 c6:4', 'b5:4 g#5:4 e5:6 r:2'],
+        g: 'X---X---X---X-X-', b: 'r-o-r-o-r-o-r-o-', k: 'x-x---x-x-x---x-', s: '----x-------x---', h: 'x-O-x-O-x-O-x-O-'},
+      C: {ac: ['Am', 'Am', 'F', 'F', 'G', 'G', 'E', 'E'], arp: [0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 4, 3, 2, 1, 2, 3],
+        g: 'X-------X---X-x-', b: 'r-------r---r-o-', k: 'x-------x---x---', s: '----x-------x---', h: 'x---x---x---x---'},
+    }},
+    yunque: {nombre: 'Yunque de plasma', bpm: 160, partes: {                    // metal
+      A: {ac: ['Em', 'Em', 'C', 'D', 'Em', 'Em', 'F', 'B'],
+        mel: ['e5:3 g5:3 b5:2 a5:2 g5:2 f#5:2 g5:2', 'e5:2 b4:2 e5:4 g5:4 f#5:4', 'g5:3 e5:3 c6:6 b5:2 a5:2', 'a5:4 f#5:4 d6:6 c6:2',
+          'e6:3 d6:3 b5:2 g5:2 a5:2 b5:4', 'g5:2 f#5:2 e5:8 b4:4', 'f5:2 a5:2 c6:4 b5:2 a5:2 f5:4', 'd#6:6 b5:2 f#5:4 d#5:4'],
+        g: 'X-xxX-xxx-xxX---', b: 'r-rrr-rrr-rrr-rr', k: 'x-xxx-xxx-xxx-xx', s: '----x-------x---', h: 'x---x---x---x---'},
+      B: {ac: ['Am', 'C', 'D', 'Em', 'Am', 'C', 'B', 'B'],
+        mel: ['a5:4 c6:4 e6:6 d6:2', 'c6:4 e6:4 g6:4 e6:4', 'f#6:6 e6:2 d6:4 a5:4', 'b5:2 e6:2 g6:12',
+          'a5:4 c6:4 e6:6 a6:2', 'g6:4 e6:4 c6:4 g5:4', 'f#6:3 d#6:3 b5:2 a5:4 f#5:4', 'b5:12 r:4'],
+        g: 'X---x-x-X---x-x-', b: 'r---r-r-r---r-r-', k: 'x-x-x-x-x-x-x-x-', s: '----x-------x---', h: 'O---x---O---x---'},
+      C: {ac: ['Em', 'Em', 'F', 'F', 'Em', 'Em', 'B', 'B'], riff: true,
+        mel: ['e4:1 e4:1 e4:2 f4:2 e4:2 g4:2 e4:1 e4:1 a4:2 g4:2', 'e4:1 e4:1 e4:2 f4:2 e4:2 b4:4 a4:4',
+          'f4:1 f4:1 f4:2 g4:2 f4:2 a4:2 f4:1 f4:1 c5:2 b4:2', 'f4:1 f4:1 f4:2 a4:2 c5:2 e5:4 c5:4',
+          'e4:1 e4:1 e4:2 g4:2 b4:2 e5:2 d5:2 b4:2 g4:2', 'e4:1 e4:1 e4:2 f4:2 e4:2 d5:4 b4:4',
+          'b4:2 d#5:2 f#5:2 b5:2 a5:2 f#5:2 d#5:2 b4:2', 'b4:4 c5:4 b4:4 a#4:4'],
+        g: 'xxxxX-xxxxxxX-x-', b: 'rrrrr-rrrrrrr-r-', k: 'xxxxx-xxxxxxx-x-', s: '----x-------x---', h: '----O-------O---'},
+    }},
+    sierra: {nombre: 'Sierra eléctrica', bpm: 196, partes: {                    // thrash
+      A: {ac: ['Dm', 'Dm', 'Bb', 'A', 'Dm', 'Dm', 'Eb', 'A'], riff: true,
+        mel: ['d5:1 d5:1 f5:2 d5:1 d5:1 g#5:2 a5:2 d5:2 c6:2 a5:2', 'd5:1 d5:1 f5:2 d5:1 d5:1 a5:2 g5:2 f5:2 e5:2 f5:2',
+          'bb5:2 a5:2 f5:2 d5:2 bb4:2 d5:2 f5:2 a5:2', 'a5:4 c#6:4 e6:4 a6:4',
+          'd5:1 d5:1 f5:2 d5:1 d5:1 g#5:2 a5:2 d6:2 c6:2 a5:2', 'f5:2 e5:2 d5:2 c#5:2 d5:8',
+          'eb5:1 eb5:1 g5:2 eb5:1 eb5:1 bb5:2 a5:2 g5:2 f5:2 eb5:2', 'e5:2 f5:2 g5:2 a5:2 c#6:4 e6:4'],
+        g: 'XxxxXxxxXxxxXxxx', b: 'r-r-r-r-r-r-r-r-', k: 'x---x---x---x---', s: '--x---x---x---x-', h: 'x-x-x-x-x-x-x-x-'},
+      B: {ac: ['Bb', 'C', 'Dm', 'Dm', 'Bb', 'C', 'A', 'A'],
+        mel: ['f5:4 bb5:4 d6:6 c6:2', 'c6:4 e6:4 g6:6 f6:2', 'f6:6 e6:2 d6:4 a5:4', 'd6:12 c6:2 d6:2',
+          'bb5:4 d6:4 f6:6 e6:2', 'e6:4 g6:4 c6:6 d6:2', 'c#6:3 e6:3 a6:2 g6:2 f6:2 e6:4', 'c#6:4 a5:4 e5:4 c#5:4'],
+        g: 'X---X---X---X---', b: 'r---r---r---r-o-', k: 'x-x-x-x-x-x-x-x-', s: '----x-------x---', h: 'O---O---O---O---'},
+      C: {ac: ['Dm', 'Dm', 'Gm', 'Gm', 'Bb', 'Bb', 'A', 'A'], arp: [0, 1, 2, 1, 0, 1, 2, 3, 4, 3, 2, 3, 4, 3, 2, 1],
+        g: 'XxxxXxxxXxxxXxxx', b: 'r-r-r-r-r-r-r-r-', k: 'x---x---x---x---', s: '--x---x---x---x-', h: 'x-x-x-x-x-x-x-x-'},
+    }},
+    callejon: {nombre: 'Callejón sin ley', bpm: 184, partes: {                  // punk
+      A: {ac: ['G', 'D', 'Em', 'C', 'G', 'D', 'C', 'D'],
+        mel: ['b5:2 b5:2 b5:2 a5:2 g5:4 d5:4', 'a5:2 a5:2 a5:2 b5:2 a5:4 f#5:4', 'g5:2 g5:2 g5:2 a5:2 b5:4 e5:4', 'c6:6 b5:2 a5:4 g5:4',
+          'b5:2 b5:2 d6:2 b5:2 g5:4 b5:4', 'a5:2 a5:2 d6:2 a5:2 f#5:4 a5:4', 'g5:4 a5:4 c6:4 e6:4', 'd6:8 r:4 d5:2 f#5:2'],
+        g: 'X-X-X-X-X-X-X-X-', b: 'r-r-r-r-r-r-r-r-', k: 'x-x---x-x-x---x-', s: '----x-------x---', h: 'x-x-x-x-x-x-x-x-'},
+      B: {ac: ['C', 'G', 'D', 'Em', 'C', 'G', 'D', 'D'],
+        mel: ['e6:4 e6:4 d6:4 c6:4', 'd6:4 b5:4 g5:8', 'a5:4 a5:4 b5:4 c6:4', 'b5:12 r:4',
+          'e6:4 e6:4 g6:4 e6:4', 'd6:4 b5:4 g5:4 d6:4', 'f#6:4 e6:4 d6:4 a5:4', 'd6:8 c6:4 a5:4'],
+        g: 'X---X---X-X-X---', b: 'r-o-r-o-r-o-r-o-', k: 'x-x-x-x-x-x-x-x-', s: '----x-------x---', h: 'O-x-O-x-O-x-O-x-'},
+      C: {ac: ['Em', 'C', 'G', 'D', 'Em', 'C', 'D', 'D'], riff: true,
+        mel: ['e4:2 e4:2 g4:2 e4:2 b4:4 a4:4', 'c5:2 c5:2 e5:2 c5:2 g4:4 e4:4', 'g4:2 g4:2 b4:2 g4:2 d5:4 b4:4', 'f#4:2 f#4:2 a4:2 f#4:2 d5:4 c5:4',
+          'e4:2 e4:2 g4:2 b4:2 e5:4 d5:4', 'c5:2 c5:2 e5:2 g5:2 e5:4 c5:4', 'd5:2 d5:2 f#5:2 a5:2 d6:4 c6:4', 'a5:2 f#5:2 d5:2 a4:2 d5:8'],
+        g: 'X-x-X-x-X-x-X-x-', b: 'r-r-r-r-r-r-r-r-', k: 'x---x---x---x---', s: '--x---x---x---x-', h: '----O-------O---'},
+    }},
+    hangar: {nombre: 'Fiesta en el hangar', bpm: 168, partes: {                // ska: la guitarra pica a contratiempo y la melodía suena a bronces
+      A: {ac: ['Bb', 'Gm', 'Eb', 'F', 'Bb', 'Gm', 'Cm F', 'Bb'], duty: .5,
+        mel: ['f5:2 bb5:2 r:1 d6:3 c6:2 bb5:2 c6:4', 'd6:3 bb5:3 g5:2 r:2 g5:2 bb5:2 d6:2', 'eb6:2 d6:2 eb6:2 g6:4 f6:2 eb6:4', 'c6:6 r:2 a5:2 c6:2 f6:4',
+          'f5:2 bb5:2 r:1 d6:3 f6:2 d6:2 bb5:4', 'g5:3 bb5:3 d6:2 r:2 g6:2 f6:2 d6:2', 'eb6:4 c6:2 g5:2 f5:2 a5:2 c6:4', 'bb5:6 r:2 f5:2 g5:2 a5:2 bb5:2'],
+        g: '--x---x---x---x-', b: 'r-r-f-o-r-r-f-o-', k: 'x-------x-------', s: '----x-------x---', h: '--x---x---x---x-'},
+      B: {ac: ['Gm', 'Gm', 'Eb', 'F', 'Gm', 'Gm', 'Eb', 'D'], duty: .5,
+        mel: ['g5:2 a5:2 bb5:2 d6:4 c6:2 bb5:2 a5:2', 'g5:6 r:2 d5:2 g5:2 bb5:2 d6:2', 'eb6:3 d6:3 c6:2 bb5:2 g5:2 eb5:4', 'f5:2 a5:2 c6:2 f6:4 eb6:2 d6:2 c6:2',
+          'g5:2 a5:2 bb5:2 d6:4 g6:4 f6:2', 'd6:6 r:2 bb5:2 a5:2 g5:4', 'eb6:4 bb5:4 g5:4 eb6:4', 'f#6:4 d6:4 a5:4 f#5:4'],
+        g: '--x---x---x-x-x-', b: 'r-r-o-r-r-r-o-r-', k: 'x---x---x---x---', s: '----x-------x---', h: '--x---x---x---x-'},
+      C: {ac: ['Bb', 'Bb', 'Eb', 'Eb', 'Cm', 'F', 'Bb', 'F'], arp: [0, 2, 1, 2, 3, 2, 1, 2, 0, 2, 1, 2, 4, 3, 2, 1],
+        g: '--x---x---x---x-', b: 'r-o-f-o-r-o-f-o-', k: 'x-------x-------', s: '--------x-------', h: '--x---x---x---x-'},
     }},
   };
   // primera vuelta de A una octava abajo; la segunda arriba y con segunda voz
@@ -127,7 +197,7 @@
         if (P.mel) for (const x of compas(P.mel[c])) {
           if (x.n == null) continue;
           const m = x.n + oct, ini = en(k0 + x.t), dur = en(k0 + x.t + x.l) - ini - 60, largo = x.l >= 4;
-          pulso(lead, ini, m, dur, {duty: P.riff ? .5 : .25, vol: .35, vib: largo, sube: x.l >= 3});
+          pulso(lead, ini, m, dur, {duty: P.duty || (P.riff ? .5 : .25), vol: .35, vib: largo, sube: x.l >= 3});
           pulso(eco, en(k0 + x.t + 3), m, dur, {duty: .125, vol: .11, vib: largo});
           if (voz) {                                      // segunda voz: la nota del acorde que queda justo debajo
             const ac = enPaso(P.ac[c], x.t).notas; let h = m - 3; while (!ac.includes(h % 12)) h--;
