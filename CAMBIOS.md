@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Torre Δ9: celebración al conquistarla y ranking de 5 (`fiesta.js`, `api/_beta/jugar.html`, `api/jugadas.js`, `index.html`)**
+- Al superar los 7 pisos se abre la fiesta: fuegos artificiales (el primero dibuja «Δ9»), «¡GANASTE!» con tu avatar bailando, los 6 avatares exclusivos uno por uno con su baile y su mejor frase, y al final tu puesto entre los 5 mejores. Dura unos 30 segundos. Un clic, Espacio o Enter pasa a lo siguiente; Esc o «Saltar» va al ranking. Después queda la tarjeta de siempre con los números.
+- Todo se dibuja en un lienzo (`D9FIESTA.abrir`), con las voces, efectos y música que ya había. El archivo se baja recién en el último piso. Con «reducir movimiento» no hay destellos ni temblores. Si la torre no se pudo guardar, lo dice y no ofrece elegir avatar.
+- «Ver mi celebración», en el banner del desafío, la repite con los números de tu récord. Solo lo ve quien ya la conquistó.
+- Orden nuevo del ranking: más pisos; si empatan, menos tiempo total; después más daño; después más rounds ganados (y menos perdidos). Antes mandaban los rounds perdidos. Como el puntaje cambió, el orden vive en otra llave de Redis (`d9:torre:top2`) y se arma solo con los récords guardados; la antigua (`d9:torre:top`) ya no se usa.
+- Portada: Top 5 en vez de Top 3, con tiempo, daño y rounds de cada uno y el primer lugar destacado. `?torre=top` ahora también trae el daño (`d`).
+
 **Jugar: salto manejable, jump pads más grandes y teleports que salen mirando lejos del muro (`api/_beta/jugar.html`)**
 - Salto: los jugadores caen con gravedad 600 en vez de 800 (`CAE`; los proyectiles siguen con `GRAV`). Corriendo, el salto llega a 331 unidades en vez de 256. En el aire va hacia donde te mueves sin perder velocidad y hacia atrás frena (`aire()`); con adelante y un lado a la vez sigue el strafe jump de Quake.
 - Jump pads: agarran a 70 del centro en vez de 34 (`PAD`, lo mismo que mide la base dibujada) y también si vienes saltando bajito. Ya no llevan por un arco fijo: lanzan con la velocidad del mapa y se puede corregir en el vuelo. Los que tiran derecho hacia arriba dejan elegir hacia qué lado salir; antes soltaban en el aire. Solo desde 4 puntos pegados bajo el borde de la plataforma sigue el arco fijo.

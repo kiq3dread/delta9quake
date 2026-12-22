@@ -209,6 +209,11 @@
   .rt{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:0 .7rem;align-items:center;margin:0 0 .8rem;padding:.55rem .8rem .7rem .4rem;border:1px solid rgba(255,90,74,.6);border-left-width:5px;border-radius:8px;background:linear-gradient(90deg,rgba(255,90,74,.26),rgba(14,11,20,.88) 62%);font-size:.86rem} .rt canvas{width:90px;height:66px;image-rendering:pixelated;margin:0 -14px 0 -8px} .rt .foto{width:48px;height:48px;font-size:1.1rem;border:1px solid var(--rojo);border-radius:6px}
   .rt .tx{min-width:0} .rt small{display:block;font:700 .68rem/1.3 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#ff8a7a} .rt .l1{display:flex;flex-wrap:wrap;align-items:center;gap:0 .5rem} .rt .l1>span:first-child{min-width:0;font-weight:800;font-size:1.1rem;line-height:1.25;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .rt .ats{grid-column:1/-1;margin:.5rem 0 0 .4rem}
   #capa .prz{flex-wrap:wrap;max-width:440px;margin:12px auto;color:#fff3d6;text-align:left} .cx .prz{margin:0 0 .9rem} .prz{display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border:1px solid rgba(255,176,32,.55);border-radius:8px;background:rgba(48,32,12,.82);font-size:.86rem;line-height:1.35;color:#fff3d6} .prz svg{flex:none;width:22px;height:22px;color:var(--oro)} .prz>span:not(.d9t-av){flex:1 1 0;min-width:0} .prz .d9t-av{flex-basis:100%;min-height:0;padding-top:14px}
+  /* la fiesta al conquistar la torre: el dibujo es de fiesta.js */
+  .d9t-ve{min-height:44px;padding:.5rem 1rem;border:1px solid rgba(255,176,32,.7);border-radius:10px;background:rgba(48,32,12,.82);color:#ffd45a;font:700 .95rem/1.2 system-ui,sans-serif;cursor:pointer} .d9t-ve:hover{background:#4a3210} .d9t-ve[hidden]{display:none} .d9t-ve:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  #fiesta{position:absolute;inset:0;z-index:8;overflow:hidden;background:#05060f;cursor:pointer;outline:0;touch-action:manipulation;user-select:none;transition:opacity .25s} #fiesta[hidden]{display:none} #fiesta.fuera{opacity:0;pointer-events:none} #fiesta canvas{position:absolute;inset:0;width:100%;height:100%} #fiesta .oculto{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+  #fiesta button{min-height:44px;padding:.6rem 1.15rem;border-radius:9px;border:1px solid #6d5a94;background:rgba(20,15,32,.9);color:var(--tinta);font:700 .95rem/1.2 system-ui,sans-serif;cursor:pointer} #fiesta button:hover{border-color:#c9a8ff} #fiesta button:focus-visible{outline:3px solid #fff;outline-offset:2px} #fiesta button.si{background:var(--rojo);border-color:var(--rojo);color:#fff}
+  #fiesta .fs-s{position:absolute;right:12px;top:12px;opacity:.85} #fiesta .fs-b{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:0 12px;cursor:default} #fiesta .fs-b[hidden],#fiesta button[hidden]{display:none}
   .cx h2{margin:0 0 .3rem;font:800 clamp(1.5rem,3.2vw,2.5rem)/1.05 system-ui,sans-serif} .cx p{margin:0 0 .8rem;color:#c3bdd1} .cx p b{color:#fff} .cx .thab{margin:0 0 1rem;background:rgba(18,14,28,.82)}
   .cx .bts{display:flex;gap:10px} .cx button{min-height:52px;padding:.5rem 1.2rem;border-radius:10px;border:1px solid #4a3f63;background:rgba(18,14,28,.85);color:var(--tinta);font-weight:700;cursor:pointer} .cx .si{flex:1;border:0;background:var(--rojo);color:#fff;font-weight:800;font-size:1.15rem} .cx .si:disabled{background:#4a3340;color:#d5c6cc;font-size:.95rem;cursor:wait} .cx button:focus-visible,#col .salta:focus-visible{outline:3px solid #fff;outline-offset:2px}
   #col.baja .cx :is(.thab,.pq,.ats){display:none} #col.baja .rt{margin-bottom:.45rem;padding:.2rem .7rem .2rem .3rem} #col.baja .rt canvas{width:66px;height:48px} #col.baja .rt .foto{width:38px;height:38px} #col.baja .cx p{margin-bottom:.45rem} #col.baja .cx .prz{padding:.3rem .6rem;font-size:.78rem} #col.baja .cx h2{font-size:1.3rem} #col.parada .cx :is(h2,.thab,.pq){display:none} #col.parada .cx p{text-align:center;margin-bottom:.5rem} #col.parada .cx .prz{text-align:left;padding:.35rem .6rem;font-size:.78rem} #col.parada .rt{margin-bottom:.5rem;padding:.25rem .7rem .4rem .3rem;font-size:.8rem} #col.parada .rt canvas{width:66px;height:48px} #col.parada .rt .foto{width:38px;height:38px} #col.parada .rt .ats{margin-top:.2rem}
@@ -243,6 +248,7 @@
       <p>Gánales a <b>7 jugadores del server</b>, del más fácil al más difícil. Si caes en un piso, empiezas de cero.</p>
       <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Conquista los 7 pisos y desbloqueas <b>6 avatares exclusivos</b>.</span><span class="d9t-av" role="img" aria-label="Militar, Lagarto, Hippie, Punk, Cagabundo y Policía"></span></p>
       <button class="d9t-go" id="torre-e" type="button" disabled>Cargando…</button>
+      <button class="d9t-ve" id="torre-f" type="button" hidden>▶ Ver mi celebración</button>
     </div></div>
     <ul class="reglas">
       <li><b>7 pisos, 7 jugadores del server</b>: del más fácil al más difícil, elegidos al azar según su skill.</li>
@@ -254,7 +260,7 @@
       <ol id="torre-p" aria-label="Los pisos de la torre y su skill"></ol>
       <div id="torre-r"><p class="jn">Cargando récords…</p></div>
     </div>
-    <p class="jn">En los récords queda la mejor torre de cada uno: gana quien sube más pisos; si empatan, quien perdió menos rounds y después quien tardó menos.</p>
+    <p class="jn">En los récords queda la mejor torre de cada uno: gana quien sube más pisos; si empatan, quien tardó menos; después, quien hizo más daño y ganó más rounds.</p>
   </section>
   <div class="caja" id="caja-yo" hidden><label>Tú</label><div class="tu roja" id="tuficha"></div></div>
   <div class="caja" id="caja-rival">
@@ -302,6 +308,7 @@
   </div>
   <div id="capa" hidden><div class="tarj" id="tarj"></div></div>
   <div id="col" role="dialog" aria-modal="true" aria-label="La Torre Δ9: tus 7 rivales" hidden></div>
+  <div id="fiesta" role="dialog" aria-modal="true" aria-label="¡Conquistaste la Torre Δ9!" hidden></div>
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
 </div>
 <script src="personajes.js?v=13"></script>
@@ -696,9 +703,10 @@ function pintaTorre() {                           // el dibujo de la torre (el s
   if (!TOP) { R.innerHTML = '<p class="jn">Cargando récords…</p>'; return; }
   if (TOP.error) { R.innerHTML = '<h3>Récords</h3><p class="jn">No se pudieron cargar los récords.</p>'; return; }
   const fila = (x, k) => `<tr${x.mia ? ' class="mia"' : ''}><td class="n">${k}</td><td><div class="quien2">${foto({nombre: x.n || '?', foto: x.pi != null ? D9B.url(x.pi, x.n) : ''})}<div><b>${esc(x.n)}</b> ${placaN(x.n)}</div></div></td>
-    <td class="pis">${+x.p === TORRE_N ? '★ 7/7' : `${+x.p}/${TORRE_N}`}<small>${+x.p === TORRE_N ? 'conquistó la torre' : x.x ? 'abandonó' : x.c ? 'lo bajó ' + esc(x.c) : ''}</small></td><td class="n">${+x.rw}–${+x.rl}</td><td class="n o">${num(x.d)}</td><td class="n o">${+x.a}%</td><td class="n">${reloj(+x.s)}</td></tr>`;
+    <td class="pis">${+x.p === TORRE_N ? '★ 7/7' : `${+x.p}/${TORRE_N}`}<small>${+x.p === TORRE_N ? 'conquistó la torre' : x.x ? 'abandonó' : x.c ? 'lo bajó ' + esc(x.c) : ''}</small></td><td class="n">${reloj(+x.s)}</td><td class="n o">${num(x.d)}</td><td class="n">${+x.rw}–${+x.rl}</td><td class="n o">${+x.a}%</td></tr>`;
+  $('#torre-f').hidden = !(TOP.yo && +TOP.yo.p === TORRE_N);
   const mio = TOP.yo && !TOP.top.some(x => x.mia) ? fila(TOP.yo, TOP.yo.puesto || '–') : '';
-  R.innerHTML = '<h3>Récords</h3>' + (TOP.top.length ? `<table><tr><th class="n">#</th><th>Jugador</th><th>Pisos</th><th class="n">Rounds</th><th class="n o">Daño</th><th class="n o">Precisión</th><th class="n">Tiempo</th></tr>${TOP.top.map((x, i) => fila(x, i + 1)).join('')}${mio}</table>`
+  R.innerHTML = '<h3>Récords</h3>' + (TOP.top.length ? `<table><tr><th class="n">#</th><th>Jugador</th><th>Pisos</th><th class="n">Tiempo</th><th class="n o">Daño</th><th class="n">Rounds</th><th class="n o">Precisión</th></tr>${TOP.top.map((x, i) => fila(x, i + 1)).join('')}${mio}</table>`
     : '<p class="jn">Todavía nadie sube la torre. ¡Sé el primero!</p>') + (TOP.jugadas ? `<p class="jn">${num(TOP.jugadas)} ${TOP.jugadas === 1 ? 'torre jugada' : 'torres jugadas'} por ${num(TOP.jugadores)} ${TOP.jugadores === 1 ? 'jugador' : 'jugadores'}.</p>` : '');
 }
 function habHtml(p) {                             // las habilidades de un rival, en palabras
@@ -834,7 +842,33 @@ $('#col').addEventListener('click', e => {
 });
 addEventListener('keydown', e => { if (!COL) return; if (e.code === 'Escape' && COL.fase === 'sube') { e.preventDefault(); colToda(); } }, true);
 new ResizeObserver(() => { if (COL) colMide(COL.an.length ? +COL.an[0].currentTime || 0 : 0); }).observe($('#col'));
-function jugarPiso() { const x = TORRE.pisos[TORRE.n]; return arrancar(x.p, x.m, {meta: TORRE_META, dif: 1, torre: TORRE}); }
+// ---- la fiesta (fiesta.js): se baja con las 6 voces al empezar el último piso, así parte apenas ganas ----
+let FIESTA = null, FI_TRAE = null;
+const traeFiesta = () => FI_TRAE || (FI_TRAE = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'fiesta.js?v=1'; s.onload = ok; s.onerror = () => { FI_TRAE = null; s.remove(); no(new Error('fiesta')); }; document.head.append(s); }));
+async function festeja(t) {                       // encima de la tarjeta con los números de la torre, que queda esperando abajo
+  try { await traeFiesta(); } catch { return; }    // si no carga, queda la tarjeta de siempre
+  if (J && J.torre === t && !FIESTA) abreFiesta(t, () => t.res || null, 'Ver mis números');
+}
+function abreFiesta(t, estado, cerrar) {
+  $('#capa').inert = true; D9S.voces(D9FIESTA.SEIS.map(s => s[0]));
+  FIESTA = D9FIESTA.abrir($('#fiesta'), {pj: mio(), visor: colores('r')[1], datos: [`${TORRE_N} pisos`, `${+t.rw}–${+t.rl} rounds`, `${(+t.d || 0).toLocaleString('es-CL')} de daño`, reloj(+t.s || 0)], cancion: D9S.cual(CANCION), estado,
+    botones: `<button type="button" class="si" data-f="avatar"${estado() ? '' : ' hidden'}>Elegir mi avatar</button><button type="button" data-f="cierra">${cerrar}</button>`});
+}
+async function repiteFiesta() {                   // desde el banner, para quien ya la conquistó: con los números de su récord
+  const y = TOP && TOP.yo, b = $('#torre-f'); if (!y || +y.p !== TORRE_N || FIESTA || J || COL || b.disabled) return;
+  b.disabled = true; D9S.empezar(CANCION = D9S.cual(CANCION)); D9S.ganar(); D9S.voces([vozMia()]);      // el sonido se abre con el clic
+  try { await traeFiesta(); } catch { D9S.parar(); return; } finally { b.disabled = false; }
+  $('#menu').hidden = true; $('#juego').hidden = false; $('#juego').classList.add('activo'); const r = {ok: true, mejor: true, puesto: y.puesto, filas: filasTop(), msg: ''};
+  abreFiesta(y, () => r, 'Cerrar'); D9S.decir(vozMia(), 'gana', 'yo', {espera: 1.4});
+}
+function finFiesta() {
+  if (!FIESTA) return; FIESTA.cierra(); FIESTA = null; $('#capa').inert = false; if (J) return;
+  $('#juego').hidden = true; $('#juego').classList.remove('activo'); $('#menu').hidden = false; $('#torre-f').focus();
+}
+$('#torre-f').addEventListener('click', repiteFiesta);
+const filasTop = () => { const f = (x, k) => ({k, n: x.n, foto: x.pi != null ? D9B.url(x.pi, x.n) : '', p: +x.p, s: +x.s, d: +x.d, rw: +x.rw, rl: +x.rl, mia: !!x.mia}), T = TOP && !TOP.error ? TOP : {top: []}, l = (T.top || []).map((x, i) => f(x, i + 1)); if (T.yo && T.yo.puesto && !l.some(x => x.mia)) l.push(f({...T.yo, mia: true}, T.yo.puesto)); return l; };
+$('#fiesta').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; if (b.dataset.f === 'avatar') top.location.href = '/simulador.html?avatar=' + Date.now(); else finFiesta(); });
+function jugarPiso() { const x = TORRE.pisos[TORRE.n]; if (TORRE.n === TORRE_N - 1) traeFiesta().then(() => D9S.voces(D9FIESTA.SEIS.map(s => s[0]))).catch(() => { /* se vuelve a pedir al ganar */ }); return arrancar(x.p, x.m, {meta: TORRE_META, dif: 1, torre: TORRE}); }
 function sumaPiso(t) {                            // lo de este piso pasa a la cuenta de la torre
   t.rw += J.sc.yo; t.rl += J.sc.el; t.d += Math.round(J.dmg.yo); t.s += J.rs.reduce((s, r) => s + r[1], 0);
   for (const k of ORDEN) { const s = J.st.yo[k]; t.t += s.t; t.a += Math.min(s.a, s.t); }
@@ -850,7 +884,7 @@ function finPiso(gano) {                          // en la torre, cuando alguien
     <div class="bts"><button class="si" data-a="avatar" id="torre-av" hidden>Elegir mi avatar</button><button class="si" data-a="torre-otra">Otra torre</button><button data-a="ver">▶ Ver el último piso</button><button data-a="salir">Salir</button></div>`);
   else capa(`<h2 style="color:var(--rojo)">Caíste en el piso ${t.n + 1}</h2><p>Te ganó ${esc(x.p.nombre)} ${J.sc.el}–${J.sc.yo} en ${esc(x.m.nombre)}. Subiste ${t.n} de ${TORRE_N} pisos; la próxima torre empieza de cero.</p>${res}${guarda}${pisosHtml(t)}${tablero()}
     <div class="bts"><button class="si" data-a="torre-otra">Empezar otra torre</button><button data-a="ver">▶ Ver este piso</button><button data-a="salir">Salir</button></div>`);
-  if (gano && t.fin) D9T.premio($('#capa'), true);
+  if (gano && t.fin) D9T.premio($('#capa'), true), festeja(t);
   if (t.fin) guardaTorre(t, gano ? '' : x.p.nombre, 0);
 }
 function abandonaTorre() {                        // al salir con la torre a medias: queda en los récords lo que llevabas
@@ -859,16 +893,17 @@ function abandonaTorre() {                        // al salir con la torre a med
   t.fin = true; if (t.rw + t.rl) guardaTorre(t, '', 1);
 }
 async function guardaTorre(t, ante, x) {
-  const aviso = s => { const e = $('#torre-g'); if (e) e.textContent = s; }, i = t.i; t.i = null;      // una sola vez
-  if (!i) { aviso('Esta torre no entra en los récords: no se pudo avisar al servidor cuando empezó.'); return; }
+  let gu = null, msg = ''; const aviso = s => { msg = s; const e = $('#torre-g'); if (e) e.textContent = s; }, i = t.i; t.i = null;      // una sola vez
+  if (!i) { aviso('Esta torre no entra en los récords: no se pudo avisar al servidor cuando empezó.'); t.res = {ok: false, msg}; return; }
   try {
     const r = await fetch('/api/jugadas', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({torre: {i, p: t.n, rw: t.rw, rl: t.rl, d: Math.round(t.d), a: t.t ? Math.round(t.a / t.t * 100) : 0, s: Math.round(t.s), c: ante, x}})});
     if (r.status === 401) aviso('No se guardó: tu sesión de Steam terminó. Vuelve a entrar.');
     else if (!r.ok) throw 0;
-    else { const j = await r.json(), z = $('#torre-pz'); if (z) { z.innerHTML = '<b>¡Desbloqueaste los 6 avatares exclusivos!</b> Son tuyos.'; $('#torre-av').hidden = false; $('#torre-av').nextElementSibling.classList.remove('si'); } aviso(j.mejor ? `¡Tu mejor torre!${j.puesto ? ` Quedaste #${j.puesto} en los récords.` : ''}` : `Guardada. Tu mejor torre sigue siendo otra${j.puesto ? ` (vas #${j.puesto})` : ''}.`); }
-  } catch { aviso('No se pudo guardar en los récords.'); }
-  leeTorre();
+    else { const j = gu = await r.json(), z = $('#torre-pz'); if (z) { z.innerHTML = '<b>¡Desbloqueaste los 6 avatares exclusivos!</b> Son tuyos.'; $('#torre-av').hidden = false; $('#torre-av').nextElementSibling.classList.remove('si'); } aviso(j.mejor ? `¡Tu mejor torre!${j.puesto ? ` Quedaste #${j.puesto} en los récords.` : ''}` : `Guardada. Tu mejor torre sigue siendo otra${j.puesto ? ` (vas #${j.puesto})` : ''}.`); }
+  } catch { gu = null; aviso('No se pudo guardar en los récords.'); }
+  await leeTorre();
+  t.res = gu ? {ok: true, mejor: gu.mejor, puesto: gu.puesto, filas: filasTop(), msg} : {ok: false, msg}; const b = $('#fiesta [data-f=avatar]'); if (b && gu) b.hidden = false; else if (b) b.nextElementSibling.classList.add('si');      // la fiesta espera esto para mostrar el puesto
 }
 $('#torre-e').addEventListener('click', entrarTorre);
 
@@ -1491,7 +1526,7 @@ function pausar() {
 }
 function seguir() { if (!J) return; J.pausa = false; capa(''); ultimo = performance.now(); }
 function salir() {
-  abandonaTorre(); colCierra();
+  abandonaTorre(); colCierra(); finFiesta();
   if (J && J.red) D9ON.cierra();
   const rep = J && J.rep; $('#rep').hidden = true; J = null; capa(''); if (document.pointerLockElement) document.exitPointerLock(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   D9S.parar(); $('#juego').hidden = true; $('#juego').classList.remove('activo'); $('#menu').hidden = false; $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; if (rep) $('#jugadas').scrollIntoView();
@@ -1544,7 +1579,7 @@ function son(k, o, x) { if (x && x.vol > 2) x.vol = 2; D9S.fx(k, Object.assign({
 // ===================== bucle =====================
 let ultimo = 0;
 function bucle(ahora) {
-  if (!J) return;
+  if (!J) return; if (FIESTA) { ultimo = ahora; requestAnimationFrame(bucle); return; }      // la fiesta tapa todo: el juego no se dibuja
   const dt = Math.min(.1, (ahora - ultimo) / 1000); if (!J.pausa) calidad(ahora - ultimo); ultimo = ahora;
   if (dt > 0 && (!J.pausa || J.red)) { const n = Math.max(1, Math.ceil(dt * 60 - .15)); for (let i = 0; i < n; i++) J.rep ? pasoRep(dt / n) : J.red ? D9ON.paso(dt / n) : paso(dt / n); }      // online la partida sigue aunque estés en la pausa      // el juego avanza a 60 pasos por segundo o más, aunque se caiga un cuadro
   dibujar(ahora / 1000); if (J.rep) barraRep(); else if (J.red) D9ON.vivo(ahora); else verVivo(ahora);

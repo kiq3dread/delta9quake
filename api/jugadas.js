@@ -11,7 +11,7 @@
 //   POST /api/jugadas { torre: 'empieza' } → { i }: anota cuándo empezó una torre (dura 6 horas y se usa una vez)
 //   POST /api/jugadas { torre: { i, p, rw, rl, d, a, s, c, x } } → { mejor, puesto }: cómo terminó. p: pisos superados (0 a 7), rw/rl: rounds ganados y perdidos,
 //     d: daño, a: precisión (%), s: segundos de pelea, c: quién lo bajó, x: 1 si abandonó. Cada jugador queda con su mejor torre:
-//     más pisos; si empatan, menos rounds perdidos y después menos tiempo. Redis: d9:torre:top (puntaje por huella), d9:torre:d (el detalle), d9:torre:n (torres terminadas).
+//     más pisos; si empatan, menos tiempo, después más daño y después más rounds ganados (y menos perdidos). Redis: d9:torre:top2 (puntaje por huella), d9:torre:d (el detalle), d9:torre:n (torres terminadas).
 // Quién jugó sale de la cookie firmada; nunca se guarda ni se devuelve el Steam ID (solo la huella sh, y no sale de aquí).
 // El resultado lo manda el navegador, así que se puede inventar: sirve de historial, no para ranking ni para stats.json.
 // Redis: d9:jugar:todas (últimas 50), d9:jugar:p:<sh> (últimas 30 de cada uno), d9:jugar:t:<sh> (totales),
@@ -41,7 +41,7 @@ async function redis(cmds) {                       // varios comandos en una sol
 const entero = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 const ARMAS = ['g', 'mg', 'sg', 'gl', 'rl', 'lg', 'rg', 'pg', 'hmg'], MEDALLAS = ['IMPRESSIVE', 'MIDAIR', 'COMBOKILL', 'HUMILIATION', 'PERFECT', 'REVENGE', 'RAMPAGE', 'HOLYSHIT'];
 const REPS = 'd9:jugar:reps', N_REPS = 100, repDe = (i) => 'd9:jugar:r:' + i;
-const T_TOP = 'd9:torre:top', T_DET = 'd9:torre:d', T_N = 'd9:torre:n', T_RUN = 'd9:torre:run:', PISOS = 7;
+const T_TOP = 'd9:torre:top2', T_DET = 'd9:torre:d', T_N = 'd9:torre:n', T_RUN = 'd9:torre:run:', PISOS = 7;
 function torreLimpia(t, run) {                    // que los números calcen con una torre de verdad: 2 rounds por piso ganado, 2 perdidos en el que te bajó
   if (!t || typeof t !== 'object') return null;
   const { p, rw, rl, d, a, s, x } = t;
@@ -52,7 +52,18 @@ function torreLimpia(t, run) {                    // que los números calcen con
   if (!rounds || pasaron < rounds * 5 || s > pasaron + 10 || s < rounds * 2 || d > rounds * 1500) return null;
   return { p, rw, rl, d, a, s, x, c: p === PISOS ? '' : limpio(t.c) };
 }
-const puntaje = (t) => t.p * 1e8 + (20 - Math.min(20, t.rl)) * 1e5 + Math.max(0, 99999 - t.s);
+const puntaje = (t) => t.p * 1e13 + (99999 - Math.min(99999, t.s)) * 1e8 + Math.min(99999, t.d) * 1e3 + t.rw * 10 + (9 - Math.min(9, t.rl));      // en un solo número: pisos, tiempo, daño y rounds (cabe exacto en un double)
+async function armaTop() {                         // el orden se arma solo desde el detalle si todavía no existe (pasó al cambiar el puntaje: si se vuelve a cambiar, basta otro nombre en T_TOP)
+  const [d] = await redis([['HGETALL', T_DET]]), l = [];
+  for (let i = 0; i + 1 < (d || []).length; i += 2) { try { const p = puntaje(JSON.parse(d[i + 1])); if (Number.isFinite(p)) l.push(p, d[i]); } catch { /* ese no entra */ } }
+  if (l.length) await redis([['ZADD', T_TOP, 'NX', ...l]]);
+  return l.length / 2;
+}
+async function leeTop(mas) {                       // los 5 mejores, cuántas torres y cuántos jugadores, más lo que pidan
+  const cmds = [['ZREVRANGE', T_TOP, 0, 4], ['GET', T_N], ['ZCARD', T_TOP], ...mas]; let r = await redis(cmds);
+  if (!+r[2] && +r[1] && await armaTop()) r = await redis(cmds);
+  return r;
+}
 function detalle(d, c) {                           // solo números y nombres conocidos; si algo no calza, la partida se guarda sin detalle
   if (!d || typeof d !== 'object' || !entero(d.s, 3600) || !Array.isArray(d.r) || d.r.length !== c.yo + c.el) return null;
   if (!d.r.every((r) => Array.isArray(r) && r.length === 6 && entero(r[0], 1) && entero(r[1], 200) && entero(r[2], 200) && entero(r[3], 100) && entero(r[4], 5000) && entero(r[5], 5000))) return null;
@@ -91,10 +102,10 @@ module.exports = async (req, res) => {
     if (req.method !== 'GET' && req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return fin(405, { error: 'método no permitido' }); }
     if (req.method === 'GET' && new URL(req.url, 'http://x').searchParams.get('torre') === 'top') {      // la portada: los 5 mejores de la torre, sin sesión
       if (!configured) return fin(503, { configured, error: 'falta conectar la base de datos' });
-      const [top, n, total] = await redis([['ZREVRANGE', T_TOP, 0, 4], ['GET', T_N], ['ZCARD', T_TOP]]);
+      const [top, n, total] = await leeTop([]);
       const ids = top || [], det = ids.length ? (await redis([['HMGET', T_DET, ...ids]]))[0] || [] : [];
       const av = (pi) => { const p = pi != null && (stats.players || []).find((x) => x.id === pi); return p && /^https:\/\//.test(p.avatar || '') ? p.avatar : null; };
-      const lista = ids.map((_, i) => { try { const x = JSON.parse(det[i]); return { n: x.n, p: x.p, rw: x.rw, rl: x.rl, s: x.s, x: x.x, av: av(x.pi) }; } catch { return null; } }).filter(Boolean);
+      const lista = ids.map((_, i) => { try { const x = JSON.parse(det[i]); return { n: x.n, p: x.p, rw: x.rw, rl: x.rl, d: x.d, s: x.s, x: x.x, av: av(x.pi) }; } catch { return null; } }).filter(Boolean);
       return fin(200, { configured, top: lista, jugadas: +n || 0, jugadores: +total || 0 }, 'public, s-maxage=60, stale-while-revalidate=300');      // una URL aparte: la del jugador con sesión nunca sale de la caché
     }
     const s = readSession(req);
@@ -104,7 +115,7 @@ module.exports = async (req, res) => {
 
     if (req.method === 'GET') {
       if (new URL(req.url, 'http://x').searchParams.get('torre') !== null) {
-        const [top, mia, puesto, n, total] = await redis([['ZREVRANGE', T_TOP, 0, 4], ['HGET', T_DET, sh], ['ZREVRANK', T_TOP, sh], ['GET', T_N], ['ZCARD', T_TOP]]);
+        const [top, n, total, mia, puesto] = await leeTop([['HGET', T_DET, sh], ['ZREVRANK', T_TOP, sh]]);
         const ids = top || [], det = ids.length ? (await redis([['HMGET', T_DET, ...ids]]))[0] || [] : [];
         const lee = (x, de) => { try { return { ...JSON.parse(x), mia: de === sh }; } catch { return null; } };
         const yo = mia ? lee(mia, sh) : null; if (yo) yo.puesto = puesto == null ? null : puesto + 1;
@@ -139,7 +150,8 @@ module.exports = async (req, res) => {
       const t = run && run.sh === sh ? torreLimpia(c.torre, run) : null;
       if (!t) return fin(400, { error: 'torre no válida' });
       const yo = (stats.players || []).find((p) => p.sh === sh), pts = puntaje(t);
-      const [antes] = await redis([['ZSCORE', T_TOP, sh]]), mejor = antes == null || pts > +antes;
+      const mira = [['ZSCORE', T_TOP, sh], ['ZCARD', T_TOP]]; let [antes, hay] = await redis(mira); if (!+hay && await armaTop()) [antes] = await redis(mira);
+      const mejor = antes == null || pts > +antes;
       const cmds = [['INCR', T_N]];
       if (mejor) cmds.push(['ZADD', T_TOP, pts, sh], ['HSET', T_DET, sh, JSON.stringify({ n: limpio(yo ? yo.name : s.n) || 'Jugador de Steam', pi: yo ? yo.id : null, ...t, f: Date.now() })]);
       await redis(cmds);

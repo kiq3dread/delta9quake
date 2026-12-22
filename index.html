@@ -482,18 +482,20 @@
   .torre .d9t-go{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}.torre .d9t-go::after{content:'';position:absolute;inset:0;z-index:1}
   .tr-top{grid-column:3;padding:1.4rem 1.5rem 1.4rem .3rem}
   .tr-top h3{font:700 1.05rem var(--display);letter-spacing:.05em;text-transform:uppercase;color:#fff;margin:0 0 .7rem}.tr-top h3 b{color:#ffb020}
-  .tr-top ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
-  .tr-top li{--m:#d08a52;display:grid;grid-template-columns:1.9rem 40px minmax(0,1fr) auto;gap:.3rem .6rem;align-items:center;padding:.5rem .7rem .5rem .4rem;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--m) 26%,transparent),transparent 62%),rgba(11,10,18,.84);border:1px solid color-mix(in srgb,var(--m) 65%,transparent)}
-  .tr-top li:nth-child(1){--m:#ffb020}.tr-top li:nth-child(2){--m:#c3cbd6}
+  .tr-top ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+  .tr-top li{--m:#9a8ac8;--f:34px;display:grid;grid-template-columns:1.9rem 40px minmax(0,1fr) auto;gap:.25rem .6rem;align-items:center;padding:.36rem .7rem .42rem .4rem;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--m) 26%,transparent),transparent 62%),rgba(11,10,18,.84);border:1px solid color-mix(in srgb,var(--m) 65%,transparent)}
+  .tr-top li:nth-child(1){--m:#ffb020;--f:40px;padding-block:.55rem;box-shadow:0 0 18px rgba(255,176,32,.28)}.tr-top li:nth-child(2){--m:#c3cbd6}.tr-top li:nth-child(3){--m:#d08a52}
   .tr-n{font:700 1.5rem/1 var(--display);color:var(--m);text-align:center}
-  .tr-f{width:40px;height:40px;border-radius:7px;overflow:hidden;display:grid;place-items:center;background:#1e2230;border:1px solid var(--m);color:#8b93a0;font:700 1rem var(--body)}.tr-f img{width:100%;height:100%;object-fit:cover;display:block}
-  .tr-q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-weight:700;line-height:1.3}.tr-q small{display:block;color:#aaa6b8;font-weight:400;font-size:.74rem;overflow:hidden;text-overflow:ellipsis}
+  .tr-f{width:var(--f);height:var(--f);justify-self:center;border-radius:7px;overflow:hidden;display:grid;place-items:center;background:#1e2230;border:1px solid var(--m);color:#8b93a0;font:700 1rem var(--body)}.tr-f img{width:100%;height:100%;object-fit:cover;display:block}
+  .tr-q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-weight:700;line-height:1.3}.tr-q small{display:block;color:#aaa6b8;font-weight:400;font-size:.74rem;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.tr-q small b{color:#fff;font-weight:700}
+  .tr-top li:not(.libre) .tr-q{grid-column:3/-1;grid-row:1}.tr-top li:not(.libre) .tr-p{grid-column:4;grid-row:1;align-self:start}.tr-k{display:block;overflow:hidden;text-overflow:ellipsis;padding-right:4rem}
   .tr-p{font:700 1.05rem var(--display);color:#c9a8ff;white-space:nowrap}.tr-p.ok{color:#ffb020}
   .tr-b{grid-column:3/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.tr-b i{height:4px;border-radius:2px;background:rgba(255,255,255,.14)}.tr-b i.si{background:var(--m)}
   .tr-top li.libre{border-style:dashed}.libre .tr-f{border-style:dashed;background:none;color:var(--m)}.libre .tr-q{color:#cfcada;font-weight:600}
   .tr-pie{margin-top:.6rem;color:#aaa6b8;font-size:.78rem}
   @media(max-width:1000px) and (min-width:761px){.torre{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.torre .d9t-c{--x:.76;--zona:.46;height:440px}.torre .d9t-x{min-height:430px;justify-content:center}.torre::before{background:linear-gradient(90deg,rgba(8,7,16,.92),rgba(8,7,16,.7) 42%,transparent 60%),linear-gradient(180deg,transparent 380px,#0d0b16 440px)}.tr-top{grid-column:1/-1;padding:0 1.5rem 1.4rem}}
   @media(max-width:760px){.torre{display:block;min-height:0}.torre .d9t-c{--x:.5;--zona:.94}.torre::before{background:linear-gradient(180deg,transparent 288px,#0d0b16 318px)}.torre .d9t-x{padding-right:1.1rem}.tr-top{padding:0 1.1rem 1.2rem}}
+  @media(max-width:480px),(min-width:1001px) and (max-width:1240px){.tr-w{display:none}.tr-k{padding-right:3.4rem}}
 </style>
 </head>
 <body>
@@ -536,7 +538,7 @@
       <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Conquista la torre y desbloqueas <b>6 avatares exclusivos</b>.</span><span class="d9t-av" role="img" aria-label="Militar, Lagarto, Hippie, Punk, Cagabundo y Policía"></span></p>
       <a class="d9t-go" href="simulador.html#torre">Entrar al desafío</a>
     </div>
-    <div class="tr-top" id="torreTop"><h3>Top 3 de la <b>Torre</b></h3><p class="tr-pie">Cargando…</p></div>
+    <div class="tr-top" id="torreTop"><h3>Top 5 de la <b>Torre</b></h3><p class="tr-pie">Cargando…</p></div>
   </section>
   <section class="simp" aria-labelledby="simp-t">
     <div class="simp-v" id="simp">
@@ -722,19 +724,19 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
 })();
 </script>
 <script>
-// la Torre Δ9: los 3 mejores (nick, foto de Steam, pisos, rounds y tiempo; sin sesión: /api/jugadas?torre=top) y la escena animada, que se baja cuando la portada ya cargó
+// la Torre Δ9: los 5 mejores (nick, foto de Steam, pisos, tiempo, daño y rounds: en ese orden se desempata; sin sesión: /api/jugadas?torre=top) y la escena animada, que se baja cuando la portada ya cargó
 (() => {
   const caja = document.getElementById('torreTop'); if (!caja) return;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
   const reloj = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  const pon = html => { caja.innerHTML = '<h3>Top 3 de la <b>Torre</b></h3>' + html; };
+  const pon = html => { caja.innerHTML = '<h3>Top 5 de la <b>Torre</b></h3>' + html; };
   const fila = (x, i) => {
     if (!x) return `<li class="libre"><span class="tr-n">${i + 1}</span><span class="tr-f">?</span><span class="tr-q">Puesto libre<small>${i ? 'Todavía nadie lo toma' : 'El primero en subir queda aquí'}</small></span><span></span></li>`;
     const ini = esc(((x.n || '').match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase()), f = /^https:\/\//.test(x.av || '') ? `<img src="${esc(x.av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('${ini}')">` : ini, p = +x.p || 0;
-    return `<li><span class="tr-n">${i + 1}</span><span class="tr-f">${f}</span><span class="tr-q">${esc(x.n)}<small>${p === 7 ? 'Conquistó la torre' : x.x ? 'Abandonó' : x.c ? 'Lo bajó ' + esc(x.c) : `Rounds ${+x.rw}–${+x.rl}`} · ${reloj(+x.s || 0)}</small></span><span class="tr-p${p === 7 ? ' ok' : ''}">${p === 7 ? '★ ' : ''}${p}/7</span><span class="tr-b" aria-hidden="true">${'<i class="si"></i>'.repeat(p)}${'<i></i>'.repeat(7 - p)}</span></li>`;
+    return `<li><span class="tr-n">${i + 1}</span><span class="tr-f">${f}</span><span class="tr-q"><span class="tr-k">${esc(x.n)}</span><small><b>${reloj(+x.s || 0)}</b>${x.d == null ? '' : ` · ${(+x.d || 0).toLocaleString('es-CL')} daño`} · ${+x.rw}–${+x.rl}<span class="tr-w"> rounds</span></small></span><span class="tr-p${p === 7 ? ' ok' : ''}">${p === 7 ? '★ ' : ''}${p}/7</span><span class="tr-b" aria-hidden="true">${'<i class="si"></i>'.repeat(p)}${'<i></i>'.repeat(7 - p)}</span></li>`;
   };
   fetch('/api/jugadas?torre=top').then(r => r.ok ? r.json() : Promise.reject()).then(j => {
-    const l = j.top || []; pon('<ol>' + [0, 1, 2].map(i => fila(l[i], i)).join('') + '</ol>' + (j.jugadas ? `<p class="tr-pie">${j.jugadas} ${j.jugadas === 1 ? 'torre jugada' : 'torres jugadas'} por ${j.jugadores} ${j.jugadores === 1 ? 'jugador' : 'jugadores'}.</p>` : ''));
+    const l = j.top || []; pon('<ol>' + [0, 1, 2, 3, 4].map(i => fila(l[i], i)).join('') + '</ol>' + (j.jugadas ? `<p class="tr-pie">${j.jugadas} ${j.jugadas === 1 ? 'torre jugada' : 'torres jugadas'} por ${j.jugadores} ${j.jugadores === 1 ? 'jugador' : 'jugadores'}.</p>` : ''));
   }).catch(() => pon('<p class="tr-pie">Los récords se ven dentro del desafío.</p>'));
   const trae = u => new Promise((si, no) => { const s = document.createElement('script'); s.src = u; s.onload = si; s.onerror = no; document.head.append(s); });
   const escena = () => Promise.all([window.D9ST, fetch('/api/personaje').then(r => r.ok ? r.json() : null).catch(() => null), trae('personajes.js?v=13'), trae('nivel.js?v=2')]).then(async ([d, e]) => {
