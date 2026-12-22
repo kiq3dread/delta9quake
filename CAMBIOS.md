@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Portada: el desafío «la Torre Δ9» (`index.html`, `simulador.html`, `api/jugadas.js`)**
+- Bloque nuevo en la portada, justo debajo del de Temporada 1: qué es la torre, las reglas en corto, los 5 mejores récords con su foto de Steam y el botón «Entrar al desafío».
+- El botón lleva a `simulador.html#torre`: abre «Jugar online» y baja hasta la torre. Sin sesión, el login de Steam vuelve ahí mismo.
+- `GET /api/jugadas?torre=top`: los 5 mejores sin iniciar sesión (nick, foto, pisos, rounds y tiempo; nada más). Va en una URL aparte con caché de 1 minuto, así la vista con sesión (con tu puesto) nunca sale de la caché.
+
 **Jugar: desafío «la Torre Δ9» con récords (`api/_beta/jugar.html`, `api/jugadas.js`)**
 - Panel nuevo debajo de «Servidores online»: las reglas, el dibujo de los 7 pisos con el skill de cada uno, los 5 mejores récords y el botón «Entrar al desafío».
 - 7 pisos contra 7 jugadores del server: la lista de jugadores ordenada por skill se parte en 7 tramos y de cada tramo sale uno al azar (primero los que tienen arquetipo). Cada piso es al mejor de 3 en uno de los 7 mapas más chicos (por piso caminable), barajados en cada torre.

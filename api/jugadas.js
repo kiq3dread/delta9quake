@@ -6,6 +6,7 @@
 //     La manda cada navegador que jugó: la misma tabla da el mismo id y se guarda una vez (d9:pvp:todas, últimas 50; d9:pvp:p:<sh>, las de cada uno).
 //     det (opcional): { s: segundos, r: [[ganó quien juega 0/1, segundos, vida y armor con que quedó el ganador, daño, daño del rival]], w: {yo, el: {arma: [tiros, aciertos, daño]}}, m: {yo, el: {medalla: veces}} }
 //     rep (opcional): la grabación; lleva posiciones y tiros dentro del juego, nada de la cuenta
+//   GET  /api/jugadas?torre=top → { top: [5 mejores, con foto], jugadas, jugadores }: lo mismo sin sesión, para la portada (caché de 1 minuto)
 //   GET  /api/jugadas?torre=1 → { top: [5 mejores], yo: tu mejor torre con su puesto, jugadas, jugadores }: récords del desafío la Torre Δ9
 //   POST /api/jugadas { torre: 'empieza' } → { i }: anota cuándo empezó una torre (dura 6 horas y se usa una vez)
 //   POST /api/jugadas { torre: { i, p, rw, rl, d, a, s, c, x } } → { mejor, puesto }: cómo terminó. p: pisos superados (0 a 7), rw/rl: rounds ganados y perdidos,
@@ -80,14 +81,22 @@ function grabacion(b) {                            // que sea de verdad una grab
 
 module.exports = async (req, res) => {
   const { url, token } = base(), configured = !!(url && token);
-  const fin = (code, obj) => {
+  const fin = (code, obj, cache) => {
     res.statusCode = code;
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('Cache-Control', cache || 'private, no-store');
     res.end(JSON.stringify(obj));
   };
   try {
     if (req.method !== 'GET' && req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return fin(405, { error: 'método no permitido' }); }
+    if (req.method === 'GET' && new URL(req.url, 'http://x').searchParams.get('torre') === 'top') {      // la portada: los 5 mejores de la torre, sin sesión
+      if (!configured) return fin(503, { configured, error: 'falta conectar la base de datos' });
+      const [top, n, total] = await redis([['ZREVRANGE', T_TOP, 0, 4], ['GET', T_N], ['ZCARD', T_TOP]]);
+      const ids = top || [], det = ids.length ? (await redis([['HMGET', T_DET, ...ids]]))[0] || [] : [];
+      const av = (pi) => { const p = pi != null && (stats.players || []).find((x) => x.id === pi); return p && /^https:\/\//.test(p.avatar || '') ? p.avatar : null; };
+      const lista = ids.map((_, i) => { try { const x = JSON.parse(det[i]); return { n: x.n, p: x.p, rw: x.rw, rl: x.rl, s: x.s, x: x.x, av: av(x.pi) }; } catch { return null; } }).filter(Boolean);
+      return fin(200, { configured, top: lista, jugadas: +n || 0, jugadores: +total || 0 }, 'public, s-maxage=60, stale-while-revalidate=300');      // una URL aparte: la del jugador con sesión nunca sale de la caché
+    }
     const s = readSession(req);
     if (!s) return fin(401, { error: 'inicia sesión con Steam' });
     if (!configured) return fin(503, { configured, error: 'falta conectar la base de datos' });

@@ -2578,6 +2578,7 @@ function elegirReal(id, ya, solo) {                              // ya: partir d
 }
 const retratosReales = () => { if (REAL) document.querySelectorAll('#cab canvas').forEach(c => { const p = REAL[c.dataset.l][+c.dataset.i]; retrato(c, c.dataset.l, personajeDe(p), p.tipo); }); };
 // El juego (api/jugar.js, ya no hay página /jugar aparte) va en un marco: su menú se ve como parte de la página y, al jugar, el marco ocupa toda la pantalla.
+let IR_TORRE = location.hash === '#torre';      // desde la portada: abre Jugar y baja hasta el desafío de la torre
 function jugarDentro() {
   const caja = $('#jgo-c'); if (caja.firstChild) return;
   const f = document.createElement('iframe'); f.title = 'Jugar 1 contra 1'; f.allow = 'fullscreen; autoplay'; f.src = '/api/jugar?dentro=1';
@@ -2585,6 +2586,7 @@ function jugarDentro() {
     const d = f.contentDocument, menu = d && d.getElementById('menu'), juego = d && d.getElementById('juego');
     if (!menu || !juego) { f.remove(); $('#jgo').hidden = true; $('#jonline').hidden = false; return; }      // sesión vencida o error: queda la presentación, con su botón
     const alto = () => { if (menu.offsetHeight) caja.style.height = menu.offsetHeight + 'px'; }; new f.contentWindow.ResizeObserver(alto).observe(menu); alto();
+    const t = IR_TORRE && d.getElementById('torre'); IR_TORRE = false; if (t) setTimeout(() => scrollTo({top: f.getBoundingClientRect().top + scrollY + t.getBoundingClientRect().top - 70, behavior: 'smooth'}), 350);
     let y = 0; new f.contentWindow.MutationObserver(() => { const ya = !juego.hidden, r = document.documentElement; if (ya === r.classList.contains('en-juego')) return; if (ya) y = scrollY; r.classList.toggle('en-juego', ya); if (!ya) { scrollTo({top: y, behavior: 'instant'}); setTimeout(cargarOnline, 1500); } }).observe(juego, {attributes: true, attributeFilter: ['hidden']});
   };
   $('#jonline').hidden = true; $('#jgo').hidden = false; caja.append(f);
@@ -2593,7 +2595,7 @@ function cambiarModo(x) {
   MODO = x; const cl = document.querySelector('main').classList; cl.toggle('real', x === 'real'); cl.toggle('jugar', x === 'jugar');
   document.querySelectorAll('#modos button').forEach(b => { const si = b.dataset.modo === x; b.classList.toggle('on', si); b.setAttribute('aria-selected', si); });
   if (x === 'jugar') { REAL = null; $('#cab').hidden = true; $('#jonline').hidden = !!$('#jgo-c').firstChild; trabajo++; reiniciarArena(); history.replaceState(null, '', '#jugar');
-    SESION.then(() => { if (YO.logged) return jugarDentro(); $('#jon-ir').href = '/api/steam/login?next=' + encodeURIComponent('/simulador.html#jugar'); $('#jon-n').textContent = 'Para jugar se entra con Steam.'; }); }
+    SESION.then(() => { if (YO.logged) return jugarDentro(); $('#jon-ir').href = '/api/steam/login?next=' + encodeURIComponent(IR_TORRE ? '/simulador.html#torre' : '/simulador.html#jugar'); $('#jon-n').textContent = 'Para jugar se entra con Steam.'; }); }
   else if (x === 'real') { pintarReales(); if (!REAL) { trabajo++; reiniciarArena(); history.replaceState(null, '', '#partidas'); } }
   else { REAL = null; $('#cab').hidden = true; pintarSlots(); }
   verTodas = false; if (!MINI && !$('#ultimas').hidden) pintarPeleas();
@@ -2685,7 +2687,7 @@ function arrancar() {
     const va = location.hash.slice(1);                     // #partidas abre el apartado; #partida=ID, además, esa partida
     if (!leerHash()) { N = 1; await Promise.race([SESION, new Promise(r => setTimeout(r, 2500))]); if (!peleaInicial()) azar(); }      // si la sesión no responde, al azar
     $('#modos').hidden = false; pintarMapas(); cambiarModo('armar');
-    if (va === 'jugar') cambiarModo('jugar');
+    if (va === 'jugar' || va === 'torre') cambiarModo('jugar');
     if (va.startsWith('partida')) { cambiarModo('real');
       if (elegirReal(+new URLSearchParams(va).get('partida'))) document.fonts.ready.then(() => setTimeout(() => { if (scrollY < 40) $('#cab').scrollIntoView({block: 'start'}); }, 150));      // un link a una partida baja hasta ella
     }

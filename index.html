@@ -473,6 +473,30 @@
 <style>/* menú con 7 enlaces: que quepa entero en todos los anchos */
 @media (min-width:861px) and (max-width:1120px){.nav{font-size:.7rem;letter-spacing:.04em;gap:1rem}}
 @media (min-width:861px) and (max-width:960px){.nav{font-size:.66rem;letter-spacing:0;gap:.8rem}}
+  /* desafío: la Torre Δ9 (el juego está en simulador.html#torre; los récords, de /api/jugadas?torre=top) */
+  .torre{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.6rem;align-items:center;margin:0 0 1.6rem;padding:1.6rem 1.5rem;border:1px solid rgba(169,77,255,.55);border-radius:12px;background:radial-gradient(120% 140% at 100% 0,rgba(169,77,255,.22),transparent 55%),linear-gradient(135deg,#1a1526,#141519 60%)}
+  .tr-x{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
+  .tr-tag{font:700 .68rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#0b0c0f;background:#c9a8ff;padding:.22rem .6rem;border-radius:4px}
+  .torre h2{font:700 clamp(1.6rem,3.2vw,2.3rem)/1.05 var(--display);letter-spacing:.04em;color:#fff;text-wrap:balance}.torre h2 b{color:#c9a8ff}
+  .tr-sub{color:#e4e2dd;font-size:1.02rem;line-height:1.5}.tr-sub b{color:#ffb020;white-space:nowrap}
+  .tr-reglas{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+  .tr-reglas li{font:600 .76rem var(--body);color:#d8d0ea;background:rgba(169,77,255,.14);border:1px solid rgba(169,77,255,.35);padding:.28rem .6rem;border-radius:999px}
+  .torre .btn.tr-go{border-color:#a94dff;background:linear-gradient(90deg,#6d3cff,#a94dff);color:#fff;font-size:.8rem;letter-spacing:.1em;padding:.85rem 1.2rem}.torre .btn.tr-go:hover{filter:brightness(1.12)}
+  .tr-r{display:grid;grid-template-columns:76px minmax(0,1fr);gap:1rem;align-items:center}
+  .tr-pisos{display:flex;flex-direction:column;align-items:center;gap:3px}.tr-pisos i{display:block;height:11px;border-radius:3px;background:linear-gradient(90deg,#3a2858,#6d3cff);opacity:.55}
+  .tr-pisos i:first-child{background:linear-gradient(90deg,#ffb020,#ffd76a);opacity:1;box-shadow:0 0 12px rgba(255,176,32,.5)}
+  .tr-top h3{font:700 .72rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#a8a2b8;margin:0 0 .5rem}
+  .tr-top ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
+  .tr-top li{display:grid;grid-template-columns:1.2rem 26px minmax(0,1fr) auto;gap:.55rem;align-items:center;padding:.35rem .55rem;border-radius:8px;background:rgba(11,12,16,.55);border:1px solid #2a2438;font-size:.88rem}
+  .tr-top li:first-child{border-color:rgba(255,176,32,.5)}
+  .tr-n{font:700 .8rem var(--display);color:#a8a2b8;text-align:center}
+  .tr-f{width:26px;height:26px;border-radius:6px;overflow:hidden;display:grid;place-items:center;background:#1e2230;color:#8b93a0;font:700 .75rem var(--body)}.tr-f img{width:100%;height:100%;object-fit:cover;display:block}
+  .tr-q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f3f1ec;font-weight:600}.tr-q small{display:block;color:#8b93a0;font-weight:400;font-size:.72rem}
+  .tr-p{font:700 .92rem var(--display);color:#c9a8ff;white-space:nowrap}.tr-p.ok{color:#ffb020}
+  .tr-vacio{color:#b4b0bf;font-size:.9rem;line-height:1.5}
+  .tr-pie{margin-top:.5rem;color:#8b93a0;font-size:.76rem}
+  @media(max-width:860px){.torre{grid-template-columns:minmax(0,1fr);padding:1.2rem 1.1rem}}
+  @media(max-width:420px){.tr-r{grid-template-columns:minmax(0,1fr)}.tr-pisos{display:none}}
 </style>
 </head>
 <body>
@@ -507,6 +531,19 @@
     <span class="t1-fecha">17 de diciembre al 16 de enero · <span data-temp1></span></span>
     <span class="t1-go">Entrar al desafío →</span>
   </a>
+  <section class="torre" aria-labelledby="torre-t">
+    <div class="tr-x">
+      <span class="tr-tag">Nuevo · Desafío del simulador</span>
+      <h2 id="torre-t">La Torre <b>Δ9</b></h2>
+      <p class="tr-sub">Sube <b>7 pisos</b> peleando contra 7 jugadores del server, del más fácil al más difícil. <b>Una sola vida</b>: si caes, vuelves a empezar.</p>
+      <ul class="tr-reglas"><li>Al mejor de 3 rounds</li><li>Mapas chicos</li><li>Rivales con su arquetipo</li><li>Récords del clan</li></ul>
+      <a class="btn tr-go" href="simulador.html#torre">▶ Entrar al desafío</a>
+    </div>
+    <div class="tr-r">
+      <div class="tr-pisos" aria-hidden="true"><i style="width:34%"></i><i style="width:45%"></i><i style="width:56%"></i><i style="width:67%"></i><i style="width:78%"></i><i style="width:89%"></i><i style="width:100%"></i></div>
+      <div class="tr-top" id="torreTop"><h3>Récords de la torre</h3><p class="tr-vacio">Cargando…</p></div>
+    </div>
+  </section>
   <section class="simp" aria-labelledby="simp-t">
     <div class="simp-v" id="simp">
       <a class="simp-art" href="simulador.html#partidas" aria-label="Abrir el simulador"><img src="img/sim-primera.webp" width="960" height="540" alt="Una pelea del simulador vista en primera persona" loading="lazy"><span class="simp-pie">Partida real en Thunderstruck</span></a>
@@ -688,6 +725,23 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
   const barra = () => { cuadro = 0; const v = V[va]; if (v && v.duration) B[va].firstChild.style.transform = `scaleX(${v.currentTime / v.duration})`; if (corre && seVe) cuadro = requestAnimationFrame(barra); };
   new IntersectionObserver(e => { seVe = e[e.length - 1].isIntersecting; anda(); if (!cuadro) barra(); }, {threshold: .25}).observe(art);
   P.addEventListener('click', () => { if (!cuadro) barra(); });
+})();
+</script>
+<script>
+// la Torre Δ9: los 5 mejores (nick, foto de Steam, pisos, rounds y tiempo). Sin sesión: /api/jugadas?torre=top
+(() => {
+  const caja = document.getElementById('torreTop'); if (!caja) return;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+  const reloj = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const pon = html => { caja.innerHTML = '<h3>Récords de la torre</h3>' + html; };
+  fetch('/api/jugadas?torre=top').then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+    const l = (j.top || []).slice(0, 5);
+    if (!l.length) return pon('<p class="tr-vacio">Todavía nadie sube la torre. ¡El primero queda arriba de todos!</p>');
+    pon('<ol>' + l.map((x, i) => {
+      const ini = esc(((x.n || '').match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase()), f = /^https:\/\//.test(x.av || '') ? `<img src="${esc(x.av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('${ini}')">` : ini;
+      return `<li><span class="tr-n">${i + 1}</span><span class="tr-f">${f}</span><span class="tr-q">${esc(x.n)}<small>${+x.rw}–${+x.rl} en rounds · ${reloj(+x.s || 0)}${x.x ? ' · abandonó' : ''}</small></span><span class="tr-p${+x.p === 7 ? ' ok' : ''}">${+x.p === 7 ? '★ 7/7' : `${+x.p}/7`}</span></li>`;
+    }).join('') + '</ol>' + (j.jugadas ? `<p class="tr-pie">${j.jugadas} ${j.jugadas === 1 ? 'torre jugada' : 'torres jugadas'} por ${j.jugadores} ${j.jugadores === 1 ? 'jugador' : 'jugadores'}.</p>` : ''));
+  }).catch(() => pon('<p class="tr-vacio">Los récords se ven dentro del simulador.</p>'));
 })();
 </script>
 <script src="live.js?v=9"></script>
