@@ -1953,13 +1953,13 @@ const quien = p => { const j = p.q && porSh(p.q);          // reconocido por su 
 // Cada partida dice qué fue: PvE (una persona contra el avatar IA de un jugador, api/jugadas.js), PvP online (personas contra personas
 // en las salas del PC del clan: todavía no se guardan) o IA vs IA (las simulaciones, api/peleas.js).
 // Al tocar una se abre su detalle con el estilo de una partida de Estadísticas.
-let ONLINE = [], JUGT = null, MEZCLA = false, SOLO_MIAS = false, ABIERTA = null;
+let ONLINE = [], PVP = [], JUGT = null, MEZCLA = false, SOLO_MIAS = false, ABIERTA = null;
 async function cargarOnline() {                            // solo con sesión de Steam; sin ella /api/jugadas responde 401
-  if (!YO.logged) { ONLINE = null; JUGT = null; return pintarPeleas(); }
+  if (!YO.logged) { ONLINE = null; PVP = []; JUGT = null; return pintarPeleas(); }
   const x = await pedir('/api/jugadas');
   if (x.ok && x.j.configured) {
     const v = new Map(); [...(x.j.mias || []), ...(x.j.todas || [])].forEach(p => { if (!v.has(p.i)) v.set(p.i, p); else if (p.mia) v.get(p.i).mia = true; });
-    ONLINE = [...v.values()]; JUGT = x.j.total;
+    ONLINE = [...v.values()]; JUGT = x.j.total; PVP = x.j.pvp || [];
   } else ONLINE = x.ok ? [] : null;
   pintarPeleas();
 }
@@ -1980,10 +1980,12 @@ const relojx = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart
 function listaPeleas() {
   const sims = (PELEAS || []).filter(p => [...p.r, ...p.b].every(porSh) && (D9M.POR_ID[p.m] || NOMBRES[p.m])).map(p => Object.assign(p, {key: 's' + p.t + p.r.join('')}));
   const onl = (ONLINE || []).map(p => ({o: 1, key: 'o' + p.i, raw: p, t: +p.f || 0, r: ['n:' + p.pi + ':' + p.n], b: ['n:' + p.ri + ':' + p.r], s: [+p.y || 0, +p.e || 0], m: p.m, mia: p.mia}));
-  return [...sims, ...onl];
+  const pvp = (PVP || []).map(p => { const t = p.t || [], g = p.rota ? t.find(x => x.g) : null, de = q => t.filter(x => x.eq === q).map(x => 'n::' + x.n);
+    return {pvp: 1, key: 'v' + p.i, raw: p, t: +p.f || 0, m: p.m, mia: p.mia, r: g ? ['n::' + g.n] : de('rojo'), b: g ? t.filter(x => x !== g).map(x => 'n::' + x.n) : de('azul'), s: g ? [g.rw, g.rl] : [p.sc[0], p.sc[1]]}; });
+  return [...sims, ...onl, ...pvp];
 }
-const nomP = k => { if (k.startsWith('n:')) { const [, id, ...n] = k.split(':'); return aStats(+id, esc(n.join(':'))); } return aStats(porSh(k).id, esc(limpio(porSh(k).name))); };
-const puedeRep = p => !p.o && p.r.length === p.b.length && p.r.length <= 4 && [...p.r, ...p.b].every(x => POR_ID[porSh(x).id]);
+const nomP = k => { if (k.startsWith('n:')) { const [, id, ...n] = k.split(':'), nn = n.join(':'), j = id ? null : (D.players || []).find(p => limpio(p.name) === nn); return aStats(j ? j.id : +id, esc(nn)); } return aStats(porSh(k).id, esc(limpio(porSh(k).name))); };
+const puedeRep = p => !p.o && !p.pvp && p.r.length === p.b.length && p.r.length <= 4 && [...p.r, ...p.b].every(x => POR_ID[porSh(x).id]);
 function pintarPeleas() {
   if (MINI) return;
   $('#ultimas').hidden = false;
@@ -1992,9 +1994,9 @@ function pintarPeleas() {
   document.querySelectorAll('#ult-f [data-f=aca],#ult-f [data-f=todas]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.f === 'todas') === MEZCLA));
   $('#ult-aca').textContent = {armar: 'Armar pelea', real: 'Partidas reales', jugar: 'Online'}[MODO] || 'De este apartado';
   $('#ult-mias').hidden = !YO.logged; $('#ult-mias').setAttribute('aria-pressed', SOLO_MIAS);
-  const mio = p => p.o ? p.mia : !!(YO.logged && p.q && p.q === YO.sh);
+  const mio = p => p.o || p.pvp ? p.mia : !!(YO.logged && p.q && p.q === YO.sh);
   const l = listaPeleas().filter(p => (ap === 'todas' || apartadoDe(p) === ap) && (!SOLO_MIAS || mio(p))).sort((x, y) => y.t - x.t);
-  $('#ult-yo').innerHTML = ap === 'jugar' || ap === 'todas' ? (YO.logged ? 'Toca una partida para ver su detalle completo y, si se grabó, su repetición. Las PvP online (contra otras personas) todavía no se guardan.' : '<a href="/api/steam/login?next=/simulador.html%23jugar">Entra con Steam</a> para ver las partidas PvE y jugar online.')
+  $('#ult-yo').innerHTML = ap === 'jugar' || ap === 'todas' ? (YO.logged ? 'Toca una partida para ver su detalle completo y, si se grabó, su repetición. Las PvP online se guardan desde el 22-12.' : '<a href="/api/steam/login?next=/simulador.html%23jugar">Entra con Steam</a> para ver las partidas PvE y jugar online.')
     : YO.logged ? `Las que hagas salen a nombre de <b>${esc(limpio((yoP() || YO).name))}</b>. Toca una para ver su detalle.` : YO.configured ? '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para que tus peleas salgan con tu nombre.' : '';
   if (!l.length) {
     const caido = ap === 'jugar' ? ONLINE === null && YO.logged : !PELEAS;
@@ -2012,7 +2014,7 @@ function pintarPeleas() {
   if (ABIERTA && !vista.some(p => p.key === ABIERTA)) ABIERTA = null;
   $('#ult-l').innerHTML = vista.map(p => {
     const gr = p.s[0] > p.s[1], q = p.raw;
-    const pie = p.o ? `Daño: <b>${nfx(q.dy)}</b> – <b>${nfx(q.de)}</b>${DIFN[q.dif] ? ` · rival en dificultad ${DIFN[q.dif]}` : ''}` : `Más daño: <b>${nomP(p.mvp)}</b><br>La hizo: ${quien(p)}${p.sola ? ' · no se guardó' : ''}`;
+    const pie = p.pvp ? `${q.rota ? `1v1 rotativo · ${q.t.length} jugadores · ${Math.round(q.rota / 60)} min` : 'Clan Arena por equipos'}${q.sala ? ' · ' + esc(q.sala) : ''}` : p.o ? `Daño: <b>${nfx(q.dy)}</b> – <b>${nfx(q.de)}</b>${DIFN[q.dif] ? ` · rival en dificultad ${DIFN[q.dif]}` : ''}` : `Más daño: <b>${nomP(p.mvp)}</b><br>La hizo: ${quien(p)}${p.sola ? ' · no se guardó' : ''}`;
     const bot = `<button class="btn" type="button" data-det="${p.key}" aria-expanded="${ABIERTA === p.key}">${ABIERTA === p.key ? 'Cerrar ▴' : 'Detalle ▾'}</button>` +
       (p.o && q.ver ? `<button class="btn" type="button" data-ver="${p.key}" title="Ver la grabación en primera persona">▶ Ver</button>` : '') +
       (puedeRep(p) ? `<button class="btn" type="button" data-rep="${p.key}" title="Cargar estos equipos en el simulador">↻ Revancha</button>` : '');
@@ -2048,7 +2050,7 @@ async function verOnline(p, b) {                           // la grabación se v
 function detalleP(p) {
   const gr = p.s[0] > p.s[1], fecha = new Date(p.t).toLocaleString('es-CL', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false});
   const sc = `<div class="pd-sc"><span class="r${gr ? '' : ' pierde'}">${p.s[0]}</span><i>–</i><span class="b${gr ? ' pierde' : ''}">${p.s[1]}</span></div>`;
-  return p.o ? detPve(p, sc, fecha) : detSim(p, sc, fecha);
+  return p.pvp ? detPvp(p, sc, fecha) : p.o ? detPve(p, sc, fecha) : detSim(p, sc, fecha);
 }
 const caja = (t, b, s) => `<div><small>${t}</small><b>${b}</b>${s ? `<span>${s}</span>` : ''}</div>`;
 function detPve(p, sc, fecha) {
@@ -2076,6 +2078,18 @@ function detPve(p, sc, fecha) {
     <div class="pd-a">${q.ver ? `<button class="btn main" type="button" data-ver="${p.key}">▶ Ver repetición</button>` : '<span class="muted" style="font-size:.78rem">Esta partida no tiene grabación.</span>'}</div>
     ${tabla}${rounds}${armas}
     <p class="pd-n">Una persona contra el avatar IA de ${el}: el rival lo maneja el simulador con la puntería real de ese jugador. ${x ? '' : 'Es anterior al 21-12: solo se guardó el resultado. '}El resultado lo manda el navegador de quien jugó: es historial, no cuenta para el ranking.</p>`;
+}
+function detPvp(p, sc, fecha) {
+  const q = p.raw, t = q.t.slice(), nm = x => nomP('n::' + x.n), top = f => t.slice().sort(f)[0], EQN = {rojo: 'Equipo rojo', azul: 'Equipo azul', cola: 'En la cola'};
+  const g = q.rota ? t.find(x => x.g) : null, dmg = top((a, b) => b.dmg - a.dmg), kil = top((a, b) => b.k - a.k || a.m - b.m);
+  const cajas = [caja('Ganó', g ? nm(g) : EQN[q.gana], g ? `${g.rw} rounds ganados y ${g.rl} perdidos` : `${q.sc[0]} – ${q.sc[1]} en rounds`), caja('Más daño', nm(dmg), `${nfx(dmg.dmg)} de daño`), caja('Más kills', nm(kil), `${kil.k} kills y ${kil.m} muertes`)];
+  const fila = x => `<tr class="${x.eq === 'azul' ? 'b' : x.eq === 'rojo' ? 'r' : ''}"><td>${nm(x)}${x.g ? ' <span class="w">ganó</span>' : ''}</td>${q.rota ? `<td>${x.rw}</td><td>${x.rl}</td>` : ''}<td>${x.k}</td><td>${x.m}</td><td>${nfx(x.dmg)}</td></tr>`;
+  const cab = `<tr><th>Jugador</th>${q.rota ? '<th>Ganados</th><th>Perdidos</th>' : ''}<th>Kills</th><th>Muertes</th><th>Daño</th></tr>`;
+  const tablas = q.rota ? `<h4>Jugadores <small>1v1 rotativo: el que pierde el round va a la cola</small></h4><div class="tw"><table>${cab}${t.sort((a, b) => b.rw - a.rw || a.rl - b.rl || b.dmg - a.dmg).map(fila).join('')}</table></div>`
+    : ['rojo', 'azul'].map(e => `<h4>${EQN[e]}${q.gana === e ? ' <small class="gana">ganó</small>' : ''}</h4><div class="tw"><table>${cab}${t.filter(x => x.eq === e).sort((a, b) => b.dmg - a.dmg).map(fila).join('') || '<tr><td>—</td></tr>'}</table></div>`).join('');
+  return `<div class="pd-h"><div><small>${MARCA.pvp[1]}${q.sala ? ' · ' + esc(q.sala) : ''} · ${fecha}${q.rota ? ' · ' + Math.round(q.rota / 60) + ' minutos' : ''}</small><h3>${esc(nombreMapa(p.m))}</h3></div>${sc}</div>
+    <div class="pd-b">${cajas.join('')}</div>${tablas}
+    <p class="pd-n">Personas contra personas en las salas online del clan. El resultado lo mandan los navegadores de quienes jugaron: es historial, no cuenta para el ranking. Las PvP todavía no se graban para verlas de nuevo.</p>`;
 }
 function detSim(p, sc, fecha) {
   const x = p.x, n = p.s[0] + p.s[1], todos = [...p.r, ...p.b], st = sh => x && x.p[todos.indexOf(sh)];

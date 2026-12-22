@@ -354,7 +354,16 @@
   }
 
   // ===================== pantallas =====================
+  async function guardaPvp(R, m) {                // la tabla final la manda cada navegador que jugó; api/jugadas.js junta las repetidas
+    try {
+      const t = (m.tabla || []).slice(0, 8).map(p => ({n: String(p.n || '').slice(0, 32), eq: p.eq, k: p.k | 0, m: p.m | 0, dmg: Math.round(p.dmg) | 0, rw: p.rw | 0, rl: p.rl | 0, g: m.rota && p.id === m.gana ? 1 : 0}));
+      if (t.length < 2) return;
+      const r = await fetch('/api/jugadas', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pvp: {sala: R.sala.nombre, mapa: J.m.id, rota: m.rota ? Math.round(m.rota) : 0, sc: [m.sc.rojo | 0, m.sc.azul | 0], gana: m.rota ? '' : m.gana, tabla: t}})});
+      if (r.ok && parent !== window && parent.D9ONLINE) parent.D9ONLINE();
+    } catch { /* no se guardó: el juego sigue igual */ }
+  }
   function final(R, m) {
+    guardaPvp(R, m);
     J.fase = R.fase = 'final'; R.sc = m.sc; marcador(R); if (document.pointerLockElement) document.exitPointerLock();
     if (m.rota) {
       const gano = m.gana === R.yo, c = m.tabla.find(p => p.id === m.gana); if (gano) D9S.ganar(); D9S.decir(voz(J.yo), gano ? 'gana' : 'muerte', 'yo', {espera: .4});

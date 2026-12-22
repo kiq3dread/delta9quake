@@ -2,6 +2,8 @@
 //   GET  /api/jugadas  → { configured, total: {j, g, d}, mias: [...], todas: [...] }
 //   GET  /api/jugadas?rep=<i> → { rep }: la grabación de una partida (JSON comprimido con gzip, en base64)
 //   POST /api/jugadas { rival: <id de stats.json>, mapa, yo, el, danoYo, danoEl, medallas, dif, det, rep }
+//   POST /api/jugadas { pvp: { sala, mapa, rota, sc: [rojo, azul], gana, tabla: [{n, eq, k, m, dmg, rw, rl, g}] } } → una partida PvP de las salas online (online.js).
+//     La manda cada navegador que jugó: la misma tabla da el mismo id y se guarda una vez (d9:pvp:todas, últimas 50; d9:pvp:p:<sh>, las de cada uno).
 //     det (opcional): { s: segundos, r: [[ganó quien juega 0/1, segundos, vida y armor con que quedó el ganador, daño, daño del rival]], w: {yo, el: {arma: [tiros, aciertos, daño]}}, m: {yo, el: {medalla: veces}} }
 //     rep (opcional): la grabación; lleva posiciones y tiros dentro del juego, nada de la cuenta
 // Quién jugó sale de la cookie firmada; nunca se guarda ni se devuelve el Steam ID (solo la huella sh, y no sale de aquí).
@@ -45,6 +47,15 @@ function detalle(d, c) {                           // solo números y nombres co
   }
   return x;
 }
+function pvpLimpia(c) {                           // solo números, nombres limpios y equipos conocidos
+  if (!c || typeof c !== 'object' || !Array.isArray(c.tabla) || c.tabla.length < 2 || c.tabla.length > 8) return null;
+  const EQ = ['rojo', 'azul', 'cola'], t = c.tabla.map((p) => p && typeof p === 'object' && EQ.includes(p.eq) && [p.k, p.m, p.dmg, p.rw, p.rl].every((v) => entero(v, 100000)) && (p.g === 0 || p.g === 1)
+    ? { n: limpio(p.n) || 'Jugador', eq: p.eq, k: p.k, m: p.m, dmg: p.dmg, rw: p.rw, rl: p.rl, g: p.g } : null);
+  if (t.some((x) => !x) || !Array.isArray(c.sc) || c.sc.length !== 2 || !c.sc.every((v) => entero(v, 100))) return null;
+  const rota = entero(c.rota, 7200) ? c.rota : 0, gana = ['rojo', 'azul'].includes(c.gana) ? c.gana : '';
+  if (rota ? t.filter((x) => x.g).length !== 1 : !gana) return null;
+  return { sala: limpio(c.sala).slice(0, 40), m: /^[a-z0-9_.-]{1,40}$/i.test(String(c.mapa)) ? String(c.mapa) : '', rota, sc: [c.sc[0], c.sc[1]], gana, t };
+}
 function grabacion(b) {                            // que sea de verdad una grabación y no otra cosa ni algo que al abrirse sea enorme
   if (typeof b !== 'string' || b.length > 600000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b)) return null;
   try { const j = JSON.parse(zlib.gunzipSync(Buffer.from(b, 'base64'), { maxOutputLength: 6e6 }).toString('utf8')); return j && j.v === 1 && Array.isArray(j.r) && j.r.length <= 13 ? b : null; } catch { return null; }
@@ -72,14 +83,23 @@ module.exports = async (req, res) => {
         const [rep] = await redis([['GET', repDe(pide)]]);
         return rep ? fin(200, { rep }) : fin(404, { error: 'esa grabación ya no está' });
       }
-      const [mias, todas, plano, reps] = await redis([['LRANGE', MIAS, 0, 29], ['LRANGE', TODAS, 0, 29], ['HGETALL', TOTAL], ['LRANGE', REPS, 0, N_REPS - 1]]);
+      const [mias, todas, plano, reps, pvp, pvpMias] = await redis([['LRANGE', MIAS, 0, 29], ['LRANGE', TODAS, 0, 29], ['HGETALL', TOTAL], ['LRANGE', REPS, 0, N_REPS - 1], ['LRANGE', 'd9:pvp:todas', 0, 29], ['LRANGE', 'd9:pvp:p:' + sh, 0, 49]]);
       const hay = new Set(reps || []), lee = (l) => (l || []).map((x) => { try { const { sh: de, ...p } = JSON.parse(x); return { ...p, mia: de === sh, ver: hay.has(p.i) }; } catch { return null; } }).filter(Boolean);
       const total = { j: 0, g: 0, d: 0 }; for (let i = 0; i < (plano || []).length; i += 2) if (plano[i] in total) total[plano[i]] = +plano[i + 1] || 0;
-      return fin(200, { configured, total, mias: lee(mias), todas: lee(todas) });
+      const yoPvp = new Set(pvpMias || []), lpvp = (pvp || []).map((x) => { try { const p = JSON.parse(x); return { ...p, mia: yoPvp.has(p.i) }; } catch { return null; } }).filter(Boolean);
+      return fin(200, { configured, total, mias: lee(mias), todas: lee(todas), pvp: lpvp });
     }
 
     if (req.headers.origin !== origin(req)) return fin(403, { error: 'origen no permitido' });   // solo desde nuestra página
     let c; try { c = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { c = null; }
+    if (c && c.pvp) {
+      const p = pvpLimpia(c.pvp); if (!p) return fin(400, { error: 'partida no válida' });
+      const i = crypto.createHash('sha256').update(JSON.stringify(p)).digest('hex').slice(0, 16), MIAS_PVP = 'd9:pvp:p:' + sh;
+      const [nueva] = await redis([['SET', 'd9:pvp:x:' + i, 1, 'NX', 'EX', 86400]]);
+      const cmds = [['LREM', MIAS_PVP, 0, i], ['LPUSH', MIAS_PVP, i], ['LTRIM', MIAS_PVP, 0, 49]];
+      if (nueva) cmds.push(['LPUSH', 'd9:pvp:todas', JSON.stringify({ i, f: Date.now(), ...p })], ['LTRIM', 'd9:pvp:todas', 0, 49]);
+      await redis(cmds); return fin(200, { configured, ok: true, i });
+    }
     const jugadores = stats.players || [], rival = c && jugadores.find((p) => p.id === c.rival), meta = c && Math.max(c.yo, c.el);
     if (!rival || !/^[a-z0-9_-]{2,40}$/i.test(String(c.mapa)) || !entero(c.yo, 7) || !entero(c.el, 7) || c.yo === c.el || ![3, 5, 7].includes(meta)
       || !entero(c.danoYo, 20000) || !entero(c.danoEl, 20000) || !entero(c.medallas, 500) || ![0.6, 1, 1.25].includes(c.dif)) return fin(400, { error: 'partida no válida' });

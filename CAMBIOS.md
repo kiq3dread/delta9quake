@@ -4,9 +4,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar online: las partidas PvP del minijuego se guardan y salen en la lista del Simulador (`online.js?v=3`, `api/jugadas.js`, `simulador.html`)**
+- Al terminar una partida en las salas online del minijuego, el navegador de cada jugador manda la tabla final (nombre, equipo, kills, muertes, daño y rounds ganados y perdidos; nada de la cuenta). La misma tabla se guarda una sola vez: `d9:pvp:todas` (últimas 50) y `d9:pvp:p:<sh>` (las de cada uno).
+- En la lista salen como **PvP online**, con la sala y el modo (1v1 rotativo o por equipos). El detalle muestra quién ganó, quién hizo más daño y más kills, y la tabla de jugadores. Cuentan para «Solo las mías». Todavía no se graban para verlas de nuevo.
+- Es historial: el resultado lo mandan los navegadores, no cuenta para el ranking. No cambia nada en el PC ni en los servidores de Quake Live.
+
 **Simulador: una sola lista de partidas con su tipo (PvE, PvP online o IA vs IA) y el detalle de cada una (`simulador.html`, `api/peleas.js`, `api/_beta/jugar.html`)**
 - «Partidas jugadas» del juego y la lista del Simulador ahora son una sola, abajo de la página. Dentro del Simulador el juego ya no muestra la suya; fuera de él sigue igual.
-- Cada partida dice qué fue: **PvE · vs avatar IA** (una persona contra la simulación de un jugador), **PvP online** (personas contra personas en las salas del clan) o **IA vs IA** (las simulaciones, con MATCH o RETO si corresponde). Las PvP todavía no se guardan: las salas corren en el PC del clan y no le mandan el resultado a la página.
+- Cada partida dice qué fue: **PvE · vs avatar IA** (una persona contra la simulación de un jugador), **PvP online** (personas contra personas en las salas del clan) o **IA vs IA** (las simulaciones, con MATCH o RETO si corresponde). Las PvP se guardan desde la entrada de arriba.
 - Al tocar una partida se abre su detalle con el estilo de una partida de Estadísticas: marcador grande, quién ganó, mejor round, mejor puntería, medallas, tabla de jugadores (rounds, daño, daño por round, precisión, mejor arma), round por round y armas de cada uno. Las PvE con grabación tienen «▶ Ver repetición», que se abre en el juego; las IA vs IA tienen «↻ Simularla de nuevo».
 - Desde hoy las peleas IA vs IA guardan el detalle de cada jugador (daño, kills, muertes, daño recibido, tiros, aciertos y arma con más kills). Las anteriores solo tienen el marcador y quién hizo más daño.
 - Botón «Solo las mías» (con sesión de Steam) y, en «Jugar online», tus totales de PvE.
