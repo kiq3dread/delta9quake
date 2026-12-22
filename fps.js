@@ -176,6 +176,11 @@
       l.push(p[0] + X[0] * x + Y[0] * y + Z[0] * z, p[1] + X[1] * x + Y[1] * y + Z[1] * z, p[2] + X[2] * x + Y[2] * y + Z[2] * z, m[i + 6] * luz, m[i + 7] * luz, m[i + 8] * luz, 1, 0, 0);
     }
   }
+  // humo del que fuma (D9P.humos): l, las bocanadas en pixeles del dibujo; pie, sus pies; mira: 1 o -1 si la figura va en espejo
+  function humo(l, pie, mira) {
+    const {R, F} = ahora, m = Math.hypot(R[0], R[1]) || 1;
+    for (const h of l) { const d = (h.x + .5 - 8) * 2.8 * mira; punto([pie[0] + R[0] / m * d - F[0] * 5, pie[1] + R[1] / m * d - F[1] * 5, pie[2] + (20 - h.y) * 2.8], h.r * 5.4 + 1.5, h.c, Math.min(.85, h.a * 1.2)); }
+  }
   // figura de cara a la cámara y siempre derecha. im: () => canvas; pie: posición de los pies
   function sprite(clave, im, pie, ancho, alto, o = {}) { figs.push({clave, im, pie, ancho, alto, o}); }
   function subir(e) {                                       // deja el mapa en la tarjeta de video: una textura por cuadro de la imagen y otra con todas las luces
@@ -249,5 +254,5 @@
     g.disable(g.CULL_FACE);
     return cv;
   }
-  window.D9F = {suave: true, aerea, CUERPO, OJOS, cargar, empieza, sprite, punto, disco, marca, malla, rayo, tira, lg, proy, fin, mas, sirve: () => !!iniciar(), ejes: () => ahora};
+  window.D9F = {suave: true, aerea, CUERPO, OJOS, cargar, empieza, sprite, humo, punto, disco, marca, malla, rayo, tira, lg, proy, fin, mas, sirve: () => !!iniciar(), ejes: () => ahora};
 })();

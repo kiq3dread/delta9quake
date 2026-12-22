@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador y Jugar: el Rastaman ahora es raggamuffin, fuma y tose (`personajes.js?v=12`, `sonido.js?v=19`, `fps.js?v=7`, `online.js?v=11`)**
+- Voz nueva en inglés con acento jamaicano: 12 frases y la tos en `voces/rastaman.d9v`. La de siempre, en español, quedó en `voces/rastaman-es.d9v` con la misma tos al final.
+- Fuma cada pocos segundos y cada vez que usa su poder. A la tercera calada suelta una nube, se dobla y tose cuatro veces. Se ve desde arriba, en primera persona, en Jugar, en el perfil, al elegir avatar y en su baile de victoria. Es solo adorno: no tapa la mira ni cambia la pelea.
+- Idioma de su voz: kikedread puede cambiarlo entre Raggamuffin y Español en su perfil y en «Tu personaje». Nadie más ve los botones, y `/api/personaje` (`{voz}`) rechaza el cambio a otras cuentas. Todos escuchan el idioma que eligió. Se guarda junto a los avatares (`d9:personajes`, campo `voz:<sh>`).
+- Los personajes que fuman llevan `fuma: true` en `personajes.js`; los que tienen otra cantidad de frases, su tabla en `PROPIAS` (`sonido.js`).
+
 - **La Torre Δ9, arte nuevo** (portada, Jugar online y la animación de entrada).
   - Animación: el logo THC va grande dentro de la torre, arriba de los pisos, y se prende al final de la subida. Antes de subir se presenta el retador (avatar, foto, nick, skill, arquetipo, los 6 atributos y daño por round, precisión, K/D y victorias); en la vista final su ficha queda junto al botón de comenzar.
   - Portada: recuadro con la torre animada (7 jugadores al azar en cada vuelta) y el top 3. Un clic en cualquier parte lleva al desafío.

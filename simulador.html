@@ -203,6 +203,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .hex{width:100%;max-width:360px;margin:0 auto;height:auto}.hr{fill:none;stroke:rgba(255,255,255,.13)}.hr.fuera{stroke:#3fd8e0;stroke-width:1.6}.hp{fill:none;stroke:rgba(236,235,231,.6);stroke-dasharray:2 4}.hv{fill:rgba(222,52,36,.42);stroke:#ff6a3d;stroke-width:2;stroke-linejoin:round}
 .hn{font:600 11px var(--display);fill:var(--fg)}.hx{font:700 14px var(--mono);fill:#3fd8e0}
 @media (max-width:1000px){.mio-f{grid-template-columns:210px minmax(0,1fr)}.mio-h6{grid-column:1/-1}}
+.voz-r{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap}.voz-r small{font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.voz-r button{font:600 .7rem var(--body);padding:.28rem .55rem;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}.voz-r button[aria-pressed=true]{border-color:#4ade6b;color:#4ade6b;background:rgba(74,222,107,.1)}.voz-r button:disabled{opacity:.5;cursor:default}
 @media (max-width:620px){.mio-f{grid-template-columns:minmax(0,1fr)}.mio-c canvas{width:108px;height:132px}}
 .mio>.btn{align-self:flex-start}
 .pjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.55rem}
@@ -568,13 +569,13 @@ main:not(.real) #reales{display:none!important}
   </section>
 </div></footer>
 
-<script src="personajes.js?v=11"></script>
+<script src="personajes.js?v=12"></script>
 <script src="mapas.js?v=1"></script>
 <script src="pisos.js?v=2"></script>
-<script src="fps.js?v=6"></script>
+<script src="fps.js?v=7"></script>
 <script src="mapas_lista.js?v=8"></script>
 <script src="jugadas.js?v=1"></script>
-<script src="sonido.js?v=18"></script>
+<script src="sonido.js?v=19"></script>
 <script src="nivel.js?v=2"></script>
 <script src="torre.js?v=1"></script>
 <script src="buscador.js?v=1"></script>
@@ -1022,6 +1023,8 @@ function leerHash() {
 // los dibujos están en personajes.js; aquí solo se decide cuál usa cada jugador
 let ELEGIDOS = {};                                // huella sh -> personaje elegido (/api/personaje)
 const personajeDe = p => D9P.POR_ID[ELEGIDOS[p.sh]] ? ELEGIDOS[p.sh] : D9P.porDefecto(p);
+let VOZ_PJ = {};                                  // huella sh -> idioma de la voz de su Rastaman ('en' o 'es'); solo viene quien lo puede cambiar
+const vozDe = p => D9S.vozDe(personajeDe(p), VOZ_PJ[p.sh]);
 const colorTipo = t => TIPOS[t] ? TIPOS[t].color : '#e6ebf2';
 function retrato(c, lado, pj, tipo, vacio) {       // lienzo de 18x22: el dibujo de 16x20 más su borde
   const q = c.getContext('2d'); q.clearRect(0, 0, 18, 22);
@@ -1158,14 +1161,20 @@ const son = (k, b, o) => D9S.fx(k, Object.assign({x: b ? b.x / AW : .5}, o));
 const tono = f => .84 + (f.p.id * 37 % 100) / 100 * .36;
 // voces: cada personaje tiene sus frases. Descanso entre frases en segundos reales, para que no hablen encima de todo
 const VOZ_CADA = {dolor: 1.8, poder: 6}, SIN_AVISO = new Set(['demoledor', 'muralla', 'ablandador', 'todoterreno', 'ojo', 'talisman']);
-const cargarVoces = () => { if (A) D9S.voces(A.E.todos.map(f => personajeDe(f.p))); };
+const cargarVoces = () => { if (A) D9S.voces(A.E.todos.map(f => vozDe(f.p))); };
 function decir(f, que, o = {}) {
   const b = f.cuerpo, t = performance.now() / 1000, u = b.voz || (b.voz = {});
+  if (que === 'poder') fumaDe(f).pide = true;             // el Rastaman fuma cada vez que usa su poder
   if (t - (u[que] || -99) < (VOZ_CADA[que] || 0)) return 0;
-  const va = D9S.decir(personajeDe(f.p), que, f.lado.id + f.p.id, Object.assign({x: b.x / AW}, o));
+  const va = D9S.decir(vozDe(f.p), que, f.lado.id + f.p.id, Object.assign({x: b.x / AW}, o));
   if (va) u[que] = t;
   return va;
 }
+// el Rastaman fuma en la pelea y a la tercera calada se ahoga y tose (personajes.js). bl: el paso de baile, si está bailando
+const fumaDe = f => f.cuerpo.fuma || (f.cuerpo.fuma = {});
+let HUMO_T = 0;                                   // segundos reales de pelea (sin la pausa): a x2 el humo y la tos van igual que el sonido
+function fumada(f, pj, bl) { const fu = D9P.fuma(pj, fumaDe(f), HUMO_T, {muerto: !f.vivo, baile: bl ? bl.humo : undefined}); if (fu && fu.tose) decir(f, 'tos'); return fu; }
+const TRANQUILO = new Set([0, 1, 2, 8]);          // solo tose con el cuerpo si no está disparando, saltando ni recibiendo un golpe
 // medallas: el nombre sobre el jugador, su ícono en la lista de su equipo y la voz del anunciador
 const MED_ANUNCIO = {MIDAIR: 'ROCKET AIR', HOLYSHIT: 'HOLY SHIT!'};
 const MED_RACHA = {MULTIKILL: ['✦', 'Multi kill', 'mató solo a todo el equipo rival en un round'], DOMINATING: ['♛', 'Dominating', '5 rounds seguidos de su equipo'],
@@ -1335,7 +1344,7 @@ function celebrarFinal() {                               // habla el que más da
 // baile de victoria: los que siguen en pie del equipo que ganó el round (y la partida) bailan, cada uno con su baile
 function bailaDe(f, t) { return A.baila && f.vivo && f.lado.id === A.baila.g ? D9P.baile(personajeDe(f.p), t - A.baila.t) : null; }
 function bucle(ahora) {
-  const dtR = PAUSA ? 0 : Math.min(.05, (ahora - ultimo) / 1000); ultimo = ahora;
+  const dtR = PAUSA ? 0 : Math.min(.05, (ahora - ultimo) / 1000); ultimo = ahora; HUMO_T += dtR;
   if (!A) return;
   const dt = dtR * vel, dtV = dtR * Math.min(vel, 1.5);    // dtV: textos y pausas a ritmo de lectura
   if (A.cuenta) pasoCuenta(dtR);
@@ -1579,7 +1588,7 @@ function dibujar(t) {
       continue;
     }
     const b = f.cuerpo, w = 16 * ESC, h = 20 * ESC, x = b.x - w / 2, y = b.y - h, pj = personajeDe(f.p), flota = D9P.POR_ID[pj].pies === 'flota';
-    const bl = bailaDe(f, t), cuadro = bl ? bl.cuadro : poseDe(f, t, flota);
+    const bl = bailaDe(f, t), fu = fumada(f, pj, bl); let cuadro = bl ? bl.cuadro : poseDe(f, t, flota); if (fu && fu.cuadro !== null && TRANQUILO.has(cuadro)) cuadro = fu.cuadro;
     const visor = colorTipo(f.p.tipo);
     // mira láser del francotirador / impresionante antes del rail, y retícula del ojo de halcón sobre su blanco
     if (f.fase === 'pelea' && f.tgt && f.tgt.vivo) {
@@ -1623,6 +1632,7 @@ function dibujar(t) {
       const gx = b.mira > 0 ? b.x + 8 : b.x - 26;
       ctx.fillRect(gx, b.y - 22, 18, 4); ctx.fillStyle = '#16181c'; ctx.fillRect(gx, b.y - 18, 18, 1); ctx.fillRect(b.mira > 0 ? b.x + 8 : b.x - 12, b.y - 20, 4, 6);
     }
+    if (fu && !(f.oculto > 0)) D9P.humo(ctx, x + (bl ? bl.dx * ESC : 0), y + (bl ? bl.dy * ESC : 0), ESC, fu.t, fu.nivel, bl ? b.mira * bl.gira : b.mira);
     if (b.disp > .12) { ctx.fillStyle = '#fff3b0'; ctx.fillRect(b.mira > 0 ? b.x + 26 : b.x - 31, b.y - 23, 5, 6); }
     // nombre y vida
     ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'center';
@@ -1785,14 +1795,16 @@ function dibujarFP(t) {
     const bl = tend === null ? bailaDe(f, t) : null;
     let cuadro = bl ? bl.cuadro : tend !== null ? (dm < .11 ? 7 : dm < .26 ? 3 : 6) : poseDe(f, t, flota);      // al morir: golpe, cae de rodillas y queda tendido
     if (!bl && cuadro === 0 && !flota && Math.floor(t / .9 + st.fase) % 2) cuadro = 8;      // quieto: respira
+    const fu = tend === null ? fumada(f, pj, bl) : null; if (fu && fu.cuadro !== null && TRANQUILO.has(cuadro)) cuadro = fu.cuadro;
     if (tend !== null) w[2] -= (1 - tend) * 30;                  // el cuerpo se hunde en el piso antes de desaparecer
     if (tend === null && (!st.veT || t > st.veT || t < st.veT - 1)) { st.veT = t + .16; st.ve = !!yo.vivo && e.seVe(ojos(f), cam.p); }      // te tiene a la vista
-    const gesto = bl ? 'risa' : D9P.animo(st.cara, {muerto: tend !== null, vida: Math.max(0, f.hp), fuego: b.disp > .1, mato: b.mato || 0, arma: f.arma, ve: !!st.ve}, t * 1000);
+    const gesto = fu && fu.nivel > 1 && D9P.tosiendo(fu.t) ? 'dolor' : bl ? 'risa' : D9P.animo(st.cara, {muerto: tend !== null, vida: Math.max(0, f.hp), fuego: b.disp > .1, mato: b.mato || 0, arma: f.arma, ve: !!st.ve}, t * 1000);
     const qv = clamp(f.hp / (A.mov ? 300 : EHP), 0, 1), herida = tend !== null ? 4 : qv >= .8 ? 0 : qv >= .6 ? 1 : qv >= .4 ? 2 : qv >= .2 ? 3 : 4;
     const ap = bl || (gesto === 'risa' && cuadro !== 5) ? 'arriba' : t - (st.cambio ?? -9) < .32 && t >= (st.cambio ?? -9) ? 'baja' : cuadro === 5 && FUERTES.has(f.arma) ? 'fuerte' : '';
     const bota = !flota && (cuadro === 1 || cuadro === 2) ? Math.abs(Math.sin(b.pasoT * Math.PI)) * 2.4 : 0;      // al correr rebota con cada paso
     const h = nav.piso(w[0], w[1], w[2]); if (h !== null && h <= w[2] + 10) D9F.disco([w[0], w[1], h + 1.5], 20, '#000000', .6);
     D9F.sprite([pj, f.lado.id, f.p.tipo, cuadro, f.arma, gesto, herida, ap].join(), () => figuraDe(f, cuadro, pj, {gesto, herida, arma: ap}), [w[0] + (bl ? R[0] * bl.dx * 4.2 : 0), w[1] + (bl ? R[1] * bl.dx * 4.2 : 0), w[2] - 2.8 + bota + (flota ? 5 + Math.sin(t * 5 + f.p.id) * 3 : 0) - (bl ? bl.dy * 4.2 : 0)], 84, 61.6, {espejo: (b.fm < 0) !== !!(bl && bl.gira < 0), tenue: f.oculto > 0, blanco: b.flash > 0 ? .45 : 0});
+    if (fu && !(f.oculto > 0)) D9F.humo(D9P.humos(fu.t, fu.nivel), w, (lado < 0) !== !!(bl && bl.gira < 0) ? -1 : 1);
     if (b.escudo > 0) D9F.punto(mas([w[0], w[1], w[2] + D9F.CUERPO], F, -14), 40, '#4e8dff', Math.min(.7, b.escudo * 2.5), true);
     if (b.disp > .12) D9F.punto(mas(mas(w, R, b.fm * 36), [0, 0, 1], 26), 9, '#fff3b0', .9, true);
   }
@@ -1823,6 +1835,7 @@ function dibujarFP(t) {
   for (const d of real && real.tele || []) { const p = [d[0], d[1], d[2] + clamp(d[5] / 2, 40, 64)]; D9F.punto(p, 58, '#a855f7', .6 + .15 * Math.sin(t * 4), true); D9F.punto(p, 30, '#f0e1ff', .55, true); }
   for (const q of FP.p3) D9F.punto(q.p, q.humo ? q.s * (1.6 - q.t / q.vida) : q.s, q.col, Math.min(1, q.t / q.vida * 1.6) * (q.humo ? .4 : 1), false, !q.humo);
   ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(D9F.fin(), 0, 0, AW, AH); ctx.restore();
+  if (yo && yo.vivo) { const bl = bailaDe(yo, t), fu = fumada(yo, personajeDe(yo.p), bl); if (fu) D9P.nube(ctx, AW, AH, fu); }      // por los ojos del Rastaman: su propia nube
   const u0 = U, ojo = cam.p; ctx.save(); ctx.textAlign = 'center';
   // nombres y vida: los compañeros siempre; los rivales, solo si se ven
   for (const f of T) {
@@ -1935,7 +1948,7 @@ function fichaMia(p, mio) {              // nick, avatar con su leyenda y el res
   if (h) { const a = D9NV.ejes(h)[0]; if (a) skills.push(['★', 'Tu fuerte', `${a.n.toLowerCase()} (${a.sub}), mejor que el ${h.sc[a.k]}% del servidor.`]); }
   const med = Object.entries(c.medals || {}).filter(([k, n]) => MED_REAL[k] && n).sort((x, y) => y[1] - x[1]).slice(0, 4);
   $('#mio-f').innerHTML = `<div class="mio-n"><div>${D9B.foto(p.id, limpio(p.name))}<strong>${esc(limpio(p.name))}</strong></div><div>${h ? `<span style="--c:${h.t.c}" title="Nivel de skill: la suma del hexágono, máximo 594">${h.t.n} <b>${h.v}</b></span>` : ''}${T ? `<span style="--c:${T.color}" title="Tipo de jugador">${esc(T.name)}</span>` : ''}<a href="stats.html#p-${p.id}">Ver perfil completo</a></div></div>
-    <div class="mio-c"><small>Avatar</small><canvas width="18" height="22"></canvas><b>${esc(pj.nombre)}</b><em>${esc(pj.titulo)}</em><p>${esc(pj.historia)}</p></div>
+    <div class="mio-c"><small>Avatar</small><canvas width="${pj.fuma ? 24 : 18}" height="22"${pj.fuma ? ' style="width:auto;max-width:100%;aspect-ratio:12/11"' : ''}></canvas><b>${esc(pj.nombre)}</b><em>${esc(pj.titulo)}</em>${pj.fuma && VOZ_PJ[p.sh] ? `<div class="voz-r" role="group" aria-label="Idioma de la voz de tu Rastaman"><small>Voz</small><button type="button" data-voz="en" aria-pressed="${VOZ_PJ[p.sh] === 'en'}">Raggamuffin</button><button type="button" data-voz="es" aria-pressed="${VOZ_PJ[p.sh] === 'es'}">Español</button></div>` : ''}<p>${esc(pj.historia)}</p></div>
     <div class="mio-d"><dl class="mio-s">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${armas.length ? `<h3>Armas <small>precisión y parte de sus kills</small></h3><ul class="mio-a">${armas.slice(0, 4).map(([k, w]) => `<li style="--c:${ARMAS[k].col}"><b>${ARMAS[k].nom}</b><i><i style="width:${Math.min(100, w.acc || 0)}%"></i></i><span>${num(w.acc, 1)}%</span><small>${Math.round(100 * w.kills / kills)}% kills</small></li>`).join('')}</ul>` : ''}
       <h3>Skills</h3>${skills.length ? `<ul class="mio-k">${skills.map(([i, n, d]) => `<li><b>${i} ${esc(n)}:</b> ${esc(d)}</li>`).join('')}</ul>` : '<p class="muted">Juega más partidas para descubrir tu tipo.</p>'}
@@ -1966,7 +1979,7 @@ async function elegir(pj) {
   const antes = ELEGIDOS[p.sh], nombre = D9P.POR_ID[pj].nombre;
   let aviso;
   eligiendo = false;
-  ELEGIDOS[p.sh] = pj; let subio; D9S.probar(pj, new Promise(r => { subio = r; }));      // el elegido dice una de sus frases cuando la vista ya subió
+  ELEGIDOS[p.sh] = pj; let subio; D9S.probar(D9S.vozDe(pj, VOZ_PJ[p.sh]), new Promise(r => { subio = r; }));      // el elegido dice una de sus frases cuando la vista ya subió
   if (GUARDA) {
     guardando = true; pintarMio('Guardando…'); quedarEnAvatar();
     const r = await pedir('/api/personaje', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({personaje: pj})});
@@ -1979,6 +1992,17 @@ async function elegir(pj) {
   }
   pintarMio(aviso); $('#mio-cambiar').focus({preventScroll: true}); pintarRetratos(); if (!A) reiniciarArena(); quedarEnAvatar().then(() => { if (ELEGIDOS[p.sh] === pj) subio(); });      // después de reiniciar la arena (que calla todo) y solo si quedó guardado
 }
+// idioma de la voz del Rastaman (solo la cuenta que lo puede elegir; /api/personaje lo vuelve a revisar)
+async function elegirVoz(v) {
+  const p = yoP(), antes = p && VOZ_PJ[p.sh]; if (!antes || guardando) return;
+  D9S.probar(D9S.vozDe('rastaman', v)); if (v === antes) return;      // siempre dice algo, para comparar
+  VOZ_PJ[p.sh] = v; guardando = true; pintarMio();
+  const r = GUARDA ? await pedir('/api/personaje', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({voz: v})}) : {ok: true};
+  guardando = false; if (!r.ok) VOZ_PJ[p.sh] = antes;
+  pintarMio(r.ok ? '' : 'No se guardó la voz' + (r.j && r.j.error ? ': ' + r.j.error : '') + '. Intenta de nuevo.'); cargarVoces();
+  const b = $(`#mio-f [data-voz=${VOZ_PJ[p.sh]}]`); if (b) b.focus({preventScroll: true});
+}
+$('#mio-f').addEventListener('click', e => { const b = e.target.closest('[data-voz]'); if (b) elegirVoz(b.dataset.voz); });
 // al cerrarse la lista de personajes la página se acorta: la vista vuelve a «Tu personaje» para ver el elegido
 function quedarEnAvatar() {        // devuelve cuándo terminó de subir
   const m = $('#mio'); if (!m) return Promise.resolve(); const y = Math.max(0, m.getBoundingClientRect().top + scrollY - 80);
@@ -1991,7 +2015,7 @@ async function cargarPersonajes() {
   pintarMio();
   const [me, pj] = await Promise.all([SESION, pedir('/api/personaje')]);
   if (me.ok) { YO = me.j; if (!$('#ultimas').hidden) pintarPeleas(); }
-  if (pj.ok) { GUARDA = !!pj.j.configured; ELEGIDOS = Object.assign({}, pj.j.elegidos); }
+  if (pj.ok) { GUARDA = !!pj.j.configured; ELEGIDOS = Object.assign({}, pj.j.elegidos); VOZ_PJ = Object.assign({}, pj.j.voces); }
   if (!GUARDA) try { const l = JSON.parse(localStorage.getItem(LOCAL)); if (l && l.sh && l.sh === YO.sh) ELEGIDOS[l.sh] = l.pj; } catch { /* sin respaldo */ }
   pintarMio(); pintarRetratos(); retratosReales();
 }

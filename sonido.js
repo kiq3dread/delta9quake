@@ -311,9 +311,9 @@
   // volumen de cada grupo: mandan los efectos y el anunciador; la música y las voces de los personajes van atrás
   const GRUPO = {musica: .62, efectos: .95, voces: .5, anunciador: 1.5}, AGACHA = .3, NIVEL = {musica: 1, efectos: 1, voces: 1, anunciador: 1};      // NIVEL: cuánto sube o baja cada grupo (solo jugar.html lo cambia)
   // voces de los personajes (voces/*.d9v): 2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar
-  const VOCES = {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6], muerte: [7, 8], gana: [9, 10]}, RANGO = {dolor: 1, poder: 2, celebra: 3, muerte: 4, gana: 5}, V_SR = 16000;
+  const VOCES = {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6], muerte: [7, 8], gana: [9, 10]}, RANGO = {tos: 1, dolor: 1, poder: 2, celebra: 3, muerte: 4, gana: 5}, V_SR = 16000;
   const habla = new Map(), turno = {}, hablando = new Map();
-  const VER_VOZ = {rapero: 3, zorron: 3, che: 4, otaku: 3, payaso: 3, therian: 3, karateca: 3, maraca: 3};      // voces rehechas: la versión obliga a bajarlas de nuevo
+  const VER_VOZ = {rapero: 3, zorron: 3, che: 4, otaku: 3, payaso: 3, therian: 3, karateca: 3, maraca: 3, rastaman: 3};      // voces rehechas: la versión obliga a bajarlas de nuevo
   const citas = new Set();
   // anunciador de medallas, cuenta regresiva y ganador: voces/locutor.d9v (clásico, voz de sintetizador hecha para el sitio) o voces/vikingo.d9v
   // (vikingo gótico, voz de IA de vidIQ procesada para el sitio). Ninguna son los audios del juego
@@ -325,7 +325,10 @@
   const vozAnu = () => VOZ_ANU[aj.vozAnu] || VOZ_ANU.clasico;
   let anuncia = null, cola = [];
   const EXTRA = {jesus: {dolor: [11, 12], celebra: [13, 14, 15, 16, 17], poder: [18, 19], muerte: [20, 21], gana: [22]}};      // frases de más, al final de su archivo
-  const frasesDe = (pj, que) => VOCES[que].concat(EXTRA[pj] ? EXTRA[pj][que] : []);
+  // los que tienen otra cantidad de frases. tos: cuando fuma mucho. «-es»: la misma voz en español (la usa quien la eligió en su perfil, /api/personaje)
+  const PROPIAS = {rastaman: {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6, 7], muerte: [8], gana: [9, 10, 11], tos: [12]},
+    'rastaman-es': {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6], muerte: [7, 8], gana: [9, 10], tos: [11]}};
+  const frasesDe = (pj, que) => PROPIAS[pj] ? PROPIAS[pj][que] || [] : (VOCES[que] || []).concat(EXTRA[pj] && EXTRA[pj][que] || []);
   const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15, hit: .045}, MAX_VOCES = 18;
   const aj = {musica: true, efectos: true, voces: true, anunciador: true, vozAnu: 'clasico', vol: .6, cancion: 'azar'};      // cancion: 'azar' o una de CANCIONES
   try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) for (const k in aj) if (typeof g[k] === typeof aj[k]) aj[k] = g[k]; } catch { /* ajustes de fábrica */ }
@@ -453,6 +456,8 @@
         const ir = () => D9S.decir(pj, que, 'elige'); if (cx.state === 'running') ir(); else cx.resume().then(ir).catch(() => {});
       });
     },
+    // qué voz usa un personaje según el idioma que eligió su jugador
+    vozDe: (pj, idioma) => idioma === 'es' && PROPIAS[pj + '-es'] ? pj + '-es' : pj,
     anunciadores: [['clasico', '📣 Clásico'], ['vikingo', '🪓 Vikingo gótico']],
     // cambiar la voz del anunciador (se guarda). oir: dice FIGHT apenas carga la nueva, para escucharla
     elegirAnunciador(id, oir) {
@@ -475,7 +480,7 @@
     // Devuelve cuántos segundos va a hablar, o 0 si no habla.
     // o: x (lado), corto (solo el quejido), espera (segundos), i (cuál frase).
     decir(pj, que, quien, o = {}) {
-      const V = habla.get(pj); if (!cx || !V || !aj.voces || cx.state !== 'running') return 0;
+      const V = habla.get(pj); if (!cx || !V || !aj.voces || cx.state !== 'running' || !frasesDe(pj, que).some(i => V.frases[i])) return 0;
       if (o.espera) { const c = setTimeout(() => { citas.delete(c); D9S.decir(pj, que, quien, {...o, espera: 0}); }, o.espera * 1000); citas.add(c); return 1; }
       const ya = hablando.get(quien), r = RANGO[que];
       if (ya && ya.r >= r) return 0;
@@ -484,7 +489,7 @@
         if (menor.r >= r) return 0; menor.cortar(.05); hablando.delete(k);
       }
       if (ya) ya.cortar(.04);
-      const cuales = frasesDe(pj, que), n = cuales.length, c = pj + que, i = turno[c] = turno[c] === undefined ? Math.floor(Math.random() * n) : (turno[c] + 1) % n;      // se turnan: no repite la misma
+      const cuales = frasesDe(pj, que).filter(i => V.frases[i]), n = cuales.length, c = pj + que, i = turno[c] = turno[c] === undefined ? Math.floor(Math.random() * n) : (turno[c] + 1) % n;      // se turnan: no repite la misma
       const s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime; s.buffer = V.frases[cuales[o.i ?? i]]; s.connect(g);
       if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-.6, Math.min(.6, ((o.x ?? .5) - .5) * 1.1)); g.connect(p); p.connect(gVoz); } else g.connect(gVoz);
       const dura = o.corto ? V.corte[o.i ?? i] || s.buffer.duration : s.buffer.duration, v = {r, cortar(seg) { g.gain.setTargetAtTime(0, cx.currentTime, seg / 3); try { s.stop(cx.currentTime + seg * 1.5); } catch { /* ya terminó */ } }};

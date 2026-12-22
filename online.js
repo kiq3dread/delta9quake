@@ -162,7 +162,7 @@
       Object.assign(b, {n: p.n, sh: p.sh, eq: p.eq, k: p.k, m: p.m, dmg: p.dmg, ping: p.ping, rw: p.rw || 0, rl: p.rl || 0, pj, nv: D9NV.de(st ? st.id : null), eqR: p.eq === 'rojo' ? 'r' : 'a'});
     }
     for (const k of [...R.jug.keys()]) if (!ya.has(k)) R.jug.delete(k);
-    if (J && J.red === R) { J.yo.pj = (R.jug.get(R.yo) || {}).pj; D9S.voces([...R.jug.values()].map(b => b.pj)); marcador(R); }
+    if (J && J.red === R) { J.yo.pj = (R.jug.get(R.yo) || {}).pj; D9S.voces([...R.jug.values()].map(b => D9S.vozDe(b.pj, VOZ_PJ[b.sh]))); marcador(R); }
   }
   function marcador(R) {                          // el de arriba: rojo a la izquierda, azul a la derecha, con cuántos quedan vivos
     const vivos = q => [...R.jug.values()].filter(b => b.eq === q && (b.id === R.yo ? J.yo.vida > 0 && R.vivo !== false : b.vida > 0)).length, n = q => [...R.jug.values()].filter(b => b.eq === q).length;
@@ -191,7 +191,7 @@
     if (m.fase === 'previa') R.previa = ahoraMs() + m.queda * 1000;
     spawnLibre(); if (!R.vivo) J.yo.vida = 0;
     marcador(R); J.msg = {txt: m.sala.nombre.toUpperCase(), sub: R.rota ? `${mp.nombre} · 1v1 rotativo · en ${Math.round(R.rota / 60)} minutos gana quien gane más rounds` : `${mp.nombre} · Clan Arena · gana el equipo que llega a ${m.sala.meta}`, t: 3, col: '#ffb020'};
-    D9S.voces([...R.jug.values()].map(b => b.pj));
+    D9S.voces([...R.jug.values()].map(b => D9S.vozDe(b.pj, VOZ_PJ[b.sh])));
     $('#menu').hidden = true; $('#juego').hidden = false; $('#juego').classList.add('activo'); $('#tactil').hidden = !TACTIL; ponBotones();
     Object.assign(CAL, {k: 1, l: [], antes: 0, malas: 0, listo: false}); medir();
     if (TACTIL) { try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch { /* el navegador no deja */ } medir(); }
@@ -391,7 +391,7 @@
       if (Array.isArray(m.e) && (m.e[0] || m.e[1] || m.e[2]) && !J.yo.salto) { J.yo.v = mas(J.yo.v, m.e, 1); if (m.e[2] > 0) J.yo.suelo = false; }
       J.dmg.el += m.d;
     } else { a.vida = m.v; a.armor = m.r; if (de !== J.yo) a.flash = .12; }
-    if (m.v > 0 && (m.d < 25 || !D9S.decir(voz(a), 'dolor', a === J.yo ? 'yo' : 'el', {corto: true, x: lado(a)}))) son('dolor', a, {vol: m.d >= 60 ? 1 : .6});
+    if (m.v > 0 && (m.d < 25 || !D9S.decir(habla(a), 'dolor', a === J.yo ? 'yo' : 'el', {corto: true, x: lado(a)}))) son('dolor', a, {vol: m.d >= 60 ? 1 : .6});
   }
   function muere(R, m) {
     const a = m.a === R.yo ? J.yo : R.jug.get(m.a), de = m.de === R.yo ? J.yo : R.jug.get(m.de); if (!a) return;
@@ -400,7 +400,7 @@
     if (a !== J.yo) sangre(pecho(a), 26, 320);
     a.vida = 0; a.cayo = performance.now(); a.cayoW = a.w.slice(); if (de && de !== a && de !== J.yo) de.festeja = a.cayo + 1500;
     if (a === J.yo) { R.vivo = false; J.yo.kv = 0; J.yo.golpe = 1; J.msg = {txt: 'TE ELIMINARON', sub: de ? `${nom(de)} · ${ARMAS[m.k] ? ARMAS[m.k].nom : ''}` : '', t: 2.4, col: '#ff5a4a'}; }
-    son('frag', a); const dura = D9S.decir(voz(a), 'muerte', a === J.yo ? 'yo' : 'el', {x: lado(a)}); if (!dura) son('muerte', a);
+    son('frag', a); const dura = D9S.decir(habla(a), 'muerte', a === J.yo ? 'yo' : 'el', {x: lado(a)}); if (!dura) son('muerte', a);
     if (de === J.yo && a !== J.yo) {                // tu kill: la campana, y las rachas (dos kills en menos de 3 s, o 3 sin morir)
       D9S.fx('kill'); const t = ahoraMs(); J.yo.kv = (J.yo.kv || 0) + 1;
       if (t - (J.yo.tk || -1e9) < 3000) medalla(J.yo, 'MULTIKILL'); else if (J.yo.kv === 3) medalla(J.yo, 'UNSTOPPABLE'); J.yo.tk = t;
@@ -409,7 +409,7 @@
       const eq = eqYo(R), mios = [...R.jug.values()].filter(b => b.eq === eq && b.id !== R.yo);
       if (mios.length && mios.every(b => b.vida <= 0) && [...R.jug.values()].some(b => b.eq !== eq && b.eq !== 'cola' && b.vida > 0)) { R.solo = true; D9S.medalla('LASTSTAND'); }
     }
-    if (de === J.yo) { if (m.k === 'g') medalla(J.yo, 'HUMILIATION'); D9S.decir(voz(J.yo), 'celebra', 'yo', {espera: Math.max(.9, dura * .85)}); J.yo.aires = 0; }
+    if (de === J.yo) { if (m.k === 'g') medalla(J.yo, 'HUMILIATION'); D9S.decir(habla(J.yo), 'celebra', 'yo', {espera: Math.max(.9, dura * .85)}); J.yo.aires = 0; }
     marcador(R);
   }
 
@@ -426,14 +426,14 @@
     guardaPvp(R, m);
     J.fase = R.fase = 'final'; R.sc = m.sc; marcador(R); if (document.pointerLockElement) document.exitPointerLock();
     if (m.rota) {
-      const gano = m.gana === R.yo, c = m.tabla.find(p => p.id === m.gana); if (gano) D9S.ganar(); D9S.decir(voz(J.yo), gano ? 'gana' : 'muerte', 'yo', {espera: .4});
+      const gano = m.gana === R.yo, c = m.tabla.find(p => p.id === m.gana); if (gano) D9S.ganar(); D9S.decir(habla(J.yo), gano ? 'gana' : 'muerte', 'yo', {espera: .4});
       const w = R.jug.get(m.gana); if (w && w.vida > 0) w.baila = performance.now();      // el que ganó la arena baila
       capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--oro)'}">${gano ? '¡Ganaste la arena!' : `Ganó ${esc(c ? c.n : '?')}`}</h2>${BAILA}<p>${esc(J.m.nombre)} · ${Math.round(m.rota / 60)} minutos · ${c ? `${c.rw} rounds ganados` : ''}</p>${tabla(R, m.tabla)}
         <p style="font-size:.82rem">En unos segundos sigue en el próximo mapa.</p><div class="bts"><button class="si" data-a="seguir">Seguir aquí</button><button data-a="salir">Salir del servidor</button></div>`);
       if (w) bailaEn($('#tarj'), [[voz(w), w.eqR || 'r']]);
       return;
     }
-    const gano = m.gana === eqYo(R); if (gano) D9S.ganar(); D9S.decir(voz(J.yo), gano ? 'gana' : 'muerte', 'yo', {espera: .4});
+    const gano = m.gana === eqYo(R); if (gano) D9S.ganar(); D9S.decir(habla(J.yo), gano ? 'gana' : 'muerte', 'yo', {espera: .4});
     const ganan = [...R.jug.values()].filter(b => b.eq === m.gana); ganan.forEach(b => { if (b.vida > 0) b.baila = performance.now(); });      // los que quedaron en pie bailan
     capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--rojo)'}">${gano ? '¡Ganó tu equipo!' : 'Ganó el equipo ' + NOM_EQ[m.gana].toLowerCase()}</h2>${BAILA}<p>${esc(J.m.nombre)} · <b style="color:${COL_EQ.rojo}">${m.sc.rojo}</b> – <b style="color:${COL_EQ.azul}">${m.sc.azul}</b></p>${tabla(R, m.tabla)}
       <p style="font-size:.82rem">En unos segundos sigue en el próximo mapa.</p><div class="bts"><button class="si" data-a="seguir">Seguir aquí</button><button data-a="salir">Salir del servidor</button></div>`);

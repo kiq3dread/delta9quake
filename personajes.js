@@ -5,6 +5,7 @@
    9 se inclina hacia adelante, 10 cabezazo (headbang), 11 en puntas de pie. Del 9 al 11 son para bailar.
    D9P.baile(id, segundos): el paso de baile de cada uno al ganar ({cuadro, dy, gira, dx}). D9P.bailar(canvas, id, lado, visor): lo baila en un lienzo.
    Las poses 3 a 11 salen del mismo dibujo, así sirven para todos los personajes; uno puede traer las suyas en poses: {cuadro: dibujo} (Garoto: capoeira, del 12 al 14 solo de él). D9P.cara: el busto para el cuadro de la cara.
+   D9P.fuma, D9P.humo y D9P.humos: el que fuma (fuma: true) echa humo cada tanto y a la tercera calada suelta una nube y tose. Es solo adorno.
    D9P.figura: el rival en primera persona, al doble de detalle con su cara (gesto) y el arma. D9P.animo: qué cara pone según lo que le pasa. */
 (function () {
   'use strict';
@@ -116,7 +117,7 @@
       '................', '................', '.......HHH......', '.....hHHHHHh....', '.....HHHhHHHH...', '....HHHHHHHHH...', '....HHPPPPPP....', '.....HPVPPVP.PP.', '.....PPPPPPP.PP.', '......PPWWW.PP..',
       '...PPCCPPPCCPP..', '..PPPCCCCCCCP...', '.PPP.CCCYCCC....', '.PP..CCYGYCC....', '.....YYGYYGY....', '....YWWWWWWWW...', '...WWWW...WWW...', '..WWWw....WWW...', '.PPP......PPP...', 'PPP.......PPPP..']}},
     // exclusivos para miembros del clan (thc: true): nadie los recibe por defecto y /api/personaje los reserva
-    {id: 'rastaman', nombre: 'Rastaman', frase: 'Dreadlocks, humo y cero apuro', thc: true, pies: 'anda', pal: {G: '#2f9a48', Y: '#f0c030', R: '#c8322b', P: '#8f5d3c', D: '#33221a', W: '#f1ead8', L: '#ff8a3c', J: '#4f6288', j: '#34415c', K: '#5a3d24'}, px: [
+    {id: 'rastaman', nombre: 'Rastaman', frase: 'Dreadlocks, humo y cero apuro', thc: true, fuma: true, pies: 'anda', pal: {G: '#2f9a48', Y: '#f0c030', R: '#c8322b', P: '#8f5d3c', D: '#33221a', W: '#f1ead8', L: '#ff8a3c', J: '#4f6288', j: '#34415c', K: '#5a3d24'}, px: [
       '.....GGGGG......', '....GGGGGGG.....', '...YYYYYYYYY....', '...RRRRRRRRR....', '..DDPPPPPPP.....', '..DDPPVPPVP.....', '.DDDPPPPPPP.....', '.DDDDDPPDDWWL...', '.DD.DDDDDD......', '.DDCCCCCCCCC....', '.DPCCCCCCCCPP...', '.DPPCCYGRCC.PP..', '.D.PCCYGRCC.PP..', '...PcCCCCCc.P...', '....JJJJJJJ.....', '....JJJ.JJJ.....', '....JJJ.JJJ.....', '....jJJ.jJJ.....', '....KKK.KKK.....', '....KKKK.KKKK...']},
     {id: 'metalero', nombre: 'Metalero', frase: 'Melena, púas y mal genio', thc: true, pies: 'anda', pal: {H: '#5a3a24', F: '#ece6dc', K: '#2d2c36', M: '#c9d0d8', B: '#8a5a30'}, px: [
       '.....HHHHH......', '....HHHHHHH.....', '...HHHHHHHHH....', '...HHFFFFFFH....', '..HHFKVFKVF.....', '..HHFFKFFKF.....', '..HHFFFKKKF.....', '..HHHFFKKF......', '.HHMCKKKKCMH....', '.HHCCKKMKCCM....', '.HFCCKMMKCCFF...', '.HFFCKKKKCC.FF..', '..MM.KKKKK.MMM.M', '..FFBBBBBBBBBBMM', '.CCCCCKMKK......', '..CC.KKK.KKK....', '.CC.KKK.KKK.....', '....KKK.KKK.....', '....MKK.MKK.....', '....KKKK.KKKK...']},
@@ -388,6 +389,52 @@
     if (!c.title) c.title = POR_ID[id].nombre + ' · avatar en el simulador';
   }
 
+  // ===================== humo y tos (Rastaman) =====================
+  // Una fumada, en segundos. Corta (nivel 1): calada y un poco de humo. Larga (nivel 2): calada honda, aguanta, suelta una nube y tose 4 veces.
+  const TOS = [3, 3.5, 3.95, 4.5], DURA = [0, 3.6, 6.2], VERDES = ['#e6eee2', '#cfdfca', '#b4cdae'];
+  const alea = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const BOCANADAS = [[], [], []];                   // cada bocanada: [nace, dura, x, y, vx, vy, radio al nacer, radio al final, fuerza, color]
+  for (const n of [1, 2]) {
+    const L = BOCANADAS[n], fin = n > 1 ? 1.4 : 1, suelta = n > 1 ? 1.9 : 1.2, cuantas = n > 1 ? 30 : 9;
+    for (let t = 0, i = 0; t < fin; t += .16, i++) L.push([t, 1.1, 13.5, 6.6, (alea(i, 1) - .5) * 2, 4 + alea(i, 2) * 2, .5, 1.1, .55, 0]);      // hilo de humo de la punta
+    for (let i = 0; i < cuantas; i++) L.push([suelta + i / cuantas * (n > 1 ? 1 : .5), (n > 1 ? 1.7 : 1.4) + alea(i, 3) * 1.1, 11.8, 7.4 + alea(i, 8), (n > 1 ? 16 : 8) * (.3 + alea(i, 4)), .3 + Math.pow(alea(i, 5), 1.4) * (n > 1 ? 7 : 3.4), .6, (n > 1 ? 1.7 : 1.4) + alea(i, 6) * 2, n > 1 ? .4 : .42, i % 3]);
+    if (n > 1) TOS.forEach((c, j) => { for (let i = 0; i < 7; i++) L.push([c + i * .02, .6 + alea(i, j) * .4, 12, 8, 10 + alea(i, j + 7) * 17, -3.5 + alea(i, j + 9) * 6, .5, 1 + alea(i, j + 3) * .8, .75, 0]); });
+  }
+  function humos(t, nivel) {                        // las bocanadas a los t segundos: {x, y (en pixeles del dibujo, desde arriba a la izquierda), r, a, c}
+    const o = [], fin = Math.max(0, Math.min(1, (DURA[nivel] - t) / .6));
+    for (const [n, d, x, y, vx, vy, r0, r1, a, c] of BOCANADAS[nivel] || []) { const e = t - n; if (e < 0 || e > d) continue; const q = e / d; o.push({x: x + vx * (1 - Math.exp(-1.9 * e)) / 1.9 + Math.sin(e * 2.6 + n * 9) * q * 1.3, y: y - vy * e, r: r0 + (r1 - r0) * Math.sqrt(q), a: a * Math.pow(1 - q, 1.1) * Math.min(1, e / .08) * fin, c: VERDES[c]}); }
+    return o;
+  }
+  function humo(ctx, x, y, esc, t, nivel, mira) {   // el humo en pixeles sobre el dibujo (mismos x, y, esc y mira que dibujar)
+    ctx.save(); const a0 = ctx.globalAlpha, bar = (cx, cy, w) => ctx.fillRect(mira < 0 ? x + (W - cx - w) * esc : x + cx * esc, y + cy * esc, w * esc, esc);
+    if (t < (nivel > 1 ? 1.4 : 1)) { ctx.globalAlpha = a0 * (.55 + .45 * Math.sin(t * 9)); ctx.fillStyle = '#ffe08a'; bar(13, 7, 1); }      // la brasa se aviva al aspirar
+    for (const h of humos(t, nivel)) { ctx.globalAlpha = a0 * h.a; ctx.fillStyle = h.c; const n = Math.round(h.r), cx = Math.round(h.x), cy = Math.round(h.y); if (!n) { bar(cx, cy, 1); continue; } ctx.globalAlpha *= .55; for (const k of [n, n - 1]) for (let j = -k; j <= k; j++) { const m = Math.round(Math.sqrt(k * k + .5 - j * j)); bar(cx - m, cy + j, m * 2 + 1); } }      // dos capas: el borde queda más suave
+    ctx.restore();
+  }
+  const tosiendo = t => TOS.some(c => t >= c && t < c + .32);
+  const posesTos = t => { if (t < 1.4) return 0; if (t < 1.9) return 11; if (t < TOS[0]) return 9; for (const c of TOS) if (t >= c && t < c + .3) return t < c + .16 ? 10 : 7; return t < 5.4 ? 8 : 0; };
+  // Cuándo fuma en la pelea. st: su memoria entre cuadros ({} la primera vez; st.pide = true: usó su poder). t: en segundos.
+  // o.baile: si está bailando, en qué segundo de la fumada va (null: baila sin fumar). Devuelve null o {t, nivel, cuadro (null: la pose que tenga), tose (true una sola vez)}
+  function fuma(id, st, t, o = {}) {
+    if (!POR_ID[id] || !POR_ID[id].fuma || o.muerto) { st.t0 = st.sig = null; st.pide = false; return null; }
+    if (o.baile !== undefined) { st.t0 = null; st.sig = t + 3; if (o.baile === null) { st.va = 0; return null; } const tose = (st.va || 0) < TOS[0] && o.baile >= TOS[0]; st.va = o.baile; return {t: o.baile, nivel: 2, cuadro: null, tose}; }
+    if (st.t0 != null && (t < st.t0 || t - st.t0 > DURA[st.n])) st.t0 = null;
+    if (st.sig == null || st.sig - t > 20) st.sig = t + 1.5 + Math.random() * 3;
+    if (st.t0 == null) {
+      if (!st.pide && t < st.sig) return null;
+      st.van = (st.van || 0) + 1; st.n = st.van % 3 ? 1 : 2; st.t0 = t; st.va = 0; st.pide = false; st.sig = t + DURA[st.n] + 2 + Math.random() * 3;
+    }
+    const s = t - st.t0, tose = st.n > 1 && st.va < TOS[0] && s >= TOS[0]; st.va = s;
+    return {t: s, nivel: st.n, cuadro: st.n > 1 && s >= 1.9 && s < 5 ? posesTos(s) : null, tose};
+  }
+  // en primera persona, para el que fuma: la nube sube desde abajo de su pantalla. k: qué tan densa
+  function nube(ctx, w, h, fu, k = .75) {
+    ctx.save();
+    humos(fu.t, fu.nivel).forEach((q, i) => { if (q.r < .7) return; const lejos = q.x - 11.5, x = w * (.5 + (i % 2 ? 1 : -1) * (.03 + lejos * .035)), y = h * (.98 - lejos * .03 - (7.6 - q.y) * .035), r = q.r * h * .055, g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, q.c); g.addColorStop(1, q.c + '00'); ctx.globalAlpha = q.a * k; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); });
+    ctx.restore();
+  }
+
   // Poses al azar en loop (perfil, elección de avatar, equipos y fichas): animar(canvas, id, lado, visor, mira). Solo redibuja al cambiar de pose.
   const ANIM = new Map(), suave = matchMedia('(prefers-reduced-motion: reduce)');      // con «reducir movimiento»: solo cambios lentos de pose
   const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -403,12 +450,15 @@
   function accion(a) {
     if (suave.matches) { if (Math.random() < .3) a.mira = -a.mira; return [[Math.random() < .5 ? 3 : 0, ri(2200, 3800)]]; }
     if (POR_ID[a.id].poses && Math.random() < .35) return pasos(a.id).slice(...[[16, 20], [20, 25], [41, 47], [0, 16]][ri(0, 3)]).map(([q, ms, dy, gira, dx]) => [q, ms, Math.max(-1, dy), gira, Math.max(-1, Math.min(1, dx))]);      // Garoto: también hace ginga, patada, parada de manos o samba
+    if (POR_ID[a.id].fuma && Math.random() < .3) return pasos(a.id).filter(p => p[5] !== undefined);      // Rastaman: fuma, suelta la nube y tose
     let r = Math.random() * TOTAL; for (const [p, f] of ACCIONES) if ((r -= p) < 0) { if (Math.random() < .25) a.mira = -a.mira; return f(); }
     return [[0, 1000]];
   }
-  function cuadroDe(c, a, cuadro, dy, gira, dx) {
-    const q = c.getContext('2d'); q.clearRect(0, 0, c.width, c.height);
-    dibujar(q, a.id, a.lado, a.visor, Math.round((c.width - W) / 2) + (dx || 0), Math.round((c.height - H) / 2) + (dy || 0), 1, cuadro, a.mira * (gira || 1));
+  function cuadroDe(c, a, cuadro, dy, gira, dx, hs) {
+    const q = c.getContext('2d'), x = Math.round((c.width - W) / 2) + (dx || 0), y = Math.round((c.height - H) / 2) + (dy || 0), m = a.mira * (gira || 1); q.clearRect(0, 0, c.width, c.height);
+    dibujar(q, a.id, a.lado, a.visor, x, y, 1, cuadro, m);
+    if (hs === undefined) return; humo(q, x, y, 1, hs, 2, m); if (c.width < 24) return;
+    q.save(); q.globalCompositeOperation = 'destination-out'; [.8, .55, .3].forEach((v, i) => { q.globalAlpha = v; q.fillRect(i, 0, 1, c.height); q.fillRect(c.width - 1 - i, 0, 1, c.height); }); q.restore();      // la nube se desvanece en el borde
   }
   let reloj = 0;
   function paso() {
@@ -417,9 +467,9 @@
       const t = performance.now();
       for (const [c, a] of ANIM) {
         if (!c.isConnected) { ANIM.delete(c); continue; }
-        if (t < a.hasta) continue;
-        if (!a.seq.length) a.seq = a.baila ? pasos(a.id).map(([q, ms, dy, gira, dx]) => [q, ms, Math.max(-1, dy || 0), gira, Math.max(-1, Math.min(1, dx || 0))]) : accion(a);      // bailando: en el lienzo chico los saltos son de un pixel
-        const [cuadro, ms, dy, gira, dx] = a.seq.shift(); a.hasta = t + ms; cuadroDe(c, a, cuadro, dy, gira, dx);
+        if (t < a.hasta) { if (a.va && a.va[5] !== undefined) cuadroDe(c, a, ...a.va.slice(0, 1), ...a.va.slice(2, 5), a.va[5] + (t - a.desde) / 1000); continue; }      // el humo se mueve entre pose y pose
+        if (!a.seq.length) a.seq = a.baila ? pasos(a.id).map(([q, ms, dy, gira, dx, hs]) => [q, ms, Math.max(-1, dy || 0), gira, Math.max(-1, Math.min(1, dx || 0)), hs]) : accion(a);      // bailando: en el lienzo chico los saltos son de un pixel
+        const [cuadro, ms, dy, gira, dx, hs] = a.va = a.seq.shift(); a.desde = t; a.hasta = t + ms; cuadroDe(c, a, cuadro, dy, gira, dx, hs);
       }
     }
     reloj = setTimeout(paso, 60);
@@ -448,6 +498,8 @@
     patada: b => [[3, b / 2], [4, b, -1], [0, b / 2], [3, b / 2], [4, b, -1, -1], [0, b / 2, 0, -1]],
     temblor: b => Array.from({length: 8}, (_, i) => [i % 2 ? 5 : 9, b / 2]),                       // shimmy rápido
     risa: b => [[7, b / 2], [0, b / 2], [7, b / 2], [0, b / 2], [11, b]],
+    // el del Rastaman: la fumada larga (el sexto valor es en qué segundo de la fumada va)
+    fumada: () => { const s = [[0, 0], [11, 1.4], [9, 1.9], ...TOS.flatMap(c => [[10, c], [7, c + .16], [8, c + .3]]), [0, 5.4]]; return s.map(([q, t], i) => [q, ((s[i + 1] || [0, DURA[2]])[1] - t) * 1000, q === 11 ? -1 : 0, 1, 0, t]); },
     // los del Garoto (usan sus poses de capoeira)
     samba: b => [-1, 0, 1, 0].flatMap(dx => [[1, b * .4, 0, 1, dx], [9, b * .3, -1, 1, dx], [2, b * .4, 0, 1, dx], [5, b * .3, -1, 1, dx]]),      // pies rápidos y caderas, de lado a lado
     ginga: b => [[14, b * 1.3, 0, 1, 1], [8, b * .6], [14, b * 1.3, 0, -1, -1], [8, b * .6, 0, -1]],
@@ -463,7 +515,7 @@
     che: [190, 'pasito', 'patada', 'giro', 'salto'], gordo: [180, 'temblor', 'rebote', 'sentadilla', 'temblor'], pajero: [230, 'rebote', 'risa', 'pasito', 'estira'],
     oficinista: [210, 'pasito', 'lado', 'rebote', 'cadera'], musculoso: [240, 'estira', 'sentadilla', 'risa', 'estira'], alien: [170, 'giro', 'temblor', 'salto', 'giro'],
     payaso: [170, 'salto', 'giro', 'risa', 'salto'], therian: [200, 'estira', 'cabeza', 'salto', 'temblor'], otaku: [160, 'giro', 'patada', 'lado', 'salto'],
-    karateca: [200, 'patada', 'sentadilla', 'patada', 'estira'], maraca: [170, 'temblor', 'cadera', 'temblor', 'giro'], rastaman: [260, 'cadera', 'rebote', 'cabeza', 'lado'],
+    karateca: [200, 'patada', 'sentadilla', 'patada', 'estira'], maraca: [170, 'temblor', 'cadera', 'temblor', 'giro'], rastaman: [260, 'cadera', 'fumada', 'rebote', 'cabeza', 'lado'],
     metalero: [150, 'cabeza', 'cabeza', 'salto', 'cabeza'], jesus: [260, 'estira', 'giro', 'estira', 'rebote'],
     garoto: [230, 'samba', 'ginga', 'meialua', 'samba', 'bananeira'],
   };
@@ -473,12 +525,12 @@
     let B = BAILES[id];
     if (!B) { let h = 2166136261; for (const ch of 'baile:' + id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; const n = Object.keys(MOV); B = [170 + h % 90, ...[0, 1, 2, 3].map(i => n[(h >>> (i * 5)) % n.length])]; }
     const lento = suave.matches ? 2 : 1;            // con «reducir movimiento»: a la mitad de velocidad y sin saltos
-    return hechos[id] = B.slice(1).flatMap(m => MOV[m](B[0] * lento)).map(([q, ms, dy, gira, dx]) => lento > 1 ? [q === 4 || q === 12 || q === 13 ? 3 : q, ms, 0, gira || 1, 0] : [q, ms, dy || (q === 11 ? -1 : 0), gira || 1, dx || 0]);      // en puntas de pie sube un pixel
+    return hechos[id] = B.slice(1).filter(m => lento < 2 || m !== 'fumada').flatMap(m => MOV[m](B[0] * lento)).map(([q, ms, dy, gira, dx, hs]) => lento > 1 ? [q === 4 || q === 12 || q === 13 ? 3 : q, ms, 0, gira || 1, 0] : [q, ms, dy || (q === 11 ? -1 : 0), gira || 1, dx || 0, hs]);      // en puntas de pie sube un pixel
   }
   function baile(id, seg) {                         // el paso que toca a los seg segundos de empezar (el baile se repite)
     const P = pasos(POR_ID[id] ? id : LISTA[0].id), largo = P.reduce((s, p) => s + p[1], 0); let t = ((seg * 1000) % largo + largo) % largo;
-    for (const [cuadro, ms, dy, gira, dx] of P) { if (t < ms) return {cuadro, dy, gira, dx}; t -= ms; }
-    return {cuadro: 0, dy: 0, gira: 1, dx: 0};
+    for (const [cuadro, ms, dy, gira, dx, hs] of P) { if (t < ms) return {cuadro, dy, gira, dx, humo: hs === undefined ? null : hs + t / 1000}; t -= ms; }
+    return {cuadro: 0, dy: 0, gira: 1, dx: 0, humo: null};
   }
   function bailar(c, id, lado, visor, mira) {      // como animar, pero baila
     if (!c) return; if (!POR_ID[id]) return ANIM.delete(c);
@@ -486,5 +538,5 @@
     cuadroDe(c, a, 0); ANIM.set(c, a); if (!reloj) reloj = setTimeout(paso, 60);
   }
 
-  window.D9P = {W, H, LISTA, POR_ID, ICONOS, dibujar, icono, porDefecto, cara, rotulo, animar, figura, animo, baile, bailar};
+  window.D9P = {W, H, LISTA, POR_ID, ICONOS, dibujar, icono, porDefecto, cara, rotulo, animar, figura, animo, baile, bailar, fuma, humo, humos, nube, tosiendo};
 })();
