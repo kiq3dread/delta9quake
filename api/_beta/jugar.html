@@ -511,22 +511,22 @@ const TORRE_N = 7, TORRE_META = 2;
 const MAPAS_CHICOS = ['hellsgate', 'ra3mort1c', 'eyetoeye', 'smash', 'ra3map6c', 'ra3map19c', 'evolution', 'eviscerated', 'tetrahydrocannabinol', 'ra3map13b', 'ra3map16b', 'ra3map12b', 'ra3map17b', 'ra3map18c'];      // de menos a más piso caminable (celdas de rounds/mapas)
 // a: habilidad de ataque, d: de defensa · dist: la distancia que busca (x la de su arma) · salta: cuánto salta
 const HAB1 = {
-  demoledor:     {dist: .55, salta: .6, a: ['Avalancha', 'entra de frente: el primer segundo que te ve pega 15% más.'], d: ['Sin freno', 'no retrocede nunca.']},
-  muralla:       {dist: .7, salta: .3, a: ['Primera línea', 'se planta cerca y casi no salta.'], d: ['Escudo', 'recibe 6% menos de daño.']},
+  demoledor:     {dist: .55, salta: .6, a: ['Avalancha', 'cada tanto se lanza de frente contra ti, más rápido y con shotgun o rocket: mientras dura pega 15% más.'], d: ['Sin freno', 'no retrocede nunca.']},
+  muralla:       {dist: .7, salta: .3, a: ['Primera línea', 'se planta cerca y casi no salta.'], d: ['Escudo', 'si le pegas fuerte o queda herido, levanta un escudo 2,5 s y avanza: recibe 30% menos (y siempre 6% menos).']},
   ablandador:    {dist: 1, salta: .8, a: ['Marca', 'al que toca lo deja marcado 3 s: mientras dure, le pega 10% más.'], d: ['Retaguardia', 'pelea a media distancia.']},
-  francotirador: {dist: 1.7, salta: 1, a: ['A la cabeza', '15% de sus aciertos con rail pegan 25% más.'], d: ['Distancia', 'se aleja para pelear de lejos.']},
-  electricista:  {dist: .85, salta: .7, a: ['Rayo sostenido', 'mantiene la LG 60% más tiempo antes de cambiar de arma.'], d: ['Strafe', 'gira alrededor tuyo para no darte un blanco fijo.']},
-  artillero:     {dist: 1, salta: 1.4, a: ['Splash', 'sus rockets salpican 30% más lejos.'], d: ['Rocket jump', 'cuando le pegas fuerte, salta lejos con su propio rocket.']},
-  impresionante: {dist: 1.4, salta: 1, a: ['Racha de rail', 'dos rails seguidos son Impressive y el siguiente sale 25% antes.'], d: ['De lejos', 'pelea a distancia.']},
-  todoterreno:   {dist: 1, salta: 1, a: ['Arma justa', '3% más de precisión con todas las armas.'], d: ['Se adapta', 'cambia de arma más seguido.']},
-  asesino:       {dist: .8, salta: 1, a: ['Remate', 'si te queda menos de 30% de vida y armor, te pega 10% más.'], d: ['Se esconde', 'herido, se retira 1,5 s y un cuarto de tus disparos le fallan.']},
-  ojo:           {dist: 1.3, salta: .8, a: ['Pulso firme', 'sus rockets y su shotgun pegan más parejo.'], d: ['Mira encima', 'no te pierde la pista y reacciona más rápido.']},
-  talisman:      {dist: 1, salta: .8, a: null, d: ['Amuleto', 'recibe 5% menos de daño.']},
-  pro:           {dist: 1, salta: 1.3, a: ['Remate', 'si te queda menos de 30% de vida y armor, te pega 10% más.'], d: ['Esquiva', '6% de tus disparos no le llegan.']}
+  francotirador: {dist: 1.7, salta: 1, a: ['A la cabeza', '15% de sus aciertos con rail pegan 25% más.'], d: ['Se aleja', 'si te le acercas, salta lejos a un lugar desde donde te ve y te espera con el rail.']},
+  electricista:  {dist: .85, salta: .7, a: ['Rayo sostenido', 'cada tanto saca la LG y no la suelta por 3 s, con 12% más de precisión.'], d: ['Strafe', 'gira alrededor tuyo para no darte un blanco fijo.']},
+  artillero:     {dist: 1, salta: 1.4, a: ['Splash', 'sus rockets salpican 30% más lejos.'], d: ['Rocket jump', 'salta con su propio rocket cada pocos segundos: para acercarse o subir alto, para seguirte, para cambiar de lado y para escapar cuando le pegas. En el aire te sigue disparando.']},
+  impresionante: {dist: 1.4, salta: 1, a: ['Racha de rail', 'cada tanto saca el rail y dispara más rápido por 4 s; dos rails seguidos son Impressive y el siguiente sale antes.'], d: ['De lejos', 'pelea a distancia.']},
+  todoterreno:   {dist: 1, salta: 1, a: ['Arma justa', 'cada pocos segundos cambia al arma justa para la distancia, y apunta 3% mejor.'], d: ['Se adapta', 'cambia de arma más seguido.']},
+  asesino:       {dist: .8, salta: 1, a: ['Remate', 'si te queda menos de 30% de vida y armor, te pega 10% más.'], d: ['Se esconde', 'si le pegas fuerte, se retira y un cuarto de tus disparos le fallan; si vuelves a aparecer, te dispara al tiro.']},
+  ojo:           {dist: 1.3, salta: .8, a: ['Pulso firme', 'sus rockets y su shotgun pegan más parejo.'], d: ['Mira encima', 'te sigue aunque no te vea y, si te escondes y vuelves a salir, ya te está apuntando.']},
+  talisman:      {dist: 1, salta: .8, a: null, d: ['Amuleto', 'una vez por round, el golpe que lo mataría lo deja con 1 de vida; y recibe 5% menos de daño.']},
+  pro:           {dist: 1, salta: 1.3, a: ['Remate', 'si te queda menos de 30% de vida y armor, te pega 10% más.'], d: ['Esquiva', 'si le apuntas con rail o rocket, salta de lado; y 6% de tus disparos no le llegan.']}
 };
 let TORRE = null, TOP = null;                     // TORRE: la que estás subiendo · TOP: los récords
 const habil = id => !!(J && J.torre && !J.rep && J.p.tipo === id), habDe = () => J && J.torre && !J.rep && HAB1[J.p.tipo] || null;
-const puntEl = k => J.p.punt[k] * J.dif * (habil('todoterreno') ? 1.03 : 1) * (habil('ojo') && 'rl gl'.includes(k) ? 1.1 : 1);      // la puntería del rival con sus habilidades
+const puntEl = k => J.p.punt[k] * J.dif * (habil('todoterreno') ? 1.03 : 1) * (habil('ojo') && 'rl gl'.includes(k) ? 1.1 : 1) * (k === 'lg' && habil('electricista') && J.el.racha > 0 ? 1.12 : 1);      // la puntería del rival con sus habilidades
 function habAviso(txt, col) { J.habEl = {txt, col: col || '#c9a8ff', t: 1.6}; }
 function dañoHab(a, d, de, arma) {                // las habilidades del rival cambian el daño (las tuyas no)
   const el = J.el, yo = J.yo;
@@ -538,20 +538,73 @@ function dañoHab(a, d, de, arma) {                // las habilidades del rival 
   } else if (a === el && de === yo) {
     if (habil('pro') && Math.random() < .06) { habAviso('ESQUIVA', '#fff1b8'); return 0; }
     if (el.oculto > 0 && Math.random() < .25) { habAviso('FALLA', '#fff1b8'); return 0; }
-    if (habil('muralla')) d *= .94;
+    if (habil('muralla')) { d *= el.escudo > 0 ? .7 : .94; if (el.escudo > 0) chispas(pecho(el), [0, 0, 1], '#7cc4ff', 5, 170); }
     if (habil('talisman')) d *= .95;
   }
   return d;
 }
-function trasGolpe(o, d) {                        // el rival reacciona a tu golpe
-  if (o.vida <= 0) return;
-  if (habil('artillero') && d >= 50 && !(o.rj > 0)) rocketJump(o);
-  if (habil('asesino') && !o.escondio && o.vida + o.armor < (VIDA + ARMOR) * .35) { o.escondio = true; o.oculto = 1.5; habAviso('SE ESCONDE', '#fff1b8'); }
+function trasGolpe(o, d) { if (o.vida > 0) o.recibe = (o.recibe || 0) + d; }      // lo que le pegaste hace poco (se va olvidando): con eso decide si escapa, se cubre o se esconde
+// Cada arquetipo usa su habilidad cuando le conviene y la vuelve a tener a los pocos segundos (o.hcd). Al usarla se ve su nombre en la pantalla.
+function habRival(o, d, dt) {
+  const yo = J.yo, t = J.p.tipo;
+  o.hcd = (o.hcd ?? 1 + Math.random() * 1.5) - dt; o.recibe = (o.recibe || 0) * Math.exp(-dt * 1.5);
+  o.racha = Math.max(0, (o.racha || 0) - dt); o.escudo = Math.max(0, (o.escudo || 0) - dt); o.acecha = Math.max(0, (o.acecha || 0) - dt);
+  if (o.salto || o.hcd > 0 || yo.vida <= 0 || o.vida <= 0) return;
+  const listo = s => { o.hcd = s * (.85 + Math.random() * .35); }, espera = () => { o.hcd = .5; };
+  if (t === 'artillero') {                        // Rocket jump: para escapar, para acercarse o subir, para seguirte y para cambiar de lado
+    if (!o.suelo) return;
+    const modo = o.recibe >= 45 || o.vida + o.armor < 120 ? 'huye' : !o.ve ? (o.visto && dist(o.visto, o.w) > 450 ? 'sigue' : '') : d > 520 || yo.w[2] - o.w[2] > 70 ? 'acerca' : Math.random() < .6 ? 'flanco' : '';
+    if (modo && saltoHab(o, modo, true)) { o.recibe = 0; listo(3.6); } else espera();
+  } else if (t === 'demoledor') {                 // Avalancha: se lanza de frente
+    if (o.ve && d > 140 && d < 950) { o.aval = 1.4; o.arma = d < 380 ? 'sg' : 'rl'; o.ta = Math.max(o.ta, 1.6); o.cd = Math.min(o.cd, .25); habAviso('AVALANCHA', '#ff6a1f'); listo(6.5); } else espera();
+  } else if (t === 'muralla') {                   // Escudo: cuando le pegan fuerte o queda herido
+    if (o.recibe >= 40 || (o.ve && o.vida < VIDA * .5)) { o.escudo = 2.5; o.recibe = 0; habAviso('ESCUDO', '#7cc4ff'); son('escudo', o, {rate: .8}); listo(7.5); } else espera();
+  } else if (t === 'francotirador') {             // Se aleja: si lo tienes encima, salta lejos y te espera con el rail
+    if (o.ve && o.suelo && d < 430 && saltoHab(o, 'lejos', false)) { o.arma = 'rg'; o.ta = 3; habAviso('SE ALEJA', '#5ef08a'); listo(5); } else espera();
+  } else if (t === 'electricista') {              // Rayo sostenido: saca la LG y no la suelta
+    if (o.ve && d < 700) { o.racha = 3; o.arma = 'lg'; o.ta = 3.2; o.cd = Math.min(o.cd, .15); habAviso('RAYO SOSTENIDO', '#9fd8ff'); listo(7); } else espera();
+  } else if (t === 'impresionante') {             // Racha de rail: saca el rail y dispara más rápido
+    if (o.ve && d > 300) { o.racha = 4; o.arma = 'rg'; o.ta = 4.2; o.cd = Math.min(o.cd, .25); habAviso('RACHA DE RAIL', '#ffd23f'); listo(7.5); } else espera();
+  } else if (t === 'todoterreno') {               // Arma justa: la mejor para la distancia
+    if (!o.ve) return espera();
+    const P = J.p.peso, k = d < 170 ? 'sg' : d < 340 ? (P.lg >= P.pg ? 'lg' : 'pg') : d < 650 ? 'rl' : 'rg';
+    if (k !== o.arma) { o.arma = k; o.cd = Math.max(o.cd, .2); habAviso('ARMA JUSTA: ' + ARMAS[k].corto, '#e9e4d8'); }
+    o.ta = 3; listo(3.5);
+  } else if (t === 'asesino') {                   // Se esconde: herido, se retira; si vuelves a aparecer, te dispara al tiro (ver pasoRival)
+    if (o.recibe >= 45 || (o.ve && !o.escondio && o.vida + o.armor < (VIDA + ARMOR) * .35)) { o.escondio = true; o.oculto = 1.6; o.acecha = 5; o.recibe = 0; habAviso('SE ESCONDE', '#fff1b8'); listo(6.5); } else espera();
+  } else if (t === 'pro') {                       // Esquiva: si le apuntas con rail o rocket, salta de lado
+    const q = mas(pecho(o), ojo(yo), -1), L = Math.hypot(...q) || 1, f = dirDe(yo), apunta = (q[0] * f[0] + q[1] * f[1] + q[2] * f[2]) / L;
+    if (o.ve && o.suelo && (yo.arma === 'rg' || yo.arma === 'rl') && apunta > .996) { if (Math.random() < .8 && saltoHab(o, 'lado', false)) { habAviso('ESQUIVA', '#fff1b8'); listo(2.6); } else o.hcd = .7; }
+  }      // el ojo (al volver a verte), el talismán (al morir) y el ablandador (al pegarte) usan la suya en otro lado
 }
-function rocketJump(o) {                          // salta lejos de ti con un rocket a sus pies (en CA no se hace daño)
-  const yo = J.yo, ux = o.w[0] - yo.w[0], uy = o.w[1] - yo.w[1], L = Math.hypot(ux, uy) || 1;
-  o.salto = null; o.ruta = []; o.v = [ux / L * 430, uy / L * 430, 540]; o.suelo = false; o.vuela = true; o.rj = 4;
-  estallido(++J.ids, 'rl', [o.w[0], o.w[1], o.w[2] + 6], [0, 0, 1]); habAviso('ROCKET JUMP', '#ff9a3c');
+// Un salto largo hasta un punto del mapa que le conviene: se dibuja como un arco, igual que los jump pads, y no atraviesa paredes ni techos.
+// Con cohete es un rocket jump: el rocket explota a sus pies (en CA no se hace daño) y sale volando con el rocket en la mano.
+function saltoHab(o, modo, cohete) {
+  const yo = J.yo, nav = J.nav, P = nav.P, ids = nav.firme && nav.firme.length > 50 ? nav.firme : nav.buena || P.map((_, i) => i);
+  const [l0, l1, z0, z1] = cohete ? [200, 580, -220, 260] : modo === 'lado' ? [80, 240, -60, 30] : [170, 420, -160, 40];
+  const f = [o.w[0] - yo.w[0], o.w[1] - yo.w[1]], fl = Math.hypot(...f) || 1, paso = Math.max(1, Math.floor(ids.length / 400)), l = [];
+  for (let i = Math.floor(Math.random() * paso); i < ids.length; i += paso) {
+    const c = P[ids[i]], vx = c[0] - o.w[0], vy = c[1] - o.w[1], L = Math.hypot(vx, vy), dz = c[2] - o.w[2];
+    if (L < l0 || L > l1 || dz < z0 || dz > z1) continue;
+    const dYo = Math.hypot(c[0] - yo.w[0], c[1] - yo.w[1]); if (dYo < 150 && modo !== 'huye' && modo !== 'sigue') continue;
+    const lado = Math.abs(vx * f[1] - vy * f[0]) / fl, frente = Math.abs(vx * f[0] + vy * f[1]) / fl;
+    const s = modo === 'huye' ? dYo + dz * .3 : modo === 'sigue' ? -dist(c, o.visto) : modo === 'acerca' ? -Math.abs(dYo - 380) + dz * .6
+      : modo === 'flanco' ? -Math.abs(dYo - clamp(fl, 260, 600)) * .6 + dz * .8 + lado * .5 : modo === 'lejos' ? -Math.abs(dYo - 720) + dz * .5 : lado - frente * 1.2;      // lado: de costado a tu mira
+    l.push([s + Math.random() * 60, c]);
+  }
+  l.sort((a, b) => b[0] - a[0]);
+  for (const [, c] of l.slice(0, 12)) {
+    const L = Math.hypot(c[0] - o.w[0], c[1] - o.w[1]), dz = c[2] - o.w[2], h = cohete ? 70 + L * .18 + Math.max(0, dz) * .35 : modo === 'lado' ? 26 + L * .08 : 36 + L * .12;
+    const a = [o.w[0], o.w[1], o.w[2] + 44], b = [c[0], c[1], c[2] + 44], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2 + h + 12];
+    if (!J.e.seVe(a, m) || !J.e.seVe(m, b) || J.col && (J.col.traza(a, m) || J.col.traza(m, b))) continue;
+    if (modo === 'lejos' && !J.e.seVe([c[0], c[1], c[2] + OJOS], ojo(yo))) continue;      // el francotirador quiere verte desde donde cae
+    o.salto = {a: o.w.slice(), b: c.slice(), t: 0, T: cohete ? clamp(.5 + L / 750, .7, 1.25) : modo === 'lado' ? .42 + L / 1400 : clamp(.4 + L / 900, .5, .85), h};
+    o.suelo = false; o.ruta = []; o.tr = 0;
+    if (cohete) { estallido(++J.ids, 'rl', [o.w[0], o.w[1], o.w[2] + 4], [0, 0, 1]); o.arma = 'rl'; o.ta = Math.max(o.ta, 2.5); o.cd = Math.min(o.cd, .3); habAviso('ROCKET JUMP', '#ff9a3c'); }
+    else son('salto', o);
+    return true;
+  }
+  return false;
 }
 function ordenSkill() { const yo = enStats(); return PERF.filter(p => !yo || p.id !== yo.id).map(p => ({p, v: D9NV.de(p.id).v})).filter(x => x.v != null).sort((a, b) => a.v - b.v); }
 const tramo = (l, i) => l.slice(Math.floor(i * l.length / TORRE_N), Math.floor((i + 1) * l.length / TORRE_N));
@@ -741,6 +794,7 @@ function dañar(a, d, de, arma) {                  // el armor absorbe 2/3 mient
   if (d <= 0 || a.vida <= 0 || J.fase !== 'pelea') return 0;
   if (J.torre && !J.rep) { d = dañoHab(a, d, de, arma); if (d <= 0) return 0; }      // en la torre, las habilidades del rival
   const ab = Math.min(a.armor, Math.round(d * .66)); a.armor -= ab; a.vida -= d - ab;
+  if (a.vida <= 0 && a === J.el && J.torre && !J.rep && habil('talisman') && !a.amuleto) { a.amuleto = true; a.vida = 1; habAviso('¡AMULETO!', '#ffd23f'); chispas(pecho(a), [0, 0, 1], '#ffd23f', 18, 260); son('escudo', a, {rate: 1.3}); }      // Amuleto: una vez por round se salva con 1 de vida
   const combo = arma !== 'g' && a.ultimo && a.ultimo.arma !== arma && J.t - a.ultimo.t < 1.5; a.ultimo = {arma, t: J.t};
   golpe(a, d, de, arma);
   if (J.torre && a === J.el) trasGolpe(a, d);
@@ -753,8 +807,8 @@ function golpe(a, d, de, arma) {                  // lo que se ve y se oye de un
   if (a === vis()) { a.golpe = Math.min(1, (a.golpe || 0) + d / 60); a.deDonde = Math.atan2(de.w[1] - a.w[1], de.w[0] - a.w[0]); }
   else {
     a.flash = .12; J.marca = .18; const n = J.numeros[J.numeros.length - 1], donde = [a.w[0], a.w[1], a.w[2] + 70];
-    if (n && n.arma === arma && ARMAS[arma].c < .2 && n.t < .35) { n.txt += d; n.t = 0; n.p = donde; }      // ráfaga: un solo número que suma
-    else J.numeros.push({arma, p: donde, txt: Math.round(d), t: 0, col: d >= 80 ? '#ffd23f' : '#fff'});
+    if (n && n.arma === arma && ARMAS[arma].c < .2 && n.t < .35) { n.s = (n.s ?? n.txt) + d; n.txt = Math.round(n.s); n.t = 0; n.p = donde; }      // ráfaga: un solo número que suma (redondo: las habilidades dejan decimales)
+    else J.numeros.push({arma, p: donde, txt: Math.round(d), s: d, t: 0, col: d >= 80 ? '#ffd23f' : '#fff'});
     if (de === vis()) D9S.fx('hit', {rate: Math.max(.8, Math.min(1.4, 1.45 - d / 110))});      // el tic de cuando le pegas: más agudo si es poco daño
   }
 }
@@ -835,7 +889,8 @@ function disparar(o, apunta) {                    // o: J.yo o J.el; apunta: dir
     const mueve = Math.min(1.2, Math.hypot(rival.v[0], rival.v[1]) / CORRE), pr = k === 'g' ? .8 : puntEl(k) * (rival.suelo ? 1.08 - .16 * mueve : .88);
     const pega = Math.random() < pr, b = pecho(rival);
     if (pega) { st.a++; dañar(rival, A.d, o, k); }
-    if (k === 'rg' && railes(o, pega) && habil('impresionante')) { o.cd = A.c * .75; habAviso('RACHA DE RAIL', '#ffd23f'); }      // el siguiente rail sale antes
+    if (k === 'rg' && railes(o, pega) && habil('impresionante')) { o.cd = A.c * .75; habAviso('IMPRESSIVE: RAIL RÁPIDO', '#ffd23f'); }      // el siguiente rail sale antes
+    else if (k === 'rg' && habil('impresionante') && o.racha > 0) o.cd = A.c * .8;      // en racha, todos salen antes
     if (k === 'g') return;
     const off = pega ? [0, 0, -14] : [(Math.random() - .5) * 90, (Math.random() - .5) * 90, (Math.random() - .3) * 50];
     let fin = mas(b, off, 1); const v = mas(p, fin, -1), Lv = Math.hypot(...v) || 1; fin = mas(fin, v, Math.min(60, Lv * .3) / Lv);      // no entra en la cámara
@@ -921,19 +976,25 @@ function pasoPartes(dt) {
 // ===================== el rival =====================
 function elegirArma(o, d) {
   const P = J.p.peso, ap = {g: d < 75 ? 6 : 0, mg: .5, sg: d < 260 ? 1.6 : d < 520 ? .4 : 0, gl: d > 160 && d < 620 ? .8 : .05, rl: d < 950 ? 1 : .25, lg: d < 520 ? 1.4 : d < 760 ? .35 : 0, rg: d > 450 ? 1.25 : .45, pg: d < 700 ? .8 : .2, hmg: .7};
+  if ((habil('francotirador') || habil('impresionante')) && d > 350) ap.rg *= 2;      // los de rail lo sacan más seguido de lejos
   let tot = 0; const l = ORDEN.map(k => { const v = P[k] * ap[k]; tot += v; return [k, v]; }); let x = Math.random() * tot;
   for (const [k, v] of l) if ((x -= v) <= 0) return k; return 'rl';
 }
 function pasoRival(dt) {
   const o = J.el, yo = J.yo, nav = J.nav; o.tele = Math.max(0, o.tele - dt); o.flash = Math.max(0, o.flash - dt); o.lgT = Math.max(0, o.lgT - dt); o.pum = Math.max(0, (o.pum || 0) - dt);
-  o.chequeo -= dt; const h = habDe(); o.aval = Math.max(0, (o.aval || 0) - dt); o.oculto = Math.max(0, (o.oculto || 0) - dt); o.rj = Math.max(0, (o.rj || 0) - dt);
+  o.chequeo -= dt; const h = habDe(); o.aval = Math.max(0, (o.aval || 0) - dt); o.oculto = Math.max(0, (o.oculto || 0) - dt);
   if (o.chequeo <= 0) {                           // ¿te ve? (cada 0,1 s, como un humano que no mira todo a la vez)
     o.chequeo = .1; const ve = J.e.seVe(ojo(o), ojo(yo)) || J.e.seVe(ojo(o), pecho(yo));
-    if (ve && !o.ve) { o.reac = (.3 + Math.random() * .3) / Math.sqrt(J.dif) * (habil('ojo') ? .75 : 1); if (habil('demoledor') && J.fase === 'pelea' && J.t - (o.dejo ?? -9) > 1.5) { o.aval = 1; habAviso('AVALANCHA', '#ff6a1f'); } }
+    if (ve && !o.ve) {
+      o.reac = (.3 + Math.random() * .3) / Math.sqrt(J.dif) * (habil('ojo') ? .75 : 1);
+      if (J.fase === 'pelea' && habil('ojo') && J.t - (o.dejo ?? -9) < 3.5 && (o.hcd ?? 0) <= 0) { o.reac = .08; o.hcd = 4; habAviso('TE TENÍA EN LA MIRA', '#c9a8ff'); }      // Mira encima: te estaba esperando
+      if (J.fase === 'pelea' && habil('asesino') && o.acecha > 0 && !(o.oculto > 0)) { o.reac = .08; o.acecha = 0; habAviso('EMBOSCADA', '#ff4b3e'); }      // vuelves a aparecer y te dispara al tiro
+    }
     if (!ve && o.ve) o.dejo = J.t;
     o.ve = ve; if (ve || habil('ojo')) o.visto = yo.w.slice();      // Mira encima: el ojo de halcón va adonde estás ahora
   }
   const d = Math.hypot(yo.w[0] - o.w[0], yo.w[1] - o.w[1]);
+  if (h && J.fase === 'pelea') habRival(o, d, dt);      // en la torre: su habilidad
   o.ta -= dt; if (o.ta <= 0) { const n = elegirArma(o, d); if (n !== o.arma) { o.arma = n; o.cd = Math.max(o.cd, .35); } o.ta = (2 + Math.random() * 2.2) * (o.arma === 'lg' && habil('electricista') ? 1.6 : habil('todoterreno') ? .7 : 1); }
   if (o.ve) {
     o.ruta = []; o.giro = Math.atan2(yo.w[1] - o.w[1], yo.w[0] - o.w[0]);
@@ -941,9 +1002,10 @@ function pasoRival(dt) {
     const gira = habil('electricista');      // Strafe: gira alrededor tuyo y cambia de lado menos seguido
     o.tl -= dt; if (o.tl <= 0) { o.lado = -o.lado; o.tl = gira ? .9 + Math.random() * 1.4 : .45 + Math.random() * 1.1; }
     const ux = (yo.w[0] - o.w[0]) / (d || 1), uy = (yo.w[1] - o.w[1]) / (d || 1); let quiere = clamp((d - LEJOS[o.arma] * (h ? h.dist : 1)) / 250, -1, 1);
-    if (habil('demoledor')) quiere = Math.max(0, quiere); if (o.oculto > 0) quiere = -1;      // Sin freno: no retrocede · Se esconde: se aleja
-    let mx = ux * quiere * (gira ? .35 : .7) - uy * o.lado, my = uy * quiere * (gira ? .35 : .7) + ux * o.lado; const L = Math.hypot(mx, my) || 1;
-    acelerar(o, mx / L * CORRE * .92, my / L * CORRE * .92, dt);
+    if (habil('demoledor')) quiere = Math.max(0, quiere); if (o.escudo > 0) quiere = Math.max(quiere, .5); if (o.oculto > 0) quiere = -1;      // Sin freno: no retrocede · Escudo: avanza · Se esconde: se aleja
+    const carga = o.aval > 0 && habil('demoledor') && d > 90;      // Avalancha: derecho a ti y más rápido
+    const mx = carga ? ux - uy * o.lado * .25 : ux * quiere * (gira ? .35 : .7) - uy * o.lado, my = carga ? uy + ux * o.lado * .25 : uy * quiere * (gira ? .35 : .7) + ux * o.lado, L = Math.hypot(mx, my) || 1, vel = CORRE * (carga ? 1.3 : .92);
+    acelerar(o, mx / L * vel, my / L * vel, dt);
     if (o.suelo && Math.random() < dt * .8 * (h ? h.salta : 1)) { o.v[2] = SALTO; o.suelo = false; }
     if (mover(o, dt)) { o.lado = -o.lado; o.tl = .4 + Math.random() * .6; }
     o.reac -= dt; o.cd -= dt;
@@ -951,15 +1013,13 @@ function pasoRival(dt) {
   } else {
     o.cd -= dt;
     if (o.salto) arco(o, dt);
-    else if (o.vuela) mover(o, dt);      // en el aire después de un rocket jump
     else {
       o.tr -= dt;
       if (o.tr <= 0 || !o.ruta.length) { const des = o.visto && dist(o.visto, o.w) > 120 ? o.visto : yo.w; o.ruta = nav.ruta(nav.cerca(...o.w), nav.cerca(...des)); o.tr = 1.2; if (!o.ruta.length) o.visto = null; }
-      seguirRuta(o, dt, CORRE * .95);
+      seguirRuta(o, dt, CORRE * .95); if (habil('ojo') && J.fase === 'pelea') o.giro = Math.atan2(yo.w[1] - o.w[1], yo.w[0] - o.w[0]);      // Mira encima: camina mirando adonde estás
     }
   }
   if (!o.salto) saltadores(o);
-  if (o.vuela && o.suelo) o.vuela = false;
   o.paso += Math.hypot(o.v[0], o.v[1]) * dt / 40;
 }
 function acelerar(o, vx, vy, dt) { const k = Math.min(1, dt * (o.suelo ? 10 : 1.6)); o.v[0] += (vx - o.v[0]) * k; o.v[1] += (vy - o.v[1]) * k; }
@@ -1529,6 +1589,7 @@ function dibujar(t) {
     const h = suelo(el.w); if (h !== null && !muerto) D9F.disco([el.w[0], el.w[1], h + 1.5], 20 - salta * .4, '#000000', .55);
     const w = muerto && el.cayoW ? el.cayoW : el.w, hunde = muerto ? Math.max(0, (ahora - (el.cayo || ahora)) / 1000 - 3.2) * 26 : 0;      // tendido donde cayó; al final se hunde en el piso
     D9F.sprite(['r', pj, cuadro, el.arma, eq, gesto, herida, ap].join(), () => figura(pj, cuadro, el.arma, eq, gesto, herida, ap), [w[0], w[1], w[2] - 2.8 + salta + bota - hunde], 84, 61.6, {espejo: lado < 0, blanco: el.flash > 0 ? .5 : 0});
+    if (el.escudo > 0 && !muerto) { const q = Math.min(1, el.escudo / .4) * (.8 + .2 * Math.sin(ahora / 70)); D9F.punto(pecho(el), 62, '#7cc4ff', .3 * q, true); D9F.punto(pecho(el), 38, '#d6ecff', .14 * q, true); if (h !== null) D9F.disco([el.w[0], el.w[1], h + 2], 34, '#7cc4ff', .4 * q); }      // el escudo de la muralla
     if (el.lgT > 0 && el.lgFin) lg(mas(ojo(el), [0, 0, 1], -14), el.lgFin, el.lgPega, 1 + (el.id || 0));
     if (el.pum > 0 && !muerto && el.arma !== 'lg' && el.arma !== 'g') D9F.punto(boca(el, dirDe(el)), 26 * el.pum / .07, '#ffd58a', .9, true);
   }
@@ -1662,6 +1723,7 @@ function hud(t, u) {
   }
   if (J.medEl) { const m = MED[J.medEl.k], tx = `${nomDe(el)}: ${m[0]} ${m[1]}`; ctx.save(); ctx.globalAlpha = clamp(J.medEl.t / .4, 0, 1); ctx.textAlign = 'center'; ctx.font = `700 ${17 * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 4 * u; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(tx, cx, cy + 110 * u); ctx.fillStyle = '#9cc8ff'; ctx.fillText(tx, cx, cy + 110 * u); ctx.restore(); }
   if (J.habEl) { const tx = `${nomDe(el)}: ${J.habEl.txt}`; ctx.save(); ctx.globalAlpha = clamp(J.habEl.t / .4, 0, 1); ctx.textAlign = 'center'; ctx.font = `800 ${17 * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 4 * u; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(tx, cx, cy + 134 * u); ctx.fillStyle = J.habEl.col; ctx.fillText(tx, cx, cy + 134 * u); ctx.restore(); }      // las habilidades del rival en la torre
+  if (J.torre && !J.rep && yo === J.yo && yo.marcado > 0 && yo.vida > 0) { const tx = `◎ MARCADO ${yo.marcado.toFixed(1)} s: te pega 10% más`; ctx.save(); ctx.textAlign = 'center'; ctx.font = `800 ${14 * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 4 * u; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(tx, cx, cy + 156 * u); ctx.fillStyle = '#ffb020'; ctx.fillText(tx, cx, cy + 156 * u); ctx.restore(); }
   if (J.msg) { const k = J.msg.tam || 1; ctx.textAlign = 'center'; ctx.font = `900 ${44 * k * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 6 * u; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(J.msg.txt, cx, cy - 70 * u); ctx.fillStyle = J.msg.col; ctx.fillText(J.msg.txt, cx, cy - 70 * u);
     if (J.msg.sub) { ctx.font = `700 ${18 * u}px Inter, system-ui, sans-serif`; ctx.fillStyle = '#ecebe7'; ctx.strokeText(J.msg.sub, cx, cy - 36 * u); ctx.fillText(J.msg.sub, cx, cy - 36 * u); } }
   ctx.restore();
