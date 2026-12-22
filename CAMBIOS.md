@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador: partidas de otros servidores (`externas/`, `simulador.html`)**
+- Primera: THC Δ9 vs WSR en QuakeClub (WSR Privado, overkill, 21-12, 4–10), hecha con la demo de kikedread. Sale en «Partidas reales» entre las de Amistosos, con su servidor de origen: `simulador.html#partida=900001`.
+- Tiene repetición por round, primera persona y revancha. No está en `stats.json`: no suma en estadísticas, ELO ni récords.
+- A los rivales que la demo no veía se les estima el recorrido y salen medio transparentes (`x` en el `-mov.json`). El daño por golpe y por arma es aproximado; el de la tabla, kills y muertes son los oficiales.
+
 **Jugar: los jump pads que faltaban, sobre todo los que están bajo techo (`mapas/indice.json?v=2`, `api/_beta/jugar.html`)**
 - 7 jump pads nuevos: 2 en smash y 1 en awoken, hellsgate, overkill, ra3map13d y ra3mort1c. Faltaban porque el generador solo anotaba los pads cerca del piso que la gente pisó en las partidas grabadas. Ahora también entran los que se ven desde la arena según el mapa original, sin mezclar los de las otras arenas del mismo archivo.
 - 4 que estaban en el mapa y no lanzaban: 1 en asylum y 1 en overkill, metidos en un hueco, y los 2 de ra3map13d.

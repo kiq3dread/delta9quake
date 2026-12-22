@@ -185,6 +185,12 @@ Los escribe `rounds_web.py` (PC del clan, lo llama `publicar_web.py`) desde las 
 - **`mapas-reales.json`** (a mano): `aprendidos` = mapas con piso que salen en la lista del simulador; `nombres` = archivo del mapa → nombre real. Los usan `simulador.html` y `api/peleas.js`.
 - Nunca llevan Steam ID, IP, ping, comandos, puntería exacta ni nada que haya calculado el anticheat.
 
+## Partidas de otros servidores (`externas/`)
+
+- **`externas/partidas.json`**: `{v, partidas: [...]}`, cada una con el formato de `matches[]` más `externa: true`, `fuente` (enlace original) y `visto` (% del recorrido grabado por jugador, rojos y después azules). Los `id` parten en 900001 para no chocar con los de `stats.json`. Solo las lee `simulador.html`.
+- **`externas/<id>-mov.json`**: igual que `rounds/<id>-mov.json`, más `x` en cada round: por jugador, los tramos `[desde, hasta]` en cuadros en que la grabación no lo vio y su recorrido es estimado. Van en su propia carpeta porque `rounds_web.py` borra de `rounds/` lo que no está en `stats.json`.
+- Valen las mismas reglas: nunca Steam ID ni IP.
+
 ## Identidad del jugador: Steam ID, no el nombre
 
 El nombre se puede cambiar en Steam en cualquier momento, así que **todos los scripts del PC del clan deben agrupar y unir por Steam ID64**, nunca por nombre. Esto vale para `armar_web.py`, `estilos.py`, `avatares.py` y `bot_web.py`. Como el repo es público, **el Steam ID nunca se publica**: en `stats.json` va solo la huella `sh` = sha256 de `"delta9:" + Steam ID`, en hexadecimal, recortada a 20 letras (la misma que ya usa `/api/steam/me`).

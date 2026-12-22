@@ -2284,7 +2284,7 @@ async function cargarMov(R) {                              // deja R.mov = null 
   if (R.mov !== undefined) return R.mov;
   return R.espera = R.espera || (async () => {
     const trae = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), m = R.m;
-    const [d, piso, real] = await Promise.all([R.jug || trae(`rounds/${m.id}-mov.json?v=2`), trae(`rounds/mapas/${idMapa(m.map)}.json`), cargarDibujo(idMapa(m.map))]);
+    const [d, piso, real] = await Promise.all([R.jug || trae(m.externa ? `externas/${m.id}-mov.json?v=1` : `rounds/${m.id}-mov.json?v=2`), trae(`rounds/mapas/${idMapa(m.map)}.json`), cargarDibujo(idMapa(m.map))]);
     const js = [...m.red, ...m.blue];
     if (!d || d.date !== m.date || !piso || !piso.p.length || js.some(j => !d.p.includes(j.sh))) return R.mov = null;
     d.orden = js.map(j => d.p.indexOf(j.sh)); d.piso = piso; d.real = real;
@@ -2358,6 +2358,7 @@ function rondaMov() {
 function ubicar(q, dt) {                                   // dónde está cada uno en el cuadro q (curva suave entre muestras)
   for (const f of A.E.todos) {
     if (!f.pos || !f.vivo) continue;
+    const gx = (A.ronda.d.x || [])[f.k]; if (gx) f.oculto = gx.some(g => q > g[0] && q < g[1]) ? 1 : 0;      // la grabación no lo vio: recorrido estimado, medio transparente
     const P = f.pos, x = Math.min(P.length - 1, q / 8), i = Math.floor(x), t = x - i, p1 = P[i], p2 = P[Math.min(P.length - 1, i + 1)], b = f.cuerpo;
     let w;
     if (p2[5] && p2 !== p1) w = t < .5 ? p1 : p2;
@@ -2528,7 +2529,13 @@ const pintarRounds = () => {
 // Se recrea una partida ya jugada: cada jugador pelea con su puntería, su daño y sus armas de esa partida, y los rounds los gana quien los ganó.
 let REAL = null, MODO = 'armar', verReales = 8;            // REAL: {m: partida, r: [perfiles], b: [perfiles]}
 const recreable = m => m.mode === 'ca' && m.red.length && m.blue.length && m.scoreRed >= 0 && m.scoreBlue >= 0 && m.scoreRed !== m.scoreBlue;      // sin las abandonadas
-const REALES = () => (D.matches || []).filter(recreable);
+// partidas de otros servidores (externas/partidas.json): se ven y se simulan, pero no cuentan para estadísticas, ELO ni récords
+let EXTERNAS = [];
+const REALES = () => [...(D.matches || []), ...EXTERNAS].filter(recreable).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+function fichaExterna(p, m) {                              // quien nunca jugó en Delta 9 pelea la revancha con los números de esa partida
+  const n = m.scoreRed + m.scoreBlue, j = p.real, top = p.mix.slice().sort((x, y) => y[1] - x[1])[0][0];
+  return Object.assign({n: 1, dprAj: j.dmg / n, dth: j.deaths / n, kpr: j.kills / n, elo: null, top, wins: j.won ? 1 : 0, losses: j.won ? 0 : 1}, p, {aguante: clamp(Math.pow(MED.dth / Math.max(.05, j.deaths / n), .8), .7, 1.4), real: null});
+}
 const fechaReal = m => new Date(m.date).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
 const MED_REAL = {IMPRESSIVE: ['⚡', 'Impressive', 'dos rails seguidos'], EXCELLENT: ['✦', 'Excellent', 'dos kills en 2 segundos'], HEADSHOT: ['◎', 'Headshot', 'tiro a la cabeza con rail'], MIDAIR: ['➹', 'Midair', 'rocket a un rival en el aire'],
   COMBOKILL: ['⚔', 'Combo kill', 'kill combinando dos armas'], ACCURACY: ['⌖', 'Accuracy', 'alta precisión'], REVENGE: ['↺', 'Revenge', 'le ganó a quien lo venía matando'], FIRSTFRAG: ['➊', 'First frag', 'primera kill'], PERFECT: ['◆', 'Perfect', 'ganó el round sin recibir daño'],
@@ -2614,9 +2621,10 @@ function elegirReal(id, ya, solo) {                              // ya: partir d
   const m = MINI ? PARTIDA : REALES().find(x => x.id === id); if (!m) return false;
   REAL = {m, r: m.red.map((j, i) => perfilReal(j, m, i)), b: m.blue.map((j, i) => perfilReal(j, m, 50 + i))};
   const eq = l => `<div class="${l}">${REAL[l].map((p, i) => `<span><canvas width="18" height="22" data-l="${l}" data-i="${i}"></canvas><u>${aStats(p.id, esc(p.nombre))}</u></span>`).join('')}</div>`;
-  const enLista = (D.matches || []).includes(m);
+  const enLista = REALES().includes(m);
+  if (m.externa) [...REAL.r, ...REAL.b].forEach(p => { if (!POR_ID[p.id]) POR_ID[p.id] = fichaExterna(p, m); });
   $('#cab').className = 'card cab';
-  $('#cab').innerHTML = `<div class="cab-re"><strong><span class="r">${m.scoreRed}</span> <i>–</i> <span class="b">${m.scoreBlue}</span></strong><p>Resultado real en <b>${esc(m.map)}</b> · ${fechaReal(m)} · ${esc(m.server || 'Delta 9')}${MINI ? '' : ` · ${m.scoreRed + m.scoreBlue} rounds · ${Math.floor(m.duration / 60)}:${String(Math.round(m.duration % 60)).padStart(2, '0')}`}</p></div>
+  $('#cab').innerHTML = `<div class="cab-re"><strong><span class="r">${m.scoreRed}</span> <i>–</i> <span class="b">${m.scoreBlue}</span></strong><p>Resultado real en <b>${esc(m.map)}</b> · ${fechaReal(m)} · ${esc(m.server || 'Delta 9')}${MINI ? '' : ` · ${m.scoreRed + m.scoreBlue} rounds · ${Math.floor(m.duration / 60)}:${String(Math.round(m.duration % 60)).padStart(2, '0')}`}</p>${m.externa ? `<p>Partida de otro servidor: no suma en estadísticas, ELO ni récords. Se armó con la grabación de un jugador: a los rivales que no veía se les estima el recorrido y salen medio transparentes; el daño por arma y de cada golpe es aproximado.${m.fuente ? ` <a href="${esc(m.fuente)}" target="_blank" rel="noopener">Ver la partida original</a>` : ''}</p>` : ''}</div>
     ${MINI ? `<div class="cab-eq${REAL.r.length + REAL.b.length === 2 ? ' duelo' : ''}">${eq('r')}<i>VS</i>${eq('b')}</div>` : `<div class="mk-eqs">${tablaReal('r')}${tablaReal('b')}</div>`}
     <div class="cab-bt">${hayRevancha() ? `<button class="btn" type="button" data-cab="revancha" title="Los mismos equipos con sus estadísticas de todas sus partidas: puede ganar cualquiera">${BOTON_REVANCHA}</button>` : ''}${MINI ? (enLista ? `<a class="btn" target="_top" href="simulador.html#partida=${m.id}">Abrir el simulador completo</a>` : '') : `<button class="btn" type="button" data-cab="link" title="Copia un link a esta partida">🔗 Compartir</button>`}</div>`;
   $('#cab').hidden = false; retratosReales(); trabajo++; alPronosticar = null;
@@ -2713,7 +2721,7 @@ async function arrancarMini() {
   } else {
     const ids = k => (PARAM.get(k) || '').split(',').map(Number).filter(Boolean);
     const r = ids('r'), b = ids('b'), pid = +PARAM.get('partida');
-    let m = (D.matches || []).find(x => x.id === pid);
+    let m = [...(D.matches || []), ...EXTERNAS].find(x => x.id === pid);
     try { if (!m && parent !== window && parent.D9PARTIDA && parent.D9PARTIDA.id === pid) m = parent.D9PARTIDA; } catch { /* otra página */ }      // las antiguas vienen del historial del jugador
     perfiles(D, [...r, ...b]).forEach(p => POR_ID[p.id] = p);
     if (m && recreable(m)) {
@@ -2735,6 +2743,7 @@ async function arrancarMini() {
 function arrancar() {
   fetch('stats.json').then(r => r.json()).then(async d => {
     D = d; D9NV.preparar(d); D9B.preparar(d);
+    EXTERNAS = await fetch('externas/partidas.json?v=1').then(r => r.ok ? r.json() : []).then(x => x.partidas || []).catch(() => []);
     (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
     JUG = perfiles(d); JUG.forEach(p => POR_ID[p.id] = p);
     await cargarMapas();
