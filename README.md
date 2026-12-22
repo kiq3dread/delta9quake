@@ -23,7 +23,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `discord.js` | Pestañas fijas de Discord y Reclutamiento (borde derecho) en todas las páginas. |
 | `chat.js`, `api/_lib/chat.js` | Chat flotante (borde izquierdo) de todas las páginas: basta cargar `chat.js`. Lo atiende `/api/peleas?chat=1`, porque el plan gratis de Vercel admite 12 funciones y ya hay 12. Últimos 100 mensajes en Redis, sin Steam ID; se escribe con sesión de Steam y los del clan pueden borrar. |
 | `api/servers.js` | Función de Vercel que consulta los servidores de juego (`/api/servers`). |
-| `api/peleas.js` | Últimas 30 peleas del simulador, de todos los visitantes (`/api/peleas`). Guarda solo huellas `sh` y resultados, en la misma base Redis que los personajes. |
+| `api/peleas.js` | Últimas 30 peleas del simulador, de todos los visitantes (`/api/peleas`). Guarda solo huellas `sh`, resultados y, desde el 22-12, daño/kills/muertes/tiros de cada uno (sin texto libre), en la misma base Redis que los personajes. |
 | `api/canal.js`, `twitch.js` | Canal de Twitch que cada jugador agrega a su perfil desde el menú de Steam (`/api/canal`; sin "twitch" en la dirección porque algunos bloqueadores de anuncios la cortan). Misma base Redis, por huella `sh`. El nick lo escribe el jugador: no se comprueba que el canal sea suyo. |
 | `api/steam/*.js`, `api/_lib/steam.js` | Login con Steam de `stats.html` (ver abajo). |
 | `img/` | Arte, emblemas, íconos de armas (`arma_*.png`) y medallas (`medalla_*.png`). |

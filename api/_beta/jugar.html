@@ -141,7 +141,7 @@
   #menu{max-width:1000px;display:grid;gap:14px} #menu[hidden]{display:none} #menu>*{margin:0!important;min-width:0} #menu>.volver,#menu>.beta{justify-self:start}
   @media (min-width:861px){#menu{grid-template-columns:1fr 1fr} #menu>*{grid-column:1/-1} #menu>#caja-rival,#menu>#caja-ops{grid-column:auto}}
   @media (max-width:860px){#caja-yo{order:1} .ayuda{order:2} #jugadas{order:3}}
-  .dentro,.dentro body{background:transparent;height:auto;overflow:hidden} .dentro #menu{max-width:none;padding:0 0 2px} .dentro #menu>:is(.volver,.beta,h1,.sub,.dev),.dentro #d9chat{display:none}
+  .dentro,.dentro body{background:transparent;height:auto;overflow:hidden} .dentro #menu{max-width:none;padding:0 0 2px} .dentro #menu>:is(.volver,.beta,h1,.sub,.dev),.dentro #d9chat,.dentro #jugadas{display:none}
   /* tu ficha */
   .tu{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px 24px} .tu h3{font:700 .72rem/1 monospace;letter-spacing:.1em;color:#8b93a0;text-transform:uppercase;margin:0 0 8px}
   .tu-c{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap} .tu-c .foto{width:76px;height:76px} .tu-c .nom{font-size:1.7rem} .tu-c .quien{flex:1 1 230px} .tu-c canvas{width:52px;height:65px;image-rendering:pixelated;flex:none}
@@ -294,6 +294,11 @@ async function cargar() {
   if (MAPAS.some(m => m.id === 'thunderstruck')) $('#mapa').value = 'thunderstruck';
   $('#mapa-b').disabled = false; pintaMapa();
   ficha(); tuFicha(); $('#jugar').disabled = false; $('#jugar').textContent = 'Jugar'; leeJugadas();
+  window.D9VER = async i => {                     // el Simulador muestra la lista afuera y pide ver una grabación: i = id de la partida
+    const busca = () => [...(JUG && JUG.mias || []), ...(JUG && JUG.todas || [])].find(p => p.i === i);
+    if (!busca()) await leeJugadas(); const p = busca(); if (!p) return false;
+    const b = document.createElement('button'); b.hidden = true; document.body.append(b); await verJ(p, b); b.remove(); return !document.getElementById('juego').hidden;
+  };
 }
 // el mapa: botón con su foto y la ventana de mapas de mapas_lista.js (la misma de Armar pelea; en celular, lista con letras)
 function pintaMapa() { const m = MAPAS.find(x => x.id === $('#mapa').value); if (!m) return; $('#mapa-t').textContent = m.nombre; const i = $('#mapa-i'); if (i.dataset.m !== m.id) { i.dataset.m = m.id; D9L.foto(i, m.id); } }
@@ -312,7 +317,7 @@ async function guardaJugada(j) {
     const rep = await comprime(cinta(j)).catch(() => null);
     const r = await fetch('/api/jugadas', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({rival: j.p.id, mapa: j.m.id, yo: j.sc.yo, el: j.sc.el, danoYo: Math.round(j.dmg.yo), danoEl: Math.round(j.dmg.el), medallas: med, dif: j.dif, det, rep})});
     if (r.status === 401) return aviso('No se guardó: tu sesión de Steam terminó. Vuelve a entrar.');
-    if (!r.ok) throw 0; aviso((await r.json()).grabada ? 'Partida guardada: la puedes volver a ver en «Partidas jugadas».' : 'Partida guardada, sin grabación para volver a verla.'); leeJugadas();
+    if (!r.ok) throw 0; aviso((await r.json()).grabada ? 'Partida guardada: la puedes volver a ver en «Partidas jugadas».' : 'Partida guardada, sin grabación para volver a verla.'); leeJugadas().then(() => { try { if (parent !== window && parent.D9ONLINE) parent.D9ONLINE(); } catch { /* fuera del Simulador */ } });
   } catch { aviso('No se pudo guardar esta partida.'); }
 }
 const placaN = n => { const d = D9NV.deNombre(n); return d && d.v != null ? D9NV.placa(d) : ''; };
@@ -340,6 +345,9 @@ $('#jl').addEventListener('click', async e => {
     const tr = b.closest('tr'), ya = tr.nextElementSibling; if (ya && ya.className === 'fd') { ya.remove(); b.setAttribute('aria-expanded', false); return; }
     const f = document.createElement('tr'); f.className = 'fd'; f.innerHTML = `<td colspan="${tr.children.length}">${detalleJ(p)}</td>`; tr.after(f); b.setAttribute('aria-expanded', true); return;
   }
+  verJ(p, b);
+});
+async function verJ(p, b) {                     // abre la grabación; la usa también el Simulador (D9VER)
   b.disabled = true; b.textContent = 'Cargando…';
   try {
     const r = await fetch('/api/jugadas?rep=' + encodeURIComponent(p.i), {credentials: 'same-origin'}); if (!r.ok) throw 0; const datos = await descomprime((await r.json()).rep);
@@ -347,7 +355,7 @@ $('#jl').addEventListener('click', async e => {
     const l = p.mia ? lado2('yo') : {q: 'yo', eq: 'rojo', nombre: limpio(p.n), foto: x && D9B.url(x.id, x.name), d: D9NV.de(x ? x.id : null)};
     b.textContent = '▶ Ver'; await verRep(datos, PERF.find(x => x.id === p.ri) || perfil(q), m, l, p.mia ? mio() : personaje(x || {id: 0}), b);
   } catch { b.textContent = 'No está'; b.title = 'Esa grabación no se pudo abrir'; }
-});
+}
 document.querySelectorAll('.jp button').forEach(b => b.addEventListener('click', () => { jLista = b.dataset.l; verJugadas(); }));
 function ficha() {
   const p = PERF.find(x => x.id === RIVAL); if (!p) return;

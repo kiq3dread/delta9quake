@@ -1,6 +1,7 @@
 // Últimas peleas del simulador, las de todos los visitantes (simulador.html).
 //   GET  /api/peleas                                             → { configured, peleas: [ { t, r, b, s, m, mvp, k, q, qn } ] }
-//   POST /api/peleas { r: [sh…], b: [sh…], s: [10, 7], m, mvp, k } → agrega el resultado de una pelea que terminó
+//   POST /api/peleas { r: [sh…], b: [sh…], s: [10, 7], m, mvp, k, x } → agrega el resultado de una pelea que terminó
+// x (opcional, desde el 22-12) = { p: [[daño, kills, muertes, daño recibido, tiros, aciertos, arma con más kills]…] } en el orden de r y luego b
 // r y b = huellas sh de cada equipo · s = rounds ganados por rojo y azul · m = mapa · mvp = quien hizo más daño
 // k = 'reto' (solo si quien reta tiene la sesión de Steam de ese jugador), 'partida' (la misma gente de una partida real) o ''.
 //
@@ -44,7 +45,9 @@ function revisar(c) {
   if (new Set(todos).size !== todos.length || !todos.includes(c.mvp) || !MAPAS.includes(c.m)) return null;
   const s = c.s;
   if (!Array.isArray(s) || s.length !== 2 || !s.every((x) => Number.isInteger(x) && x >= 0 && x <= 10) || (s[0] === 10) === (s[1] === 10)) return null;
-  return { r: c.r, b: c.b, s: [s[0], s[1]], m: c.m, mvp: c.mvp, k: ['reto', 'partida'].includes(c.k) ? c.k : '' };
+  const ARM = ['lg', 'rg', 'rl', 'sg', 'gl', 'pg', 'mg', ''], n = (v) => Number.isInteger(v) && v >= 0 && v <= 200000;
+  const x = c.x && Array.isArray(c.x.p) && c.x.p.length === todos.length && c.x.p.every((v) => Array.isArray(v) && v.length === 7 && v.slice(0, 6).every(n) && v[5] <= v[4] && ARM.includes(v[6])) ? { p: c.x.p.map((v) => v.slice()) } : null;
+  return { r: c.r, b: c.b, s: [s[0], s[1]], m: c.m, mvp: c.mvp, k: ['reto', 'partida'].includes(c.k) ? c.k : '', ...(x ? { x } : {}) };
 }
 
 module.exports = async (req, res) => {

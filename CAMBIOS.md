@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador: una sola lista de partidas con su tipo (PvE, PvP online o IA vs IA) y el detalle de cada una (`simulador.html`, `api/peleas.js`, `api/_beta/jugar.html`)**
+- «Partidas jugadas» del juego y la lista del Simulador ahora son una sola, abajo de la página. Dentro del Simulador el juego ya no muestra la suya; fuera de él sigue igual.
+- Cada partida dice qué fue: **PvE · vs avatar IA** (una persona contra la simulación de un jugador), **PvP online** (personas contra personas en las salas del clan) o **IA vs IA** (las simulaciones, con MATCH o RETO si corresponde). Las PvP todavía no se guardan: las salas corren en el PC del clan y no le mandan el resultado a la página.
+- Al tocar una partida se abre su detalle con el estilo de una partida de Estadísticas: marcador grande, quién ganó, mejor round, mejor puntería, medallas, tabla de jugadores (rounds, daño, daño por round, precisión, mejor arma), round por round y armas de cada uno. Las PvE con grabación tienen «▶ Ver repetición», que se abre en el juego; las IA vs IA tienen «↻ Simularla de nuevo».
+- Desde hoy las peleas IA vs IA guardan el detalle de cada jugador (daño, kills, muertes, daño recibido, tiros, aciertos y arma con más kills). Las anteriores solo tienen el marcador y quién hizo más daño.
+- Botón «Solo las mías» (con sesión de Steam) y, en «Jugar online», tus totales de PvE.
+
 **Simulador: cada apartado muestra su propio resumen, con la opción de ver todas (`simulador.html`)**
 - La lista de abajo ahora se ve en los tres apartados y muestra solo lo de ese apartado: «Armar pelea» las peleas armadas y los retos, «Partidas reales» las simulaciones con los jugadores de una partida real (MATCH) y «Jugar online» las partidas 1v1 terminadas en el juego (de `api/jugadas`, solo con sesión de Steam).
 - Cada pelea lleva su marca: SIMULADA, RETO, MATCH u ONLINE. Las online muestran el daño de los dos, la dificultad del rival y a quién simulaba.

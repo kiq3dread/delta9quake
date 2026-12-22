@@ -341,7 +341,20 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .ult-l .btn{padding:.35rem .6rem;font-size:.68rem}
 #ult-mas,#real-mas{align-self:center}
 .ult-f{display:flex;gap:.4rem;flex-wrap:wrap}.ult-f button{font:600 .72rem var(--mono);color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;cursor:pointer}.ult-f button[aria-pressed="true"]{color:var(--gold);border-color:rgba(255,176,32,.6)}
-.ult-l em.on{color:#5ef0c8;border-color:rgba(94,240,200,.5)}.ult-l em.sim{color:var(--muted);border-color:var(--line)}
+.ult-l em.pve{color:#5ef0c8;border-color:rgba(94,240,200,.5)}.ult-l em.pvp{color:#ff8ad8;border-color:rgba(255,138,216,.5)}.ult-l em.sim{color:#9fd8ff;border-color:rgba(159,216,255,.45)}
+.ult-l .acc{display:flex;flex-direction:column;gap:.3rem;align-items:stretch}.ult-l li.on{border-color:var(--gold)}
+.ult-l li.pd{display:block;padding:1rem;background:var(--bg);border-color:rgba(255,176,32,.35)}
+.pd-h{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}.pd-h small{font:600 .66rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.pd-h h3{margin:.2rem 0 0;font:700 1.35rem var(--display)}
+.pd-sc{font:800 2.2rem var(--mono);display:flex;gap:.5rem;align-items:center}.pd-sc .r{color:var(--tr)}.pd-sc .b{color:var(--tb)}.pd-sc i{font-style:normal;color:var(--dim)}.pd-sc .pierde{opacity:.45}
+.pd-b{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.9rem}.pd-b>div{flex:1 1 14rem;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:.6rem .8rem}.pd-b small{display:block;font:600 .62rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}.pd-b b{display:block;font-size:.95rem;margin-top:.15rem}.pd-b span{font-size:.75rem;color:var(--muted)}
+.pd-a{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+.pd h4{margin:1rem 0 .45rem;font:700 .8rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.pd h4 small{text-transform:none;letter-spacing:0;font-weight:500}
+.pd .tw{overflow-x:auto}.pd table{width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums}.pd th,.pd td{padding:.4rem .55rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.pd th:first-child,.pd td:first-child{text-align:left}.pd th{font:600 .62rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pd tr.r td:first-child{border-left:3px solid var(--tr)}.pd tr.b td:first-child{border-left:3px solid var(--tb)}.pd td .w{opacity:.55;font-size:.7rem}.pd .gana{color:var(--gold);font-weight:700}
+.pd-rt{display:flex;flex-wrap:wrap;gap:.3rem}.pd-rt span{min-width:2.1rem;text-align:center;padding:.25rem .35rem;border-radius:6px;font:700 .72rem var(--mono);background:var(--bg2);border:1px solid var(--line)}.pd-rt .r{border-color:var(--tr);color:var(--tr)}.pd-rt .b{border-color:var(--tb);color:var(--tb)}
+.pd-w{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem}.pd-w div{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem}.pd-w small{display:block;font:700 .7rem var(--mono)}.pd-w b{font-size:1.15rem}.pd-w span{display:block;font-size:.72rem;color:var(--muted)}
+.pd-n{font-size:.74rem;color:var(--muted);margin:.8rem 0 0}
+.ult-l .pd tr.r,.ult-l .pd tr.b{color:var(--fg);text-align:inherit}.ult-l .pd tr.r td:first-child{color:var(--tr)}.ult-l .pd tr.b td:first-child{color:var(--tb)}
 #real-l li.on{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,176,32,.25) inset}
 /* partidas reales: otro apartado de la misma página */
 .modos{align-self:center}.modos button{flex:1 0 auto!important;padding:.6rem 1rem!important;font-size:.8rem;white-space:nowrap}
@@ -508,7 +521,7 @@ main:not(.real) #reales{display:none!important}
 
   <section class="card ult" id="ultimas" hidden>
     <div class="ult-h"><h2 id="ult-t">Últimas peleas</h2><span class="muted" id="ult-sub"></span></div>
-    <div class="ult-f" id="ult-f" role="group" aria-label="Qué peleas mostrar"><button type="button" data-f="aca" aria-pressed="true" id="ult-aca">De este apartado</button><button type="button" data-f="todas" aria-pressed="false">Ver todas las simulaciones</button></div>
+    <div class="ult-f" id="ult-f" role="group" aria-label="Qué peleas mostrar"><button type="button" data-f="aca" aria-pressed="true" id="ult-aca">De este apartado</button><button type="button" data-f="todas" aria-pressed="false">Ver todas las simulaciones</button><button type="button" data-f="mias" aria-pressed="false" id="ult-mias" hidden>Solo las mías</button></div>
     <div class="ult-res" id="ult-res"></div>
     <p class="muted ult-yo" id="ult-yo"></p>
     <ol class="ult-l" id="ult-l"></ol>
@@ -1922,7 +1935,8 @@ async function cargarPeleas() {
 }
 async function registrarPelea() {
   const E = A.E, sh = l => l.map(f => f.p.sh), mvp = E.todos.slice().sort((x, y) => y.m.dmg - x.m.dmg)[0];
-  const pelea = {r: sh(E.r), b: sh(E.b), s: [A.sc.r, A.sc.b], m: MAPA, mvp: mvp.p.sh, k: MINI ? (PARAM.get('reto') ? 'reto' : 'partida') : ''};
+  const fx = f => { let t = 0, a = 0; for (const k in f.m.arm) { t += f.m.arm[k].t; a += f.m.arm[k].a; } return [f.m.dmg, f.m.k, f.m.d, f.m.rec, t, Math.min(a, t), mejorArma(f) || ''].map(v => typeof v === 'number' ? Math.round(v) : v); };
+  const pelea = {r: sh(E.r), b: sh(E.b), s: [A.sc.r, A.sc.b], m: MAPA, mvp: mvp.p.sh, k: MINI ? (PARAM.get('reto') ? 'reto' : 'partida') : '', x: {p: [...E.r, ...E.b].map(fx)}};
   if ([...pelea.r, ...pelea.b].some(x => !x)) return;
   const mia = Object.assign({t: Date.now()}, pelea, !YO.logged ? {} : yoP() ? {q: YO.sh} : {qn: YO.name});      // el servidor lo decide por la sesión
   PELEAS = [mia, ...(PELEAS || [])].slice(0, 30); pintarPeleas();
@@ -1935,57 +1949,148 @@ const hace = t => { const s = Math.max(0, (Date.now() - t) / 1000);
   return s < 60 ? 'recién' : s < 3600 ? `hace ${Math.floor(s / 60)} min` : s < 86400 ? `hace ${Math.floor(s / 3600)} h` : s < 172800 ? 'ayer' : `hace ${Math.floor(s / 86400)} días`; };
 const quien = p => { const j = p.q && porSh(p.q);          // reconocido por su sesión de Steam; nunca se muestra el Steam ID
   return j ? `<a href="stats.html#p-${j.id}" title="Entró con Steam. Ver su perfil">${esc(limpio(j.name))}</a>` : p.qn ? `<b title="Entró con Steam">${esc(limpio(p.qn))}</b>` : 'visitante sin Steam'; };
-// cada apartado muestra lo suyo: Armar pelea (armadas y retos), Partidas reales (MATCH: la misma gente de una partida real) y Jugar online (api/jugadas.js)
-let ONLINE = [], MEZCLA = false;
+// Una sola lista para los tres apartados; la de «Partidas jugadas» del juego también sale aquí (dentro del Simulador el juego la esconde).
+// Cada partida dice qué fue: PvE (una persona contra el avatar IA de un jugador, api/jugadas.js), PvP online (personas contra personas
+// en las salas del PC del clan: todavía no se guardan) o IA vs IA (las simulaciones, api/peleas.js).
+// Al tocar una se abre su detalle con el estilo de una partida de Estadísticas.
+let ONLINE = [], JUGT = null, MEZCLA = false, SOLO_MIAS = false, ABIERTA = null;
 async function cargarOnline() {                            // solo con sesión de Steam; sin ella /api/jugadas responde 401
-  if (!YO.logged) { ONLINE = null; return pintarPeleas(); }
+  if (!YO.logged) { ONLINE = null; JUGT = null; return pintarPeleas(); }
   const x = await pedir('/api/jugadas');
-  ONLINE = x.ok && x.j.configured ? (x.j.todas || []) : x.ok ? [] : null; pintarPeleas();
+  if (x.ok && x.j.configured) {
+    const v = new Map(); [...(x.j.mias || []), ...(x.j.todas || [])].forEach(p => { if (!v.has(p.i)) v.set(p.i, p); else if (p.mia) v.get(p.i).mia = true; });
+    ONLINE = [...v.values()]; JUGT = x.j.total;
+  } else ONLINE = x.ok ? [] : null;
+  pintarPeleas();
 }
-const apartadoDe = p => p.o ? 'jugar' : p.k === 'partida' ? 'real' : 'armar';
+window.D9ONLINE = cargarOnline;                            // el juego avisa cuando guardó una partida
+const TIPO = p => p.o ? 'pve' : p.pvp ? 'pvp' : 'sim';
+const apartadoDe = p => p.o || p.pvp ? 'jugar' : p.k === 'partida' ? 'real' : 'armar';
 const TXT_AP = {
-  armar: ['Últimas peleas', 'Armadas en el simulador por los visitantes, no son partidas reales', 'Todavía no hay peleas. ¡Haz la primera!'],
-  real: ['Últimas simulaciones de partidas reales', 'Simuladas con los jugadores de una partida real del server', 'Todavía nadie ha simulado una partida real. Se abren desde Estadísticas, en cada partida.'],
-  jugar: ['Últimas partidas online', 'Jugadas en «Jugar online» por los visitantes con Steam: tú contra la simulación de un jugador', 'Todavía nadie ha terminado una partida online.'],
-  todas: ['Todas las simulaciones', 'Armadas, de partidas reales y online, de la más nueva a la más antigua', 'Todavía no hay peleas. ¡Haz la primera!']};
+  armar: ['Últimas peleas', 'IA vs IA: armadas en el simulador por los visitantes, no son partidas reales', 'Todavía no hay peleas. ¡Haz la primera!'],
+  real: ['Últimas simulaciones de partidas reales', 'IA vs IA con los jugadores de una partida real del server', 'Todavía nadie ha simulado una partida real. Se abren desde Estadísticas, en cada partida.'],
+  jugar: ['Partidas online', 'PvE: una persona contra el avatar IA de un jugador · PvP: personas contra personas en las salas del clan', 'Todavía nadie ha terminado una partida online.'],
+  todas: ['Todas las partidas', 'IA vs IA, PvE y PvP, de la más nueva a la más antigua', 'Todavía no hay partidas. ¡Haz la primera!']};
+const MARCA = {pve: ['pve', 'PvE · vs avatar IA', 'Una persona contra la simulación (avatar IA) de un jugador'], pvp: ['pvp', 'PvP online', 'Personas contra personas en las salas del clan'], sim: ['sim', 'IA vs IA', 'Simulación: los dos lados los maneja el simulador']};
+const marca = p => { const [c, t, ti] = MARCA[TIPO(p)]; return `<em class="${c}" title="${ti}">${t}</em>` + (p.k === 'reto' ? '<em>RETO</em>' : p.k === 'partida' ? '<em title="Los mismos jugadores de una partida real">MATCH</em>' : ''); };
+const MEDN = {IMPRESSIVE: 'Impressive', MIDAIR: 'Midair', COMBOKILL: 'Combo', HUMILIATION: 'Humiliation', PERFECT: 'Perfect', REVENGE: 'Revenge', RAMPAGE: 'Rampage', HOLYSHIT: 'Holy Shit'};
+const ARMN = k => k === 'g' ? {nom: 'Gauntlet', col: '#c9d3df'} : armaDe(k), DIFN = {'0.6': 'fácil', '1': 'real', '1.25': 'difícil'};
+const nfx = v => Math.round(+v || 0).toLocaleString('es-CL'), pctx = (a, t) => t ? (a / t * 100).toFixed(1) + '%' : '–';
+const relojx = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+function listaPeleas() {
+  const sims = (PELEAS || []).filter(p => [...p.r, ...p.b].every(porSh) && (D9M.POR_ID[p.m] || NOMBRES[p.m])).map(p => Object.assign(p, {key: 's' + p.t + p.r.join('')}));
+  const onl = (ONLINE || []).map(p => ({o: 1, key: 'o' + p.i, raw: p, t: +p.f || 0, r: ['n:' + p.pi + ':' + p.n], b: ['n:' + p.ri + ':' + p.r], s: [+p.y || 0, +p.e || 0], m: p.m, mia: p.mia}));
+  return [...sims, ...onl];
+}
+const nomP = k => { if (k.startsWith('n:')) { const [, id, ...n] = k.split(':'); return aStats(+id, esc(n.join(':'))); } return aStats(porSh(k).id, esc(limpio(porSh(k).name))); };
+const puedeRep = p => !p.o && p.r.length === p.b.length && p.r.length <= 4 && [...p.r, ...p.b].every(x => POR_ID[porSh(x).id]);
 function pintarPeleas() {
   if (MINI) return;
   $('#ultimas').hidden = false;
   const ap = MEZCLA ? 'todas' : MODO, [tit, sub, vacio] = TXT_AP[ap];
   $('#ult-t').textContent = tit; $('#ult-sub').textContent = peleasAca && ap !== 'jugar' ? 'Simuladas en este navegador' : sub;
-  document.querySelectorAll('#ult-f button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.f === 'todas') === MEZCLA));
+  document.querySelectorAll('#ult-f [data-f=aca],#ult-f [data-f=todas]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.f === 'todas') === MEZCLA));
   $('#ult-aca').textContent = {armar: 'Armar pelea', real: 'Partidas reales', jugar: 'Online'}[MODO] || 'De este apartado';
-  const sims = (PELEAS || []).filter(p => [...p.r, ...p.b].every(porSh) && (D9M.POR_ID[p.m] || NOMBRES[p.m]));
-  const onl = (ONLINE || []).map(p => ({o: 1, t: +p.f || 0, r: ['n:' + p.pi + ':' + p.n], b: ['n:' + p.ri + ':' + p.r], s: [+p.y || 0, +p.e || 0], m: p.m, dif: p.dif, dy: +p.dy || 0, de: +p.de || 0}));
-  const l = [...sims, ...onl].filter(p => ap === 'todas' || apartadoDe(p) === ap).sort((x, y) => y.t - x.t);
-  const nom = k => { if (k.startsWith('n:')) { const [, id, ...n] = k.split(':'); return aStats(+id, esc(n.join(':'))); } return aStats(porSh(k).id, esc(limpio(porSh(k).name))); };
-  $('#ult-yo').innerHTML = ap === 'jugar' ? (YO.logged ? 'Con detalle y grabación (▶ Ver) en «Partidas jugadas», dentro del juego.' : '<a href="/api/steam/login?next=/simulador.html%23jugar">Entra con Steam</a> para ver y jugar partidas online.')
-    : YO.logged ? `Las que hagas salen a nombre de <b>${esc(limpio((yoP() || YO).name))}</b>.` : YO.configured ? '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para que tus peleas salgan con tu nombre.' : '';
-  if (!l.length) { const caido = ap === 'jugar' ? ONLINE === null && YO.logged : !PELEAS; $('#ult-res').textContent = caido ? 'No se pudieron cargar. Intenta de nuevo en un rato.' : ap === 'jugar' && !YO.logged ? '' : vacio; $('#ult-l').innerHTML = ''; $('#ult-mas').hidden = true; return; }
+  $('#ult-mias').hidden = !YO.logged; $('#ult-mias').setAttribute('aria-pressed', SOLO_MIAS);
+  const mio = p => p.o ? p.mia : !!(YO.logged && p.q && p.q === YO.sh);
+  const l = listaPeleas().filter(p => (ap === 'todas' || apartadoDe(p) === ap) && (!SOLO_MIAS || mio(p))).sort((x, y) => y.t - x.t);
+  $('#ult-yo').innerHTML = ap === 'jugar' || ap === 'todas' ? (YO.logged ? 'Toca una partida para ver su detalle completo y, si se grabó, su repetición. Las PvP online (contra otras personas) todavía no se guardan.' : '<a href="/api/steam/login?next=/simulador.html%23jugar">Entra con Steam</a> para ver las partidas PvE y jugar online.')
+    : YO.logged ? `Las que hagas salen a nombre de <b>${esc(limpio((yoP() || YO).name))}</b>. Toca una para ver su detalle.` : YO.configured ? '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para que tus peleas salgan con tu nombre.' : '';
+  if (!l.length) {
+    const caido = ap === 'jugar' ? ONLINE === null && YO.logged : !PELEAS;
+    $('#ult-res').textContent = caido ? 'No se pudieron cargar. Intenta de nuevo en un rato.' : SOLO_MIAS ? 'Todavía no tienes partidas aquí.' : ap === 'jugar' && !YO.logged ? '' : vacio;
+    $('#ult-l').innerHTML = ''; $('#ult-mas').hidden = true; return;
+  }
   const g = {}; l.forEach(p => (p.s[0] > p.s[1] ? p.r : p.b).forEach(x => g[x] = (g[x] || 0) + 1));
   const top = Math.max(...Object.values(g)), lid = Object.keys(g).filter(x => g[x] === top);
   const justa = l.slice().sort((x, y) => Math.abs(x.s[0] - x.s[1]) - Math.abs(y.s[0] - y.s[1]))[0], paliza = l.slice().sort((x, y) => Math.abs(y.s[0] - y.s[1]) - Math.abs(x.s[0] - x.s[1]))[0];
-  const cuenta = ap === 'todas' ? ['armar', 'real', 'jugar'].map(a => [a, l.filter(p => apartadoDe(p) === a).length]).filter(x => x[1]).map(([a, n]) => `${{armar: 'armadas', real: 'de partidas reales', jugar: 'online'}[a]} ${n}`).join(' · ') : '';
-  $('#ult-res').innerHTML = `<span>${ap === 'jugar' ? 'Partidas' : 'Peleas'} en la lista: <b>${l.length}</b>${cuenta ? ` <small class="muted">(${cuenta})</small>` : ''}</span>` + (l.length < 3 ? '' :
-    `<span>Más victorias: <b>${lid.slice(0, 2).map(nom).join(', ')}${lid.length > 2 ? ` y ${lid.length - 2} más` : ''}</b> (${top})</span><span>La más reñida: <b>${justa.s.join(' – ')}</b></span><span>La mayor paliza: <b>${paliza.s.join(' – ')}</b></span>`);
-  const DIF = {'0.6': 'fácil', '1': 'real', '1.25': 'difícil'}, num = x => x.toLocaleString('es-CL');
-  const marca = p => p.o ? '<em class="on" title="Jugada en «Jugar online»">ONLINE</em>' : p.k === 'reto' ? '<em>RETO</em>' : p.k === 'partida' ? '<em title="Los mismos jugadores de una partida real">MATCH</em>' : '<em class="sim" title="Armada en el simulador">SIMULADA</em>';
-  $('#ult-l').innerHTML = l.slice(0, verTodas ? 30 : 8).map(p => {
-    const gr = p.s[0] > p.s[1], rep = !p.o && p.r.length === p.b.length && p.r.length <= 4 && [...p.r, ...p.b].every(x => POR_ID[porSh(x).id]);
-    const pie = p.o ? `Daño: <b>${num(p.dy)}</b> – <b>${num(p.de)}</b>${DIF[p.dif] ? ` · rival en dificultad ${DIF[p.dif]}` : ''}<br>Contra la simulación de ${nom(p.b[0])}` : `Más daño: <b>${nom(p.mvp)}</b><br>La hizo: ${quien(p)}${p.sola ? ' · no se guardó' : ''}`;
-    return `<li><span class="eqn r${gr ? '' : ' pierde'}">${p.r.map(nom).join(', ')}</span><span class="mar"><span class="r">${p.s[0]}</span> <i>–</i> <span class="b">${p.s[1]}</span></span><span class="eqn b${gr ? ' pierde' : ''}">${p.b.map(nom).join(', ')}</span>` +
-      `<small>${marca(p)}${hace(p.t)} · ${esc(nombreMapa(p.m))}<br>${pie}</small>` +
-      (rep ? `<button class="btn" type="button" data-rep="${l.indexOf(p)}" title="Cargar estos equipos en el simulador">↻ Revancha</button>` : '<span></span>') + '</li>';
+  const cuenta = ['sim', 'pve', 'pvp'].map(t => [t, l.filter(p => TIPO(p) === t).length]).filter(x => x[1]).map(([t, n]) => `${MARCA[t][1]}: ${n}`).join(' · ');
+  const tuyas = ap !== 'jugar' || !JUGT || !JUGT.j ? '' : `<span>Tus PvE: <b>${JUGT.j}</b> jugadas · <b>${JUGT.g}</b> ganadas (${Math.round(JUGT.g / JUGT.j * 100)}%) · <b>${nfx(JUGT.d / JUGT.j)}</b> de daño por partida</span>`;
+  $('#ult-res').innerHTML = `<span>En la lista: <b>${l.length}</b> <small class="muted">(${cuenta})</small></span>${tuyas}` + (l.length < 3 ? '' :
+    `<span>Más victorias: <b>${lid.slice(0, 2).map(nomP).join(', ')}${lid.length > 2 ? ` y ${lid.length - 2} más` : ''}</b> (${top})</span><span>La más reñida: <b>${justa.s.join(' – ')}</b></span><span>La mayor paliza: <b>${paliza.s.join(' – ')}</b></span>`);
+  const vista = l.slice(0, verTodas ? 60 : 8);
+  if (ABIERTA && !vista.some(p => p.key === ABIERTA)) ABIERTA = null;
+  $('#ult-l').innerHTML = vista.map(p => {
+    const gr = p.s[0] > p.s[1], q = p.raw;
+    const pie = p.o ? `Daño: <b>${nfx(q.dy)}</b> – <b>${nfx(q.de)}</b>${DIFN[q.dif] ? ` · rival en dificultad ${DIFN[q.dif]}` : ''}` : `Más daño: <b>${nomP(p.mvp)}</b><br>La hizo: ${quien(p)}${p.sola ? ' · no se guardó' : ''}`;
+    const bot = `<button class="btn" type="button" data-det="${p.key}" aria-expanded="${ABIERTA === p.key}">${ABIERTA === p.key ? 'Cerrar ▴' : 'Detalle ▾'}</button>` +
+      (p.o && q.ver ? `<button class="btn" type="button" data-ver="${p.key}" title="Ver la grabación en primera persona">▶ Ver</button>` : '') +
+      (puedeRep(p) ? `<button class="btn" type="button" data-rep="${p.key}" title="Cargar estos equipos en el simulador">↻ Revancha</button>` : '');
+    return `<li data-k="${p.key}"${ABIERTA === p.key ? ' class="on"' : ''}><span class="eqn r${gr ? '' : ' pierde'}">${p.r.map(nomP).join(', ')}</span><span class="mar"><span class="r">${p.s[0]}</span> <i>–</i> <span class="b">${p.s[1]}</span></span><span class="eqn b${gr ? ' pierde' : ''}">${p.b.map(nomP).join(', ')}</span>` +
+      `<small>${marca(p)}${hace(p.t)} · ${esc(nombreMapa(p.m))}<br>${pie}</small><span class="acc">${bot}</span></li>` + (ABIERTA === p.key ? `<li class="pd">${detalleP(p)}</li>` : '');
   }).join('');
+  const de = k => l.find(p => p.key === k);
   $('#ult-l').onclick = e => {
-    const b = e.target.closest('[data-rep]'); if (!b) return;
-    const p = l[+b.dataset.rep], ids = k => p[k].map(x => porSh(x).id);
-    if (MODO !== 'armar') cambiarModo('armar');
-    N = p.r.length; sel.r = ids('r'); sel.b = ids('b');
-    if (p.m !== MAPA && PISOS.includes(p.m)) { MAPA = p.m; pintarMapas(); }
-    pintarSlots(); $('#pron').scrollIntoView({behavior: 'smooth', block: 'start'});
+    if (e.target.closest('a')) return;
+    const b = e.target.closest('button'), fila = e.target.closest('li[data-k]');
+    if (b && b.dataset.ver) return verOnline(de(b.dataset.ver), b);
+    if (b && b.dataset.rep) {
+      const p = de(b.dataset.rep), ids = k => p[k].map(x => porSh(x).id);
+      if (MODO !== 'armar') cambiarModo('armar');
+      N = p.r.length; sel.r = ids('r'); sel.b = ids('b');
+      if (p.m !== MAPA && PISOS.includes(p.m)) { MAPA = p.m; pintarMapas(); }
+      pintarSlots(); $('#pron').scrollIntoView({behavior: 'smooth', block: 'start'}); return;
+    }
+    const k = b && b.dataset.det || !b && fila && fila.dataset.k; if (!k) return;
+    ABIERTA = ABIERTA === k ? null : k; pintarPeleas();
+    const f = $(`#ult-l li[data-k="${k}"]`); if (ABIERTA && f) f.scrollIntoView({behavior: 'smooth', block: 'nearest'});
   };
   $('#ult-mas').hidden = verTodas || l.length <= 8;
+}
+async function verOnline(p, b) {                           // la grabación se ve dentro del juego (D9VER en api/_beta/jugar.html)
+  if (!p) return; b.disabled = true; b.textContent = 'Abriendo…';
+  if (MODO !== 'jugar') cambiarModo('jugar');
+  let w = null;
+  for (let k = 0; k < 80 && !w; k++) { const f = $('#jgo-c iframe'); try { w = f && f.contentWindow && f.contentWindow.D9VER ? f.contentWindow : null; } catch { w = null; } if (!w) await new Promise(r => setTimeout(r, 250)); }
+  const ok = w ? await w.D9VER(p.raw.i).catch(() => false) : false;
+  if (b.isConnected) { b.disabled = false; b.textContent = ok ? '▶ Ver' : 'No se pudo abrir'; }
+}
+function detalleP(p) {
+  const gr = p.s[0] > p.s[1], fecha = new Date(p.t).toLocaleString('es-CL', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false});
+  const sc = `<div class="pd-sc"><span class="r${gr ? '' : ' pierde'}">${p.s[0]}</span><i>–</i><span class="b${gr ? ' pierde' : ''}">${p.s[1]}</span></div>`;
+  return p.o ? detPve(p, sc, fecha) : detSim(p, sc, fecha);
+}
+const caja = (t, b, s) => `<div><small>${t}</small><b>${b}</b>${s ? `<span>${s}</span>` : ''}</div>`;
+function detPve(p, sc, fecha) {
+  const q = p.raw, x = q.x, yo = nomP(p.r[0]), el = nomP(p.b[0]), n = x ? x.r.length : p.s[0] + p.s[1], lados = [['yo', yo, 'r', p.s[0], q.dy], ['el', el, 'b', p.s[1], q.de]];
+  const tot = w => Object.values(w || {}).reduce((s, v) => [s[0] + v[0], s[1] + v[1]], [0, 0]), mejorW = w => { const e = Object.entries(w || {}).sort((a, b) => b[1][2] - a[1][2])[0]; return e ? `<span style="color:${ARMN(e[0]).col}">${ARMN(e[0]).nom}</span>` : '–'; };
+  const meds = qq => x ? Object.entries(x.m[qq] || {}).map(([k, v]) => `${MEDN[k] || k}${v > 1 ? ' x' + v : ''}`).join(', ') || '–' : qq === 'yo' ? (+q.md || '–') : '–';
+  const cajas = [caja('Ganó', p.s[0] > p.s[1] ? yo : el, `${p.s[0]} – ${p.s[1]} en rounds`)];
+  if (x) {
+    const i = x.r.map((r, i) => [i, r[0] ? r[4] : r[5]]).sort((a, b) => b[1] - a[1])[0][0], r = x.r[i];
+    cajas.push(caja('Mejor round', `Round ${i + 1} · ${r[0] ? yo : el}`, `${r[1]} s · ${nfx(r[0] ? r[4] : r[5])} de daño · le quedó ${r[2]} + ${r[3]}`));
+    const w = [['yo', yo], ['el', el]].flatMap(([qq, nn]) => Object.entries(x.w[qq] || {}).filter(([, v]) => v[0] >= 20).map(([k, v]) => [k, v, nn])).sort((a, b) => b[1][1] / b[1][0] - a[1][1] / a[1][0])[0];
+    if (w) cajas.push(caja('Mejor puntería', `${ARMN(w[0]).nom} · ${w[2]}`, `${pctx(w[1][1], w[1][0])} (${nfx(w[1][1])} de ${nfx(w[1][0])})`));
+    const md = Object.entries(x.m.yo || {}).concat(Object.entries(x.m.el || {})).length; if (md) cajas.push(caja('Medallas', `${yo}: ${meds('yo')}`, `${el}: ${meds('el')}`));
+  }
+  const tabla = `<div class="tw"><table><tr><th>Jugador</th><th>Rounds</th><th>Daño</th><th>Daño/round</th><th>Precisión</th><th>Medallas</th><th>Mejor arma</th></tr>${lados.map(([qq, nn, c, rs, d]) => { const t = x ? tot(x.w[qq]) : [0, 0];
+    return `<tr class="${c}"><td>${nn}${qq === 'el' ? ' <span class="w">(avatar IA)</span>' : ''}</td><td class="${rs === Math.max(p.s[0], p.s[1]) ? 'gana' : ''}">${rs}</td><td>${nfx(d)}</td><td>${n ? nfx(d / n) : '–'}</td><td>${x ? pctx(t[1], t[0]) : '–'}</td><td>${meds(qq)}</td><td>${x ? mejorW(x.w[qq]) : '–'}</td></tr>`; }).join('')}</table></div>`;
+  let yy = 0, ee = 0;
+  const rounds = !x ? '' : `<h4>Round por round <small>${x.r.length} rounds</small></h4><div class="pd-rt">${x.r.map((r, i) => `<span class="${r[0] ? 'r' : 'b'}" title="Round ${i + 1}: ${r[0] ? 'ganó quien jugó' : 'ganó el avatar IA'}">R${i + 1}</span>`).join('')}</div>
+    <div class="tw" style="margin-top:.5rem"><table><tr><th>Round</th><th>Lo ganó</th><th>Duró</th><th title="Energía + armadura con que terminó quien ganó">Le quedó</th><th>Daño</th></tr>${x.r.map((r, i) => { r[0] ? yy++ : ee++; return `<tr class="${r[0] ? 'r' : 'b'}"><td>${i + 1} <span class="w">(${yy}–${ee})</span></td><td>${r[0] ? yo : el}</td><td>${r[1]} s</td><td>${r[2]} + ${r[3]}</td><td>${nfx(r[4])} – ${nfx(r[5])}</td></tr>`; }).join('')}</table></div>`;
+  const usadas = !x ? [] : [...new Set([...Object.keys(x.w.yo || {}), ...Object.keys(x.w.el || {})])];
+  const armas = !usadas.length ? '' : `<h4>Armas <small>precisión y daño de cada uno</small></h4><div class="tw"><table><tr><th>Arma</th><th>${yo}</th><th>Daño</th><th>${el}</th><th>Daño</th></tr>${usadas.map(k => { const a = x.w.yo[k], b = x.w.el[k];
+    return `<tr><td style="color:${ARMN(k).col}"><b>${ARMN(k).nom}</b></td><td>${a ? `${pctx(a[1], a[0])} <span class="w">${nfx(a[1])}/${nfx(a[0])}</span>` : '–'}</td><td>${a ? nfx(a[2]) : '–'}</td><td>${b ? `${pctx(b[1], b[0])} <span class="w">${nfx(b[1])}/${nfx(b[0])}</span>` : '–'}</td><td>${b ? nfx(b[2]) : '–'}</td></tr>`; }).join('')}</table></div>`;
+  return `<div class="pd-h"><div><small>${MARCA.pve[1]} · ${fecha}${x ? ' · ' + relojx(+x.s || 0) + ' de pelea' : ''}${DIFN[q.dif] ? ' · rival en dificultad ' + DIFN[q.dif] : ''}</small><h3>${esc(nombreMapa(p.m))}</h3></div>${sc}</div>
+    <div class="pd-b">${cajas.join('')}</div>
+    <div class="pd-a">${q.ver ? `<button class="btn main" type="button" data-ver="${p.key}">▶ Ver repetición</button>` : '<span class="muted" style="font-size:.78rem">Esta partida no tiene grabación.</span>'}</div>
+    ${tabla}${rounds}${armas}
+    <p class="pd-n">Una persona contra el avatar IA de ${el}: el rival lo maneja el simulador con la puntería real de ese jugador. ${x ? '' : 'Es anterior al 21-12: solo se guardó el resultado. '}El resultado lo manda el navegador de quien jugó: es historial, no cuenta para el ranking.</p>`;
+}
+function detSim(p, sc, fecha) {
+  const x = p.x, n = p.s[0] + p.s[1], todos = [...p.r, ...p.b], st = sh => x && x.p[todos.indexOf(sh)];
+  const cajas = [caja('Ganó', p.s[0] > p.s[1] ? 'Equipo rojo' : 'Equipo azul', `${p.s[0]} – ${p.s[1]} en rounds`), caja('Más daño', nomP(p.mvp), st(p.mvp) ? `${nfx(st(p.mvp)[0])} de daño · ${nfx(st(p.mvp)[0] / n)} por round` : '')];
+  if (x) {
+    const k = todos.slice().sort((a, b) => st(b)[1] - st(a)[1] || st(a)[2] - st(b)[2])[0]; cajas.push(caja('Más kills', nomP(k), `${st(k)[1]} kills y ${st(k)[2]} muertes`));
+    const a = todos.filter(s => st(s)[4] >= 20).sort((a, b) => st(b)[5] / st(b)[4] - st(a)[5] / st(a)[4])[0]; if (a) cajas.push(caja('Mejor puntería', nomP(a), `${pctx(st(a)[5], st(a)[4])} de sus tiros`));
+  }
+  const eq = (l, c, t) => `<h4>${t}${(c === 'r') === (p.s[0] > p.s[1]) ? ' <small class="gana">ganó</small>' : ''}</h4><div class="tw"><table><tr><th>Jugador</th>${x ? '<th>K/D</th><th>Daño</th><th>Daño/round</th><th>Recibido</th><th>Precisión</th><th>Mejor arma</th>' : '<th></th>'}</tr>${l.map(sh => { const v = st(sh);
+    return `<tr class="${c}"><td>${nomP(sh)}${sh === p.mvp ? ' <span class="w">más daño</span>' : ''}</td>${v ? `<td>${v[1]}/${v[2]}</td><td>${nfx(v[0])}</td><td>${nfx(v[0] / n)}</td><td>${nfx(v[3])}</td><td>${pctx(v[5], v[4])}</td><td>${v[6] ? `<span style="color:${ARMN(v[6]).col}">${ARMN(v[6]).nom}</span>` : '–'}</td>` : '<td></td>'}</tr>`; }).join('')}</table></div>`;
+  return `<div class="pd-h"><div><small>${MARCA.sim[1]}${p.k === 'partida' ? ' · los jugadores de una partida real' : p.k === 'reto' ? ' · reto' : ''} · ${fecha}</small><h3>${esc(nombreMapa(p.m))}</h3></div>${sc}</div>
+    <div class="pd-b">${cajas.join('')}</div>
+    <div class="pd-a">${puedeRep(p) ? `<button class="btn main" type="button" data-rep="${p.key}">↻ Simularla de nuevo</button>` : ''}</div>
+    ${eq(p.r, 'r', 'Equipo rojo')}${eq(p.b, 'b', 'Equipo azul')}
+    <p class="pd-n">Los dos lados los maneja el simulador con las estadísticas reales de cada jugador; no se graba, y «Simularla de nuevo» la vuelve a pelear con los mismos equipos (puede salir distinta).${x ? '' : ' Esta pelea es anterior al 22-12: solo se guardó el marcador y quién hizo más daño.'}</p>`;
 }
 
 // ===================== repetición real =====================
@@ -2594,7 +2699,7 @@ function arrancar() {
   $('#jugar').onclick = () => empezar(REAL && REAL.jug ? 0 : A && A.solo != null ? A.solo : null);
   $('#rondas').addEventListener('click', e => { const b = e.target.closest('[data-ronda]'); if (b) empezar(b.dataset.ronda === 'todo' ? null : +b.dataset.ronda); });
   $('#ult-mas').onclick = () => { verTodas = true; pintarPeleas(); };
-  $('#ult-f').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b || (b.dataset.f === 'todas') === MEZCLA) return; MEZCLA = b.dataset.f === 'todas'; verTodas = false; pintarPeleas(); });
+  $('#ult-f').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; if (b.dataset.f === 'mias') SOLO_MIAS = !SOLO_MIAS; else if ((b.dataset.f === 'todas') === MEZCLA) return; else MEZCLA = b.dataset.f === 'todas'; verTodas = false; ABIERTA = null; pintarPeleas(); });
   $('#saltar').onclick = saltarRonda;
   $('#final').onclick = verFinal;
   const pintarSon = () => { document.querySelectorAll('#son button').forEach(b => b.setAttribute('aria-pressed', D9S.ajustes[b.dataset.s])); $('#vol').value = Math.round(D9S.ajustes.vol * 100); $('#cancion').value = D9S.CANCIONES[D9S.ajustes.cancion] ? D9S.ajustes.cancion : 'azar'; };
