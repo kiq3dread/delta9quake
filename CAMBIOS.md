@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Torre Δ9: la columna de rivales al entrar al desafío (`api/_beta/jugar.html`)**
+- Al tocar «Entrar al desafío» la cámara sube por la torre desde el piso 1 hasta el piso final. Cada piso se prende al llegar y muestra en un recuadro el avatar de cuerpo entero (con su arma favorita), la foto de Steam, el nick, el skill con su rango, el arquetipo y su habilidad. El borde es del color del rango; el último piso, dorado, se queda más rato.
+- Al llegar arriba se aleja, se ve la columna completa con los 7 y aparece el botón «Comenzar». Dura unos 13 segundos y se puede saltar con un clic, el botón «Saltar» o Esc. Con «reducir movimiento» del sistema se muestra directo la columna completa.
+- El mapa del piso 1 se carga detrás, así «Comenzar» entra directo a pelear (antes había una tarjeta más). El servidor anota que la torre empezó recién con «Comenzar». Entre un piso y otro todo sigue igual.
+- Se acomoda a PC y a celular, parado o de lado. Si sales mientras carga un piso, ya no se abre el juego igual.
+
 **Simulador y Jugar: cada avatar baila al ganar, con su frase de celebración (`personajes.js?v=10`)**
 - 3 poses nuevas de cuerpo entero para bailar (sirven para los 29 dibujos): inclinado hacia adelante, cabezazo (headbang) y en puntas de pie.
 - 12 pasos (rebote, caderas, headbang, salto, giro, sentadilla, pasito, de lado a lado, puntas de pie, patada, temblor y risa) y un baile propio para cada avatar, con su ritmo: el Metalero hace headbang, el Karateca patadas y sentadillas, el Payaso saltos y giros, el Rastaman se mueve lento con las caderas, etc. `D9P.baile(id, segundos)` da el paso que toca y `D9P.bailar(canvas, id, …)` lo baila en un retrato.
