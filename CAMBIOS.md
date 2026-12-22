@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador: la frase al elegir avatar ya no se corta (`sonido.js?v=15`)**
+- Al elegir avatar la arena se reinicia y eso callaba la frase del personaje apenas empezaba. Ahora la frase suena cuando la vista ya subió a «Tu personaje» y la arena está lista, y se escucha completa. Si no se pudo guardar el avatar, no habla.
+
 **Simulador: al elegir avatar habla y la vista se queda en «Tu personaje» (`sonido.js?v=14`)**
 - Al tocar un personaje en «Cambiar avatar», el elegido dice una de sus frases al azar (festejo, poder, victoria, dolor o caída), con su propia voz. Respeta el botón de voces.
 - Antes, al elegir uno de abajo, la lista se cerraba y la página quedaba mucho más abajo. Ahora la vista vuelve a «Tu personaje», donde se ve el avatar nuevo.

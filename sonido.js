@@ -372,10 +372,11 @@
     ganar() { if (cx) tocar('triunfo', false); },
     parar() { if (cx) { parar(); callar(); } },
     voces(lista) { [...new Set(lista)].forEach(pj => cargarVoz(pj)); cargarVoz('locutor'); },
-    // al elegir avatar: el personaje dice una de sus frases al azar (carga su voz si todavía no está)
-    probar(pj) {
+    // al elegir avatar: el personaje dice una de sus frases al azar (carga su voz si todavía no está).
+    // cuando: promesa opcional; habla recién cuando se cumple (el audio se abre ya, con el clic)
+    probar(pj, cuando) {
       if (!abrir() || !aj.voces) return;
-      cargarVoz(pj).then(() => {
+      Promise.all([cargarVoz(pj), cuando]).then(() => {
         if (!habla.get(pj)) return; if (hablando.has('elige')) hablando.get('elige').cortar(.04), hablando.delete('elige');
         const q = ['celebra', 'poder', 'gana', 'dolor', 'muerte'], que = q[Math.floor(Math.random() * q.length)];
         const ir = () => D9S.decir(pj, que, 'elige'); if (cx.state === 'running') ir(); else cx.resume().then(ir).catch(() => {});
