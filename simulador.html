@@ -559,10 +559,10 @@ main:not(.real) #reales{display:none!important}
   </section>
 </div></footer>
 
-<script src="personajes.js?v=8"></script>
+<script src="personajes.js?v=9"></script>
 <script src="mapas.js?v=1"></script>
 <script src="pisos.js?v=2"></script>
-<script src="fps.js?v=5"></script>
+<script src="fps.js?v=6"></script>
 <script src="mapas_lista.js?v=8"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=15"></script>
@@ -1723,15 +1723,12 @@ function fpEvento(tipo, de, a, arma, d) {                  // lo que le pasa al 
   } else if (tipo === 'muerte') {
     chispas(a.w && cuerpoDe(a), 30, ['#9e1414', '#7d1010', '#e0d0c0'], 420, 1.2, 4, D9F.CUERPO);
     if (de === FP.f && a !== de) FP.frag = {t: 1.8, txt: `Le diste frag a ${a.p.nombre}`}; else if (a === FP.f) FP.frag = {t: 1.8, txt: de === a ? 'Cayó solo' : `Te dio frag ${de.p.nombre}`};
+    if (de && de !== a && de.cuerpo) de.cuerpo.mato = (de.cuerpo.mato || 0) + 1;      // el que hizo la kill se ríe
   } else if (tipo === 'impacto' && (arma === 'mg' || arma === 'sg')) chispas(a.w && cuerpoDe(a), 3, ['#ffe9a8'], 120, .25, 1.4, D9F.CUERPO);
 }
-function figuraDe(f, cuadro, pj) {                         // el personaje con su arma en la mano, para mostrarlo como figura en el mapa
-  const c = document.createElement('canvas'); c.width = 30; c.height = 22; const g = c.getContext('2d');
-  if (cuadro === 6) { D9P.dibujar(g, pj, f.lado.id, colorTipo(f.p.tipo), 5, 5, 1, 6, 1); return c; }      // tendido: sin arma
-  D9P.dibujar(g, pj, f.lado.id, colorTipo(f.p.tipo), 7, 1, 1, cuadro, 1);
-  const dx = cuadro === 5 ? -1 : 0, dy = cuadro === 3 ? 3 : 0;      // el arma sigue a las manos
-  g.fillStyle = '#16181c'; g.fillRect(16 + dx, 12 + dy, 12, 3); g.fillRect(17 + dx, 14 + dy, 2, 3); g.fillStyle = armaDe(f.arma).col; g.fillRect(17 + dx, 12 + dy, 10, 1); return c;
-}
+// el personaje con su arma en la mano, para mostrarlo como figura en el mapa: personajes.js lo dibuja al doble de detalle, con su cara y sus manchas
+function figuraDe(f, cuadro, pj, o = {}) { return D9P.figura(pj, f.lado.id, colorTipo(f.p.tipo), cuadro, {col: armaDe(f.arma).col, ...o}); }
+const FUERTES = new Set(['rl', 'rg', 'gl', 'sg']);
 // Poses de la pelea (las mismas de Jugar): agachado al esconderse o al caer de un salto, en el aire, golpe, disparo, caminando y tendido al morir
 function poseDe(f, t, flota) {
   const b = f.cuerpo;
@@ -1763,10 +1760,18 @@ function dibujarFP(t) {
     const ax = w[0] - cam.p[0], ay = w[1] - cam.p[1], al = Math.hypot(ax, ay);      // si se cruzan encima, se dibuja un paso más allá para que no tape la pantalla
     if (al < 95 && Math.abs(w[2] - yo.w[2]) < 70) { const q = al > 1 ? [ax / al, ay / al] : [Math.cos(cam.giro), Math.sin(cam.giro)]; w[0] = cam.p[0] + q[0] * 95; w[1] = cam.p[1] + q[1] * 95; }
     if (Math.abs(lado) > .25 || !b.fm) b.fm = lado >= 0 ? 1 : -1;
-    const cuadro = tend !== null ? 6 : poseDe(f, t, flota);
+    const st = b.ani || (b.ani = {fase: Math.random() * 9, cara: {}}), dm = tend !== null ? t - (b.cayo ?? t) : 0;
+    if (st.arma !== f.arma) { if (st.arma) st.cambio = t; st.arma = f.arma; }      // cambió de arma: la baja un momento
+    let cuadro = tend !== null ? (dm < .11 ? 7 : dm < .26 ? 3 : 6) : poseDe(f, t, flota);      // al morir: golpe, cae de rodillas y queda tendido
+    if (cuadro === 0 && !flota && Math.floor(t / .9 + st.fase) % 2) cuadro = 8;      // quieto: respira
     if (tend !== null) w[2] -= (1 - tend) * 30;                  // el cuerpo se hunde en el piso antes de desaparecer
+    if (tend === null && (!st.veT || t > st.veT || t < st.veT - 1)) { st.veT = t + .16; st.ve = !!yo.vivo && e.seVe(ojos(f), cam.p); }      // te tiene a la vista
+    const gesto = D9P.animo(st.cara, {muerto: tend !== null, vida: Math.max(0, f.hp), fuego: b.disp > .1, mato: b.mato || 0, arma: f.arma, ve: !!st.ve}, t * 1000);
+    const qv = clamp(f.hp / (A.mov ? 300 : EHP), 0, 1), herida = tend !== null ? 4 : qv >= .8 ? 0 : qv >= .6 ? 1 : qv >= .4 ? 2 : qv >= .2 ? 3 : 4;
+    const ap = gesto === 'risa' && cuadro !== 5 ? 'arriba' : t - (st.cambio ?? -9) < .32 && t >= (st.cambio ?? -9) ? 'baja' : cuadro === 5 && FUERTES.has(f.arma) ? 'fuerte' : '';
+    const bota = !flota && (cuadro === 1 || cuadro === 2) ? Math.abs(Math.sin(b.pasoT * Math.PI)) * 2.4 : 0;      // al correr rebota con cada paso
     const h = nav.piso(w[0], w[1], w[2]); if (h !== null && h <= w[2] + 10) D9F.disco([w[0], w[1], h + 1.5], 20, '#000000', .6);
-    D9F.sprite([pj, f.lado.id, f.p.tipo, cuadro, f.arma].join(), () => figuraDe(f, cuadro, pj), [w[0], w[1], w[2] - 2.8 + (flota ? 5 + Math.sin(t * 5 + f.p.id) * 3 : 0)], 84, 61.6, {espejo: b.fm < 0, tenue: f.oculto > 0, blanco: b.flash > 0 ? .45 : 0});
+    D9F.sprite([pj, f.lado.id, f.p.tipo, cuadro, f.arma, gesto, herida, ap].join(), () => figuraDe(f, cuadro, pj, {gesto, herida, arma: ap}), [w[0], w[1], w[2] - 2.8 + bota + (flota ? 5 + Math.sin(t * 5 + f.p.id) * 3 : 0)], 84, 61.6, {espejo: b.fm < 0, tenue: f.oculto > 0, blanco: b.flash > 0 ? .45 : 0});
     if (b.escudo > 0) D9F.punto(mas([w[0], w[1], w[2] + D9F.CUERPO], F, -14), 40, '#4e8dff', Math.min(.7, b.escudo * 2.5), true);
     if (b.disp > .12) D9F.punto(mas(mas(w, R, b.fm * 36), [0, 0, 1], 26), 9, '#fff3b0', .9, true);
   }
@@ -1781,11 +1786,7 @@ function dibujarFP(t) {
       if (!x.golpe) { const o = x.off * 1.5 + Math.sign(x.off) * 16; a = mas([a[0] - d[1] / L * o, a[1] + d[0] / L * o, a[2] + x.off * .3], d, .25); }
       if (x.a === yo) a[2] -= 6;                            // lo que le llega pasa justo bajo la vista
     }
-    if (x.arma === 'lg') {
-      let p = de; const d = mas(a, de, -1);
-      for (let i = 1; i <= 9; i++) { const q = mas(de, d, i / 9), r = i < 9 ? 11 * Math.min(1, i / 3) : 0, n = q.map(v => v + (Math.random() - .5) * r); D9F.rayo(p, n, 9, col, .55); D9F.rayo(p, n, 2.5, '#ffffff', 1); p = n; }
-      if (x.golpe) D9F.punto(a, 14, col, .7, true);
-    } else if (x.arma === 'rg') { x.o = x.o || de; D9F.rayo(x.o, a, 12 * (1 - k) + 2, col, (1 - k) * .75); D9F.rayo(x.o, a, 3, '#ffffff', 1 - k); }
+    if (x.arma === 'lg') D9F.lg(de, a, !!x.golpe, performance.now() / 1000, col, mio ? 0 : x.de.p.id || 1);      // hebras que se enroscan, núcleo, halo y ramitas (fps.js) else if (x.arma === 'rg') { x.o = x.o || de; D9F.rayo(x.o, a, 12 * (1 - k) + 2, col, (1 - k) * .75); D9F.rayo(x.o, a, 3, '#ffffff', 1 - k); }
     else if (x.arma === 'sg') { const d = Math.hypot(...mas(a, de, -1)) * .09; for (let i = 0; i < 9; i++) D9F.rayo(de, a.map(v => v + (Math.random() - .5) * d * 2), 1.8, col, (1 - k) * .7); }
     else if (x.arma === 'mg' || x.arma === 'hmg') D9F.rayo(mas(de, mas(a, de, -1), Math.random() * .5), a, 2, col, .8);
     else if (x.arma === 'gt') continue;

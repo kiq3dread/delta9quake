@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador y Jugar: rivales más vivos, caras con gestos y rayo de la LG nuevo (`personajes.js?v=9`, `fps.js?v=6`, `simulador.html`, `api/_beta/jugar.html`)**
+- Los rivales en primera persona tienen más animaciones: respiran cuando están quietos, bajan el arma al cambiarla, la levantan al saltar, tienen retroceso con las armas pesadas, rebotan al correr, se agachan un instante al caer de un salto y, al morir, se doblan antes de quedar tendidos.
+- Sus caras cambian según lo que pasa: parpadean, se sorprenden cuando te ven, cierran un ojo para apuntar con el rail, gritan con un golpe fuerte, se enojan si disparan seguido, se ríen y se burlan cuando te matan. Con poca vida se les ve la sangre en la cara.
+- La cara del rival se dibuja con el doble de detalle, así los gestos se notan aunque esté lejos.
+- El rayo de la LG ahora parece un relámpago: dos hebras que se tuercen, centro blanco, halo, chispas que saltan y un brillo donde pega. Cerca de tu cámara es más fino y quieto, para que no tape la vista.
+- La cara de tu HUD en Jugar también parpadea.
+
 **Simulador: la frase al elegir avatar ya no se corta (`sonido.js?v=15`)**
 - Al elegir avatar la arena se reinicia y eso callaba la frase del personaje apenas empezaba. Ahora la frase suena cuando la vista ya subió a «Tu personaje» y la arena está lista, y se escucha completa. Si no se pudo guardar el avatar, no habla.
 

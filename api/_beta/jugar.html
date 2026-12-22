@@ -214,10 +214,10 @@
   <div id="capa" hidden><div class="tarj" id="tarj"></div></div>
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
 </div>
-<script src="personajes.js?v=8"></script>
+<script src="personajes.js?v=9"></script>
 <script src="nivel.js?v=1"></script>
 <script src="pisos.js?v=4"></script>
-<script src="fps.js?v=5"></script>
+<script src="fps.js?v=6"></script>
 <script src="mapas_lista.js?v=8"></script>
 <script src="choque.js?v=5"></script>
 <script src="sonido.js?v=15"></script>
@@ -1303,17 +1303,10 @@ function enMano(cam, F, R, U) {                   // el arma propia; devuelve d�
 }
 
 // ===================== dibujo =====================
-const figuras = new Map();
 const colores = eq => [eq === 'a' ? 'b' : eq, eq === 'r' ? '#ff5a4a' : eq === 'a' ? '#4f9dff' : colorTipo(J.p.tipo)];      // a: equipo azul online
-function figura(pj, cuadro, arma, eq = 'b') {
-  const k = [pj, cuadro, arma, eq].join(); if (figuras.has(k)) return figuras.get(k);
-  const c = document.createElement('canvas'); c.width = 30; c.height = 22; const g = c.getContext('2d'), [lado, visor] = colores(eq);
-  if (cuadro === 6) { D9P.dibujar(g, pj, lado, visor, 5, 5, 1, 6, 1); figuras.set(k, c); return c; }      // tendido: sin arma
-  D9P.dibujar(g, pj, lado, visor, 7, 1, 1, cuadro, 1);
-  const dx = cuadro === 5 ? -1 : 0, dy = cuadro === 3 ? 3 : 0;      // el arma sigue a las manos: baja al agacharse y retrocede al disparar
-  g.fillStyle = '#16181c'; g.fillRect(16 + dx, 12 + dy, 12, 3); g.fillRect(17 + dx, 14 + dy, 2, 3); g.fillStyle = ARMAS[arma].col; g.fillRect(17 + dx, 12 + dy, 10, 1);
-  figuras.set(k, c); return c;
-}
+// el rival como figura: personajes.js lo dibuja al doble de detalle, con su cara (gesto), sus manchas (herida) y el arma (ap: '', 'fuerte', 'baja' o 'arriba')
+function figura(pj, cuadro, arma, eq = 'b', gesto, herida, ap) { const [lado, visor] = colores(eq); return D9P.figura(pj, lado, visor, cuadro, {col: ARMAS[arma].col, gesto, herida, arma: ap}); }
+const ANI = new WeakMap(), FUERTES = new Set(['rl', 'rg', 'gl', 'sg']);      // lo que cada rival recuerda entre cuadros: cuándo aterrizó, cuándo cambió de arma, su cara
 function dibujar(t) {
   const yo = vis(), W = cv.width, H = cv.height, u = Math.min(H / 720, W / 980) * (TACTIL ? 1.3 : 1), fuera = J.rep && J.rep.vista === 'fuera';
   const tm = J.tiembla || 0, cam = {p: ojo(yo), giro: yo.giro + Math.sin(t * 61) * tm * .012, sube: yo.sube + Math.sin(t * 73) * tm * .012, rueda: yo.golpe * Math.sin(t * 40) * .01 + Math.sin(t * 47) * tm * .012, fov: fov(), cara: true};
@@ -1326,11 +1319,22 @@ function dibujar(t) {
   for (const el of J.red ? D9ON.cuerpos() : fuera ? [J.yo, J.el] : [yo === J.yo ? J.el : J.yo]) if (el.vida > 0 || J.fase === 'fin' || ahora - (el.cayo || -1e9) < CAIDO) {
     const pj = voz(el), eq = el.eqR || (el === J.yo ? 'r' : 'b'), muerto = el.vida <= 0, lado = Math.cos(el.giro) * R[0] + Math.sin(el.giro) * R[1];
     const salta = el.festeja > ahora ? Math.abs(Math.sin((el.festeja - ahora) / 1000 * 9)) * 16 : 0;      // el que gana da saltitos
-    const cuadro = muerto ? 6 : (el.ag || 0) > .5 ? 3 : !el.suelo || el.salto || salta > 3 ? 4 : el.flash > 0 ? 7 : el.pum > 0 ? 5 : el.suelo && Math.hypot(el.v[0], el.v[1]) > 30 ? 1 + Math.floor(el.paso) % 2 : 0;
+    let st = ANI.get(el); if (!st) ANI.set(el, st = {fase: Math.random() * 9, cara: {}});
+    if (st.arma !== el.arma) { if (st.arma) st.cambio = ahora; st.arma = el.arma; }      // cambió de arma: la baja un momento
+    const aire = !el.suelo || !!el.salto; if (st.aire && !aire && !muerto) st.aterriza = ahora; st.aire = aire;      // al caer de un salto se agacha un instante
+    const dm = ahora - (el.cayo || ahora), anda = el.suelo && Math.hypot(el.v[0], el.v[1]) > 30;
+    const cuadro = muerto ? (dm < 110 ? 7 : dm < 260 ? 3 : 6)      // al morir: golpe, cae de rodillas y queda tendido
+      : (el.ag || 0) > .5 || ahora - (st.aterriza || -1e9) < 140 ? 3 : aire || salta > 3 ? 4 : el.flash > 0 ? 7 : el.pum > 0 ? 5 : anda ? 1 + Math.floor(el.paso) % 2
+      : Math.floor(ahora / 900 + st.fase) % 2 ? 8 : 0;      // quieto: respira
+    if (!muerto && (!st.veT || ahora > st.veT)) { st.veT = ahora + 160; st.ve = el !== yo && J.e.seVe(ojo(el), ojo(yo)); }      // te tiene a la vista (se mira cada tanto)
+    const gesto = D9P.animo(st.cara, {muerto, vida: Math.max(0, el.vida) + Math.max(0, el.armor || 0), fuego: el.pum > 0 || el.lgT > 0, mato: el.festeja || 0, arma: el.arma, ve: !!st.ve}, ahora);
+    const qv = el.vida / VIDA, herida = muerto ? 4 : qv >= .8 ? 0 : qv >= .6 ? 1 : qv >= .4 ? 2 : qv >= .2 ? 3 : 4;      // se va manchando con la energía
+    const ap = salta > 0 ? 'arriba' : ahora - (st.cambio || -1e9) < 320 ? 'baja' : cuadro === 5 && FUERTES.has(el.arma) ? 'fuerte' : '';
+    const bota = cuadro === 1 || cuadro === 2 ? Math.abs(Math.sin(el.paso * Math.PI)) * 2.4 : 0;      // al correr rebota con cada paso
     const h = suelo(el.w); if (h !== null && !muerto) D9F.disco([el.w[0], el.w[1], h + 1.5], 20 - salta * .4, '#000000', .55);
     const w = muerto && el.cayoW ? el.cayoW : el.w, hunde = muerto ? Math.max(0, (ahora - (el.cayo || ahora)) / 1000 - 3.2) * 26 : 0;      // tendido donde cayó; al final se hunde en el piso
-    D9F.sprite(['r', pj, cuadro, el.arma, eq].join(), () => figura(pj, cuadro, el.arma, eq), [w[0], w[1], w[2] - 2.8 + salta - hunde], 84, 61.6, {espejo: lado < 0, blanco: el.flash > 0 ? .5 : 0});
-    if (el.lgT > 0 && el.lgFin) lg(mas(ojo(el), [0, 0, 1], -14), el.lgFin, el.lgPega);
+    D9F.sprite(['r', pj, cuadro, el.arma, eq, gesto, herida, ap].join(), () => figura(pj, cuadro, el.arma, eq, gesto, herida, ap), [w[0], w[1], w[2] - 2.8 + salta + bota - hunde], 84, 61.6, {espejo: lado < 0, blanco: el.flash > 0 ? .5 : 0});
+    if (el.lgT > 0 && el.lgFin) lg(mas(ojo(el), [0, 0, 1], -14), el.lgFin, el.lgPega, 1 + (el.id || 0));
     if (el.pum > 0 && !muerto && el.arma !== 'lg' && el.arma !== 'g') D9F.punto(boca(el, dirDe(el)), 26 * el.pum / .07, '#ffd58a', .9, true);
   }
   if (!fuera && yo.lgT > 0 && yo.lgFin) lg(punta, yo.lgFin, yo.lgPega);
@@ -1369,11 +1373,7 @@ function dibujar(t) {
   ctx.clearRect(0, 0, W, H);
   hud(t, u);
 }
-function lg(de, a, pega) {
-  const d = mas(a, de, -1); let p = de;
-  for (let i = 1; i <= 9; i++) { const q = mas(de, d, i / 9), r = i < 9 ? 11 * Math.min(1, i / 3) : 0, n = q.map(v => v + (Math.random() - .5) * r); D9F.rayo(p, n, 9, ARMAS.lg.col, .55); D9F.rayo(p, n, 2.5, '#ffffff', 1); p = n; }
-  if (pega) D9F.punto(a, 14, ARMAS.lg.col, .7, true);
-}
+function lg(de, a, pega, semilla) { D9F.lg(de, a, pega, performance.now() / 1000, ARMAS.lg.col, semilla || 0); }      // el rayo lo dibuja fps.js: hebras que se enroscan, núcleo, halo y ramitas
 const enPant = p => { const q = D9F.proy(p), e = D9F.ejes(); return q && [q[0] * cv.width / e.ancho, q[1] * cv.height / e.alto, q[2]]; };
 // la cara del avatar abajo al centro, como en los shooters de los 90: se queja, grita, se ríe al matar, se enoja disparando y se va manchando con la energía
 function gestoCara(yo, ahora) {
@@ -1388,6 +1388,7 @@ function gestoCara(yo, ahora) {
   if (ahora < c.hasta) return c.g;
   if (c.fuego > 1.4) return 'enojo';
   if (ahora > c.cambia) { const r = Math.random(); c.mira = r < .55 ? 'normal' : r < .78 ? 'izq' : 'der'; c.cambia = ahora + (c.mira === 'normal' ? 1400 + Math.random() * 1600 : 500 + Math.random() * 500); }      // mira para los lados
+  if (c.mira === 'normal') { if (!c.parpa || ahora > c.parpa + 130) c.parpa = ahora + 2000 + Math.random() * 3000; else if (ahora > c.parpa) return 'parpadea'; }      // y parpadea de vez en cuando
   return c.mira;
 }
 function caraHud(yo, cx, abajo, fw, u, t) {

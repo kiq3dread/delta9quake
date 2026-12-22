@@ -1,6 +1,7 @@
 /* Las cámaras de las peleas del simulador (simulador.html): primera persona y aérea, con WebGL y sin librerías.
    D9F.cargar(mapa) -> promesa de la escena: mapas/3d/<mapa>.bin (triángulos) y .webp (texturas y luces), hechos con mapas_3d.py en el PC del server.
    D9F.empieza(e, cam, ancho, alto, t) · sprite/punto/rayo/disco · D9F.fin() -> canvas · D9F.proy(p) · e.seVe(a, b)
+   D9F.tira(puntos, ancho, color, alfa): una cinta de luz por varios puntos, sin costuras · D9F.lg(de, a, pega, t, color, semilla): el rayo de la LG
    D9F.aerea(e, cam, ancho, alto, res, caja, jugadores, t) -> canvas: el mapa visto desde arriba, en perspectiva (la cámara la mueve camara() de simulador.html)
    Para jugar.html (el simulador no los usa): cam.fov (grados), cam.cara (no dibuja el revés de las paredes), e.golpe(a, b) -> {t, n} del primer choque,
    D9F.malla(modelo, p, ejes, escala, mano), D9F.marca(p, n, radio, color, alfa) y D9F.suave = false antes de empezar (bordes sin suavizar: más rápido).
@@ -127,6 +128,43 @@
     const s = cruz(mas(b, a, -1), mas(a, ahora.E, -1)), m = Math.hypot(...s); if (m < 1e-6) return;
     const k = w / 2 / m; cuad(suma, [mas(a, s, -k), mas(b, s, -k), mas(b, s, k), mas(a, s, k)], color(col), al, HAZ);
   }
+  // una cinta de luz que pasa por varios puntos: cada unión comparte sus bordes, así no quedan costuras ni puntos más brillantes
+  function tira(P, w, col, al, K) {                         // K (opcional): cuánto del ancho lleva cada punto
+    if (P.length < 2) return;
+    const c = color(col), S = P.map((p, i) => { const tg = mas(P[Math.min(P.length - 1, i + 1)], P[Math.max(0, i - 1)], -1), s = cruz(tg, mas(p, ahora.E, -1)), m = Math.hypot(...s) || 1; return s.map(v => v * w * (K ? K[i] : 1) / 2 / m); });
+    for (let i = 0; i + 1 < P.length; i++) cuad(suma, [mas(P[i], S[i], -1), mas(P[i + 1], S[i + 1], -1), mas(P[i + 1], S[i + 1], 1), mas(P[i], S[i], 1)], c, al, HAZ);
+  }
+  // el rayo de la LG: dos hebras que se enroscan y se mueven parejo en el tiempo (no saltan al azar cada cuadro), núcleo blanco,
+  // halo, ramitas que chisporrotean y brillo en el cañón y donde pega. t en segundos; semilla: para que dos rayos no se vean iguales
+  const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  function lg(de, a, pega, t, col = '#9fd8ff', semilla = 0) {
+    const d = mas(a, de, -1), L = Math.hypot(...d); if (L < 2 || !isFinite(L)) return;
+    semilla = typeof semilla === 'string' ? [...semilla].reduce((h, c) => h * 31 + c.charCodeAt(0) >>> 0, 7) % 997 : Number(semilla) || 0;      // el id en línea puede ser texto
+    const f = d.map(v => v / L); let x = cruz(f, [0, 0, 1]); if (Math.hypot(...x) < .2) x = cruz(f, [1, 0, 0]);
+    const mx = Math.hypot(...x); x = x.map(v => v / mx); const y = cruz(f, x), s = semilla * 7.31;
+    const n = Math.max(12, Math.min(56, Math.round(L / 16))), amp = Math.min(9, 3 + L / 70);
+    const onda = (u, k) => Math.sin(u * 11.3 + t * 26 + k) * .5 + Math.sin(u * 27.1 - t * 41 + k * 2.3) * .32 + Math.sin(u * 63.7 + t * 73 + k * 4.1) * .18;      // de -1 a 1, suave a lo largo y en el tiempo
+    const lejos = q => Math.min(1, Math.max(.22, Math.hypot(...mas(q, ahora.E, -1)) / 130));      // cerca de la cámara (si te pega a ti) se mueve menos: no tapa la vista
+    const hebra = (k, a0, gira) => { const P = []; for (let i = 0; i <= n; i++) { const u = i / n, q = mas(de, d, u), e = Math.min(1, u * 7) * Math.min(1, (1 - u) * 12) * a0 * lejos(q), r = u * L / 38 * gira + t * 9 * gira + k;
+      const ox = onda(u, k + s) * e + Math.cos(r) * e * .45, oy = onda(u, k + s + 17) * e + Math.sin(r) * e * .45; P.push(mas(mas(q, x, ox), y, oy)); } return P; };
+    const brillo = .86 + .14 * Math.sin(t * 97 + s) * Math.sin(t * 61 + s * 2), A = hebra(0, amp, 1), B = hebra(3.1, amp * .8, -1);
+    const cerca = p => Math.min(1, Math.max(.3, Math.hypot(...mas(p, ahora.E, -1)) / 180)), KA = A.map(cerca), KB = B.map(cerca);      // junto a la cámara (tu propia LG) más fino: no tapa la pantalla
+    tira(A, 26, col, .13 * brillo, KA);                     // halo
+    tira(A, 8, col, .5 * brillo, KA); tira(A, 2.4, '#ffffff', .95, KA);
+    tira(B, 4.5, col, .42 * brillo, KB); tira(B, 1.3, '#eaf6ff', .7 * brillo, KB);
+    const tic = Math.floor(t * 15) + semilla * 101;          // ramitas: cambian 15 veces por segundo, como chispas
+    for (let r = 0; r < 2; r++) {
+      if (hash(tic * 3 + r) < .35) continue;
+      const i0 = 2 + Math.floor(hash(tic * 5 + r * 13) * (n - 4)), q0 = A[i0]; if (lejos(q0) < .6) continue;      // sin ramitas pegadas a la cámara
+      const an = hash(tic * 7 + r) * 6.283, lado = mas(x.map(v => v * Math.cos(an)), y, Math.sin(an)), largo = 10 + hash(tic * 11 + r) * 22, P = [q0];
+      for (let j = 1; j <= 3; j++) P.push(mas(mas(mas(q0, lado, largo * j / 3), f, largo * j / 3 * .6), x, (hash(tic * 13 + r * 7 + j) - .5) * 7));
+      tira(P, 2.6, col, .55 * brillo); tira(P, .9, '#ffffff', .65);
+    }
+    const kc = Math.max(.12, Math.min(1, Math.hypot(...mas(de, ahora.E, -1)) / 300)); punto(de, (9 + 4 * brillo) * kc, col, .45, true); punto(de, 4 * kc, '#ffffff', .8, true);      // el cañón (el tuyo, chico)
+    const kp = cerca(a);      // donde pega: si te pega a ti, junto a la cámara, más chico
+    if (pega) { punto(a, (10 + 4 * brillo) * kp, col, .45, true); punto(a, 4 * kp, '#ffffff', .8, true); }      // chico: que se le vea la cara al que recibe
+    else { punto(a, (9 + 3 * brillo) * kp, col, .4, true); punto(a, 3 * kp, '#ffffff', .7, true); }
+  }
   // una mancha pegada a una pared o al piso (n: hacia dónde mira)
   function marca(p, n, r, col, a) { const u = Math.abs(n[2]) > .9 ? [1, 0, 0] : cruz(n, [0, 0, 1]), m = Math.hypot(...u) || 1, x = u.map(v => v / m), y = cruz(n, x); cuad(pila, DISCO.map(([i, j]) => mas(mas(p, x, i * r), y, j * r)), color(col), a, DISCO); }
   // modelo de triángulos: m = [x, y, z, normal x, y, z, r, g, b...]; ejes: adónde apuntan su x, su y y su z. enMano: el arma propia, que va encima de todo
@@ -211,5 +249,5 @@
     g.disable(g.CULL_FACE);
     return cv;
   }
-  window.D9F = {suave: true, aerea, CUERPO, OJOS, cargar, empieza, sprite, punto, disco, marca, malla, rayo, proy, fin, mas, sirve: () => !!iniciar(), ejes: () => ahora};
+  window.D9F = {suave: true, aerea, CUERPO, OJOS, cargar, empieza, sprite, punto, disco, marca, malla, rayo, tira, lg, proy, fin, mas, sirve: () => !!iniciar(), ejes: () => ahora};
 })();
