@@ -10,6 +10,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Agilidad es la velocidad real, medida en las repeticiones de las partidas (`agilidad_web.py` en el PC del clan → `rounds/agilidad.json` y `modes.ca.mov`). Quien tiene menos de 10 rondas grabadas sale con «~50», el promedio, hasta que juegue.
 - La ficha muestra una tarjeta por atributo con los datos que lo forman. Cambian con la misma base el arquetipo (Devastador, Blindado, Certero, Estratega, Veloz, Imponente), las skills clave, los consejos, el entrenador, el hexágono del clan y los rivales de la Torre.
 - El cálculo quedó en un solo archivo, `nivel.js`; antes estaba copiado en tres páginas.
+- Arreglo: en ventanas de hasta 1220 px de ancho, el recuadro «General» va arriba del hexágono y ya no tapa «Aura».
 
 **Torre Δ9: la columna de rivales al entrar al desafío (`api/_beta/jugar.html`)**
 - Al tocar «Entrar al desafío» la cámara sube por la torre desde el piso 1 hasta el piso final. Cada piso se prende al llegar y muestra en un recuadro el avatar de cuerpo entero (con su arma favorita), la foto de Steam, el nick, el skill con su rango, el arquetipo y su habilidad. El borde es del color del rango; el último piso, dorado, se queda más rato.
