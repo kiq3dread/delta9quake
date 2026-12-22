@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar: el rival también se mueve en la cuenta regresiva (`api/_beta/jugar.html`)**
+- En el 1v1 contra el rival simulado, antes solo tú te podías mover en el 3, 2, 1; el rival esperaba quieto. Ahora los dos se ubican: el rival camina, te busca o se acomoda a la distancia de su arma, pero nadie dispara hasta el FIGHT!
+- Si ya te tenía en la mira, igual tarda una fracción de segundo en reaccionar al FIGHT!, como una persona.
+- En Jugar online ya se movían todos los jugadores de los dos equipos en la cuenta regresiva.
+
 **Simulador: «Tu personaje» va primero y la pelea (equipos, VS) queda debajo**
 - En «Armar pelea», la tarjeta de tu personaje ahora está arriba y la de los equipos («Tu pelea inicial…», rojo VS azul) va justo debajo.
 
