@@ -565,7 +565,7 @@ main:not(.real) #reales{display:none!important}
 <script src="fps.js?v=5"></script>
 <script src="mapas_lista.js?v=8"></script>
 <script src="jugadas.js?v=1"></script>
-<script src="sonido.js?v=13"></script>
+<script src="sonido.js?v=14"></script>
 <script src="nivel.js?v=1"></script>
 <script src="buscador.js?v=1"></script>
 <script src="menu.js?v=1"></script>
@@ -1955,9 +1955,9 @@ async function elegir(pj) {
   const antes = ELEGIDOS[p.sh], nombre = D9P.POR_ID[pj].nombre;
   let aviso;
   eligiendo = false;
-  ELEGIDOS[p.sh] = pj;
+  ELEGIDOS[p.sh] = pj; D9S.probar(pj);      // el elegido dice una de sus frases
   if (GUARDA) {
-    guardando = true; pintarMio('Guardando…');
+    guardando = true; pintarMio('Guardando…'); quedarEnAvatar();
     const r = await pedir('/api/personaje', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({personaje: pj})});
     guardando = false;
     if (r.ok) aviso = `Listo: ahora peleas con ${nombre}. Los demás lo verán en menos de un minuto.`;
@@ -1966,8 +1966,10 @@ async function elegir(pj) {
     try { localStorage.setItem(LOCAL, JSON.stringify({sh: p.sh, pj})); aviso = `Ahora peleas con ${nombre}. Por ahora solo se guarda en este navegador.`; }
     catch { aviso = `Ahora peleas con ${nombre}, hasta que cierres la página.`; }
   }
-  pintarMio(aviso); $('#mio-cambiar').focus({preventScroll: true}); pintarRetratos(); if (!A) reiniciarArena();
+  pintarMio(aviso); $('#mio-cambiar').focus({preventScroll: true}); pintarRetratos(); if (!A) reiniciarArena(); quedarEnAvatar();
 }
+// al cerrarse la lista de personajes la página se acorta: la vista vuelve a «Tu personaje» para ver el elegido
+function quedarEnAvatar() { const m = $('#mio'); if (!m) return; const y = m.getBoundingClientRect().top + scrollY - 80; if (Math.abs(scrollY - y) > 4) scrollTo({top: Math.max(0, y), behavior: 'smooth'}); }
 const SESION = pedir('/api/steam/me').then(me => { if (me.ok) YO = me.j; return me; });
 async function cargarPersonajes() {
   pintarMio();

@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador: al elegir avatar habla y la vista se queda en «Tu personaje» (`sonido.js?v=14`)**
+- Al tocar un personaje en «Cambiar avatar», el elegido dice una de sus frases al azar (festejo, poder, victoria, dolor o caída), con su propia voz. Respeta el botón de voces.
+- Antes, al elegir uno de abajo, la lista se cerraba y la página quedaba mucho más abajo. Ahora la vista vuelve a «Tu personaje», donde se ve el avatar nuevo.
+
 **Jugar: moverse en la cuenta regresiva y lugares de partida al azar (`online.js?v=10`, `api/_beta/jugar.html`)**
 - Al empezar cada round (después de morir, al reaparecer) ya te puedes mover durante el 3, 2, 1 para ubicarte, como en Clan Arena; disparar recién se puede con el FIGHT. Vale en el 1 vs 1 contra la simulación y en el juego online.
 - Online, cada jugador parte en un lugar distinto del mapa, elegido al azar y lo más lejos posible de los demás, con los equipos mezclados (antes cada equipo partía amontonado en su lado). Todos parten mirando hacia el centro de la pelea. El servidor no cambió: no hubo que reiniciarlo.
