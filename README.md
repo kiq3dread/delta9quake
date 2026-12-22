@@ -14,11 +14,11 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `stats.json` | Todos los datos de estadísticas. Lo sube solo el PC del clan (commits "Estadisticas Delta 9 (automatico)"). Formato en **`DATOS.md`**. |
 | `live.js` | Estado en vivo de la portada (tarjetas de servidores y barra). |
 | `livebar.js` | La misma barra en vivo para `stats.html`, `bot.html` y `simulador.html` (se inserta sola). |
-| `sonido.js` | Música y efectos del simulador, generados por código al estilo de 8 bits (sin archivos de audio): una canción propia por mapa y los sonidos de las armas. Las melodías están en `CANCIONES`. |
+| `sonido.js` | Música y efectos del simulador, generados por código al estilo de 8 bits (sin archivos de audio): una canción propia por mapa, los sonidos de las armas y, al estilo de Quake, el tic al pegar («hit»), la campana de la kill («kill») y el eco de arena del anunciador. Las melodías están en `CANCIONES`. |
 | `mapas_lista.js` | Ventana para elegir mapa, igual en Armar pelea y en «Jugar online»: en PC cuadrícula con la foto de cada mapa y buscador; en celular solo la lista, con las letras al costado. |
 | `revisa_bordes.js` | Herramienta (ninguna página la carga): revisa en los mapas 3D que no haya bordes invisibles que atrapen al jugador. Cómo usarla, en su primer comentario. |
 | `buscador.js` | Buscador de jugadores con avatar de Steam, nivel de skill y ELO, común al simulador (Armar pelea) y al juego de la pestaña «Jugar online» (rival). Necesita `nivel.js`. |
-| `voces/` | `locutor.d9v` es el anunciador (21 frases, orden en `LOCUTOR`). Las voces de los 15 personajes, un archivo por personaje (11 frases, 23 Jesús, en ADPCM de 4 bits a 16 kHz). Las lee `sonido.js`; el orden de las frases está en `VOCES`. |
+| `voces/` | `locutor.d9v` es el anunciador (25 frases, orden en `LOCUTOR`). Las voces de los 15 personajes, un archivo por personaje (11 frases, 23 Jesús, en ADPCM de 4 bits a 16 kHz). Las lee `sonido.js`; el orden de las frases está en `VOCES`. |
 | `menu.js` | Menú desplegable en celular para todas las páginas (botón ☰, hasta 860 px). |
 | `discord.js` | Pestañas fijas de Discord y Reclutamiento (borde derecho) en todas las páginas. |
 | `chat.js`, `api/_lib/chat.js` | Chat flotante (borde izquierdo) de todas las páginas: basta cargar `chat.js`. Lo atiende `/api/peleas?chat=1`, porque el plan gratis de Vercel admite 12 funciones y ya hay 12. Últimos 100 mensajes en Redis, sin Steam ID; se escribe con sesión de Steam y los del clan pueden borrar. |

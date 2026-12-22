@@ -2,6 +2,8 @@
    - Música: canciones propias, una por mapa, tocadas como en una consola de 8 bits (pulsos, triángulo y ruido a 60 cuadros
      por segundo). Las melodías están más abajo, en CANCIONES.
    - Efectos: armas, quejidos, saltos y explosiones hechos con osciladores y ruido. No son grabaciones de ningún juego.
+   - Al estilo de Quake (2026-12-22): «hit» (el tic al pegarle a alguien, más agudo cuanto menos daño) y «kill» (la campana de tu kill),
+     y el anunciador más grave y con eco de arena. Todo propio, hecho aquí.
    El mismo archivo corre en un Worker para calcular sin trabar la página.
    Uso: D9S.medalla('IMPRESSIVE') · D9S.locutor('FIGHT') · D9S.empezar('bastion') · D9S.parar() · D9S.ganar() · D9S.fx('rg', {x: 0..1, rate}) · D9S.ajustar({musica, efectos, vol}) */
 (function () {
@@ -219,6 +221,10 @@
         for (const k of pinos) { const u = t - k.t0; if (u < 0 || u > .22) continue; const e = Math.exp(-u * k.c) * k.v;
           s += e * (Math.sin(TAU * k.f * u + k.fase) + .6 * Math.sin(TAU * k.f * 2.57 * u) * Math.exp(-u * 30) + .3 * Math.sin(TAU * k.f * 4.1 * u) * Math.exp(-u * 70)) + x * .8 * k.v * Math.exp(-u * 420); }
         return Math.tanh(s * 1.25); }, 1, 500); },
+    hit: () => hacer(.075, t => (Math.sin(TAU * 1720 * t) * .8 + Math.sin(TAU * 3440 * t) * .25 + Math.sin(TAU * 5160 * t) * .1) * Math.min(1, t * 900) * Math.exp(-t * 55), 1, 4000),      // tic limpio y corto
+    kill() {                                              // dos golpes de campana: el segundo más agudo
+      const camp = (u, f) => u < 0 ? 0 : (Math.sin(TAU * f * u) + .5 * Math.sin(TAU * f * 2.76 * u) * Math.exp(-u * 18) + .25 * Math.sin(TAU * f * 5.4 * u) * Math.exp(-u * 40)) * Math.min(1, u * 1500) * Math.exp(-u * 9);
+      return hacer(.5, t => camp(t, 1318.5) * .8 + camp(t - .075, 1975.5), 1, 4000); },
     round() { const r = azar(13), lp = bajo(); let p = 0, q = 0; return hacer(.6, t => { p += 110 / SR; q += 164.8 / SR; return lp(diente(p) + diente(q) + diente(p * 2.005) * .5, rampa(t, 3800, 500, 4)) * Math.exp(-t * 4.5) + r() * .5 * Math.exp(-t * 40); }); },
   };
   const calcular = que => que === 'efectos' ? Object.fromEntries(Object.entries(EFECTOS).map(([k, f]) => [k, [f()]])) : {musica: que === 'triunfo' ? triunfo() : cancion(que)};
@@ -231,7 +237,7 @@
   // ===================== reproducción =====================
   const FUENTE = document.currentScript && document.currentScript.src, CLAVE = 'd9-sonido', AC = window.AudioContext || window.webkitAudioContext;
   // volumen de cada efecto y segundos mínimos entre dos iguales (a x8 se juntarían demasiados)
-  const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .36, muerte: .5, salto: .18, pad: .3, escudo: .25, hab: .28, round: .55, medalla: .5, frag: 1.05};
+  const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .36, muerte: .5, salto: .18, pad: .3, escudo: .25, hab: .28, round: .55, medalla: .5, frag: 1.05, hit: .42, kill: .62};
   // volumen de cada grupo: mandan los efectos y el anunciador; la música y las voces de los personajes van atrás
   const GRUPO = {musica: .62, efectos: .95, voces: .5, anunciador: 1.5}, AGACHA = .3, NIVEL = {musica: 1, efectos: 1, voces: 1, anunciador: 1};      // NIVEL: cuánto sube o baja cada grupo (solo jugar.html lo cambia)
   // voces de los personajes (voces/*.d9v): 2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar
@@ -240,11 +246,12 @@
   const citas = new Set();
   // anunciador de medallas, cuenta regresiva y ganador (voces/locutor.d9v): voz de sintetizador hecha para el sitio, no son los audios del juego
   const LOCUTOR = ['IMPRESSIVE', 'EXCELLENT', 'HEADSHOT', 'MIDAIR', 'COMBOKILL', 'REVENGE', 'FIRSTFRAG', 'PERFECT', 'PERFORATED', 'HUMILIATION', 'RAMPAGE', 'HOLYSHIT',
-    'THREE', 'TWO', 'ONE', 'FIGHT', 'RED', 'BLUE', 'REDMATCH', 'BLUEMATCH', 'DRAW'];
+    'THREE', 'TWO', 'ONE', 'FIGHT', 'RED', 'BLUE', 'REDMATCH', 'BLUEMATCH', 'DRAW', 'MULTIKILL', 'DOMINATING', 'UNSTOPPABLE', 'GODLIKE'];
+  const LOC_TONO = .93;                                   // el anunciador suena un poco más grave y lento que la grabación: estilo Quake 3
   let anuncia = null, cola = [];
   const EXTRA = {jesus: {dolor: [11, 12], celebra: [13, 14, 15, 16, 17], poder: [18, 19], muerte: [20, 21], gana: [22]}};      // frases de más, al final de su archivo
   const frasesDe = (pj, que) => VOCES[que].concat(EXTRA[pj] ? EXTRA[pj][que] : []);
-  const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15}, MAX_VOCES = 18;
+  const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15, hit: .045}, MAX_VOCES = 18;
   const aj = {musica: true, efectos: true, voces: true, anunciador: true, vol: .6, cancion: 'azar'};      // cancion: 'azar' o una de CANCIONES
   try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) for (const k in aj) if (typeof g[k] === typeof aj[k]) aj[k] = g[k]; } catch { /* ajustes de fábrica */ }
   let cx = null, gMaster, gMus, gFx, gVoz, gAnu, obrero, voces = 0, sonando = null, pedida = null, buf = {};
@@ -261,6 +268,15 @@
     }));
     return hechos.get(que);
   }
+  function sala() {                                       // eco de arena para el anunciador: dos rebotes cerca y una cola oscura de ~1,3 s
+    const R = cx.sampleRate, N = Math.round(R * 1.4), b = cx.createBuffer(2, N, R), r = azar(31);
+    for (let c = 0; c < 2; c++) {
+      const y = b.getChannelData(c); let lp = 0;
+      for (let i = 0; i < N; i++) { const t = i / R; lp += (r() - lp) * (.5 - .38 * Math.min(1, t / 1.2)); y[i] = t < .012 ? 0 : lp * Math.exp(-t * 4.2) * .5; }
+      for (const [d, g] of [[.047 + c * .011, .55], [.093 + c * .017, .35], [.151, .22]]) y[Math.round(d * R)] += g;
+    }
+    return b;
+  }
   function aBuffer(canales) { const b = cx.createBuffer(canales.length, canales[0].length, SR); canales.forEach((c, i) => b.copyToChannel(c, i)); return b; }
   function volumenes() {
     if (!cx) return; const t = cx.currentTime;
@@ -271,7 +287,8 @@
     if (!cx) {
       cx = new AC(); gMaster = cx.createGain(); gMus = cx.createGain(); gFx = cx.createGain(); gVoz = cx.createGain(); gAnu = cx.createGain();
       const c = cx.createDynamicsCompressor(); c.threshold.value = -14; c.ratio.value = 5; c.attack.value = .004; c.release.value = .16;
-      gMaster.gain.value = 0; gMus.connect(gMaster); gFx.connect(gMaster); gVoz.connect(gMaster); gAnu.connect(gMaster); gMaster.connect(c); c.connect(cx.destination); volumenes();
+      gMaster.gain.value = 0; gMus.connect(gMaster); gFx.connect(gMaster); gVoz.connect(gMaster); gAnu.connect(gMaster); gMaster.connect(c);
+      try { const eco = cx.createConvolver(), gEco = cx.createGain(); eco.buffer = sala(); gEco.gain.value = .34; gAnu.connect(eco); eco.connect(gEco); gEco.connect(gMaster); } catch { /* sin eco */ } c.connect(cx.destination); volumenes();
       pedir('efectos').then(r => { for (const k in r) buf[k] = aBuffer(r[k]); });
       const despertar = () => { if (cx.state !== 'running' && !document.hidden) cx.resume().catch(() => {}); };
       document.addEventListener('pointerdown', despertar); document.addEventListener('keydown', despertar);
@@ -313,13 +330,13 @@
   function cargarVoz(pj) {                                // una sola vez por personaje, y solo los que pelean
     if (!cx || !(pj === 'locutor' ? aj.anunciador : aj.voces) || habla.has(pj)) return;
     habla.set(pj, null);
-    fetch(new URL('voces/' + pj + '.d9v?v=' + (pj === 'locutor' ? 5 : 2), FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
+    fetch(new URL('voces/' + pj + '.d9v?v=' + (pj === 'locutor' ? 6 : 2), FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
   }
   function anunciar(en = 0) {                             // en: segundos que espera antes de hablar
     const V = habla.get('locutor'); if (anuncia || !cola.length || !V) return;
-    const k = cola.shift(), s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime + en; g.gain.value = .85; s.buffer = V.frases[LOCUTOR.indexOf(k)]; s.connect(g); g.connect(gAnu); anuncia = {s, g};
+    const k = cola.shift(), s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime + en; g.gain.value = .85; s.buffer = V.frases[LOCUTOR.indexOf(k)]; s.playbackRate.value = LOC_TONO; s.connect(g); g.connect(gAnu); anuncia = {s, g};
     s.onended = () => { if (anuncia && anuncia.s === s) { anuncia = null; anunciar(); } }; s.start(t);
-    agachar(t, s.buffer.duration);
+    agachar(t, s.buffer.duration / LOC_TONO);
   }
   function agachar(t, dura) { if (aj.musica) { gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(AGACHA * NIVEL.musica, t, .05); gMus.gain.setTargetAtTime(GRUPO.musica * NIVEL.musica, t + dura, .25); } }      // la música baja mientras hablan
   function callarLocutor(seg = .05) {
@@ -346,12 +363,12 @@
     parar() { if (cx) { parar(); callar(); } },
     voces(lista) { [...new Set(lista)].forEach(cargarVoz); cargarVoz('locutor'); },
     // medalla: de a una; si se juntan muchas, quedan las 2 más nuevas
-    medalla(k) { if (!puedeLocutor() || !LOCUTOR.includes(k) || cola.includes(k)) return; cola.push(k); if (k === 'HOLYSHIT') cola = [k]; cola = cola.slice(-2); anunciar(); },
+    medalla(k) { if (!puedeLocutor() || !LOCUTOR.includes(k) || !habla.get('locutor').frases[LOCUTOR.indexOf(k)] || cola.includes(k)) return; cola.push(k); if (k === 'HOLYSHIT') cola = [k]; cola = cola.slice(-2); anunciar(); },
     // cuenta regresiva y ganador. ya: corta lo que esté diciendo; si no, espera a que termine la medalla. Devuelve cuánto falta para que termine de decirlo
     locutor(k, ya) {
       if (!puedeLocutor()) return 0;
       if (ya) callarLocutor(.04); const falta = anuncia ? 1 : ya ? 0 : .65; cola = [k]; anunciar(ya ? 0 : .65);      // el ganador deja sonar antes el palitroque de la última kill
-      return falta + habla.get('locutor').frases[LOCUTOR.indexOf(k)].duration;
+      return falta + habla.get('locutor').frases[LOCUTOR.indexOf(k)].duration / LOC_TONO;
     },
     listo: () => !cx || !aj.anunciador || puedeLocutor(),      // para que la primera cuenta no parta sin voz
     hablan: () => !!cx && cx.state === 'running' && (hablando.size > 0 || citas.size > 0 || !!anuncia),      // alguien habla o está por hablar

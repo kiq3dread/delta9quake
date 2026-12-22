@@ -286,7 +286,7 @@
     J.marca = .18; b.flash = .12; J.dmg.yo += d; J.st.yo[k].d += d;
     const n = J.numeros[J.numeros.length - 1], donde = [b.w[0], b.w[1], b.w[2] + 70];
     if (n && n.arma === k && ARMAS[k].c < .2 && n.t < .35) { n.txt += d; n.t = 0; n.p = donde; } else J.numeros.push({arma: k, p: donde, txt: Math.round(d), t: 0, col: d >= 80 ? '#ffd23f' : '#fff'});
-    D9S.fx('escudo', {vol: .3, rate: 2.4});
+    D9S.fx('hit', {rate: Math.max(.8, Math.min(1.4, 1.45 - d / 110))});      // el tic de cuando le pegas: más agudo si es poco daño
   }
   function tiroDe(R, m) {                         // lo que hizo otro: se ve y se oye igual
     const b = R.jug.get(m.de); if (!b || !ARMAS[m.k]) return; const A = ARMAS[m.k], ok = x => Array.isArray(x) && x.length === 3 && x.every(Number.isFinite);
@@ -350,8 +350,12 @@
     const nom = x => x === J.yo ? (R.jug.get(R.yo) || {}).n : x && x.n;
     R.feed.push({de: nom(de), a: nom(a), k: m.k, eqd: de === J.yo ? eqYo(R) : de && de.eq, eqa: a === J.yo ? eqYo(R) : a.eq, t: 0});
     if (a !== J.yo) sangre(pecho(a), 26, 320);
-    a.vida = 0; if (a === J.yo) { R.vivo = false; J.yo.golpe = 1; J.msg = {txt: 'TE ELIMINARON', sub: de ? `${nom(de)} · ${ARMAS[m.k] ? ARMAS[m.k].nom : ''}` : '', t: 2.4, col: '#ff5a4a'}; }
+    a.vida = 0; if (a === J.yo) { R.vivo = false; J.yo.kv = 0; J.yo.golpe = 1; J.msg = {txt: 'TE ELIMINARON', sub: de ? `${nom(de)} · ${ARMAS[m.k] ? ARMAS[m.k].nom : ''}` : '', t: 2.4, col: '#ff5a4a'}; }
     son('frag', a); const dura = D9S.decir(voz(a), 'muerte', a === J.yo ? 'yo' : 'el', {x: lado(a)}); if (!dura) son('muerte', a);
+    if (de === J.yo && a !== J.yo) {                // tu kill: la campana, y las rachas (dos kills en menos de 3 s, o 3 sin morir)
+      D9S.fx('kill'); const t = ahoraMs(); J.yo.kv = (J.yo.kv || 0) + 1;
+      if (t - (J.yo.tk || -1e9) < 3000) medalla(J.yo, 'MULTIKILL'); else if (J.yo.kv === 3) medalla(J.yo, 'UNSTOPPABLE'); J.yo.tk = t;
+    }
     if (de === J.yo) { if (m.k === 'g') medalla(J.yo, 'HUMILIATION'); D9S.decir(voz(J.yo), 'celebra', 'yo', {espera: Math.max(.9, dura * .85)}); J.yo.aires = 0; }
     marcador(R);
   }

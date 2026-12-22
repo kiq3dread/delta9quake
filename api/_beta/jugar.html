@@ -219,7 +219,7 @@
 <script src="fps.js?v=5"></script>
 <script src="mapas_lista.js?v=7"></script>
 <script src="choque.js?v=5"></script>
-<script src="sonido.js?v=10"></script>
+<script src="sonido.js?v=11"></script>
 <script src="buscador.js?v=1"></script>
 <script src="/chat.js?v=2"></script>
 <script>
@@ -569,6 +569,7 @@ function golpe(a, d, de, arma) {                  // lo que se ve y se oye de un
     a.flash = .12; J.marca = .18; const n = J.numeros[J.numeros.length - 1], donde = [a.w[0], a.w[1], a.w[2] + 70];
     if (n && n.arma === arma && ARMAS[arma].c < .2 && n.t < .35) { n.txt += d; n.t = 0; n.p = donde; }      // ráfaga: un solo número que suma
     else J.numeros.push({arma, p: donde, txt: Math.round(d), t: 0, col: d >= 80 ? '#ffd23f' : '#fff'});
+    if (de === vis()) D9S.fx('hit', {rate: Math.max(.8, Math.min(1.4, 1.45 - d / 110))});      // el tic de cuando le pegas: más agudo si es poco daño
   }
 }
 function morir(a, tiempo) {                       // tiempo: se acabó el reloj y perdió por energía
@@ -579,18 +580,22 @@ function morir(a, tiempo) {                       // tiempo: se acabó el reloj 
   if (!tiempo && g.vida === VIDA && g.armor === ARMOR) medalla(g, 'PERFECT');
   if (J.racha[P] >= 2) medalla(g, 'REVENGE');
   J.racha[P] = 0; if (++J.racha[G] % 3 === 0) medalla(g, 'RAMPAGE');
-  son('frag', a);
+  if (J.racha[G] === 5) medalla(g, 'DOMINATING'); else if (J.racha[G] === 7) medalla(g, 'UNSTOPPABLE');
+  son('frag', a); if (!tiempo && g === vis()) D9S.fx('kill');
   const dura = D9S.decir(voz(a), 'muerte', P, {x: lado(a)}); if (!dura) son('muerte', a);
   D9S.decir(voz(g), 'celebra', G, {espera: Math.max(.9, dura * .85), x: lado(g)});
   const fin = J.sc.yo >= J.meta || J.sc.el >= J.meta, dice = fin ? (gano ? 'REDMATCH' : 'BLUEMATCH') : gano ? 'RED' : 'BLUE';
   J.msg = {txt: gano && !J.rep ? '¡GANAS EL ROUND!' : `${nomDe(g).toUpperCase()} GANA EL ROUND`, sub: `${J.sc.yo} – ${J.sc.el}`, t: 2.4, col: gano ? '#5ef08a' : '#ff5a4a'};
-  setTimeout(() => { if (J) D9S.locutor(dice); }, 500);
+  const limpio = fin && J.meta >= 3 && J.sc[P] === 0, j = J;      // ganó la partida sin perder un round: GODLIKE, que se dice después del ganador
+  if (limpio) J.med[G].GODLIKE = (J.med[G].GODLIKE || 0) + 1;
+  setTimeout(() => { if (J !== j) return; const f = D9S.locutor(dice); if (limpio) setTimeout(() => { if (J === j) avisar(g, 'GODLIKE'); }, (f + .2) * 1000); }, 500);
 }
 // medallas que pueden salir en un 1 contra 1 (íconos y voces del simulador). Las tuyas salen al centro con el anunciador; las del rival, en una línea chica
 const MED = {IMPRESSIVE: ['⚡', 'IMPRESSIVE', 'dos rails seguidos'], MIDAIR: ['➹', 'ROCKET AIR', 'rocket directo en el aire'], COMBOKILL: ['⚔', 'COMBO KILL', 'kill combinando dos armas'],
-  HUMILIATION: ['☠', 'HUMILIATION', 'kill con el gauntlet'], PERFECT: ['◆', 'PERFECT', 'round ganado sin recibir daño'], REVENGE: ['↺', 'REVENGE', 'cortaste una racha de 2 o más'], RAMPAGE: ['✹', 'RAMPAGE', '3 rounds seguidos'], HOLYSHIT: ['✪', 'HOLY SHIT!', 'dos rocket air en el mismo round']};
-function medalla(o, k) {
-  const q = quien(o); J.med[q][k] = (J.med[q][k] || 0) + 1;
+  HUMILIATION: ['☠', 'HUMILIATION', 'kill con el gauntlet'], PERFECT: ['◆', 'PERFECT', 'round ganado sin recibir daño'], REVENGE: ['↺', 'REVENGE', 'cortaste una racha de 2 o más'], RAMPAGE: ['✹', 'RAMPAGE', '3 rounds seguidos'], DOMINATING: ['♛', 'DOMINATING', '5 rounds seguidos'], UNSTOPPABLE: ['☄', 'UNSTOPPABLE', '7 rounds seguidos, o en línea 3 kills sin morir'],
+  GODLIKE: ['✺', 'GODLIKE', 'ganaste la partida sin perder un round'], MULTIKILL: ['✦', 'MULTI KILL', 'en línea, dos kills en menos de 3 segundos'], HOLYSHIT: ['✪', 'HOLY SHIT!', 'dos rocket air en el mismo round']};
+function medalla(o, k) { const q = quien(o); J.med[q][k] = (J.med[q][k] || 0) + 1; avisar(o, k); }
+function avisar(o, k) {                         // lo que se ve y se oye de una medalla (la cuenta va aparte)
   if (o === vis()) { J.avisos.push({k, t: 0}); D9S.fx('medalla'); D9S.medalla(k); }
   else { J.medEl = {k, t: 2.2}; son('medalla', o, {vol: .5}); }
 }
@@ -1427,6 +1432,6 @@ function hud(t, u) {
 
 cargar().catch(e => { console.error(e); $('#jugar').textContent = 'No se pudieron cargar los datos'; });
 </script>
-<script src="online.js?v=4"></script>
+<script src="online.js?v=5"></script>
 </body>
 </html>

@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Sonidos al estilo de Quake, todos propios (`sonido.js?v=11`, `online.js?v=5`, `voces/locutor.d9v` v6)**
+- Nuevo «hit»: el tic cuando le pegas a alguien (en el 1 contra 1 y en Jugar online), más agudo cuanto menos daño, como el hitbeep de Quake Champions. En línea reemplaza al tic de escudo que había.
+- Nuevo «kill»: dos golpes de campana en cada kill tuya. El palitroque de cada frag sigue igual.
+- El anunciador suena más grave y con eco de arena, al estilo de Quake 3 (se calcula al tocarlo; las voces de los personajes no cambian).
+- Frases nuevas del anunciador, con la misma voz y el mismo proceso que las de antes (las 21 anteriores quedan idénticas): MULTI KILL, DOMINATING, UNSTOPPABLE y GODLIKE. En el 1 contra 1: DOMINATING con 5 rounds seguidos, UNSTOPPABLE con 7 y GODLIKE al ganar sin perder un round. En línea: MULTI KILL con dos kills en menos de 3 s y UNSTOPPABLE con 3 kills sin morir. No cuentan en las estadísticas guardadas (api/jugadas.js solo guarda las medallas de antes).
+- No se usó ningún audio de juegos ni de los paquetes del Workshop: todo se hace con código o con la voz de Windows.
+
 **Simulador: 14 personajes nuevos con voces propias (`personajes.js`, `api/personaje.js`, `voces/*.d9v`)**
 - Rapero, Flaite, Zorrón, Che, Gordo, Pajero, Oficinista, Musculoso, Alien, Payaso, Therian, Otaku, Karateca y Maraca. Son dibujos propios de 16×20 como los demás, toman el color del equipo y cada uno tiene su leyenda cómica de guerrero de la arena.
 - Son para todos y se eligen en «Cambiar avatar», pero nadie los recibe por defecto (`serie: 2`): a quien nunca eligió personaje no le cambia el que tenía.
