@@ -56,7 +56,7 @@ Rutas: `/api/steam/login` → Steam → `/api/steam/callback` (verifica con Stea
 
 ### Jugar online (servidor en el PC del clan)
 
-`servidor_online.py` (en el PC, no en el repo) atiende las salas de Clan Arena por WebSocket y se publica con un túnel de Cloudflare (`cloudflared`). Cada 4 minutos avisa su dirección a `POST /api/servers?online=1` con el encabezado `X-D9-Clave`; la clave está solo en el PC y en `api/_lib/online.js` va su sha256. La página la lee con `GET /api/servers?online=1`. Para entrar, `GET /api/steam/me?online=1` da una ficha de un solo uso (2 minutos) y el servidor la canjea con `POST /api/steam/me` por `{ sh, nombre }`. Usa la misma base Redis (`KV_REST_API_*`); sin ella no se puede jugar online.
+`servidor_online.py` (en el PC, no en el repo) atiende las salas de Clan Arena por WebSocket. La página se conecta primero directo a `https://delta9.servebeer.com:27970` (No-IP, certificado de Let's Encrypt; desde el 22-12) y, si no responde, por un túnel de Cloudflare (`cloudflared`). Manual en el PC: `C:\Delta9_prueba\online\MANUAL_ONLINE.md`. Cada 4 minutos avisa su dirección a `POST /api/servers?online=1` con el encabezado `X-D9-Clave`; la clave está solo en el PC y en `api/_lib/online.js` va su sha256. La página la lee con `GET /api/servers?online=1`. Para entrar, `GET /api/steam/me?online=1` da una ficha de un solo uso (2 minutos) y el servidor la canjea con `POST /api/steam/me` por `{ sh, nombre }`. Usa la misma base Redis (`KV_REST_API_*`); sin ella no se puede jugar online.
 
 ## Respaldos en el servidor de Quake
 

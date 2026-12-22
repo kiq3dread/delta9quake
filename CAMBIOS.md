@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar online: conexión directa al PC del clan por No-IP, con Cloudflare de respaldo (`online.js?v=4`)**
+- El juego prueba primero `https://delta9.servebeer.com:27970` (el No-IP del PC, con certificado de Let's Encrypt que se renueva solo). Si no responde en 2,5 s, usa el túnel de Cloudflare como antes. Menos ping y una dirección que no cambia al reiniciar.
+- En el PC (fuera del repo): `servidor_online.py` atiende también con https en el puerto 27970 y deja el túnel en 127.0.0.1:27969; `certificado.py` y la tarea «Delta9 certificado jugar online» renuevan el certificado; reglas de firewall para TCP 27970 y 80. Todo explicado en `C:\Delta9_prueba\online\MANUAL_ONLINE.md`.
+
 **Jugar online: las partidas PvP del minijuego se guardan y salen en la lista del Simulador (`online.js?v=3`, `api/jugadas.js`, `simulador.html`)**
 - Al terminar una partida en las salas online del minijuego, el navegador de cada jugador manda la tabla final (nombre, equipo, kills, muertes, daño y rounds ganados y perdidos; nada de la cuenta). La misma tabla se guarda una sola vez: `d9:pvp:todas` (últimas 50) y `d9:pvp:p:<sh>` (las de cada uno).
 - En la lista salen como **PvP online**, con la sala y el modo (1v1 rotativo o por equipos). El detalle muestra quién ganó, quién hizo más daño y más kills, y la tabla de jugadores. Cuentan para «Solo las mías». Todavía no se graban para verlas de nuevo.

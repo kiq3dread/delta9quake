@@ -18,9 +18,12 @@
   const ping = ms => ms == null ? '…' : `<span class="pg ${ms < 80 ? 'b' : ms < 160 ? 'm' : 'x'}">${ms}</span>`;
 
   // ===================== navegador de servidores =====================
+  // Primero la conexión directa al PC (No-IP con certificado de Let's Encrypt: menos ping y dirección fija). Si no responde, el túnel de Cloudflare.
+  const DIRECTA = 'https://delta9.servebeer.com:27970';
   async function buscar() {                       // dónde está el servidor (la dirección del túnel cambia cuando se reinicia el PC)
     if (buscando) return buscando;
     return buscando = (async () => {
+      try { const c = new AbortController(), t = setTimeout(() => c.abort(), 2500), r = await fetch(DIRECTA + '/salas', {cache: 'no-store', signal: c.signal}); clearTimeout(t); if (r.ok) { BASE = DIRECTA; buscando = null; return BASE; } } catch { /* sin conexión directa: el túnel */ }
       try { const r = await fetch('/api/servers?online=1', {cache: 'no-store'}); const j = r.ok ? await r.json() : {}; BASE = j.url || null; } catch { BASE = null; }
       buscando = null; return BASE;
     })();
