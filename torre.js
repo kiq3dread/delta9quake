@@ -1,6 +1,7 @@
 /* torre.js · el arte de la Torre Δ9 (D9T). Necesita personajes.js; lista() también nivel.js.
    cielo: el fondo (brasas, noche violeta, luna y ruinas) · pose: qué hace un avatar según hace cuánto se prendió su piso
    lista / muestra: los jugadores con nivel, del más bajo al más alto, y 7 al azar (uno por piso) · escena: la torre animada dentro de un recuadro .d9t (torre.css)
+   premio: los 6 avatares exclusivos, en miniatura
    La animación completa al entrar al desafío está en api/_beta/jugar.html (columna) y usa cielo y pose. */
 window.D9T = (() => {
 'use strict';
@@ -28,6 +29,16 @@ function pose(s, i, ahora, jefe) {                // s: ms desde que se prendió
   if (s < 1000) return (s - 420) % 290 < 110 ? [5, 'enojo', 'fuerte'] : [0, 'enojo', ''];
   if (s < 2300) return [0, jefe ? 'risa' : 'burla', ''];
   return [(ahora + i * 377) % 1900 > 1000 ? 8 : 0, (ahora + i * 911) % 3700 < 140 ? 'parpadea' : 'normal', ''];
+}
+// el premio: los avatares exclusivos (torre: true en personajes.js) dentro de cada .d9t-av de raiz. baila: true: celebran
+function premio(raiz, baila) {
+  for (const e of raiz.querySelectorAll('.d9t-av')) {
+    if (e.firstChild) continue; const L = [];
+    D9P.LISTA.filter(p => p.torre).forEach((p, i) => { const caja = document.createElement('i'), par = ['som', ''].map(cl => { const c = document.createElement('canvas'); c.width = 18; c.height = 22; c.className = cl; caja.append(c); return c; }); e.append(caja); D9P[baila ? 'bailar' : 'animar'](par[1], p.id, i % 2 ? 'b' : 'r', LARMAS[i % 4], 1); L.push(par); });
+    // la sombra en la pared: la misma figura, oscura y más grande; copia sus movimientos mientras se ve
+    const copia = () => { for (const [s, c] of L) { const g = s.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#1c0522'; g.fillRect(0, 0, 18, 22); } };
+    let id = 0; copia(); new IntersectionObserver(v => { clearInterval(id); if (v[v.length - 1].isIntersecting) { copia(); id = setInterval(() => { if (!e.isConnected) clearInterval(id); else if (!document.hidden) copia(); }, 60); } }).observe(e);
+  }
 }
 const limpio = s => String(s || '').replace(/\^[0-9]/g, '');
 const lista = (d, elegidos = {}, menos) => (d.players || []).filter(p => p.id !== menos).map(p => ({p, d: D9NV.de(p.id)})).filter(x => x.d.v != null && !x.d.prov).sort((a, b) => a.d.v - b.d.v)
@@ -121,5 +132,5 @@ function escena(host, o) {                        // o.pisos() → 7 jugadores, 
   new ResizeObserver(() => { if (c.clientWidth !== W || c.clientHeight !== H) mide(); }).observe(c); LOGO.decode().catch(() => {}).then(() => { if (CALMO.matches) dibuja(performance.now()); }); document.fonts.ready.then(() => { if (P) P.forEach(f => f.c = null); if (CALMO.matches) dibuja(performance.now()); });
   return {a: ms => { ini = performance.now() - ms; dibuja(performance.now()); }, dibuja};      // a: salta a un momento (para probar)
 }
-return {N, cielo, pose, lista, muestra, escena, CALMO};
+return {N, cielo, pose, lista, muestra, escena, premio, CALMO};
 })();

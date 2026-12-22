@@ -4,7 +4,7 @@
    cuadro: 0 quieto, 1 y 2 caminando, 3 agachado, 4 en el aire, 5 disparando, 6 tendido (muerto), 7 recibe un golpe, 8 respira (hombros abajo),
    9 se inclina hacia adelante, 10 cabezazo (headbang), 11 en puntas de pie. Del 9 al 11 son para bailar.
    D9P.baile(id, segundos): el paso de baile de cada uno al ganar ({cuadro, dy, gira, dx}). D9P.bailar(canvas, id, lado, visor): lo baila en un lienzo.
-   Las poses 3 a 11 salen del mismo dibujo, así sirven para todos los personajes; uno puede traer las suyas en poses: {cuadro: dibujo} (Garoto: capoeira, del 12 al 14 solo de él). D9P.cara: el busto para el cuadro de la cara.
+   Las poses 3 a 11 salen del mismo dibujo, así sirven para todos los personajes; uno puede traer las suyas en poses: {cuadro: dibujo} (Garoto: capoeira, del 12 al 14 solo de él; los de la Torre: su gesto en el 12). D9P.cara: el busto para el cuadro de la cara.
    D9P.fuma, D9P.humo y D9P.humos: el que fuma (fuma: true) echa humo cada tanto y a la tercera calada suelta una nube y tose. Es solo adorno.
    D9P.figura: el rival en primera persona, al doble de detalle con su cara (gesto) y el arma. D9P.animo: qué cara pone según lo que le pasa. */
 (function () {
@@ -122,7 +122,45 @@
     {id: 'metalero', nombre: 'Metalero', frase: 'Melena, púas y mal genio', thc: true, pies: 'anda', pal: {H: '#5a3a24', F: '#ece6dc', K: '#2d2c36', M: '#c9d0d8', B: '#8a5a30'}, px: [
       '.....HHHHH......', '....HHHHHHH.....', '...HHHHHHHHH....', '...HHFFFFFFH....', '..HHFKVFKVF.....', '..HHFFKFFKF.....', '..HHFFFKKKF.....', '..HHHFFKKF......', '.HHMCKKKKCMH....', '.HHCCKKMKCCM....', '.HFCCKMMKCCFF...', '.HFFCKKKKCC.FF..', '..MM.KKKKK.MMM.M', '..FFBBBBBBBBBBMM', '.CCCCCKMKK......', '..CC.KKK.KKK....', '.CC.KKK.KKK.....', '....KKK.KKK.....', '....MKK.MKK.....', '....KKKK.KKKK...']},
     {id: 'jesus', nombre: 'Jesús', frase: 'El jefe final: ira y paz', thc: true, pies: 'flota', pal: {A: '#ffe27a', H: '#6b4224', P: '#d9a880', W: '#f4efe2', w: '#c9bfa8'}, px: [
-      '....AAAAAAA.....', '...A.......A....', '....AAAAAAA.....', '....HHHHHHH.....', '...HHPPPPPP.....', '...HHPVPPVP.....', '...HHPPPPPP.....', '...HHHHPPHH.....', '...HHHHHHH......', '..WHHWHHHWWW....', '.WWWCWWWWWWWW...', '.WWwCCWWWWwWWW..', '.WW.WCCWWW..WWP.', '.PP.WWCCWW...P..', '....wWWCCw......', '...WWWWWCCW.....', '...WWwWWwCC.....', '...WWwWWwWW.....', '..WWWwWWwWWW....', '....PP..PP......']}
+      '....AAAAAAA.....', '...A.......A....', '....AAAAAAA.....', '....HHHHHHH.....', '...HHPPPPPP.....', '...HHPVPPVP.....', '...HHPPPPPP.....', '...HHHHPPHH.....', '...HHHHHHH......', '..WHHWHHHWWW....', '.WWWCWWWWWWWW...', '.WWwCCWWWWwWWW..', '.WW.WCCWWW..WWP.', '.PP.WWCCWW...P..', '....wWWCCw......', '...WWWWWCCW.....', '...WWwWWwCC.....', '...WWwWWwWW.....', '..WWWwWWwWWW....', '....PP..PP......']},
+    // exclusivos de la Torre Δ9 (torre: true): se desbloquean al conquistar los 7 pisos (/api/personaje lo revisa en los récords). Nadie los recibe por defecto.
+    // Cada uno trae un gesto propio en el cuadro 12: saludo militar, lengua afuera, paz y amor, cachos, el confort al aire y el alto del policía.
+    {id: 'militar', nombre: 'Militar', frase: 'Casco, balas y cero paciencia', torre: true, pies: 'anda', pal: {G: '#66793f', g: '#3d4d2a', P: '#d3a078', K: '#23262b', Y: '#e3b23c'}, px: [
+      '................', '.....GGgGG......', '....GgGGGgG.....', '...GGGgGGGGg....', '...gggggggggg...', '....PPVPPVP.....', '....PgPPPgP.....', '....KPPPPPK.....', '...CCKPPPKCCC...', '..CCCYCCCCCCCC..',
+      '.GCCCCYCCCCCCG..', '.GG.CCCYCCC.GG..', '.PP.cCCCYCc.PP..', '.PP.KKKKYKK.PP..', '....GGgGGgG.....', '....GgG.gGG.....', '....GGG.GGg.....', '....gGG.GgG.....', '....KKK.KKK.....', '....KKKK.KKKK...'],
+      poses: {12: [
+      '................', '.....GGgGG......', '....GgGGGgG.....', '...GGGgGGGGg....', '...gggggggggPP..', '....PPVPPVPPPG..', '....PgPPPgP.GGG.', '....KPPPPPK..GG.', '...CCKPPPKCCCGG.', '..CCCYCCCCCCCC..',
+      '.GCCCCYCCCCCC...', '.GG.CCCYCCC.....', '.PP.cCCCYCc.....', '.PP.KKKKYKK.....', '....GGgGGgG.....', '....GgG.gGG.....', '....GGG.GGg.....', '....gGG.GgG.....', '....KKK.KKK.....', '....KKKKKKKK....']}},
+    {id: 'lagarto', nombre: 'Lagarto', frase: 'Escamas, cresta y sangre fría', torre: true, pies: 'anda', pal: {N: '#3f9a4b', n: '#266a35', Y: '#e2dc8c', O: '#f08a2e', K: '#2b2a33', W: '#f4f1e2', L: '#ff5470'}, px: [
+      '....O.O.........', '...OONNNN.......', '..O.NNNNNN......', '..OONNNVNNVN....', '.O..NNNNNNNNNN..', '..OONNNNNNNNnNn.', '.O..NNNYYYYYYY..', '..O..NNNYYY.....', '...CCCNYYNCCC...', '..CCCCCYYCCCCC..',
+      '.NNCCCCYYCCCCNN.', '.NN.CCCYYCC.NN..', '.nN.cCCYYCc.Nn..', '.WW.KKKKKKK.WW..', 'N...NNNnNNN.....', 'NN..NNN.NNN.....', '.NNNNNN.NNN.....', '..nNNNn.nNN.....', '....NNN.NNN.....', '...NNWW.NNWW....'],
+      poses: {12: [
+      '....O.O.........', '...OONNNN.......', '..O.NNNNNN......', '..OONNNVNNVN....', '.O..NNNNNNNNNN..', '..OONNNNNNNNnNn.', '.O..NNN....LLLLL', '..O.NNNYYYYYY..L', '...CCCNYYNCCC...', 'WW.CCCCYYCCCC.WW',
+      'NNCCCCCYYCCCCCNN', '.NCCCCCYYCCCCCN.', '....cCCYYCc.....', '....KKKKKKK.....', 'N...NNNnNNN.....', 'NN..NNN.NNN.....', '.NNNNNN.NNN.....', '..nNNNn.nNN.....', '....NNN.NNN.....', '...NNWW.NNWW....']}},
+    {id: 'hippie', nombre: 'Hippie', frase: 'Flores, amor y rockets', torre: true, pies: 'anda', pal: {H: '#a9743a', B: '#7d5226', P: '#e6b48c', K: '#3a2f2a', M: '#ff6fb5', Y: '#ffd447', W: '#fff6e2', J: '#4d76b3', S: '#8a5a30'}, px: [
+      '.....HHHHH......', '....HHHHHHH.....', '...HHHHHHHHH....', '...MYMWMYMWM....', '..HHHPPPPPPH....', '..HHKVKPKVKH....', '..HHPPPPPPPH....', '..HHBPPPPPBH....', '..HHBBBBBBBH....', '..HCCBBBBBCHC...',
+      '.CCCWCBBBCWCCC..', '.PP.CMCYCCC.PP..', '.PP.CCYYYMC.PP..', '.PP.cWCYCCc.PP..', '....JJJJJJJ.....', '....JJJ.JJJ.....', '....JJJ.JJJ.....', '...JJJJ.JJJJ....', '..JJJJJ.JJJJJ...', '..SSSSS.SSSSS...'],
+      poses: {12: [
+      '.....HHHHH......', '....HHHHHHH..P.P', '...HHHHHHHHH.P.P', '...MYMWMYMWM.PPP', '..HHHPPPPPPH.PPP', '..HHKVKPKVKH.PP.', '..HHPPPPPPPH.PP.', '..HHBPPPPPBH.PP.', '..HHBBBBBBBHCCC.', '..HCCBBBBBCCCC..',
+      '.CCCWCBBBCWCC...', '.PP.CMCYCCC.....', '.PP.CCYYYMC.....', '.PP.cWCYCCc.....', '....JJJJJJJ.....', '....JJJ.JJJ.....', '....JJJ.JJJ.....', '...JJJJ.JJJJ....', '..JJJJJ.JJJJJ...', '..SSSSS.SSSSS...']}},
+    {id: 'punk', nombre: 'Punk', frase: 'Mohicano, tachas y cero respeto', torre: true, pies: 'anda', pal: {M: '#ff4fb0', m: '#c02a80', P: '#edc4a4', S: '#d5dbe2', K: '#37353f', W: '#f4f2ec', Z: '#1b1a1f'}, px: [
+      '..M..M..M.......', '..MM.MM.MM.M....', '..MMMMMMMMMM....', '...mMMMMMMM.....', '....PmMMMPP.....', '....PPVPPVP.....', '...SPPPPPPS.....', '.....PPPSP......', '..SKKPPPPKKS....', '..KKKCCCCCKKK...',
+      '.KKKCWWWWWCKKK..', '.KK.CWKWKWC.KK..', '.KK.CCWWWCC.KK..', '.PS.KSKSKSK.SP..', '....CcCCCcC.....', '....cCc.cCc.....', '....CcC.PPC.....', '....cCc.cCc.....', '....ZZZ.ZZZ.....', '...ZZZZ.ZZZZZ...'],
+      poses: {12: [
+      '..M..M..M...P..P', '..MM.MM.MM.MP..P', '..MMMMMMMMMMPPPP', '...mMMMMMMM.PPP.', '....PmMMMPP.PPP.', '....PPVPPVP..KK.', '...SPPPPPPS..KK.', '.....PPPSP...KK.', '..SKKPPPPKKSKKK.', '..KKKCCCCCKKKK..',
+      '.KKKCWWWWWCKK...', '.KK.CWKWKWC.....', '.KK.CCWWWCC.....', '.PS.KSKSKSK.....', '....CcCCCcC.....', '....cCc.cCc.....', '....CcC.PPC.....', '....cCc.cCc.....', '....ZZZ.ZZZ.....', '...ZZZZ.ZZZZZ...']}},
+    {id: 'cagabundo', nombre: 'Cagabundo', frase: 'Abrigo roto y confort de emergencia', torre: true, pies: 'anda', pal: {G: '#a5a19a', g: '#77736c', P: '#cf9670', O: '#e0604a', B: '#7a5a3c', b: '#503a26', Y: '#d9b04a', W: '#f7f5ee', K: '#4a4640', N: '#565a4c', Z: '#2c2824'}, px: [
+      '......CC........', '....CCCCC.......', '...CCcCCCCC.....', '...ccccccccc....', '..GGPPPPPPG.....', '..GgPPVPPVP.....', '..GGPPPPOOP.....', '..GgGGGGGGGG....', '...GGgGGGgG.....', '..BBGGgGGGBBB...',
+      '.BBBBGGGGBBBBB..', '.BBYBCGGCBBbBB..', '.BB.BCCCCBB.BB..', '.PP.BCCCCYB.PP..', '.WWWbbbbbbB.....', '.WKWBBB.BBB.....', '.WWWNNN.NNN.....', '.W..NNN.NPN.....', '.W..ZZZ.ZZZ.....', '...ZZZZ.ZZPP....'],
+      poses: {12: [
+      '......CC....WWW.', '....CCCCC...WKW.', '...CCcCCCCC.WWW.', '...ccccccccc.PW.', '..GGPPPPPPG.PPW.', '..GgPPVPPVP.BB.W', '..GGPPPPOOP.BB.W', '..GgGGGGGGGGBBW.', '...GGgGGGgG.BBW.', '..BBGGgGGGBBBB.W',
+      '.BBBBGGGGBBBB...', '.BBYBCGGCBBb....', '.BB.BCCCCBB.....', '.PP.BCCCCYB.....', '....bbbbbbB.....', '....BBB.BBB.....', '....NNN.NNN.....', '....NNN.NPN.....', '....ZZZ.ZZZ.....', '...ZZZZ.ZZPP....']}},
+    {id: 'policia', nombre: 'Policía', frase: 'Gorra, bigote y parte de cortesía', torre: true, pies: 'anda', pal: {N: '#2b3850', n: '#1b2436', K: '#17191f', P: '#dba47c', M: '#3b2618', Y: '#f4c33c', S: '#cfd6de', T: '#6a4a2c'}, px: [
+      '................', '....NNNNNNN.....', '...NNNNYYNNN....', '...nnnnYYnnn....', '....KKKKKKKKK...', '....PPVPPVP.....', '....PPPPPPP.....', '....PMMMMMM.....', '...CCCPKPCCC....', '..NCCCCKCCCCN...',
+      '.CCCCCCKCYYCCC..', '.CC.CCCKCYC.CC..', '.PP.cCCCCCc.PP..', '.PPTKSKYKKK.PP..', '...TNNNNNNN.....', '...TNNN.NNN.....', '...TNNN.NNN.....', '....nNN.nNN.....', '....KKK.KKK.....', '....KKKK.KKKK...'],
+      poses: {12: [
+      '................', '....NNNNNNN.....', '...NNNNYYNNN....', '...nnnnYYnnn.P.P', '....KKKKKKKKKP.P', '....PPVPPVP.PPPP', '....PPPPPPP.PPPP', '....PMMMMMM..PP.', '...CCCPKPCCC.CC.', '..NCCCCKCCCCNCC.',
+      '.CCCCCCKCYYCCC..', '.CC.CCCKCYC.....', '.PP.cCCCCCc.....', '.PPTKSKYKKK.....', '...TNNNNNNN.....', '...TNNN.NNN.....', '...TNNN.NNN.....', '....nNN.nNN.....', '....KKK.KKK.....', '....KKKK.KKKK...']}},
   ];
   const POR_ID = {}; LISTA.forEach(p => POR_ID[p.id] = p);
 
@@ -362,13 +400,20 @@
     otaku: ['El elegido del anime', 'Vio 900 capítulos y aprendió todas las técnicas, menos esquivar. Antes de cada ataque grita el nombre de la técnica durante cinco segundos, y por eso lo matan. Cuando gana, se lo agradece al poder de la amistad.'],
     karateca: ['Cinturón negro en frags', 'Entrenó 20 años en las montañas para dominar el puño de la mano vacía y llegó a una arena llena de lanzacohetes. No se rindió: aprendió a partir rockets con la mano. Hace una reverencia antes de cada frag.'],
     maraca: ['La reina de la pista', 'Llegó a la arena buscando una fiesta y se quedó porque "aquí hay mejor música". Pelea con dos maracas que suenan antes de cada explosión. Nadie le gana un baile ni un round: los rivales caen mirando la coreografía.'],
-    garoto: ['El que esquiva bailando', 'Aprendió capoeira en la playa esquivando olas, después pelotazos y al final rockets. No camina: hace la ginga. Te saca a bailar samba en plena pelea y, cuando por fin agarras el paso, te llega una patada por donde no estabas mirando.']
+    garoto: ['El que esquiva bailando', 'Aprendió capoeira en la playa esquivando olas, después pelotazos y al final rockets. No camina: hace la ginga. Te saca a bailar samba en plena pelea y, cuando por fin agarras el paso, te llega una patada por donde no estabas mirando.'],
+    // exclusivos de la Torre Δ9
+    militar: ['El general de los 7 pisos', 'Fue a comprar pan y volvió con tres medallas. Duerme con el casco puesto, saluda a la bandera del mapa y le pide permiso al rocket antes de dispararlo. Subió la torre a paso de marcha y todavía no le avisan que la guerra terminó.'],
+    lagarto: ['Sangre fría en la torre', 'Era una lagartija de patio hasta que se cayó adentro de un Quad Damage. Trepó los 7 pisos por fuera porque nadie le explicó la escalera. Si le cortas la cola, le crece otra; si le ganas un round, se va a tomar sol y vuelve peor.'],
+    hippie: ['Paz, amor y siete victorias', 'Subió a la torre buscando silencio para meditar y terminó mandando a siete tipos al cosmos. Le pone flores al lanzacohetes y le pide perdón al rival antes de cada frag. Dice que no compite: fluye, y casi siempre fluye hacia el primer lugar.'],
+    punk: ['El que no pidió permiso', 'Le dijeron que la torre tenía reglas y se la subió para romperlas. Se peina el mohicano con la onda de la railgun y escucha todo al 11. No cree en el sistema, en el ELO ni en el matchmaking, pero igual mira su puesto en el ranking.'],
+    cagabundo: ['El rey del callejón', 'Vive debajo del primer piso y conquistó la torre buscando un baño. Pelea con un rollo de confort en la mano por si la pelea se alarga. Nadie se le acerca lo suficiente como para usar el gauntlet, y él lo sabe.'],
+    policia: ['La ley del piso siete', 'Llegó por un reclamo de ruidos molestos y se quedó a pasarle un parte a cada jugador. Multa por exceso de velocidad a los que hacen strafe y pide documentos antes de disparar. El último jefe de la torre salió esposado.']
   };
   LISTA.forEach(p => { [p.titulo, p.historia] = HISTORIAS[p.id]; });
   // quien nunca eligió personaje recibe uno al azar entre todos los que no son exclusivos del clan (2026-12-22).
   // Se reparten como cartas: los 26 barajados una vez en un orden fijo y se dan por número de jugador (stats.json, que no cambia),
   // así quedan parejos (3 o 4 de cada uno) y a cada uno le toca siempre el mismo. Sin número (en línea sin estadísticas): por su huella.
-  const LIBRES = LISTA.filter(p => !p.thc && p.serie !== 3), fnv = k => { let h = 2166136261; for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
+  const LIBRES = LISTA.filter(p => !p.thc && !p.torre && p.serie !== 3), fnv = k => { let h = 2166136261; for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
   const BARAJA = LIBRES.map(p => p.id).sort((a, b) => fnv('baraja:' + a) - fnv('baraja:' + b));
   const porDefecto = j => {
     const id = Number(j && typeof j === 'object' ? j.id : j) || 0, sh = j && typeof j === 'object' ? j.sh : '';
@@ -449,8 +494,9 @@
   const TOTAL = ACCIONES.reduce((t, [p]) => t + p, 0);
   function accion(a) {
     if (suave.matches) { if (Math.random() < .3) a.mira = -a.mira; return [[Math.random() < .5 ? 3 : 0, ri(2200, 3800)]]; }
-    if (POR_ID[a.id].poses && Math.random() < .35) return pasos(a.id).slice(...[[16, 20], [20, 25], [41, 47], [0, 16]][ri(0, 3)]).map(([q, ms, dy, gira, dx]) => [q, ms, Math.max(-1, dy), gira, Math.max(-1, Math.min(1, dx))]);      // Garoto: también hace ginga, patada, parada de manos o samba
+    if (a.id === 'garoto' && Math.random() < .35) return pasos(a.id).slice(...[[16, 20], [20, 25], [41, 47], [0, 16]][ri(0, 3)]).map(([q, ms, dy, gira, dx]) => [q, ms, Math.max(-1, dy), gira, Math.max(-1, Math.min(1, dx))]);      // Garoto: también hace ginga, patada, parada de manos o samba
     if (POR_ID[a.id].fuma && Math.random() < .3) return pasos(a.id).filter(p => p[5] !== undefined);      // Rastaman: fuma, suelta la nube y tose
+    if (POR_ID[a.id].torre && Math.random() < .3) return [[0, 180], [12, ri(900, 1500)], [0, 260]];      // los de la Torre: su gesto propio
     let r = Math.random() * TOTAL; for (const [p, f] of ACCIONES) if ((r -= p) < 0) { if (Math.random() < .25) a.mira = -a.mira; return f(); }
     return [[0, 1000]];
   }
@@ -500,6 +546,7 @@
     risa: b => [[7, b / 2], [0, b / 2], [7, b / 2], [0, b / 2], [11, b]],
     // el del Rastaman: la fumada larga (el sexto valor es en qué segundo de la fumada va)
     fumada: () => { const s = [[0, 0], [11, 1.4], [9, 1.9], ...TOS.flatMap(c => [[10, c], [7, c + .16], [8, c + .3]]), [0, 5.4]]; return s.map(([q, t], i) => [q, ((s[i + 1] || [0, DURA[2]])[1] - t) * 1000, q === 11 ? -1 : 0, 1, 0, t]); },
+    gesto: b => [[12, b * 2.4], [0, b / 2], [12, b, -1], [12, b * 1.4], [0, b / 2, 0, -1]],            // los de la Torre: su gesto propio (cuadro 12)
     // los del Garoto (usan sus poses de capoeira)
     samba: b => [-1, 0, 1, 0].flatMap(dx => [[1, b * .4, 0, 1, dx], [9, b * .3, -1, 1, dx], [2, b * .4, 0, 1, dx], [5, b * .3, -1, 1, dx]]),      // pies rápidos y caderas, de lado a lado
     ginga: b => [[14, b * 1.3, 0, 1, 1], [8, b * .6], [14, b * 1.3, 0, -1, -1], [8, b * .6, 0, -1]],
@@ -518,6 +565,8 @@
     karateca: [200, 'patada', 'sentadilla', 'patada', 'estira'], maraca: [170, 'temblor', 'cadera', 'temblor', 'giro'], rastaman: [260, 'cadera', 'fumada', 'rebote', 'cabeza', 'lado'],
     metalero: [150, 'cabeza', 'cabeza', 'salto', 'cabeza'], jesus: [260, 'estira', 'giro', 'estira', 'rebote'],
     garoto: [230, 'samba', 'ginga', 'meialua', 'samba', 'bananeira'],
+    militar: [200, 'gesto', 'pasito', 'sentadilla', 'gesto', 'pasito'], lagarto: [210, 'cadera', 'gesto', 'temblor', 'lado'], hippie: [270, 'gesto', 'cadera', 'lado', 'estira'],
+    punk: [150, 'cabeza', 'salto', 'gesto', 'cabeza', 'cabeza'], cagabundo: [220, 'rebote', 'temblor', 'gesto', 'pasito'], policia: [210, 'pasito', 'gesto', 'lado', 'sentadilla'],
   };
   const hechos = {};
   function pasos(id) {                              // los pasos del baile de cada uno (el que no tiene baile propio usa uno armado con su nombre)
@@ -525,7 +574,7 @@
     let B = BAILES[id];
     if (!B) { let h = 2166136261; for (const ch of 'baile:' + id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; const n = Object.keys(MOV); B = [170 + h % 90, ...[0, 1, 2, 3].map(i => n[(h >>> (i * 5)) % n.length])]; }
     const lento = suave.matches ? 2 : 1;            // con «reducir movimiento»: a la mitad de velocidad y sin saltos
-    return hechos[id] = B.slice(1).filter(m => lento < 2 || m !== 'fumada').flatMap(m => MOV[m](B[0] * lento)).map(([q, ms, dy, gira, dx, hs]) => lento > 1 ? [q === 4 || q === 12 || q === 13 ? 3 : q, ms, 0, gira || 1, 0] : [q, ms, dy || (q === 11 ? -1 : 0), gira || 1, dx || 0, hs]);      // en puntas de pie sube un pixel
+    return hechos[id] = B.slice(1).filter(m => lento < 2 || m !== 'fumada').flatMap(m => MOV[m](B[0] * lento)).map(([q, ms, dy, gira, dx, hs]) => lento > 1 ? [q === 4 || q === 13 || (q === 12 && id === 'garoto') ? 3 : q, ms, 0, gira || 1, 0] : [q, ms, dy || (q === 11 ? -1 : 0), gira || 1, dx || 0, hs]);      // en puntas de pie sube un pixel
   }
   function baile(id, seg) {                         // el paso que toca a los seg segundos de empezar (el baile se repite)
     const P = pasos(POR_ID[id] ? id : LISTA[0].id), largo = P.reduce((s, p) => s + p[1], 0); let t = ((seg * 1000) % largo + largo) % largo;

@@ -13,7 +13,7 @@
      Abierto solo (fuera del marco) se va a /simulador.html#jugar: ya no hay página /jugar.
      Usa el motor de fps.js (mapas en 3D), el piso de pisos.js (por dónde se camina), los personajes de personajes.js y los sonidos de sonido.js.
      El rival pelea con su puntería real de cada arma (stats.json): lo que acierta depende de eso, no de trampas. -->
-<link rel="stylesheet" href="torre.css?v=1">
+<link rel="stylesheet" href="torre.css?v=2">
 <style>
   :root{--fondo:#0b0d12;--tinta:#ecebe7;--rojo:#ff5a4a;--azul:#4ea1ff;--oro:#ffb020;--verde:#5ef08a}
   *{box-sizing:border-box}
@@ -208,7 +208,7 @@
   /* tu ficha en el panel final, frente al piso 1 */
   .rt{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:0 .7rem;align-items:center;margin:0 0 .8rem;padding:.55rem .8rem .7rem .4rem;border:1px solid rgba(255,90,74,.6);border-left-width:5px;border-radius:8px;background:linear-gradient(90deg,rgba(255,90,74,.26),rgba(14,11,20,.88) 62%);font-size:.86rem} .rt canvas{width:90px;height:66px;image-rendering:pixelated;margin:0 -14px 0 -8px} .rt .foto{width:48px;height:48px;font-size:1.1rem;border:1px solid var(--rojo);border-radius:6px}
   .rt .tx{min-width:0} .rt small{display:block;font:700 .68rem/1.3 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#ff8a7a} .rt .l1{display:flex;flex-wrap:wrap;align-items:center;gap:0 .5rem} .rt .l1>span:first-child{min-width:0;font-weight:800;font-size:1.1rem;line-height:1.25;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .rt .ats{grid-column:1/-1;margin:.5rem 0 0 .4rem}
-  #capa .prz{max-width:440px;margin:12px auto;color:#fff3d6;text-align:left} .cx .prz{margin:0 0 .9rem} .prz{display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border:1px solid rgba(255,176,32,.55);border-radius:8px;background:rgba(48,32,12,.82);font-size:.86rem;line-height:1.35;color:#fff3d6} .prz svg{flex:none;width:22px;height:22px;color:var(--oro)}
+  #capa .prz{flex-wrap:wrap;max-width:440px;margin:12px auto;color:#fff3d6;text-align:left} .cx .prz{margin:0 0 .9rem} .prz{display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border:1px solid rgba(255,176,32,.55);border-radius:8px;background:rgba(48,32,12,.82);font-size:.86rem;line-height:1.35;color:#fff3d6} .prz svg{flex:none;width:22px;height:22px;color:var(--oro)} .prz>span:not(.d9t-av){flex:1 1 0;min-width:0} .prz .d9t-av{flex-basis:100%;min-height:0;padding-top:14px}
   .cx h2{margin:0 0 .3rem;font:800 clamp(1.5rem,3.2vw,2.5rem)/1.05 system-ui,sans-serif} .cx p{margin:0 0 .8rem;color:#c3bdd1} .cx p b{color:#fff} .cx .thab{margin:0 0 1rem;background:rgba(18,14,28,.82)}
   .cx .bts{display:flex;gap:10px} .cx button{min-height:52px;padding:.5rem 1.2rem;border-radius:10px;border:1px solid #4a3f63;background:rgba(18,14,28,.85);color:var(--tinta);font-weight:700;cursor:pointer} .cx .si{flex:1;border:0;background:var(--rojo);color:#fff;font-weight:800;font-size:1.15rem} .cx .si:disabled{background:#4a3340;color:#d5c6cc;font-size:.95rem;cursor:wait} .cx button:focus-visible,#col .salta:focus-visible{outline:3px solid #fff;outline-offset:2px}
   #col.baja .cx :is(.thab,.pq,.ats){display:none} #col.baja .rt{margin-bottom:.45rem;padding:.2rem .7rem .2rem .3rem} #col.baja .rt canvas{width:66px;height:48px} #col.baja .rt .foto{width:38px;height:38px} #col.baja .cx p{margin-bottom:.45rem} #col.baja .cx .prz{padding:.3rem .6rem;font-size:.78rem} #col.baja .cx h2{font-size:1.3rem} #col.parada .cx :is(h2,.thab,.pq){display:none} #col.parada .cx p{text-align:center;margin-bottom:.5rem} #col.parada .cx .prz{text-align:left;padding:.35rem .6rem;font-size:.78rem} #col.parada .rt{margin-bottom:.5rem;padding:.25rem .7rem .4rem .3rem;font-size:.8rem} #col.parada .rt canvas{width:66px;height:48px} #col.parada .rt .foto{width:38px;height:38px} #col.parada .rt .ats{margin-top:.2rem}
@@ -241,7 +241,7 @@
       <span class="d9t-tag">Desafío · 7 pisos · una sola vida</span>
       <h2>La Torre <b>Δ9</b></h2>
       <p>Gánales a <b>7 jugadores del server</b>, del más fácil al más difícil. Si caes en un piso, empiezas de cero.</p>
-      <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Quien conquiste los 7 pisos tendrá acceso a avatares exclusivos.</span></p>
+      <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Conquista los 7 pisos y desbloqueas <b>6 avatares exclusivos</b>.</span><span class="d9t-av" role="img" aria-label="Militar, Lagarto, Hippie, Punk, Cagabundo y Policía"></span></p>
       <button class="d9t-go" id="torre-e" type="button" disabled>Cargando…</button>
     </div></div>
     <ul class="reglas">
@@ -304,9 +304,9 @@
   <div id="col" role="dialog" aria-modal="true" aria-label="La Torre Δ9: tus 7 rivales" hidden></div>
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
 </div>
-<script src="personajes.js?v=12"></script>
+<script src="personajes.js?v=13"></script>
 <script src="nivel.js?v=2"></script>
-<script src="torre.js?v=1"></script>
+<script src="torre.js?v=2"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=7"></script>
 <script src="mapas_lista.js?v=8"></script>
@@ -681,7 +681,7 @@ function armarTorre() {
 function listaTorre() {
   const b = $('#torre-e'), ok = ordenSkill().length >= TORRE_N && chicos().length >= TORRE_N;
   b.disabled = !ok; b.textContent = ok ? 'Entrar al desafío' : 'Faltan jugadores o mapas para armar la torre'; pintaTorre(); leeTorre();
-  if (!$('#torre-b canvas')) D9T.escena($('#torre-b'), {pisos: () => { const yo = enStats(); return D9T.muestra(D9T.lista(D, ELEGIDOS, yo && yo.id)); }, yo: () => { const x = enStats(); return YO && {pj: personaje(x || {id: 0, sh: YO_SH}), a: colorTipo(x && x.style && x.style.primary)}; }});
+  D9T.premio($('#torre-b')); if (!$('#torre-b .d9t-c')) D9T.escena($('#torre-b'), {pisos: () => { const yo = enStats(); return D9T.muestra(D9T.lista(D, ELEGIDOS, yo && yo.id)); }, yo: () => { const x = enStats(); return YO && {pj: personaje(x || {id: 0, sh: YO_SH}), a: colorTipo(x && x.style && x.style.primary)}; }});
 }
 async function leeTorre() {
   try { const r = await fetch('/api/jugadas?torre=1', {credentials: 'same-origin'}); if (!r.ok) throw 0; TOP = await r.json(); } catch { TOP = TOP && !TOP.error ? TOP : {error: true}; }
@@ -751,7 +751,7 @@ function columna(t) {
   const torre = (cl, l, oculta) => `<div class="${cl}"${oculta ? ' aria-hidden="true"' : ''}><div class="suelo"></div><div class="techo"></div><div class="frente"><div><i class="antorcha"></i><img src="img/thc-icon-440.webp" alt="THC Δ9"><i class="antorcha"></i></div></div><ol>${l.join('')}</ol><div class="base">${oculta ? 'TORRE Δ9' : ''}</div>${oculta ? reta : ''}</div>`;
   c.className = ''; c.innerHTML = `<canvas class="ci" aria-hidden="true"></canvas>${torre('cg', alto, true)}${torre('cm', chico)}
     <div class="cx"><h2>La Torre Δ9</h2><p class="pq">7 rivales, una sola vida. Cada piso, al mejor de 3.</p>
-    <div class="rt"><canvas width="60" height="44"></canvas>${yf}<div class="tx"><small>Retador</small><div class="l1"><span>${esc(yn)}</span>${D9NV.placa(Y.d)}</div></div>${Y.ats}</div><p>Empiezas contra <b>${esc(x0.p.nombre)}</b> en <b>${esc(x0.m.nombre)}</b>.</p>${habHtml(x0.p)}<p class="prz">${PREMIO}<span>Conquista los 7 pisos y tendrás acceso a avatares exclusivos.</span></p>
+    <div class="rt"><canvas width="60" height="44"></canvas>${yf}<div class="tx"><small>Retador</small><div class="l1"><span>${esc(yn)}</span>${D9NV.placa(Y.d)}</div></div>${Y.ats}</div><p>Empiezas contra <b>${esc(x0.p.nombre)}</b> en <b>${esc(x0.m.nombre)}</b>.</p>${habHtml(x0.p)}<p class="prz">${PREMIO}<span>Conquista los 7 pisos y desbloqueas 6 avatares exclusivos.</span></p>
     <div class="bts"><button class="si" data-c="ya" disabled>Preparando el piso 1…</button><button data-c="no">Volver</button></div></div><button class="salta" data-c="salta">Saltar »</button>`;
   F.forEach(f => { const k = TORRE_N - 1 - f.i; f.g = c.querySelectorAll('.cg li')[k]; f.m = c.querySelectorAll('.cm li')[k]; });
   $('#menu').hidden = true; $('#juego').hidden = false; c.hidden = false;
@@ -844,10 +844,11 @@ function finPiso(gano) {                          // en la torre, cuando alguien
   const guarda = '<p id="torre-g" role="status" style="font-size:.82rem">Guardando en los récords…</p>';
   if (!t.fin) capa(`<h2 style="color:var(--verde)">¡Piso ${t.n} superado!</h2><p>Le ganaste a ${esc(x.p.nombre)} ${J.sc.yo}–${J.sc.el}. Sigue el piso ${t.n + 1}: <b>${esc(sig.p.nombre)}</b> ${D9NV.placa(D9NV.de(sig.p.id))} en ${esc(sig.m.nombre)}.</p>${habHtml(sig.p)}${pisosHtml(t)}${tablero()}
     <div class="bts"><button class="si" data-a="torre-sig">Subir al piso ${t.n + 1}</button><button data-a="salir">Abandonar</button></div>`);
-  else if (gano) capa(`<h2 style="color:var(--oro)">¡Conquistaste la Torre Δ9!</h2><p>Le ganaste a los ${TORRE_N}. El último fue ${esc(x.p.nombre)}, ${J.sc.yo}–${J.sc.el}.</p>${res}<p class="prz">${PREMIO}<span id="torre-pz">Quien conquista la torre tendrá acceso a avatares exclusivos.</span></p>${guarda}${tablero()}
-    <div class="bts"><button class="si" data-a="torre-otra">Otra torre</button><button data-a="ver">▶ Ver el último piso</button><button data-a="salir">Salir</button></div>`);
+  else if (gano) capa(`<h2 style="color:var(--oro)">¡Conquistaste la Torre Δ9!</h2><p>Le ganaste a los ${TORRE_N}. El último fue ${esc(x.p.nombre)}, ${J.sc.yo}–${J.sc.el}.</p>${res}<p class="prz">${PREMIO}<span id="torre-pz">Conquistar la torre desbloquea 6 avatares exclusivos.</span><span class="d9t-av" role="img" aria-label="Militar, Lagarto, Hippie, Punk, Cagabundo y Policía"></span></p>${guarda}${tablero()}
+    <div class="bts"><button class="si" data-a="avatar" id="torre-av" hidden>Elegir mi avatar</button><button class="si" data-a="torre-otra">Otra torre</button><button data-a="ver">▶ Ver el último piso</button><button data-a="salir">Salir</button></div>`);
   else capa(`<h2 style="color:var(--rojo)">Caíste en el piso ${t.n + 1}</h2><p>Te ganó ${esc(x.p.nombre)} ${J.sc.el}–${J.sc.yo} en ${esc(x.m.nombre)}. Subiste ${t.n} de ${TORRE_N} pisos; la próxima torre empieza de cero.</p>${res}${guarda}${pisosHtml(t)}${tablero()}
     <div class="bts"><button class="si" data-a="torre-otra">Empezar otra torre</button><button data-a="ver">▶ Ver este piso</button><button data-a="salir">Salir</button></div>`);
+  if (gano && t.fin) D9T.premio($('#capa'), true);
   if (t.fin) guardaTorre(t, gano ? '' : x.p.nombre, 0);
 }
 function abandonaTorre() {                        // al salir con la torre a medias: queda en los récords lo que llevabas
@@ -863,7 +864,7 @@ async function guardaTorre(t, ante, x) {
       body: JSON.stringify({torre: {i, p: t.n, rw: t.rw, rl: t.rl, d: Math.round(t.d), a: t.t ? Math.round(t.a / t.t * 100) : 0, s: Math.round(t.s), c: ante, x}})});
     if (r.status === 401) aviso('No se guardó: tu sesión de Steam terminó. Vuelve a entrar.');
     else if (!r.ok) throw 0;
-    else { const j = await r.json(), z = $('#torre-pz'); if (z) z.textContent = 'Tu victoria quedó anotada: tendrás acceso a los avatares exclusivos.'; aviso(j.mejor ? `¡Tu mejor torre!${j.puesto ? ` Quedaste #${j.puesto} en los récords.` : ''}` : `Guardada. Tu mejor torre sigue siendo otra${j.puesto ? ` (vas #${j.puesto})` : ''}.`); }
+    else { const j = await r.json(), z = $('#torre-pz'); if (z) { z.innerHTML = '<b>¡Desbloqueaste los 6 avatares exclusivos!</b> Son tuyos.'; $('#torre-av').hidden = false; $('#torre-av').nextElementSibling.classList.remove('si'); } aviso(j.mejor ? `¡Tu mejor torre!${j.puesto ? ` Quedaste #${j.puesto} en los récords.` : ''}` : `Guardada. Tu mejor torre sigue siendo otra${j.puesto ? ` (vas #${j.puesto})` : ''}.`); }
   } catch { aviso('No se pudo guardar en los récords.'); }
   leeTorre();
 }
@@ -1436,6 +1437,7 @@ $('#capa').addEventListener('click', e => {
   if (a.dataset.a === 'seguir') { tomar(); if (PC_SI && !TACTIL && !document.fullscreenElement) pantalla(true); }
   if (a.dataset.a === 'salir') salir();
   if (a.dataset.a === 'torre-sig' && TORRE) { a.disabled = true; a.textContent = 'Cargando el piso…'; jugarPiso(); }
+  if (a.dataset.a === 'avatar') top.location.href = '/simulador.html?avatar=' + Date.now();      // abre la elección de avatar en los exclusivos
   if (a.dataset.a === 'torre-otra') { a.disabled = true; a.textContent = 'Armando la torre…'; entrarTorre(); }
   if (a.dataset.a === 'ver') verRep(JSON.parse(JSON.stringify(cinta(J))), J.p, J.m, lado2('yo'), mio(), a, J.rep ? J.rep.sh : YO_SH);
   if (a.dataset.a === 'otra') { J.sc = {yo: 0, el: 0}; J.n = 0; J.dmg = {yo: 0, el: 0}; J.med = {yo: {}, el: {}}; J.racha = {yo: 0, el: 0}; J.avisos = []; J.medEl = null; J.rs = []; J.graba = {off: 0, r: []}; for (const k of ORDEN) { J.st.yo[k] = {t: 0, a: 0, d: 0}; J.st.el[k] = {t: 0, a: 0, d: 0}; } nuevoRound(); if (TACTIL) seguir(); else { J.pausa = true; tomar(); } }

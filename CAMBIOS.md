@@ -4,6 +4,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Torre Δ9: 6 avatares exclusivos para quien la conquiste (`personajes.js?v=13`, `api/personaje.js`, `torre.js?v=2`, `torre.css?v=2`, `voces/*.d9v`)**
+- Militar, Lagarto, Hippie, Punk, Cagabundo y Policía. Cada uno tiene su leyenda, su baile, un gesto propio (saludo militar, lengua afuera, paz y amor, cachos, el confort al aire y el alto) y 11 frases con su voz. Dibujos, textos y frases originales; el policía no lleva insignias reales.
+- Se desbloquean solos al superar los 7 pisos y no se pierden. `/api/personaje` lo revisa en los récords de la torre (`d9:torre:d`, con 7 pisos) al guardar y al mostrar; a los demás les responde que falta conquistarla. El resultado de la torre lo manda el navegador y el servidor solo revisa que sea posible: alcanza para un premio de adorno.
+- «Cambiar avatar» los muestra a todos, con candado, hasta qué piso llegó tu mejor torre y un botón al desafío. Tocar uno bloqueado deja oír su voz. Nadie los recibe por defecto: el avatar de los demás no cambia.
+- Portada, Jugar online y la presentación sin sesión muestran los 6 en el aviso del premio, sobre un escenario iluminado: cada uno proyecta en la pared una sombra grande que copia sus movimientos (`D9T.premio`). Al conquistar la torre, la pantalla final los hace bailar y ofrece «Elegir mi avatar» (`simulador.html?avatar=1`), solo si la victoria quedó guardada.
+- Voces: la voz en español de Windows (Pablo) con un efecto distinto para cada uno. No se gastaron créditos de vidIQ.
+- En `personajes.js` llevan `torre: true` y su gesto va en el cuadro 12 (`poses`).
+
 **Simulador y Jugar: el Rastaman ahora es raggamuffin, fuma y tose (`personajes.js?v=12`, `sonido.js?v=19`, `fps.js?v=7`, `online.js?v=11`)**
 - Voz nueva en inglés con acento jamaicano: 12 frases y la tos en `voces/rastaman.d9v`. La de siempre, en español, quedó en `voces/rastaman-es.d9v` con la misma tos al final.
 - Fuma cada pocos segundos y cada vez que usa su poder. A la tercera calada suelta una nube, se dobla y tose cuatro veces. Se ve desde arriba, en primera persona, en Jugar, en el perfil, al elegir avatar y en su baile de victoria. Es solo adorno: no tapa la mira ni cambia la pelea.
@@ -14,7 +22,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
   - Animación: el logo THC va grande dentro de la torre, arriba de los pisos, y se prende al final de la subida. Antes de subir se presenta el retador (avatar, foto, nick, skill, arquetipo, los 6 atributos y daño por round, precisión, K/D y victorias); en la vista final su ficha queda junto al botón de comenzar.
   - Portada: recuadro con la torre animada (7 jugadores al azar en cada vuelta) y el top 3. Un clic en cualquier parte lleva al desafío.
   - Jugar online: banner con la misma escena y tu avatar al pie. Sin sesión se ve la presentación del desafío con el botón para entrar con Steam.
-  - Aviso: quien conquiste la torre tendrá acceso a avatares exclusivos. **Los avatares y su desbloqueo todavía no existen**; las victorias quedan en los récords (`/api/jugadas`).
+  - Aviso: quien conquiste la torre tendrá acceso a avatares exclusivos (son los 6 de la entrada de más arriba).
   - Archivos nuevos: `torre.js` (cielo, poses y escena; lo usan las tres), `torre.css` e `img/thc-icon-440.webp`.
 
 **Simulador y Jugar: avatar nuevo «Garoto» y voz argentina para el Che (`personajes.js?v=11`, `sonido.js?v=18`)**

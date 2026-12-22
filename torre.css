@@ -8,6 +8,12 @@
 .d9t h2{margin:0;font:800 clamp(2rem,4.4vw,3.2rem)/1 var(--display,Inter),system-ui,sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6);text-wrap:balance}.d9t h2 b{color:#c9a8ff}
 .d9t-x p{margin:0;font-size:1rem;line-height:1.5;color:#e4e0ee}.d9t-x p b{color:#ffb020}
 .d9t-x .d9t-premio{display:flex;align-items:center;gap:.7rem;padding:.6rem .85rem .6rem .7rem;border:1px solid rgba(255,176,32,.55);border-radius:10px;background:linear-gradient(90deg,rgba(255,176,32,.24),rgba(20,14,26,.72));font-size:.92rem;line-height:1.4;color:#fff3d6}
+/* los avatares de premio: un escenario iluminado desde abajo. .som: la sombra grande de cada uno en la pared; i::before: la del piso */
+.d9t-av{position:relative;isolation:isolate;display:flex;justify-content:space-around;box-sizing:border-box;min-width:0;min-height:108px;padding:32px 14px 8px 6px;border-radius:8px;overflow:hidden;background:radial-gradient(72% 110% at 50% 46%,rgba(255,220,150,.9),rgba(255,180,100,.42) 60%,transparent 100%),linear-gradient(180deg,#6b4a9c 0,#a5654a 80%,#2c1a22 80%,#8a5e3a 82%,#4b3022 100%);box-shadow:inset 0 0 0 1px rgba(255,200,110,.4)}
+.d9t-av i{position:relative;flex:0 1 54px;min-width:0;margin:0 -5px}.d9t-av i::before{content:'';position:absolute;left:10%;right:-14%;bottom:-5px;height:13px;border-radius:50%;background:radial-gradient(closest-side,rgba(12,3,12,.85),rgba(12,3,12,.5) 55%,transparent)}
+.d9t-av canvas{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:9/11;image-rendering:pixelated}
+.d9t-av .som{position:absolute;z-index:0;left:0;bottom:2px;transform:translateX(17%) scale(1.42);transform-origin:50% 100%;opacity:.58}
+.d9t-x .d9t-premio{flex-wrap:wrap;row-gap:.35rem}.d9t-premio>span:not(.d9t-av){flex:1 1 0;min-width:0}.d9t-premio .d9t-av{flex-basis:100%}
 .d9t-premio svg{flex:none;width:26px;height:26px;color:#ffb020}
 .d9t-go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.5rem;border:0;border-radius:10px;background:linear-gradient(90deg,#6d3cff,#a94dff);box-shadow:0 0 26px rgba(150,80,255,.5);color:#fff;font:800 1.05rem/1.2 var(--display,Inter),system-ui,sans-serif;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:box-shadow .2s}
 .d9t-go:hover{background:linear-gradient(90deg,#8257ff,#bb6bff);box-shadow:0 0 38px rgba(170,100,255,.75)}      /* sin filter: en la portada el enlace cubre todo el recuadro (::after) y un filtro lo encogería al tamaño del botón */

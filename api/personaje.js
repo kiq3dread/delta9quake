@@ -3,6 +3,7 @@
 //                                        y voces: { "<sh>": "en" | "es" }, el idioma de la voz del Rastaman de quien lo puede elegir
 //   POST /api/personaje { voz: "es" }        → cambia ese idioma (solo ELIGE_VOZ)
 //   POST /api/personaje { personaje: "puma" } → guarda el de quien inició sesión con Steam ("" vuelve al de siempre)
+// Los de TORRE se desbloquean al conquistar los 7 pisos de la Torre Δ9: se revisa en los récords (d9:torre:d) al guardar y al mostrar.
 // Cada uno cambia solo el suyo: la cuenta sale de la cookie firmada, nunca de lo que manda la página.
 // Se guarda por huella sh (la misma de stats.json), nunca el Steam ID.
 //
@@ -15,6 +16,9 @@ const stats = require('../stats.json');
 const PERSONAJES = ['centinela', 'minero', 'condor', 'puma', 'chatarra', 'espectro', 'medusa', 'hongo', 'bandolero', 'golem', 'buzo', 'mantis',
   'rapero', 'flaite', 'zorron', 'che', 'gordo', 'pajero', 'oficinista', 'musculoso', 'alien', 'payaso', 'therian', 'otaku', 'karateca', 'maraca', 'garoto'];
 const SOLO_THC = ['rastaman', 'metalero', 'jesus'];          // exclusivos: solo para la lista DELTA9_MIEMBROS
+const TORRE = ['militar', 'lagarto', 'hippie', 'punk', 'cagabundo', 'policia'];      // exclusivos: solo para quien conquistó los 7 pisos de la Torre Δ9
+const T_DET = 'd9:torre:d', PISOS = 7;                      // la mejor torre de cada huella (la escribe api/jugadas.js): nunca baja, así que nadie los pierde
+const conquisto = (d) => { try { return JSON.parse(d).p === PISOS; } catch { return false; } };
 const ELIGE_VOZ = ['8fc3b30c653723c0fa39'];                 // huella sh (la pública de stats.json) de quien elige el idioma de la voz de su Rastaman: kikedread
 const CLAVE = 'd9:personajes';
 const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
@@ -47,6 +51,8 @@ module.exports = async (req, res) => {
       if (!configured) return fin(200, { configured, elegidos: {} });
       const plano = (await redis(['HGETALL', CLAVE])) || [], elegidos = {};
       const clan = new Set([...miembros().keys()].map(huella));      // quien sale del clan pierde el exclusivo
+      const deTorre = []; for (let i = 0; i < plano.length; i += 2) if (TORRE.includes(plano[i + 1])) deTorre.push(i);
+      if (deTorre.length) { const det = (await redis(['HMGET', T_DET, ...deTorre.map((i) => plano[i])])) || []; deTorre.forEach((i, k) => { if (conquisto(det[k])) elegidos[plano[i]] = plano[i + 1]; }); }
       for (let i = 0; i < plano.length; i += 2) if (PERSONAJES.includes(plano[i + 1]) || (SOLO_THC.includes(plano[i + 1]) && clan.has(plano[i]))) elegidos[plano[i]] = plano[i + 1];
       const voces = {}; for (const sh of ELIGE_VOZ) { const i = plano.indexOf('voz:' + sh); voces[sh] = i >= 0 && plano[i + 1] === 'es' ? 'es' : 'en'; }
       return fin(200, { configured, elegidos, voces }, 'public, s-maxage=20, stale-while-revalidate=60');
@@ -68,6 +74,7 @@ module.exports = async (req, res) => {
     }
     const personaje = cuerpo && cuerpo.personaje;
     if (SOLO_THC.includes(personaje)) { if (!miembros().has(s.sid)) return fin(403, { error: 'ese personaje es solo para miembros de THC' }); }
+    else if (TORRE.includes(personaje)) { if (configured && !conquisto(await redis(['HGET', T_DET, sh]))) return fin(403, { error: 'ese avatar se desbloquea al conquistar los 7 pisos de la Torre Δ9' }); }
     else if (personaje !== '' && !PERSONAJES.includes(personaje)) return fin(400, { error: 'personaje desconocido' });
     if (!configured) return fin(503, { configured, error: 'falta conectar la base de datos' });
     await redis(personaje ? ['HSET', CLAVE, sh, personaje] : ['HDEL', CLAVE, sh]);

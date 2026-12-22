@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://www.delta9quake.com/simulador.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1b1d21">
-<link rel="stylesheet" href="torre.css?v=1">
+<link rel="stylesheet" href="torre.css?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -213,6 +213,9 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .pj:not([disabled]):hover{border-color:var(--muted)}
 .pj[disabled]{cursor:default}
 .pj{position:relative}.pj.thc{border-color:rgba(74,222,107,.5);background:linear-gradient(180deg,rgba(74,222,107,.1),var(--bg2) 60%)}.pj em{position:absolute;top:.25rem;right:.25rem;font:700 .52rem var(--mono);color:#0b0c0f;background:#4ade6b;border-radius:3px;padding:.08rem .25rem}
+.pj.torre{border-color:rgba(255,176,32,.55);background:linear-gradient(180deg,rgba(255,176,32,.13),var(--bg2) 60%)}.pj.torre em{background:#ffb020}.pj.cerr canvas{filter:grayscale(.55) brightness(.72)}.pj.cerr:hover canvas,.pj.cerr:focus-visible canvas{filter:none}.pj.cerr em{color:#ffd98a;background:#2a2012;border:1px solid rgba(255,176,32,.55)}.pj.cerr b{color:var(--muted)}
+.pj-g{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}@media (max-width:700px){.pj-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:500px){.pj-g{grid-template-columns:minmax(0,1fr)}}
+.pj-t{grid-column:1/-1;display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;margin:.7rem 0 0;padding:.75rem .9rem;border:1px solid rgba(255,176,32,.55);border-radius:9px;background:linear-gradient(90deg,rgba(255,176,32,.2),rgba(150,80,255,.14));scroll-margin-top:84px}.pj-t div{flex:1 1 260px;min-width:0}.pj-t h3{margin:0;font:700 1.05rem var(--display);letter-spacing:.03em;color:#ffb020}.pj-t p{margin:.15rem 0 0;font-size:.85rem;line-height:1.45}
 .pj.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 @media (max-width:500px){.pjs{grid-template-columns:minmax(0,1fr)}.pj{display:grid;grid-template-columns:54px minmax(0,1fr);gap:.1rem .75rem;text-align:left}.pj canvas{width:54px;height:66px;grid-row:1/4}}
 
@@ -456,7 +459,7 @@ main:not(.real) #reales{display:none!important}
     <span class="d9t-tag">Desafío · 7 pisos · una sola vida</span>
     <h2>La Torre <b>Δ9</b></h2>
     <p>Gánales a <b>7 jugadores del server</b>, del más fácil al más difícil. Si caes en un piso, empiezas de cero.</p>
-    <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Quien conquiste los 7 pisos tendrá acceso a avatares exclusivos.</span></p>
+    <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Conquista los 7 pisos y desbloqueas <b>6 avatares exclusivos</b>.</span><span class="d9t-av" role="img" aria-label="Militar, Lagarto, Hippie, Punk, Cagabundo y Policía"></span></p>
     <a class="d9t-go" href="/api/steam/login?next=%2Fsimulador.html%23torre">Entrar con Steam y subir</a>
   </div></section>
   <section class="jgo" id="jgo" aria-label="Jugar online" hidden>
@@ -569,7 +572,7 @@ main:not(.real) #reales{display:none!important}
   </section>
 </div></footer>
 
-<script src="personajes.js?v=12"></script>
+<script src="personajes.js?v=13"></script>
 <script src="mapas.js?v=1"></script>
 <script src="pisos.js?v=2"></script>
 <script src="fps.js?v=7"></script>
@@ -577,7 +580,7 @@ main:not(.real) #reales{display:none!important}
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=19"></script>
 <script src="nivel.js?v=2"></script>
-<script src="torre.js?v=1"></script>
+<script src="torre.js?v=2"></script>
 <script src="buscador.js?v=1"></script>
 <script src="menu.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
@@ -1923,7 +1926,7 @@ function ponerVista(on) {
 }
 
 // ===================== tu personaje (sesión de Steam) =====================
-let YO = {logged: false}, GUARDA = false, guardando = false, eligiendo = false;
+let YO = {logged: false}, GUARDA = false, guardando = false, eligiendo = false, PISOS_YO = null;      // PISOS_YO: hasta qué piso llegó mi mejor torre (null: todavía no se sabe)
 const LOCAL = 'd9-personaje';                     // respaldo en este navegador si todavía no hay base de datos
 const pedir = (u, o) => fetch(u, Object.assign({credentials: 'same-origin'}, o)).then(r => r.json().catch(() => null).then(j => ({ok: r.ok && !!j, j}))).catch(() => ({ok: false, j: null}));
 const yoP = () => YO.logged && YO.sh ? (D.players || []).find(p => p.sh === YO.sh) || null : null;
@@ -1970,12 +1973,25 @@ function pintarMio(aviso) {
   txt.hidden = !txt.textContent;
   const bot = $('#mio-cambiar'); bot.textContent = eligiendo ? 'Cerrar' : p ? 'Cambiar avatar' : 'Ver personajes'; bot.setAttribute('aria-expanded', eligiendo); bot.disabled = guardando;
   $('#pjs').hidden = !eligiendo;
-  const disponibles = D9P.LISTA.filter(x => !x.thc || YO.member);      // los exclusivos del clan solo los ven sus miembros
-  $('#pjs').innerHTML = disponibles.map(x => `<button type="button" class="pj${x.thc ? ' thc' : ''}${x.id === mio ? ' on' : ''}" data-pj="${x.id}" title="${esc(x.frase)}${x.thc ? ' · exclusivo para miembros THC' : ''}" aria-pressed="${x.id === mio}" ${p && !guardando ? '' : 'disabled'}>${x.thc ? '<em>THC</em>' : ''}<canvas width="18" height="22"></canvas><b>${esc(x.nombre)}</b><i>${esc(x.titulo)}</i><span>${esc(x.historia)}</span></button>`).join('');
-  document.querySelectorAll('.pj').forEach((b, i) => D9P.animar(b.querySelector('canvas'), b.dataset.pj, i % 2 ? 'b' : 'r', colorTipo(st), i % 2 ? -1 : 1));
+  const conq = PISOS_YO === D9T.N;
+  const uno = x => x.torre && !conq ? `<button type="button" class="pj torre cerr" data-oir="${x.id}" title="Bloqueado: conquista la Torre Δ9. Toca para oír su voz" aria-label="${esc(x.nombre)}, bloqueado: se desbloquea al conquistar la Torre Δ9. Oír su voz"><em>🔒 TORRE</em><canvas width="18" height="22"></canvas><b>${esc(x.nombre)}</b><i>${esc(x.titulo)}</i><span>${esc(x.historia)}</span></button>`
+    : `<button type="button" class="pj${x.thc ? ' thc' : x.torre ? ' torre' : ''}${x.id === mio ? ' on' : ''}" data-pj="${x.id}" title="${esc(x.frase)}${x.thc ? ' · exclusivo para miembros THC' : ''}" aria-pressed="${x.id === mio}" ${p && !guardando ? '' : 'disabled'}>${x.thc ? '<em>THC</em>' : x.torre ? '<em>★ TORRE</em>' : ''}<canvas width="18" height="22"></canvas><b>${esc(x.nombre)}</b><i>${esc(x.titulo)}</i><span>${esc(x.historia)}</span></button>`;
+  $('#pjs').innerHTML = D9P.LISTA.filter(x => !x.torre && (!x.thc || YO.member)).map(uno).join('')      // los exclusivos del clan solo los ven sus miembros; los de la Torre los ven todos, con candado hasta conquistarla
+    + `<div class="pj-t" id="pj-torre"><div><h3>Exclusivos de la Torre Δ9</h3><p>${conq ? '¡Conquistaste los 7 pisos! Los 6 son tuyos: toca el que quieras.' : `Conquista los 7 pisos y desbloqueas los 6.${PISOS_YO ? ` Tu mejor torre llegó a ${PISOS_YO} de ${D9T.N}.` : ''} Toca uno para oír su voz.`}</p></div>${conq ? '' : '<button type="button" class="btn" data-torre>Ir al desafío</button>'}</div><div class="pj-g">${D9P.LISTA.filter(x => x.torre).map(uno).join('')}</div>`;
+  document.querySelectorAll('.pj').forEach((b, i) => D9P.animar(b.querySelector('canvas'), b.dataset.pj || b.dataset.oir, i % 2 ? 'b' : 'r', colorTipo(st), i % 2 ? -1 : 1));
+}
+// hasta dónde llegó mi mejor torre: con los 7 pisos, los exclusivos quedan abiertos (/api/personaje lo vuelve a revisar)
+async function miTorre() {
+  if (!YO.logged || PISOS_YO === D9T.N) return;
+  const r = await pedir('/api/jugadas?torre=1'), n = r.ok ? r.j.yo ? r.j.yo.p : 0 : PISOS_YO; if (n === PISOS_YO) return;
+  PISOS_YO = n; if (eligiendo && !guardando) pintarMio();
+}
+function irTorre() {                                       // desde la elección de avatar al desafío
+  const f = $('#jgo-c iframe'), t = f && f.contentDocument && f.contentDocument.getElementById('torre'); IR_TORRE = !t; cambiarModo('jugar');
+  if (t) bajaA(() => f.getBoundingClientRect().top + scrollY + t.getBoundingClientRect().top - 70);
 }
 async function elegir(pj) {
-  const p = yoP(); if (!p || guardando || personajeDe(p) === pj || D9P.POR_ID[pj].thc && !YO.member) return;
+  const p = yoP(); if (!p || guardando || personajeDe(p) === pj || D9P.POR_ID[pj].thc && !YO.member || D9P.POR_ID[pj].torre && PISOS_YO !== D9T.N) return;
   const antes = ELEGIDOS[p.sh], nombre = D9P.POR_ID[pj].nombre;
   let aviso;
   eligiendo = false;
@@ -2017,7 +2033,9 @@ async function cargarPersonajes() {
   if (me.ok) { YO = me.j; if (!$('#ultimas').hidden) pintarPeleas(); }
   if (pj.ok) { GUARDA = !!pj.j.configured; ELEGIDOS = Object.assign({}, pj.j.elegidos); VOZ_PJ = Object.assign({}, pj.j.voces); }
   if (!GUARDA) try { const l = JSON.parse(localStorage.getItem(LOCAL)); if (l && l.sh && l.sh === YO.sh) ELEGIDOS[l.sh] = l.pj; } catch { /* sin respaldo */ }
+  if (PARAM.has('avatar') && !MINI) { eligiendo = true; await miTorre(); }      // viene de conquistar la torre: abre la elección en los exclusivos
   pintarMio(); pintarRetratos(); retratosReales();
+  if (PARAM.has('avatar') && !MINI) bajaA(() => $('#pj-torre') ? $('#pj-torre').getBoundingClientRect().top + scrollY - 84 : scrollY);
 }
 
 // ===================== últimas peleas (de todos los visitantes) =====================
@@ -2634,7 +2652,7 @@ function cambiarModo(x) {
   document.querySelectorAll('#modos button').forEach(b => { const si = b.dataset.modo === x; b.classList.toggle('on', si); b.setAttribute('aria-selected', si); });
   if (x === 'jugar') { REAL = null; $('#cab').hidden = true; $('#jonline').hidden = !!$('#jgo-c').firstChild; trabajo++; reiniciarArena(); history.replaceState(null, '', '#jugar');
     SESION.then(() => { if (YO.logged) return jugarDentro(); $('#jon-ir').href = '/api/steam/login?next=' + encodeURIComponent(IR_TORRE ? '/simulador.html#torre' : '/simulador.html#jugar'); $('#jon-n').textContent = 'Para jugar se entra con Steam.';
-      const t = $('#jontorre'); if (!t.querySelector('canvas')) D9T.escena(t, {pisos: () => D9T.muestra(D9T.lista(D, ELEGIDOS))});
+      const t = $('#jontorre'); D9T.premio(t); if (!t.querySelector('.d9t-c')) D9T.escena(t, {pisos: () => D9T.muestra(D9T.lista(D, ELEGIDOS))});
       if (IR_TORRE) { IR_TORRE = false; bajaA(() => t.getBoundingClientRect().top + scrollY - 80); } }); }
   else if (x === 'real') { pintarReales(); if (!REAL) { trabajo++; reiniciarArena(); history.replaceState(null, '', '#partidas'); } }
   else { REAL = null; $('#cab').hidden = true; pintarSlots(); }
@@ -2806,8 +2824,8 @@ function arrancar() {
     try { await navigator.clipboard.writeText(location.href); b.textContent = '✔ Link copiado'; } catch { b.textContent = '✖ No se pudo copiar'; }
     setTimeout(() => b.textContent = '🔗 Compartir', 1800);
   });
-  $('#pjs').addEventListener('click', e => { const b = e.target.closest('.pj'); if (b) elegir(b.dataset.pj); });
-  $('#mio-cambiar').onclick = () => { eligiendo = !eligiendo; pintarMio(); };
+  $('#pjs').addEventListener('click', e => { if (e.target.closest('[data-torre]')) return irTorre(); const b = e.target.closest('.pj'); if (!b) return; if (b.dataset.oir) D9S.probar(b.dataset.oir); else elegir(b.dataset.pj); });
+  $('#mio-cambiar').onclick = () => { eligiendo = !eligiendo; pintarMio(); if (eligiendo) miTorre(); };
   const enLienzo = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * AW / r.width, (e.clientY - r.top) * AH / r.height]; };
   cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { MOUSE = enLienzo(e); apuntar(); } });
   cv.addEventListener('pointerleave', () => { MOUSE = null; apuntar(); });

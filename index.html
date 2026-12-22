@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://www.delta9quake.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1b1d21">
-<link rel="stylesheet" href="torre.css?v=1">
+<link rel="stylesheet" href="torre.css?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <!-- Vista previa al compartir (WhatsApp, Discord, Facebook, X) -->
@@ -533,7 +533,7 @@
       <span class="d9t-tag">Desafío del simulador</span>
       <h2 id="torre-t">La Torre <b>Δ9</b></h2>
       <p>Sube <b>7 pisos</b> peleando contra 7 jugadores del server, del más fácil al más difícil. Cada piso es al mejor de 3 y tienes <b>una sola vida</b>.</p>
-      <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Quien conquiste la torre tendrá acceso a avatares exclusivos.</span></p>
+      <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Conquista la torre y desbloqueas <b>6 avatares exclusivos</b>.</span><span class="d9t-av" role="img" aria-label="Militar, Lagarto, Hippie, Punk, Cagabundo y Policía"></span></p>
       <a class="d9t-go" href="simulador.html#torre">Entrar al desafío</a>
     </div>
     <div class="tr-top" id="torreTop"><h3>Top 3 de la <b>Torre</b></h3><p class="tr-pie">Cargando…</p></div>
@@ -737,8 +737,8 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
     const l = j.top || []; pon('<ol>' + [0, 1, 2].map(i => fila(l[i], i)).join('') + '</ol>' + (j.jugadas ? `<p class="tr-pie">${j.jugadas} ${j.jugadas === 1 ? 'torre jugada' : 'torres jugadas'} por ${j.jugadores} ${j.jugadores === 1 ? 'jugador' : 'jugadores'}.</p>` : ''));
   }).catch(() => pon('<p class="tr-pie">Los récords se ven dentro del desafío.</p>'));
   const trae = u => new Promise((si, no) => { const s = document.createElement('script'); s.src = u; s.onload = si; s.onerror = no; document.head.append(s); });
-  const escena = () => Promise.all([window.D9ST, fetch('/api/personaje').then(r => r.ok ? r.json() : null).catch(() => null), trae('personajes.js?v=12'), trae('nivel.js?v=2')]).then(async ([d, e]) => {
-    await trae('torre.js?v=1'); D9NV.preparar(d); D9T.escena(document.getElementById('torre'), {pisos: () => D9T.muestra(D9T.lista(d, e && e.elegidos || {}))});
+  const escena = () => Promise.all([window.D9ST, fetch('/api/personaje').then(r => r.ok ? r.json() : null).catch(() => null), trae('personajes.js?v=13'), trae('nivel.js?v=2')]).then(async ([d, e]) => {
+    await trae('torre.js?v=2'); D9NV.preparar(d); D9T.escena(document.getElementById('torre'), {pisos: () => D9T.muestra(D9T.lista(d, e && e.elegidos || {}))}); D9T.premio(document.getElementById('torre'));
   }).catch(() => { /* queda el fondo quieto */ });
   if (document.readyState === 'complete') escena(); else addEventListener('load', escena);
 })();
