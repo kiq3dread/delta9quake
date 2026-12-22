@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador: 8 personajes con voces nuevas al estilo de los primeros (`sonido.js?v=16`)**
+- Rapero, Zorrón, Che, Otaku, Payaso, Therian, Karateca y Maraca tienen frases nuevas: cortas, en español neutro y sin modismos, como Centinela, Medusa o Puma. Cada uno conserva su tema y su voz; el Che ya no habla argentino y el Otaku ya no habla japonés.
+- Flaite, Gordo, Alien, Pajero, Oficinista y Musculoso no cambian.
+- Las voces son originales, hechas con IA de vidIQ y procesadas para el sitio. `sonido.js` les pide la versión 3 para que el navegador no use las antiguas.
+
 **Simulador y Jugar: rivales más vivos, caras con gestos y rayo de la LG nuevo (`personajes.js?v=9`, `fps.js?v=6`, `simulador.html`, `api/_beta/jugar.html`)**
 - Los rivales en primera persona tienen más animaciones: respiran cuando están quietos, bajan el arma al cambiarla, la levantan al saltar, tienen retroceso con las armas pesadas, rebotan al correr, se agachan un instante al caer de un salto y, al morir, se doblan antes de quedar tendidos.
 - Sus caras cambian según lo que pasa: parpadean, se sorprenden cuando te ven, cierran un ojo para apuntar con el rail, gritan con un golpe fuerte, se enojan si disparan seguido, se ríen y se burlan cuando te matan. Con poca vida se les ve la sangre en la cara.
