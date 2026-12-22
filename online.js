@@ -33,8 +33,9 @@
     if (!BASE) await buscar();
     if (!BASE) return pinta('El servidor del clan está apagado. Prueba más rato.');
     try {
-      const t0 = ahoraMs(), r = await fetch(BASE + '/salas', {cache: 'no-store'}); if (!r.ok) throw 0;
-      const j = await r.json(), ms = Math.round(ahoraMs() - t0); SALAS = j.salas || [];
+      const u = BASE + '/salas', t0 = ahoraMs(), r = await fetch(u, {cache: 'no-store'}); if (!r.ok) throw 0;
+      // el ping es la ida y vuelta de la consulta, sin contar abrir la conexión ni el cifrado (el servidor manda Timing-Allow-Origin)
+      const j = await r.json(), e = performance.getEntriesByName(u).filter(x => x.startTime >= t0 - 1 && x.requestStart > 0).pop(), ms = Math.round(e ? e.responseStart - e.requestStart : ahoraMs() - t0); SALAS = j.salas || [];
       for (const s of SALAS) PING[s.id] = PING[s.id] == null ? ms : Math.min(PING[s.id], ms);
       if (!SEL || !SALAS.some(s => s.id === SEL)) SEL = (SALAS.find(s => s.jug.length && s.jug.length < s.max) || SALAS[0] || {}).id;
       pinta();

@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar online: menos ping por la conexión directa (`online.js?v=7`, `servidor_online.py` en el PC)**
+- El servidor del PC no desactivaba el algoritmo de Nagle: por la conexión directa (https) Windows retenía cada respuesta chica unos 40 ms esperando el acuse del otro lado. Ahora cada conexión va con `TCP_NODELAY`.
+- El ping de la lista de servidores ahora es la ida y vuelta de la consulta, sin contar abrir la conexión ni el cifrado (el servidor manda `Timing-Allow-Origin`). Antes sumaba todo eso y salía bastante más alto que el ping real.
+
 **Chat del sitio al estilo de Telegram: conectados, mensajes privados y emojis (`chat.js?v=3`, `api/_lib/chat.js`)**
 - Globos de mensaje como en Telegram: los tuyos a la derecha en verde, los demás a la izquierda con su foto, cada nombre con su color y la marca Δ9 para el clan. Un mensaje de puros emojis o iconos (hasta 6) se ve grande y sin globo.
 - Tres pestañas: **General** (el chat de siempre), **Conectados** (quién tiene alguna página del sitio abierta con sesión de Steam en los últimos 3 minutos, aunque no abra el chat; con el interruptor «Aparecer conectado» cada uno se oculta) y **Privados** (tus conversaciones, con los no leídos).
