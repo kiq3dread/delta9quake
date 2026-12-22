@@ -4,7 +4,7 @@
    cuadro: 0 quieto, 1 y 2 caminando, 3 agachado, 4 en el aire, 5 disparando, 6 tendido (muerto), 7 recibe un golpe, 8 respira (hombros abajo),
    9 se inclina hacia adelante, 10 cabezazo (headbang), 11 en puntas de pie. Del 9 al 11 son para bailar.
    D9P.baile(id, segundos): el paso de baile de cada uno al ganar ({cuadro, dy, gira, dx}). D9P.bailar(canvas, id, lado, visor): lo baila en un lienzo.
-   Las poses 3 a 8 salen del mismo dibujo, así sirven para todos los personajes. D9P.cara: el busto para el cuadro de la cara.
+   Las poses 3 a 11 salen del mismo dibujo, así sirven para todos los personajes; uno puede traer las suyas en poses: {cuadro: dibujo} (Garoto: capoeira, del 12 al 14 solo de él). D9P.cara: el busto para el cuadro de la cara.
    D9P.figura: el rival en primera persona, al doble de detalle con su cara (gesto) y el arma. D9P.animo: qué cara pone según lo que le pasa. */
 (function () {
   'use strict';
@@ -91,6 +91,30 @@
     {id: 'maraca', nombre: 'Maraca', frase: 'Melena, tacos y dos maracas', serie: 2, pies: 'anda', pal: {H: '#f0c64a', h: '#b88f22', P: '#e8b190', R: '#d63a5a', Y: '#f2c230', M: '#e06a2c', m: '#7a4a26', K: '#1d1b20'}, px: [
       '....HHHHHH......', '...HHHHHHHH.....', '..HHHHHHHHHH....', '..HHHPPPPPPH....', '..HHPPVPPVPH....', '..HHPPPPPPPH....', '..HHYPPPRRP.....', '.MMhHPPPPPh.MM..', '.MM.hCCCCCh.MM..', '..m.CCCCCCC..m..',
       '..PCCCCCCCCCP...', '..P.CCCCCCC.P...', '...CCCCCCCCC....', '...CCCCCCCCC....', '..CCCCcCCCCCC...', '..CCCCcCCCCCC...', '..cCCCcCCCCCc...', '....PP...PP.....', '....PP...PP.....', '...KKK..KKKK....']},
+    // Garoto (2026-12-22): para todos, pero no entra en el reparto al azar (serie 3), así no le cambia el avatar a quien no ha elegido.
+    // poses: cuadros dibujados a mano que reemplazan a los comunes. 3 esquiva, 4 patada voladora, 8 ginga suave; y para bailar: 12 parado de manos, 13 patada alta (meia-lua), 14 ginga.
+    {id: 'garoto', nombre: 'Garoto', frase: 'Samba en los pies y capoeira en las patadas', serie: 3, pies: 'anda', pal: {H: '#1d1614', h: '#43322a', P: '#9c6440', W: '#f5f3ea', w: '#c9c4b4', Y: '#f5cf2e', G: '#1f9a4a'}, px: [
+      '......HHH.......', '....hHHHHHh.....', '....HHHhHHHH....', '...HHHHHHHHH....', '...HHPPPPPP.....', '....HPVPPVP.....', '....PPPPPPP.....', '.....PPWWW......', '..PPCCPPPCCPP...', '.PPPCCCCCCCPPP..',
+      '.PP.CCCYCCC.PP..', '.PP.CCYGYCC.PP..', '.PP.CCCYCCC.PP..', '....YYGYYGY.....', '...YWWWWWWW.....', '...GWWW.WWW.....', '....WWW.WWW.....', '...wWWW.wWWW....', '....PPP.PPP.....', '....PPPP.PPPP...'],
+      poses: {
+      3: [
+      '................', '................', '................', '......HHH.......', '....hHHHHHh.....', '....HHHhHHHH....', '...HHHHHHHHH....', '...HHPPPPPP.....', '....HPVPPVP.....', '....PPPPPPP.....',
+      '.....PPWWW......', '..PPCCPPPCCPP...', '.PPPCCCCCCCPPP..', '.PP.CCCYCCC.PP..', '.PP.CCYGYCC.PP..', '....YYGYYGY.....', '..WWWWWWWWWWW...', '..wWWW...WWWWW..', '..PPP.......PPP.', '..PPPP......PPPP'],
+      4: [
+      '......HHH.......', '....hHHHHHh.....', '....HHHhHHHH....', '...HHHHHHHHH....', '...HHPPPPPP.....', '....HPVPPVP.....', '....PPPPPPP.....', '.....PPWWW......', '..PPCCPPPCCPP...', '.PPPCCCCCCCPPP..',
+      '.PP.CCCYCCC.PP..', '.PP.CCYGYCC.PP..', '.PP.CCCYCCC.PP..', '....YYGYYGY.....', '...YWWWWWWWWWPP.', '...GWWWWWWWWWPPP', '..WWWW..........', '..WWW...........', '..PPP...........', '................'],
+      8: [
+      '................', '......HHH.......', '....hHHHHHh.....', '....HHHhHHHH....', '...HHHHHHHHH....', '...HHPPPPPP.....', '....HPVPPVP.....', '....PPPPPPP.....', '.....PPWWW......', '..PPCCPPPCCPP...',
+      '.PPPCCCCCCCPPP..', '.PP.CCCYCCC.PP..', '.PP.CCYGYCC.PP..', '....YYGYYGY.....', '...YWWWWWWW.....', '...WWWW.WWWW....', '..WWWW...WWWW...', '..WWw.....wWW...', '..PPP.....PPP...', '..PPPP....PPPP..'],
+      12: [
+      'PPP.......PPPP..', '.PPP.....PPP....', '..WWW...WWW.....', '..WWWW.WWWW.....', '....WWWWWWW.....', '....WWWWWWWG....', '....YYGYYGYY....', '....CCCYCCC.....', '....CCYGYCC.....', '....CCCYCCC.....',
+      '..PPCCCCCCCPP...', '.PP.CCPPPCC.PP..', '.PP..PPWWW..PP..', '.PP.PPPPPPP.PP..', '.PP.HPVPPVP.PP..', '.PPHHPPPPPP.PP..', '.PPHHHHHHHHHPP..', '.PP.HHHhHHHHPP..', '.PP.hHHHHHh.PP..', 'PPP...HHH...PPP.'],
+      13: [
+      '...HHH..........', '.hHHHHHh....PPP.', '.HHHhHHHH...PPP.', 'HHHHHHHHH..WWP..', 'HHPPPPPP..WWW...', '.HPVPPVP..WWW...', '.PPPPPPP.WWW....', '..PPWWW..WWW....', 'PPCCPPPCCPWW....', 'PPCCCCCCCPWWW...',
+      'PP.CCCYCCCWWW...', '.PPCCYGYCCWWW...', '..P.CCYCCWWWW...', '....YGYYGWWW....', '....WWWWWWWW....', '....WWWWWW......', '.....WWWW.......', '.....wWWW.......', '......PPP.......', '......PPPP......'],
+      14: [
+      '................', '................', '.......HHH......', '.....hHHHHHh....', '.....HHHhHHHH...', '....HHHHHHHHH...', '....HHPPPPPP....', '.....HPVPPVP.PP.', '.....PPPPPPP.PP.', '......PPWWW.PP..',
+      '...PPCCPPPCCPP..', '..PPPCCCCCCCP...', '.PPP.CCCYCCC....', '.PP..CCYGYCC....', '.....YYGYYGY....', '....YWWWWWWWW...', '...WWWW...WWW...', '..WWWw....WWW...', '.PPP......PPP...', 'PPP.......PPPP..']}},
     // exclusivos para miembros del clan (thc: true): nadie los recibe por defecto y /api/personaje los reserva
     {id: 'rastaman', nombre: 'Rastaman', frase: 'Dreadlocks, humo y cero apuro', thc: true, pies: 'anda', pal: {G: '#2f9a48', Y: '#f0c030', R: '#c8322b', P: '#8f5d3c', D: '#33221a', W: '#f1ead8', L: '#ff8a3c', J: '#4f6288', j: '#34415c', K: '#5a3d24'}, px: [
       '.....GGGGG......', '....GGGGGGG.....', '...YYYYYYYYY....', '...RRRRRRRRR....', '..DDPPPPPPP.....', '..DDPPVPPVP.....', '.DDDPPPPPPP.....', '.DDDDDPPDDWWL...', '.DD.DDDDDD......', '.DDCCCCCCCCC....', '.DPCCCCCCCCPP...', '.DPPCCYGRCC.PP..', '.D.PCCYGRCC.PP..', '...PcCCCCCc.P...', '....JJJJJJJ.....', '....JJJ.JJJ.....', '....JJJ.JJJ.....', '....jJJ.jJJ.....', '....KKK.KKK.....', '....KKKK.KKKK...']},
@@ -127,6 +151,7 @@
     return cache[k] = pintar(rejilla(p, cuadro), pal);
   }
   function rejilla(p, cuadro) {                    // el dibujo como letras, ya en su pose
+    if (p.poses && p.poses[cuadro]) return p.poses[cuadro].map(f => f.split(''));      // pose dibujada a mano
     let g = p.px.map(f => f.split(''));
     if ((cuadro === 1 || cuadro === 2) && p.pies === 'anda') {      // levanta un pie por vez
       const n = g.map(f => f.slice());
@@ -270,6 +295,7 @@
     const c = document.createElement('canvas'); c.width = 60; c.height = 44; const g = c.getContext('2d');
     if (cuadro === 6) { dibujar(g, id, lado, visor, 10, 10, 2, 6, 1, gesto, herida); return cache[k] = c; }      // tendido: sin arma
     dibujar(g, id, lado, visor, 14, 2, 2, cuadro, 1, gesto, herida);
+    if (cuadro > 11) return cache[k] = c;            // acrobacias: sin arma
     const dx = cuadro === 5 ? (ap === 'fuerte' ? -2 : -1) : cuadro === 9 ? 1 : 0, dy = cuadro === 3 ? 3 : cuadro === 8 ? 1 : 0;      // el arma sigue a las manos: baja al agacharse y al respirar, retrocede al disparar
     const ang = ap === 'baja' ? .95 : ap === 'arriba' ? -.8 : ap === 'fuerte' ? -.22 : 0, mx = (18 + dx) * 2, my = (14 + dy) * 2;      // gira desde la empuñadura
     g.save(); g.translate(mx, my); g.rotate(ang); g.translate(-mx, -my);
@@ -334,13 +360,14 @@
     therian: ['El lobo de la arena', 'Dice que es un lobo atrapado en el cuerpo de un jugador y nadie se atreve a contradecirlo. Le aúlla a la luna, olfatea los items y marca territorio en cada spawn. La cola le sirve para equilibrarse en los rocket jumps.'],
     otaku: ['El elegido del anime', 'Vio 900 capítulos y aprendió todas las técnicas, menos esquivar. Antes de cada ataque grita el nombre de la técnica durante cinco segundos, y por eso lo matan. Cuando gana, se lo agradece al poder de la amistad.'],
     karateca: ['Cinturón negro en frags', 'Entrenó 20 años en las montañas para dominar el puño de la mano vacía y llegó a una arena llena de lanzacohetes. No se rindió: aprendió a partir rockets con la mano. Hace una reverencia antes de cada frag.'],
-    maraca: ['La reina de la pista', 'Llegó a la arena buscando una fiesta y se quedó porque "aquí hay mejor música". Pelea con dos maracas que suenan antes de cada explosión. Nadie le gana un baile ni un round: los rivales caen mirando la coreografía.']
+    maraca: ['La reina de la pista', 'Llegó a la arena buscando una fiesta y se quedó porque "aquí hay mejor música". Pelea con dos maracas que suenan antes de cada explosión. Nadie le gana un baile ni un round: los rivales caen mirando la coreografía.'],
+    garoto: ['El que esquiva bailando', 'Aprendió capoeira en la playa esquivando olas, después pelotazos y al final rockets. No camina: hace la ginga. Te saca a bailar samba en plena pelea y, cuando por fin agarras el paso, te llega una patada por donde no estabas mirando.']
   };
   LISTA.forEach(p => { [p.titulo, p.historia] = HISTORIAS[p.id]; });
   // quien nunca eligió personaje recibe uno al azar entre todos los que no son exclusivos del clan (2026-12-22).
   // Se reparten como cartas: los 26 barajados una vez en un orden fijo y se dan por número de jugador (stats.json, que no cambia),
   // así quedan parejos (3 o 4 de cada uno) y a cada uno le toca siempre el mismo. Sin número (en línea sin estadísticas): por su huella.
-  const LIBRES = LISTA.filter(p => !p.thc), fnv = k => { let h = 2166136261; for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
+  const LIBRES = LISTA.filter(p => !p.thc && p.serie !== 3), fnv = k => { let h = 2166136261; for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
   const BARAJA = LIBRES.map(p => p.id).sort((a, b) => fnv('baraja:' + a) - fnv('baraja:' + b));
   const porDefecto = j => {
     const id = Number(j && typeof j === 'object' ? j.id : j) || 0, sh = j && typeof j === 'object' ? j.sh : '';
@@ -375,6 +402,7 @@
   const TOTAL = ACCIONES.reduce((t, [p]) => t + p, 0);
   function accion(a) {
     if (suave.matches) { if (Math.random() < .3) a.mira = -a.mira; return [[Math.random() < .5 ? 3 : 0, ri(2200, 3800)]]; }
+    if (POR_ID[a.id].poses && Math.random() < .35) return pasos(a.id).slice(...[[16, 20], [20, 25], [41, 47], [0, 16]][ri(0, 3)]).map(([q, ms, dy, gira, dx]) => [q, ms, Math.max(-1, dy), gira, Math.max(-1, Math.min(1, dx))]);      // Garoto: también hace ginga, patada, parada de manos o samba
     let r = Math.random() * TOTAL; for (const [p, f] of ACCIONES) if ((r -= p) < 0) { if (Math.random() < .25) a.mira = -a.mira; return f(); }
     return [[0, 1000]];
   }
@@ -420,6 +448,11 @@
     patada: b => [[3, b / 2], [4, b, -1], [0, b / 2], [3, b / 2], [4, b, -1, -1], [0, b / 2, 0, -1]],
     temblor: b => Array.from({length: 8}, (_, i) => [i % 2 ? 5 : 9, b / 2]),                       // shimmy rápido
     risa: b => [[7, b / 2], [0, b / 2], [7, b / 2], [0, b / 2], [11, b]],
+    // los del Garoto (usan sus poses de capoeira)
+    samba: b => [-1, 0, 1, 0].flatMap(dx => [[1, b * .4, 0, 1, dx], [9, b * .3, -1, 1, dx], [2, b * .4, 0, 1, dx], [5, b * .3, -1, 1, dx]]),      // pies rápidos y caderas, de lado a lado
+    ginga: b => [[14, b * 1.3, 0, 1, 1], [8, b * .6], [14, b * 1.3, 0, -1, -1], [8, b * .6, 0, -1]],
+    bananeira: b => [[3, b * .6], [12, b * 1.2], [12, b * .8, -1, -1, 1], [12, b * 1.2, 0, 1, 2], [3, b * .6, 0, 1, 1], [0, b * .5]],
+    meialua: b => [[14, b * .7], [13, b * 1.2, 0, 1, 1], [3, b * .5], [13, b * 1.2, 0, -1, -1], [8, b * .5]],
   };
   const BAILES = {
     centinela: [230, 'pasito', 'rebote', 'estira', 'rebote'], minero: [200, 'sentadilla', 'pasito', 'risa', 'salto'], condor: [210, 'estira', 'giro', 'patada', 'estira'],
@@ -432,6 +465,7 @@
     payaso: [170, 'salto', 'giro', 'risa', 'salto'], therian: [200, 'estira', 'cabeza', 'salto', 'temblor'], otaku: [160, 'giro', 'patada', 'lado', 'salto'],
     karateca: [200, 'patada', 'sentadilla', 'patada', 'estira'], maraca: [170, 'temblor', 'cadera', 'temblor', 'giro'], rastaman: [260, 'cadera', 'rebote', 'cabeza', 'lado'],
     metalero: [150, 'cabeza', 'cabeza', 'salto', 'cabeza'], jesus: [260, 'estira', 'giro', 'estira', 'rebote'],
+    garoto: [230, 'samba', 'ginga', 'meialua', 'samba', 'bananeira'],
   };
   const hechos = {};
   function pasos(id) {                              // los pasos del baile de cada uno (el que no tiene baile propio usa uno armado con su nombre)
@@ -439,7 +473,7 @@
     let B = BAILES[id];
     if (!B) { let h = 2166136261; for (const ch of 'baile:' + id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; const n = Object.keys(MOV); B = [170 + h % 90, ...[0, 1, 2, 3].map(i => n[(h >>> (i * 5)) % n.length])]; }
     const lento = suave.matches ? 2 : 1;            // con «reducir movimiento»: a la mitad de velocidad y sin saltos
-    return hechos[id] = B.slice(1).flatMap(m => MOV[m](B[0] * lento)).map(([q, ms, dy, gira, dx]) => lento > 1 ? [q === 4 ? 3 : q, ms, 0, gira || 1, 0] : [q, ms, dy || (q === 11 ? -1 : 0), gira || 1, dx || 0]);      // en puntas de pie sube un pixel
+    return hechos[id] = B.slice(1).flatMap(m => MOV[m](B[0] * lento)).map(([q, ms, dy, gira, dx]) => lento > 1 ? [q === 4 || q === 12 || q === 13 ? 3 : q, ms, 0, gira || 1, 0] : [q, ms, dy || (q === 11 ? -1 : 0), gira || 1, dx || 0]);      // en puntas de pie sube un pixel
   }
   function baile(id, seg) {                         // el paso que toca a los seg segundos de empezar (el baile se repite)
     const P = pasos(POR_ID[id] ? id : LISTA[0].id), largo = P.reduce((s, p) => s + p[1], 0); let t = ((seg * 1000) % largo + largo) % largo;

@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador y Jugar: avatar nuevo «Garoto» y voz argentina para el Che (`personajes.js?v=11`, `sonido.js?v=18`)**
+- Garoto: brasileño, moreno, polera del color del equipo con un rombo, cinturón de cuerda y pantalón blanco de capoeira. Está en la elección de avatar para todos (`api/personaje.js` ya lo acepta), con su leyenda. No entra en el reparto al azar (`serie: 3`), así a nadie que no haya elegido le cambia el avatar.
+- Es el primero con poses propias dibujadas a mano (`poses` en `personajes.js`): esquiva baja, patada voladora al saltar, ginga, meia-lua y parado de manos. Al ganar baila samba y mezcla esos pasos de capoeira. En el perfil y en la elección de avatar también los hace.
+- El Che habla con acento argentino (antes era español neutro): 11 frases nuevas en `voces/che.d9v`.
+- El Garoto habla en portugués de Brasil: 11 frases propias en `voces/garoto.d9v` (2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar).
+
 **Hexágono nuevo: Ataque, Defensa, Destreza, Inteligencia, Agilidad y Aura (`nivel.js`, `stats.html`, `simulador.html`, `jugar.html`)**
 - Reemplazan a Ataque, Precisión, Letalidad, Supervivencia, Aguante y Versatilidad. Cada uno junta 2 o 3 datos reales del servidor (la fórmula está en `DATOS.md` y en «Ayuda skills» de cada ficha).
 - El nivel de skill sigue siendo la suma de los seis (máximo 594) con los mismos rangos, así que el número de todos cambia: 23 de los 78 jugadores con nivel cambian de rango.

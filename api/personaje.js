@@ -11,7 +11,7 @@ const { readSession, origin, miembros } = require('./_lib/steam');
 const stats = require('../stats.json');
 
 const PERSONAJES = ['centinela', 'minero', 'condor', 'puma', 'chatarra', 'espectro', 'medusa', 'hongo', 'bandolero', 'golem', 'buzo', 'mantis',
-  'rapero', 'flaite', 'zorron', 'che', 'gordo', 'pajero', 'oficinista', 'musculoso', 'alien', 'payaso', 'therian', 'otaku', 'karateca', 'maraca'];
+  'rapero', 'flaite', 'zorron', 'che', 'gordo', 'pajero', 'oficinista', 'musculoso', 'alien', 'payaso', 'therian', 'otaku', 'karateca', 'maraca', 'garoto'];
 const SOLO_THC = ['rastaman', 'metalero', 'jesus'];          // exclusivos: solo para la lista DELTA9_MIEMBROS
 const CLAVE = 'd9:personajes';
 const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);

@@ -313,7 +313,7 @@
   // voces de los personajes (voces/*.d9v): 2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar
   const VOCES = {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6], muerte: [7, 8], gana: [9, 10]}, RANGO = {dolor: 1, poder: 2, celebra: 3, muerte: 4, gana: 5}, V_SR = 16000;
   const habla = new Map(), turno = {}, hablando = new Map();
-  const VER_VOZ = {rapero: 3, zorron: 3, che: 3, otaku: 3, payaso: 3, therian: 3, karateca: 3, maraca: 3};      // voces rehechas: la versión obliga a bajarlas de nuevo
+  const VER_VOZ = {rapero: 3, zorron: 3, che: 4, otaku: 3, payaso: 3, therian: 3, karateca: 3, maraca: 3};      // voces rehechas: la versión obliga a bajarlas de nuevo
   const citas = new Set();
   // anunciador de medallas, cuenta regresiva y ganador: voces/locutor.d9v (clásico, voz de sintetizador hecha para el sitio) o voces/vikingo.d9v
   // (vikingo gótico, voz de IA de vidIQ procesada para el sitio). Ninguna son los audios del juego
