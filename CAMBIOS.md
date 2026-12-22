@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar: moverse en la cuenta regresiva y lugares de partida al azar (`online.js?v=10`, `api/_beta/jugar.html`)**
+- Al empezar cada round (después de morir, al reaparecer) ya te puedes mover durante el 3, 2, 1 para ubicarte, como en Clan Arena; disparar recién se puede con el FIGHT. Vale en el 1 vs 1 contra la simulación y en el juego online.
+- Online, cada jugador parte en un lugar distinto del mapa, elegido al azar y lo más lejos posible de los demás, con los equipos mezclados (antes cada equipo partía amontonado en su lado). Todos parten mirando hacia el centro de la pelea. El servidor no cambió: no hubo que reiniciarlo.
+
 **Simulador: las poses nuevas también dentro de la pelea (`personajes.js?v=8`)**
 - En las peleas del simulador (Armar pelea y Partidas reales, cámara aérea y primera persona) los personajes ahora usan las mismas poses de Jugar: se agachan al esconderse o al caer de un salto, recogen las piernas en el aire, retroceden al disparar, echan la cabeza atrás al recibir un golpe y, al morir, quedan tendidos en el piso unos 3 segundos antes de desvanecerse (antes desaparecían al tiro). En primera persona el arma sigue a las manos.
 - Los avatares de los equipos en «Armar pelea», de la cabecera de «Partidas reales» y de las fichas de Jugar también hacen sus poses al azar.

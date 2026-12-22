@@ -1119,6 +1119,7 @@ function paso(dt) {
       if (c.q) { J.msg = {txt: String(c.q), t: 1, col: '#ffb020', tam: 1.6}; D9S.locutor(['', 'ONE', 'TWO', 'THREE'][c.q], true); c.q--; c.t = .8; }
       else { J.fase = 'pelea'; J.tp = J.t; J.msg = {txt: 'FIGHT!', t: .8, col: '#ff5a4a', tam: 1.3}; D9S.locutor('FIGHT', true); D9S.fx('round'); }
     }
+    if (J.fase === 'cuenta') moverYo(dt, false);      // en la cuenta regresiva te puedes mover para ubicarte, pero no disparar
     return;
   }
   if (J.fase === 'fin') { J.tFin -= dt; pasoCohetes(dt); if (J.tFin <= 0) { if (J.sc.yo >= J.meta || J.sc.el >= J.meta) pantallaFinal(); else nuevoRound(); } return; }
@@ -1472,6 +1473,6 @@ function hud(t, u) {
 
 cargar().catch(e => { console.error(e); $('#jugar').textContent = 'No se pudieron cargar los datos'; });
 </script>
-<script src="online.js?v=9"></script>
+<script src="online.js?v=10"></script>
 </body>
 </html>

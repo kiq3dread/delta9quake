@@ -214,6 +214,17 @@
     for (let i = 0; i < 220; i++) { const a = al(donde), b = al(donde), d = Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1]), v = Math.abs(d - 1100) / 1100 + r() * .2; if (!m || v < m[2]) m = [a, b, v]; }
     return {donde, a: P[m[0]], b: P[m[1]]};
   }
+  // lugares de partida de un round (2026-12-22): uno distinto para cada jugador, al azar y lo más separados posible entre sí,
+  // sin lado por equipo (rojos y azules quedan mezclados por el mapa). Con la misma semilla todos calculan la misma lista.
+  function puestos(semilla, n) {
+    const P = J.nav.P, r = azar(semilla ^ 0x5bd1e995), donde = bases(semilla).donde, al = () => donde[Math.floor(r() * donde.length)], L = [al()];
+    while (L.length < n) {
+      let m = null;
+      for (let i = 0; i < 160; i++) { const c = al(), d = Math.min(...L.map(q => Math.hypot(P[c][0] - P[q][0], P[c][1] - P[q][1]) + Math.abs(P[c][2] - P[q][2]))) * (.8 + r() * .4); if (!m || d > m[1]) m = [c, d]; }
+      L.push(m[0]);
+    }
+    return L.map(i => P[i]);
+  }
   function ponEn(p, mira) { const yo = J.yo; Object.assign(yo, cuerpo(p), {vida: VIDA, armor: ARMOR, arma: 'rl', cd: 0, giro: Math.atan2(mira[1] - p[1], mira[0] - p[0]), sube: 0, golpe: 0, tele: 0, lgT: 0, agachado: false, ag: 0}); J.cohetes = J.cohetes.filter(c => c.de !== yo); }
   function spawnLibre() { const B = bases(Math.random() * 1e9), q = B.a.slice(); ponEn(q, B.b); }
   function ronda(R, m) {
@@ -221,9 +232,11 @@
     R.sc = m.sc; J.n = m.n; J.fase = R.fase = 'cuenta'; J.cuenta = {q: 3, t: 0}; J.t = 0; J.efectos = []; J.numeros = []; J.marcas = []; J.parts = []; J.cohetes = [];
     for (const b of R.jug.values()) b.vida = m.lados[b.id] ? VIDA : 0;
     if (mi) {
-      const base = mi[0] === 'rojo' ? B.a : B.b, otra = mi[0] === 'rojo' ? B.b : B.a;
-      const cerca = B.donde.map(i => [i, Math.hypot(P[i][0] - base[0], P[i][1] - base[1]) + Math.abs(P[i][2] - base[2]) * 2]).sort((x, y) => x[1] - y[1] || x[0] - y[0]);
-      ponEn(P[cerca[Math.min(cerca.length - 1, mi[1] * 7)][0]].slice(), otra); R.vivo = true;
+      const ids = Object.keys(m.lados).map(Number).sort((a, b) => a - b), r = azar(m.semilla ^ 0x2545f491);
+      for (let i = ids.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [ids[i], ids[k]] = [ids[k], ids[i]]; }      // a quién le toca cada lugar
+      const L = puestos(m.semilla, ids.length), p = L[ids.indexOf(R.yo)] || B.a, c = L.reduce((s, q) => [s[0] + q[0] / L.length, s[1] + q[1] / L.length], [0, 0]);
+      const mira = Math.hypot(c[0] - p[0], c[1] - p[1]) > 60 ? c : L.find(q => q !== p) || B.b;      // mirando hacia el centro de la pelea
+      ponEn(p.slice(), mira); R.vivo = true;
     } else { R.vivo = false; J.yo.vida = 0; }
     marcador(R); const ids = Object.keys(m.lados).map(Number);
     J.msg = {txt: `ROUND ${m.n}`, sub: R.rota ? `${ids.map(i => nomJ(R, i)).join(' contra ')} · quedan ${mmss(R.reloj)}` : `${R.sc.rojo} – ${R.sc.azul} · ${J.m.nombre}`, t: 1.2, col: '#ffb020'};
@@ -239,7 +252,7 @@
     if (J.fase === 'cuenta') { const c = J.cuenta; c.t -= dt; if (c.t <= 0 && c.q > 0) { J.msg = {txt: String(c.q), t: 1, col: '#ffb020', tam: 1.6}; D9S.locutor(['', 'ONE', 'TWO', 'THREE'][c.q], true); c.q--; c.t = 1; } }
     const vivo = yo.vida > 0 && R.vivo !== false;
     if (vivo) R.mira = null;
-    if (vivo && J.fase !== 'cuenta' && J.fase !== 'final') {
+    if (vivo && J.fase !== 'final') {      // en la cuenta regresiva se puede mover para ubicarse, pero no disparar
       if (J.pausa) { for (const k in T) T[k] = false; ent.fuego = false; }
       moverYo(dt, J.fase === 'pelea' || J.fase === 'espera' || J.fase === 'previa' || J.fase === 'fin');
     } else if (!vivo) mirarA(R);
