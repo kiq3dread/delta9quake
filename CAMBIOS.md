@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador: los sonidos nuevos también en las peleas de «Armar pelea» y «Partidas reales» (`simulador.html`)**
+- Hasta ahora el «hit», el «kill» y las frases de racha solo sonaban en Jugar y Jugar online. Ahora suenan también cuando pelean los personajes solos.
+- «Hit»: el tic de cada golpe, más agudo cuanto menos daño. Como se ve la pelea entera, suena más bajo y de a uno cada 0,09 s; mirando en primera persona suena solo el del jugador que sigues.
+- «Kill»: las campanas junto al palitroque de cada frag (en primera persona, solo los frags del que sigues).
+- El anunciador dice **MULTI KILL** cuando uno solo mata a todo el equipo rival en un round (2 vs 2 o más), **DOMINATING** y **UNSTOPPABLE** cuando un equipo gana 5 y 7 rounds seguidos, y **GODLIKE** después de «Red/Blue wins» si ganaron la partida sin perder un round. Cada una sale con su nombre sobre el jugador (el que más kills lleva del equipo, en las rachas).
+
 **Jugar online: menos ping por la conexión directa (`online.js?v=7`, `servidor_online.py` en el PC)**
 - El servidor del PC no desactivaba el algoritmo de Nagle: por la conexión directa (https) Windows retenía cada respuesta chica unos 40 ms esperando el acuse del otro lado. Ahora cada conexión va con `TCP_NODELAY`.
 - El ping de la lista de servidores ahora es la ida y vuelta de la consulta, sin contar abrir la conexión ni el cifrado (el servidor manda `Timing-Allow-Origin`). Antes sumaba todo eso y salía bastante más alto que el ping real.

@@ -1155,12 +1155,36 @@ function decir(f, que, o = {}) {
 }
 // medallas: el nombre sobre el jugador, su ícono en la lista de su equipo y la voz del anunciador
 const MED_ANUNCIO = {MIDAIR: 'ROCKET AIR', HOLYSHIT: 'HOLY SHIT!'};
+const MED_RACHA = {MULTIKILL: ['✦', 'Multi kill', 'mató solo a todo el equipo rival en un round'], DOMINATING: ['♛', 'Dominating', '5 rounds seguidos de su equipo'],
+                   UNSTOPPABLE: ['☄', 'Unstoppable', '7 rounds seguidos de su equipo'], GODLIKE: ['✺', 'Godlike', 'ganaron la partida sin perder un round']};
 function medalla(f, k) {
-  const b = f.cuerpo, m = MED_REAL[k] || ['✪', 'Holy shit'];
+  const b = f.cuerpo, m = MED_REAL[k] || MED_RACHA[k] || ['✪', 'Holy shit'];
   const orilla = (MOVIL.matches ? 112 : 158) * U + 75 * U;      // que no quede debajo de las listas
   A.textos.push({x: clamp(b.x, orilla, AW - orilla), y: Math.max(b.y - 66 * U, 110 * U), t: 0, txt: m[0] + ' ' + (MED_ANUNCIO[k] || m[1].toUpperCase()), col: k === 'HOLYSHIT' ? '#ff6b4a' : '#ffd23f', big: true, f});
   f.medalla = {ic: m[0], t: performance.now()};
   son('medalla', b); D9S.medalla(k);
+}
+// el tic de cuando alguien pega (más agudo si es poco daño), como el de Jugar. Mirando en primera persona suena solo el del que se mira;
+// si no, el de todos, más bajo y de a uno cada 0,09 s para que un 4 vs 4 no sea un solo zumbido
+let ultTic = 0;
+function tic(de, d) {
+  const ahora = performance.now(); if (FP.on ? de !== FP.f : ahora - ultTic < 90) return; ultTic = ahora;
+  son('hit', null, {rate: Math.max(.8, Math.min(1.4, 1.45 - d / 110)), vol: FP.on ? 1 : .6});
+}
+// frases de racha del anunciador, las mismas de Jugar: MULTI KILL si uno solo mató a todo el equipo rival en el round (2 vs 2 o más),
+// DOMINATING y UNSTOPPABLE con 5 y 7 rounds seguidos del mismo equipo y GODLIKE si ganan la partida sin perder un round.
+// Se llama justo después de que el anunciador dice el ganador, para que suenen detrás. Devuelve cuántas frases agregó
+const lider = g => A.E[g].slice().sort((x, y) => y.m.k - x.m.k || y.m.dmg - x.m.dmg)[0];
+function rachas(g, final) {
+  if (g !== 'r' && g !== 'b') { A.racha = {g: '', n: 0}; return 0; }
+  const q = A.racha && A.racha.g === g ? A.racha : (A.racha = {g, n: 0}); if (!final) q.n++;
+  const rivales = A.E[g === 'r' ? 'b' : 'r'].length, solo = rivales >= 2 && A.E[g].find(f => f.kN === A.n && f.kR >= rivales);
+  const limpio = final && !A.sc[g === 'r' ? 'b' : 'r'] && A.sc[g] >= 3;
+  let n = 0;
+  if (solo && !limpio) { medalla(solo, 'MULTIKILL'); n++; }
+  if (!final && (q.n === 5 || q.n === 7)) { medalla(lider(g), q.n === 5 ? 'DOMINATING' : 'UNSTOPPABLE'); n++; }
+  if (limpio) { medalla(lider(g), 'GODLIKE'); n++; }
+  return n;
 }
 function ev(tipo, de, a, arma, d) {
   if (!A) return;
@@ -1169,10 +1193,13 @@ function ev(tipo, de, a, arma, d) {
   if (tipo === 'impacto' && arma === 'rl' && d >= 60 && a.vivo && !A.mov && (T.alza > 34 || T.salto && T.salto.h > 60 || !A.vista && !T.suelo && Math.abs(T.vy) > 60) && Math.abs(A.ronda.t - (de.aireT ?? -20)) > 12) { de.aireT = A.ronda.t; de.m.med.aire++; medalla(de, 'MIDAIR'); }
   if (a && FP.on) fpEvento(tipo, de, a, arma, d);
   if (tipo === 'disparo') son(arma, B);
-  else if (tipo === 'golpe') { if (a.hp > 0 && !(d >= 25 && decir(a, 'dolor', {corto: d < 75 || Math.random() < .4}))) son('dolor', T, {rate: tono(a), vol: d >= 60 ? 1 : .6}); }
+  else if (tipo === 'golpe') { tic(de, d); if (a.hp > 0 && !(d >= 25 && decir(a, 'dolor', {corto: d < 75 || Math.random() < .4}))) son('dolor', T, {rate: tono(a), vol: d >= 60 ? 1 : .6}); }
   else if (tipo === 'impacto') { if (arma === 'rl' || arma === 'gl') son('boom', T); }
   else if (tipo === 'muerte') {
-    if (de !== a) son('frag', T);                          // palitroque en cada frag
+    if (de !== a) {                                         // palitroque y campanas en cada frag (en primera persona, las campanas solo con las del que se mira)
+      son('frag', T); if (!FP.on || de === FP.f) son('kill', null, {vol: FP.on ? 1 : .8});
+      if (de.kN !== A.n) { de.kN = A.n; de.kR = 0; } de.kR++;      // kills de este round, para el MULTI KILL
+    }
     const dura = decir(a, 'muerte');
     if (!dura) son('muerte', T, {rate: tono(a)});
     A.vozFin = performance.now() / 1000 + dura;
@@ -1286,7 +1313,7 @@ function moverCuerpos(dt) {
 const GANADOR = {r: 'RED', b: 'BLUE', e: 'DRAW'};       // lo que dice el anunciador al terminar el round
 function celebrarFinal() {                               // habla el que más daño hizo del equipo ganador
   const g = A.sc.r > A.sc.b ? 'r' : 'b', f = A.E[g].slice().sort((x, y) => y.m.dmg - x.m.dmg)[0];
-  const dice = D9S.locutor(g === 'r' ? 'REDMATCH' : 'BLUEMATCH');
+  const dice = D9S.locutor(g === 'r' ? 'REDMATCH' : 'BLUEMATCH') + 1.3 * (REAL && REAL.jug ? 0 : rachas(g, true));      // y después de las frases de racha
   D9S.olvidar(); decir(f, 'gana', {espera: Math.max(.8, dice, (A.vozFin || 0) - performance.now() / 1000)});
 }
 function bucle(ahora) {
@@ -1311,7 +1338,7 @@ function bucle(ahora) {
       if (A.solo != null) {
         A.fin = true; A.pausa = 0; A.tFin = -1; A.rayos = [];
         A.msg = {t: 3, txt: g === 'e' ? 'EMPATE' : `ROUND PARA ${g === 'r' ? 'ROJO' : 'AZUL'}`, sub: 'Elige otro round o mira la partida completa', col: g === 'r' ? '#ff5a4a' : g === 'b' ? '#4ea1ff' : '#ecebe7'};
-        if (!J) D9S.locutor(GANADOR[g]);
+        if (!J) { D9S.locutor(GANADOR[g]); rachas(g, false); }
         if (J) A.msg = {t: 4, txt: D9J.titulo(J.j).toUpperCase(), sub: D9J.detalle(J.j), col: '#ffb020'};
         $('#saltar').disabled = $('#final').disabled = $('#pausa').disabled = true;
       } else if (A.guion ? A.n >= A.guion.length : A.sc[g] >= ROUNDS) {
@@ -1320,7 +1347,7 @@ function bucle(ahora) {
         A.msg = {t: 1e9, txt: `¡GANA ${g === 'r' ? 'ROJO' : 'AZUL'} ${A.sc.r}–${A.sc.b}!`, sub: `Más daño: ${mvp.p.nombre} (${Math.round(mvp.m.dmg / Math.max(1, A.n))} por round)`, col: g === 'r' ? '#ff5a4a' : '#4ea1ff'};
         $('#saltar').disabled = $('#final').disabled = $('#pausa').disabled = true;
       } else {
-        A.pausa = 1.6; D9S.locutor(GANADOR[g]);
+        A.pausa = 1.6; D9S.locutor(GANADOR[g]); if (!J) rachas(g, false);
         A.rayos = []; A.msg = {t: 1.6, txt: g === 'e' ? 'EMPATE' : `ROUND PARA ${g === 'r' ? 'ROJO' : 'AZUL'}`, col: g === 'r' ? '#ff5a4a' : '#4ea1ff'};
       }
     }
