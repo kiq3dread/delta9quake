@@ -1,7 +1,9 @@
 /* Chat del sitio: pestaña en el borde izquierdo de todas las páginas (Discord y Reclutamiento van a la derecha).
-   Funciona solo: basta con cargar este archivo en la página. Leer es libre; para escribir se entra con Steam.
-   Los mensajes salen de /api/peleas?chat=1 (ver api/_lib/chat.js). Los iconos son dibujos propios: en el mensaje
-   viajan como :rl: y aquí se cambian por el dibujo; para agregar uno, suma una línea a ICONOS.
+   Funciona solo: basta con cargar este archivo en la página. Leer el general es libre; para escribir se entra con Steam.
+   Desde el 2026-12-22 va al estilo de Telegram: globos de mensaje, «Conectados» (quién tiene alguna página del sitio abierta
+   con sesión de Steam; cada uno puede ocultarse), mensajes privados con bloqueo y un panel de emojis por categorías.
+   Todo sale de /api/peleas?chat=… (ver api/_lib/chat.js). Los iconos son dibujos propios: en el mensaje viajan como :rl: y aquí
+   se cambian por el dibujo; para agregar uno, suma una línea a ICONOS. Los emojis viajan tal cual (lista en EMOJIS).
    No aparece en la ventana pequeña del simulador (?mini=1) ni mientras se juega en /jugar. */
 (() => {
   if (document.getElementById('d9chat') || new URLSearchParams(location.search).get('mini') === '1') return;
@@ -38,13 +40,44 @@
     ['thc', 'THC Δ9', '<path d="M12 1c1.8 3.5 2.2 7 1.3 11 2-3.3 4.5-5.4 7.7-6.5-.8 3.7-2.8 6.5-6 8.3 2.5-.6 5-.3 7.5 1.2-2.7 1.7-5.5 2-8.5 1.2 1.3.8 2.3 2 3 3.8-2-.2-3.6-1-4.5-2.3V23h-1v-5.3C10.6 19 9 19.8 7 20c.7-1.8 1.7-3 3-3.8-3 .8-5.8.5-8.5-1.2 2.5-1.5 5-1.8 7.5-1.2-3.2-1.8-5.2-4.6-6-8.3 3.2 1.1 5.7 3.2 7.7 6.5-.9-4-.5-7.5 1.3-11z" fill="#4ade6b"/>'],
     ['gg', 'GG', letras('GG', '#1f8f3a', '#fff')],
     ['ez', 'EZ', letras('EZ', '#de3424', '#fff')],
+    ['trofeo', 'Trofeo', '<path d="M7 2.5h10v6.5a5 5 0 0 1-10 0z" fill="#f2c13c"/><path d="M12 2.5h5v6.5a5 5 0 0 1-5 5z" fill="#c8921a"/><path d="M7 4.5H3.5c0 3.5 1.6 5.2 4.2 5.6M17 4.5h3.5c0 3.5-1.6 5.2-4.2 5.6" fill="none" stroke="#f2c13c" stroke-width="1.6"/><path d="M10.5 13.5h3v4h-3z" fill="#c8921a"/><path d="M7 17.5h10V21H7z" fill="#8a5a2c"/><path d="M8.5 18.6h7v1.3h-7z" fill="#f2c13c"/>'],
+    ['corona', 'Corona', '<path d="M2.5 8l4.8 4L12 4.5l4.7 7.5 4.8-4-2 11h-15z" fill="#f2c13c"/><path d="M12 4.5l4.7 7.5 4.8-4-2 11H12z" fill="#c8921a"/><path d="M4.6 17.5h14.8V21H4.6z" fill="#b98a22"/><circle cx="12" cy="13.5" r="1.6" fill="#ee4a36"/><circle cx="7.5" cy="15" r="1.1" fill="#4b8bff"/><circle cx="16.5" cy="15" r="1.1" fill="#4ade6b"/>'],
+    ['botiquin', 'Botiquín', '<rect x="2" y="5.5" width="20" height="15.5" rx="3" fill="#eceae4"/><path d="M8.5 5.5V3.5h7v2" fill="none" stroke="#9a968d" stroke-width="1.6"/><path d="M10 8.5h4V11h2.5v4H14v2.5h-4V15H7.5v-4H10z" fill="#e23b2e"/>'],
+    ['pad', 'Jump pad', '<ellipse cx="12" cy="19" rx="9.5" ry="3.2" fill="#3a3f47"/><ellipse cx="12" cy="18" rx="7" ry="2.3" fill="#ffb02e"/><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8" stroke="#ffe08a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
+    ['portal', 'Teleport', '<ellipse cx="12" cy="12" rx="7.5" ry="10.5" fill="#2b1a4d"/><ellipse cx="12" cy="12" rx="7.5" ry="10.5" fill="none" stroke="#b46bff" stroke-width="2"/><ellipse cx="12" cy="12" rx="4.2" ry="6.8" fill="none" stroke="#e2b8ff" stroke-width="1.2" opacity=".8"/><circle cx="12" cy="12" r="1.9" fill="#fff"/>'],
+    ['ping', 'Ping', '<path d="M2.5 18h3.5v4H2.5zM8 14h3.5v8H8zM13.5 10H17v12h-3.5z" fill="#4ade6b"/><path d="M19 5.5h3.5V22H19z" fill="#4ade6b" opacity=".3"/>'],
+    ['ns', 'Nice shot', letras('NS', '#2c60c9', '#fff')],
+    ['wp', 'Well played', letras('WP', '#8d2be0', '#fff')],
+    ['ty', 'Gracias', letras('TY', '#0f9c84', '#fff')],
   ];
   const dib = Object.fromEntries(ICONOS.map(([k, n, s]) => [k, `<svg class="dci" viewBox="0 0 24 24" role="img" aria-label="${n}"><title>${n}</title>${s}</svg>`]));
+  // ===== Emojis: [ícono de la pestaña, nombre, emojis separados por espacio] =====
+  const EMOJIS = [
+    ['😀', 'Caras', '😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 ☠️ 💩 🤡 👹 👺 👻 👽 👾 🤖'],
+    ['👍', 'Gestos', '👍 👎 👌 🤌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✋ 🤚 🖐️ 🖖 👋 🤝 🙏 ✍️ 💪 🦾 👏 🙌 👐 🤲 🫶 👊 ✊ 🤛 🤜 🫡 🫣 🫠 🙈 🙉 🙊 👀 👁️ 🧠 🦷 👅 👄'],
+    ['❤️', 'Corazones y símbolos', '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💯 💢 💥 💫 💦 💨 💬 🗯️ 💭 💤 ✅ ❌ ⭕ ❗ ❓ ‼️ ⁉️ ⚠️ 🚫 🔞 🆗 🆒 🆕 🆙 🔝 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪'],
+    ['🐶', 'Animales', '🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🐛 🦋 🐌 🐞 🐜 🕷️ 🦂 🐢 🐍 🦎 🦖 🐙 🦑 🦀 🐡 🐠 🐟 🐬 🐳 🦈 🐊 🦍 🐘 🦒 🐪 🐄 🐎 🐖 🐑 🐐 🦌 🐕 🐈 🐓 🦃 🦜 🐇 🐿️'],
+    ['🍕', 'Comida', '🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🌶️ 🌽 🥕 🧄 🧅 🥔 🍞 🥐 🥖 🧀 🥚 🍳 🥓 🥩 🍗 🍖 🌭 🍔 🍟 🍕 🥪 🌮 🌯 🥗 🍝 🍜 🍲 🍣 🍤 🍦 🍩 🍪 🎂 🍰 🍫 🍬 🍭 🍿 🧂 🥤 ☕ 🍵 🧉 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🍾'],
+    ['🎮', 'Juegos y deporte', '🎮 🕹️ 🎯 🎲 ♟️ 🃏 🎰 🎳 🏆 🥇 🥈 🥉 🏅 🎖️ ⚽ 🏀 🏈 ⚾ 🎾 🏐 🏉 🎱 🏓 🏸 🥊 🥋 ⛳ 🛹 🏋️ 🤺 🏁 🚩 🎫 🎪 🎭 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🎷 🎺 🎸 🎻'],
+    ['🔥', 'Cosas', '🔥 💣 🧨 🔫 🗡️ ⚔️ 🛡️ 🔪 🏹 💊 💉 🩸 💎 💰 💸 ⌚ 📱 💻 ⌨️ 🖥️ 🖱️ 🎙️ 📷 📹 📺 📡 🔋 🔌 💡 🔦 🕯️ 🛒 🎁 🎈 🎉 🎊 🪄 🔮 🧿 🗝️ 🔑 🔒 🔓 🔔 🔕 📣 📢 ⏰ ⏳ ⌛ 🚀 🛸 ✈️ 🚗 🏎️ 🏍️ 🚓 🚑 🚒 🌍 🌎 🌙 ⭐ 🌟 ⚡ ☄️ 🌈 ☀️ ⛅ 🌧️ ❄️ ☃️ 🌊 🌵 🌴 🌲 🍀 🌹 🌻'],
+    ['🏁', 'Banderas', '🇨🇱 🇦🇷 🇧🇷 🇵🇪 🇧🇴 🇺🇾 🇵🇾 🇨🇴 🇻🇪 🇪🇨 🇲🇽 🇨🇺 🇺🇸 🇨🇦 🇪🇸 🇵🇹 🇫🇷 🇩🇪 🇮🇹 🇬🇧 🇮🇪 🇳🇱 🇧🇪 🇨🇭 🇸🇪 🇳🇴 🇫🇮 🇩🇰 🇵🇱 🇷🇺 🇺🇦 🇹🇷 🇯🇵 🇰🇷 🇨🇳 🇮🇳 🇦🇺 🇳🇿 🇿🇦 🏳️‍🌈 🏴‍☠️ 🏁 🏳️'],
+  ].map(([i, n, l]) => [i, n, l.split(' ')]);
+  // un mensaje que es solo emojis o iconos (hasta 6) se ve grande y sin globo, como en Telegram
+  const EMO = /^(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D|\p{Extended_Pictographic}|\p{Emoji_Modifier}|\p{Regional_Indicator}|\u20E3)*/u;
+  function soloEmojis(s) {
+    let r = String(s).trim(), n = 0;
+    while (r) {
+      const ic = /^:([a-z]{2,10}):/.exec(r), e = !ic && EMO.exec(r);
+      if (ic && Object.hasOwn(dib, ic[1])) r = r.slice(ic[0].length); else if (e) r = r.slice(e[0].length); else return false;
+      if (++n > 6) return false; r = r.trimStart();
+    }
+    return n > 0;
+  }
 
   // ===== Estilos =====
   const css = `
 #d9chat,#d9chat *{box-sizing:border-box}
-#d9chat{--v:#4ade6b;font:400 14px/1.4 Inter,system-ui,sans-serif;color:#e6e4df}
+#d9chat{--v:#4ade6b;--fondo:#0e1621;--barra:#17212b;--entra:#182533;--sale:#22543a;--gris:#7f91a4;font:400 14px/1.4 Inter,system-ui,sans-serif;color:#e6e4df}
 .dc9-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.65rem .35rem;border:0;border-radius:0 9px 9px 0;
   background:rgba(31,143,58,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:#fff;cursor:pointer;font:700 .64rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;-webkit-tap-highlight-color:transparent;
   box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 18px -8px rgba(74,222,107,.6);transition:padding .2s,background .2s,box-shadow .2s}
@@ -54,61 +87,133 @@
 .dc9-tab>b{position:absolute;right:-6px;top:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#de3424;color:#fff;font:700 10px/18px 'JetBrains Mono',monospace;letter-spacing:0;text-align:center;box-shadow:0 0 0 2px #0b0c0f}
 .dc9-tab>b[hidden]{display:none}
 #d9chat :focus-visible{outline:2px solid #fff;outline-offset:2px}
-.dc9{position:fixed;left:12px;bottom:12px;z-index:9000;display:flex;flex-direction:column;width:290px;height:min(400px,calc(100dvh - 90px));overflow:hidden;border:1px solid rgba(74,222,107,.35);border-radius:12px;background:rgba(10,12,15,.6);
-  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
-  box-shadow:0 14px 36px -14px rgba(0,0,0,.8)}
+.dc9{position:fixed;left:12px;bottom:12px;z-index:9000;display:flex;flex-direction:column;width:350px;height:min(540px,calc(100dvh - 90px));overflow:hidden;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:var(--fondo);box-shadow:0 18px 44px -14px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4)}
 .dc9[hidden],#d9chat.abierto .dc9-tab{display:none}
-.dc9 header{flex:none;display:flex;align-items:center;gap:.45rem;padding:.2rem .3rem .2rem .65rem;border-bottom:1px solid rgba(74,222,107,.22);background:rgba(20,40,26,.45)}
-.dc9 header .dci{width:17px;height:17px}
-.dc9 h2{margin:0;flex:1;font:700 .78rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
-.dc9 .d9k-x{display:grid;place-items:center;width:34px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:#b9bdc4;cursor:pointer}
+.dc9-h{flex:none;background:var(--barra);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.dc9-top{display:flex;align-items:center;gap:.55rem;min-height:50px;padding:.3rem .3rem .3rem .75rem}
+.d9k-cara{flex:none;display:grid;place-items:center}.d9k-cara>.dci{width:26px;height:26px}
+.dc9-top .d9k-av{width:36px;height:36px;font-size:15px}
+.dc9-ti{flex:1;min-width:0}
+.dc9-ti h2{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 15px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#fff}
+.dc9-ti small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--gris)}
+.dc9-ti small.d9k-on{color:#5fb8ff}
+.dc9 .d9k-x{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:#aab4bf;cursor:pointer}
 .dc9 .d9k-x:hover{background:rgba(255,255,255,.08);color:#fff}
-.dc9-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.35rem .6rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;text-shadow:0 1px 2px rgba(0,0,0,.85)}
-.dc9-d{margin:.45rem 0 .3rem;text-align:center;font:500 10px 'JetBrains Mono',monospace;color:#b4b9c1}
-.dc9-m{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:.5rem;padding:.2rem 0}
-.dc9-m.d9k-sigue{padding-top:0}
-.dc9-m .d9k-av{grid-row:1/3;width:24px;height:24px;margin-top:2px;border-radius:5px;object-fit:cover;background:#1b2838;display:grid;place-items:center;color:#c7d5e0;font:700 12px 'Chakra Petch',system-ui,sans-serif}
-.dc9-m .d9k-q{display:flex;align-items:baseline;gap:.45rem;min-width:0}
-.dc9-m .d9k-q a,.dc9-m .d9k-q b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12px 'Chakra Petch',system-ui,sans-serif;color:#e8ebef;text-decoration:none}
-.dc9-m.d9k-clan .d9k-q a,.dc9-m.d9k-clan .d9k-q b{color:var(--v)}
-.dc9-m .d9k-q a:hover{text-decoration:underline}
-.dc9-m time{flex:none;font:500 10px 'JetBrains Mono',monospace;color:#b4b9c1}
-.dc9-m p{grid-column:2;margin:0;padding-right:1.6rem;overflow-wrap:anywhere;font-size:13px;line-height:1.35;color:#f0eeea}
-.dc9-m .dci{width:18px;height:18px;margin:-3px 1px;vertical-align:middle}
-.dc9-m p.d9k-solo .dci{width:28px;height:28px;margin:2px 3px 2px 0}
-.dc9-m .d9k-del{position:absolute;right:-6px;bottom:0;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:7px;background:none;color:#b4b9c1;cursor:pointer;opacity:0}
-.dc9-m:hover .d9k-del,.dc9-m .d9k-del:focus-visible{opacity:1}
-.dc9-m .d9k-del:hover{background:rgba(222,52,36,.2);color:#ff8a7c}
-.dc9-m .d9k-del.d9k-ok{opacity:1;width:auto;padding:0 .55rem;background:#de3424;color:#fff;font:600 12px Inter,system-ui,sans-serif}
-@media (hover:none){.dc9-m .d9k-del{opacity:.7}}
-.dc9-v{margin:1.6rem .8rem;text-align:center;font-size:13px;color:#c3c7ce}
-.dc9-v .dci{width:34px;height:34px;margin-bottom:.5rem}
-.dc9-n{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-8px);padding:.4rem .8rem;border:0;border-radius:16px;background:#1f8f3a;color:#fff;font:600 12px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px -4px #000}
+.dc9 .d9k-x[hidden]{display:none}
+.dc9 .d9k-x.d9k-ok{width:auto;padding:0 .7rem;border-radius:18px;background:#de3424;color:#fff;font:600 12.5px Inter,system-ui,sans-serif}
+.dc9-t{display:flex;padding:0 .4rem}
+.dc9-t[hidden]{display:none}
+.dc9-t button{flex:1;display:flex;align-items:center;justify-content:center;gap:.35rem;height:36px;padding:0 .2rem;border:0;border-bottom:2px solid transparent;background:none;color:var(--gris);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.dc9-t button:hover{color:#dfe6ee}
+.dc9-t button[aria-selected="true"]{color:#fff;border-bottom-color:var(--v)}
+.d9k-b{min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--v);color:#0e1621;font:700 11px/19px Inter,system-ui,sans-serif;text-align:center}
+.d9k-b.d9k-gris{background:#3b4a5a;color:#dfe6ee}
+.d9k-b[hidden]{display:none}
+.dc9-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.45rem .55rem .6rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;
+  background:radial-gradient(120% 70% at 0% 0%,rgba(74,222,107,.07),transparent 60%),radial-gradient(110% 70% at 100% 100%,rgba(75,139,255,.08),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.035' stroke-width='1.4'%3E%3Cpath d='M18 30l8-14 8 14z'/%3E%3Ccircle cx='86' cy='26' r='7'/%3E%3Cpath d='M70 88l10-10M75 78h5v5'/%3E%3Cpath d='M20 86c4-6 10-6 14 0'/%3E%3Cpath d='M98 70l4 8 8 1-6 5 2 8-8-4-7 4 2-8-6-5 8-1z'/%3E%3C/g%3E%3C/svg%3E"),var(--fondo)}
+.dc9-d{display:flex;justify-content:center;margin:.55rem 0 .4rem}
+.dc9-d span{padding:.12rem .65rem;border-radius:11px;background:rgba(0,0,0,.38);font:500 12px Inter,system-ui,sans-serif;color:#e3e9ef}
+.dc9-m{position:relative;display:flex;align-items:flex-end;gap:.4rem;margin-top:2px}
+.dc9-m.d9k-nuevo{margin-top:.45rem}
+.dc9-m.d9k-mio{flex-direction:row-reverse}
+.d9k-av{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;object-fit:cover;background:#2b5278;color:#fff;font:600 14px Inter,system-ui,sans-serif}
+.dc9-m .d9k-av.d9k-hueco{visibility:hidden}
+.dc9-m.d9k-mio .d9k-av,.dc9-m.d9k-priv .d9k-av{display:none}
+.d9k-g{position:relative;min-width:72px;max-width:min(80%,262px);padding:.3rem .55rem .28rem .6rem;border-radius:15px;background:var(--entra);box-shadow:0 1px 1.5px rgba(0,0,0,.3)}
+.d9k-mio .d9k-g{background:var(--sale)}
+.d9k-cola .d9k-g{border-bottom-left-radius:5px}
+.d9k-mio.d9k-cola .d9k-g{border-bottom-left-radius:15px;border-bottom-right-radius:5px}
+.d9k-q{display:flex;align-items:center;gap:.3rem;min-width:0;margin-bottom:1px}
+.d9k-q a,.d9k-q b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13px Inter,system-ui,sans-serif;color:inherit;text-decoration:none}
+.d9k-q a:hover{text-decoration:underline}
+.d9k-q i{flex:none;padding:0 .3rem;border-radius:5px;background:rgba(74,222,107,.16);color:var(--v);font:700 9.5px/15px 'Chakra Petch',system-ui,sans-serif;font-style:normal;letter-spacing:.06em}
+.d9k-pm{flex:none;display:grid;place-items:center;width:22px;height:20px;margin-left:auto;padding:0;border:0;border-radius:6px;background:none;color:var(--gris);cursor:pointer;opacity:0}
+.dc9-m:hover .d9k-pm,.d9k-pm:focus-visible{opacity:1}
+.d9k-pm:hover{background:rgba(255,255,255,.1);color:#fff}
+.d9k-g p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px;line-height:1.36;color:#f5f6f7}
+.d9k-g .dci{width:19px;height:19px;margin:-3px 1px;vertical-align:middle}
+.d9k-g time{float:right;display:inline-flex;align-items:center;gap:2px;margin:.42rem -.1rem -.25rem .55rem;font:400 11px Inter,system-ui,sans-serif;color:rgba(255,255,255,.45);white-space:nowrap}
+.d9k-mio .d9k-g time{color:rgba(170,240,190,.75)}
+.d9k-g time svg{width:15px;height:10px}
+.d9k-solo .d9k-g{min-width:0;padding:0;background:none;box-shadow:none}
+.d9k-solo .d9k-g p{font-size:36px;line-height:1.15}
+.d9k-solo .d9k-g .dci{width:44px;height:44px;margin:2px 2px 0 0}
+.d9k-solo .d9k-g time{float:none;display:table;margin:.1rem 0 0 auto;padding:0 .4rem;border-radius:9px;background:rgba(0,0,0,.4);color:#e3e9ef}
+.d9k-solo .d9k-q{padding:.1rem .45rem;border-radius:9px;background:rgba(0,0,0,.4)}
+.d9k-del{position:absolute;top:50%;right:-30px;transform:translateY(-50%);display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#c3cbd4;cursor:pointer;opacity:0}
+.d9k-mio .d9k-del{right:auto;left:-30px}
+.dc9-m:hover .d9k-del,.d9k-del:focus-visible{opacity:1}
+.d9k-del:hover{background:rgba(222,52,36,.35);color:#fff}
+.d9k-del.d9k-ok{opacity:1;width:auto;padding:0 .6rem;border-radius:13px;background:#de3424;color:#fff;font:600 12px Inter,system-ui,sans-serif}
+.dc9-m.d9k-mio{padding-left:34px}.dc9-m:not(.d9k-mio){padding-right:34px}
+@media (hover:none){.d9k-del,.d9k-pm{opacity:.75}}
+.dc9-v{margin:1.8rem .9rem;text-align:center;font-size:13.5px;color:#c3cbd4}
+.dc9-v .dci{width:38px;height:38px;margin-bottom:.5rem}
+.dc9-v b{color:#fff}
+.dc9-u{display:flex;align-items:center;gap:.7rem;width:100%;padding:.45rem .5rem;border:0;border-radius:11px;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.dc9-u:hover{background:rgba(255,255,255,.05)}
+.dc9-u .d9k-av{width:44px;height:44px;font-size:17px}
+.d9k-ava{position:relative;flex:none;display:inline-grid}
+.d9k-ava.d9k-on::after{content:"";position:absolute;right:0;bottom:1px;width:12px;height:12px;border:2px solid var(--fondo);border-radius:50%;background:#4ade6b}
+.dc9-top .d9k-ava.d9k-on::after{border-color:var(--barra);width:11px;height:11px}
+.dc9-u .d9k-tx{flex:1;min-width:0}
+.dc9-u .d9k-tx>span{display:flex;align-items:center;gap:.35rem;min-width:0}
+.dc9-u b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px Inter,system-ui,sans-serif;color:#fff}
+.dc9-u .d9k-tx i{flex:none;padding:0 .3rem;border-radius:5px;background:rgba(74,222,107,.16);color:var(--v);font:700 9.5px/15px 'Chakra Petch',system-ui,sans-serif;font-style:normal}
+.dc9-u small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--gris)}
+.dc9-u small .dci{width:15px;height:15px;vertical-align:-3px}
+.dc9-u small.d9k-on{color:#5fb8ff}
+.dc9-u aside{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;font-size:11.5px;color:var(--gris)}
+.dc9-yo{display:flex;align-items:center;gap:.6rem;margin:.1rem 0 .5rem;padding:.55rem .6rem;border-radius:12px;background:rgba(255,255,255,.04);font-size:13px;color:#c3cbd4}
+.dc9-yo .d9k-av{width:34px;height:34px}
+.dc9-yo label{display:flex;align-items:center;gap:.45rem;margin-left:auto;font:400 13px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#c3cbd4;cursor:pointer;white-space:nowrap}
+.dc9-yo input{width:34px;height:20px;margin:0;appearance:none;-webkit-appearance:none;border-radius:10px;background:#3b4a5a;position:relative;cursor:pointer;transition:background .15s}
+.dc9-yo input::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.dc9-yo input:checked{background:var(--v)}.dc9-yo input:checked::after{transform:translateX(14px)}
+.dc9-sub{margin:.6rem .5rem .25rem;font:600 12px Inter,system-ui,sans-serif;color:var(--gris);text-transform:uppercase;letter-spacing:.06em}
+.dc9-n{position:absolute;right:12px;bottom:100%;transform:translateY(-10px);display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--barra);color:#dfe6ee;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer}
+.dc9-n:hover{background:#22303e}
 .dc9-n[hidden],.dc9-i[hidden],.dc9-e[hidden]{display:none}
-.dc9-p{position:relative;flex:none;padding:.4rem .45rem;border-top:1px solid rgba(255,255,255,.1);background:rgba(10,12,15,.35)}
-.dc9-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:1px;max-height:134px;overflow-y:auto;margin-bottom:.35rem}
-.dc9-i button{display:grid;place-items:center;height:32px;padding:0;border:0;border-radius:7px;background:none;cursor:pointer}
-.dc9-i button:hover{background:rgba(255,255,255,.1)}
-.dc9-i .dci{width:21px;height:21px;pointer-events:none}
-.dc9-f{display:flex;gap:.3rem;align-items:center;margin:0}
-.dc9-f input{flex:1;min-width:0;height:34px;padding:0 .6rem;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(0,0,0,.4);color:#fff;font:400 13px Inter,system-ui,sans-serif}
-.dc9-f input::placeholder{color:#b4b9c1}
-#d9chat .dc9-f input:focus{border-color:var(--v);outline:0}
-.dc9-f button{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
-.dc9-f button:hover,.dc9-f button[aria-expanded="true"]{background:rgba(255,255,255,.2)}
-.dc9-f button .dci{width:20px;height:20px;pointer-events:none}
-.dc9-f .d9k-env{background:rgba(31,143,58,.85)}.dc9-f .d9k-env:hover{background:#187530}.dc9-f .d9k-env:disabled{opacity:.45;cursor:default}
-.dc9-e{margin:0 0 .35rem;font-size:12px;color:#ffb0a4}
-.dc9-s{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:36px;padding:.3rem .6rem;border:1px solid rgba(102,192,244,.55);border-radius:8px;background:rgba(27,40,56,.8);color:#eaf3fa;text-decoration:none;font:700 .74rem 'Chakra Petch',system-ui,sans-serif;letter-spacing:.05em}
+.dc9-p{position:relative;flex:none;padding:.4rem .45rem;background:var(--barra)}
+.dc9[data-v="vivos"] .dc9-p,.dc9[data-v="privados"] .dc9-p{display:none}
+.dc9-i{display:flex;flex-direction:column;height:236px;margin:-.4rem -.45rem .4rem;border-bottom:1px solid rgba(0,0,0,.35);background:var(--barra)}
+.d9k-rej{flex:1;min-height:0;overflow-y:auto;padding:.35rem .4rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.d9k-rej h3{margin:.15rem .2rem .3rem;font:600 12px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--gris)}
+.d9k-gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr))}
+.d9k-gr button{display:grid;place-items:center;height:36px;padding:0;border:0;border-radius:9px;background:none;font:23px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;cursor:pointer}
+.d9k-gr button:hover{background:rgba(255,255,255,.08)}
+.d9k-gr .dci{width:24px;height:24px;pointer-events:none}
+.d9k-cat{flex:none;display:flex;gap:1px;padding:.2rem .3rem;overflow-x:auto;border-top:1px solid rgba(0,0,0,.35);scrollbar-width:none}
+.d9k-cat button{flex:none;display:grid;place-items:center;width:34px;height:32px;padding:0;border:0;border-radius:9px;background:none;font:19px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;cursor:pointer;opacity:.6;filter:grayscale(.5)}
+.d9k-cat button:hover{opacity:1;filter:none}
+.d9k-cat button[aria-pressed="true"]{opacity:1;filter:none;background:rgba(255,255,255,.1)}
+.d9k-cat .dci,.d9k-cat svg{width:20px;height:20px;pointer-events:none}
+.dc9-f{display:flex;gap:.35rem;align-items:center;margin:0}
+.dc9-f .d9k-cj{flex:1;min-width:0;display:flex;align-items:center;height:40px;padding:0 .2rem 0 .1rem;border-radius:20px;background:#242f3d}
+#d9chat .dc9-f .d9k-cj:focus-within{box-shadow:0 0 0 1.5px rgba(74,222,107,.6)}
+.dc9-f input{flex:1;min-width:0;height:38px;padding:0 .4rem;border:0;background:none;color:#fff;font:400 14px Inter,system-ui,sans-serif}
+.dc9-f input::placeholder{color:#7f91a4}
+#d9chat .dc9-f input:focus{outline:0}
+.dc9-f button{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:#8696a6;cursor:pointer}
+.dc9-f button:hover,.dc9-f button[aria-expanded="true"]{color:var(--v)}
+.dc9-f button svg{width:24px;height:24px;pointer-events:none}
+.dc9-f .d9k-env{width:40px;height:40px;background:var(--v);color:#0e1621}.dc9-f .d9k-env:hover{color:#0e1621;background:#6be889}.dc9-f .d9k-env:disabled{opacity:.4;cursor:default}
+.dc9-f .d9k-env svg{width:21px;height:21px;margin-left:2px}
+.dc9-e{margin:0 .2rem .35rem;font-size:12.5px;color:#ffb0a4}
+.dc9-bl{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:40px;font-size:13px;color:#c3cbd4}
+.dc9-bl button{padding:.35rem .8rem;border:0;border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+.dc9-s{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:38px;padding:.3rem .6rem;border:1px solid rgba(102,192,244,.55);border-radius:19px;background:rgba(27,40,56,.8);color:#eaf3fa;text-decoration:none;font:600 13px Inter,system-ui,sans-serif}
 .dc9-s:hover{border-color:#66c0f4;background:#22344a}
 .dc9-s svg{width:18px;height:18px}
-.dc9-a{margin:.3rem 0 0;text-align:center;font-size:11px;color:#c3c7ce}
-@media (max-height:480px){.dc9-tab>span{display:none}.dc9{height:calc(100dvh - 24px)}}
+.dc9-a{margin:.3rem 0 0;text-align:center;font-size:11.5px;color:#9aa6b2}
+@media (max-height:480px){.dc9-tab>span{display:none}.dc9{height:calc(100dvh - 24px)}.dc9-i{height:180px}}
 @media (max-width:560px){
   .dc9-tab{padding:.55rem .3rem;font-size:.58rem}.dc9-tab>svg{width:16px;height:16px}
-  .dc9{--h:min(380px,calc(var(--alto,100dvh) - 16px));left:8px;bottom:auto;top:calc(var(--arriba,0px) + var(--alto,100dvh) - var(--h) - 8px - env(safe-area-inset-bottom,0px));width:min(300px,calc(100vw - 16px));height:var(--h)}
+  .dc9{--h:min(500px,calc(var(--alto,100dvh) - 16px));left:8px;bottom:auto;top:calc(var(--arriba,0px) + var(--alto,100dvh) - var(--h) - 8px - env(safe-area-inset-bottom,0px));width:min(350px,calc(100vw - 16px));height:var(--h)}
+  .dc9-i{height:200px}
 }
-@media (pointer:coarse){.dc9-f input{font-size:16px;height:38px}.dc9-f button{width:38px;height:38px}.dc9-i button{height:36px}}
+@media (pointer:coarse){.dc9-f input{font-size:16px}}
 body:has(#juego:not([hidden])) #d9chat{display:none}
 @media print{#d9chat{display:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -116,90 +221,197 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   // ===== Armado =====
   const GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8.5L6 21.5V17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3.5 5.7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm4.5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm4.5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>';
   const STEAM = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="21.2" cy="11.4" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="21.2" cy="11.4" r="2.3" fill="currentColor"/><path d="M17.4 14.6l-6.4 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="10.2" cy="20.4" r="3.6" fill="currentColor"/><path d="M2 17.2l6.6 2.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  const BASURERO = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M6 4V2h4v2M4 4l.7 10h6.6L12 4M6.7 7v4.5M9.3 7v4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const CARITA = svg('<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/><path d="M8 14.2c1.9 2.4 6.1 2.4 8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>');
+  const AVION = svg('<path d="M3 11.5 20.5 4l-3.2 16.2-5.4-4.4-3.1 3v-4.6l7.8-7.4-9.6 6z" fill="currentColor"/>');
+  const ATRAS = svg('<path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>');
+  const CERRAR = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const BLOQUEO = svg('<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M6 6l12 12" stroke="currentColor" stroke-width="1.9"/>');
+  const SOBRE = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 6.5 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  const RELOJ = svg('<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>');
+  const VISTO = '<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5.5 4.5 8.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ABAJO = svg('<path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>');
   const raiz = document.createElement('div'); raiz.id = 'd9chat';
   raiz.innerHTML = `<button type="button" class="dc9-tab" aria-label="Abrir el chat" title="Chat de la página">${GLOBO}<span>Chat</span><b hidden></b></button>
-<section class="dc9" role="dialog" aria-label="Chat de Delta 9" hidden>
-  <header>${dib.rl}<h2>Chat Δ9</h2><button type="button" class="d9k-x" aria-label="Cerrar el chat"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+<section class="dc9" role="dialog" aria-label="Chat de Delta 9" data-v="general" hidden>
+  <div class="dc9-h">
+    <div class="dc9-top"><button type="button" class="d9k-x d9k-atras" aria-label="Volver" hidden>${ATRAS}</button><span class="d9k-cara">${dib.rl}</span><div class="dc9-ti"><h2>Chat Δ9</h2><small></small></div><button type="button" class="d9k-x d9k-bloq" hidden></button><button type="button" class="d9k-x d9k-cerrar" aria-label="Cerrar el chat">${CERRAR}</button></div>
+    <div class="dc9-t" role="tablist" aria-label="Partes del chat"><button type="button" role="tab" data-v="general" aria-selected="true">General <span class="d9k-b" hidden></span></button><button type="button" role="tab" data-v="vivos" aria-selected="false">Conectados <span class="d9k-b d9k-gris" hidden></span></button><button type="button" role="tab" data-v="privados" aria-selected="false">Privados <span class="d9k-b" hidden></span></button></div>
+  </div>
   <div class="dc9-l" role="log" aria-live="polite" tabindex="0" aria-label="Mensajes"><p class="dc9-v">Cargando…</p></div>
-  <div class="dc9-p"><button type="button" class="dc9-n" hidden>Mensajes nuevos ↓</button><div class="d9k-pie"></div></div>
+  <div class="dc9-p"><button type="button" class="dc9-n" aria-label="Bajar a los mensajes nuevos" hidden>${ABAJO}</button><div class="d9k-pie"></div></div>
 </section>`;
   document.body.appendChild(raiz);
   const $ = s => raiz.querySelector(s), tab = $('.dc9-tab'), caja = $('.dc9'), lista = $('.dc9-l'), pie = $('.d9k-pie'), num = $('.dc9-tab>b'), nuevos = $('.dc9-n');
+  const atras = $('.d9k-atras'), cara = $('.d9k-cara'), titulo = $('.dc9-ti h2'), sub = $('.dc9-ti small'), bloq = $('.d9k-bloq'), pestanas = $('.dc9-t');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const conIconos = s => esc(s).replace(/:([a-z]{2,10}):/g, (t, k) => Object.hasOwn(dib, k) ? dib[k] : t);
-  const soloIconos = s => /^(\s*:[a-z]{2,10}:\s*){1,6}$/.test(s) && [...s.matchAll(/:([a-z]{2,10}):/g)].every(m => Object.hasOwn(dib, m[1]));
-  const memo = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { /* sin guardar */ } return null; };
+  const memo = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* sin guardar */ } return null; };
+  const json = (k, d) => { try { return JSON.parse(memo(k)) || d; } catch { return d; } };
 
-  let YO = null, abierto = false, MSJ = [], mios = [], pintado = '', visto = +memo('d9chat-visto') || 0, reloj = 0, ultimo = Date.now(), pidiendo = false, configurado = true;
-  const fuera = new Set();                                                        // borrados que la caché todavía puede traer
+  let YO = null, abierto = false, VISTA = 'general', CON = null, MSJ = [], mios = [], DMS = [], misDm = [], VIVOS = null, CONV = [], BLOQ = false;
+  let pintado = '', visto = +memo('d9chat-visto') || 0, reloj = 0, rLatido = 0, rVivos = 0, ultimo = Date.now(), pidiendo = false, configurado = true, cargado = false, vuelta = 'privados';
+  const leidos = json('d9chat-leidos', {}), fuera = new Set();                    // leidos: hasta cuándo leí cada privado · fuera: borrados que la caché todavía puede traer
+  const oculto = () => memo('d9chat-oculto') === '1';
+  const logueado = () => !!(YO && YO.logged);
 
   // ===== Pintar =====
   const dia = t => { const d = new Date(t).toDateString(), a = new Date(); if (d === a.toDateString()) return 'Hoy'; a.setDate(a.getDate() - 1); return d === a.toDateString() ? 'Ayer' : new Date(t).toLocaleDateString('es-CL', {day: 'numeric', month: 'long'}); };
   const hora = t => new Date(t).toLocaleTimeString('es-CL', {hour: '2-digit', minute: '2-digit', hour12: false});
+  const cuando = t => dia(t) === 'Hoy' ? hora(t) : dia(t) === 'Ayer' ? 'Ayer' : new Date(t).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
   const alFinal = () => lista.scrollHeight - lista.scrollTop - lista.clientHeight < 60;
   const bajar = () => { lista.scrollTop = lista.scrollHeight; nuevos.hidden = true; };
-  const BASURERO = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M6 4V2h4v2M4 4l.7 10h6.6L12 4M6.7 7v4.5M9.3 7v4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function fila(m, ant) {
-    const otroDia = !ant || dia(ant.t) !== dia(m.t), junto = !otroDia && ant.u === m.u && m.t - ant.t < 300000, n = esc(m.n);
-    const quien = m.p != null ? `<a href="/stats.html#p-${esc(m.p)}" title="Ver sus estadísticas">${n}</a>` : `<b>${n}</b>`;
-    const av = /^https:\/\/[a-z0-9.-]+\.steamstatic\.com\//i.test(m.a || '') ? `<img class="d9k-av" src="${esc(m.a)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="d9k-av" aria-hidden="true">${esc([...String(m.n)][0] || '?').toUpperCase()}</span>`;
-    const del = YO && YO.logged && (YO.clan || YO.u === m.u) ? `<button type="button" class="d9k-del" data-i="${esc(m.i)}" aria-label="Borrar mensaje de ${n}" title="Borrar">${BASURERO}</button>` : '';
-    return (otroDia ? `<div class="dc9-d">${dia(m.t)}</div>` : '')
-      + `<div class="dc9-m${m.c ? ' d9k-clan' : ''}${junto ? ' d9k-sigue' : ''}">${junto ? '' : `${av}<div class="d9k-q">${quien}<time datetime="${new Date(m.t).toISOString()}">${hora(m.t)}</time></div>`}<p${soloIconos(m.m) ? ' class="d9k-solo"' : ''}>${conIconos(m.m)}</p>${del}</div>`;
+  const COLORES = ['#ff8e86', '#ffb26b', '#b59cff', '#5fd3bc', '#6ec9ff', '#7fa6ff', '#ff8fcf'];      // como en Telegram: cada uno con su color
+  const colorDe = x => x.c ? '#4ade6b' : COLORES[[...String(x.u || x.n || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORES.length];
+  const enLinea = u => !!(VIVOS && VIVOS.some(x => x.u === u));
+  const foto = (x, on) => {
+    const a = /^https:\/\/[a-z0-9.-]+\.steamstatic\.com\//i.test(x.a || '') ? `<img class="d9k-av" src="${esc(x.a)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="d9k-av" aria-hidden="true" style="background:${colorDe(x)}">${esc([...String(x.n || '?')][0].toUpperCase())}</span>`;
+    return `<span class="d9k-ava${on ? ' d9k-on' : ''}">${a}</span>`;
+  };
+  const insignia = x => x.c ? '<i title="Miembro del clan">Δ9</i>' : '';
+  function fila(m, ant, sig, quien) {                                             // un globo: general (m trae quién es) o privado (quien)
+    const q = quien || m, mio = logueado() && m.u === YO.u, nuevoDia = !ant || dia(ant.t) !== dia(m.t), primero = nuevoDia || ant.u !== m.u || m.t - ant.t >= 300000;
+    const ultimoDe = !sig || dia(sig.t) !== dia(m.t) || sig.u !== m.u || sig.t - m.t >= 300000, n = esc(q.n), solo = soloEmojis(m.m);
+    const nombre = q.p != null ? `<a href="/stats.html#p-${esc(q.p)}" title="Ver sus estadísticas">${n}</a>` : `<b>${n}</b>`;
+    const pm = !quien && logueado() && !mio ? `<button type="button" class="d9k-pm" data-u="${esc(m.u)}" aria-label="Mensaje privado a ${n}" title="Mensaje privado">${SOBRE}</button>` : '';
+    const cabeza = !quien && !mio && primero ? `<div class="d9k-q" style="color:${colorDe(q)}">${nombre}${insignia(q)}${pm}</div>` : '';
+    const del = !quien && logueado() && (YO.clan || mio) ? `<button type="button" class="d9k-del" data-i="${esc(m.i)}" aria-label="Borrar mensaje" title="Borrar">${BASURERO}</button>` : '';
+    const av = quien || mio ? '' : ultimoDe ? foto(q) : '<span class="d9k-av d9k-hueco"></span>';
+    return (nuevoDia ? `<div class="dc9-d"><span>${dia(m.t)}</span></div>` : '')
+      + `<div class="dc9-m${mio ? ' d9k-mio' : ''}${quien ? ' d9k-priv' : ''}${primero ? ' d9k-nuevo' : ''}${ultimoDe ? ' d9k-cola' : ''}${solo ? ' d9k-solo' : ''}">${av}<div class="d9k-g">${cabeza}<p>${conIconos(m.m)}<time datetime="${new Date(m.t).toISOString()}" title="${esc(new Date(m.t).toLocaleString('es-CL'))}">${hora(m.t)}${mio ? VISTO : ''}</time></p>${del}</div></div>`;
   }
   const visibles = () => { const ids = new Set(MSJ.map(m => m.i)); return [...MSJ, ...mios.filter(m => !ids.has(m.i))].filter(m => !fuera.has(m.i)).sort((a, b) => a.t - b.t); };
-  function pintar(forzar) {
-    const l = visibles(), fin = l[l.length - 1], marca = l.map(m => m.i).join() + (YO ? YO.u + '' + YO.clan : '') + configurado;
-    if (abierto) {
-      if (marca !== pintado || forzar) {
-        const abajo = !pintado || alFinal(), antes = lista.scrollTop, hay = fin && fin.t > visto && !(YO && fin.u === YO.u);
-        lista.innerHTML = l.length ? l.map((m, i) => fila(m, l[i - 1])).join('') : `<div class="dc9-v">${dib.frag}<br>${configurado ? 'Todavía no hay mensajes.<br>¡Haz el primer frag!' : 'El chat todavía no está conectado.'}</div>`;
-        pintado = marca;
-        if (abajo) bajar(); else { lista.scrollTop = antes; if (hay) nuevos.hidden = false; }
-      }
-      if (fin && fin.t > visto) memo('d9chat-visto', visto = fin.t);
+  const visiblesDm = () => { const ids = new Set(DMS.map(m => m.i)); return [...DMS, ...misDm.filter(m => !ids.has(m.i))].sort((a, b) => a.t - b.t); };
+  const sinLeer = () => CONV.filter(c => logueado() && c.de !== YO.u && c.t > (leidos[c.u] || 0)).length;
+  const marcarLeido = (u, t) => { if (t > (leidos[u] || 0)) { leidos[u] = t; const l = Object.entries(leidos).sort((a, b) => b[1] - a[1]).slice(0, 60); memo('d9chat-leidos', JSON.stringify(Object.fromEntries(l))); } };
+  const pedirSesion = t => `<div class="dc9-v">${dib.thc}<br>${t}</div>`;
+
+  function cabecera() {                                                           // arriba: el chat y sus pestañas, o la persona del privado
+    caja.dataset.v = VISTA; const dm = VISTA === 'dm';
+    atras.hidden = !dm; pestanas.hidden = dm; bloq.hidden = !dm || !logueado();
+    if (dm) {
+      cara.innerHTML = foto(CON, enLinea(CON.u)); titulo.textContent = CON.n || 'Jugador de Steam';
+      const on = enLinea(CON.u); sub.textContent = BLOQ ? 'Bloqueado' : on ? 'en línea' : 'privado · solo lo ven ustedes dos'; sub.className = on && !BLOQ ? 'd9k-on' : '';
+      if (!bloq.classList.contains('d9k-ok')) { bloq.innerHTML = BLOQUEO; bloq.setAttribute('aria-label', BLOQ ? 'Desbloquear' : 'Bloquear'); bloq.title = BLOQ ? 'Desbloquear' : 'Bloquear'; }
+    } else {
+      cara.innerHTML = dib.rl; titulo.textContent = 'Chat Δ9';
+      const n = VIVOS ? VIVOS.length : 0; sub.textContent = !logueado() ? 'Entra con Steam para escribir' : n ? `${n} ${n === 1 ? 'conectado' : 'conectados'}` : 'Delta 9'; sub.className = '';
+      pestanas.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === VISTA)));
     }
-    const s = l.filter(m => m.t > Math.max(visto, Date.now() - 864e5) && !(YO && m.u === YO.u)).length;
-    num.hidden = !s; num.textContent = s > 9 ? '9+' : s;
+  }
+  function contadores(gen) {
+    const [bg, bv, bp] = pestanas.querySelectorAll('.d9k-b'), p = sinLeer(), n = VIVOS ? VIVOS.filter(x => !logueado() || x.u !== YO.u).length : 0;
+    bg.hidden = !gen; bg.textContent = gen > 9 ? '9+' : gen; bv.hidden = !n; bv.textContent = n; bp.hidden = !p; bp.textContent = p;
+    const s = gen + p; num.hidden = !s; num.textContent = s > 9 ? '9+' : s;
     tab.setAttribute('aria-label', s ? `Abrir el chat, ${s} ${s === 1 ? 'mensaje nuevo' : 'mensajes nuevos'}` : 'Abrir el chat');
   }
+  function pintar(forzar) {
+    const l = visibles(), fin = l[l.length - 1];
+    if (abierto) {
+      let html = null, marca = VISTA + (YO ? YO.u + '' + YO.clan : '') + configurado;
+      if (VISTA === 'general') {
+        marca += cargado + l.map(m => m.i).join();
+        if (marca !== pintado || forzar) html = l.length ? l.map((m, i) => fila(m, l[i - 1], l[i + 1])).join('') : !cargado ? '<p class="dc9-v">Cargando…</p>' : `<div class="dc9-v">${dib.frag}<br>${configurado ? 'Todavía no hay mensajes.<br>¡Haz el primer frag!' : 'El chat todavía no está conectado.'}</div>`;
+      } else if (VISTA === 'dm') {
+        const d = visiblesDm(); marca += CON.u + BLOQ + d.map(m => m.i).join();
+        if (marca !== pintado || forzar) { const yo = YO.perfil || {n: 'Tú'}; html = d.length ? d.map((m, i) => fila(m, d[i - 1], d[i + 1], m.u === YO.u ? yo : CON)).join('') : `<div class="dc9-v">${foto(CON)}<br><br>Escríbele a <b>${esc(CON.n)}</b>.<br>Solo ustedes dos ven esta conversación.<br>Se borra sola tras 30 días sin mensajes.</div>`; }
+        if (d.length) marcarLeido(CON.u, d[d.length - 1].t);
+      } else if (VISTA === 'vivos') {
+        marca += JSON.stringify(VIVOS) + oculto();
+        if (marca !== pintado || forzar) html = !logueado() ? pedirSesion('Entra con Steam para ver quién está conectado y mandar mensajes privados.') : vivosHtml();
+      } else {
+        marca += JSON.stringify(CONV) + JSON.stringify(leidos) + (VIVOS || []).map(x => x.u).join();
+        if (marca !== pintado || forzar) html = !logueado() ? pedirSesion('Entra con Steam para mandar y recibir mensajes privados.') : privadosHtml();
+      }
+      if (html !== null) {
+        const conversa = VISTA === 'general' || VISTA === 'dm', abajo = conversa && (!pintado || alFinal()), antes = lista.scrollTop, cambio = !pintado.startsWith(VISTA);
+        lista.innerHTML = html; pintado = marca;
+        if (abajo) bajar(); else if (conversa) { lista.scrollTop = antes; nuevos.hidden = false; } else if (cambio) lista.scrollTop = 0; else lista.scrollTop = antes;
+      }
+      if (VISTA === 'general' && fin && fin.t > visto) memo('d9chat-visto', visto = fin.t);
+      cabecera();
+    }
+    contadores(l.filter(m => m.t > Math.max(visto, Date.now() - 864e5) && !(logueado() && m.u === YO.u)).length);
+  }
+  function vivosHtml() {
+    const yo = YO.perfil || {n: 'Tú', u: YO.u}, otros = (VIVOS || []).filter(x => x.u !== YO.u).sort((a, b) => b.c - a.c || a.n.localeCompare(b.n, 'es'));
+    return `<div class="dc9-yo">${foto(yo, !oculto())}<span>Tú</span><label>Aparecer conectado <input type="checkbox" class="d9k-vis"${oculto() ? '' : ' checked'} aria-label="Aparecer como conectado"></label></div>`
+      + (VIVOS === null ? '<p class="dc9-v">Cargando…</p>' : otros.length ? `<p class="dc9-sub">En línea · ${otros.length}</p>` + otros.map(x => `<button type="button" class="dc9-u" data-u="${esc(x.u)}">${foto(x, true)}<span class="d9k-tx"><span><b>${esc(x.n)}</b>${insignia(x)}</span><small class="d9k-on">en línea</small></span><aside>${SOBRE}</aside></button>`).join('')
+        : `<div class="dc9-v">${dib.ping}<br>No hay nadie más conectado ahora.<br>Aquí aparecen los que tienen la página abierta con Steam.</div>`);
+  }
+  function privadosHtml() {
+    if (!CONV.length) return `<div class="dc9-v">${SOBRE.replace('width="15" height="15"', 'width="38" height="38"')}<br><br>No tienes mensajes privados.<br>Abre <b>Conectados</b> o toca ✉ junto a un nombre del general.</div>`;
+    return CONV.map(c => {
+      const nuevo = c.de !== YO.u && c.t > (leidos[c.u] || 0);
+      return `<button type="button" class="dc9-u" data-u="${esc(c.u)}">${foto(c, enLinea(c.u))}<span class="d9k-tx"><span><b>${esc(c.n || 'Jugador de Steam')}</b>${insignia(c)}</span><small>${c.de === YO.u ? 'Tú: ' : ''}${conIconos(c.m)}</small></span><aside>${cuando(c.t)}${nuevo ? '<span class="d9k-b">1</span>' : ''}</aside></button>`;
+    }).join('');
+  }
   const error = t => { const e = $('.dc9-e'); if (!e) return; const abajo = alFinal(); e.textContent = t || ''; e.hidden = !t; if (abajo) bajar(); };
+
+  // ===== Escribir =====
+  const RECIENTES = 'd9chat-recientes';
+  function panelEmojis() {
+    const rec = json(RECIENTES, []).filter(x => typeof x === 'string').slice(0, 24);
+    const cats = [...(rec.length ? [['rec', RELOJ, 'Recientes', rec]] : []), ['quake', dib.quad, 'Iconos de Quake', ICONOS.map(([k]) => ':' + k + ':')], ...EMOJIS.map(([i, n, l], j) => ['e' + j, i, n, l])];
+    const boton = x => { const ic = /^:([a-z]{2,10}):$/.exec(x); return ic && dib[ic[1]] ? `<button type="button" data-k="${esc(x)}" title="${esc((ICONOS.find(z => z[0] === ic[1]) || [])[1])}">${dib[ic[1]]}</button>` : `<button type="button" data-k="${esc(x)}">${esc(x)}</button>`; };
+    return `<div class="d9k-rej">${cats.map(([id, , n, l]) => `<h3 id="dc9-c-${id}">${n}</h3><div class="d9k-gr">${l.map(boton).join('')}</div>`).join('')}</div>`
+      + `<div class="d9k-cat">${cats.map(([id, i, n], j) => `<button type="button" data-c="${id}" title="${esc(n)}" aria-label="${esc(n)}" aria-pressed="${j === 0}">${i}</button>`).join('')}</div>`;
+  }
   function pintarPie() {
-    if (!YO.logged) {
+    if (!logueado()) {
       const vuelve = encodeURIComponent((location.pathname + location.hash).replace(/,/g, '%2C'));      // el login no acepta comas sueltas
       pie.innerHTML = `<a class="dc9-s" href="/api/steam/login?next=${vuelve}">${STEAM}Entrar con Steam para escribir</a><p class="dc9-a">Todos ven tu nombre y tu foto de Steam.</p>`;
       $('.dc9-s').onclick = () => { try { sessionStorage.setItem('d9chat', '1'); } catch { /* al volver no se abre solo */ } };
       return;
     }
-    pie.innerHTML = `<p class="dc9-e" role="alert" hidden></p><div class="dc9-i" id="dc9-i" hidden>${ICONOS.map(([k, n]) => `<button type="button" data-k="${k}" title="${n}" aria-label="${n}">${dib[k]}</button>`).join('')}</div>
-<form class="dc9-f"><button type="button" class="d9k-ic" aria-label="Iconos de Quake" title="Iconos de Quake" aria-expanded="false" aria-controls="dc9-i">${dib.quad}</button><input type="text" maxlength="${LARGO}" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje" aria-label="Mensaje"><button type="submit" class="d9k-env" aria-label="Enviar" disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3.5 22 12 3 20.5 6 13.2 14 12 6 10.8z" fill="currentColor"/></svg></button></form>`;
+    if (VISTA === 'dm' && BLOQ) {
+      pie.innerHTML = `<div class="dc9-bl">La bloqueaste: no puede escribirte. <button type="button" class="d9k-desb">Desbloquear</button></div><p class="dc9-e" role="alert" hidden></p>`;
+      $('.d9k-desb').onclick = () => bloquear(false); return;
+    }
+    pie.innerHTML = `<p class="dc9-e" role="alert" hidden></p><div class="dc9-i" id="dc9-i" hidden></div>
+<form class="dc9-f"><div class="d9k-cj"><button type="button" class="d9k-ic" aria-label="Emojis e iconos" title="Emojis e iconos" aria-expanded="false" aria-controls="dc9-i">${CARITA}</button><input type="text" maxlength="${LARGO}" autocomplete="off" enterkeyhint="send" placeholder="${VISTA === 'dm' ? 'Mensaje privado…' : 'Mensaje…'}" aria-label="Escribe un mensaje"></div><button type="submit" class="d9k-env" aria-label="Enviar" title="Enviar" disabled>${AVION}</button></form>`;
     const f = $('.dc9-f'), inp = f.querySelector('input'), env = $('.d9k-env'), ic = $('.d9k-ic'), panel = $('.dc9-i');
     let va = false;
     const listo = () => { env.disabled = va || !inp.value.trim(); };
-    const iconos = si => { const abajo = alFinal(); panel.hidden = !si; ic.setAttribute('aria-expanded', String(si)); if (abajo) bajar(); };
-    inp.oninput = () => { listo(); error(''); };
-    ic.onclick = () => iconos(panel.hidden);
-    panel.onclick = e => {
-      const b = e.target.closest('button'); if (!b) return;
-      const a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? a, pre = inp.value.slice(0, a), pone = `${pre && !/\s$/.test(pre) ? ' ' : ''}:${b.dataset.k}: `, todo = pre + pone + inp.value.slice(z);
-      if (todo.length > LARGO) return error(`Máximo ${LARGO} letras por mensaje`);
-      inp.value = todo; inp.setSelectionRange(a + pone.length, a + pone.length); listo();
-      if (matchMedia('(hover:hover)').matches) inp.focus();                       // en celular no se abre el teclado con cada icono
+    const emojis = si => {
+      const abajo = alFinal(); if (si && !panel.firstChild) panel.innerHTML = panelEmojis();
+      panel.hidden = !si; ic.setAttribute('aria-expanded', String(si)); if (abajo) bajar();
     };
+    inp.oninput = () => { listo(); error(''); };
+    ic.onclick = () => emojis(panel.hidden);
+    panel.addEventListener('click', e => {
+      const c = e.target.closest('[data-c]');
+      if (c) { panel.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', String(b === c))); const h = panel.querySelector('#dc9-c-' + c.dataset.c); if (h) panel.querySelector('.d9k-rej').scrollTop = h.offsetTop - 6; return; }
+      const b = e.target.closest('[data-k]'); if (!b) return;
+      const k = b.dataset.k, a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? a, pre = inp.value.slice(0, a), icono = k.startsWith(':');
+      const pone = icono ? `${pre && !/\s$/.test(pre) ? ' ' : ''}${k} ` : k, todo = pre + pone + inp.value.slice(z);
+      if ([...todo].length > LARGO) return error(`Máximo ${LARGO} letras por mensaje`);
+      inp.value = todo; inp.setSelectionRange(a + pone.length, a + pone.length); listo();
+      memo(RECIENTES, JSON.stringify([k, ...json(RECIENTES, []).filter(x => x !== k)].slice(0, 24)));
+      if (matchMedia('(hover:hover)').matches) inp.focus();                       // en celular no se abre el teclado con cada emoji
+    });
     f.onsubmit = async e => {
       e.preventDefault(); const m = inp.value.trim(); if (!m || va) return;
       va = true; listo(); error('');
-      const r = await manda({m}); va = false;
-      if (r.mensaje) { inp.value = ''; iconos(false); mios.push(r.mensaje); ultimo = Date.now(); pintar(); bajar(); programar(); } else error(r.error);
+      const dm = VISTA === 'dm', para = dm && CON.u, r = await manda(dm ? {para, m} : {m}); va = false;
+      if (r.mensaje) {
+        inp.value = ''; emojis(false); ultimo = Date.now();
+        if (dm) { if (VISTA === 'dm' && CON.u === para) misDm.push(r.mensaje); actualizarConv(para, r.mensaje); } else mios.push(r.mensaje);
+        pintar(); bajar(); programar();
+      } else error(r.error);
       listo();
     };
+  }
+  function actualizarConv(u, m) {                                                 // mi privado recién mandado, sin esperar al servidor
+    const c = CONV.find(x => x.u === u) || CON; CONV = [{...c, u, t: m.t, de: YO.u, m: [...m.m].slice(0, 70).join('')}, ...CONV.filter(x => x.u !== u)];
   }
 
   // ===== Datos =====
   async function manda(cuerpo) {
     try {
       const r = await fetch(URL_CHAT, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(cuerpo)}), j = await r.json();
-      if (r.status === 401) { YO = {logged: false}; pintarPie(); pintar(true); }
+      if (r.status === 401) { YO = {logged: false}; memo('d9chat-yo', null); pintarPie(); pintar(true); }
       return r.ok ? j : {error: j.error || 'No se pudo enviar, intenta de nuevo'};
     } catch { return {error: 'No se pudo enviar, revisa tu conexión'}; }
   }
@@ -209,46 +421,130 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
       const r = await fetch(URL_CHAT, {credentials: 'same-origin'}), j = r.ok ? await r.json() : null;
       if (!j || !Array.isArray(j.mensajes)) throw 0;
       const antes = MSJ.length ? MSJ[MSJ.length - 1].i : '';
-      MSJ = j.mensajes.filter(m => m && m.i && m.m && m.t); configurado = j.configured !== false;
+      MSJ = j.mensajes.filter(m => m && m.i && m.m && m.t); configurado = j.configured !== false; cargado = true;
       if (MSJ.length && MSJ[MSJ.length - 1].i !== antes) ultimo = Date.now();
       mios = mios.filter(m => Date.now() - m.t < 20000);                          // la respuesta puede venir de la caché, unos segundos atrás
       pintar();
-    } catch { if (abierto && !pintado) lista.innerHTML = '<p class="dc9-v">El chat no responde. Reintentando…</p>'; }
+    } catch { if (abierto && VISTA === 'general' && !cargado) lista.innerHTML = '<p class="dc9-v">El chat no responde. Reintentando…</p>'; }
     pidiendo = false;
   }
-  // abierto: cada 4 s (12 s si nadie escribe hace 2 min) · cerrado: cada 2 min, para el globito · pestaña oculta: nada
-  function programar() {
-    clearTimeout(reloj); if (document.hidden) return;
-    reloj = setTimeout(async () => { await traer(); programar(); }, !abierto ? 120000 : Date.now() - ultimo > 120000 ? 12000 : 4000);
+  async function traerDm() {
+    if (!CON || !logueado()) return; const u = CON.u;
+    try {
+      const r = await fetch('/api/peleas?chat=dm&con=' + encodeURIComponent(u), {credentials: 'same-origin'}), j = r.ok ? await r.json() : null;
+      if (r.status === 401) { YO = {logged: false}; memo('d9chat-yo', null); pintarPie(); }
+      if (!j || !Array.isArray(j.mensajes) || !CON || CON.u !== u) return;
+      const antes = DMS.length ? DMS[DMS.length - 1].i : '', b = !!j.bloqueado;
+      DMS = j.mensajes.filter(m => m && m.i && m.m && m.t); if (j.el) CON = {...CON, ...j.el, u};
+      if (DMS.length && DMS[DMS.length - 1].i !== antes) ultimo = Date.now();
+      misDm = misDm.filter(m => !DMS.some(x => x.i === m.i));
+      if (b !== BLOQ) { BLOQ = b; pintarPie(); }
+      pintar();
+    } catch { /* reintenta en la próxima vuelta */ }
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(reloj); else traer().then(programar); });
+  async function traerVivos() {
+    if (!logueado()) return;
+    try {
+      const r = await fetch('/api/peleas?chat=vivos', {credentials: 'same-origin'}), j = r.ok ? await r.json() : null;
+      if (j && Array.isArray(j.vivos)) { VIVOS = j.vivos; pintar(); }
+    } catch { /* la lista queda como estaba */ }
+  }
+  async function latido() {                                                       // "tengo la página abierta" y mis privados
+    clearTimeout(rLatido); if (document.hidden) return;
+    try {
+      const r = await fetch(URL_CHAT, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({hola: 1, oculto: oculto()})});
+      if (r.status === 401) { if (YO && YO.logged) { YO = {logged: false}; pintarPie(); } memo('d9chat-yo', null); return; }
+      const j = r.ok ? await r.json() : null;
+      if (j && Array.isArray(j.conv)) {
+        if (YO && YO.logged && j.yo) YO.perfil = j.yo;
+        const antes = sinLeer(); CONV = j.conv.filter(c => c && c.u && c.t);
+        if (CON) { const c = CONV.find(x => x.u === CON.u); if (VISTA === 'dm' && c && c.de !== YO.u && !DMS.some(m => m.t === c.t)) traerDm(); }
+        pintar(); if (sinLeer() > antes && !abierto) tab.animate?.([{transform: 'translateY(-50%) scale(1)'}, {transform: 'translateY(-50%) scale(1.12)'}, {transform: 'translateY(-50%) scale(1)'}], {duration: 450});
+      }
+    } catch { /* la próxima vuelta */ }
+    rLatido = setTimeout(latido, !abierto ? 120000 : VISTA === 'privados' ? 15000 : 60000);
+  }
+  // general abierto: cada 4 s (12 s si nadie escribe hace 2 min) · privado abierto: igual · cerrado u otra pestaña: el general cada 2 min, para el globito
+  function programar() {
+    clearTimeout(reloj); clearTimeout(rVivos); if (document.hidden) return;
+    const activo = abierto && (VISTA === 'general' || VISTA === 'dm'), pausa = !activo ? 120000 : Date.now() - ultimo > 120000 ? 12000 : VISTA === 'dm' ? 5000 : 4000;
+    reloj = setTimeout(async () => { await (abierto && VISTA === 'dm' ? traerDm() : traer()); programar(); }, pausa);
+    if (abierto && logueado()) rVivos = setTimeout(async () => { await traerVivos(); programar(); }, VISTA === 'vivos' ? 20000 : 60000);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { clearTimeout(reloj); clearTimeout(rVivos); clearTimeout(rLatido); return; }
+    (abierto && VISTA === 'dm' ? traerDm() : traer()).then(programar); if (memo('d9chat-yo') === '1') latido();
+  });
+
+  // ===== Moverse =====
+  function ir(v) {
+    VISTA = v; pintado = ''; nuevos.hidden = true;
+    if (v !== 'dm') { CON = null; DMS = []; misDm = []; BLOQ = false; bloq.classList.remove('d9k-ok'); }
+    pintarPie(); pintar(true); programar();
+    if (v === 'vivos') traerVivos(); if (v === 'privados' && logueado()) latido(); if (v === 'general') traer();
+  }
+  function abrirDm(x) {
+    if (!logueado() || !x || !x.u || x.u === YO.u) return;
+    vuelta = VISTA === 'dm' ? vuelta : VISTA === 'general' ? 'general' : VISTA; CON = {u: x.u, n: x.n, a: x.a, p: x.p, c: x.c}; DMS = []; misDm = []; BLOQ = false;
+    VISTA = 'dm'; pintado = ''; pintarPie(); pintar(true); traerDm().then(programar);
+    if (matchMedia('(hover:hover)').matches) { const i = pie.querySelector('input'); if (i) i.focus({preventScroll: true}); }
+  }
+  const persona = u => (VIVOS || []).find(x => x.u === u) || CONV.find(x => x.u === u) || [...MSJ].reverse().find(m => m.u === u);
+  async function bloquear(si) {
+    const r = await manda({bloquear: CON.u, si}); if (r.error) return error(r.error);
+    BLOQ = !!r.bloqueado; bloq.classList.remove('d9k-ok'); pintarPie(); pintar(true);
+  }
+  bloq.onclick = () => {
+    if (BLOQ) return bloquear(false);
+    if (!bloq.classList.contains('d9k-ok')) { bloq.classList.add('d9k-ok'); bloq.textContent = '¿Bloquear?'; setTimeout(() => { if (bloq.classList.contains('d9k-ok')) { bloq.classList.remove('d9k-ok'); cabecera(); } }, 4000); return; }
+    bloquear(true);
+  };
+  pestanas.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b && b.dataset.v !== VISTA) ir(b.dataset.v); });
+  pestanas.addEventListener('keydown', e => {                                     // flechas entre pestañas
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; const l = [...pestanas.querySelectorAll('[data-v]')], i = l.findIndex(b => b.dataset.v === VISTA);
+    const b = l[(i + (e.key === 'ArrowRight' ? 1 : l.length - 1)) % l.length]; ir(b.dataset.v); b.focus();
+  });
+  atras.onclick = () => ir(vuelta);
 
   // ===== Abrir y cerrar =====
+  async function quienSoy() {
+    try { const r = await fetch('/api/peleas?chat=yo', {credentials: 'same-origin'}); YO = r.ok ? await r.json() : null; } catch { YO = null; }
+    YO = YO || {logged: false}; memo('d9chat-yo', YO.logged ? '1' : null);
+    return YO;
+  }
   async function abrir() {
     abierto = true; caja.hidden = false; raiz.classList.add('abierto'); ultimo = Date.now(); pintado = ''; medir();
-    if (MSJ.length) pintar(true);
-    traer().then(programar);
-    if (!YO || !YO.logged) {
-      try { const r = await fetch('/api/peleas?chat=yo', {credentials: 'same-origin'}); YO = r.ok ? await r.json() : null; } catch { YO = null; }
-      YO = YO || {logged: false}; pintarPie(); if (pintado) pintar(true);
-    }
+    pintar(true); (VISTA === 'dm' ? traerDm() : traer()).then(programar);
+    if (!logueado()) { await quienSoy(); pintarPie(); pintar(true); if (logueado()) { latido(); traerVivos(); programar(); } }
+    else traerVivos();
     if (abierto && matchMedia('(hover:hover)').matches) (pie.querySelector('input') || lista).focus({preventScroll: true});
   }
   function cerrar() { abierto = false; caja.hidden = true; raiz.classList.remove('abierto'); programar(); tab.focus({preventScroll: true}); }
   // en celular el panel ocupa lo que deja libre el teclado
   function medir() { const v = window.visualViewport; if (!v || !abierto) return; const abajo = alFinal(); caja.style.setProperty('--alto', v.height + 'px'); caja.style.setProperty('--arriba', v.offsetTop + 'px'); if (abajo) bajar(); }
   if (window.visualViewport) { visualViewport.addEventListener('resize', medir); visualViewport.addEventListener('scroll', medir); }
-  tab.onclick = abrir; $('.d9k-x').onclick = cerrar; nuevos.onclick = bajar;
+  tab.onclick = abrir; $('.d9k-cerrar').onclick = cerrar; nuevos.onclick = bajar;
   lista.addEventListener('scroll', () => { if (alFinal()) nuevos.hidden = true; }, {passive: true});
+  lista.addEventListener('change', e => { if (e.target.classList.contains('d9k-vis')) { memo('d9chat-oculto', e.target.checked ? null : '1'); latido(); setTimeout(traerVivos, 600); } });
   lista.addEventListener('click', async e => {
+    const pm = e.target.closest('.d9k-pm, .dc9-u'); if (pm) { const x = persona(pm.dataset.u); return abrirDm(x ? {...x, u: pm.dataset.u} : null); }
     const b = e.target.closest('.d9k-del'); if (!b) return;
     if (!b.classList.contains('d9k-ok')) { b.classList.add('d9k-ok'); b.textContent = '¿Borrar?'; setTimeout(() => { if (b.isConnected) { b.classList.remove('d9k-ok'); b.innerHTML = BASURERO; } }, 4000); return; }
     const i = b.dataset.i, r = await manda({borrar: i});
     if (r.borrado) { fuera.add(i); pintar(true); } else error(r.error);
   });
   // las teclas que se escriben aquí no llegan a los atajos de la página (simulador, buscadores)
-  ['keydown', 'keyup', 'keypress'].forEach(t => caja.addEventListener(t, e => { if (t === 'keydown' && e.key === 'Escape') cerrar(); e.stopPropagation(); }));
+  ['keydown', 'keyup', 'keypress'].forEach(t => caja.addEventListener(t, e => {
+    if (t === 'keydown' && e.key === 'Escape') { const p = $('.dc9-i'); if (p && !p.hidden) { p.hidden = true; $('.d9k-ic').setAttribute('aria-expanded', 'false'); } else if (VISTA === 'dm') ir(vuelta); else cerrar(); }
+    e.stopPropagation();
+  }));
 
   let volvio = false; try { volvio = sessionStorage.getItem('d9chat') === '1'; sessionStorage.removeItem('d9chat'); } catch { /* nada */ }
   if (volvio) abrir(); else setTimeout(() => traer().then(programar), 2500);
+  // con sesión de Steam aparece en Conectados y le llegan los avisos de privados aunque no abra el chat. Se pregunta si hay sesión
+  // siempre que la vez anterior la había, y si no, una vez por pestaña (y de nuevo al tocar cualquier botón de entrar con Steam)
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href*="/api/steam/login"]')) try { sessionStorage.removeItem('d9chat-revisado'); } catch { /* nada */ } }, true);
+  let revisar = memo('d9chat-yo') === '1';
+  try { if (!sessionStorage.getItem('d9chat-revisado')) { revisar = true; sessionStorage.setItem('d9chat-revisado', '1'); } } catch { /* nada */ }
+  if (revisar) setTimeout(async () => { if (!logueado()) await quienSoy(); if (logueado()) latido(); }, 3000);
 })();

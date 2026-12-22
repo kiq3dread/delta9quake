@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Chat del sitio al estilo de Telegram: conectados, mensajes privados y emojis (`chat.js?v=3`, `api/_lib/chat.js`)**
+- Globos de mensaje como en Telegram: los tuyos a la derecha en verde, los demás a la izquierda con su foto, cada nombre con su color y la marca Δ9 para el clan. Un mensaje de puros emojis o iconos (hasta 6) se ve grande y sin globo.
+- Tres pestañas: **General** (el chat de siempre), **Conectados** (quién tiene alguna página del sitio abierta con sesión de Steam en los últimos 3 minutos, aunque no abra el chat; con el interruptor «Aparecer conectado» cada uno se oculta) y **Privados** (tus conversaciones, con los no leídos).
+- Mensajes privados: se abren tocando a alguien en Conectados o el sobre ✉ junto a su nombre en el General. Solo los pueden pedir sus dos participantes; se guardan los últimos 100 de cada conversación y se borran solos tras 30 días sin mensajes. Cada uno puede bloquear a otro para que no le escriba. Tienen el mismo freno de 3 segundos que el General.
+- Panel de emojis con categorías (recientes, iconos de Quake, caras, gestos, corazones, animales, comida, juegos, cosas y banderas) y 9 iconos de Quake nuevos: trofeo, corona, botiquín, jump pad, teleport, ping, NS, WP y TY. En Windows las banderas se ven como dos letras (Windows no trae dibujos de banderas).
+- El número de la pestaña del chat suma los mensajes nuevos del General y los privados sin leer. No se guarda Steam ID ni IP.
+
 **Jugar online: votación de mapa con F1 y F2, como en Quake Live (`online.js?v=6`, `mapas_lista.js?v=8`, `servidor_online.py` en el PC)**
 - En el menú del juego (Esc) está «🗺 Votar mapa»: abre la cuadrícula de mapas con buscador y se elige cualquiera de los 27 que tienen 3D.
 - A todos les aparece arriba a la izquierda un cuadro con el mapa pedido, quién lo pidió, los votos y los segundos que quedan. Se vota con **F1** (sí) o **F2** (no), o tocando los botones del cuadro en el celular. El que la pide cuenta como sí.

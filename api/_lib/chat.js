@@ -4,7 +4,15 @@
 //   GET  /api/peleas?chat=yo  → { logged, u, clan }                                     quién está mirando
 //   POST /api/peleas?chat=1 { m: "texto" }     → { mensaje }     escribe (con sesión de Steam)
 //   POST /api/peleas?chat=1 { borrar: "<i>" }  → { borrado }     cada uno borra lo suyo; los del clan, cualquiera
-// Leer es público, para que la respuesta quede en la caché de Vercel y no gaste la base; escribir pide sesión.
+// Conectados y privados (2026-12-22), todo con sesión de Steam:
+//   POST /api/peleas?chat=1 { hola: 1, oculto } → { yo, conv: [{ u, t, de, m, n, a, p, c }] }   "tengo la página abierta" (cada 1 o 2 min)
+//                                                   y mis conversaciones privadas, de la más nueva a la más vieja. oculto: no aparecer
+//   GET  /api/peleas?chat=vivos                 → { vivos: [{ u, n, a, p, c }] }   quién tuvo la página abierta en los últimos 3 minutos
+//   GET  /api/peleas?chat=dm&con=<u>            → { mensajes: [{ i, t, u, m }], el, bloqueado }   una conversación privada (la mía con u)
+//   POST /api/peleas?chat=1 { para: "<u>", m }  → { mensaje }     mensaje privado
+//   POST /api/peleas?chat=1 { bloquear: "<u>", si } → { bloqueado }   la persona bloqueada no puede escribirte
+// Los privados guardan los últimos 100 de cada conversación, se borran solos tras 30 días sin mensajes y solo los pueden pedir sus dos participantes.
+// Leer el general es público, para que la respuesta quede en la caché de Vercel y no gaste la base; lo demás pide sesión.
 // Quién escribe sale de la cookie firmada, nunca de lo que manda la página. El Steam ID no se guarda ni se devuelve:
 // u es un código propio del chat (no es la huella sh ni sirve para sacar el Steam ID) y p es el perfil en stats.json.
 const crypto = require('crypto');
@@ -12,6 +20,9 @@ const { readSession, origin, miembros } = require('./steam');
 const stats = require('../../stats.json');
 
 const CLAVE = 'd9:chat', GUARDA = 100, MUESTRA = 60, LARGO = 240, ESPERA = 3;
+const VIVOS = 'd9:chat:vivos', PERFIL = 'd9:chat:perfil', VENTANA = 180000, GUARDA_DM = 100, MUESTRA_DM = 60, DIAS30 = 30 * 86400;
+const DM = (a, b) => 'd9:chat:dm:' + [a, b].sort().join(':'), ULT = (u) => 'd9:chat:ult:' + u, BLOQ = (u) => 'd9:chat:bloq:' + u;
+const esCodigo = (x) => typeof x === 'string' && /^[0-9a-f]{12}$/.test(x);
 const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
 const codigo = (sid) => crypto.createHmac('sha256', process.env.SESSION_SECRET).update('chat:' + sid).digest('hex').slice(0, 12);
 const limpio = (s) => String(s || '').replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/[\u200b\u200c\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '')
@@ -33,6 +44,11 @@ async function redis(cmds) {                       // varios comandos en una sol
 }
 const lee = (x) => { try { return JSON.parse(x); } catch { return null; } };
 const avatar = (a) => (/^https:\/\/[a-z0-9.-]+\.steamstatic\.com\/[\w./-]+$/i.test(String(a || '')) ? a : null);
+function perfil(s, u, clan) {                      // cómo se ve alguien en el chat: el nombre del ranking si juega aquí, si no el de Steam
+  const sh = huella(s.sid), yo = (stats.players || []).find((p) => p.sh === sh);
+  return { u, n: limpio(String((yo && yo.name) || s.n || '').replace(/\^[0-9]/g, '')).slice(0, 32) || 'Jugador de Steam', a: avatar(s.a), p: yo ? yo.id : null, c: clan ? 1 : 0 };
+}
+const pares = (h) => (Array.isArray(h) ? Array.from({ length: h.length >> 1 }, (_, i) => [h[2 * i], h[2 * i + 1]]) : Object.entries(h || {}));      // lo que devuelve HGETALL
 
 module.exports = async (req, res) => {
   const { url, token } = base(), configured = !!(url && token);
@@ -44,9 +60,25 @@ module.exports = async (req, res) => {
   };
   try {
     if (req.method === 'GET') {
-      if (new URL(req.url, 'http://x').searchParams.get('chat') === 'yo') {
+      const q = new URL(req.url, 'http://x').searchParams, que = q.get('chat');
+      if (que === 'yo') {
         const s = readSession(req);
         return fin(200, s ? { logged: true, u: codigo(s.sid), clan: miembros().has(s.sid) } : { logged: false });
+      }
+      if (que === 'vivos' || que === 'dm') {
+        const s = readSession(req);
+        if (!s) return fin(401, { error: 'Inicia sesión con Steam' });
+        if (!configured) return fin(200, { configured, vivos: [], mensajes: [] });
+        const u = codigo(s.sid);
+        if (que === 'vivos') {
+          const [, us] = await redis([['ZREMRANGEBYSCORE', VIVOS, '-inf', Date.now() - VENTANA], ['ZREVRANGE', VIVOS, 0, 99]]);
+          const l = (us || []).length ? (await redis([['HMGET', PERFIL, ...us]]))[0] : [];
+          return fin(200, { configured, vivos: (l || []).map(lee).filter((x) => x && esCodigo(x.u)) });
+        }
+        const el = q.get('con');
+        if (!esCodigo(el) || el === u) return fin(400, { error: 'Conversación no válida' });
+        const [lista, p, bloq] = await redis([['LRANGE', DM(u, el), 0, MUESTRA_DM - 1], ['HGET', PERFIL, el], ['SISMEMBER', BLOQ(u), el]]);
+        return fin(200, { configured, mensajes: (lista || []).map(lee).filter(Boolean).reverse(), el: lee(p), bloqueado: !!bloq });
       }
       if (!configured) return fin(200, { configured, mensajes: [] });
       const [lista] = await redis([['LRANGE', CLAVE, 0, MUESTRA - 1]]);
@@ -61,6 +93,19 @@ module.exports = async (req, res) => {
     let c; try { c = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { c = null; }
     const u = codigo(s.sid), clan = miembros().has(s.sid);
 
+    if (c && c.hola) {                               // estoy en la página: aparezco en Conectados (salvo oculto) y veo mis privados
+      const yo = perfil(s, u, clan);
+      const [, , h] = await redis([['HSET', PERFIL, u, JSON.stringify(yo)], c.oculto ? ['ZREM', VIVOS, u] : ['ZADD', VIVOS, Date.now(), u], ['HGETALL', ULT(u)]]);
+      const conv = pares(h).map(([k, v]) => ({ ...lee(v), u: k })).filter((x) => esCodigo(x.u) && x.t).sort((a, b) => b.t - a.t).slice(0, 30);
+      return fin(200, { yo, conv });
+    }
+
+    if (c && c.bloquear !== undefined) {
+      if (!esCodigo(c.bloquear) || c.bloquear === u) return fin(400, { error: 'No se encontró a esa persona' });
+      await redis([[c.si === false ? 'SREM' : 'SADD', BLOQ(u), c.bloquear]]);
+      return fin(200, { bloqueado: c.si !== false });
+    }
+
     if (c && c.borrar !== undefined) {
       const [lista] = await redis([['LRANGE', CLAVE, 0, GUARDA - 1]]);
       const cual = (lista || []).find((x) => (lee(x) || {}).i === c.borrar);
@@ -73,15 +118,29 @@ module.exports = async (req, res) => {
     const m = limpio(c && typeof c.m === 'string' ? c.m.slice(0, 2000) : '');
     if (!m) return fin(400, { error: 'Escribe algo primero' });
     if ([...m].length > LARGO) return fin(400, { error: `Máximo ${LARGO} letras por mensaje` });
+    const privado = c.para !== undefined, el = c.para;
+    let otro = null;
+    if (privado) {                                   // a quién: tiene que haber usado el chat y no tenerte bloqueado
+      if (!esCodigo(el) || el === u) return fin(400, { error: 'No se encontró a esa persona' });
+      const [p, meBloqueo, laBloquee] = await redis([['HGET', PERFIL, el], ['SISMEMBER', BLOQ(el), u], ['SISMEMBER', BLOQ(u), el]]);
+      if (!p) return fin(404, { error: 'Todavía no puede recibir privados: tiene que entrar al chat con Steam' });
+      if (meBloqueo) return fin(403, { error: 'Esta persona no recibe tus mensajes' });
+      if (laBloquee) return fin(403, { error: 'La bloqueaste: desbloquéala para escribirle' });
+      otro = lee(p) || {};
+    }
     const [libre] = await redis([['SET', 'd9:chat:freno:' + u, '1', 'NX', 'EX', ESPERA]]);
     if (!libre) return fin(429, { error: 'Muy rápido: espera unos segundos' });
-    const sh = huella(s.sid), yo = (stats.players || []).find((p) => p.sh === sh);
-    const mensaje = {
-      i: Date.now().toString(36) + crypto.randomBytes(3).toString('hex'), t: Date.now(),
-      n: limpio(String((yo && yo.name) || s.n || '').replace(/\^[0-9]/g, '')).slice(0, 32) || 'Jugador de Steam',
-      u, a: avatar(s.a), p: yo ? yo.id : null, c: clan ? 1 : 0, m,
-    };
-    await redis([['LPUSH', CLAVE, JSON.stringify(mensaje)], ['LTRIM', CLAVE, 0, GUARDA - 1]]);
+    const yo = perfil(s, u, clan), i = Date.now().toString(36) + crypto.randomBytes(3).toString('hex'), t = Date.now();
+
+    if (privado) {
+      const mensaje = { i, t, u, m }, k = DM(u, el), resumen = (x) => JSON.stringify({ t, de: u, m: [...m].slice(0, 70).join(''), n: x.n, a: x.a, p: x.p, c: x.c });
+      await redis([['LPUSH', k, JSON.stringify(mensaje)], ['LTRIM', k, 0, GUARDA_DM - 1], ['EXPIRE', k, DIAS30],
+        ['HSET', ULT(u), el, resumen(otro)], ['HSET', ULT(el), u, resumen(yo)], ['EXPIRE', ULT(u), DIAS30], ['EXPIRE', ULT(el), DIAS30],
+        ['HSET', PERFIL, u, JSON.stringify(yo)]]);
+      return fin(200, { mensaje });
+    }
+    const mensaje = { i, t, n: yo.n, u, a: yo.a, p: yo.p, c: yo.c, m };
+    await redis([['LPUSH', CLAVE, JSON.stringify(mensaje)], ['LTRIM', CLAVE, 0, GUARDA - 1], ['HSET', PERFIL, u, JSON.stringify(yo)]]);
     return fin(200, { mensaje });
   } catch { return fin(502, { configured, error: 'El chat no responde, intenta de nuevo' }); }
 };
