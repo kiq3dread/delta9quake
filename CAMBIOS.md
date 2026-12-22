@@ -2,6 +2,14 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-22
+
+**Simulador: cada apartado muestra su propio resumen, con la opción de ver todas (`simulador.html`)**
+- La lista de abajo ahora se ve en los tres apartados y muestra solo lo de ese apartado: «Armar pelea» las peleas armadas y los retos, «Partidas reales» las simulaciones con los jugadores de una partida real (MATCH) y «Jugar online» las partidas 1v1 terminadas en el juego (de `api/jugadas`, solo con sesión de Steam).
+- Cada pelea lleva su marca: SIMULADA, RETO, MATCH u ONLINE. Las online muestran el daño de los dos, la dificultad del rival y a quién simulaba.
+- Botón «Ver todas las simulaciones»: junta las de los tres apartados, de la más nueva a la más antigua, con cuántas hay de cada tipo.
+- Al salir del juego la lista online se vuelve a leer, para que aparezca la partida recién jugada.
+
 ## 2026-12-21
 
 **Jugar online: 1v1 rotativo como Rocket Arena 3, pantalla completa y el logo del clan en los menús (`online.js?v=2`, `api/_beta/jugar.html`)**

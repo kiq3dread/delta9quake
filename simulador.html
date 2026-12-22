@@ -340,12 +340,14 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .ult-l em{font:600 .6rem var(--mono);font-style:normal;color:var(--gold);border:1px solid rgba(255,176,32,.5);border-radius:4px;padding:.02rem .3rem;margin-right:.3rem}
 .ult-l .btn{padding:.35rem .6rem;font-size:.68rem}
 #ult-mas,#real-mas{align-self:center}
+.ult-f{display:flex;gap:.4rem;flex-wrap:wrap}.ult-f button{font:600 .72rem var(--mono);color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;cursor:pointer}.ult-f button[aria-pressed="true"]{color:var(--gold);border-color:rgba(255,176,32,.6)}
+.ult-l em.on{color:#5ef0c8;border-color:rgba(94,240,200,.5)}.ult-l em.sim{color:var(--muted);border-color:var(--line)}
 #real-l li.on{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,176,32,.25) inset}
 /* partidas reales: otro apartado de la misma página */
 .modos{align-self:center}.modos button{flex:1 0 auto!important;padding:.6rem 1rem!important;font-size:.8rem;white-space:nowrap}
-.real #arma,.real #mio,.real #pron,.real #ultimas,.real #leyenda,.real #mapas,.real .nota{display:none!important}
+.real #arma,.real #mio,.real #pron,.real #leyenda,.real #mapas,.real .nota{display:none!important}
 /* jugar online: la presentación (sin sesión) y el marco con el juego (#jgo) */
-main.jugar .gut>:not(#modos,#jonline,#jgo),main:not(.jugar) :is(#jonline,#jgo),.mini :is(#jonline,#jgo){display:none!important}
+main.jugar .gut>:not(#modos,#jonline,#jgo,#ultimas),main:not(.jugar) :is(#jonline,#jgo),.mini :is(#jonline,#jgo){display:none!important}
 .jgo[hidden]{display:none}.jgo-t{margin:0 0 .9rem}.jgo-t h2{display:flex;align-items:center;gap:.6rem;font:700 1.3rem var(--display)}.jgo-t h2 em{text-transform:none;letter-spacing:.06em;font:600 .65rem var(--mono);color:var(--gold);border:1px solid rgba(255,176,32,.5);border-radius:4px;padding:.12rem .4rem}.jgo-t p{margin:.35rem 0 0;max-width:46rem;color:var(--muted);line-height:1.5}
 #jgo-c{min-height:420px}#jgo-c iframe{display:block;width:100%;height:100%;border:0;color-scheme:dark}
 .en-juego{overflow:hidden}.en-juego body>:not(main),.en-juego main>:not(:has(#jgo)){visibility:hidden}.en-juego #jgo-c iframe{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:9999;background:#000}.en-juego main,.en-juego main .gut{z-index:auto}
@@ -505,7 +507,8 @@ main:not(.real) #reales{display:none!important}
   </section>
 
   <section class="card ult" id="ultimas" hidden>
-    <div class="ult-h"><h2>Últimas peleas</h2><span class="muted" id="ult-sub"></span></div>
+    <div class="ult-h"><h2 id="ult-t">Últimas peleas</h2><span class="muted" id="ult-sub"></span></div>
+    <div class="ult-f" id="ult-f" role="group" aria-label="Qué peleas mostrar"><button type="button" data-f="aca" aria-pressed="true" id="ult-aca">De este apartado</button><button type="button" data-f="todas" aria-pressed="false">Ver todas las simulaciones</button></div>
     <div class="ult-res" id="ult-res"></div>
     <p class="muted ult-yo" id="ult-yo"></p>
     <ol class="ult-l" id="ult-l"></ol>
@@ -1932,27 +1935,52 @@ const hace = t => { const s = Math.max(0, (Date.now() - t) / 1000);
   return s < 60 ? 'recién' : s < 3600 ? `hace ${Math.floor(s / 60)} min` : s < 86400 ? `hace ${Math.floor(s / 3600)} h` : s < 172800 ? 'ayer' : `hace ${Math.floor(s / 86400)} días`; };
 const quien = p => { const j = p.q && porSh(p.q);          // reconocido por su sesión de Steam; nunca se muestra el Steam ID
   return j ? `<a href="stats.html#p-${j.id}" title="Entró con Steam. Ver su perfil">${esc(limpio(j.name))}</a>` : p.qn ? `<b title="Entró con Steam">${esc(limpio(p.qn))}</b>` : 'visitante sin Steam'; };
+// cada apartado muestra lo suyo: Armar pelea (armadas y retos), Partidas reales (MATCH: la misma gente de una partida real) y Jugar online (api/jugadas.js)
+let ONLINE = [], MEZCLA = false;
+async function cargarOnline() {                            // solo con sesión de Steam; sin ella /api/jugadas responde 401
+  if (!YO.logged) { ONLINE = null; return pintarPeleas(); }
+  const x = await pedir('/api/jugadas');
+  ONLINE = x.ok && x.j.configured ? (x.j.todas || []) : x.ok ? [] : null; pintarPeleas();
+}
+const apartadoDe = p => p.o ? 'jugar' : p.k === 'partida' ? 'real' : 'armar';
+const TXT_AP = {
+  armar: ['Últimas peleas', 'Armadas en el simulador por los visitantes, no son partidas reales', 'Todavía no hay peleas. ¡Haz la primera!'],
+  real: ['Últimas simulaciones de partidas reales', 'Simuladas con los jugadores de una partida real del server', 'Todavía nadie ha simulado una partida real. Se abren desde Estadísticas, en cada partida.'],
+  jugar: ['Últimas partidas online', 'Jugadas en «Jugar online» por los visitantes con Steam: tú contra la simulación de un jugador', 'Todavía nadie ha terminado una partida online.'],
+  todas: ['Todas las simulaciones', 'Armadas, de partidas reales y online, de la más nueva a la más antigua', 'Todavía no hay peleas. ¡Haz la primera!']};
 function pintarPeleas() {
   if (MINI) return;
   $('#ultimas').hidden = false;
-  const l = (PELEAS || []).filter(p => [...p.r, ...p.b].every(porSh) && (D9M.POR_ID[p.m] || NOMBRES[p.m])), nom = sh => aStats(porSh(sh).id, esc(limpio(porSh(sh).name)));
-  $('#ult-sub').textContent = peleasAca ? 'Simuladas en este navegador' : 'Simuladas por todos los visitantes, no son partidas reales';
-  $('#ult-yo').innerHTML = YO.logged ? `Las que hagas salen a nombre de <b>${esc(limpio((yoP() || YO).name))}</b>.` : YO.configured ? '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para que tus peleas salgan con tu nombre.' : '';
-  if (!l.length) { $('#ult-res').textContent = PELEAS ? 'Todavía no hay peleas. ¡Haz la primera!' : 'No se pudieron cargar. Intenta de nuevo en un rato.'; $('#ult-l').innerHTML = ''; $('#ult-mas').hidden = true; return; }
+  const ap = MEZCLA ? 'todas' : MODO, [tit, sub, vacio] = TXT_AP[ap];
+  $('#ult-t').textContent = tit; $('#ult-sub').textContent = peleasAca && ap !== 'jugar' ? 'Simuladas en este navegador' : sub;
+  document.querySelectorAll('#ult-f button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.f === 'todas') === MEZCLA));
+  $('#ult-aca').textContent = {armar: 'Armar pelea', real: 'Partidas reales', jugar: 'Online'}[MODO] || 'De este apartado';
+  const sims = (PELEAS || []).filter(p => [...p.r, ...p.b].every(porSh) && (D9M.POR_ID[p.m] || NOMBRES[p.m]));
+  const onl = (ONLINE || []).map(p => ({o: 1, t: +p.f || 0, r: ['n:' + p.pi + ':' + p.n], b: ['n:' + p.ri + ':' + p.r], s: [+p.y || 0, +p.e || 0], m: p.m, dif: p.dif, dy: +p.dy || 0, de: +p.de || 0}));
+  const l = [...sims, ...onl].filter(p => ap === 'todas' || apartadoDe(p) === ap).sort((x, y) => y.t - x.t);
+  const nom = k => { if (k.startsWith('n:')) { const [, id, ...n] = k.split(':'); return aStats(+id, esc(n.join(':'))); } return aStats(porSh(k).id, esc(limpio(porSh(k).name))); };
+  $('#ult-yo').innerHTML = ap === 'jugar' ? (YO.logged ? 'Con detalle y grabación (▶ Ver) en «Partidas jugadas», dentro del juego.' : '<a href="/api/steam/login?next=/simulador.html%23jugar">Entra con Steam</a> para ver y jugar partidas online.')
+    : YO.logged ? `Las que hagas salen a nombre de <b>${esc(limpio((yoP() || YO).name))}</b>.` : YO.configured ? '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para que tus peleas salgan con tu nombre.' : '';
+  if (!l.length) { const caido = ap === 'jugar' ? ONLINE === null && YO.logged : !PELEAS; $('#ult-res').textContent = caido ? 'No se pudieron cargar. Intenta de nuevo en un rato.' : ap === 'jugar' && !YO.logged ? '' : vacio; $('#ult-l').innerHTML = ''; $('#ult-mas').hidden = true; return; }
   const g = {}; l.forEach(p => (p.s[0] > p.s[1] ? p.r : p.b).forEach(x => g[x] = (g[x] || 0) + 1));
   const top = Math.max(...Object.values(g)), lid = Object.keys(g).filter(x => g[x] === top);
   const justa = l.slice().sort((x, y) => Math.abs(x.s[0] - x.s[1]) - Math.abs(y.s[0] - y.s[1]))[0], paliza = l.slice().sort((x, y) => Math.abs(y.s[0] - y.s[1]) - Math.abs(x.s[0] - x.s[1]))[0];
-  $('#ult-res').innerHTML = `<span>Peleas en la lista: <b>${l.length}</b></span>` + (l.length < 3 ? '' :
+  const cuenta = ap === 'todas' ? ['armar', 'real', 'jugar'].map(a => [a, l.filter(p => apartadoDe(p) === a).length]).filter(x => x[1]).map(([a, n]) => `${{armar: 'armadas', real: 'de partidas reales', jugar: 'online'}[a]} ${n}`).join(' · ') : '';
+  $('#ult-res').innerHTML = `<span>${ap === 'jugar' ? 'Partidas' : 'Peleas'} en la lista: <b>${l.length}</b>${cuenta ? ` <small class="muted">(${cuenta})</small>` : ''}</span>` + (l.length < 3 ? '' :
     `<span>Más victorias: <b>${lid.slice(0, 2).map(nom).join(', ')}${lid.length > 2 ? ` y ${lid.length - 2} más` : ''}</b> (${top})</span><span>La más reñida: <b>${justa.s.join(' – ')}</b></span><span>La mayor paliza: <b>${paliza.s.join(' – ')}</b></span>`);
+  const DIF = {'0.6': 'fácil', '1': 'real', '1.25': 'difícil'}, num = x => x.toLocaleString('es-CL');
+  const marca = p => p.o ? '<em class="on" title="Jugada en «Jugar online»">ONLINE</em>' : p.k === 'reto' ? '<em>RETO</em>' : p.k === 'partida' ? '<em title="Los mismos jugadores de una partida real">MATCH</em>' : '<em class="sim" title="Armada en el simulador">SIMULADA</em>';
   $('#ult-l').innerHTML = l.slice(0, verTodas ? 30 : 8).map(p => {
-    const gr = p.s[0] > p.s[1], rep = p.r.length === p.b.length && p.r.length <= 4 && [...p.r, ...p.b].every(x => POR_ID[porSh(x).id]);
+    const gr = p.s[0] > p.s[1], rep = !p.o && p.r.length === p.b.length && p.r.length <= 4 && [...p.r, ...p.b].every(x => POR_ID[porSh(x).id]);
+    const pie = p.o ? `Daño: <b>${num(p.dy)}</b> – <b>${num(p.de)}</b>${DIF[p.dif] ? ` · rival en dificultad ${DIF[p.dif]}` : ''}<br>Contra la simulación de ${nom(p.b[0])}` : `Más daño: <b>${nom(p.mvp)}</b><br>La hizo: ${quien(p)}${p.sola ? ' · no se guardó' : ''}`;
     return `<li><span class="eqn r${gr ? '' : ' pierde'}">${p.r.map(nom).join(', ')}</span><span class="mar"><span class="r">${p.s[0]}</span> <i>–</i> <span class="b">${p.s[1]}</span></span><span class="eqn b${gr ? ' pierde' : ''}">${p.b.map(nom).join(', ')}</span>` +
-      `<small>${p.k === 'reto' ? '<em>RETO</em>' : p.k === 'partida' ? '<em title="Los mismos jugadores de una partida real">MATCH</em>' : ''}${hace(p.t)} · ${esc(nombreMapa(p.m))}<br>Más daño: <b>${nom(p.mvp)}</b><br>La hizo: ${quien(p)}${p.sola ? ' · no se guardó' : ''}</small>` +
+      `<small>${marca(p)}${hace(p.t)} · ${esc(nombreMapa(p.m))}<br>${pie}</small>` +
       (rep ? `<button class="btn" type="button" data-rep="${l.indexOf(p)}" title="Cargar estos equipos en el simulador">↻ Revancha</button>` : '<span></span>') + '</li>';
   }).join('');
   $('#ult-l').onclick = e => {
     const b = e.target.closest('[data-rep]'); if (!b) return;
     const p = l[+b.dataset.rep], ids = k => p[k].map(x => porSh(x).id);
+    if (MODO !== 'armar') cambiarModo('armar');
     N = p.r.length; sel.r = ids('r'); sel.b = ids('b');
     if (p.m !== MAPA && PISOS.includes(p.m)) { MAPA = p.m; pintarMapas(); }
     pintarSlots(); $('#pron').scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -2375,7 +2403,7 @@ function jugarDentro() {
     const d = f.contentDocument, menu = d && d.getElementById('menu'), juego = d && d.getElementById('juego');
     if (!menu || !juego) { f.remove(); $('#jgo').hidden = true; $('#jonline').hidden = false; return; }      // sesión vencida o error: queda la presentación, con su botón
     const alto = () => { if (menu.offsetHeight) caja.style.height = menu.offsetHeight + 'px'; }; new f.contentWindow.ResizeObserver(alto).observe(menu); alto();
-    let y = 0; new f.contentWindow.MutationObserver(() => { const ya = !juego.hidden, r = document.documentElement; if (ya === r.classList.contains('en-juego')) return; if (ya) y = scrollY; r.classList.toggle('en-juego', ya); if (!ya) scrollTo({top: y, behavior: 'instant'}); }).observe(juego, {attributes: true, attributeFilter: ['hidden']});
+    let y = 0; new f.contentWindow.MutationObserver(() => { const ya = !juego.hidden, r = document.documentElement; if (ya === r.classList.contains('en-juego')) return; if (ya) y = scrollY; r.classList.toggle('en-juego', ya); if (!ya) { scrollTo({top: y, behavior: 'instant'}); setTimeout(cargarOnline, 1500); } }).observe(juego, {attributes: true, attributeFilter: ['hidden']});
   };
   $('#jonline').hidden = true; $('#jgo').hidden = false; caja.append(f);
 }
@@ -2386,6 +2414,7 @@ function cambiarModo(x) {
     SESION.then(() => { if (YO.logged) return jugarDentro(); $('#jon-ir').href = '/api/steam/login?next=' + encodeURIComponent('/simulador.html#jugar'); $('#jon-n').textContent = 'Para jugar se entra con Steam.'; }); }
   else if (x === 'real') { pintarReales(); if (!REAL) { trabajo++; reiniciarArena(); history.replaceState(null, '', '#partidas'); } }
   else { REAL = null; $('#cab').hidden = true; pintarSlots(); }
+  verTodas = false; if (!MINI && !$('#ultimas').hidden) pintarPeleas();
 }
 
 // ===================== ventana pequeña =====================
@@ -2478,7 +2507,7 @@ function arrancar() {
     if (va.startsWith('partida')) { cambiarModo('real');
       if (elegirReal(+new URLSearchParams(va).get('partida'))) document.fonts.ready.then(() => setTimeout(() => { if (scrollY < 40) $('#cab').scrollIntoView({block: 'start'}); }, 150));      // un link a una partida baja hasta ella
     }
-    cargarPersonajes(); cargarPeleas();
+    cargarPersonajes(); cargarPeleas(); SESION.then(cargarOnline);
   }).catch(() => { $('#cargando').textContent = 'No se pudieron cargar las estadísticas. Intenta de nuevo en un rato.'; });
 
   if (MINI) document.addEventListener('keydown', e => { if (e.key === 'Escape' && parent !== window) parent.postMessage({d9: 'cerrar-simulador'}, location.origin); });
@@ -2565,6 +2594,7 @@ function arrancar() {
   $('#jugar').onclick = () => empezar(REAL && REAL.jug ? 0 : A && A.solo != null ? A.solo : null);
   $('#rondas').addEventListener('click', e => { const b = e.target.closest('[data-ronda]'); if (b) empezar(b.dataset.ronda === 'todo' ? null : +b.dataset.ronda); });
   $('#ult-mas').onclick = () => { verTodas = true; pintarPeleas(); };
+  $('#ult-f').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b || (b.dataset.f === 'todas') === MEZCLA) return; MEZCLA = b.dataset.f === 'todas'; verTodas = false; pintarPeleas(); });
   $('#saltar').onclick = saltarRonda;
   $('#final').onclick = verFinal;
   const pintarSon = () => { document.querySelectorAll('#son button').forEach(b => b.setAttribute('aria-pressed', D9S.ajustes[b.dataset.s])); $('#vol').value = Math.round(D9S.ajustes.vol * 100); $('#cancion').value = D9S.CANCIONES[D9S.ajustes.cancion] ? D9S.ajustes.cancion : 'azar'; };
