@@ -285,7 +285,7 @@
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
 </div>
 <script src="personajes.js?v=10"></script>
-<script src="nivel.js?v=1"></script>
+<script src="nivel.js?v=2"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=6"></script>
 <script src="mapas_lista.js?v=8"></script>
@@ -445,11 +445,11 @@ function tuFicha() {                              // tu propia ficha: sale cuand
     ['Kills por round', q => q.kills / q.rounds, 2], ['Daño hecho / recibido', q => q.dmgTaken ? q.dmg / q.dmgTaken : null, 2], ['ELO de CA', q => q.elo, 0]];
   const datos = DAT.map(([n, f, dec, u = '']) => { const v = f(c), o = otros.map(f).filter(q => q != null && isFinite(q)), m = o.length ? o.reduce((s, q) => s + q, 0) / o.length : null, a = num(v, dec), b = num(m, dec); return `<div><dt>${n}</dt><dd>${a}${v == null ? '' : u}</dd>${m == null || v == null ? '' : `<small class="${a === b ? '' : v > m ? 'si' : 'no'}">${a === b ? '=' : v > m ? '▲' : '▼'} promedio ${b}${u}</small>`}</div>`; }).join('') + `<div><dt>Partidas</dt><dd>${num(c.matches)}</dd><small>${num(c.rounds)} rounds</small></div>`;
   const arm = Object.entries(c.weapons || {}).filter(([k, w]) => ARMAS[k] && w.kills > 0).sort((a, b) => b[1].kills - a[1].kills), tot = arm.reduce((s, [, w]) => s + w.kills, 0);
-  const NOM = {atk: 'ataque', acc: 'precisión', let: 'letalidad', sur: 'supervivencia', agu: 'aguante', ver: 'versatilidad'}, ejes = Object.entries(d.sc).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
+  const ejes = D9NV.ejes(d);
   const MED = {IMPRESSIVE: 'Impressive', EXCELLENT: 'Excellent', ACCURACY: 'Accuracy', COMBOKILL: 'Combo kill', FIRSTFRAG: 'First frag', REVENGE: 'Revenge', PERFECT: 'Perfect', MIDAIR: 'Midair', HUMILIATION: 'Humiliation', HEADSHOT: 'Headshot', PERFORATED: 'Perforated'};
   const med = Object.entries(c.medals || {}).filter(([k, n]) => MED[k] && n).sort((a, b) => b[1] - a[1]).slice(0, 4);
   $('#tuficha').innerHTML = `${cab}<div><dl class="tu-d">${datos}</dl>${arm.length ? `<h3 class="tu-t">Tus armas · precisión y parte de tus kills</h3><ul class="tu-a">${arm.slice(0, 4).map(([k, w]) => `<li style="--a:${ARMAS[k].col}"><b>${ARMAS[k].nom}</b><i><i style="width:${Math.min(100, w.acc || 0)}%"></i></i><span title="Precisión">${num(w.acc, 1)}%</span><small>${Math.round(100 * w.kills / tot)}% kills</small></li>`).join('')}</ul>` : ''}</div>
-    <div class="tu-h">${d.v == null ? '<p>El hexágono y tu nivel aparecen con 10 rounds de Clan Arena.</p>' : `${D9NV.hex(d, COL_EQ.rojo)}${ejes.length > 1 ? `<p>Tu fuerte: <b>${NOM[ejes[0][0]]}</b><br>Por mejorar: <b>${NOM[ejes[ejes.length - 1][0]]}</b></p>` : ''}`}</div>
+    <div class="tu-h">${d.v == null ? '<p>El hexágono y tu nivel aparecen con 10 rounds de Clan Arena.</p>' : `${D9NV.hex(d, COL_EQ.rojo)}${ejes.length > 1 ? `<p>Tu fuerte: <b>${ejes[0].n.toLowerCase()}</b><br>Por mejorar: <b>${ejes[ejes.length - 1].n.toLowerCase()}</b></p>` : ''}`}</div>
     <div class="tu-p">${(c.last5 || []).length ? `<span>Últimas ${c.last5.length}${c.last5.map(r => `<em class="${r === 'W' ? 'g' : 'p'}" title="${r === 'W' ? 'Ganada' : 'Perdida'}">${r === 'W' ? 'G' : 'P'}</em>`).join('')}</span>` : ''}${med.map(([k, n]) => `<span>${MED[k]} <b>${num(n)}</b></span>`).join('')}<a href="stats.html#p-${x.id}" target="_top">Ver perfil completo</a></div>`;
   pinta();
 }

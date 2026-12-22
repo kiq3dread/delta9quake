@@ -1,8 +1,9 @@
-// Nivel de skill, rango, arquetipo y hexágono de un jugador en Clan Arena, para usarlos fuera de stats.html (hoy: jugar.html).
-// Los íconos, los rangos, los 6 ejes y sus fórmulas son COPIA de stats.html: si allá cambian, hay que cambiarlos aquí.
-// Uso: D9NV.preparar(stats.json) · D9NV.de(id) → {v, t, sc, prov, tipo, arq, rar} · D9NV.placa(d) · D9NV.icono(d, px) · D9NV.hex(d, color)
+// Nivel de skill, rango, arquetipo y hexágono. ÚNICO lugar con los 6 atributos y sus fórmulas: lo usan stats.html, simulador.html y jugar.html.
+// (Los íconos de los tipos, PSI, siguen siendo copia de stats.html.) Al cambiar algo aquí, subir el ?v= en las tres páginas.
+// Clan Arena: D9NV.preparar(stats.json) · D9NV.de(id) → {v, t, sc, est, prov, tipo, arq, rar} · D9NV.placa(d) · D9NV.icono(d, px) · D9NV.hex(d, color)
+// Otro modo (stats.html): D9NV.medir(jugadores con los datos de ese modo) → {de, grupo, promedio, detalle, crudo}
 window.D9NV = (() => {
-let D = {}; const W = () => D.weaponNames || {};
+let PROM = {};
 const K0 = '#0e1014';
 const PSI = {
   francotirador:`<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 1.5v6.5M12 16v6.5M1.5 12H8M16 12h6.5" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>`,
@@ -27,44 +28,90 @@ const SK_TIERS = [
   {min:400, n:'Maestro',  c:'#c08bff', c2:'#6c3fc4'},
   {min:500, n:'Leyenda',  c:'#ff5a3d', c2:'#a3170b'}];
 const skTier = v => SK_TIERS.reduce((t, x) => v >= x.min ? x : t, SK_TIERS[0]);
-const RX = [
-  {k:'atk', n:'Ataque',        sub:'daño por ronda',        f:p => p.rounds ? p.dmg / p.rounds : null},
-  {k:'acc', n:'Precisión',     sub:'precisión total',       f:p => p.acc},
-  {k:'let', n:'Letalidad',     sub:'kills por ronda',       f:p => p.rounds ? p.kills / p.rounds : null},
-  {k:'sur', n:'Supervivencia', sub:'muere poco por ronda',  f:p => p.rounds ? -p.deaths / p.rounds : null},
-  {k:'agu', n:'Aguante',       sub:'daño hecho vs recibido',f:p => p.dmgTaken ? p.dmg / p.dmgTaken : null},
-  {k:'ver', n:'Versatilidad',  sub:'reparte kills entre armas', f:p => { const v = Object.values(p.weapons||{}).map(w => w.kills||0).filter(x => x>0), t = v.reduce((a,b)=>a+b,0);
-      if (t < 5) return null; const h = -v.reduce((a,x) => a + (x/t)*Math.log(x/t), 0); return h / Math.log(Math.max(2, Object.keys(W()).length || 6)); }}
-];
 const pctl = (arr, v) => { if (v == null || !arr.length) return null; let lo = 0, eq = 0; arr.forEach(x => { if (x < v) lo++; else if (x === v) eq++; });
   return Math.max(1, Math.min(99, Math.round(100 * (lo + eq/2) / arr.length))); };
-const EPI = {atk:['Devastador','pega más fuerte que casi todos'], acc:['Preciso','no regala disparos'], let:['Implacable','cierra cada kill'],
-  sur:['Inmortal','casi no muere'], agu:['Blindado','gana los intercambios de daño'], ver:['Polivalente','domina todo el arsenal']};
-const CORTO = {atk: 'ATA', acc: 'PRE', let: 'LET', sur: 'SUP', agu: 'AGU', ver: 'VER'}, VACIO = {rounds: 0, dmg: 0, dmgTaken: 0, kills: 0, deaths: 0, acc: null, weapons: {}};
+// ===== Los 6 atributos (desde el 2026-12-22): Ataque, Defensa, Destreza, Inteligencia, Agilidad y Aura =====
+// Cada uno junta 2 o 3 datos del servidor (c) con su peso (w). f = el dato, más alto es mejor; t = cómo se escribe; real = lo que se muestra si no es f.
+// 1) cada dato se compara con los jugadores de 30+ rondas (1 a 99); 2) se promedian con su peso; 3) ese promedio se compara otra vez (1 a 99).
+const MINR = 30, MINMOV = 10, NEUTRO = 50;        // rondas para ser parte de la comparación · rondas grabadas para medir Agilidad · lo que vale Agilidad sin medir
+const nu = (v, d = 0, s = '') => v == null || !isFinite(v) ? '—' : v.toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d}) + s;
+const porR = (p, x) => p.rounds ? x / p.rounds : null;
+const med10 = (p, ks) => p.rounds ? 10 * ks.reduce((t, k) => t + ((p.medals || {})[k] || 0), 0) / p.rounds : null;
+const mov = (p, k) => p.mov && p.mov.r >= MINMOV ? p.mov[k] : null;
+const reparto = p => { const v = Object.values(p.weapons || {}).map(w => w.kills || 0).filter(x => x > 0), t = v.reduce((a, b) => a + b, 0);
+  return t < 5 ? (p.rounds ? 0 : null) : -v.reduce((a, x) => a + (x/t) * Math.log(x/t), 0) / Math.log(7); };      // 0 = una sola arma · 1 = las 7 por igual
+function punteria(p, X) {                         // con cada arma, contra quienes usan esa misma arma: así no gana el que solo usa las fáciles
+  let t = 0, s = 0; for (const k in X.armas) { const w = (p.weapons || {})[k], l = X.armas[k]; if (!w || !(w.kills >= 5) || l.length < 6) continue; const q = Math.min(w.kills, 60); t += q; s += q * pctl(l, w.acc); }
+  return t ? s / t : pctl(X.acc, p.acc);
+}
+const RX = [
+  {k:'atk', n:'Ataque', ic:'⚔', col:'#ff6a3d', sub:'daño y kills por ronda', c:[
+    {w:.6, n:'Daño por ronda', f:p => porR(p, p.dmg), t:v => nu(v)},
+    {w:.4, n:'Kills por ronda', f:p => porR(p, p.kills), t:v => nu(v, 2)}]},
+  {k:'def', n:'Defensa', ic:'🛡', col:'#4e8dff', sub:'muere poco y cuesta botarlo', c:[
+    {w:.6, n:'Muertes por ronda', nota:'menos es mejor', f:p => p.rounds ? -p.deaths / p.rounds : null, t:v => nu(-v, 2)},
+    {w:.4, n:'Daño que aguanta por muerte', f:p => p.rounds ? p.dmgTaken / Math.max(1, p.deaths) : null, t:v => nu(v)}]},
+  {k:'des', n:'Destreza', ic:'🎯', col:'#5ef08a', sub:'puntería con cada arma', c:[
+    {w:.7, n:'Puntería por arma', nota:'contra quienes usan la misma arma', f:punteria, t:v => nu(v, 0, ' de 99')},
+    {w:.3, n:'Medallas de puntería', nota:'cada 10 rondas: Impressive, Accuracy, Midair, Headshot, Perforated', f:p => med10(p, ['IMPRESSIVE', 'ACCURACY', 'MIDAIR', 'HEADSHOT', 'PERFORATED']), t:v => nu(v, 1)}]},
+  {k:'int', n:'Inteligencia', ic:'🧠', col:'#c08bff', sub:'elige bien la pelea y el arma', c:[
+    {w:.4, n:'Daño hecho vs recibido', nota:'sobre 100% gana el intercambio', f:p => p.dmgTaken ? p.dmg / p.dmgTaken : null, t:v => nu(100 * v, 0, '%')},
+    {w:.3, n:'Reparto entre armas', nota:'usa el arma que toca, no siempre la misma', f:reparto, t:v => nu(100 * v, 0, '%')},
+    {w:.3, n:'Kills con combo', nota:'cada 10 rondas: remata cambiando de arma', f:p => med10(p, ['COMBOKILL']), t:v => nu(v, 2)}]},
+  {k:'agi', n:'Agilidad', ic:'⚡', col:'#3fd8e0', sub:'velocidad real en la partida', c:[
+    {w:.6, n:'Velocidad media', nota:'unidades por segundo; correr normal son 320', f:p => mov(p, 'v'), t:v => nu(v)},
+    {w:.4, n:'Tiempo a alta velocidad', nota:'más rápido que corriendo: strafe y rocket jump', f:p => mov(p, 's'), t:v => nu(v, 1, '%')}]},
+  {k:'aur', n:'Aura', ic:'✦', col:'#ffd23f', sub:'gana partidas y deja momentos épicos', c:[
+    {w:.6, n:'Victorias', nota:'con pocas partidas pesa menos', f:p => p.rounds ? (p.wins + 3) / (p.wins + p.losses + 6) : null, real:p => p.wins + p.losses ? p.wins / (p.wins + p.losses) : null, t:v => nu(100 * v, 0, '%')},
+    {w:.4, n:'Momentos épicos', nota:'cada 10 rondas: Excellent, Perfect, First Frag, Humiliation', f:p => med10(p, ['EXCELLENT', 'PERFECT', 'FIRSTFRAG', 'HUMILIATION']), t:v => nu(v, 1)}]}
+];
+// Los rasgos del arquetipo: el atributo más alto le da el apellido al tipo de jugador
+const EPI = {atk:['Devastador','pega más fuerte que casi todos'], def:['Blindado','cuesta un mundo botarlo'], des:['Certero','no regala disparos'],
+  int:['Estratega','elige bien cada pelea'], agi:['Veloz','nunca se queda quieto'], aur:['Imponente','pesa en cada partida']};
+const media = v => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+const mitad = v => v.length ? v.slice().sort((a, b) => a - b)[Math.floor(v.length / 2)] : null;
+// medir(jugadores de un modo, con sus datos de ese modo) → de(p) = {sc: {atk, def, des, int, agi, aur}, v: nivel de skill, est: true si Agilidad no está medida}
+function medir(L) {
+  const pares = L.filter(p => p.rounds >= MINR), X = {armas: {}, acc: pares.map(p => p.acc).filter(x => x != null)};
+  for (const k of ['rg', 'lg', 'rl', 'sg']) X.armas[k] = pares.map(p => (p.weapons || {})[k]).filter(w => w && w.kills >= 5).map(w => w.acc);
+  const V = RX.map(a => a.c.map(c => pares.map(p => c.f(p, X)).filter(x => x != null)));
+  const parte = (i, j, p) => pctl(V[i][j], RX[i].c[j].f(p, X));
+  const crudo = (i, p) => { let t = 0, s = 0; RX[i].c.forEach((c, j) => { const q = parte(i, j, p); if (q != null) { t += c.w; s += c.w * q; } }); return t ? Math.round(1e6 * s / t) / 1e6 : null; };      // redondeado: dos iguales quedan empatados
+  const B = RX.map((a, i) => pares.map(p => crudo(i, p)).filter(x => x != null)), I = k => RX.findIndex(a => a.k === k);
+  const cierra = f => { const sc = {}; let v = 0, est = false; RX.forEach((a, i) => { let s = pctl(B[i], f(i)); if (s == null && a.k === 'agi') { s = NEUTRO; est = true; } sc[a.k] = s; v += s || 0; }); return {sc, v, est}; };
+  return {pares, de: p => p.rounds ? cierra(i => crudo(i, p)) : {sc: {}, v: null, est: false},
+    grupo: P => cierra(i => media(P.map(p => crudo(i, p)).filter(x => x != null))),      // un equipo: el promedio de los suyos
+    promedio: () => cierra(i => media(B[i])).sc,
+    crudo: (k, p) => crudo(I(k), p),
+    detalle: (k, p) => RX[I(k)].c.map((c, j) => { const f = c.f(p, X), m = mitad(V[I(k)][j]); return {n: c.n, nota: c.nota || '', s: pctl(V[I(k)][j], f), t: f == null ? '—' : c.t(c.real ? c.real(p) : f), med: m == null ? '—' : c.t(m)}; })};
+}
+// los ejes medidos, del más alto al más bajo (Agilidad sin medir no compite)
+const ejes = d => RX.filter(a => d.sc[a.k] != null && !(d.est && a.k === 'agi')).sort((a, b) => d.sc[b.k] - d.sc[a.k]);
+const AGI_NOTA = `Agilidad todavía sin medir: sale de las repeticiones de sus partidas y hacen falta ${MINMOV} rondas grabadas. Mientras tanto cuenta como el promedio (${NEUTRO}).`;
+const CORTO = {atk: 'ATA', def: 'DEF', des: 'DES', int: 'INT', agi: 'AGI', aur: 'AUR'}, VACIO = {rounds: 0, dmg: 0, dmgTaken: 0, kills: 0, deaths: 0, wins: 0, losses: 0, acc: null, weapons: {}, medals: {}};
 const M = new Map(), N = new Map(), limpio = s => String(s || '').replace(/\^[0-9]/g, '').trim().toLowerCase();
 function preparar(d) {
-  D = d; M.clear(); N.clear(); const P = d.playstyles || {types: []}, L = (d.players || []).map(p => ({...VACIO, ...(p.modes || {}).ca, id: p.id, name: p.name, style: p.style}));
-  const pares = L.filter(p => p.rounds >= 30), vals = RX.map(a => pares.map(a.f).filter(x => x != null));
+  M.clear(); N.clear(); const P = d.playstyles || {types: []}, L = (d.players || []).map(p => ({...VACIO, ...(p.modes || {}).ca, id: p.id, name: p.name, style: p.style}));
+  const X = medir(L); PROM = X.promedio();
   for (const p of L) {
-    const o = {v: null, t: null, sc: {}, prov: p.rounds < 30, tipo: null, arq: null, rar: ''}, st = p.style;
+    const o = {v: null, t: null, sc: {}, est: false, prov: p.rounds < MINR, tipo: null, arq: null, rar: ''}, st = p.style;
     if (st && (st.matches || 0) >= (P.minMatches || 3)) o.tipo = P.types.find(t => t.id === st.primary) || null;
     if (p.rounds >= 10) {
-      let t = 0, k = 0; RX.forEach((a, i) => { const s = pctl(vals[i], a.f(p)); o.sc[a.k] = s; if (s != null) { t += s; k++; } });
-      if (k) { o.v = t; o.t = skTier(t); }
-      const alto = RX.filter(a => o.sc[a.k] != null).sort((a, b) => o.sc[b.k] - o.sc[a.k])[0]; if (alto) o.arq = o.tipo ? `${o.tipo.name} ${EPI[alto.k][0]}` : `${EPI[alto.k][0]} sin clase`;
+      Object.assign(o, X.de(p)); o.t = skTier(o.v);
+      const alto = ejes(o)[0]; if (alto) o.arq = o.tipo ? `${o.tipo.name} ${EPI[alto.k][0]}` : `${EPI[alto.k][0]} sin clase`;
     }
     if (o.tipo) o.rar = ((P.rarities || []).find(r => r.id === o.tipo.rarity) || {}).name || '';
     M.set(p.id, o); if (!N.has(limpio(p.name))) N.set(limpio(p.name), o);
   }
 }
-const NADA = {v: null, t: null, sc: {}, prov: true, tipo: null, arq: null, rar: ''};
+const NADA = {v: null, t: null, sc: {}, est: false, prov: true, tipo: null, arq: null, rar: ''};
 const placa = (d, rango = true) => d && d.v != null ? `<span class="nv${d.prov ? ' prov' : ''}" style="--c:${d.t.c};--c2:${d.t.c2}" title="${d.t.n} · ${d.v} de skill"><b>${d.v}</b>${rango ? `<i>${d.t.n}</i>` : ''}</span>` : rango ? '<span class="nv nada"><i>Sin nivel</i></span>' : '';
 const icono = (d, px = 20) => `<svg class="nvi" width="${px}" height="${px}" viewBox="0 0 24 24" aria-hidden="true" style="color:${d && d.tipo ? d.tipo.color : '#7d8590'}">${PSI[d && d.tipo ? d.tipo.id : 'nuevo'] || PSI.nuevo}</svg>`;
 function hex(d, col = '#ff6a3d') {                // el hexágono de atributos, chico
   const pt = (i, r) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [(100 + r * Math.cos(a)).toFixed(1), (92 + r * Math.sin(a)).toFixed(1)]; }, pol = f => RX.map((a, i) => pt(i, f(a)).join(',')).join(' ');
-  return `<svg class="nvh" viewBox="0 0 200 184" role="img" aria-label="Hexágono: ${RX.map(a => `${a.n} ${d.sc[a.k] ?? 'sin datos'}`).join(', ')}">${[20, 40, 60].map(r => `<polygon points="${pol(() => r)}" fill="none" stroke="rgba(255,255,255,${r === 60 ? .4 : .13})"/>`).join('')}
+  return `<svg class="nvh" viewBox="0 0 200 184" role="img" aria-label="Hexágono: ${RX.map(a => `${a.n} ${d.est && a.k === 'agi' ? 'sin medir' : d.sc[a.k] ?? 'sin datos'}`).join(', ')}">${[20, 40, 60].map(r => `<polygon points="${pol(() => r)}" fill="none" stroke="rgba(255,255,255,${r === 60 ? .4 : .13})"/>`).join('')}
     ${d.v == null ? '' : `<polygon points="${pol(a => .6 * Math.max(4, d.sc[a.k] ?? 0))}" fill="${col}" fill-opacity=".4" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`}
-    ${RX.map((a, i) => { const [x, y] = pt(i, 78); return `<text x="${x}" y="${+y - 1}" text-anchor="middle" font-size="12" font-weight="600" fill="#aab1bb">${CORTO[a.k]}</text><text x="${x}" y="${+y + 13}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${d.sc[a.k] ?? '–'}</text>`; }).join('')}</svg>`;
+    ${RX.map((a, i) => { const [x, y] = pt(i, 78); return `<text x="${x}" y="${+y - 1}" text-anchor="middle" font-size="12" font-weight="600" fill="#aab1bb">${CORTO[a.k]}</text><text x="${x}" y="${+y + 13}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${d.est && a.k === 'agi' ? '~' : ''}${d.sc[a.k] ?? '–'}</text>`; }).join('')}</svg>`;
 }
-return {preparar, de: id => M.get(id) || NADA, deNombre: n => N.get(limpio(n)) || null, placa, icono, hex};
+return {preparar, de: id => M.get(id) || NADA, deNombre: n => N.get(limpio(n)) || null, placa, icono, hex, prom: () => PROM, medir, ejes, RX, SK_TIERS, skTier, pctl, EPI, MINR, AGI_NOTA};
 })();

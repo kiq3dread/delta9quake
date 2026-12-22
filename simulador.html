@@ -566,7 +566,7 @@ main:not(.real) #reales{display:none!important}
 <script src="mapas_lista.js?v=8"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=17"></script>
-<script src="nivel.js?v=1"></script>
+<script src="nivel.js?v=2"></script>
 <script src="buscador.js?v=1"></script>
 <script src="menu.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
@@ -1904,44 +1904,33 @@ let YO = {logged: false}, GUARDA = false, guardando = false, eligiendo = false;
 const LOCAL = 'd9-personaje';                     // respaldo en este navegador si todavía no hay base de datos
 const pedir = (u, o) => fetch(u, Object.assign({credentials: 'same-origin'}, o)).then(r => r.json().catch(() => null).then(j => ({ok: r.ok && !!j, j}))).catch(() => ({ok: false, j: null}));
 const yoP = () => YO.logged && YO.sh ? (D.players || []).find(p => p.sh === YO.sh) || null : null;
-// hexágono: los mismos 6 atributos de Estadísticas (stats.html, RX): percentil entre los jugadores de CA con 30+ rounds
-const EJES = [['Ataque', c => c.rounds ? c.dmg / c.rounds : null, 'daño por round'], ['Precisión', c => c.acc, 'precisión total'], ['Letalidad', c => c.rounds ? c.kills / c.rounds : null, 'kills por round'],
-  ['Supervivencia', c => c.rounds ? -c.deaths / c.rounds : null, 'muere poco'], ['Aguante', c => c.dmgTaken ? c.dmg / c.dmgTaken : null, 'daño hecho contra recibido'],
-  ['Versatilidad', c => { const v = Object.values(c.weapons || {}).map(w => w.kills || 0).filter(x => x > 0), t = v.reduce((a, x) => a + x, 0); return t < 5 ? null : -v.reduce((a, x) => a + x / t * Math.log(x / t), 0) / Math.log(Math.max(2, Object.keys(D.weaponNames || {}).length || 6)); }, 'reparte kills entre armas']];
-const RANGOS = [[0, 'Novato', '#b8743c'], [100, 'Soldado', '#d5dbe3'], [200, 'Veterano', '#ffcc33'], [300, 'Élite', '#5fe3f0'], [400, 'Maestro', '#c08bff'], [500, 'Leyenda', '#ff5a3d']];
-const pctl = (l, v) => { if (v == null || !l.length) return null; let lo = 0, eq = 0; l.forEach(x => { if (x < v) lo++; else if (x === v) eq++; }); return clamp(Math.round(100 * (lo + eq / 2) / l.length), 1, 99); };
-function hexagono(c) {
-  if (!(c.rounds >= 10)) return null;
-  const otros = D.players.map(p => p.modes && p.modes.ca).filter(x => x && x.rounds >= 30), prom = [];
-  const v = EJES.map(([, f], i) => { const l = otros.map(f).filter(x => x != null); prom[i] = l.length ? pctl(l, l.reduce((a, x) => a + x, 0) / l.length) : 0; return pctl(l, f(c)); });
-  const total = v.reduce((a, x) => a + (x || 0), 0);
-  return {v, prom, total, rango: RANGOS.reduce((r, x) => total >= x[0] ? x : r)};
-}
+// hexágono: los mismos 6 atributos de Estadísticas (nivel.js), contra los jugadores de CA con 30+ rounds
+const EJES = D9NV.RX;
 function dibujoHex(h) {
   const cx = 170, cy = 128, R = 78, pt = (i, r) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
   const poli = f => EJES.map((_, i) => pt(i, R * f(i) / 100).map(n => n.toFixed(1)).join(',')).join(' ');
-  return `<svg class="hex" viewBox="0 0 340 262" role="img" aria-label="Hexágono: ${EJES.map(([n], i) => `${n} ${h.v[i] ?? 'sin datos'}`).join(', ')}">
+  return `<svg class="hex" viewBox="0 0 340 262" role="img" aria-label="Hexágono: ${EJES.map(a => `${a.n} ${h.est && a.k === 'agi' ? 'sin medir' : h.sc[a.k] ?? 'sin datos'}`).join(', ')}">
     ${[25, 50, 75, 100].map(q => `<polygon points="${poli(() => q)}" class="hr${q === 100 ? ' fuera' : ''}"/>`).join('')}${EJES.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="hr"/>`; }).join('')}
-    <polygon points="${poli(i => Math.max(4, h.prom[i]))}" class="hp"/><polygon points="${poli(i => Math.max(4, h.v[i] || 0))}" class="hv"/>
-    ${EJES.map(([n], i) => { const [x, y] = pt(i, R + 12), lado = i % 3 === 0 ? 'middle' : i < 3 ? 'start' : 'end', dy = i === 0 ? -16 : i === 3 ? 10 : 0; return `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${lado}" class="hn">${n}</text><text x="${x.toFixed(1)}" y="${(y + dy + 15).toFixed(1)}" text-anchor="${lado}" class="hx">${h.v[i] ?? '—'}</text>`; }).join('')}</svg>`;
+    <polygon points="${poli(i => Math.max(4, D9NV.prom()[EJES[i].k] || 0))}" class="hp"/><polygon points="${poli(i => Math.max(4, h.sc[EJES[i].k] || 0))}" class="hv"/>
+    ${EJES.map((a, i) => { const [x, y] = pt(i, R + 12), lado = i % 3 === 0 ? 'middle' : i < 3 ? 'start' : 'end', dy = i === 0 ? -16 : i === 3 ? 10 : 0; return `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${lado}" class="hn">${a.n}</text><text x="${x.toFixed(1)}" y="${(y + dy + 15).toFixed(1)}" text-anchor="${lado}" class="hx">${h.est && a.k === 'agi' ? '~' : ''}${h.sc[a.k] ?? '—'}</text>`; }).join('')}</svg>`;
 }
 function fichaMia(p, mio) {              // nick, avatar con su leyenda y el resumen de CA de quien inició sesión
   const c = (p.modes && p.modes.ca) || {}, st = p.style && p.style.primary, pj = D9P.POR_ID[mio], T = TIPOS[st] && ARQ[st] ? TIPOS[st] : null;
-  const num = (v, d) => v == null || !isFinite(v) ? '—' : v.toFixed(d), hay = c.matches > 0, h = hexagono(c);
+  const num = (v, d) => v == null || !isFinite(v) ? '—' : v.toFixed(d), hay = c.matches > 0, nh = D9NV.de(p.id), h = nh.v == null ? null : nh;
   const datos = [['Daño/round', hay ? num(c.dmgPerRound, 0) : '—'], ['Precisión', hay && c.acc ? num(c.acc, 1) + '%' : '—'], ['K/D', hay ? num(c.kills / Math.max(1, c.deaths), 2) : '—'],
     ['Victorias', hay ? num(100 * c.wins / c.matches, 0) + '%' : '—'], ['Partidas', c.matches || 0], ['ELO CA', c.elo ?? p.elo ?? '—']];
   const armas = Object.entries(c.weapons || {}).filter(([k, w]) => ARMAS[k] && w.kills > 0).sort((x, y) => y[1].kills - x[1].kills), kills = armas.reduce((s, [, w]) => s + w.kills, 0);
   const skills = [];
   if (T) skills.push(['⚔', ARQ[st].hA, ARQ[st].ata], ['🛡', ARQ[st].hD, ARQ[st].def]);
-  if (h) { const m = Math.max(...h.v.map(x => x || 0)), i = h.v.indexOf(m); if (i >= 0) skills.push(['★', 'Tu fuerte', `${EJES[i][0].toLowerCase()} (${EJES[i][2]}), mejor que el ${m}% del servidor.`]); }
+  if (h) { const a = D9NV.ejes(h)[0]; if (a) skills.push(['★', 'Tu fuerte', `${a.n.toLowerCase()} (${a.sub}), mejor que el ${h.sc[a.k]}% del servidor.`]); }
   const med = Object.entries(c.medals || {}).filter(([k, n]) => MED_REAL[k] && n).sort((x, y) => y[1] - x[1]).slice(0, 4);
-  $('#mio-f').innerHTML = `<div class="mio-n"><div>${D9B.foto(p.id, limpio(p.name))}<strong>${esc(limpio(p.name))}</strong></div><div>${h ? `<span style="--c:${h.rango[2]}" title="Nivel de skill: la suma del hexágono, máximo 594">${h.rango[1]} <b>${h.total}</b></span>` : ''}${T ? `<span style="--c:${T.color}" title="Tipo de jugador">${esc(T.name)}</span>` : ''}<a href="stats.html#p-${p.id}">Ver perfil completo</a></div></div>
+  $('#mio-f').innerHTML = `<div class="mio-n"><div>${D9B.foto(p.id, limpio(p.name))}<strong>${esc(limpio(p.name))}</strong></div><div>${h ? `<span style="--c:${h.t.c}" title="Nivel de skill: la suma del hexágono, máximo 594">${h.t.n} <b>${h.v}</b></span>` : ''}${T ? `<span style="--c:${T.color}" title="Tipo de jugador">${esc(T.name)}</span>` : ''}<a href="stats.html#p-${p.id}">Ver perfil completo</a></div></div>
     <div class="mio-c"><small>Avatar</small><canvas width="18" height="22"></canvas><b>${esc(pj.nombre)}</b><em>${esc(pj.titulo)}</em><p>${esc(pj.historia)}</p></div>
     <div class="mio-d"><dl class="mio-s">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${armas.length ? `<h3>Armas <small>precisión y parte de sus kills</small></h3><ul class="mio-a">${armas.slice(0, 4).map(([k, w]) => `<li style="--c:${ARMAS[k].col}"><b>${ARMAS[k].nom}</b><i><i style="width:${Math.min(100, w.acc || 0)}%"></i></i><span>${num(w.acc, 1)}%</span><small>${Math.round(100 * w.kills / kills)}% kills</small></li>`).join('')}</ul>` : ''}
       <h3>Skills</h3>${skills.length ? `<ul class="mio-k">${skills.map(([i, n, d]) => `<li><b>${i} ${esc(n)}:</b> ${esc(d)}</li>`).join('')}</ul>` : '<p class="muted">Juega más partidas para descubrir tu tipo.</p>'}
       ${med.length ? `<div class="mio-m">${med.map(([k, n]) => `<span title="${MED_REAL[k][2]}"><i>${MED_REAL[k][0]}</i> ${MED_REAL[k][1]} x${n}</span>`).join('')}</div>` : ''}</div>
-    <div class="mio-h6"><h3>Atributos</h3>${h ? dibujoHex(h) + `<small>De 1 a 99 contra los jugadores del server. Punteado: el promedio.${c.rounds < 30 ? ' Provisional: menos de 30 rounds.' : ''}</small>` : '<p class="muted">El hexágono aparece con 10 rounds de Clan Arena.</p>'}</div>`;
+    <div class="mio-h6"><h3>Atributos</h3>${h ? dibujoHex(h) + `<small>De 1 a 99 contra los jugadores del server. Punteado: el promedio.${c.rounds < 30 ? ' Provisional: menos de 30 rounds.' : ''}${h.est ? ' ~ ' + D9NV.AGI_NOTA : ''}</small>` : '<p class="muted">El hexágono aparece con 10 rounds de Clan Arena.</p>'}</div>`;
   D9P.animar($('#mio-f canvas'), mio, 'r', colorTipo(st), 1);      // tu avatar haciendo sus poses
 }
 function pintarMio(aviso) {

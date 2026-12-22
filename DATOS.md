@@ -121,17 +121,24 @@ Las condiciones de cada tipo están en `TIPOS`, dentro de `estilos.py`. Los íco
 
 ## Perfil de juego (hexágono, ataque/defensa, skills y arquetipo)
 
-Se calcula **en el navegador** (`stats.html`, función `playStyle`), con los datos del modo elegido que ya trae `players[].modes[modo]`. No necesita campos nuevos en `stats.json`.
+Se calcula **en el navegador**, con los datos del modo elegido que ya trae `players[].modes[modo]`. El único campo aparte es la velocidad, `players[].modes.ca.mov` (ver Agilidad).
 
-- **Comparación:** jugadores del mismo modo con **30 o más rondas** ("servidor"). Cada atributo es el percentil (1–99) del jugador entre ellos. Se dibuja una línea fantasma con el promedio del servidor. En Miembros, el hexágono del clan usa el promedio de los miembros (de `members` o con Δ9 en el tag) con 30+ rondas.
-- **Atributos (`RX`):** Ataque = `dmg/rounds` · Precisión = `acc` · Letalidad = `kills/rounds` · Supervivencia = `-deaths/rounds` · Aguante = `dmg/dmgTaken` · Versatilidad = entropía de las kills por arma (mínimo 5 kills).
+- **Dónde está el cálculo:** solo en **`nivel.js`** (`RX`, `medir`). Lo usan `stats.html`, `simulador.html` y `jugar.html`: al cambiarlo, subir el `?v=` en las tres.
+- **Comparación:** jugadores del mismo modo con **30 o más rondas** ("servidor"). Cada dato se compara con ellos (percentil 1–99), los datos de un atributo se promedian con su peso y ese promedio se compara otra vez (1–99). Se dibuja una línea fantasma con el promedio del servidor. En Miembros, el hexágono del clan usa el promedio de los miembros (de `members` o con Δ9 en el tag) con 30+ rondas.
+- **Atributos (desde el 2026-12-22):**
+  - **Ataque** = daño por ronda (60 %) + kills por ronda (40 %).
+  - **Defensa** = muertes por ronda, menos es mejor (60 %) + daño recibido por cada muerte (40 %).
+  - **Destreza** = precisión con rail, LG, rocket y shotgun, cada una contra quienes usan esa arma (70 %; 5+ kills, si no, precisión total) + medallas de puntería por ronda (30 %: `IMPRESSIVE`, `ACCURACY`, `MIDAIR`, `HEADSHOT`, `PERFORATED`).
+  - **Inteligencia** = daño hecho / recibido (40 %) + reparto de kills entre armas (30 %) + `COMBOKILL` por ronda (30 %).
+  - **Agilidad** = velocidad media (60 %) + tiempo a más de 380 unidades por segundo (40 %). Correr normal son 320. Solo Clan Arena.
+  - **Aura** = victorias, `(ganadas + 3) / (partidas + 6)` para que pocas partidas pesen menos (60 %) + momentos épicos por ronda (40 %: `EXCELLENT`, `PERFECT`, `FIRSTFRAG`, `HUMILIATION`).
 - **Cuadro General (`ovrBox`):** suma de los 6 percentiles (máx. 594) y diferencia porcentual contra la suma del promedio del servidor.
-- **Nivel de skill (`skillOf`, `SK_TIERS`):** la misma suma de percentiles, calculada para cada jugador con 10+ rondas y guardada en caché por modo. Rangos cada 100: Novato, Soldado, Veterano, Élite, Maestro, Leyenda.
+- **Nivel de skill (`skillOf` en `stats.html`, `SK_TIERS` en `nivel.js`):** la misma suma de percentiles, calculada para cada jugador con 10+ rondas y guardada en caché por modo. Rangos cada 100: Novato, Soldado, Veterano, Élite, Maestro, Leyenda.
 - **Umbrales:** menos de 10 rondas → solo aviso; 10–29 → referencial, sin skills; 30+ → completo.
+- **Agilidad sin medir (`est`):** con menos de 10 rondas grabadas vale 50, se muestra «~50» y no compite como mejor ni peor atributo.
 - **Skills clave:** atributo ≥ 75; arma certera (rg, lg, rl o sg con 20+ kills y percentil ≥ 75 entre 8+ usuarios); medalla con percentil ≥ 80 por ronda y 3+ medallas; tipos de jugador desbloqueados. Se muestran hasta 4.
-- **Arquetipo:** `playstyles` (tipo principal, desde `players[].style`) + rasgo del atributo más alto (`EPI` en `stats.html`).
+- **Arquetipo:** `playstyles` (tipo principal, desde `players[].style`) + rasgo del atributo más alto (`EPI` en `nivel.js`): Devastador, Blindado, Certero, Estratega, Veloz o Imponente.
 - **Rendimiento del clan (Miembros, función `clanStats`):** partidas del clan = los miembros juegan en el mismo equipo (si hay miembros en ambos lados es interna y no cuenta para ganadas y perdidas). Las recomendaciones del entrenador salen de los mismos atributos (`RX`), de la precisión por arma (5+ kills), de los resultados recientes y de los mapas con 3+ partidas.
-- Si en el futuro el servidor registra velocidad, rocket jumps o ítems tomados (armaduras y mega), se pueden sumar ejes como "Movilidad" y "Control de ítems" agregándolos a `RX`.
 
 ## Cómo se va a llenar (plan acordado con yisus, 2026-12-01)
 
@@ -168,6 +175,7 @@ Los escribe `rounds_web.py` (PC del clan, lo llama `publicar_web.py`) desde las 
 
 - **`rounds/<id>.json`**: `{v, date, map, p: [sh...], mov: 0|1, rounds: [...]}`. Cada round: `n` número, `w` quién ganó (`r`, `b`, `e` empate), `s` segundos desde el primer golpe, `k` kills en orden `[segundo, quién (índice en p, -1 nadie), a quién, arma, 1 si era de su equipo]`, `d` `[daño hecho, recibido]` por jugador (`null` = no jugó) y `m` medallas. El daño es aproximado: la suma puede variar un poco del total de la partida.
 - **`rounds/<id>-mov.json`**: la repetición. Posición de cada jugador 5 veces por segundo, hacia dónde mira (pasos de 9 grados), arma en la mano, proyectiles, disparos, golpes y muertes. El formato exacto está al comienzo de `rounds_web.py`.
+- **`rounds/agilidad.json`**: lo que se movió cada jugador, acumulado de todas sus repeticiones (también las que ya se borraron). Lo escribe `agilidad_web.py`, llamado por `publicar_web.py`, y de ahí sale `players[].modes.ca.mov` = `{r: rondas grabadas, v: velocidad media en unidades por segundo, s: % del tiempo a más de 380}`. No borrarlo: lo antiguo no se puede volver a medir.
 - **`rounds/mapas/<mapa>.json`**: el piso del mapa, hecho con los lugares que pisaron los jugadores; se completa con cada partida.
 - **`mapas/<mapa>.webp`** y **`mapas/indice.json`**: el dibujo de cada mapa del simulador y, por mapa, dónde va (`x`, `y`, `w`, `h`, `giro`), sus jump pads (`pads`) y portales (`tele`). Se generan aparte en el PC del server; un mapa nuevo usa el piso aprendido hasta que se genere su imagen.
 - **`mapas/3d/<mapa>.bin`** y **`.webp`**: el mapa en 3D para la primera persona del simulador (`fps.js`). El `.bin` va en gzip: largo de la cabecera (4 bytes), cabecera JSON, puntos de 20 bytes e índices de 32 bits; el `.webp` trae las texturas y, después, las luces, en cuadros de 128 px. Se generan en el PC del server con `mapas_3d.py`; un mapa sin estos archivos solo tiene la cámara aérea.
