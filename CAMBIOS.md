@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador: 14 personajes nuevos con voces propias (`personajes.js`, `api/personaje.js`, `voces/*.d9v`)**
+- Rapero, Flaite, Zorrón, Che, Gordo, Pajero, Oficinista, Musculoso, Alien, Payaso, Therian, Otaku, Karateca y Maraca. Son dibujos propios de 16×20 como los demás, toman el color del equipo y cada uno tiene su leyenda cómica de guerrero de la arena.
+- Son para todos y se eligen en «Cambiar avatar», pero nadie los recibe por defecto (`serie: 2`): a quien nunca eligió personaje no le cambia el que tenía.
+- Cada uno tiene 11 frases (2 de dolor, 3 al celebrar, 2 de habilidad, 2 al caer y 2 al ganar) en chileno; el Che habla argentino y el Otaku mezcla japonés y frases de anime y videojuegos. Son voces sintéticas hechas para el sitio: no hay audio sacado de videos ni voces de personas reales.
+- Los archivos de voz solo se descargan para los personajes que están peleando.
+
 **Jugar online: conexión directa al PC del clan por No-IP, con Cloudflare de respaldo (`online.js?v=4`)**
 - El juego prueba primero `https://delta9.servebeer.com:27970` (el No-IP del PC, con certificado de Let's Encrypt que se renueva solo). Si no responde en 2,5 s, usa el túnel de Cloudflare como antes. Menos ping y una dirección que no cambia al reiniciar.
 - En el PC (fuera del repo): `servidor_online.py` atiende también con https en el puerto 27970 y deja el túnel en 127.0.0.1:27969; `certificado.py` y la tarea «Delta9 certificado jugar online» renuevan el certificado; reglas de firewall para TCP 27970 y 80. Todo explicado en `C:\Delta9_prueba\online\MANUAL_ONLINE.md`.
