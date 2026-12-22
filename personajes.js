@@ -1,6 +1,8 @@
 /* Mini personajes de Delta 9: dibujos propios del clan, en pixel art de 16x20 (miran a la derecha).
    Letras comunes: C color del equipo, c su sombra, V color del arquetipo (ojos o visor). El resto, en la paleta de cada uno.
-   Uso: D9P.dibujar(ctx, id, lado, colorArquetipo, x, y, escala, cuadro, mira)   cuadro: 0 quieto, 1 y 2 caminando. */
+   Uso: D9P.dibujar(ctx, id, lado, colorArquetipo, x, y, escala, cuadro, mira)
+   cuadro: 0 quieto, 1 y 2 caminando, 3 agachado, 4 en el aire, 5 disparando, 6 tendido (muerto), 7 recibe un golpe.
+   Las poses 3 a 7 salen del mismo dibujo, así sirven para todos los personajes. D9P.cara: el busto para el cuadro de la cara. */
 (function () {
   'use strict';
   const W = 16, H = 20;
@@ -120,7 +122,7 @@
     if (cache[k]) return cache[k];
     const pal = Object.assign({V: visor}, p.pal, EQ[lado] || EQ.r);
     let g = p.px.map(f => f.split(''));
-    if (cuadro && p.pies === 'anda') {            // levanta un pie por vez
+    if ((cuadro === 1 || cuadro === 2) && p.pies === 'anda') {      // levanta un pie por vez
       const n = g.map(f => f.slice());
       for (let y = 15; y < H; y++) for (let x = 0; x < W; x++) {
         if ((x < 8) !== (cuadro === 1)) continue;
@@ -132,17 +134,79 @@
     } else if (cuadro === 2 && p.pies === 'flota') {
       for (let y = 15; y < H; y++) g[y] = ['.', ...g[y].slice(0, W - 1)];
     }
-    const hay = (x, y) => y >= 0 && y < H && x >= 0 && x < W && g[y][x] !== '.';
-    const c = document.createElement('canvas'); c.width = W + 2; c.height = H + 2;
+    g = pose(g, cuadro);
+    return cache[k] = pintar(g, pal);
+  }
+  const vacia = () => Array(W).fill('.');
+  const corre = (f, d) => d < 0 ? [...f.slice(-d), ...Array(-d).fill('.')] : [...Array(d).fill('.'), ...f.slice(0, W - d)];
+  function pose(g, cuadro) {                       // poses hechas moviendo filas del mismo dibujo
+    if (cuadro === 3) return [vacia(), vacia(), vacia(), ...g.slice(0, 15), ...g.slice(18)];      // agachado: las rodillas se doblan y el cuerpo baja
+    if (cuadro === 4) {                           // en el aire: recoge las piernas y las abre
+      const n = [...g.slice(0, 17), g[18], g[19], vacia()];
+      for (const y of [17, 18]) n[y] = n[y].map((_, x) => x < 8 ? (n[y][x + 1] && x + 1 < 8 ? n[y][x + 1] : '.') : (x > 8 ? n[y][x - 1] : '.'));
+      return n;
+    }
+    if (cuadro === 5) return g.map((f, y) => y < 15 ? corre(f, -1) : f);      // dispara: el torso se va hacia atrás
+    if (cuadro === 7) return g.map((f, y) => y < 8 ? corre(f, -1) : f);      // golpe: la cabeza se va hacia atrás
+    if (cuadro === 6) return Array.from({length: W}, (_, y) => Array.from({length: H}, (_, x) => g[x][W - 1 - y]));      // tendido de espaldas: la cabeza atrás y la cara hacia arriba
+    return g;
+  }
+  // lienzo con borde oscuro, luz arriba y sombra a la derecha (mide lo que mida g)
+  function pintar(g, pal) {
+    const h = g.length, w = g[0].length, hay = (x, y) => y >= 0 && y < h && x >= 0 && x < w && g[y][x] !== '.';
+    const c = document.createElement('canvas'); c.width = w + 2; c.height = h + 2;
     const q = c.getContext('2d');
-    for (let y = -1; y <= H; y++) for (let x = -1; x <= W; x++) {
+    for (let y = -1; y <= h; y++) for (let x = -1; x <= w; x++) {
       if (!hay(x, y)) {
         if (hay(x - 1, y) || hay(x + 1, y) || hay(x, y - 1) || hay(x, y + 1)) { q.fillStyle = '#08090b'; q.fillRect(x + 1, y + 1, 1, 1); }
         continue;
       }
       const ch = g[y][x]; let col = pal[ch] || '#ff00ff';
-      if (ch !== 'V') { if (!hay(x, y - 1)) col = mezcla(col, 255, .22); else if (!hay(x + 1, y)) col = mezcla(col, 0, .22); }
+      if (!'VXQRr'.includes(ch)) { if (!hay(x, y - 1)) col = mezcla(col, 255, .22); else if (!hay(x + 1, y)) col = mezcla(col, 0, .22); }
       q.fillStyle = col; q.fillRect(x + 1, y + 1, 1, 1);
+    }
+    return c;
+  }
+  // la cara de cerca, al doble de detalle, como la del marcador de los shooters de los 90.
+  // gesto: normal, izq, der (mira a un lado), dolor (cierra los ojos), grita (golpe fuerte), risa, enojo, muerto. herida: 0 a 4 (manchas de sangre)
+  function cara(id, lado, visor, gesto, herida) {
+    const p = POR_ID[id] || LISTA[0], k = ['cara', p.id, lado, visor, gesto, herida].join('|');
+    if (cache[k]) return cache[k];
+    const pal = Object.assign({V: visor, X: '#14090a', Q: '#fffaf0', R: '#b3121a', r: '#6e0a10'}, p.pal, EQ[lado] || EQ.r);
+    const base = p.px.map(f => f.split('')), ojos = [];
+    base.forEach((f, y) => { if (y < 12) f.forEach((ch, x) => { if (ch === 'V') ojos.push([y, x]); }); });
+    const ey = Math.max(...ojos.map(o => o[0])), y0 = base.findIndex(f => f.some(ch => ch !== '.')), y1 = Math.min(H - 1, ey + 3);
+    const ox0 = Math.min(...ojos.map(o => o[1])), ox1 = Math.max(...ojos.map(o => o[1]));      // de lado a lado solo la cabeza: los ojos y 3 pixeles por lado
+    let x0 = W, x1 = 0; for (let y = y0; y <= y1; y++) base[y].forEach((ch, x) => { if (ch !== '.' && x >= ox0 - 3 && x <= ox1 + 3) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); } });
+    const g = []; for (let y = y0; y <= y1; y++) for (const _ of [0, 1]) { const f = []; for (let x = x0; x <= x1; x++) f.push(base[y][x], base[y][x]); g.push(f); }      // al doble
+    const h = g.length, w = g[0].length, en = (y, x) => y >= 0 && y < h && x >= 0 && x < w && g[y][x] !== '.';
+    const pon = (y, x, ch) => { if (en(y, x)) g[y][x] = ch; };
+    const bloques = ojos.map(([y, x]) => [(y - y0) * 2, (x - x0) * 2]), piel = (y, x) => { const a = base[y - 1] && base[y - 1][x]; return a && a !== '.' && a !== 'V' ? a : 'X'; };
+    const by = Math.max(...bloques.map(b => b[0])), bx0 = Math.min(...bloques.map(b => b[1])), bx1 = Math.max(...bloques.map(b => b[1])) + 1, bm = Math.round((bx0 + bx1) / 2), boca = by + 4;
+    bloques.forEach(([y, x], i) => {
+      const s = piel(ojos[i][0], ojos[i][1]);
+      if (gesto === 'izq') { g[y][x] = g[y + 1][x] = 'X'; }
+      else if (gesto === 'der') { g[y][x + 1] = g[y + 1][x + 1] = 'X'; }
+      else if (gesto === 'dolor') { g[y][x] = g[y][x + 1] = s; g[y + 1][x] = g[y + 1][x + 1] = 'X'; }
+      else if (gesto === 'grita') { g[y][x] = g[y][x + 1] = g[y + 1][x] = 'Q'; g[y + 1][x + 1] = 'X'; pon(y - 1, x, 'Q'); pon(y - 1, x + 1, 'Q'); }
+      else if (gesto === 'risa') { g[y][x] = g[y][x + 1] = 'X'; }
+      else if (gesto === 'enojo') { const adentro = x < bm ? x + 1 : x; pon(y - 1, x, 'X'); pon(y - 1, x + 1, 'X'); g[y][adentro] = 'X'; }
+      else if (gesto === 'muerto') { g[y][x] = g[y + 1][x + 1] = 'X'; g[y][x + 1] = g[y + 1][x] = s; }
+    });
+    if (gesto === 'grita') for (let y = boca; y < boca + 3; y++) for (let x = bm - 2; x < bm + 2; x++) pon(y, x, y === boca + 2 && x > bm - 2 && x < bm + 1 ? 'R' : 'X');
+    if (gesto === 'risa') { for (let x = bx0 - 1; x <= bx1 + 1; x++) { pon(boca, x, x === bx0 - 1 || x === bx1 + 1 ? 'X' : 'Q'); pon(boca + 1, x, 'X'); } pon(boca - 1, bx0 - 1, 'X'); pon(boca - 1, bx1 + 1, 'X'); }
+    if (gesto === 'enojo' || gesto === 'dolor') for (let x = bm - 2; x < bm + 2; x++) pon(boca + (gesto === 'dolor' ? 1 : 0), x, 'X');
+    if (gesto === 'muerto') for (let x = bm - 1; x < bm + 1; x++) { pon(boca, x, 'X'); pon(boca + 1, x, 'X'); }
+    if (herida) {                                 // siempre en los mismos lugares para cada personaje
+      let r = [...p.id].reduce((a, ch) => a * 31 + ch.charCodeAt(0) >>> 0, 7);
+      const sitios = []; g.forEach((f, y) => f.forEach((ch, x) => { if (ch !== '.' && !'VXQRr'.includes(ch)) sitios.push([y, x]); }));
+      for (let i = 0; i < herida * 5 && sitios.length; i++) { r = (r * 1103515245 + 12345) >>> 0; const [y, x] = sitios.splice(r % sitios.length, 1)[0]; g[y][x] = i % 3 ? 'R' : 'r'; if (herida > 2 && en(y + 1, x) && !'VXQ'.includes(g[y + 1][x])) g[y + 1][x] = 'r'; }
+    }
+    const c = pintar(g, pal);
+    if (gesto === 'muerto') {                     // gris
+      const q = c.getContext('2d'), d = q.getImageData(0, 0, c.width, c.height);
+      for (let i = 0; i < d.data.length; i += 4) { const m = (d.data[i] + d.data[i + 1] + d.data[i + 2]) / 3; d.data[i] = d.data[i] * .25 + m * .75; d.data[i + 1] = d.data[i + 1] * .25 + m * .75; d.data[i + 2] = d.data[i + 2] * .25 + m * .75; }
+      q.putImageData(d, 0, 0);
     }
     return cache[k] = c;
   }
@@ -150,8 +214,8 @@
   function dibujar(ctx, id, lado, visor, x, y, esc, cuadro, mira) {
     const c = lienzo(id, lado, visor, cuadro || 0);
     ctx.save(); ctx.imageSmoothingEnabled = false;
-    if (mira < 0) { ctx.translate(x + W * esc + esc, y - esc); ctx.scale(-1, 1); } else ctx.translate(x - esc, y - esc);
-    ctx.drawImage(c, 0, 0, (W + 2) * esc, (H + 2) * esc);
+    if (mira < 0) { ctx.translate(x + (c.width - 1) * esc, y - esc); ctx.scale(-1, 1); } else ctx.translate(x - esc, y - esc);
+    ctx.drawImage(c, 0, 0, c.width * esc, c.height * esc);
     ctx.restore();
   }
   function icono(ctx, tipo, col, x, y, esc) {
@@ -195,5 +259,5 @@
   LISTA.forEach(p => { [p.titulo, p.historia] = HISTORIAS[p.id]; });
   const LIBRES = LISTA.filter(p => !p.thc && !p.serie), porDefecto = pid => LIBRES[(Number(pid) || 0) % LIBRES.length].id;
 
-  window.D9P = {W, H, LISTA, POR_ID, ICONOS, dibujar, icono, porDefecto};
+  window.D9P = {W, H, LISTA, POR_ID, ICONOS, dibujar, icono, porDefecto, cara};
 })();

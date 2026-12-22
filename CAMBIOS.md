@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar (1v1 y online): más animaciones de los avatares y la cara con emociones (`personajes.js?v=5`, `online.js?v=9`, `api/_beta/jugar.html`)**
+- Poses nuevas para todos los personajes, sacadas del mismo dibujo de cada uno: agachado de verdad (antes el dibujo solo se aplastaba; ahora doblan las rodillas y el arma baja con las manos), en el aire con las piernas recogidas, retroceso al disparar, la cabeza hacia atrás al recibir un golpe y tendido de espaldas al morir.
+- El que cae queda tendido donde murió unos 4 segundos y después se hunde en el piso (antes desaparecía). El que gana el round o hace la kill da unos saltitos de festejo.
+- Cuadro con la cara del avatar abajo al centro, entre energía y armadura, al estilo de los shooters de los 90: mira para los lados, cierra los ojos con cada golpe, grita con los golpes fuertes, se ríe al hacer una kill, frunce el ceño si dispara mucho rato seguido, se va llenando de manchas de sangre a medida que baja la energía y queda gris al morir. Es la cara de cerca del mismo personaje, al doble de detalle; el borde va con el color del equipo.
+- Todo es dibujo propio hecho con código a partir de los personajes del simulador.
+
 **Jugar online: 10 frases nuevas del anunciador y arreglo de los sonidos al morir (`online.js?v=8`, `sonido.js?v=12`, `voces/locutor.d9v` v7)**
 - Frases nuevas, con la misma voz de Windows y el mismo proceso que las demás (las 25 de antes quedan idénticas, byte por byte): VOTE CALLED y VOTE PASSED / VOTE FAILED en la votación de mapa; PREPARE TO FIGHT al empezar la previa; MATCH POINT cuando un equipo queda a un round de ganar; LAST ONE STANDING cuando quedas solo en tu equipo en Clan Arena; y en el 1v1 rotativo YOU HAVE TAKEN THE LEAD, TIED FOR THE LEAD, YOU HAVE LOST THE LEAD (por rounds ganados) y NEW CHALLENGER cuando entra el siguiente de la cola.
 - Arreglo: una función del 1v1 rotativo se llamaba igual que la que ubica de qué lado suena una voz, y cada muerte cortaba el aviso a la mitad: no sonaban la campana de tu kill, MULTI KILL, UNSTOPPABLE, HUMILIATION ni la voz del que cae, y los golpes fuertes no se quejaban. Ahora suenan.

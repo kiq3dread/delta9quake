@@ -213,7 +213,7 @@
   <div id="capa" hidden><div class="tarj" id="tarj"></div></div>
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
 </div>
-<script src="personajes.js?v=4"></script>
+<script src="personajes.js?v=5"></script>
 <script src="nivel.js?v=1"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=5"></script>
@@ -231,6 +231,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const TACTIL = matchMedia('(pointer: coarse)').matches;
 
 // ===================== reglas (Clan Arena de Quake Live) =====================
+const CAIDO = 4200;      // ms que queda a la vista un cuerpo tendido
 const VIDA = 200, ARMOR = 100, GRAV = 800, CORRE = 320, SALTO = 320, OJOS = D9F.OJOS, RADIO = 18, ALTO = 60, T_MAX = 90;
 // c: segundos entre disparos · d: daño · abre: dispersión · perd: perdigones · vel: proyectil · radio y splash: explosión · cae: rebota y explota a los `mecha` segundos
 const ARMAS = {
@@ -574,6 +575,7 @@ function golpe(a, d, de, arma) {                  // lo que se ve y se oye de un
 }
 function morir(a, tiempo) {                       // tiempo: se acabó el reloj y perdió por energía
   a.vida = 0; const gano = a === J.el, g = gano ? J.yo : J.el, G = quien(g), P = quien(a);
+  a.cayo = performance.now(); a.cayoW = a.w.slice(); if (!tiempo) g.festeja = a.cayo + 1500;      // queda tendido y el otro festeja
   if (!tiempo && a !== vis()) sangre(pecho(a), 26, 320);
   if (J.graba) J.rs.push([gano ? 1 : 0, Math.round(J.t - J.tp), Math.max(0, Math.round(g.vida)), Math.max(0, Math.round(g.armor)), Math.round(J.dmg.yo - J.d0.yo), Math.round(J.dmg.el - J.d0.el)]);
   J.sc[G]++; J.fase = 'fin'; J.tFin = 2.6;
@@ -1297,11 +1299,14 @@ function enMano(cam, F, R, U) {                   // el arma propia; devuelve d�
 
 // ===================== dibujo =====================
 const figuras = new Map();
+const colores = eq => [eq === 'a' ? 'b' : eq, eq === 'r' ? '#ff5a4a' : eq === 'a' ? '#4f9dff' : colorTipo(J.p.tipo)];      // a: equipo azul online
 function figura(pj, cuadro, arma, eq = 'b') {
   const k = [pj, cuadro, arma, eq].join(); if (figuras.has(k)) return figuras.get(k);
-  const c = document.createElement('canvas'); c.width = 30; c.height = 22; const g = c.getContext('2d');
-  D9P.dibujar(g, pj, eq === 'a' ? 'b' : eq, eq === 'r' ? '#ff5a4a' : eq === 'a' ? '#4f9dff' : colorTipo(J.p.tipo), 7, 1, 1, cuadro, 1);      // a: equipo azul online
-  g.fillStyle = '#16181c'; g.fillRect(16, 12, 12, 3); g.fillRect(17, 14, 2, 3); g.fillStyle = ARMAS[arma].col; g.fillRect(17, 12, 10, 1);
+  const c = document.createElement('canvas'); c.width = 30; c.height = 22; const g = c.getContext('2d'), [lado, visor] = colores(eq);
+  if (cuadro === 6) { D9P.dibujar(g, pj, lado, visor, 5, 5, 1, 6, 1); figuras.set(k, c); return c; }      // tendido: sin arma
+  D9P.dibujar(g, pj, lado, visor, 7, 1, 1, cuadro, 1);
+  const dx = cuadro === 5 ? -1 : 0, dy = cuadro === 3 ? 3 : 0;      // el arma sigue a las manos: baja al agacharse y retrocede al disparar
+  g.fillStyle = '#16181c'; g.fillRect(16 + dx, 12 + dy, 12, 3); g.fillRect(17 + dx, 14 + dy, 2, 3); g.fillStyle = ARMAS[arma].col; g.fillRect(17 + dx, 12 + dy, 10, 1);
   figuras.set(k, c); return c;
 }
 function dibujar(t) {
@@ -1312,11 +1317,14 @@ function dibujar(t) {
   const {R, U: arr, F} = D9F.ejes(), punta = fuera ? boca(yo, dirDe(yo)) : enMano(cam, F, R, arr);
   for (const m of J.marcas) D9F.marca(m.p, m.n, m.r, '#0a0908', .75 * clamp((9 - m.t) / 2, 0, 1));
   // el otro (y, mirando desde atrás, los dos)
-  for (const el of J.red ? D9ON.cuerpos() : fuera ? [J.yo, J.el] : [yo === J.yo ? J.el : J.yo]) if (el.vida > 0 || J.fase === 'fin') {
+  const ahora = performance.now();
+  for (const el of J.red ? D9ON.cuerpos() : fuera ? [J.yo, J.el] : [yo === J.yo ? J.el : J.yo]) if (el.vida > 0 || J.fase === 'fin' || ahora - (el.cayo || -1e9) < CAIDO) {
     const pj = voz(el), eq = el.eqR || (el === J.yo ? 'r' : 'b'), muerto = el.vida <= 0, lado = Math.cos(el.giro) * R[0] + Math.sin(el.giro) * R[1];
-    const cuadro = muerto ? 0 : el.suelo && Math.hypot(el.v[0], el.v[1]) > 30 ? 1 + Math.floor(el.paso) % 2 : 0;
-    const h = suelo(el.w); if (h !== null && !muerto) D9F.disco([el.w[0], el.w[1], h + 1.5], 20, '#000000', .55);
-    if (!muerto) D9F.sprite(['r', pj, cuadro, el.arma, eq].join(), () => figura(pj, cuadro, el.arma, eq), [el.w[0], el.w[1], el.w[2] - 2.8], 84 * (1 - .25 * (el.ag || 0)), 61.6, {espejo: lado < 0, blanco: el.flash > 0 ? .5 : 0});
+    const salta = el.festeja > ahora ? Math.abs(Math.sin((el.festeja - ahora) / 1000 * 9)) * 16 : 0;      // el que gana da saltitos
+    const cuadro = muerto ? 6 : (el.ag || 0) > .5 ? 3 : !el.suelo || el.salto || salta > 3 ? 4 : el.flash > 0 ? 7 : el.pum > 0 ? 5 : el.suelo && Math.hypot(el.v[0], el.v[1]) > 30 ? 1 + Math.floor(el.paso) % 2 : 0;
+    const h = suelo(el.w); if (h !== null && !muerto) D9F.disco([el.w[0], el.w[1], h + 1.5], 20 - salta * .4, '#000000', .55);
+    const w = muerto && el.cayoW ? el.cayoW : el.w, hunde = muerto ? Math.max(0, (ahora - (el.cayo || ahora)) / 1000 - 3.2) * 26 : 0;      // tendido donde cayó; al final se hunde en el piso
+    D9F.sprite(['r', pj, cuadro, el.arma, eq].join(), () => figura(pj, cuadro, el.arma, eq), [w[0], w[1], w[2] - 2.8 + salta - hunde], 84, 61.6, {espejo: lado < 0, blanco: el.flash > 0 ? .5 : 0});
     if (el.lgT > 0 && el.lgFin) lg(mas(ojo(el), [0, 0, 1], -14), el.lgFin, el.lgPega);
     if (el.pum > 0 && !muerto && el.arma !== 'lg' && el.arma !== 'g') D9F.punto(boca(el, dirDe(el)), 26 * el.pum / .07, '#ffd58a', .9, true);
   }
@@ -1362,6 +1370,33 @@ function lg(de, a, pega) {
   if (pega) D9F.punto(a, 14, ARMAS.lg.col, .7, true);
 }
 const enPant = p => { const q = D9F.proy(p), e = D9F.ejes(); return q && [q[0] * cv.width / e.ancho, q[1] * cv.height / e.alto, q[2]]; };
+// la cara del avatar abajo al centro, como en los shooters de los 90: se queja, grita, se ríe al matar, se enoja disparando y se va manchando con la energía
+function gestoCara(yo, ahora) {
+  const c = J.cara || (J.cara = {}), total = Math.max(0, yo.vida) + Math.max(0, yo.armor), otro = J.red ? null : yo === J.yo ? J.el : J.yo, dt = Math.min(.1, (ahora - (c.t || ahora)) / 1000);
+  if (c.o !== yo) Object.assign(c, {o: yo, total, kv: yo.kv || 0, otroVivo: otro ? otro.vida > 0 : false, g: 'normal', hasta: 0, fuego: 0, mira: 'normal', cambia: 0});
+  c.t = ahora; const pon = (g, ms) => { c.g = g; c.hasta = ahora + ms; }, d = c.total - total; c.total = total;
+  if (d > 0 && yo.vida > 0 && !(c.g === 'grita' && ahora < c.hasta)) pon(d >= 55 ? 'grita' : 'dolor', d >= 55 ? 900 : 450);
+  const kv = yo.kv || 0; if (kv > c.kv && yo.vida > 0) pon('risa', 1600); c.kv = kv;      // en línea: cada kill tuya
+  if (otro) { const vivo = otro.vida > 0; if (c.otroVivo && !vivo && yo.vida > 0) pon('risa', 1800); c.otroVivo = vivo; }      // 1 contra 1: botaste al otro
+  c.fuego = yo.pum > 0 || yo.lgT > 0 ? c.fuego + dt : Math.max(0, c.fuego - dt * 2);
+  if (yo.vida <= 0) return 'muerto';
+  if (ahora < c.hasta) return c.g;
+  if (c.fuego > 1.4) return 'enojo';
+  if (ahora > c.cambia) { const r = Math.random(); c.mira = r < .55 ? 'normal' : r < .78 ? 'izq' : 'der'; c.cambia = ahora + (c.mira === 'normal' ? 1400 + Math.random() * 1600 : 500 + Math.random() * 500); }      // mira para los lados
+  return c.mira;
+}
+function caraHud(yo, cx, abajo, fw, u, t) {
+  if (!window.D9P || !D9P.cara) return;
+  const ahora = performance.now(), gesto = gestoCara(yo, ahora), q = yo.vida / VIDA, herida = yo.vida <= 0 ? 4 : q >= .8 ? 0 : q >= .6 ? 1 : q >= .4 ? 2 : q >= .2 ? 3 : 4;
+  const eq = yo.eqR || (J.red && yo === J.yo ? (J.red.jug.get(J.red.yo) || {}).eqR : null) || (yo === J.yo ? 'r' : 'b'), [lado, visor] = colores(eq), im = D9P.cara(voz(yo), lado, visor, gesto, herida);
+  const bh = fw * .86, bx = cx - fw / 2, by = abajo - bh, e = Math.floor(Math.min((fw - 6 * u) / im.width, (bh - 6 * u) / im.height) * 2) / 2 || 1, iw = im.width * e, ih = im.height * e;      // caja fija; la cara entra entera, en pixeles parejos
+  const x = cx - iw / 2, y = abajo - ih - 2 * u, sacude = gesto === 'grita' ? Math.sin(t * 70) * 1.5 * u : 0;
+  const fondo = ctx.createLinearGradient(0, by, 0, abajo); fondo.addColorStop(0, 'rgba(30,34,44,.85)'); fondo.addColorStop(1, 'rgba(8,10,15,.85)'); ctx.fillStyle = fondo; ctx.fillRect(bx, by, fw, bh);
+  ctx.save(); ctx.beginPath(); ctx.rect(bx, by, fw, bh); ctx.clip(); ctx.imageSmoothingEnabled = false; ctx.drawImage(im, x + sacude, y, iw, ih);
+  if (gesto === 'dolor' || gesto === 'grita') { ctx.fillStyle = 'rgba(255,30,20,.22)'; ctx.fillRect(bx, by, fw, bh); }
+  ctx.restore(); ctx.save(); ctx.strokeStyle = eq === 'r' ? COL_EQ.rojo : COL_EQ.azul; ctx.lineWidth = 2 * u; ctx.strokeRect(bx, by, fw, bh);
+  ctx.restore();
+}
 function hud(t, u) {
   const yo = vis(), el = yo === J.yo ? J.el : J.yo, W = cv.width, H = cv.height - (J.rep ? $('#rep').offsetHeight * RES : 0), cx = W / 2, cy = cv.height / 2, fuera = J.rep && J.rep.vista === 'fuera';
   ctx.save(); ctx.textAlign = 'center';
@@ -1387,14 +1422,15 @@ function hud(t, u) {
   if (J.zoom > 0) { const g = ctx.createRadialGradient(cx, cy, H * .3, cx, cy, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${.7 * J.zoom})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   // vida, armor, arma y marcador
   // al centro: energía (roja) hacia la izquierda y armadura (azul) hacia la derecha; se vacían hacia el medio
-  const hy = TACTIL ? H - 34 * u : H - 96 * u, hg = (TACTIL ? 50 : 76) * u, hb = (TACTIL ? 104 : 202) * u, ha = (TACTIL ? 14 : 18) * u;
+  const hy = TACTIL ? H - 34 * u : H - 96 * u, fw = (TACTIL ? 52 : 84) * u, hg = fw / 2 + (TACTIL ? 50 : 76) * u, hb = (TACTIL ? 104 : 202) * u, ha = (TACTIL ? 14 : 18) * u;
+  caraHud(yo, cx, hy + ha + 2 * u, fw, u, t);
   for (const [s, v, tope, c1, c2, nom] of [[-1, yo.vida, VIDA, '#ff6a55', '#c9201a', 'ENERGÍA'], [1, yo.armor, ARMOR, '#6cb6ff', '#1f6fe0', 'ARMADURA']]) {
     const q = clamp(v / tope, 0, 1), x0 = cx + s * hg, bajo = s < 0 && v > 0 && v <= 50, w = hb * q;
     ctx.fillStyle = 'rgba(8,10,15,.62)'; ctx.fillRect(Math.min(x0, x0 + s * hb) - 2 * u, hy - 2 * u, hb + 4 * u, ha + 4 * u);
     const g = ctx.createLinearGradient(0, hy, 0, hy + ha); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.globalAlpha = bajo ? .65 + .35 * Math.sin(t * 9) : 1; ctx.fillRect(Math.min(x0, x0 + s * w), hy, w, ha); ctx.globalAlpha = 1;
     ctx.fillStyle = 'rgba(8,10,15,.55)'; for (let k = 1; k < 4; k++) ctx.fillRect(x0 + s * hb * k / 4 - u * .5, hy, u, ha);
     ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.textAlign = 'center'; ctx.font = `800 ${(TACTIL ? 22 : 34) * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 4 * u;
-    const n = Math.max(0, Math.round(v)), nx = cx + s * hg / 2, ny = hy + ha / 2 + (TACTIL ? 8 : 12) * u; ctx.strokeText(n, nx, ny); ctx.fillStyle = s < 0 ? (v > 50 ? '#ffffff' : '#ff6a55') : '#cfe5ff'; ctx.fillText(n, nx, ny);
+    const n = Math.max(0, Math.round(v)), nx = cx + s * (fw / 2 + (hg - fw / 2) / 2), ny = hy + ha / 2 + (TACTIL ? 8 : 12) * u; ctx.strokeText(n, nx, ny); ctx.fillStyle = s < 0 ? (v > 50 ? '#ffffff' : '#ff6a55') : '#cfe5ff'; ctx.fillText(n, nx, ny);
     ctx.textAlign = s < 0 ? 'right' : 'left'; ctx.font = `700 ${(TACTIL ? 9 : 11) * u}px Inter, system-ui, sans-serif`; ctx.lineWidth = 3 * u; ctx.strokeText(nom, x0, hy - 6 * u); ctx.fillStyle = c1; ctx.fillText(nom, x0, hy - 6 * u);
   }
   ctx.textAlign = 'center'; ctx.font = `700 ${13 * u}px Inter, system-ui, sans-serif`;
@@ -1432,6 +1468,6 @@ function hud(t, u) {
 
 cargar().catch(e => { console.error(e); $('#jugar').textContent = 'No se pudieron cargar los datos'; });
 </script>
-<script src="online.js?v=8"></script>
+<script src="online.js?v=9"></script>
 </body>
 </html>

@@ -385,7 +385,8 @@
     const nom = x => x === J.yo ? (R.jug.get(R.yo) || {}).n : x && x.n;
     R.feed.push({de: nom(de), a: nom(a), k: m.k, eqd: de === J.yo ? eqYo(R) : de && de.eq, eqa: a === J.yo ? eqYo(R) : a.eq, t: 0});
     if (a !== J.yo) sangre(pecho(a), 26, 320);
-    a.vida = 0; if (a === J.yo) { R.vivo = false; J.yo.kv = 0; J.yo.golpe = 1; J.msg = {txt: 'TE ELIMINARON', sub: de ? `${nom(de)} · ${ARMAS[m.k] ? ARMAS[m.k].nom : ''}` : '', t: 2.4, col: '#ff5a4a'}; }
+    a.vida = 0; a.cayo = performance.now(); a.cayoW = a.w.slice(); if (de && de !== a && de !== J.yo) de.festeja = a.cayo + 1500;
+    if (a === J.yo) { R.vivo = false; J.yo.kv = 0; J.yo.golpe = 1; J.msg = {txt: 'TE ELIMINARON', sub: de ? `${nom(de)} · ${ARMAS[m.k] ? ARMAS[m.k].nom : ''}` : '', t: 2.4, col: '#ff5a4a'}; }
     son('frag', a); const dura = D9S.decir(voz(a), 'muerte', a === J.yo ? 'yo' : 'el', {x: lado(a)}); if (!dura) son('muerte', a);
     if (de === J.yo && a !== J.yo) {                // tu kill: la campana, y las rachas (dos kills en menos de 3 s, o 3 sin morir)
       D9S.fx('kill'); const t = ahoraMs(); J.yo.kv = (J.yo.kv || 0) + 1;
@@ -497,6 +498,6 @@
   }, true);
   document.addEventListener('pointerlockchange', () => { if (!cj.hidden && J && J.red) cierraChat(); });
 
-  const cuerpos = () => [...J.red.jug.values()].filter(b => b.id !== J.red.yo && b.vida > 0 && b !== J.red.mira && b.buf.length);
+  const cuerpos = () => [...J.red.jug.values()].filter(b => b.id !== J.red.yo && (b.vida > 0 || performance.now() - (b.cayo || -1e9) < 4200) && b !== J.red.mira && b.buf.length);      // los recién caídos quedan tendidos un rato
   window.D9ON = {paso, disparar, hud, vivo, pausa, cierra, salas, cuerpos};
 })();
