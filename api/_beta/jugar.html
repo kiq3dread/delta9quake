@@ -251,7 +251,7 @@
   <div id="capa" hidden><div class="tarj" id="tarj"></div></div>
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
 </div>
-<script src="personajes.js?v=9"></script>
+<script src="personajes.js?v=10"></script>
 <script src="nivel.js?v=1"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=6"></script>
@@ -1300,13 +1300,22 @@ function pantallaFinal() {
   J.fase = 'final'; if (document.pointerLockElement) document.exitPointerLock();
   const gano = J.sc.yo > J.sc.el;
   if (gano) D9S.ganar(); D9S.decir(voz(gano ? J.yo : J.el), 'gana', gano ? 'yo' : 'el', {espera: .4});
+  (gano ? J.yo : J.el).baila = performance.now();      // el que ganó baila mientras dice su frase
   if (J.torre) return finPiso(gano);
-  capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--rojo)'}">${gano ? '¡Ganaste!' : 'Ganó ' + esc(J.p.nombre)}</h2><p>${esc(J.m.nombre)} · ganaba quien llegaba a ${J.meta}</p>
+  capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--rojo)'}">${gano ? '¡Ganaste!' : 'Ganó ' + esc(J.p.nombre)}</h2>${BAILA}<p>${esc(J.m.nombre)} · ganaba quien llegaba a ${J.meta}</p>
     ${tablero()}
     <p style="font-size:.82rem">La precisión del rival en sus partidas reales: ${J.p.real.map(k => `${ARMAS[k].corto} ${Math.round(J.p.punt[k] * 100)}%`).join(' · ')}</p>
     <p id="guardada" role="status" style="font-size:.82rem">Guardando…</p>
     <div class="bts"><button class="si" data-a="otra">Otra vez</button><button data-a="ver">▶ Ver la partida</button><button data-a="salir">Cambiar rival o mapa</button></div>`);
-  guardaJugada(J);
+  guardaJugada(J); bailaEn($('#tarj'), [[voz(gano ? J.yo : J.el), gano ? 'r' : 'b']]);
+}
+// el avatar de quien ganó, bailando en la tarjeta del final (eq: 'r', 'b' o 'a')
+const BAILA = '<div class="baila" aria-hidden="true"></div>';
+function bailaEn(t, l) {
+  const d = t && t.querySelector('.baila'); if (!d) return;
+  d.innerHTML = l.slice(0, 4).map(() => '<canvas width="18" height="22" style="width:54px;height:66px;image-rendering:pixelated;margin:0 .3rem"></canvas>').join('');
+  d.style.cssText = 'display:flex;justify-content:center;margin:.1rem 0 .4rem';
+  d.querySelectorAll('canvas').forEach((c, i) => { const [pj, eq] = l[i], [lado, visor] = colores(eq); D9P.bailar(c, pj, lado, visor, i % 2 ? -1 : 1); });
 }
 
 // ===================== sonido =====================
@@ -1578,17 +1587,18 @@ function dibujar(t) {
     if (st.arma !== el.arma) { if (st.arma) st.cambio = ahora; st.arma = el.arma; }      // cambió de arma: la baja un momento
     const aire = !el.suelo || !!el.salto; if (st.aire && !aire && !muerto) st.aterriza = ahora; st.aire = aire;      // al caer de un salto se agacha un instante
     const dm = ahora - (el.cayo || ahora), anda = el.suelo && Math.hypot(el.v[0], el.v[1]) > 30;
-    const cuadro = muerto ? (dm < 110 ? 7 : dm < 260 ? 3 : 6)      // al morir: golpe, cae de rodillas y queda tendido
+    const bl = el.baila && !muerto ? D9P.baile(pj, (ahora - el.baila) / 1000) : null;      // ganó la partida: baila
+    const cuadro = bl ? bl.cuadro : muerto ? (dm < 110 ? 7 : dm < 260 ? 3 : 6)      // al morir: golpe, cae de rodillas y queda tendido
       : (el.ag || 0) > .5 || ahora - (st.aterriza || -1e9) < 140 ? 3 : aire || salta > 3 ? 4 : el.flash > 0 ? 7 : el.pum > 0 ? 5 : anda ? 1 + Math.floor(el.paso) % 2
       : Math.floor(ahora / 900 + st.fase) % 2 ? 8 : 0;      // quieto: respira
     if (!muerto && (!st.veT || ahora > st.veT)) { st.veT = ahora + 160; st.ve = el !== yo && J.e.seVe(ojo(el), ojo(yo)); }      // te tiene a la vista (se mira cada tanto)
-    const gesto = D9P.animo(st.cara, {muerto, vida: Math.max(0, el.vida) + Math.max(0, el.armor || 0), fuego: el.pum > 0 || el.lgT > 0, mato: el.festeja || 0, arma: el.arma, ve: !!st.ve}, ahora);
+    const gesto = bl ? 'risa' : D9P.animo(st.cara, {muerto, vida: Math.max(0, el.vida) + Math.max(0, el.armor || 0), fuego: el.pum > 0 || el.lgT > 0, mato: el.festeja || 0, arma: el.arma, ve: !!st.ve}, ahora);
     const qv = el.vida / VIDA, herida = muerto ? 4 : qv >= .8 ? 0 : qv >= .6 ? 1 : qv >= .4 ? 2 : qv >= .2 ? 3 : 4;      // se va manchando con la energía
-    const ap = salta > 0 ? 'arriba' : ahora - (st.cambio || -1e9) < 320 ? 'baja' : cuadro === 5 && FUERTES.has(el.arma) ? 'fuerte' : '';
+    const ap = bl || salta > 0 ? 'arriba' : ahora - (st.cambio || -1e9) < 320 ? 'baja' : cuadro === 5 && FUERTES.has(el.arma) ? 'fuerte' : '';
     const bota = cuadro === 1 || cuadro === 2 ? Math.abs(Math.sin(el.paso * Math.PI)) * 2.4 : 0;      // al correr rebota con cada paso
     const h = suelo(el.w); if (h !== null && !muerto) D9F.disco([el.w[0], el.w[1], h + 1.5], 20 - salta * .4, '#000000', .55);
     const w = muerto && el.cayoW ? el.cayoW : el.w, hunde = muerto ? Math.max(0, (ahora - (el.cayo || ahora)) / 1000 - 3.2) * 26 : 0;      // tendido donde cayó; al final se hunde en el piso
-    D9F.sprite(['r', pj, cuadro, el.arma, eq, gesto, herida, ap].join(), () => figura(pj, cuadro, el.arma, eq, gesto, herida, ap), [w[0], w[1], w[2] - 2.8 + salta + bota - hunde], 84, 61.6, {espejo: lado < 0, blanco: el.flash > 0 ? .5 : 0});
+    D9F.sprite(['r', pj, cuadro, el.arma, eq, gesto, herida, ap].join(), () => figura(pj, cuadro, el.arma, eq, gesto, herida, ap), [w[0] + (bl ? R[0] * bl.dx * 4.2 : 0), w[1] + (bl ? R[1] * bl.dx * 4.2 : 0), w[2] - 2.8 + salta + bota - hunde - (bl ? bl.dy * 4.2 : 0)], 84, 61.6, {espejo: (lado < 0) !== !!(bl && bl.gira < 0), blanco: el.flash > 0 ? .5 : 0});
     if (el.escudo > 0 && !muerto) { const q = Math.min(1, el.escudo / .4) * (.8 + .2 * Math.sin(ahora / 70)); D9F.punto(pecho(el), 62, '#7cc4ff', .3 * q, true); D9F.punto(pecho(el), 38, '#d6ecff', .14 * q, true); if (h !== null) D9F.disco([el.w[0], el.w[1], h + 2], 34, '#7cc4ff', .4 * q); }      // el escudo de la muralla
     if (el.lgT > 0 && el.lgFin) lg(mas(ojo(el), [0, 0, 1], -14), el.lgFin, el.lgPega, 1 + (el.id || 0));
     if (el.pum > 0 && !muerto && el.arma !== 'lg' && el.arma !== 'g') D9F.punto(boca(el, dirDe(el)), 26 * el.pum / .07, '#ffd58a', .9, true);

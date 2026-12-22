@@ -1,7 +1,9 @@
 /* Mini personajes de Delta 9: dibujos propios del clan, en pixel art de 16x20 (miran a la derecha).
    Letras comunes: C color del equipo, c su sombra, V color del arquetipo (ojos o visor). El resto, en la paleta de cada uno.
    Uso: D9P.dibujar(ctx, id, lado, colorArquetipo, x, y, escala, cuadro, mira)
-   cuadro: 0 quieto, 1 y 2 caminando, 3 agachado, 4 en el aire, 5 disparando, 6 tendido (muerto), 7 recibe un golpe, 8 respira (hombros abajo).
+   cuadro: 0 quieto, 1 y 2 caminando, 3 agachado, 4 en el aire, 5 disparando, 6 tendido (muerto), 7 recibe un golpe, 8 respira (hombros abajo),
+   9 se inclina hacia adelante, 10 cabezazo (headbang), 11 en puntas de pie. Del 9 al 11 son para bailar.
+   D9P.baile(id, segundos): el paso de baile de cada uno al ganar ({cuadro, dy, gira, dx}). D9P.bailar(canvas, id, lado, visor): lo baila en un lienzo.
    Las poses 3 a 8 salen del mismo dibujo, así sirven para todos los personajes. D9P.cara: el busto para el cuadro de la cara.
    D9P.figura: el rival en primera persona, al doble de detalle con su cara (gesto) y el arma. D9P.animo: qué cara pone según lo que le pasa. */
 (function () {
@@ -152,6 +154,9 @@
     if (cuadro === 5) return g.map((f, y) => y < 15 ? corre(f, -1) : f);      // dispara: el torso se va hacia atrás
     if (cuadro === 7) return g.map((f, y) => y < 8 ? corre(f, -1) : f);      // golpe: la cabeza se va hacia atrás
     if (cuadro === 8) return [vacia(), ...g.slice(0, 12), ...g.slice(13)];      // respira: cabeza y hombros bajan un pixel, los pies no se mueven
+    if (cuadro === 9) return g.map((f, y) => y < 15 ? corre(f, 1) : f);      // baile: el cuerpo se va hacia adelante (el 5 es hacia atrás)
+    if (cuadro === 10) return [vacia(), ...g.slice(0, 12), ...g.slice(13)].map((f, y) => y < 9 ? corre(f, 1) : f);      // baile: cabezazo, la cabeza baja y va adelante
+    if (cuadro === 11) return [...g.slice(0, 19), g[19].map((ch, x) => g[18][x] !== '.' ? ch : '.')];      // baile: en puntas de pie (sin la punta de los zapatos; el baile lo sube un pixel)
     if (cuadro === 6) return Array.from({length: W}, (_, y) => Array.from({length: H}, (_, x) => g[x][W - 1 - y]));      // tendido de espaldas: la cabeza atrás y la cara hacia arriba
     return g;
   }
@@ -236,7 +241,7 @@
     const uno = lienzo(p.id, lado, visor, cuadro), c = document.createElement('canvas'); c.width = uno.width * 2; c.height = uno.height * 2; c.k = 2;
     const q = c.getContext('2d'); q.imageSmoothingEnabled = false; q.drawImage(uno, 0, 0, c.width, c.height);
     const pal = Object.assign({V: visor, X: '#14090a', Q: '#fffaf0', R: '#b3121a', r: '#6e0a10'}, p.pal, EQ[lado] || EQ.r), tendido = cuadro === 6;
-    const g1 = rejilla(p, tendido ? 0 : cuadro), tope = cuadro === 3 ? 15 : cuadro === 8 ? 13 : 12, ojos = [];      // los ojos, en la cabeza (bajan con la pose)
+    const g1 = rejilla(p, tendido ? 0 : cuadro), tope = cuadro === 3 ? 15 : cuadro === 8 || cuadro === 10 ? 13 : 12, ojos = [];      // los ojos, en la cabeza (bajan con la pose)
     g1.forEach((f, y) => { if (y < tope) f.forEach((ch, x) => { if (ch === 'V') ojos.push([y, x]); }); });
     const pieles = ojos.map(([y, x]) => { const a = g1[y - 1] && g1[y - 1][x]; return a && a !== '.' && a !== 'V' ? a : 'X'; });
     const doble = m => { const o = []; m.forEach(f => { const d = f.flatMap(ch => [ch, ch]); o.push(d, d.slice()); }); return o; }, gira = m => Array.from({length: m[0].length}, (_, y) => Array.from({length: m.length}, (_, x) => m[x][m[0].length - 1 - y]));
@@ -265,7 +270,7 @@
     const c = document.createElement('canvas'); c.width = 60; c.height = 44; const g = c.getContext('2d');
     if (cuadro === 6) { dibujar(g, id, lado, visor, 10, 10, 2, 6, 1, gesto, herida); return cache[k] = c; }      // tendido: sin arma
     dibujar(g, id, lado, visor, 14, 2, 2, cuadro, 1, gesto, herida);
-    const dx = cuadro === 5 ? (ap === 'fuerte' ? -2 : -1) : 0, dy = cuadro === 3 ? 3 : cuadro === 8 ? 1 : 0;      // el arma sigue a las manos: baja al agacharse y al respirar, retrocede al disparar
+    const dx = cuadro === 5 ? (ap === 'fuerte' ? -2 : -1) : cuadro === 9 ? 1 : 0, dy = cuadro === 3 ? 3 : cuadro === 8 ? 1 : 0;      // el arma sigue a las manos: baja al agacharse y al respirar, retrocede al disparar
     const ang = ap === 'baja' ? .95 : ap === 'arriba' ? -.8 : ap === 'fuerte' ? -.22 : 0, mx = (18 + dx) * 2, my = (14 + dy) * 2;      // gira desde la empuñadura
     g.save(); g.translate(mx, my); g.rotate(ang); g.translate(-mx, -my);
     g.fillStyle = '#16181c'; g.fillRect((16 + dx) * 2, (12 + dy) * 2, 24, 6); g.fillRect((17 + dx) * 2, (14 + dy) * 2, 4, 6);
@@ -373,9 +378,9 @@
     let r = Math.random() * TOTAL; for (const [p, f] of ACCIONES) if ((r -= p) < 0) { if (Math.random() < .25) a.mira = -a.mira; return f(); }
     return [[0, 1000]];
   }
-  function cuadroDe(c, a, cuadro, dy) {
+  function cuadroDe(c, a, cuadro, dy, gira, dx) {
     const q = c.getContext('2d'); q.clearRect(0, 0, c.width, c.height);
-    dibujar(q, a.id, a.lado, a.visor, Math.round((c.width - W) / 2), Math.round((c.height - H) / 2) + (dy || 0), 1, cuadro, a.mira);
+    dibujar(q, a.id, a.lado, a.visor, Math.round((c.width - W) / 2) + (dx || 0), Math.round((c.height - H) / 2) + (dy || 0), 1, cuadro, a.mira * (gira || 1));
   }
   let reloj = 0;
   function paso() {
@@ -385,8 +390,8 @@
       for (const [c, a] of ANIM) {
         if (!c.isConnected) { ANIM.delete(c); continue; }
         if (t < a.hasta) continue;
-        if (!a.seq.length) a.seq = accion(a);
-        const [cuadro, ms, dy] = a.seq.shift(); a.hasta = t + ms; cuadroDe(c, a, cuadro, dy);
+        if (!a.seq.length) a.seq = a.baila ? pasos(a.id).map(([q, ms, dy, gira, dx]) => [q, ms, Math.max(-1, dy || 0), gira, Math.max(-1, Math.min(1, dx || 0))]) : accion(a);      // bailando: en el lienzo chico los saltos son de un pixel
+        const [cuadro, ms, dy, gira, dx] = a.seq.shift(); a.hasta = t + ms; cuadroDe(c, a, cuadro, dy, gira, dx);
       }
     }
     reloj = setTimeout(paso, 60);
@@ -399,5 +404,53 @@
     ANIM.set(c, a); if (!reloj) reloj = setTimeout(paso, 60);
   }
 
-  window.D9P = {W, H, LISTA, POR_ID, ICONOS, dibujar, icono, porDefecto, cara, rotulo, animar, figura, animo};
+  // ===================== bailes de victoria =====================
+  // Cada personaje tiene su baile al ganar: una seguidilla de pasos con su propio ritmo (ms por tiempo).
+  // Un paso: [cuadro, ms, dy (sube con negativo), gira (-1 mira al otro lado), dx]. Usa solo poses de cuerpo entero: sirven para todos los dibujos.
+  const MOV = {
+    rebote: b => [[8, b], [0, b], [8, b], [0, b]],                                                   // dobla las rodillas al ritmo
+    cadera: b => [[9, b], [5, b], [9, b], [5, b]],                                                   // mueve las caderas adelante y atrás
+    cabeza: b => Array.from({length: 8}, (_, i) => [i % 2 ? 0 : 10, b / 2]),                         // headbang
+    salto: b => [[3, b / 2], [4, b, -3], [4, b / 2, -1], [3, b / 2], [0, b / 2]],
+    giro: b => [[0, b / 2], [11, b / 2, 0, -1], [0, b / 2], [11, b / 2, 0, -1], [0, b / 2], [11, b / 2, 0, -1], [0, b / 2], [11, b / 2, 0, -1]],
+    sentadilla: b => [[3, b], [11, b], [3, b], [11, b]],
+    pasito: b => Array.from({length: 8}, (_, i) => [i % 2 ? 0 : i % 4 ? 2 : 1, b / 2]),
+    lado: b => [[0, b / 2, 0, 1, -1], [8, b / 2, 0, 1, -2], [0, b / 2, 0, 1, -1], [0, b / 2], [0, b / 2, 0, 1, 1], [8, b / 2, 0, 1, 2], [0, b / 2, 0, 1, 1], [0, b / 2]],
+    estira: b => [[11, b * 1.5], [8, b / 2], [11, b * 1.5], [0, b / 2]],
+    patada: b => [[3, b / 2], [4, b, -1], [0, b / 2], [3, b / 2], [4, b, -1, -1], [0, b / 2, 0, -1]],
+    temblor: b => Array.from({length: 8}, (_, i) => [i % 2 ? 5 : 9, b / 2]),                       // shimmy rápido
+    risa: b => [[7, b / 2], [0, b / 2], [7, b / 2], [0, b / 2], [11, b]],
+  };
+  const BAILES = {
+    centinela: [230, 'pasito', 'rebote', 'estira', 'rebote'], minero: [200, 'sentadilla', 'pasito', 'risa', 'salto'], condor: [210, 'estira', 'giro', 'patada', 'estira'],
+    puma: [170, 'cadera', 'salto', 'temblor', 'giro'], chatarra: [190, 'lado', 'rebote', 'giro', 'lado'], espectro: [240, 'giro', 'estira', 'cadera', 'giro'],
+    medusa: [200, 'cadera', 'cabeza', 'temblor', 'estira'], hongo: [180, 'rebote', 'salto', 'rebote', 'sentadilla'], bandolero: [210, 'pasito', 'lado', 'risa', 'giro'],
+    golem: [260, 'sentadilla', 'risa', 'estira', 'salto'], buzo: [220, 'lado', 'estira', 'rebote', 'cadera'], mantis: [160, 'patada', 'temblor', 'giro', 'patada'],
+    rapero: [190, 'cabeza', 'pasito', 'lado', 'sentadilla'], flaite: [170, 'lado', 'temblor', 'pasito', 'risa'], zorron: [200, 'cadera', 'giro', 'temblor', 'estira'],
+    che: [190, 'pasito', 'patada', 'giro', 'salto'], gordo: [180, 'temblor', 'rebote', 'sentadilla', 'temblor'], pajero: [230, 'rebote', 'risa', 'pasito', 'estira'],
+    oficinista: [210, 'pasito', 'lado', 'rebote', 'cadera'], musculoso: [240, 'estira', 'sentadilla', 'risa', 'estira'], alien: [170, 'giro', 'temblor', 'salto', 'giro'],
+    payaso: [170, 'salto', 'giro', 'risa', 'salto'], therian: [200, 'estira', 'cabeza', 'salto', 'temblor'], otaku: [160, 'giro', 'patada', 'lado', 'salto'],
+    karateca: [200, 'patada', 'sentadilla', 'patada', 'estira'], maraca: [170, 'temblor', 'cadera', 'temblor', 'giro'], rastaman: [260, 'cadera', 'rebote', 'cabeza', 'lado'],
+    metalero: [150, 'cabeza', 'cabeza', 'salto', 'cabeza'], jesus: [260, 'estira', 'giro', 'estira', 'rebote'],
+  };
+  const hechos = {};
+  function pasos(id) {                              // los pasos del baile de cada uno (el que no tiene baile propio usa uno armado con su nombre)
+    if (hechos[id]) return hechos[id];
+    let B = BAILES[id];
+    if (!B) { let h = 2166136261; for (const ch of 'baile:' + id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; const n = Object.keys(MOV); B = [170 + h % 90, ...[0, 1, 2, 3].map(i => n[(h >>> (i * 5)) % n.length])]; }
+    const lento = suave.matches ? 2 : 1;            // con «reducir movimiento»: a la mitad de velocidad y sin saltos
+    return hechos[id] = B.slice(1).flatMap(m => MOV[m](B[0] * lento)).map(([q, ms, dy, gira, dx]) => lento > 1 ? [q === 4 ? 3 : q, ms, 0, gira || 1, 0] : [q, ms, dy || (q === 11 ? -1 : 0), gira || 1, dx || 0]);      // en puntas de pie sube un pixel
+  }
+  function baile(id, seg) {                         // el paso que toca a los seg segundos de empezar (el baile se repite)
+    const P = pasos(POR_ID[id] ? id : LISTA[0].id), largo = P.reduce((s, p) => s + p[1], 0); let t = ((seg * 1000) % largo + largo) % largo;
+    for (const [cuadro, ms, dy, gira, dx] of P) { if (t < ms) return {cuadro, dy, gira, dx}; t -= ms; }
+    return {cuadro: 0, dy: 0, gira: 1, dx: 0};
+  }
+  function bailar(c, id, lado, visor, mira) {      // como animar, pero baila
+    if (!c) return; if (!POR_ID[id]) return ANIM.delete(c);
+    const a = {id, lado: lado || 'r', visor, mira: mira || 1, seq: [], hasta: 0, baila: true};
+    cuadroDe(c, a, 0); ANIM.set(c, a); if (!reloj) reloj = setTimeout(paso, 60);
+  }
+
+  window.D9P = {W, H, LISTA, POR_ID, ICONOS, dibujar, icono, porDefecto, cara, rotulo, animar, figura, animo, baile, bailar};
 })();

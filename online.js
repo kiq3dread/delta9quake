@@ -230,7 +230,7 @@
   function ronda(R, m) {
     const B = bases(m.semilla), mi = m.lados[R.yo], P = J.nav.P;
     R.sc = m.sc; J.n = m.n; J.fase = R.fase = 'cuenta'; J.cuenta = {q: 3, t: 0}; J.t = 0; J.efectos = []; J.numeros = []; J.marcas = []; J.parts = []; J.cohetes = [];
-    for (const b of R.jug.values()) b.vida = m.lados[b.id] ? VIDA : 0;
+    for (const b of R.jug.values()) { b.vida = m.lados[b.id] ? VIDA : 0; b.baila = 0; }
     if (mi) {
       const ids = Object.keys(m.lados).map(Number).sort((a, b) => a - b), r = azar(m.semilla ^ 0x2545f491);
       for (let i = ids.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [ids[i], ids[k]] = [ids[k], ids[i]]; }      // a quién le toca cada lugar
@@ -427,13 +427,17 @@
     J.fase = R.fase = 'final'; R.sc = m.sc; marcador(R); if (document.pointerLockElement) document.exitPointerLock();
     if (m.rota) {
       const gano = m.gana === R.yo, c = m.tabla.find(p => p.id === m.gana); if (gano) D9S.ganar(); D9S.decir(voz(J.yo), gano ? 'gana' : 'muerte', 'yo', {espera: .4});
-      capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--oro)'}">${gano ? '¡Ganaste la arena!' : `Ganó ${esc(c ? c.n : '?')}`}</h2><p>${esc(J.m.nombre)} · ${Math.round(m.rota / 60)} minutos · ${c ? `${c.rw} rounds ganados` : ''}</p>${tabla(R, m.tabla)}
+      const w = R.jug.get(m.gana); if (w && w.vida > 0) w.baila = performance.now();      // el que ganó la arena baila
+      capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--oro)'}">${gano ? '¡Ganaste la arena!' : `Ganó ${esc(c ? c.n : '?')}`}</h2>${BAILA}<p>${esc(J.m.nombre)} · ${Math.round(m.rota / 60)} minutos · ${c ? `${c.rw} rounds ganados` : ''}</p>${tabla(R, m.tabla)}
         <p style="font-size:.82rem">En unos segundos sigue en el próximo mapa.</p><div class="bts"><button class="si" data-a="seguir">Seguir aquí</button><button data-a="salir">Salir del servidor</button></div>`);
+      if (w) bailaEn($('#tarj'), [[voz(w), w.eqR || 'r']]);
       return;
     }
     const gano = m.gana === eqYo(R); if (gano) D9S.ganar(); D9S.decir(voz(J.yo), gano ? 'gana' : 'muerte', 'yo', {espera: .4});
-    capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--rojo)'}">${gano ? '¡Ganó tu equipo!' : 'Ganó el equipo ' + NOM_EQ[m.gana].toLowerCase()}</h2><p>${esc(J.m.nombre)} · <b style="color:${COL_EQ.rojo}">${m.sc.rojo}</b> – <b style="color:${COL_EQ.azul}">${m.sc.azul}</b></p>${tabla(R, m.tabla)}
+    const ganan = [...R.jug.values()].filter(b => b.eq === m.gana); ganan.forEach(b => { if (b.vida > 0) b.baila = performance.now(); });      // los que quedaron en pie bailan
+    capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--rojo)'}">${gano ? '¡Ganó tu equipo!' : 'Ganó el equipo ' + NOM_EQ[m.gana].toLowerCase()}</h2>${BAILA}<p>${esc(J.m.nombre)} · <b style="color:${COL_EQ.rojo}">${m.sc.rojo}</b> – <b style="color:${COL_EQ.azul}">${m.sc.azul}</b></p>${tabla(R, m.tabla)}
       <p style="font-size:.82rem">En unos segundos sigue en el próximo mapa.</p><div class="bts"><button class="si" data-a="seguir">Seguir aquí</button><button data-a="salir">Salir del servidor</button></div>`);
+    bailaEn($('#tarj'), ganan.map(b => [voz(b), b.eqR || 'r']));
   }
   function tabla(R, l) {
     if (R.rota) {                                   // 1v1 rotativo: una sola tabla, por rounds ganados

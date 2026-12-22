@@ -559,7 +559,7 @@ main:not(.real) #reales{display:none!important}
   </section>
 </div></footer>
 
-<script src="personajes.js?v=9"></script>
+<script src="personajes.js?v=10"></script>
 <script src="mapas.js?v=1"></script>
 <script src="pisos.js?v=2"></script>
 <script src="fps.js?v=6"></script>
@@ -1119,6 +1119,7 @@ function empezar(solo) {
   cancelAnimationFrame(rafId); rafId = requestAnimationFrame(bucle);
 }
 function nuevaRondaVisual() {
+  A.baila = null;
   if (A.mov) { rondaMov(); A.msg = {t: 1.2, txt: REAL.jug ? 'MEJOR JUGADA' : `ROUND ${A.mov.r[A.n].n}`, col: '#ffb020'}; A.n++; pintarRounds(); if (REAL.jug) son('round'); else contar(); return; }
   if (A.guion) rondaReal(); else A.ronda = nuevaRonda(A.E, A.R);
   A.n++;
@@ -1314,10 +1315,15 @@ function moverCuerpos(dt) {
 }
 const GANADOR = {r: 'RED', b: 'BLUE', e: 'DRAW'};       // lo que dice el anunciador al terminar el round
 function celebrarFinal() {                               // habla el que más daño hizo del equipo ganador
-  const g = A.sc.r > A.sc.b ? 'r' : 'b', f = A.E[g].slice().sort((x, y) => y.m.dmg - x.m.dmg)[0];
+  const g = A.sc.r > A.sc.b ? 'r' : 'b', l = A.E[g].slice().sort((x, y) => y.m.dmg - x.m.dmg), f = l.find(x => x.vivo) || l[0];      // de preferencia uno que está bailando
   const dice = D9S.locutor(g === 'r' ? 'REDMATCH' : 'BLUEMATCH') + 1.3 * (REAL && REAL.jug ? 0 : rachas(g, true));      // y después de las frases de racha
-  D9S.olvidar(); decir(f, 'gana', {espera: Math.max(.8, dice, (A.vozFin || 0) - performance.now() / 1000)});
+  const espera = Math.max(.8, dice, (A.vozFin || 0) - performance.now() / 1000);
+  D9S.olvidar(); decir(f, 'gana', {espera});
+  if (!A.baila || A.baila.g !== g) A.baila = {g, t: performance.now() / 1000};      // los ganadores bailan
+  A.verBaile = espera + 2.6;                            // el marcador sale cuando terminó su frase
 }
+// baile de victoria: los que siguen en pie del equipo que ganó el round (y la partida) bailan, cada uno con su baile
+function bailaDe(f, t) { return A.baila && f.vivo && f.lado.id === A.baila.g ? D9P.baile(personajeDe(f.p), t - A.baila.t) : null; }
 function bucle(ahora) {
   const dtR = PAUSA ? 0 : Math.min(.05, (ahora - ultimo) / 1000); ultimo = ahora;
   if (!A) return;
@@ -1337,6 +1343,7 @@ function bucle(ahora) {
     else if (!A.mov) for (let m = dt; m > 1e-6; m -= 1 / 60) moverCuerpos(Math.min(m, 1 / 60));   // pasos cortos: no atraviesa plataformas a x8
     if (A.ronda.fin) {
       const g = A.ronda.fin, J = REAL && REAL.jug; if (g !== 'e' && !J) A.sc[g]++;
+      if (g !== 'e') A.baila = {g, t: ahora / 1000};      // ganaron el round: bailan hasta que empieza el otro
       if (A.solo != null) {
         A.fin = true; A.pausa = 0; A.tFin = -1; A.rayos = [];
         A.msg = {t: 3, txt: g === 'e' ? 'EMPATE' : `ROUND PARA ${g === 'r' ? 'ROJO' : 'AZUL'}`, sub: 'Elige otro round o mira la partida completa', col: g === 'r' ? '#ff5a4a' : g === 'b' ? '#4ea1ff' : '#ecebe7'};
@@ -1357,7 +1364,7 @@ function bucle(ahora) {
   efectos(dt, dtV);
   dibujar(ahora / 1000);
   if (A.fin && A.solo == null && !A.desde) { A.desde = ahora; D9S.ganar(); celebrarFinal(); if (!A.guion) registrarPelea(); }      // una partida real ya está en las estadísticas
-  if (A.fin && A.tFin >= 0 && A.tFin + (ahora - A.desde) / 1000 > 2.2) { A.tFin = -1; mostrarStats(); return; }      // el resultado en grande y luego el marcador
+  if (A.fin && A.tFin >= 0 && A.tFin + (ahora - A.desde) / 1000 > (A.tFin > 0 ? 2.2 : clamp(A.verBaile || 2.2, 2.2, 6.5))) { A.tFin = -1; mostrarStats(); return; }      // el resultado en grande y luego el marcador
   rafId = requestAnimationFrame(bucle);
 }
 function efectos(dt, dtV) {
@@ -1401,7 +1408,7 @@ function mostrarStats() {
     <div class="mk-eqs">${g === 'r' ? tabla(E.r, 'r') + tabla(E.b, 'b') : tabla(E.b, 'b') + tabla(E.r, 'r')}</div>
     <div class="mk-det" id="mk-det" aria-live="polite"></div>
     <div class="mk-bt"><button class="btn main" type="button" data-a="otra">${A.guion ? '↻ Verla de nuevo' : '↻ Otra pelea'}</button>${A.guion && hayRevancha() ? `<button class="btn" type="button" data-a="revancha">${BOTON_REVANCHA}</button>` : ''}<button class="btn" type="button" data-a="cerrar">Ver la arena</button></div>`;
-  c.querySelectorAll('tr[data-i] canvas').forEach(q => { const f = E.todos[+q.closest('tr').dataset.i]; retrato(q, f.lado.id, personajeDe(f.p), f.p.tipo); });
+  c.querySelectorAll('tr[data-i] canvas').forEach(q => { const f = E.todos[+q.closest('tr').dataset.i]; retrato(q, f.lado.id, personajeDe(f.p), f.p.tipo); if (f.lado.id === g) D9P.bailar(q, personajeDe(f.p), f.lado.id, colorTipo(f.p.tipo), f.lado.id === 'r' ? 1 : -1); });      // los ganadores bailan
   c.hidden = false; $('#lienzo').classList.add('fin'); despierta();
   detalle(E.todos.indexOf(mvp));
   if (MINI) c.scrollIntoView({block: 'start'});
@@ -1414,6 +1421,7 @@ function detalle(i) {            // armas y medallas del jugador elegido
     <div class="mk-ar">${ws.map(([k, w]) => `<div class="mk-a"><b style="color:${ARMAS[k].col}">${ARMAS[k].nom}</b><span class="bar"><i style="width:${(w.d / max * 100).toFixed(1)}%;background:${ARMAS[k].col}"></i></span><span>${pct(w.a, w.t)}</span><span>${nfm(w.d)}</span><span>${w.k} ${w.k === 1 ? 'kill' : 'kills'}</span></div>`).join('')}</div>
     <div class="mk-md">${md.length ? md.map(([k, ic, n, t]) => `<span title="${t}"><i>${ic}</i>${n} <b>x${f.m.med[k]}</b></span>`).join('') : `<span class="no">Sin medallas en esta ${A.guion ? 'partida' : 'pelea'}</span>`}</div>`;
   retrato($('#mk-det canvas'), f.lado.id, personajeDe(f.p), f.p.tipo);
+  if (f.lado.id === (A.sc.r > A.sc.b ? 'r' : 'b')) D9P.bailar($('#mk-det canvas'), personajeDe(f.p), f.lado.id, colorTipo(f.p.tipo), f.lado.id === 'r' ? 1 : -1);
 }
 function saltarRonda() {
   if (!A || A.fin) return;
@@ -1561,7 +1569,7 @@ function dibujar(t) {
       continue;
     }
     const b = f.cuerpo, w = 16 * ESC, h = 20 * ESC, x = b.x - w / 2, y = b.y - h, pj = personajeDe(f.p), flota = D9P.POR_ID[pj].pies === 'flota';
-    const cuadro = poseDe(f, t, flota);
+    const bl = bailaDe(f, t), cuadro = bl ? bl.cuadro : poseDe(f, t, flota);
     const visor = colorTipo(f.p.tipo);
     // mira láser del francotirador / impresionante antes del rail, y retícula del ojo de halcón sobre su blanco
     if (f.fase === 'pelea' && f.tgt && f.tgt.vivo) {
@@ -1587,7 +1595,7 @@ function dibujar(t) {
     ctx.globalAlpha = 1;
     if (!A.vista || b.suelo) { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(b.x, b.y + 1, 14, 3, 0, 0, 7); ctx.fill(); }
     ctx.globalAlpha = f.oculto > 0 ? .35 : 1;                    // escondido: medio transparente
-    D9P.dibujar(ctx, pj, f.lado.id, visor, x, flota ? y - 3 + Math.sin(t * 5 + f.p.id) * 2 : y, ESC, cuadro, b.mira);
+    D9P.dibujar(ctx, pj, f.lado.id, visor, x + (bl ? bl.dx * ESC : 0), (flota ? y - 3 + Math.sin(t * 5 + f.p.id) * 2 : y) + (bl ? bl.dy * ESC : 0), ESC, cuadro, bl ? b.mira * bl.gira : b.mira);
     ctx.globalAlpha = 1;
     if (b.flash > 0) { ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(x + 8, y + 2, w - 16, h - 4); }
     if (b.escudo > 0) {                                           // escudo de la muralla
@@ -1599,10 +1607,12 @@ function dibujar(t) {
       ctx.save(); ctx.strokeStyle = '#c58bff'; ctx.lineWidth = 2; ctx.globalAlpha = .5 + .5 * Math.abs(Math.sin(t * 8));
       ctx.beginPath(); ctx.moveTo(b.x - 6, y - 36); ctx.lineTo(b.x, y - 30); ctx.lineTo(b.x + 6, y - 36); ctx.stroke(); ctx.restore();
     }
-    // arma
-    ctx.fillStyle = armaDe(f.arma).col;
-    const gx = b.mira > 0 ? b.x + 8 : b.x - 26;
-    ctx.fillRect(gx, b.y - 22, 18, 4); ctx.fillStyle = '#16181c'; ctx.fillRect(gx, b.y - 18, 18, 1); ctx.fillRect(b.mira > 0 ? b.x + 8 : b.x - 12, b.y - 20, 4, 6);
+    // arma (bailando la guarda)
+    if (!bl) {
+      ctx.fillStyle = armaDe(f.arma).col;
+      const gx = b.mira > 0 ? b.x + 8 : b.x - 26;
+      ctx.fillRect(gx, b.y - 22, 18, 4); ctx.fillStyle = '#16181c'; ctx.fillRect(gx, b.y - 18, 18, 1); ctx.fillRect(b.mira > 0 ? b.x + 8 : b.x - 12, b.y - 20, 4, 6);
+    }
     if (b.disp > .12) { ctx.fillStyle = '#fff3b0'; ctx.fillRect(b.mira > 0 ? b.x + 26 : b.x - 31, b.y - 23, 5, 6); }
     // nombre y vida
     ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'center';
@@ -1762,16 +1772,17 @@ function dibujarFP(t) {
     if (Math.abs(lado) > .25 || !b.fm) b.fm = lado >= 0 ? 1 : -1;
     const st = b.ani || (b.ani = {fase: Math.random() * 9, cara: {}}), dm = tend !== null ? t - (b.cayo ?? t) : 0;
     if (st.arma !== f.arma) { if (st.arma) st.cambio = t; st.arma = f.arma; }      // cambió de arma: la baja un momento
-    let cuadro = tend !== null ? (dm < .11 ? 7 : dm < .26 ? 3 : 6) : poseDe(f, t, flota);      // al morir: golpe, cae de rodillas y queda tendido
-    if (cuadro === 0 && !flota && Math.floor(t / .9 + st.fase) % 2) cuadro = 8;      // quieto: respira
+    const bl = tend === null ? bailaDe(f, t) : null;
+    let cuadro = bl ? bl.cuadro : tend !== null ? (dm < .11 ? 7 : dm < .26 ? 3 : 6) : poseDe(f, t, flota);      // al morir: golpe, cae de rodillas y queda tendido
+    if (!bl && cuadro === 0 && !flota && Math.floor(t / .9 + st.fase) % 2) cuadro = 8;      // quieto: respira
     if (tend !== null) w[2] -= (1 - tend) * 30;                  // el cuerpo se hunde en el piso antes de desaparecer
     if (tend === null && (!st.veT || t > st.veT || t < st.veT - 1)) { st.veT = t + .16; st.ve = !!yo.vivo && e.seVe(ojos(f), cam.p); }      // te tiene a la vista
-    const gesto = D9P.animo(st.cara, {muerto: tend !== null, vida: Math.max(0, f.hp), fuego: b.disp > .1, mato: b.mato || 0, arma: f.arma, ve: !!st.ve}, t * 1000);
+    const gesto = bl ? 'risa' : D9P.animo(st.cara, {muerto: tend !== null, vida: Math.max(0, f.hp), fuego: b.disp > .1, mato: b.mato || 0, arma: f.arma, ve: !!st.ve}, t * 1000);
     const qv = clamp(f.hp / (A.mov ? 300 : EHP), 0, 1), herida = tend !== null ? 4 : qv >= .8 ? 0 : qv >= .6 ? 1 : qv >= .4 ? 2 : qv >= .2 ? 3 : 4;
-    const ap = gesto === 'risa' && cuadro !== 5 ? 'arriba' : t - (st.cambio ?? -9) < .32 && t >= (st.cambio ?? -9) ? 'baja' : cuadro === 5 && FUERTES.has(f.arma) ? 'fuerte' : '';
+    const ap = bl || (gesto === 'risa' && cuadro !== 5) ? 'arriba' : t - (st.cambio ?? -9) < .32 && t >= (st.cambio ?? -9) ? 'baja' : cuadro === 5 && FUERTES.has(f.arma) ? 'fuerte' : '';
     const bota = !flota && (cuadro === 1 || cuadro === 2) ? Math.abs(Math.sin(b.pasoT * Math.PI)) * 2.4 : 0;      // al correr rebota con cada paso
     const h = nav.piso(w[0], w[1], w[2]); if (h !== null && h <= w[2] + 10) D9F.disco([w[0], w[1], h + 1.5], 20, '#000000', .6);
-    D9F.sprite([pj, f.lado.id, f.p.tipo, cuadro, f.arma, gesto, herida, ap].join(), () => figuraDe(f, cuadro, pj, {gesto, herida, arma: ap}), [w[0], w[1], w[2] - 2.8 + bota + (flota ? 5 + Math.sin(t * 5 + f.p.id) * 3 : 0)], 84, 61.6, {espejo: b.fm < 0, tenue: f.oculto > 0, blanco: b.flash > 0 ? .45 : 0});
+    D9F.sprite([pj, f.lado.id, f.p.tipo, cuadro, f.arma, gesto, herida, ap].join(), () => figuraDe(f, cuadro, pj, {gesto, herida, arma: ap}), [w[0] + (bl ? R[0] * bl.dx * 4.2 : 0), w[1] + (bl ? R[1] * bl.dx * 4.2 : 0), w[2] - 2.8 + bota + (flota ? 5 + Math.sin(t * 5 + f.p.id) * 3 : 0) - (bl ? bl.dy * 4.2 : 0)], 84, 61.6, {espejo: (b.fm < 0) !== !!(bl && bl.gira < 0), tenue: f.oculto > 0, blanco: b.flash > 0 ? .45 : 0});
     if (b.escudo > 0) D9F.punto(mas([w[0], w[1], w[2] + D9F.CUERPO], F, -14), 40, '#4e8dff', Math.min(.7, b.escudo * 2.5), true);
     if (b.disp > .12) D9F.punto(mas(mas(w, R, b.fm * 36), [0, 0, 1], 26), 9, '#fff3b0', .9, true);
   }

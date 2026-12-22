@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador y Jugar: cada avatar baila al ganar, con su frase de celebración (`personajes.js?v=10`)**
+- 3 poses nuevas de cuerpo entero para bailar (sirven para los 29 dibujos): inclinado hacia adelante, cabezazo (headbang) y en puntas de pie.
+- 12 pasos (rebote, caderas, headbang, salto, giro, sentadilla, pasito, de lado a lado, puntas de pie, patada, temblor y risa) y un baile propio para cada avatar, con su ritmo: el Metalero hace headbang, el Karateca patadas y sentadillas, el Payaso saltos y giros, el Rastaman se mueve lento con las caderas, etc. `D9P.baile(id, segundos)` da el paso que toca y `D9P.bailar(canvas, id, …)` lo baila en un retrato.
+- Simulador: al ganar un round, los que siguen en pie del equipo ganador bailan (guardan el arma y ponen cara de risa) hasta que empieza el siguiente. Al ganar la partida bailan mientras el que más daño hizo dice su frase de «gana», y el marcador final sale cuando la terminó (antes salía a los 2,2 s). En el marcador, los del equipo ganador bailan en su retrato. Funciona en cámara aérea y en primera persona.
+- Jugar (1v1, la Torre y online): el que gana baila en la pantalla mientras dice su frase, y la tarjeta del final muestra su avatar bailando (online: todos los del equipo ganador).
+- Con «reducir movimiento» del sistema el baile va a la mitad de velocidad y sin saltos.
+
 **Torre Δ9: los rivales usan de verdad la habilidad de su arquetipo (`api/_beta/jugar.html`)**
 - Antes casi todas eran números escondidos (5–15% de daño) y el rocket jump del artillero solo salía si le pegabas 50 o más de un golpe: con LG, MG o plasma no saltaba nunca.
 - Ahora cada arquetipo la usa cada pocos segundos y se ve su nombre en la pantalla: el artillero hace rocket jump (para acercarse o subir alto, seguirte, cambiar de lado o escapar; sigue disparando en el aire), el demoledor se lanza de frente (Avalancha), la muralla levanta un escudo que se ve, el francotirador salta lejos si te le acercas, el electricista no suelta la LG, el impresionante entra en racha de rail, el todoterreno cambia al arma justa, el asesino se esconde y te embosca, el ojo de halcón te espera apuntando, el pro esquiva cuando le apuntas con rail o rocket y el talismán se salva una vez por round con 1 de vida (Amuleto). Cuando el ablandador te marca, la pantalla dice cuánto te queda.
