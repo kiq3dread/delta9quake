@@ -463,6 +463,14 @@ main:not(.real) #reales{display:none!important}
 
   <section class="card cab" id="cab" hidden></section>
 
+  <section class="card mio" id="mio" hidden>
+    <div class="mio-h"><h2>Tu personaje</h2><span class="muted" id="mio-quien"></span></div>
+    <div class="mio-f" id="mio-f" hidden></div>
+    <p class="muted" id="mio-txt" role="status"></p>
+    <button class="btn" type="button" id="mio-cambiar" aria-expanded="false" aria-controls="pjs">Cambiar</button>
+    <div class="pjs" id="pjs" hidden></div>
+  </section>
+
   <section class="card arma" id="arma" hidden>
     <div class="arma-top">
       <div class="tabs" id="tabs" role="tablist" aria-label="Tamaño de los equipos">
@@ -482,14 +490,6 @@ main:not(.real) #reales{display:none!important}
       <div class="vs">VS</div>
       <div class="eq b"><h3><i></i>Equipo azul</h3><div class="slots" id="slots-b"></div></div>
     </div>
-  </section>
-
-  <section class="card mio" id="mio" hidden>
-    <div class="mio-h"><h2>Tu personaje</h2><span class="muted" id="mio-quien"></span></div>
-    <div class="mio-f" id="mio-f" hidden></div>
-    <p class="muted" id="mio-txt" role="status"></p>
-    <button class="btn" type="button" id="mio-cambiar" aria-expanded="false" aria-controls="pjs">Cambiar</button>
-    <div class="pjs" id="pjs" hidden></div>
   </section>
 
   <section class="card pron" id="pron" hidden>
