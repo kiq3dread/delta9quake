@@ -244,17 +244,21 @@
   const VOCES = {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6], muerte: [7, 8], gana: [9, 10]}, RANGO = {dolor: 1, poder: 2, celebra: 3, muerte: 4, gana: 5}, V_SR = 16000;
   const habla = new Map(), turno = {}, hablando = new Map();
   const citas = new Set();
-  // anunciador de medallas, cuenta regresiva y ganador (voces/locutor.d9v): voz de sintetizador hecha para el sitio, no son los audios del juego
+  // anunciador de medallas, cuenta regresiva y ganador: voces/locutor.d9v (clásico, voz de sintetizador hecha para el sitio) o voces/vikingo.d9v
+  // (vikingo gótico, voz de IA de vidIQ procesada para el sitio). Ninguna son los audios del juego
   const LOCUTOR = ['IMPRESSIVE', 'EXCELLENT', 'HEADSHOT', 'MIDAIR', 'COMBOKILL', 'REVENGE', 'FIRSTFRAG', 'PERFECT', 'PERFORATED', 'HUMILIATION', 'RAMPAGE', 'HOLYSHIT',
     'THREE', 'TWO', 'ONE', 'FIGHT', 'RED', 'BLUE', 'REDMATCH', 'BLUEMATCH', 'DRAW', 'MULTIKILL', 'DOMINATING', 'UNSTOPPABLE', 'GODLIKE',
     'VOTE', 'VOTEYES', 'VOTENO', 'PREPARE', 'LEAD', 'TIED', 'LOSTLEAD', 'LASTSTAND', 'CHALLENGER', 'MATCHPOINT'];
   const LOC_TONO = .93;                                   // el anunciador suena un poco más grave y lento que la grabación: estilo Quake 3
+  const VOZ_ANU = {clasico: ['locutor', 7, LOC_TONO], vikingo: ['vikingo', 1, 1]};      // voz del anunciador: archivo, versión y tono (el vikingo ya viene grave)
+  const vozAnu = () => VOZ_ANU[aj.vozAnu] || VOZ_ANU.clasico;
   let anuncia = null, cola = [];
   const EXTRA = {jesus: {dolor: [11, 12], celebra: [13, 14, 15, 16, 17], poder: [18, 19], muerte: [20, 21], gana: [22]}};      // frases de más, al final de su archivo
   const frasesDe = (pj, que) => VOCES[que].concat(EXTRA[pj] ? EXTRA[pj][que] : []);
   const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15, hit: .045}, MAX_VOCES = 18;
-  const aj = {musica: true, efectos: true, voces: true, anunciador: true, vol: .6, cancion: 'azar'};      // cancion: 'azar' o una de CANCIONES
+  const aj = {musica: true, efectos: true, voces: true, anunciador: true, vozAnu: 'clasico', vol: .6, cancion: 'azar'};      // cancion: 'azar' o una de CANCIONES
   try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) for (const k in aj) if (typeof g[k] === typeof aj[k]) aj[k] = g[k]; } catch { /* ajustes de fábrica */ }
+  if (!VOZ_ANU[aj.vozAnu]) aj.vozAnu = 'clasico';
   let cx = null, gMaster, gMus, gFx, gVoz, gAnu, obrero, voces = 0, sonando = null, pedida = null, buf = {};
   const hechos = new Map(), ultimo = {};
 
@@ -328,16 +332,21 @@
     });
     return {frases, corte: [...corte].map(x => x / V_SR)};
   }
-  function cargarVoz(pj) {                                // una sola vez por personaje, y solo los que pelean
-    if (!cx || !(pj === 'locutor' ? aj.anunciador : aj.voces) || habla.has(pj)) return;
+  const cargas = new Map();
+  function cargarVoz(pj) {                                // una sola vez por personaje, y solo los que pelean. Devuelve cuándo terminó de cargar
+    if (!cx || !(pj === 'locutor' ? aj.anunciador : aj.voces)) return Promise.resolve();
+    if (habla.has(pj)) return cargas.get(pj) || Promise.resolve();
     habla.set(pj, null);
-    fetch(new URL('voces/' + pj + '.d9v?v=' + (pj === 'locutor' ? 7 : 2), FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); }).then(ab => habla.set(pj, leerVoces(ab))).catch(() => habla.delete(pj));
+    const [arch, ver] = pj === 'locutor' ? vozAnu() : [pj, 2], quien = aj.vozAnu, vigente = () => pj !== 'locutor' || quien === aj.vozAnu;      // si cambió de voz mientras cargaba, esta se descarta
+    const p = fetch(new URL('voces/' + arch + '.d9v?v=' + ver, FUENTE)).then(r => { if (!r.ok) throw new Error('voces'); return r.arrayBuffer(); })
+      .then(ab => { if (vigente()) habla.set(pj, leerVoces(ab)); }).catch(() => { if (vigente()) habla.delete(pj); });
+    cargas.set(pj, p); return p;
   }
   function anunciar(en = 0) {                             // en: segundos que espera antes de hablar
     const V = habla.get('locutor'); if (anuncia || !cola.length || !V) return;
-    const k = cola.shift(), s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime + en; g.gain.value = .85; s.buffer = V.frases[LOCUTOR.indexOf(k)]; s.playbackRate.value = LOC_TONO; s.connect(g); g.connect(gAnu); anuncia = {s, g};
+    const k = cola.shift(), s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime + en; g.gain.value = .85; s.buffer = V.frases[LOCUTOR.indexOf(k)]; s.playbackRate.value = vozAnu()[2]; s.connect(g); g.connect(gAnu); anuncia = {s, g};
     s.onended = () => { if (anuncia && anuncia.s === s) { anuncia = null; anunciar(); } }; s.start(t);
-    agachar(t, s.buffer.duration / LOC_TONO);
+    agachar(t, s.buffer.duration / s.playbackRate.value);
   }
   function agachar(t, dura) { if (aj.musica) { gMus.gain.cancelScheduledValues(t); gMus.gain.setTargetAtTime(AGACHA * NIVEL.musica, t, .05); gMus.gain.setTargetAtTime(GRUPO.musica * NIVEL.musica, t + dura, .25); } }      // la música baja mientras hablan
   function callarLocutor(seg = .05) {
@@ -362,14 +371,20 @@
     },
     ganar() { if (cx) tocar('triunfo', false); },
     parar() { if (cx) { parar(); callar(); } },
-    voces(lista) { [...new Set(lista)].forEach(cargarVoz); cargarVoz('locutor'); },
+    voces(lista) { [...new Set(lista)].forEach(pj => cargarVoz(pj)); cargarVoz('locutor'); },
+    anunciadores: [['clasico', '📣 Clásico'], ['vikingo', '🪓 Vikingo gótico']],
+    // cambiar la voz del anunciador (se guarda). oir: dice FIGHT apenas carga la nueva, para escucharla
+    elegirAnunciador(id, oir) {
+      D9S.ajustar({vozAnu: VOZ_ANU[id] ? id : 'clasico', anunciador: true}); if (!abrir()) return;
+      cargarVoz('locutor').then(() => { if (oir && puedeLocutor()) D9S.locutor('FIGHT', true); });
+    },
     // medalla: de a una; si se juntan muchas, quedan las 2 más nuevas
     medalla(k) { if (!puedeLocutor() || !LOCUTOR.includes(k) || !habla.get('locutor').frases[LOCUTOR.indexOf(k)] || cola.includes(k)) return; cola.push(k); if (k === 'HOLYSHIT') cola = [k]; cola = cola.slice(-2); anunciar(); },
     // cuenta regresiva y ganador. ya: corta lo que esté diciendo; si no, espera a que termine la medalla. Devuelve cuánto falta para que termine de decirlo
     locutor(k, ya) {
       if (!puedeLocutor()) return 0;
       if (ya) callarLocutor(.04); const falta = anuncia ? 1 : ya ? 0 : .65; cola = [k]; anunciar(ya ? 0 : .65);      // el ganador deja sonar antes el palitroque de la última kill
-      return falta + habla.get('locutor').frases[LOCUTOR.indexOf(k)].duration / LOC_TONO;
+      return falta + habla.get('locutor').frases[LOCUTOR.indexOf(k)].duration / vozAnu()[2];
     },
     listo: () => !cx || !aj.anunciador || puedeLocutor(),      // para que la primera cuenta no parta sin voz
     hablan: () => !!cx && cx.state === 'running' && (hablando.size > 0 || citas.size > 0 || !!anuncia),      // alguien habla o está por hablar
@@ -404,7 +419,9 @@
       voces++; s.onended = () => voces--; s.start();
     },
     niveles(x) { Object.assign(NIVEL, x); volumenes(); return NIVEL; },
-    ajustar(x) { Object.assign(aj, x); if (cx && !aj.voces) callarPersonajes(); if (cx && !aj.anunciador) callarLocutor(); volumenes(); try { localStorage.setItem(CLAVE, JSON.stringify(aj)); } catch { /* sin guardar */ } },
+    ajustar(x) { const antes = aj.vozAnu; Object.assign(aj, x); if (!VOZ_ANU[aj.vozAnu]) aj.vozAnu = antes;
+      if (cx && aj.vozAnu !== antes) { callarLocutor(); habla.delete('locutor'); cargas.delete('locutor'); cargarVoz('locutor'); }      // otra voz: se carga la nueva
+      if (cx && !aj.voces) callarPersonajes(); if (cx && !aj.anunciador) callarLocutor(); volumenes(); try { localStorage.setItem(CLAVE, JSON.stringify(aj)); } catch { /* sin guardar */ } },
     estado: () => ({ctx: cx && cx.state, sonando: sonando && sonando.que, pedida, voces, hablando: [...hablando.keys()], personajes: [...habla].filter(x => x[1]).map(x => x[0]), efectos: Object.keys(buf), anuncia: !!anuncia, salida: cx && {cx, gMaster, gVoz, gAnu}}),
   };
 })();

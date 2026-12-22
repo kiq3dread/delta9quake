@@ -30,7 +30,7 @@
   .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .mapa-b{width:100%;display:flex;align-items:center;gap:.7rem;padding:.3rem .7rem .3rem .3rem;text-align:left;background:#0c0f15;color:var(--tinta);border:1px solid #2c3240;border-radius:8px;cursor:pointer}.mapa-b:hover:not(:disabled),.mapa-b:focus-visible{border-color:var(--oro)}
   .mapa-b img{width:72px;height:46px;object-fit:contain;background:#07090d;border-radius:5px;flex:none}.mapa-b b{display:block;font-size:.95rem}.mapa-b small{color:var(--oro);font-size:.78rem}
-  .fila .todo{grid-column:1/-1} #ops .rc{font-size:.88rem;padding:.45rem .5rem}
+  .fila .todo{grid-column:1/-1} #ops .rc,#ops .rv{font-size:.88rem;padding:.45rem .5rem}
   .ficha{display:flex;gap:12px;align-items:center;margin-top:12px}
   .ficha canvas{width:48px;height:60px;image-rendering:pixelated;flex:none}
   .ficha small{color:#9aa2ad}
@@ -178,7 +178,8 @@
     <div><label for="rounds">Gana quien llega a</label><select id="rounds"><option value="3">3 rounds</option><option value="5" selected>5 rounds</option><option value="7">7 rounds</option></select></div>
     <div><label for="dif">Puntería del rival</label><select id="dif"><option value=".6">Fácil (60% de la real)</option><option value="1" selected>Real</option><option value="1.25">Difícil (125%)</option></select></div>
     <div><label for="sens">Sensibilidad (0 a 10)</label><div id="sens0"></div></div>
-    <div class="todo"><label for="cancion0">Música</label><select id="cancion0" class="rc"></select></div>
+    <div><label for="cancion0">Música</label><select id="cancion0" class="rc"></select></div>
+    <div><label for="anuvoz0">Anunciador</label><select id="anuvoz0" class="rv"></select></div>
   </div>
   <button id="jugar" disabled>Cargando…</button>
   <div class="caja ayuda" style="margin-top:14px">
@@ -219,7 +220,7 @@
 <script src="fps.js?v=5"></script>
 <script src="mapas_lista.js?v=8"></script>
 <script src="choque.js?v=5"></script>
-<script src="sonido.js?v=12"></script>
+<script src="sonido.js?v=13"></script>
 <script src="buscador.js?v=1"></script>
 <script src="/chat.js?v=3"></script>
 <script>
@@ -973,11 +974,14 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-sen]
 const cancionAhora = () => D9S.CANCIONES[D9S.ajustes.cancion] ? D9S.ajustes.cancion : 'azar';
 const temas = () => `<option value="azar">Al azar</option>${D9S.temas().map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}`;
 $('#cancion0').innerHTML = temas(); $('#cancion0').value = cancionAhora();
+const vocesAnu = () => (D9S.anunciadores || []).map(([k, n]) => `<option value="${k}"${D9S.ajustes.vozAnu === k ? ' selected' : ''}>${esc(n)}</option>`).join('');
+$('#anuvoz0').innerHTML = vocesAnu();
+document.addEventListener('change', e => { if (!e.target.matches('.rv')) return; const v = e.target.value; D9S.elegirAnunciador(v, true); document.querySelectorAll('.rv').forEach(q => { q.value = v; }); if ($('#ops')) { opciones(); $('#anuvoz1').focus(); } });      // voz del anunciador: la nueva dice FIGHT al cargar
 document.addEventListener('change', e => { if (!e.target.matches('.rc')) return; const v = e.target.value; D9S.elegirCancion(v); document.querySelectorAll('.rc').forEach(q => { q.value = v; }); if ($('#ops')) { opciones(); $('#cancion1').focus(); } });
 function opciones() {                             // sonido (los mismos ajustes del simulador, se guardan juntos) y teclas
   const o = $('#ops'); if (!o) return; const aj = D9S.ajustes, v = Math.round(aj.vol * 100);
   const barra = (id, val, nom) => `<input type="range" ${id} min="0" max="100" step="5" value="${val}" aria-label="Volumen: ${nom}"><output>${val}%</output>`;
-  o.innerHTML = `${TACTIL ? '' : `<h3>Pantalla</h3><button type="button" data-pc aria-pressed="${!!document.fullscreenElement}">${document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'}</button> <span class="pista">o tecla <kbd>${esc(B.pantalla.n || '–')}</kbd></span>`}<h3>Sensibilidad</h3>${barraSens('sens2')}${TACTIL ? '<h3>Botones</h3><button type="button" data-ed="1">Mover y cambiar tamaño</button>' : ''}<h3>Sonido</h3><div class="son" role="group" aria-label="Sonido"><div><span>General</span>${barra('id="vol"', v, 'general')}</div>${SONIDOS.map(([k, n]) => `<div class="${aj[k] ? '' : 'no'}"><button type="button" data-s="${k}" aria-pressed="${aj[k]}" title="Prender o apagar">${n}</button>${barra(`data-n="${k}"`, NIV[k], k)}</div>${k === 'musica' ? `<div><span>Canción</span><select id="cancion1" class="rc" aria-label="Qué canción suena">${temas()}</select><i></i></div>` : ''}`).join('')}</div>` +
+  o.innerHTML = `${TACTIL ? '' : `<h3>Pantalla</h3><button type="button" data-pc aria-pressed="${!!document.fullscreenElement}">${document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'}</button> <span class="pista">o tecla <kbd>${esc(B.pantalla.n || '–')}</kbd></span>`}<h3>Sensibilidad</h3>${barraSens('sens2')}${TACTIL ? '<h3>Botones</h3><button type="button" data-ed="1">Mover y cambiar tamaño</button>' : ''}<h3>Sonido</h3><div class="son" role="group" aria-label="Sonido"><div><span>General</span>${barra('id="vol"', v, 'general')}</div>${SONIDOS.map(([k, n]) => `<div class="${aj[k] ? '' : 'no'}"><button type="button" data-s="${k}" aria-pressed="${aj[k]}" title="Prender o apagar">${n}</button>${barra(`data-n="${k}"`, NIV[k], k)}</div>${k === 'musica' ? `<div><span>Canción</span><select id="cancion1" class="rc" aria-label="Qué canción suena">${temas()}</select><i></i></div>` : ''}${k === 'anunciador' ? `<div><span>Voz</span><select id="anuvoz1" class="rv" aria-label="Voz del anunciador">${vocesAnu()}</select><i></i></div>` : ''}`).join('')}</div>` +
     (TACTIL ? '' : `<h3>Teclas</h3><div class="teclas">${ACC.map(([a, n]) => `<div><span${ARMAS[a] ? ` style="color:${ARMAS[a].col}"` : ''}>${n}</span><button type="button" data-t="${a}" class="${oye === a ? 'oye' : ''}" aria-label="Tecla de ${n}: ${esc(B[a].n)}">${oye === a ? 'Aprieta…' : esc(B[a].n)}</button></div>`).join('')}</div>
     <p class="pista" role="status">${oye ? 'Aprieta una tecla, un botón del mouse o la rueda. Esc cancela.' : 'Toca una para cambiarla.'}</p><button type="button" data-t="fabrica">Volver a las teclas de fábrica</button>`); $('#cancion1').value = cancionAhora();
 }

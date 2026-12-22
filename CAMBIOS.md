@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Simulador y Jugar: elegir la voz del anunciador, nuevo «Vikingo gótico» (`sonido.js?v=13`, `voces/vikingo.d9v`)**
+- En la barra de sonido del Simulador (al lado de 📣 Anunciador) y en Jugar (antes de empezar y en las opciones de la pausa) hay un menú para elegir la voz: 📣 Clásico (la de siempre, queda de fábrica) o 🪓 Vikingo gótico. Al elegirla dice FIGHT para oírla y queda guardada en el navegador.
+- El vikingo es una voz de IA de vidIQ (voz «Harry», las mismas 35 frases del clásico) procesada para el sitio: una sola voz más grave y lenta, rasposa y oscura, en un salón de piedra, con tambor de guerra y un acorde de órgano en re menor en las frases grandes. Sale de `vikingo.py` (fuera del repo), en el mismo formato que `locutor.d9v`.
+- El archivo (686 KB) solo se baja si alguien elige esa voz. No se usó ningún audio de juegos ni de paquetes del Workshop.
+
 **Jugar (1v1 y online): más animaciones de los avatares y la cara con emociones (`personajes.js?v=5`, `online.js?v=9`, `api/_beta/jugar.html`)**
 - Poses nuevas para todos los personajes, sacadas del mismo dibujo de cada uno: agachado de verdad (antes el dibujo solo se aplastaba; ahora doblan las rodillas y el arma baja con las manos), en el aire con las piernas recogidas, retroceso al disparar, la cabeza hacia atrás al recibir un golpe y tendido de espaldas al morir.
 - El que cae queda tendido donde murió unos 4 segundos y después se hunde en el piso (antes desaparecía). El que gana el round o hace la kill da unos saltitos de festejo.
