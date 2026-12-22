@@ -698,6 +698,7 @@ header.top.stm-open{z-index:10001}
   box-shadow:0 0 0 1px rgba(102,192,244,.35)}
 .sav.none{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1f3a52,#0f1923);color:#c7d5e0}
 .sav.none svg{width:78%;height:78%}
+.rdk li .sav{width:16px;height:16px;margin:0 .25rem 0 0;vertical-align:middle}.rdk li img.sav{display:inline-block}
 .sav.lg{width:38px;height:38px;border-radius:7px;margin-right:.55rem}
 .sav.xl{width:58px;height:58px;border-radius:9px;margin-right:.7rem;box-shadow:0 0 0 2px rgba(102,192,244,.5),0 6px 18px -6px rgba(0,0,0,.8)}
 h1 .sav.xl{vertical-align:-14px}
@@ -987,6 +988,7 @@ const avNone = cls => `<span class="sav none ${cls}" title="Sin avatar de Steam 
 const av = (name, cls = '') => { const u = avUrl(name);
   return u ? `<img class="sav ${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sav none ${cls}',innerHTML:window.D9STEAM}))">` : avNone(cls); };
 window.D9STEAM = STEAM;
+const avq = (name, cls) => name ? av(name, cls) : '';      // la foto de Steam va al lado de cada nick en toda la página (si no hay nick, nada)
 // Quién soy: miembros por su nombre en DELTA9_MIEMBROS (ME.player); el resto por players[].sh = sha256("delta9:" + Steam ID)
 // recortado, que agrega avatares.py en el PC del clan (stats.json nunca lleva el Steam ID). ME.sh lo da /api/steam/me.
 const myP = () => { if (!ME.logged) return null;
@@ -1023,7 +1025,7 @@ function renderLogin() {
 const psR = name => { const t = psTag(name); return t ? `<span class="psr">${t}</span>` : ''; };
 const skLegend = () => `<div class="pslegend sklegend"><span style="color:var(--fg)">Nivel de skill (suma del hexágono):</span>${SK_TIERS.map((t,i) => `<span><span class="skb" style="--c:${t.c};--c2:${t.c2}"><b>${t.min}</b></span>${t.n}${i < SK_TIERS.length-1 ? `&nbsp;<small class="muted">${t.min}–${SK_TIERS[i+1].min-1}</small>` : '&nbsp;<small class="muted">500+</small>'}</span>`).join('')}<span><span class="skb prov" style="--c:#d5dbe3;--c2:#8b939e"><b>—</b></span>Tenue = provisional&nbsp;<small class="muted">10–29 rondas</small></span></div>`;
 
-const plink = name => byName[name] ? `${skL(byName[name])}<a href="#p-${byName[name].id}" class="pname">${esc(name)}</a>${psR(name)}` : `<span class="pname">${esc(name)}</span>${psR(name)}`;
+const plink = name => byName[name] ? `${av(name)}${skL(byName[name])}<a href="#p-${byName[name].id}" class="pname">${esc(name)}</a>${psR(name)}` : `${av(name)}<span class="pname">${esc(name)}</span>${psR(name)}`;
 const form = l => `<span class="form">${(l||[]).map(r => `<i class="${r}">${r==='W'?'G':'P'}</i>`).join('')}</span>`;
 const played = p => p.wins + p.losses > 0 || p.kills > 0;
 const dpr = p => p.rounds > 0 ? p.dmgPerRound : null;
@@ -1043,7 +1045,7 @@ function kpis() {
   document.getElementById('kpis').innerHTML = [
     ['Partidas recientes', MATCHES.length, rango], ['Jugadores', P.length, 'con partidas en este modo'], ['Rondas recientes', rondas, rango]
   ].map(([k,v,t]) => `<div class="kpi"><small>${k}</small><strong>${nf(v)}</strong>${t ? `<span>${t}</span>` : ''}</div>`).join('') +
-  (top ? `<a class="kpi rec" href="#m-${top.m.id}" title="Ver la partida"><small>Récord de daño en un match</small><strong>${nf(top.j.dmg)}</strong><span>${esc(top.j.name)} · ${esc(top.m.map)}</span></a>` : '');
+  (top ? `<a class="kpi rec" href="#m-${top.m.id}" title="Ver la partida"><small>Récord de daño en un match</small><strong>${nf(top.j.dmg)}</strong><span>${av(top.j.name)}${esc(top.j.name)} · ${esc(top.m.map)}</span></a>` : '');
   document.getElementById('updated').textContent = 'Actualizado ' + fecha(D.updated) + ' · partidas sin bots de nuestros servidores';
   if (D.season?.name) document.getElementById('season').textContent = D.season.name;
 }
@@ -1066,7 +1068,7 @@ function matchRow(m) {
     <span class="when">${fecha(m.date)}</span>
     <span><span class="map">${esc(m.map)}</span><span class="srv ${s}">${esc(m.server)}</span><br><span class="muted" style="font-size:.75rem">${esc((m.mode||'').toUpperCase())} · ${dur(m.duration)} · ${m.red.length} vs ${m.blue.length}</span></span>
     <span class="score"><span class="r ${bw?'lose':''}">${sc(m.scoreRed)}</span><span class="dim">–</span><span class="b ${rw?'lose':''}">${sc(m.scoreBlue)}</span></span>
-    <span class="who">MVP <b>${psTag(m.mvp)}${esc(m.mvp||'—')}</b><br>Menos daño ${esc(m.leastDmg||'—')}${jugDe(m) ? '<br>' + jugB(jugDe(m)) : ''}</span>
+    <span class="who">MVP <b>${avq(m.mvp)}${psTag(m.mvp)}${esc(m.mvp||'—')}</b><br>Menos daño ${avq(m.leastDmg)}${esc(m.leastDmg||'—')}${jugDe(m) ? '<br>' + jugB(jugDe(m)) : ''}</span>
   </a>`;
 }
 
@@ -1084,12 +1086,12 @@ function vInicio() {
   const mvpW = Object.values(sem).sort((a,b) => b.mvp - a.mvp || b.dmg - a.dmg)[0];
   const mvpBox = mvpW && mvpW.mvp ? `<a class="box mvpw" ${byName[mvpW.name]?`href="#p-${byName[mvpW.name].id}"`:''}>
       <span class="mvpbig" aria-hidden="true"><svg class="crown" viewBox="0 0 64 44" width="64" height="44"><path d="M4 14l14 12L32 4l14 22 14-12-6 26H10z" fill="currentColor"/><rect x="10" y="38" width="44" height="5" rx="1.5" fill="currentColor"/><circle cx="4" cy="12" r="3.5" fill="currentColor"/><circle cx="32" cy="4" r="3.5" fill="currentColor"/><circle cx="60" cy="12" r="3.5" fill="currentColor"/></svg>MVP</span>
-      <div><span class="eyebrow">MVP de la semana · últimos 7 días</span><span class="mvpn">${psTag(mvpW.name)}${esc(mvpW.name)}</span>
+      <div><span class="eyebrow">MVP de la semana · últimos 7 días</span><span class="mvpn">${av(mvpW.name, 'lg')}${psTag(mvpW.name)}${esc(mvpW.name)}</span>
         <span class="muted">Jugó ${mvpW.n} de las ${semana.length} partidas de la semana y fue MVP en ${mvpW.mvp}</span></div>
       <div class="mvps"><div><small>Daño</small><strong>${nf(mvpW.dmg)}</strong></div><div><small>Kills</small><strong>${nf(mvpW.k)}</strong></div><div><small>Ganadas</small><strong>${mvpW.won}</strong></div></div>
     </a>` : `<div class="box mvpw"><div><span class="eyebrow">MVP de la semana</span><span class="muted">Sin partidas en los últimos 7 días.</span></div></div>`;
   return `
-  <section class="sec semana${jugW ? ' dos' : ''}">${mvpBox}${jugW ? `<div class="box jugw">${jugMini(D.players.find(p => p.sh === jugW.sh) || {id: 0})}<div><span class="eyebrow">Mejor jugada de la semana</span><span class="mvpn">${esc(jugN(jugW))}</span><strong>${esc(D9J.titulo(jugW))}</strong><span class="muted">${esc(D9J.detalle(jugW))} · <span style="text-transform:capitalize">${esc(jugW.map)}</span>, ${fecha(jugW.date)}</span></div>${jugB(jugW, 'Ver en primera persona', 'simb')}</div>` : ''}</section>
+  <section class="sec semana${jugW ? ' dos' : ''}">${mvpBox}${jugW ? `<div class="box jugw">${jugMini(D.players.find(p => p.sh === jugW.sh) || {id: 0})}<div><span class="eyebrow">Mejor jugada de la semana</span><span class="mvpn">${av(jugN(jugW), 'lg')}${esc(jugN(jugW))}</span><strong>${esc(D9J.titulo(jugW))}</strong><span class="muted">${esc(D9J.detalle(jugW))} · <span style="text-transform:capitalize">${esc(jugW.map)}</span>, ${fecha(jugW.date)}</span></div>${jugB(jugW, 'Ver en primera persona', 'simb')}</div>` : ''}</section>
   <section class="sec"><h2>Líderes <small>con 30 rondas o más</small></h2>
     <div class="grid leaders top5">
       ${leaderCard('Más daño por ronda', by(dpr), p => nf(dpr(p)), 'daño')}
@@ -1133,7 +1135,7 @@ function botPromo() {      // Bot Training tiene su propia página (bot.html); a
     <img src="img/thc-emblem-sm.png" alt="">
     <div><span class="eyebrow">Bot Training · contra el bot Delta 9</span><span class="bpt">Estadísticas del bot</span>
       <span class="muted">Escalera de niveles, ranking completo, récords y todas las partidas contra el bot</span></div>
-    <div class="mvps"><div><small>Partidas</small><strong>${nf(B.matches)}</strong></div><div><small>Ganan humanos</small><strong>${w+l ? Math.round(100*w/(w+l)) + '%' : '—'}</strong></div><div><small>Nivel máx.</small><strong>${niv || '—'}</strong></div><div><small>Más activo</small><strong class="nm">${esc(top.name)}</strong></div></div>
+    <div class="mvps"><div><small>Partidas</small><strong>${nf(B.matches)}</strong></div><div><small>Ganan humanos</small><strong>${w+l ? Math.round(100*w/(w+l)) + '%' : '—'}</strong></div><div><small>Nivel máx.</small><strong>${niv || '—'}</strong></div><div><small>Más activo</small><strong class="nm">${av(top.name)}${esc(top.name)}</strong></div></div>
     <span class="go">Ver →</span></a></section>`;
 }
 
@@ -1172,7 +1174,7 @@ function vRanking() {
   // récords en un solo match
   const filas = MATCHES.flatMap(m => [...m.red, ...m.blue].filter(j => jugoDeVerdad(j, m)).map(j => ({j, m})));
   const rec = (title, f, best, unit, cls='') => { const r = [...filas].sort((a,b) => best*(f(b.j)-f(a.j)))[0]; if (!r) return '';
-    return `<a class="box leader rec ${cls}" href="#m-${r.m.id}"><small>${title}</small><span class="who">${psTag(r.j.name)}${esc(r.j.name)}</span><span class="val">${nf(f(r.j))}<span>${unit}</span></span><span class="muted" style="font-size:.72rem;text-transform:capitalize">${esc(r.m.map)} · ${fecha(r.m.date)}</span></a>`; };
+    return `<a class="box leader rec ${cls}" href="#m-${r.m.id}"><small>${title}</small><span class="who">${av(r.j.name)}${psTag(r.j.name)}${esc(r.j.name)}</span><span class="val">${nf(f(r.j))}<span>${unit}</span></span><span class="muted" style="font-size:.72rem;text-transform:capitalize">${esc(r.m.map)} · ${fecha(r.m.date)}</span></a>`; };
   const records = `<div class="grid recs sec">
     ${rec('Récord de kills', j => j.kills, 1, 'kills')}
     ${rec('Récord de muertes', j => j.deaths, 1, 'muertes', 'neg')}
@@ -1204,14 +1206,14 @@ function ra3Card(m) {          // RA3: arena con cola, el que gana la ronda se q
     <div class="mch">
       <div><span class="map">${esc(m.map)}</span><span class="srv ${s}">${esc(m.server)}</span>
         <div class="muted" style="font-size:.75rem">${fecha(m.date)} · Arena · ${dur(m.duration)} · ${m.red.length} en la cola</div></div>
-      ${c ? `<div class="champ">${CROWN}<div><small>Campeón</small><b>${esc(c.name)}</b></div><strong>${c.rounds ?? 0}<span>rondas</span></strong></div>` : ''}
+      ${c ? `<div class="champ">${CROWN}<div><small>Campeón</small><b>${av(c.name)}${esc(c.name)}</b></div><strong>${c.rounds ?? 0}<span>rondas</span></strong></div>` : ''}
     </div>
     <div class="mcb one"><div class="sb ra3">
       <div class="sbh"><span>Arena</span><em style="background:rgba(255,122,77,.15);color:#ff7a4d">el que gana la ronda se queda</em></div>
       <table class="sbt t7"><thead><tr><th>#</th><th>Jugador</th><th class="n">Rondas</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
-      ${m.red.map((j,i) => `<tr><td class="dim num">${i+1}</td><td>${j.won?CROWN+' ':''}${esc(j.name)}</td><td class="n"><b>${j.rounds ?? 0}</b></td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n">${nf(j.dmg)}</td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
+      ${m.red.map((j,i) => `<tr><td class="dim num">${i+1}</td><td>${j.won?CROWN+' ':''}${av(j.name)}${esc(j.name)}</td><td class="n"><b>${j.rounds ?? 0}</b></td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n">${nf(j.dmg)}</td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
       </tbody></table></div></div>
-    <div class="awards"><span><small>Campeón</small>${esc(c?.name||'—')}</span><span><small>Menos daño</small>${esc(m.leastDmg||'—')}</span><span class="go">Ver detalle →</span></div></a>`;
+    <div class="awards"><span><small>Campeón</small>${esc(c?.name||'—')}</span><span><small>Menos daño</small>${avq(m.leastDmg)}${esc(m.leastDmg||'—')}</span><span class="go">Ver detalle →</span></div></a>`;
 }
 
 function matchCard(m) {        // como el marcador del juego al terminar el match
@@ -1226,7 +1228,7 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
     return `<div class="sb ${cls} ${won?'won':''}">
       <div class="sbh"><span>${name}</span>${won?'<em>GANÓ</em>':''}<b>${sc(score)}</b></div>
       <table class="sbt t5"><thead><tr><th>Jugador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
-      ${L.map(j => `<tr><td>${psTag(j.name)}${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.quit?'<span class="badge low" title="Se fue antes de terminar">abandonó</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}${'<tr class="pad"><td>·</td><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0, filas - L.length))}
+      ${L.map(j => `<tr><td>${av(j.name)}${psTag(j.name)}${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.quit?'<span class="badge low" title="Se fue antes de terminar">abandonó</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}${'<tr class="pad"><td>·</td><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0, filas - L.length))}
       </tbody><tfoot><tr><td>Total</td><td class="n">${t.k}</td><td class="n">${t.d}</td><td class="n">${nf(t.dmg)}</td><td></td></tr></tfoot></table></div>`;
   };
   return `<a class="mcard" href="#m-${m.id}">
@@ -1237,10 +1239,10 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
     </div>
     <div class="mcb ${ffa?'one':''}">${side(m.red, 'red', ffa?'Jugadores':'Rojo', rw, m.scoreRed)}${ffa?'':side(m.blue, 'blue', 'Azul', bw, m.scoreBlue)}</div>
     <div class="awards">
-      <span><small>MVP</small>${psTag(m.mvp)}${esc(m.mvp||'—')}</span>
-      ${acc?`<span><small>Mejor precisión</small>${esc(acc.name)} · ${pct(acc.acc)}</span>`:''}
-      <span><small>Menos daño</small>${esc(m.leastDmg||'—')}</span>
-      ${jugDe(m) ? `<span class="jq"><span><small>Mejor jugada</small>${esc(jugN(jugDe(m)))} · ${esc(D9J.titulo(jugDe(m)))}</span>${jugB(jugDe(m), 'Verla')}</span>` : ''}
+      <span><small>MVP</small>${avq(m.mvp)}${psTag(m.mvp)}${esc(m.mvp||'—')}</span>
+      ${acc?`<span><small>Mejor precisión</small>${av(acc.name)}${esc(acc.name)} · ${pct(acc.acc)}</span>`:''}
+      <span><small>Menos daño</small>${avq(m.leastDmg)}${esc(m.leastDmg||'—')}</span>
+      ${jugDe(m) ? `<span class="jq"><span><small>Mejor jugada</small>${avq(jugN(jugDe(m)))}${esc(jugN(jugDe(m)))} · ${esc(D9J.titulo(jugDe(m)))}</span>${jugB(jugDe(m), 'Verla')}</span>` : ''}
       <span class="go">Ver detalle →</span>
     </div></a>`;
 }
@@ -1362,11 +1364,11 @@ function roundsHTML(m) {
   const lado = (c, nombre) => { const L = filas.filter(f => eq(f.i) === c).sort((p, q) => q.jugo - p.jugo || (q.x?.[0] || 0) - (p.x?.[0] || 0)), n = Math.max(nr, J.length - nr);
     return `<div class="sb ${c === 'r' ? 'red' : 'blue'}"><div class="sbh"><span>${nombre}</span>${r.w === c ? '<em>GANÓ</em>' : ''}</div>
       <table class="sbt"><thead><tr><th>Jugador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recib.</th></tr></thead><tbody>
-      ${L.map(f => `<tr class="${f.jugo ? '' : 'fuera'}"><td title="${esc(f.j.name)}">${psTag(f.j.name)}${esc(f.j.name)}${f.jugo && !f.d ? '<span class="badge vivo">vivo</span>' : ''}</td>${f.jugo
+      ${L.map(f => `<tr class="${f.jugo ? '' : 'fuera'}"><td title="${esc(f.j.name)}">${av(f.j.name)}${psTag(f.j.name)}${esc(f.j.name)}${f.jugo && !f.d ? '<span class="badge vivo">vivo</span>' : ''}</td>${f.jugo
         ? `<td class="n">${f.k}</td><td class="n">${f.d}</td><td class="n"><b>${f.x ? nf(f.x[0]) : '—'}</b></td><td class="n">${f.x ? nf(f.x[1]) : '—'}</td>` : '<td class="n" colspan="4">no jugó este round</td>'}</tr>`).join('')}${'<tr class="pad"><td>·</td><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0, n - L.length))}
       </tbody></table></div>`; };
   const bajas = r.k.map(([s, k, v, w, tk]) => { const arma = W()[w] || ARMA2[w] || w;
-    return `<li><time>${s == null ? '' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')}</time><span class="${k < 0 ? '' : eq(k)}" title="${esc(nom(k))}">${k < 0 ? '' : esc(nom(k))}</span>${wicon(w, 20) ? `<b title="${esc(arma)}">${wicon(w, 20)}</b>` : `<i title="${esc(arma)}">${esc(arma.slice(0, 4))}</i>`}<span class="${eq(v)}" title="${esc(nom(v))}">${esc(nom(v))}${tk ? ' (equipo)' : ''}</span></li>`; }).join('');
+    return `<li><time>${s == null ? '' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')}</time><span class="${k < 0 ? '' : eq(k)}" title="${esc(nom(k))}">${k < 0 ? '' : av(nom(k)) + esc(nom(k))}</span>${wicon(w, 20) ? `<b title="${esc(arma)}">${wicon(w, 20)}</b>` : `<i title="${esc(arma)}">${esc(arma.slice(0, 4))}</i>`}<span class="${eq(v)}" title="${esc(nom(v))}">${av(nom(v))}${esc(nom(v))}${tk ? ' (equipo)' : ''}</span></li>`; }).join('');
   return `<h2>Round por round <small>${R.rounds.length} rounds · toca uno para ver el detalle</small></h2>
     <div class="rdt">${tira}</div>
     <div class="rdp"><div class="rdh"><b class="${r.w}">Round ${r.n}: ${EQ[r.w] ? 'ganó ' + EQ[r.w] : 'empate'}</b>
@@ -1393,16 +1395,16 @@ function vMatch(id) {
     <div class="head"><div>
         <div class="eyebrow">${fecha(m.date)} · ${esc(m.server)} · ${esc((m.mode||'').toUpperCase())} · ${dur(m.duration)}</div>
         <h1 style="text-transform:capitalize">${esc(m.map)}</h1></div>
-      ${m.mode==='ra3' ? (() => { const c = m.red.find(j => j.won); return c ? `<div class="champ big">${CROWN}<div><small>Campeón</small><b>${esc(c.name)}</b></div><strong>${c.rounds ?? 0}<span>rondas</span></strong></div>` : ''; })()
+      ${m.mode==='ra3' ? (() => { const c = m.red.find(j => j.won); return c ? `<div class="champ big">${CROWN}<div><small>Campeón</small><b>${av(c.name)}${esc(c.name)}</b></div><strong>${c.rounds ?? 0}<span>rondas</span></strong></div>` : ''; })()
         : `<div class="bigscore"><span style="color:#ff6b5b;opacity:${bw?.45:1}">${sc(m.scoreRed)}</span><span class="dim">–</span><span style="color:var(--blue);opacity:${rw?.45:1}">${sc(m.scoreBlue)}</span></div>`}
     </div>
     ${simPartida(m)}
-    ${jugDe(m) ? `<div class="box jugh" style="margin:0 0 1.2rem"><div class="avsim-t"><small>Mejor jugada de la partida</small><b>${esc(jugN(jugDe(m)))}</b><em>${esc(D9J.titulo(jugDe(m)))}</em></div>${jugB(jugDe(m), 'Verla')}</div>` : ''}
+    ${jugDe(m) ? `<div class="box jugh" style="margin:0 0 1.2rem"><div class="avsim-t"><small>Mejor jugada de la partida</small><b>${avq(jugN(jugDe(m)))}${esc(jugN(jugDe(m)))}</b><em>${esc(D9J.titulo(jugDe(m)))}</em></div>${jugB(jugDe(m), 'Verla')}</div>` : ''}
     ${teamTable(m.red, m, m.mode==='ra3' ? 'Arena · el que gana la ronda se queda, el que pierde vuelve a la cola' : m.blue.length ? 'Equipo rojo' : 'Jugadores', m.mode==='ra3'?'ra3':'red', m.mode==='ra3'?false:rw)}
     ${m.blue.length ? teamTable(m.blue, m, 'Equipo azul', 'blue', bw) : ''}
     <section class="sec" id="rds" data-m="${m.id}">${roundsHTML(m)}</section>
     <section class="sec"><h2>Mejor precisión por arma <small>en esta partida</small></h2>
-      <div class="grid cards">${bestW.map(([k,b]) => `<div class="box stat"><small>${esc(ws[k]||k)}</small><strong>${pct(b.acc)}</strong><div class="muted" style="font-size:.8rem">${esc(b.name)}</div></div>`).join('')}</div></section>
+      <div class="grid cards">${bestW.map(([k,b]) => `<div class="box stat"><small>${esc(ws[k]||k)}</small><strong>${pct(b.acc)}</strong><div class="muted" style="font-size:.8rem">${av(b.name)}${esc(b.name)}</div></div>`).join('')}</div></section>
   </section>`;
 }
 
@@ -1539,7 +1541,7 @@ function botMatches(p) {
         <div><small>Kills</small><b>${j.kills}</b></div><div><small>Muertes</small><b>${j.deaths}</b></div><div><small>K/D</small><b>${f2(j.kills / Math.max(1, j.deaths))}</b></div>
         <div><small>Daño hecho</small><b>${nf(j.dmg)}</b></div><div><small>Recibido</small><b>${nf(j.dmgTaken)}</b></div><div><small>Precisión</small><b>${pct(j.acc)}</b></div>
         <div><small>Daño/ronda</small><b>${rondas ? nf(j.dmg / rondas) : '—'}</b></div><div><small>Puntos</small><b>${j.pts ?? '—'}</b></div><div><small>Duración</small><b>${dur(m.duration)}</b></div></div>
-        ${otros.length ? `<p class="muted" style="font-size:.75rem;margin:.5rem 0 0">Con: ${otros.map(x => `<a href="#p-${x.id}">${esc(x.name)}</a> ${x.kills}/${x.deaths} · ${nf(x.dmg)} daño`).join(' · ')}</p>` : ''}</div>
+        ${otros.length ? `<p class="muted" style="font-size:.75rem;margin:.5rem 0 0">Con: ${otros.map(x => `<a href="#p-${x.id}">${av(x.name)}${esc(x.name)}</a> ${x.kills}/${x.deaths} · ${nf(x.dmg)} daño`).join(' · ')}</p>` : ''}</div>
       <div><h4>Armas</h4>${armas.length ? `<div class="bmw"><span class="h">Arma</span><span class="h">Precisión</span><span class="h">Kills</span><span class="h">Daño</span>${armas.map(([k, w]) =>
         `<span style="display:flex;gap:.35rem;align-items:center">${wicon(k, 16)}${esc(ws[k] || k)}</span><span>${pct(w[0])}</span><span class="num">${w[1]}</span><span class="num">${nf(w[2])}</span>`).join('')}</div>` : '<p class="muted" style="font-size:.78rem">Sin disparos registrados.</p>'}</div>
       <div><h4>Medallas</h4><div class="medals">${meds.length ? meds.map(([k, v]) => medal(k, v)).join('') : '<span class="muted" style="font-size:.78rem">Ninguna en esta partida.</span>'}</div></div>
@@ -1547,7 +1549,7 @@ function botMatches(p) {
   return `<section class="sec" id="botsec"><h2>Sus partidas contra el bot <small>${H.length} ${H.length === 1 ? 'partida' : 'partidas'} · ${gan} ganadas · toca una para ver sus stats finales</small></h2>
     <div class="bml">${H.map(({m, j}) => `<details class="bmd"><summary>
       <span class="when">${fecha(m.date)}</span>
-      <span class="mapb"><span class="map">${esc(m.map)}</span>${m.mode && m.mode !== 'ca' ? ` <span class="cc">${esc(m.mode)}</span>` : ''}<br><span class="muted det">${m.players.length > 1 ? `con ${m.players.filter(x => x !== j).map(x => esc(x.name)).join(', ')} · ` : ''}vs ${m.bots} bot${m.bots > 1 ? 's' : ''}</span></span>
+      <span class="mapb"><span class="map">${esc(m.map)}</span>${m.mode && m.mode !== 'ca' ? ` <span class="cc">${esc(m.mode)}</span>` : ''}<br><span class="muted det">${m.players.length > 1 ? `con ${m.players.filter(x => x !== j).map(x => av(x.name) + esc(x.name)).join(', ')} · ` : ''}vs ${m.bots} bot${m.bots > 1 ? 's' : ''}</span></span>
       <span class="blv">${m.level ? `<b>Bot nivel ${m.level}</b>${lvlBar(m.level)}` : '<span class="dim" title="El nivel del bot solo queda guardado en los match de una persona contra un bot que llegan al final">nivel sin dato</span>'}</span>
       <span class="score"><span class="r" title="Bot">${scb(m.scoreBot)}</span><span class="dim">–</span><span class="b" title="Humanos">${scb(m.scoreHum)}</span></span>
       <span class="num">${j.kills}/${j.deaths} · ${nf(j.dmg)} daño</span>
@@ -1600,7 +1602,7 @@ function playStyle(p) {
       <div class="pst-radar">
         ${ovrBox('General', sc, avg)}
         ${radarSVG(sc, avg)}
-        <div class="rleg"><span><i class="me"></i>${esc(p.name)}</span><span><i class="sv"></i>Promedio del servidor</span></div>
+        <div class="rleg"><span><i class="me"></i>${av(p.name)}${esc(p.name)}</span><span><i class="sv"></i>Promedio del servidor</span></div>
         ${few ? `<p class="note">Solo ${r} rondas en ${modo.toUpperCase()}: el hexágono es referencial hasta llegar a 30.</p>` : ''}
       </div>
       <div class="pst-info">
@@ -1757,7 +1759,7 @@ function vArmas() {
       <div class="whead">${wicon(k,44)}<div><h3>${esc(ws[k])}</h3><span class="muted" style="font-size:.75rem">${nf(kills)} kills en total · promedio del clan ${pct(avg)}</span></div></div>
       <div class="wtop"><small>Mejor precisión</small><b>${esc(L[0].name)}</b><strong>${pct(L[0].weapons[k].acc)}</strong>
         <span class="t"><i style="width:${L[0].weapons[k].acc}%"></i>${avg!=null?`<em style="left:${avg}%" title="Promedio del clan"></em>`:''}</span></div>
-      <ol>${L.map((p,i) => `<li><span class="p">${i+1}</span><a href="#p-${p.id}">${psTag(p.name)}${esc(p.name)}</a><span class="num" style="color:var(--gold)">${pct(p.weapons[k].acc)}</span><span class="num muted">${p.weapons[k].kills} k</span></li>`).join('')}</ol></div>`;
+      <ol>${L.map((p,i) => `<li><span class="p">${i+1}</span><a href="#p-${p.id}">${av(p.name)}${psTag(p.name)}${esc(p.name)}</a><span class="num" style="color:var(--gold)">${pct(p.weapons[k].acc)}</span><span class="num muted">${p.weapons[k].kills} k</span></li>`).join('')}</ol></div>`;
   }).join('');
   return `<section class="sec view"><h2>Armas <small>mejor precisión por arma · mínimo 5 kills con esa arma · la rayita blanca es el promedio del clan</small></h2><div class="grid weapons">${cards}</div></section>`;
 }

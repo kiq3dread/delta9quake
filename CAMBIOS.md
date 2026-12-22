@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Foto de Steam al lado de cada nick en toda la página, menos el Simulador (`live.js?v=9`)**
+- Estadísticas: Resumen (récord de daño, MVP y mejor jugada de la semana, «Más activo» del Bot Training, líderes, campeones, premios), Ranking, Partidas, el detalle de cada partida (tablas, kills en orden, mejor jugada, precisión por arma), Armas, Miembros y el perfil.
+- Bot Training: líderes, récords, partidas, insignias, leyendas y actividad, en las dos temporadas. Si alguien jugó con otro nick se busca su foto por su huella, sin mostrar el Steam ID.
+- Portada: jugadores conectados en cada servidor y el MVP de las últimas partidas.
+- La foto sale de `stats.json` y, para los miembros que falten, de `/api/steam/avatars`. Quien no tiene foto todavía muestra el ícono de Steam.
+
 **Avatares repartidos al azar a quien no ha elegido (`personajes.js?v=6`)**
 - Quien nunca eligió su personaje en «Cambiar avatar» ahora recibe uno al azar entre los 26 que son para todos (antes eran solo los 12 primeros, en orden de número de jugador). Los 3 exclusivos de THC no entran en el reparto.
 - Se reparten como cartas: los 26 barajados una vez en un orden fijo y se dan por número de jugador, que no cambia. Quedan parejos (3 o 4 jugadores por personaje) y a cada uno le toca siempre el mismo en todas las páginas (estadísticas, simulador y Jugar). Quien juega en línea sin estar en las estadísticas recibe uno por su huella.

@@ -7,7 +7,19 @@
   // últimas partidas de cada servidor (stats.json; las del RA3 las junta oyente_ra3.py)
   const STATS_DE = { '27962': 'Amistosos', '27961': 'Entrenamiento', '27960': 'Rocket Arena 3' };
   let stats = null, lastData = null;
-  fetch('stats.json').then(r => r.json()).then(d => { stats = d; if (lastData) renderCards(lastData); }).catch(() => {});
+  // foto de Steam al lado de cada nick: la de stats.json (players[].avatar) y, para los miembros que falten, /api/steam/avatars
+  const FOTO = {}, clave = n => String(n || '').replace(/\^[0-9]/g, '').trim().toLowerCase(), esUrl = u => /^https:\/\//.test(u || '');
+  const STEAMI = '<svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><circle cx="21.2" cy="11.4" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="21.2" cy="11.4" r="2.3" fill="currentColor"/><path d="M17.4 14.6l-6.4 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="10.2" cy="20.4" r="3.6" fill="currentColor"/><path d="M2 17.2l6.6 2.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  const foto = n => { const u = FOTO[clave(n)];
+    return u ? `<img class="lsav" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="lsav none" title="Sin avatar de Steam todavía">${STEAMI}</span>`; };
+  const css = document.createElement('style');
+  css.textContent = '.lsav{display:inline-block;flex:none;width:16px;height:16px;border-radius:3px;object-fit:cover;vertical-align:middle;margin-right:.3rem;background:#1b2838;box-shadow:0 0 0 1px rgba(102,192,244,.35)}'
+    + '.lsav.none{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1f3a52,#0f1923);color:#c7d5e0}.lsav.none svg{width:80%;height:80%}'
+    + '.srv-list li img.lsav{height:16px;margin-right:0}';
+  document.head.append(css);
+  const repintar = () => { if (lastData) { renderCards(lastData); renderMembers(lastData); } };
+  fetch('stats.json').then(r => r.json()).then(d => { stats = d; (d.players || []).forEach(p => { if (esUrl(p.avatar)) FOTO[clave(p.name)] = p.avatar; }); repintar(); }).catch(() => {});
+  fetch('/api/steam/avatars').then(r => r.ok ? r.json() : null).then(j => { let hay = false; for (const k in (j && j.avatars) || {}) if (!FOTO[k] && esUrl(j.avatars[k])) { FOTO[k] = j.avatars[k]; hay = true; } if (hay) repintar(); }).catch(() => {});
   const hora = iso => new Date(iso).toLocaleString('es-CL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'America/Santiago' });
   const sc = n => n < 0 ? 'abandono' : n;
   function ultimas(s) {
@@ -16,7 +28,7 @@
     if (!stats) return '<p class="srv-empty">Cargando…</p>';
     const ms = stats.matches.filter(m => m.server === nombre).slice(0, 3);
     if (!ms.length) return '<p class="srv-empty">Todavía sin partidas.</p>';
-    return `<div class="srv-last">${ms.map(m => `<a href="stats.html#m-${m.id}"><span class="mp">${esc(m.map)}</span>${m.mode === 'ra3' ? `<span class="sc">${(m.red.find(j => j.won) || {}).rounds ?? 0} rondas</span><span class="x">${hora(m.date)} · Campeón ${esc(m.mvp || '—')}</span>` : `<span class="sc"><span class="r">${sc(m.scoreRed)}</span> – <span class="b">${sc(m.scoreBlue)}</span></span><span class="x">${hora(m.date)} · MVP ${esc(m.mvp || '—')}</span>`}</a>`).join('')}</div>`;
+    return `<div class="srv-last">${ms.map(m => `<a href="stats.html#m-${m.id}"><span class="mp">${esc(m.map)}</span>${m.mode === 'ra3' ? `<span class="sc">${(m.red.find(j => j.won) || {}).rounds ?? 0} rondas</span><span class="x">${hora(m.date)} · Campeón ${m.mvp ? foto(m.mvp) : ''}${esc(m.mvp || '—')}</span>` : `<span class="sc"><span class="r">${sc(m.scoreRed)}</span> – <span class="b">${sc(m.scoreBlue)}</span></span><span class="x">${hora(m.date)} · MVP ${m.mvp ? foto(m.mvp) : ''}${esc(m.mvp || '—')}</span>`}</a>`).join('')}</div>`;
   }
 
   // tocar la IP la copia al portapapeles (para pegarla en la consola: connect <ip>)
@@ -35,7 +47,7 @@
     const pos = s => { const i = ORDEN.indexOf(String(s.address).split(':')[1]); return i < 0 ? 99 : i; };
     cards.innerHTML = [...data.servers].sort((a, b) => pos(a) - pos(b)).map(s => {
       const pct = s.maxPlayers ? Math.round(s.players / s.maxPlayers * 100) : 0;
-      const names = s.list.slice(0, 6).map(p => `<li class="${p.member ? 'mem' : ''}">${p.member ? '<img src="img/thc-icon-160.png" alt="THC" title="Miembro Δ9">' : ''}${esc(p.name)}<span>${p.score}</span></li>`).join('');
+      const names = s.list.slice(0, 6).map(p => `<li class="${p.member ? 'mem' : ''}">${foto(p.name)}${p.member ? '<img src="img/thc-icon-160.png" alt="THC" title="Miembro Δ9">' : ''}${esc(p.name)}<span>${p.score}</span></li>`).join('');
       const nd = s.unknown;   // no se pudo consultar (vista previa sin internet): ni verde ni rojo
       return `<div class="srv ${s.online ? '' : nd ? 'nodata' : 'off'} ${s.main ? 'main' : ''}">
         <div class="srv-top"><span class="srv-dot"></span><b>${esc(s.label)}</b>${s.mode ? `<span class="srv-mode">${esc(s.mode)}</span>` : ''}<a class="srv-btn" href="${esc(s.connect)}">▶ Entrar</a></div>
@@ -69,7 +81,7 @@
     const online = data.servers.flatMap(s => s.list.filter(p => p.member).map(p => ({ ...p, server: s.label, connect: s.connect })));
     box.hidden = !online.length;
     box.innerHTML = online.length ? `<b><span class="dot"></span>Miembros Δ9 en línea</b>` + online.map(p =>
-      `<a href="${esc(p.connect)}" class="lm"><img src="img/thc-icon-160.png" alt="">${esc(p.name)}<small>${esc(p.server)}</small></a>`).join('') : '';
+      `<a href="${esc(p.connect)}" class="lm">${foto(p.name)}<img src="img/thc-icon-160.png" alt="">${esc(p.name)}<small>${esc(p.server)}</small></a>`).join('') : '';
   }
 
   function renderSum(data) {

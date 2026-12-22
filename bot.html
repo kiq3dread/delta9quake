@@ -143,6 +143,10 @@ tbody tr.click:hover td{background:var(--card2)}
 td.pos{color:var(--dim);font-family:var(--mono);width:2.5rem}
 tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} tr:nth-child(3) td.pos{color:#d08a4e}
 .pname{font-weight:600}
+/* foto de Steam al lado de cada nick (como en stats.html) */
+.sav{display:inline-block;flex:none;width:20px;height:20px;border-radius:4px;object-fit:cover;vertical-align:middle;margin-right:.4rem;background:#1b2838;box-shadow:0 0 0 1px rgba(102,192,244,.35)}
+.sav.none{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1f3a52,#0f1923);color:#c7d5e0}.sav.none svg{width:78%;height:78%}
+.mrow .who .sav{width:16px;height:16px;margin-right:.25rem}
 .cc{display:inline-block;font:600 .6rem var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:3px;padding:0 .25rem;margin-right:.4rem;text-transform:uppercase;vertical-align:1px}
 .tag{font-family:var(--mono);font-size:.8rem;margin-left:.35rem}
 .form{display:inline-flex;gap:3px}
@@ -562,7 +566,7 @@ const fecha = iso => { if (!iso) return '—'; const d = new Date(iso);
   return d.toLocaleDateString('es-CL',{day:'numeric',month:'short',timeZone:'America/Santiago'}) + ' · ' + d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',timeZone:'America/Santiago'}); };
 const dur = s => s ? Math.floor(s/60) + ':' + String(s%60).padStart(2,'0') : '—';
 const MIN = 5;                                  // partidas mínimas para entrar a líderes y % (evita que 1 partida suelta gane todo)
-const plink = p => `<a href="stats.html#${enPre ? 'p' : 'pb'}-${p.id}" class="pname" title="Ver su ficha">${esc(p.name)}</a>`;   // pb- = ficha, en sus partidas contra el bot
+const plink = p => `<a href="stats.html#${enPre ? 'p' : 'pb'}-${p.id}" class="pname" title="Ver su ficha">${foto(p.name)}${esc(p.name)}</a>`;   // pb- = ficha, en sus partidas contra el bot
 const g = p => p.wins + p.losses;
 const wr = p => g(p) ? 100 * p.wins / g(p) : null;
 const kd = p => p.kills / Math.max(1, p.deaths);
@@ -574,6 +578,11 @@ const BADGE = id => (B && B.badges || []).find(b => b.id === id);
 const chip = (id, off) => { const b = BADGE(id); return b ? `<span class="bd${off ? ' off' : ''}" style="color:${b.color}" title="${esc(b.name)}: ${esc(b.how)}">${esc(b.short)}</span>` : ''; };
 const rango = p => p.legend ? '<span class="rk ley">Leyenda</span>' : p.rank ? `<span class="rk r${p.rank}">${esc(p.rankName)}</span>` : '<span class="dim">—</span>';
 const limpio = n => String(n ?? '').replace(/\^[0-9]/g, '');
+// foto de Steam al lado de cada nick: la de stats.json (players[].avatar) y, para los miembros que falten, /api/steam/avatars
+const FOTO = {}, SHAV = {}, claveN = n => limpio(n).trim().toLowerCase(), esUrl = u => /^https:\/\//.test(u || '');
+const STEAMI = '<svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><circle cx="21.2" cy="11.4" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="21.2" cy="11.4" r="2.3" fill="currentColor"/><path d="M17.4 14.6l-6.4 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="10.2" cy="20.4" r="3.6" fill="currentColor"/><path d="M2 17.2l6.6 2.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const foto = n => { const k = claveN(n), q = FOTO[k] ? null : P.find(x => x.sh && claveN(x.name) === k), u = FOTO[k] || (q && SHAV[q.sh]);
+  return u ? `<img class="sav" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="sav none" title="Sin avatar de Steam todavía">${STEAMI}</span>`; };
 // medallas y armas con los íconos del juego (igual que stats.html)
 const MEDAL = {IMPRESSIVE:'Impressive',EXCELLENT:'Excellent',HEADSHOT:'Headshot',MIDAIR:'Midair',COMBOKILL:'Combo kill',
   ACCURACY:'Accuracy',REVENGE:'Revenge',FIRSTFRAG:'First frag',PERFECT:'Perfect',PERFORATED:'Perforated',HUMILIATION:'Humiliation',
@@ -590,7 +599,7 @@ let B, P = [], sortKey = 'nivel', sortDir = -1, query = '';   // de entrada: por
 
 function leader(title, list, val, unit) {
   const p = list[0]; if (!p) return '';
-  return `<a class="box leader" href="stats.html#p-${p.id}"><small>${title}</small><span class="who">${esc(p.name)}</span><span class="val">${val(p)}<span>${unit}</span></span></a>`;
+  return `<a class="box leader" href="stats.html#p-${p.id}"><small>${title}</small><span class="who">${foto(p.name)}${esc(p.name)}</span><span class="val">${val(p)}<span>${unit}</span></span></a>`;
 }
 
 function tabla() {
@@ -629,7 +638,7 @@ function matchDetail(m) {
   const head = `<thead><tr><th>Jugador</th><th>Resultado</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Neto</th><th class="n">Precisión</th><th>Mejor arma</th><th>Medallas</th></tr></thead>`;
   const fila = j => { const best = Object.entries(j.w || {}).sort((a, b) => b[1][2] - a[1][2])[0];
     const meds = Object.entries(j.medals || {}).map(([k, v]) => `<span class="mm">${micon(k, 20) || esc(MEDAL[k] || k)}${v > 1 ? '<i>' + v + '</i>' : ''}</span>`).join('');
-    return `<tr><td><a href="stats.html#pb-${j.id}" class="pname">${esc(j.name)}</a>${j.quit ? '<span class="badge low">abandonó</span>' : ''}</td><td>${res(j.won)}</td>
+    return `<tr><td><a href="stats.html#pb-${j.id}" class="pname">${foto(j.name)}${esc(j.name)}</a>${j.quit ? '<span class="badge low">abandonó</span>' : ''}</td><td>${res(j.won)}</td>
       <td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n muted">${nf(j.dmgTaken)}</td><td class="n">${net(j.dmg, j.dmgTaken)}</td>
       <td class="n">${pct(j.acc)}</td><td>${best ? `${esc(WN[best[0]] || best[0])} <span class="muted num">${pct(best[1][0])}</span>` : '—'}</td>
       <td class="muted" style="white-space:normal;min-width:12rem;font-size:.78rem">${meds || '—'}</td></tr>`; };
@@ -670,13 +679,13 @@ function matchDetail(m) {
       <div class="bigscore"><span style="color:#ff6b5b;opacity:${rw2 ? .45 : 1}" title="${tl[0]}">${scb2(sL)}</span><span class="dim">–</span><span style="color:var(--blue);opacity:${lw ? .45 : 1}" title="${tl[1]}">${scb2(sR)}</span></div></div>
     ${cuerpo}${nota}
     ${Object.keys(wt).length ? `<h4>Precisión por arma${H.length > 1 ? ' · la mejor de la partida' : ''}</h4><div class="wcards">${Object.entries(wt).sort((a, b) => b[1].dmg - a[1].dmg).map(([k, w]) =>
-      `<div class="box"><small>${wicon(k, 18)}${esc(WN[k] || k)}</small><strong>${pct(w.acc)}</strong><span>${w.kills} kills · ${nf(w.dmg)} daño${H.length > 1 ? ' · ' + esc(w.name) : ''}</span></div>`).join('')}</div>` : ''}`;
+      `<div class="box"><small>${wicon(k, 18)}${esc(WN[k] || k)}</small><strong>${pct(w.acc)}</strong><span>${w.kills} kills · ${nf(w.dmg)} daño${H.length > 1 ? ' · ' + foto(w.name) + esc(w.name) : ''}</span></div>`).join('')}</div>` : ''}`;
 }
 function quienes(m) {
   const nb = n => n ? ` + ${n} bot${n > 1 ? 's' : ''}` : '';
-  if (!porEquipo(m)) return `${m.players.map(x => esc(x.name)).join(', ')} vs ${m.bots} bot${m.bots > 1 ? 's' : ''}`;
-  const R = m.players.filter(j => j.team === 1).map(j => esc(j.name)), A = m.players.filter(j => j.team === 2).map(j => esc(j.name));
-  if (!R.length && !A.length) return `${m.players.map(x => esc(x.name)).join(', ')} · ${m.bots} bot${m.bots > 1 ? 's' : ''}`;
+  if (!porEquipo(m)) return `${m.players.map(x => foto(x.name) + esc(x.name)).join(', ')} vs ${m.bots} bot${m.bots > 1 ? 's' : ''}`;
+  const R = m.players.filter(j => j.team === 1).map(j => foto(j.name) + esc(j.name)), A = m.players.filter(j => j.team === 2).map(j => foto(j.name) + esc(j.name));
+  if (!R.length && !A.length) return `${m.players.map(x => foto(x.name) + esc(x.name)).join(', ')} · ${m.bots} bot${m.bots > 1 ? 's' : ''}`;
   const lado = (L, n, c) => `<span style="color:${c}">${L.length ? L.join(', ') + nb(n) : n ? `${n} bot${n > 1 ? 's' : ''}` : 'bots'}</span>`;
   if (m.botsRed == null) return `${lado(R, 0, '#ff8a7d')} vs ${lado(A, 0, '#8cc4ff')} · ${m.bots} bot${m.bots > 1 ? 's' : ''}`;
   return `${lado(R, m.botsRed, '#ff8a7d')} vs ${lado(A, m.botsBlue, '#8cc4ff')}`;
@@ -753,7 +762,7 @@ function render() {
   const insEsc = i => (B.badges || []).find(b => b.step === i);
   const ladder = Array.from({length: ESC}, (_, k) => ESC - k).map(i => { const L = P.filter(p => (p.nivelMax||0) >= i).sort((a,b) => (b.nivelMax||0) - (a.nivelMax||0));
     return `<div class="step ${L.length?'done':''}"><div class="lv"><b>${esc(escNombre(i))}</b>${nivel(i)}${insEsc(i) ? `<span>${chip(insEsc(i).id)}</span>` : ''}</div>
-      <div class="who">${L.length ? L.map(p => `<a href="stats.html#p-${p.id}">${esc(p.name)}</a>`).join('') : '<span class="n0">Nadie le ha ganado todavía</span>'}</div>
+      <div class="who">${L.length ? L.map(p => `<a href="stats.html#p-${p.id}">${foto(p.name)}${esc(p.name)}</a>`).join('') : '<span class="n0">Nadie le ha ganado todavía</span>'}</div>
       <div class="cnt" title="Jugadores que le ganaron a este nivel">${L.length}</div></div>`; }).join('');
 
   // récords con las partidas registradas en detalle
@@ -823,10 +832,10 @@ function render() {
 
   ${R.length ? `<section class="sec"><h2>Récords <small>de las últimas ${R.length} partidas con detalle</small></h2>
     <div class="grid leaders recs">
-      ${rapida ? rec('Victoria más rápida', esc(rapida.players[0].name), dur(rapida.duration), 'min', `${esc(rapida.map)} · ${rapida.scoreRed}–${rapida.scoreBlue} · ${fecha(rapida.date)}`) : ''}
-      ${maxD ? rec('Más daño en una partida', esc(maxD.j.name), nf(maxD.j.dmg), 'daño', `${esc(maxD.m.map)} · ${fecha(maxD.m.date)}`) : ''}
-      ${rec('Victorias perfectas', perfectas.length ? [...new Set(perfectas.map(m => esc(m.players[0].name)))].join(', ') : '—', perfectas.length, 'sin que el bot anote', 'ganarle 10 a 0')}
-      ${larga ? rec('Partida más larga', esc(larga.players.map(j => j.name).join(', ')), dur(larga.duration), 'min', `${esc(larga.map)} · ${larga.scoreRed}–${larga.scoreBlue} · ${larga.players[0]?.won ? 'ganó' : 'perdió'}`) : ''}
+      ${rapida ? rec('Victoria más rápida', foto(rapida.players[0].name) + esc(rapida.players[0].name), dur(rapida.duration), 'min', `${esc(rapida.map)} · ${rapida.scoreRed}–${rapida.scoreBlue} · ${fecha(rapida.date)}`) : ''}
+      ${maxD ? rec('Más daño en una partida', foto(maxD.j.name) + esc(maxD.j.name), nf(maxD.j.dmg), 'daño', `${esc(maxD.m.map)} · ${fecha(maxD.m.date)}`) : ''}
+      ${rec('Victorias perfectas', perfectas.length ? [...new Set(perfectas.map(m => m.players[0].name))].map(n => foto(n) + esc(n)).join(', ') : '—', perfectas.length, 'sin que el bot anote', 'ganarle 10 a 0')}
+      ${larga ? rec('Partida más larga', larga.players.map(j => foto(j.name) + esc(j.name)).join(', '), dur(larga.duration), 'min', `${esc(larga.map)} · ${larga.scoreRed}–${larga.scoreBlue} · ${larga.players[0]?.won ? 'ganó' : 'perdió'}`) : ''}
     </div></section>` : ''}
 
   ${P.length ? `<section class="sec"><h2>Líderes <small>con ${MIN} partidas o más contra el bot</small></h2>
@@ -850,8 +859,8 @@ function render() {
   ${(B.badges || []).length ? `<section class="sec" id="insignias"><h2>Insignias <small>se ganan con <b>!reto</b>: venciendo al escalón y cumpliendo lo que pide en ese match · entre paréntesis, lo que hizo cada uno · las 12 = <b style="color:#ff5a3d">LEYENDA</b></small></h2>
     <div class="badges">${B.badges.map(b => { const L = P.filter(p => (p.badges||[]).includes(b.id));
       return `<div class="badge"><div class="t">${chip(b.id)}<span style="color:${b.color}">${esc(b.name)}</span><span class="muted" style="margin-left:auto;font-size:.7rem">escalón ${b.step}</span></div>
-        <div class="q">${esc(b.how)}</div><div class="w">${L.length ? L.map(p => `<a href="stats.html#p-${p.id}">${esc(p.name)}</a>${(p.badgeData||{})[b.id] ? ` <span class="muted" style="font-size:.7rem">(${esc(p.badgeData[b.id])})</span>` : ''}`).join('<br>') : '<span class="dim">nadie todavía</span>'}</div></div>`; }).join('')}</div>
-    ${P.some(p => p.legend) ? `<p class="note"><b style="color:#ff5a3d">Leyendas</b>: ${P.filter(p => p.legend).map(p => esc(p.name)).join(', ')}</p>` : ''}</section>` : ''}
+        <div class="q">${esc(b.how)}</div><div class="w">${L.length ? L.map(p => `<a href="stats.html#p-${p.id}">${foto(p.name)}${esc(p.name)}</a>${(p.badgeData||{})[b.id] ? ` <span class="muted" style="font-size:.7rem">(${esc(p.badgeData[b.id])})</span>` : ''}`).join('<br>') : '<span class="dim">nadie todavía</span>'}</div></div>`; }).join('')}</div>
+    ${P.some(p => p.legend) ? `<p class="note"><b style="color:#ff5a3d">Leyendas</b>: ${P.filter(p => p.legend).map(p => foto(p.name) + esc(p.name)).join(', ')}</p>` : ''}</section>` : ''}
 
   <section class="sec" id="rankSec"><h2>Ranking completo <small>${P.length} jugadores · por nivel ganado y, si empatan, por K/D contra el bot · toca una columna para ordenar</small></h2>
     <div class="tools"><label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Buscar jugador" value="${esc(query)}"></label></div>
@@ -864,7 +873,7 @@ function render() {
 
   ${P.length ? `<div class="sec">
     <section><h2>Más activos <small>partidas ganadas y perdidas</small></h2>
-      <div class="box acts">${top10.map(p => `<div class="act"><a href="stats.html#p-${p.id}" class="pname">${esc(p.name)}</a>
+      <div class="box acts">${top10.map(p => `<div class="act"><a href="stats.html#p-${p.id}" class="pname">${foto(p.name)}${esc(p.name)}</a>
         <div class="tr" style="width:${100*p.matches/maxM}%"><span class="w" style="flex:${p.wins}"></span><span class="l" style="flex:${p.losses}"></span></div><span class="num">${p.matches}</span></div>`).join('')}</div></section>
   </div>` : ''}`;
   (() => {   // Temporada 1 del Bot Training: 30 dias, del 17-12-2026 al 16-01-2027 (hora de Chile)
@@ -914,7 +923,12 @@ fetch('stats.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   if (!B) { app.innerHTML = '<div class="box empty">Todavía no hay partidas contra el bot.</div>'; return; }
   T1 = B;
   WN = d.weaponNames || {};
+  (d.players || []).forEach(p => { if (esUrl(p.avatar)) { FOTO[claveN(p.name)] = p.avatar; if (p.sh) SHAV[p.sh] = p.avatar; } });
   poner(false);
+  fetch('/api/steam/avatars').then(r => r.ok ? r.json() : null).then(j => {      // miembros sin foto en stats.json: se vuelve a pintar si llegó alguna
+    let hay = false; for (const k in (j && j.avatars) || {}) if (!FOTO[k] && esUrl(j.avatars[k])) { FOTO[k] = j.avatars[k]; hay = true; }
+    if (hay) render();
+  }).catch(() => {});
 }).catch(() => { app.innerHTML = '<div class="box empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
 })();
 </script>
