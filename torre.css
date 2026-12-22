@@ -1,0 +1,19 @@
+/* La Torre Δ9: el recuadro con la escena animada (torre.js). Lo usan la portada, Jugar online y su presentación sin sesión.
+   La escena se acomoda con dos variables del lienzo: --x: dónde va la torre (0 a 1) · --zona: qué parte del ancho puede ocupar de cerca. */
+.d9t{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:384px;border-radius:12px;color:#ecebe7;background:linear-gradient(180deg,#0b0b20,#1a1238 45%,#33173f 78%,#5c2130 94%,#120b12 94%)}
+.d9t-c{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-2;--x:.72;--zona:.5}
+.d9t::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(8,7,16,.92),rgba(8,7,16,.76) 34%,transparent 60%)}
+.d9t-x{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;width:min(46%,500px);padding:1.6rem}
+.d9t-tag{font:700 .68rem 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#0b0c0f;background:#c9a8ff;padding:.24rem .6rem;border-radius:4px}
+.d9t h2{margin:0;font:800 clamp(2rem,4.4vw,3.2rem)/1 var(--display,Inter),system-ui,sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6);text-wrap:balance}.d9t h2 b{color:#c9a8ff}
+.d9t-x p{margin:0;font-size:1rem;line-height:1.5;color:#e4e0ee}.d9t-x p b{color:#ffb020}
+.d9t-x .d9t-premio{display:flex;align-items:center;gap:.7rem;padding:.6rem .85rem .6rem .7rem;border:1px solid rgba(255,176,32,.55);border-radius:10px;background:linear-gradient(90deg,rgba(255,176,32,.24),rgba(20,14,26,.72));font-size:.92rem;line-height:1.4;color:#fff3d6}
+.d9t-premio svg{flex:none;width:26px;height:26px;color:#ffb020}
+.d9t-go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.5rem;border:0;border-radius:10px;background:linear-gradient(90deg,#6d3cff,#a94dff);box-shadow:0 0 26px rgba(150,80,255,.5);color:#fff;font:800 1.05rem/1.2 var(--display,Inter),system-ui,sans-serif;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:box-shadow .2s}
+.d9t-go:hover{background:linear-gradient(90deg,#8257ff,#bb6bff);box-shadow:0 0 38px rgba(170,100,255,.75)}      /* sin filter: en la portada el enlace cubre todo el recuadro (::after) y un filtro lo encogería al tamaño del botón */
+.d9t-go:disabled{opacity:.55;box-shadow:none;cursor:default}.d9t-go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:760px){
+  .d9t{display:block;min-height:0;padding-top:326px}.d9t-c{height:318px;--x:.5;--zona:.94}
+  .d9t::before{background:linear-gradient(180deg,transparent 288px,#0d0b16 318px)}
+  .d9t-x{width:auto;padding:0 1.1rem 1.2rem}.d9t-go{align-self:stretch}
+}

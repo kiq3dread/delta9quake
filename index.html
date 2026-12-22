@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://www.delta9quake.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1b1d21">
+<link rel="stylesheet" href="torre.css?v=1">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <!-- Vista previa al compartir (WhatsApp, Discord, Facebook, X) -->
@@ -473,30 +474,26 @@
 <style>/* menú con 7 enlaces: que quepa entero en todos los anchos */
 @media (min-width:861px) and (max-width:1120px){.nav{font-size:.7rem;letter-spacing:.04em;gap:1rem}}
 @media (min-width:861px) and (max-width:960px){.nav{font-size:.66rem;letter-spacing:0;gap:.8rem}}
-  /* desafío: la Torre Δ9 (el juego está en simulador.html#torre; los récords, de /api/jugadas?torre=top) */
-  .torre{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.6rem;align-items:center;margin:0 0 1.6rem;padding:1.6rem 1.5rem;border:1px solid rgba(169,77,255,.55);border-radius:12px;background:radial-gradient(120% 140% at 100% 0,rgba(169,77,255,.22),transparent 55%),linear-gradient(135deg,#1a1526,#141519 60%)}
-  .tr-x{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
-  .tr-tag{font:700 .68rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#0b0c0f;background:#c9a8ff;padding:.22rem .6rem;border-radius:4px}
-  .torre h2{font:700 clamp(1.6rem,3.2vw,2.3rem)/1.05 var(--display);letter-spacing:.04em;color:#fff;text-wrap:balance}.torre h2 b{color:#c9a8ff}
-  .tr-sub{color:#e4e2dd;font-size:1.02rem;line-height:1.5}.tr-sub b{color:#ffb020;white-space:nowrap}
-  .tr-reglas{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
-  .tr-reglas li{font:600 .76rem var(--body);color:#d8d0ea;background:rgba(169,77,255,.14);border:1px solid rgba(169,77,255,.35);padding:.28rem .6rem;border-radius:999px}
-  .torre .btn.tr-go{border-color:#a94dff;background:linear-gradient(90deg,#6d3cff,#a94dff);color:#fff;font-size:.8rem;letter-spacing:.1em;padding:.85rem 1.2rem}.torre .btn.tr-go:hover{filter:brightness(1.12)}
-  .tr-r{display:grid;grid-template-columns:76px minmax(0,1fr);gap:1rem;align-items:center}
-  .tr-pisos{display:flex;flex-direction:column;align-items:center;gap:3px}.tr-pisos i{display:block;height:11px;border-radius:3px;background:linear-gradient(90deg,#3a2858,#6d3cff);opacity:.55}
-  .tr-pisos i:first-child{background:linear-gradient(90deg,#ffb020,#ffd76a);opacity:1;box-shadow:0 0 12px rgba(255,176,32,.5)}
-  .tr-top h3{font:700 .72rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#a8a2b8;margin:0 0 .5rem}
-  .tr-top ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
-  .tr-top li{display:grid;grid-template-columns:1.2rem 26px minmax(0,1fr) auto;gap:.55rem;align-items:center;padding:.35rem .55rem;border-radius:8px;background:rgba(11,12,16,.55);border:1px solid #2a2438;font-size:.88rem}
-  .tr-top li:first-child{border-color:rgba(255,176,32,.5)}
-  .tr-n{font:700 .8rem var(--display);color:#a8a2b8;text-align:center}
-  .tr-f{width:26px;height:26px;border-radius:6px;overflow:hidden;display:grid;place-items:center;background:#1e2230;color:#8b93a0;font:700 .75rem var(--body)}.tr-f img{width:100%;height:100%;object-fit:cover;display:block}
-  .tr-q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f3f1ec;font-weight:600}.tr-q small{display:block;color:#8b93a0;font-weight:400;font-size:.72rem}
-  .tr-p{font:700 .92rem var(--display);color:#c9a8ff;white-space:nowrap}.tr-p.ok{color:#ffb020}
-  .tr-vacio{color:#b4b0bf;font-size:.9rem;line-height:1.5}
-  .tr-pie{margin-top:.5rem;color:#8b93a0;font-size:.76rem}
-  @media(max-width:860px){.torre{grid-template-columns:minmax(0,1fr);padding:1.2rem 1.1rem}}
-  @media(max-width:420px){.tr-r{grid-template-columns:minmax(0,1fr)}.tr-pisos{display:none}}
+  /* desafío: la Torre Δ9. La escena y el recuadro son de torre.js y torre.css; el juego está en simulador.html#torre y los récords salen de /api/jugadas?torre=top */
+  .torre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr) minmax(0,.9fr);align-items:center;min-height:470px;margin:0 0 1.6rem;border:1px solid rgba(169,77,255,.6);box-shadow:0 0 44px rgba(130,60,255,.22);transition:border-color .25s,box-shadow .25s}
+  .torre:hover{border-color:#c9a8ff;box-shadow:0 0 60px rgba(150,80,255,.4)}
+  .torre .d9t-c{--x:.52;--zona:.4}.torre::before{background:linear-gradient(90deg,rgba(8,7,16,.93),rgba(8,7,16,.84) 31%,transparent 40%,transparent 64%,rgba(8,7,16,.72) 74%)}
+  .torre .d9t-x{width:auto;padding-right:.4rem}.torre .d9t-x p{font-size:.98rem}.torre .d9t-x p b{white-space:nowrap}
+  .torre .d9t-go{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}.torre .d9t-go::after{content:'';position:absolute;inset:0;z-index:1}
+  .tr-top{grid-column:3;padding:1.4rem 1.5rem 1.4rem .3rem}
+  .tr-top h3{font:700 1.05rem var(--display);letter-spacing:.05em;text-transform:uppercase;color:#fff;margin:0 0 .7rem}.tr-top h3 b{color:#ffb020}
+  .tr-top ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+  .tr-top li{--m:#d08a52;display:grid;grid-template-columns:1.9rem 40px minmax(0,1fr) auto;gap:.3rem .6rem;align-items:center;padding:.5rem .7rem .5rem .4rem;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--m) 26%,transparent),transparent 62%),rgba(11,10,18,.84);border:1px solid color-mix(in srgb,var(--m) 65%,transparent)}
+  .tr-top li:nth-child(1){--m:#ffb020}.tr-top li:nth-child(2){--m:#c3cbd6}
+  .tr-n{font:700 1.5rem/1 var(--display);color:var(--m);text-align:center}
+  .tr-f{width:40px;height:40px;border-radius:7px;overflow:hidden;display:grid;place-items:center;background:#1e2230;border:1px solid var(--m);color:#8b93a0;font:700 1rem var(--body)}.tr-f img{width:100%;height:100%;object-fit:cover;display:block}
+  .tr-q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-weight:700;line-height:1.3}.tr-q small{display:block;color:#aaa6b8;font-weight:400;font-size:.74rem;overflow:hidden;text-overflow:ellipsis}
+  .tr-p{font:700 1.05rem var(--display);color:#c9a8ff;white-space:nowrap}.tr-p.ok{color:#ffb020}
+  .tr-b{grid-column:3/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.tr-b i{height:4px;border-radius:2px;background:rgba(255,255,255,.14)}.tr-b i.si{background:var(--m)}
+  .tr-top li.libre{border-style:dashed}.libre .tr-f{border-style:dashed;background:none;color:var(--m)}.libre .tr-q{color:#cfcada;font-weight:600}
+  .tr-pie{margin-top:.6rem;color:#aaa6b8;font-size:.78rem}
+  @media(max-width:1000px) and (min-width:761px){.torre{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.torre .d9t-c{--x:.76;--zona:.46;height:440px}.torre .d9t-x{min-height:430px;justify-content:center}.torre::before{background:linear-gradient(90deg,rgba(8,7,16,.92),rgba(8,7,16,.7) 42%,transparent 60%),linear-gradient(180deg,transparent 380px,#0d0b16 440px)}.tr-top{grid-column:1/-1;padding:0 1.5rem 1.4rem}}
+  @media(max-width:760px){.torre{display:block;min-height:0}.torre .d9t-c{--x:.5;--zona:.94}.torre::before{background:linear-gradient(180deg,transparent 288px,#0d0b16 318px)}.torre .d9t-x{padding-right:1.1rem}.tr-top{padding:0 1.1rem 1.2rem}}
 </style>
 </head>
 <body>
@@ -531,18 +528,15 @@
     <span class="t1-fecha">17 de diciembre al 16 de enero · <span data-temp1></span></span>
     <span class="t1-go">Entrar al desafío →</span>
   </a>
-  <section class="torre" aria-labelledby="torre-t">
-    <div class="tr-x">
-      <span class="tr-tag">Nuevo · Desafío del simulador</span>
+  <section class="d9t torre" id="torre" aria-labelledby="torre-t">
+    <div class="d9t-x">
+      <span class="d9t-tag">Desafío del simulador</span>
       <h2 id="torre-t">La Torre <b>Δ9</b></h2>
-      <p class="tr-sub">Sube <b>7 pisos</b> peleando contra 7 jugadores del server, del más fácil al más difícil. <b>Una sola vida</b>: si caes, vuelves a empezar.</p>
-      <ul class="tr-reglas"><li>Al mejor de 3 rounds</li><li>Mapas chicos</li><li>Rivales con su arquetipo</li><li>Récords del clan</li></ul>
-      <a class="btn tr-go" href="simulador.html#torre">▶ Entrar al desafío</a>
+      <p>Sube <b>7 pisos</b> peleando contra 7 jugadores del server, del más fácil al más difícil. Cada piso es al mejor de 3 y tienes <b>una sola vida</b>.</p>
+      <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Quien conquiste la torre tendrá acceso a avatares exclusivos.</span></p>
+      <a class="d9t-go" href="simulador.html#torre">Entrar al desafío</a>
     </div>
-    <div class="tr-r">
-      <div class="tr-pisos" aria-hidden="true"><i style="width:34%"></i><i style="width:45%"></i><i style="width:56%"></i><i style="width:67%"></i><i style="width:78%"></i><i style="width:89%"></i><i style="width:100%"></i></div>
-      <div class="tr-top" id="torreTop"><h3>Récords de la torre</h3><p class="tr-vacio">Cargando…</p></div>
-    </div>
+    <div class="tr-top" id="torreTop"><h3>Top 3 de la <b>Torre</b></h3><p class="tr-pie">Cargando…</p></div>
   </section>
   <section class="simp" aria-labelledby="simp-t">
     <div class="simp-v" id="simp">
@@ -652,7 +646,7 @@
   <p>© 2026 delta9quake.com</p>
 </footer>
 <script>
-fetch('stats.json').then(r => r.json()).then(d => {
+(window.D9ST = fetch('stats.json').then(r => r.json())).then(d => {
   const m = d.members || [], e = m.map(x => x.elo).filter(x => typeof x === 'number');
   document.getElementById('qcMiembros').textContent = m.length || '—';
   document.getElementById('qcElo').textContent = e.length ? Math.round(e.reduce((a,b) => a + b, 0) / e.length).toLocaleString('es-CL') : '—';
@@ -728,20 +722,25 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
 })();
 </script>
 <script>
-// la Torre Δ9: los 5 mejores (nick, foto de Steam, pisos, rounds y tiempo). Sin sesión: /api/jugadas?torre=top
+// la Torre Δ9: los 3 mejores (nick, foto de Steam, pisos, rounds y tiempo; sin sesión: /api/jugadas?torre=top) y la escena animada, que se baja cuando la portada ya cargó
 (() => {
   const caja = document.getElementById('torreTop'); if (!caja) return;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
   const reloj = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  const pon = html => { caja.innerHTML = '<h3>Récords de la torre</h3>' + html; };
+  const pon = html => { caja.innerHTML = '<h3>Top 3 de la <b>Torre</b></h3>' + html; };
+  const fila = (x, i) => {
+    if (!x) return `<li class="libre"><span class="tr-n">${i + 1}</span><span class="tr-f">?</span><span class="tr-q">Puesto libre<small>${i ? 'Todavía nadie lo toma' : 'El primero en subir queda aquí'}</small></span><span></span></li>`;
+    const ini = esc(((x.n || '').match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase()), f = /^https:\/\//.test(x.av || '') ? `<img src="${esc(x.av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('${ini}')">` : ini, p = +x.p || 0;
+    return `<li><span class="tr-n">${i + 1}</span><span class="tr-f">${f}</span><span class="tr-q">${esc(x.n)}<small>${p === 7 ? 'Conquistó la torre' : x.x ? 'Abandonó' : x.c ? 'Lo bajó ' + esc(x.c) : `Rounds ${+x.rw}–${+x.rl}`} · ${reloj(+x.s || 0)}</small></span><span class="tr-p${p === 7 ? ' ok' : ''}">${p === 7 ? '★ ' : ''}${p}/7</span><span class="tr-b" aria-hidden="true">${'<i class="si"></i>'.repeat(p)}${'<i></i>'.repeat(7 - p)}</span></li>`;
+  };
   fetch('/api/jugadas?torre=top').then(r => r.ok ? r.json() : Promise.reject()).then(j => {
-    const l = (j.top || []).slice(0, 5);
-    if (!l.length) return pon('<p class="tr-vacio">Todavía nadie sube la torre. ¡El primero queda arriba de todos!</p>');
-    pon('<ol>' + l.map((x, i) => {
-      const ini = esc(((x.n || '').match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase()), f = /^https:\/\//.test(x.av || '') ? `<img src="${esc(x.av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('${ini}')">` : ini;
-      return `<li><span class="tr-n">${i + 1}</span><span class="tr-f">${f}</span><span class="tr-q">${esc(x.n)}<small>${+x.rw}–${+x.rl} en rounds · ${reloj(+x.s || 0)}${x.x ? ' · abandonó' : ''}</small></span><span class="tr-p${+x.p === 7 ? ' ok' : ''}">${+x.p === 7 ? '★ 7/7' : `${+x.p}/7`}</span></li>`;
-    }).join('') + '</ol>' + (j.jugadas ? `<p class="tr-pie">${j.jugadas} ${j.jugadas === 1 ? 'torre jugada' : 'torres jugadas'} por ${j.jugadores} ${j.jugadores === 1 ? 'jugador' : 'jugadores'}.</p>` : ''));
-  }).catch(() => pon('<p class="tr-vacio">Los récords se ven dentro del simulador.</p>'));
+    const l = j.top || []; pon('<ol>' + [0, 1, 2].map(i => fila(l[i], i)).join('') + '</ol>' + (j.jugadas ? `<p class="tr-pie">${j.jugadas} ${j.jugadas === 1 ? 'torre jugada' : 'torres jugadas'} por ${j.jugadores} ${j.jugadores === 1 ? 'jugador' : 'jugadores'}.</p>` : ''));
+  }).catch(() => pon('<p class="tr-pie">Los récords se ven dentro del desafío.</p>'));
+  const trae = u => new Promise((si, no) => { const s = document.createElement('script'); s.src = u; s.onload = si; s.onerror = no; document.head.append(s); });
+  const escena = () => Promise.all([window.D9ST, fetch('/api/personaje').then(r => r.ok ? r.json() : null).catch(() => null), trae('personajes.js?v=11'), trae('nivel.js?v=2')]).then(async ([d, e]) => {
+    await trae('torre.js?v=1'); D9NV.preparar(d); D9T.escena(document.getElementById('torre'), {pisos: () => D9T.muestra(D9T.lista(d, e && e.elegidos || {}))});
+  }).catch(() => { /* queda el fondo quieto */ });
+  if (document.readyState === 'complete') escena(); else addEventListener('load', escena);
 })();
 </script>
 <script src="live.js?v=9"></script>

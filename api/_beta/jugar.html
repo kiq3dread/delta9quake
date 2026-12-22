@@ -13,6 +13,7 @@
      Abierto solo (fuera del marco) se va a /simulador.html#jugar: ya no hay página /jugar.
      Usa el motor de fps.js (mapas en 3D), el piso de pisos.js (por dónde se camina), los personajes de personajes.js y los sonidos de sonido.js.
      El rival pelea con su puntería real de cada arma (stats.json): lo que acierta depende de eso, no de trampas. -->
+<link rel="stylesheet" href="torre.css?v=1">
 <style>
   :root{--fondo:#0b0d12;--tinta:#ecebe7;--rojo:#ff5a4a;--azul:#4ea1ff;--oro:#ffb020;--verde:#5ef08a}
   *{box-sizing:border-box}
@@ -153,7 +154,7 @@
   @media (max-width:760px){.tu{grid-template-columns:minmax(0,1fr)} .tu-d{grid-template-columns:1fr 1fr} .tu-n{max-width:none} .tu-p a{margin-left:0}}
   @media (max-width:420px){.tu-c .quien{flex-basis:150px} .tu-a li{grid-template-columns:8.8em minmax(0,1fr) 3.2em;gap:8px} .tu-a small{display:none} .tu-c .nom{font-size:1.4rem} .tu-c .foto{width:60px;height:60px}}
   /* desafío: la Torre Δ9 */
-  #torre{border-color:#33294a;background:linear-gradient(180deg,#17131f,#12151c 60%)} #torre .jt h2 em{font:700 .72rem monospace;color:#c9a8ff;font-style:normal;letter-spacing:.06em;margin-left:.4rem;text-transform:uppercase}
+  #torre{border-color:#33294a;background:linear-gradient(180deg,#17131f,#12151c 60%)}
   #torre .reglas{margin:10px 0 14px;padding-left:1.2em;color:#c3c9d2;font-size:.9rem;line-height:1.55} #torre .reglas b{color:#ecebe7}
   .tcols{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:18px;align-items:start} @media (max-width:680px){.tcols{grid-template-columns:1fr}}
   #torre-p{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -166,39 +167,53 @@
   #torre-r tr.mia td{background:rgba(201,168,255,.08)} #torre-r .pis{font-weight:800;color:#c9a8ff;white-space:nowrap} #torre-r .nv{font-size:.66rem}
   @media (max-width:700px){#torre-r .o{display:none}}
   @media (max-width:480px){#torre-r table{font-size:.8rem} #torre-r td,#torre-r th{padding:5px 3px} #torre-r .quien2{gap:6px} #torre-r .quien2 b{display:block;max-width:7em} #torre-r .pis small{white-space:normal;max-width:6.5em} #torre-r .foto{width:24px;height:24px}}
-  #torre-e{display:block;width:100%;margin-top:14px;padding:.95rem;border:0;border-radius:10px;background:linear-gradient(90deg,#6d3cff,#a94dff);color:#fff;font:800 1.05rem system-ui,sans-serif;cursor:pointer} #torre-e:disabled{opacity:.55;cursor:default}
+  #torre{padding:0 0 14px;overflow:hidden} #torre .d9t{border-radius:0} #torre>:not(.d9t){margin-left:16px;margin-right:16px} #torre-e{min-width:min(100%,260px)}
   /* la columna: al entrar a la torre la cámara sube piso por piso y al final se aleja (ver columna()). --t: color del rango · --a: color del arquetipo */
   #col{position:absolute;inset:0;z-index:7;overflow:hidden;background:#05060f;color:var(--tinta);cursor:pointer;touch-action:manipulation;transition:opacity .22s} #col[hidden]{display:none} #col.fuera{opacity:0;pointer-events:none} #col.toda{cursor:default}
-  #col :is(.ci,.cg,.cm){position:absolute;left:0;top:0;transform-origin:0 0} #col ol{list-style:none;margin:0;padding:0 var(--pil);--l:rgba(0,0,0,.38);background:repeating-linear-gradient(0deg,var(--l) 0 .12em,transparent .12em 2em),repeating-linear-gradient(90deg,var(--l) 0 .12em,transparent .12em 3.4em),linear-gradient(90deg,#0f0c16,#332a45 7%,#1d1829 20%,#1d1829 80%,#332a45 93%,#0f0c16)}
+  #col :is(.ci,.cg,.cm){position:absolute;left:0;top:0;transform-origin:0 0} #col ol{list-style:none;margin:0} #col :is(ol,.frente){padding:0 var(--pil);--l:rgba(0,0,0,.38);background:repeating-linear-gradient(0deg,var(--l) 0 .12em,transparent .12em 2em),repeating-linear-gradient(90deg,var(--l) 0 .12em,transparent .12em 3.4em),linear-gradient(90deg,#0f0c16,#332a45 7%,#1d1829 20%,#1d1829 80%,#332a45 93%,#0f0c16)}
   #col .techo{position:relative} #col .techo::after{content:'';position:absolute;left:-2%;right:-2%;bottom:0;height:36%;background:linear-gradient(90deg,#120e1a,#4a3d63 10%,#2a2239 30%,#2a2239 70%,#4a3d63 90%,#120e1a);-webkit-mask:linear-gradient(#000,#000) bottom/100% 52% no-repeat,repeating-linear-gradient(90deg,#000 0 7.6923%,transparent 7.6923% 15.3846%);mask:linear-gradient(#000,#000) bottom/100% 52% no-repeat,repeating-linear-gradient(90deg,#000 0 7.6923%,transparent 7.6923% 15.3846%)}
-  #col .techo img{position:absolute;left:50%;bottom:30%;height:66%;transform:translateX(-50%);filter:drop-shadow(0 0 .5em rgba(201,168,255,.75))}
+  /* el recuadro del logo, arriba de los pisos: se prende al final de la subida */
+  #col .frente>div{position:relative;height:calc(100% - var(--sl));display:flex;align-items:center;justify-content:space-evenly;border:.16em solid #c9a8ff;border-radius:.5em;background:radial-gradient(closest-side,rgba(150,80,255,.62),transparent),linear-gradient(180deg,#1b1330,#0d0a16);box-shadow:0 0 0 .22em #07060b,0 0 2.6em rgba(150,80,255,.5)} #col .frente img{height:88%;max-width:56%;object-fit:contain;filter:drop-shadow(0 0 .7em rgba(201,168,255,.9))}
+  #col .cg .frente>div{filter:brightness(.3) saturate(.4);transition:filter .3s} #col .cg .frente.on>div{filter:none} #col .cg .frente.on img{animation:logo .6s cubic-bezier(.2,1.6,.4,1)} @keyframes logo{0%{transform:scale(1.5);opacity:.2}100%{transform:none;opacity:1}}
+  #col .antorcha{position:relative;width:1.1em;height:3.4em;margin-top:2em;border-radius:.2em;background:linear-gradient(180deg,#8a78ad,#3a2f55)} #col .antorcha::before{content:'';position:absolute;left:50%;bottom:84%;width:2.3em;height:3.8em;margin-left:-1.15em;border-radius:50% 50% 46% 46%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 84%,#fff3c4 0 18%,#ffb020 42%,#ff6a2a 70%,transparent 76%);box-shadow:0 0 3em .8em rgba(255,140,40,.45);transform-origin:50% 100%;animation:llama .5s ease-in-out infinite alternate} #col .antorcha:last-child::before{animation-delay:-.27s} @keyframes llama{0%{transform:scale(1,.9) rotate(-3deg)}100%{transform:scale(.9,1.08) rotate(3deg)}}
+  #col.parada .cg .antorcha{display:none} #col.parada .cg .frente img{max-width:86%} #col.parada .cg .reta .av{padding-top:1.4em}
   #col .base{position:relative;margin:0 -4%;display:grid;place-items:center;background:linear-gradient(180deg,#40345a,#1c1628);clip-path:polygon(4% 0,96% 0,96% 34%,98% 34%,98% 67%,100% 67%,100% 100%,0 100%,0 67%,2% 67%,2% 34%,4% 34%);font:800 1.5em/1 system-ui,sans-serif;letter-spacing:.34em;text-indent:.34em;color:#120e1a;text-shadow:0 .06em 0 rgba(255,255,255,.18)}
-  #col .suelo{position:absolute;left:-200vw;top:100%;width:500vw;height:120vh;background:linear-gradient(180deg,#1a1019,#050409 60%)}
+  #col .suelo{position:absolute;left:-200vw;top:100%;width:500vw;height:220vh;background:linear-gradient(180deg,#1a1019,#050409 60%)}
   /* cada piso, de cerca */
-  .cg li{position:relative;height:var(--ch);margin-bottom:var(--sl);display:grid;grid-template:minmax(0,1fr)/44% minmax(0,1fr);border:.16em solid var(--t);border-radius:.5em;background:radial-gradient(60% 90% at 22% 60%,color-mix(in srgb,var(--a) 42%,transparent),transparent 70%),linear-gradient(100deg,#171226,#0d0b14 60%);box-shadow:0 0 0 .22em #07060b,0 .5em 1.4em rgba(0,0,0,.6);filter:brightness(.26) saturate(.35);transition:filter .3s}
-  .cg li::after{content:'';position:absolute;left:calc(var(--pil) * -1 - .5em);right:calc(var(--pil) * -1 - .5em);top:calc(100% + .42em);height:calc(var(--sl) - .84em);background:linear-gradient(180deg,#6a5a8a,#2b2339 22%,#171221);border-radius:.15em}
-  .cg li.on{filter:none} .cg li::before{content:'';position:absolute;inset:0;z-index:2;border-radius:.4em;background:#fff;opacity:0;pointer-events:none} .cg li.on::before{animation:prende .5s ease-out}
+  .cg :is(ol>li,.reta){position:relative;height:var(--ch);margin-bottom:var(--sl);display:grid;grid-template:minmax(0,1fr)/44% minmax(0,1fr);border:.16em solid var(--t);border-radius:.5em;background:radial-gradient(60% 90% at 22% 60%,color-mix(in srgb,var(--a) 42%,transparent),transparent 70%),linear-gradient(100deg,#171226,#0d0b14 60%);box-shadow:0 0 0 .22em #07060b,0 .5em 1.4em rgba(0,0,0,.6);filter:brightness(.26) saturate(.35);transition:filter .3s}
+  .cg ol>li::after{content:'';position:absolute;left:calc(var(--pil) * -1 - .5em);right:calc(var(--pil) * -1 - .5em);top:calc(100% + .42em);height:calc(var(--sl) - .84em);background:linear-gradient(180deg,#6a5a8a,#2b2339 22%,#171221);border-radius:.15em}
+  .cg .on{filter:none} .cg :is(ol>li,.reta)::before{content:'';position:absolute;inset:0;z-index:2;border-radius:.4em;background:#fff;opacity:0;pointer-events:none} .cg .on::before{animation:prende .5s ease-out}
   @keyframes prende{0%{opacity:.6}100%{opacity:0}}
-  .cg li.jefe{border-color:var(--oro);box-shadow:0 0 0 .22em #07060b,0 0 2.4em rgba(255,176,32,.45)}
+  .cg ol>li.jefe{border-color:var(--oro);box-shadow:0 0 0 .22em #07060b,0 0 2.4em rgba(255,176,32,.45)}
   .cg .pz{position:absolute;left:.7em;top:.55em;z-index:1;font:800 1em/1 monospace;letter-spacing:.12em;text-transform:uppercase;color:#cfc6e2} .cg .pz b{display:block;margin-top:.08em;font:800 3em/.9 Inter,system-ui,sans-serif;letter-spacing:0;color:#fff} .cg .jefe .pz{color:var(--oro)}
+  /* el retador, al pie de la torre: tu avatar y tus números */
+  .cg .reta{position:absolute;left:var(--pil);right:var(--pil);top:calc(100% + var(--sl) * 1.6);margin:0;border-color:var(--rojo);box-shadow:0 0 0 .22em #07060b,0 0 2.6em rgba(255,90,74,.45)} .cg .reta .pz{color:#ff8a7a}
+  .ats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4em} .ats li{min-width:0;font:700 .78em/1.2 ui-monospace,Consolas,monospace;color:#a49cb8;text-align:center} .ats b{display:block;font:800 1.75em/1.15 Inter,system-ui,sans-serif;color:#fff} .ats i{display:block;height:.35em;margin-top:.25em;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--v),rgba(255,255,255,.14) 0)}
+  .nus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4em;margin:0} .nus div{min-width:0;padding:.4em .2em;border-radius:.35em;background:rgba(0,0,0,.42);text-align:center} .nus dt{font-size:.74em;line-height:1.2;color:#a49cb8} .nus dd{margin:0;font:800 1.3em/1.2 Inter,system-ui,sans-serif;color:#fff}
+  .cg .reta .dt2{gap:.55em} .cg .reta .foto{width:3.9em;height:3.9em} .cg .reta .nk{padding-bottom:0}
+  .reta .sin{margin:0;line-height:1.35;color:#cfc9dc}
   .cg .av{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;padding-bottom:1.5em} .cg .av canvas{position:relative;width:calc(var(--av) * 60px);height:calc(var(--av) * 44px);image-rendering:pixelated} .cg .av::before{content:'';position:absolute;bottom:1.1em;left:14%;right:14%;height:1.5em;border-radius:50%;background:radial-gradient(closest-side,var(--a),transparent);opacity:.75}
   .cg .av small{position:absolute;bottom:.45em;font:700 .8em/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#b9b2cc}
   .cg .dt2{display:flex;flex-direction:column;justify-content:center;gap:.75em;min-width:0;padding:.5em 1.2em .5em .4em} .cg .q2{display:flex;align-items:center;gap:.8em;min-width:0} .cg .q2>div{min-width:0} .cg .foto{width:4.4em;height:4.4em;font-size:1em;border:.14em solid var(--t);border-radius:.4em} .cg .foto{line-height:1}
   .cg .nk{display:block;font:800 calc(2.1em * var(--z,1))/1.1 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.12em} .cg .sk{display:flex;align-items:center;gap:.6em;font-weight:600;color:#aaa3bd;white-space:nowrap} .cg .nv{font-size:1.2em}
   .cg .aq{display:flex;align-items:center;gap:.45em;margin:0;font-weight:800;font-size:1.2em;line-height:1.2;color:var(--a)} .cg .aq .nvi{width:1.35em;height:1.35em;flex:none}
   .cg .hb{margin:0;padding:.6em .8em .7em;border-left:.22em solid var(--a);border-radius:0 .4em .4em 0;background:rgba(0,0,0,.42);line-height:1.3;color:#cfc9dc} .cg .hb small{display:block;font:700 .74em/1.2 monospace;letter-spacing:.1em;text-transform:uppercase;color:#a49cb8} .cg .hb b{display:block;font-size:1.5em;line-height:1.2;color:#fff}
-  #col.parada .cg li{grid-template:minmax(0,1fr) auto/minmax(0,1fr)} #col.parada .cg .dt2{padding:0 1em 1em;gap:.65em} #col.parada .cg .av{padding-bottom:1.7em} #col.parada .cm li{grid-template-columns:1em auto auto minmax(0,1fr);gap:.4em} #col.parada .cm .l1{flex-wrap:wrap;gap:0 .5em} #col.parada .cm .l1>span:first-child,#col.parada .cm .l2 span{flex:0 0 100%} #col.parada .cm .l2{flex-wrap:wrap;gap:0 .4em}
+  #col.parada .cg :is(ol>li,.reta){grid-template:minmax(0,1fr) auto/minmax(0,1fr)} #col.parada .cg .dt2{padding:0 1em 1em;gap:.65em} #col.parada .cg .av{padding-bottom:1.7em} #col.parada .cm li{grid-template-columns:1em auto auto minmax(0,1fr);gap:.4em} #col.parada .cm .l1{flex-wrap:wrap;gap:0 .5em} #col.parada .cm .l1>span:first-child,#col.parada .cm .l2 span{flex:0 0 100%} #col.parada .cm .l2{flex-wrap:wrap;gap:0 .4em}
   /* la columna completa, de lejos */
   .cm{opacity:0} .cm li{position:relative;height:calc(var(--p) - var(--sl));margin-bottom:var(--sl);display:grid;grid-template-columns:1.6em auto auto minmax(0,1fr);gap:.6em;align-items:center;padding:0 .7em 0 .5em;overflow:hidden;font-size:var(--n1);line-height:1.2;border:1px solid var(--t);border-left-width:5px;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--a) 26%,#120f1a),#0f0d16 60%)}
   .cm li>b{text-align:center;font-weight:800;color:#fff} .cm li.jefe{border-color:var(--oro);box-shadow:0 0 14px rgba(255,176,32,.4)} .cm canvas{height:calc((var(--p) - var(--sl)) * .94);aspect-ratio:60/44;margin-left:calc((var(--p) - var(--sl)) * -.2);image-rendering:pixelated;align-self:end} .cm .foto{width:calc((var(--p) - var(--sl)) * .66);height:calc((var(--p) - var(--sl)) * .66);font-size:1em;border:1px solid var(--t);border-radius:5px}
   .cm .tx{min-width:0} .cm .l1{display:flex;align-items:center;gap:.5em;min-width:0} .cm .l1>span:first-child{font-weight:800;font-size:calc(1em * var(--y,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .cm .nv{flex:none;font-size:.78em} .cm .l2{display:flex;align-items:center;gap:.4em;font-size:var(--n2);color:#c9c2d8;white-space:nowrap;overflow:hidden} .cm .l2 .nvi{width:1.25em;height:1.25em;flex:none} .cm .l2 b{color:var(--a);font-weight:700} .cm .l2 span{overflow:hidden;text-overflow:ellipsis}
   #col.toda .cm li.pri{animation:late 1.5s ease-in-out infinite} @keyframes late{50%{box-shadow:0 0 0 2px #fff,0 0 18px rgba(201,168,255,.8)}}
   .cx{position:absolute;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .35s,visibility 0s .35s} #col.toda .cx{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  /* tu ficha en el panel final, frente al piso 1 */
+  .rt{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:0 .7rem;align-items:center;margin:0 0 .8rem;padding:.55rem .8rem .7rem .4rem;border:1px solid rgba(255,90,74,.6);border-left-width:5px;border-radius:8px;background:linear-gradient(90deg,rgba(255,90,74,.26),rgba(14,11,20,.88) 62%);font-size:.86rem} .rt canvas{width:90px;height:66px;image-rendering:pixelated;margin:0 -14px 0 -8px} .rt .foto{width:48px;height:48px;font-size:1.1rem;border:1px solid var(--rojo);border-radius:6px}
+  .rt .tx{min-width:0} .rt small{display:block;font:700 .68rem/1.3 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#ff8a7a} .rt .l1{display:flex;flex-wrap:wrap;align-items:center;gap:0 .5rem} .rt .l1>span:first-child{min-width:0;font-weight:800;font-size:1.1rem;line-height:1.25;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .rt .ats{grid-column:1/-1;margin:.5rem 0 0 .4rem}
+  #capa .prz{max-width:440px;margin:12px auto;color:#fff3d6;text-align:left} .cx .prz{margin:0 0 .9rem} .prz{display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border:1px solid rgba(255,176,32,.55);border-radius:8px;background:rgba(48,32,12,.82);font-size:.86rem;line-height:1.35;color:#fff3d6} .prz svg{flex:none;width:22px;height:22px;color:var(--oro)}
   .cx h2{margin:0 0 .3rem;font:800 clamp(1.5rem,3.2vw,2.5rem)/1.05 system-ui,sans-serif} .cx p{margin:0 0 .8rem;color:#c3bdd1} .cx p b{color:#fff} .cx .thab{margin:0 0 1rem;background:rgba(18,14,28,.82)}
   .cx .bts{display:flex;gap:10px} .cx button{min-height:52px;padding:.5rem 1.2rem;border-radius:10px;border:1px solid #4a3f63;background:rgba(18,14,28,.85);color:var(--tinta);font-weight:700;cursor:pointer} .cx .si{flex:1;border:0;background:var(--rojo);color:#fff;font-weight:800;font-size:1.15rem} .cx .si:disabled{background:#4a3340;color:#d5c6cc;font-size:.95rem;cursor:wait} .cx button:focus-visible,#col .salta:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  #col.baja .cx :is(.thab,.pq){display:none} #col.baja .cx h2{font-size:1.3rem} #col.parada .cx :is(h2,.thab,.pq){display:none} #col.parada .cx p{text-align:center;margin-bottom:.6rem}
+  #col.baja .cx :is(.thab,.pq,.ats){display:none} #col.baja .rt{margin-bottom:.45rem;padding:.2rem .7rem .2rem .3rem} #col.baja .rt canvas{width:66px;height:48px} #col.baja .rt .foto{width:38px;height:38px} #col.baja .cx p{margin-bottom:.45rem} #col.baja .cx .prz{padding:.3rem .6rem;font-size:.78rem} #col.baja .cx h2{font-size:1.3rem} #col.parada .cx :is(h2,.thab,.pq){display:none} #col.parada .cx p{text-align:center;margin-bottom:.5rem} #col.parada .cx .prz{text-align:left;padding:.35rem .6rem;font-size:.78rem} #col.parada .rt{margin-bottom:.5rem;padding:.25rem .7rem .4rem .3rem;font-size:.8rem} #col.parada .rt canvas{width:66px;height:48px} #col.parada .rt .foto{width:38px;height:38px} #col.parada .rt .ats{margin-top:.2rem}
   #col .salta{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;min-height:44px;padding:0 1.1rem;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(8,7,13,.78);color:#fff;font-weight:700;cursor:pointer} #col.toda .salta{display:none}
-  @media (prefers-reduced-motion:reduce){#col.toda .cm li.pri{animation:none;box-shadow:0 0 0 2px #fff} .cx{transition:none}}
+  @media (prefers-reduced-motion:reduce){#col .antorcha::before{animation:none} #col.toda .cm li.pri{animation:none;box-shadow:0 0 0 2px #fff} .cx{transition:none}}
   .thab{display:flex;flex-direction:column;gap:4px;margin:10px 0;padding:10px 12px;border-radius:10px;background:#171320;border:1px solid #3a2f55;font-size:.86rem;text-align:left} .thab span{color:#c3c9d2}
   .tmini{list-style:none;margin:10px auto;padding:0;display:flex;flex-direction:column;gap:3px;max-width:440px}
   .tmini li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 8px;border-radius:6px;background:#141820;border:1px solid #232834;font-size:.8rem;text-align:left}
@@ -222,7 +237,13 @@
     <p class="jn">Por equipos, hasta 4 contra 4, en el servidor del PC del clan. Elige un servidor y toca Entrar (o doble clic). Si entras con el round empezado, miras hasta el próximo.</p>
   </section>
   <section class="caja" id="torre" aria-label="Desafío: la Torre Δ9">
-    <div class="jt"><h2>Desafío: la Torre Δ9 <em>7 pisos · una sola vida</em></h2></div>
+    <div class="d9t" id="torre-b"><div class="d9t-x">
+      <span class="d9t-tag">Desafío · 7 pisos · una sola vida</span>
+      <h2>La Torre <b>Δ9</b></h2>
+      <p>Gánales a <b>7 jugadores del server</b>, del más fácil al más difícil. Si caes en un piso, empiezas de cero.</p>
+      <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Quien conquiste los 7 pisos tendrá acceso a avatares exclusivos.</span></p>
+      <button class="d9t-go" id="torre-e" type="button" disabled>Cargando…</button>
+    </div></div>
     <ul class="reglas">
       <li><b>7 pisos, 7 jugadores del server</b>: del más fácil al más difícil, elegidos al azar según su skill.</li>
       <li>Cada piso es <b>al mejor de 3 rounds</b>, en un mapa chico distinto. Si ganas, subes al siguiente.</li>
@@ -233,7 +254,6 @@
       <ol id="torre-p" aria-label="Los pisos de la torre y su skill"></ol>
       <div id="torre-r"><p class="jn">Cargando récords…</p></div>
     </div>
-    <button id="torre-e" type="button" disabled>Cargando…</button>
     <p class="jn">En los récords queda la mejor torre de cada uno: gana quien sube más pisos; si empatan, quien perdió menos rounds y después quien tardó menos.</p>
   </section>
   <div class="caja" id="caja-yo" hidden><label>Tú</label><div class="tu roja" id="tuficha"></div></div>
@@ -286,6 +306,7 @@
 </div>
 <script src="personajes.js?v=11"></script>
 <script src="nivel.js?v=2"></script>
+<script src="torre.js?v=1"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=6"></script>
 <script src="mapas_lista.js?v=8"></script>
@@ -544,7 +565,7 @@ $('#jugar').addEventListener('click', empezar);
 // 7 pisos, cada uno contra un jugador del server: la lista ordenada por skill se parte en 7 y de cada parte sale uno al azar (primero los que tienen arquetipo),
 // así va del más fácil al más difícil. Cada piso al mejor de 3, en los mapas más chicos, barajados. Una sola vida: si pierdes un piso, se termina.
 // Los rivales pelean con la habilidad de su arquetipo: las del Simulador, adaptadas a un 1 contra 1 (las de equipo cambian). Los récords los guarda api/jugadas.js.
-const TORRE_N = 7, TORRE_META = 2;
+const TORRE_N = D9T.N, TORRE_META = 2;
 const MAPAS_CHICOS = ['hellsgate', 'ra3mort1c', 'eyetoeye', 'smash', 'ra3map6c', 'ra3map19c', 'evolution', 'eviscerated', 'tetrahydrocannabinol', 'ra3map13b', 'ra3map16b', 'ra3map12b', 'ra3map17b', 'ra3map18c'];      // de menos a más piso caminable (celdas de rounds/mapas)
 // a: habilidad de ataque, d: de defensa · dist: la distancia que busca (x la de su arma) · salta: cuánto salta
 const HAB1 = {
@@ -656,6 +677,7 @@ function armarTorre() {
 function listaTorre() {
   const b = $('#torre-e'), ok = ordenSkill().length >= TORRE_N && chicos().length >= TORRE_N;
   b.disabled = !ok; b.textContent = ok ? 'Entrar al desafío' : 'Faltan jugadores o mapas para armar la torre'; pintaTorre(); leeTorre();
+  if (!$('#torre-b canvas')) D9T.escena($('#torre-b'), {pisos: () => { const yo = enStats(); return D9T.muestra(D9T.lista(D, ELEGIDOS, yo && yo.id)); }, yo: () => { const x = enStats(); return YO && {pj: personaje(x || {id: 0, sh: YO_SH}), a: colorTipo(x && x.style && x.style.primary)}; }});
 }
 async function leeTorre() {
   try { const r = await fetch('/api/jugadas?torre=1', {credentials: 'same-origin'}); if (!r.ok) throw 0; TOP = await r.json(); } catch { TOP = TOP && !TOP.error ? TOP : {error: true}; }
@@ -700,10 +722,18 @@ const ESTRELLA = {                                // la habilidad que más se no
   impresionante: ['Racha de rail', 'Dispara el rail más rápido por 4 s.'], todoterreno: ['Arma justa', 'Cambia al arma ideal para la distancia.'], asesino: ['Se esconde', 'Se retira herido y te embosca.'],
   ojo: ['Mira encima', 'Si te escondes, te espera apuntando.'], talisman: ['Amuleto', 'Una vez por round se salva con 1 de vida.'], pro: ['Esquiva', 'Si le apuntas, salta de lado.']
 };
-const C_ENTRA = 900, C_QUEDA = 950, C_SUBE = 480, C_JEFE = 1700, C_LEJOS = 1500, CALMO = matchMedia('(prefers-reduced-motion: reduce)');      // ms: llegar al piso 1, quedarse en cada uno, subir al siguiente, quedarse en el último y alejarse
-let COL = null;                                   // {t, F: los pisos, fase: 'sube' | 'toda', an: las animaciones, i: el piso prendido}
+const C_ENTRA = 900, C_QUEDA = 880, C_SUBE = 480, C_JEFE = 1700, C_LEJOS = 1500, C_RETA = 1900, C_LOGO = 1000, CALMO = D9T.CALMO;      // ms: llegar al retador, quedarse en cada piso, subir al siguiente, quedarse en el último, alejarse, quedarse en el retador y en el logo
+const C_ALM = .42, C_FRENTE = 1.15, C_CIMA = C_ALM + C_FRENTE, C_BASE = .3;      // en pisos: las almenas, el recuadro del logo, los dos juntos y la base
+const PREMIO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg>';
+function retador() {                              // quien sube: su avatar, su arma más usada y sus números de Clan Arena
+  const l = lado2('yo'), x = enStats(), c = x && x.modes && x.modes.ca || {}, d = l.d, hay = c.rounds > 0, num = (v, n = 0) => v == null || !isFinite(v) ? '—' : v.toLocaleString('es-CL', {minimumFractionDigits: n, maximumFractionDigits: n});
+  const ats = d.v == null ? '' : `<ul class="ats">${D9NV.RX.map(a => { const v = d.sc[a.k] ?? 0; return `<li style="--c:${a.col};--v:${v}%" title="${a.n}"><b>${d.est && a.k === 'agi' ? '~' : ''}${v}</b>${a.n.slice(0, 3).toUpperCase()}<i></i></li>`; }).join('')}</ul>`;
+  const nus = hay ? `<dl class="nus">${[['Daño/round', num(c.dmgPerRound)], ['Precisión', num(c.acc, 1) + (c.acc == null ? '' : '%')], ['K/D', num(c.kills / Math.max(1, c.deaths), 2)], ['Victorias', num(100 * c.wins / c.matches) + '%']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : '<p class="sin">Todavía no tienes partidas de Clan Arena en el server. Esta torre es tu estreno.</p>';
+  return {l, d, ats, nus, x, i: 3, pj: mio(), a: colorTipo(x && x.style && x.style.primary), arma: ORDEN.reduce((m, k) => ((c.weapons || {})[k] || {}).kills > (((c.weapons || {})[m] || {}).kills || 0) ? k : m, 'rl'), t0: 0};
+}
+let COL = null;                                   // {t, F: los pisos, Y: el retador, fase: 'sube' | 'toda', an: las animaciones, i: el piso prendido}
 function columna(t) {
-  const c = $('#col'), alto = [], chico = [], x0 = t.pisos[0];
+  const c = $('#col'), alto = [], chico = [], x0 = t.pisos[0], Y = retador(), yn = Y.l.nombre, yf = foto(Y.l);
   const F = t.pisos.map((x, i) => ({x, i, d: D9NV.de(x.p.id), pj: personaje(x.p), a: colorTipo(x.p.tipo), arma: ORDEN.reduce((m, k) => x.p.peso[k] > x.p.peso[m] ? k : m, 'rl'), t0: 0}));
   for (const f of F.slice().reverse()) {
     const {x, i, d} = f, n = x.p.nombre, tp = TIPOS[x.p.tipo], h = ESTRELLA[x.p.tipo] || ['Sin habilidad', 'Pelea solo con sus números.'], arq = tp ? tp.name : 'Sin arquetipo', fo = foto({nombre: n, foto: D9B.url(x.p.id, n)});
@@ -712,13 +742,16 @@ function columna(t) {
       <div class="dt2"><div class="q2">${fo}<div><b class="nk">${esc(n)}</b><span class="sk">Skill ${D9NV.placa(d)}</span></div></div><p class="aq">${D9NV.icono(d, 24)}<span>${esc(d.arq || arq)}</span></p><p class="hb"><small>Habilidad</small><b>${esc(h[0])}</b>${esc(h[1])}</p></div></li>`);
     chico.push(`<li class="${cl}" ${est}><b>${i + 1}</b><canvas width="60" height="44"></canvas>${fo}<div class="tx"><div class="l1"><span>${esc(n)}</span>${D9NV.placa(d)}</div><div class="l2">${D9NV.icono(d, 16)}<b>${esc(arq)}</b><span>${esc(h[0])}</span></div></div></li>`);
   }
-  const torre = (cl, l, oculta) => `<div class="${cl}"${oculta ? ' aria-hidden="true"' : ''}><div class="suelo"></div><div class="techo"><img src="img/thc-icon-160.png" alt=""></div><ol>${l.join('')}</ol><div class="base">${oculta ? 'TORRE Δ9' : ''}</div></div>`;
+  const reta = `<div class="reta" style="--t:${Y.d.t ? Y.d.t.c : '#7d8590'};--a:${Y.a};--z:${clamp(12 / yn.length, .5, 1).toFixed(2)}"><span class="pz">Retador</span><div class="av"><canvas width="60" height="44"></canvas><small>${esc((D9P.POR_ID[Y.pj] || {}).nombre || '')}</small></div>
+    <div class="dt2"><div class="q2">${yf}<div><b class="nk">${esc(yn)}</b><span class="sk">${D9NV.placa(Y.d)}</span></div></div>${Y.d.arq ? `<p class="aq">${D9NV.icono(Y.d, 24)}<span>${esc(Y.d.arq)}</span></p>` : ''}${Y.ats}${Y.nus}</div></div>`;
+  const torre = (cl, l, oculta) => `<div class="${cl}"${oculta ? ' aria-hidden="true"' : ''}><div class="suelo"></div><div class="techo"></div><div class="frente"><div><i class="antorcha"></i><img src="img/thc-icon-440.webp" alt="THC Δ9"><i class="antorcha"></i></div></div><ol>${l.join('')}</ol><div class="base">${oculta ? 'TORRE Δ9' : ''}</div>${oculta ? reta : ''}</div>`;
   c.className = ''; c.innerHTML = `<canvas class="ci" aria-hidden="true"></canvas>${torre('cg', alto, true)}${torre('cm', chico)}
-    <div class="cx"><h2>La Torre Δ9</h2><p class="pq">7 rivales, una sola vida. Cada piso, al mejor de 3.</p><p>Empiezas contra <b>${esc(x0.p.nombre)}</b> en <b>${esc(x0.m.nombre)}</b>.</p>${habHtml(x0.p)}
+    <div class="cx"><h2>La Torre Δ9</h2><p class="pq">7 rivales, una sola vida. Cada piso, al mejor de 3.</p>
+    <div class="rt"><canvas width="60" height="44"></canvas>${yf}<div class="tx"><small>Retador</small><div class="l1"><span>${esc(yn)}</span>${D9NV.placa(Y.d)}</div></div>${Y.ats}</div><p>Empiezas contra <b>${esc(x0.p.nombre)}</b> en <b>${esc(x0.m.nombre)}</b>.</p>${habHtml(x0.p)}<p class="prz">${PREMIO}<span>Conquista los 7 pisos y tendrás acceso a avatares exclusivos.</span></p>
     <div class="bts"><button class="si" data-c="ya" disabled>Preparando el piso 1…</button><button data-c="no">Volver</button></div></div><button class="salta" data-c="salta">Saltar »</button>`;
   F.forEach(f => { const k = TORRE_N - 1 - f.i; f.g = c.querySelectorAll('.cg li')[k]; f.m = c.querySelectorAll('.cm li')[k]; });
   $('#menu').hidden = true; $('#juego').hidden = false; c.hidden = false;
-  COL = {t, F, fase: 'sube', an: [], i: -1, quiere: false, gesto: 0};
+  Y.g = c.querySelector('.reta'); Y.m = c.querySelector('.rt'); COL = {t, F, Y, fase: 'sube', an: [], i: -1, quiere: false, gesto: 0};
   D9S.empezar(CANCION = D9S.cual(CANCION)); D9S.voces([F[0].pj, F[TORRE_N - 1].pj, mio()]);
   t.pre = D9F.cargar(x0.m.id).catch(() => null);      // el mapa del piso 1 se va bajando mientras tanto
   colMide(0); COL.reloj = setInterval(colPaso, 50); c.querySelector('.salta').focus({preventScroll: true});
@@ -729,18 +762,19 @@ function colMide(ms) {                            // medidas y recorrido de la c
   const an = W > H * 1.05, g = c.querySelector('.cg'), m = c.querySelector('.cm'), s = c.querySelector('.ci'), x = c.querySelector('.cx'), N = TORRE_N;
   c.classList.toggle('parada', !an); c.classList.toggle('baja', an && H < 470);
   // la grande: --ch alto del recuadro, --sl la losa entre pisos, --pil los pilares
-  const em = an ? clamp(Math.min(H * .64 / 15, W * .86 / 40), 9, 36) : clamp(Math.min(W / 23.6, H * .62 / 27), 9, 32), Ch = Math.round(em * (an ? 15 : 27)), sl = Math.round(em * 1.7), P = Ch + sl, pil = em * (an ? 1.7 : .8), Wg = em * (an ? 37 : 21.4) + pil * 2, R = P * .55, Ba = P * .3, Ht = R + N * P + Ba;
+  const em = an ? clamp(Math.min(H * .64 / 15, W * .86 / 40), 9, 36) : clamp(Math.min(W / 23.6, H * .62 / 27), 9, 32), Ch = Math.round(em * (an ? 15 : 27)), sl = Math.round(em * 1.7), P = Ch + sl, pil = em * (an ? 1.7 : .8), Wg = em * (an ? 37 : 21.4) + pil * 2, R = P * C_CIMA, Ba = P * C_BASE, Ht = R + N * P + Ba, tot = N + C_CIMA + C_BASE;
   const av = Math.max(1, Math.floor(Math.min(Ch - em * (an ? 2.2 : 16), (Wg - pil * 2) * (an ? .43 : .8) * 44 / 60) / 44 * 2) / 2);
-  g.style.cssText = `width:${Wg}px;height:${Ht}px;font-size:${em}px;--ch:${Ch}px;--sl:${sl}px;--pil:${pil}px;--av:${av}`; g.querySelector('.techo').style.height = R + 'px'; g.querySelector('.base').style.height = Ba + 'px';
+  g.style.cssText = `width:${Wg}px;height:${Ht}px;font-size:${em}px;--ch:${Ch}px;--sl:${sl}px;--pil:${pil}px;--av:${av}`; g.querySelector('.techo').style.height = P * C_ALM + 'px'; g.querySelector('.frente').style.height = P * C_FRENTE + 'px'; g.querySelector('.base').style.height = Ba + 'px';
   // la chica: entra completa; al lado (o debajo, con la pantalla parada) queda el botón
   const borde = clamp(H * .025, 6, 22), pw = an ? clamp(W * .3, 230, 400) : Math.min(W - 24, 480); x.style.width = pw + 'px';
-  const hm = an ? H - borde * 2 : H - x.offsetHeight - borde * 3, p = Math.min(hm / (N + .85), 108), w = an ? clamp(p * 6.6, 340, Math.min(W - pw - 60, 660)) : Math.min(W - 36, 480), hueco = an ? clamp(W * .05, 24, 80) : 0, mx = an ? (W - w - hueco - pw) / 2 : (W - w) / 2, my = an ? (H - p * (N + .85)) / 2 : borde, k = p / P;
-  m.style.cssText = `width:${w}px;height:${p * (N + .85)}px;--p:${p}px;--sl:${Math.max(3, p * .07)}px;--pil:${an ? Math.max(8, p * .13) : 8}px;--n1:${clamp(p * (an ? .25 : .2), an ? 12.5 : 11.5, 21)}px;--n2:${clamp(p * .165, an ? 10.5 : 10, 14)}px;font-size:${p * .1}px`; m.querySelector('.techo').style.height = p * .55 + 'px'; m.querySelector('.base').style.height = p * .3 + 'px';
+  const hm = an ? H - borde * 2 : H - x.offsetHeight - borde * 3, p = Math.min(hm / tot, 108), w = an ? clamp(p * 6.6, 340, Math.min(W - pw - 60, 660)) : Math.min(W - 36, 480), hueco = an ? clamp(W * .05, 24, 80) : 0, mx = an ? (W - w - hueco - pw) / 2 : (W - w) / 2, my = an ? (H - p * tot) / 2 : borde, k = p / P;
+  m.style.cssText = `width:${w}px;height:${p * tot}px;--p:${p}px;--sl:${Math.max(3, p * .07)}px;--pil:${an ? Math.max(8, p * .13) : 8}px;--n1:${clamp(p * (an ? .25 : .2), an ? 12.5 : 11.5, 21)}px;--n2:${clamp(p * .165, an ? 10.5 : 10, 14)}px;font-size:${p * .1}px`; m.querySelector('.techo').style.height = p * C_ALM + 'px'; m.querySelector('.frente').style.cssText = `height:${p * C_FRENTE}px;font-size:${p * .06}px`; m.querySelector('.base').style.height = p * C_BASE + 'px';
   if (an) { x.style.left = mx + w + hueco + 'px'; x.style.top = Math.max(8, (H - x.offsetHeight) / 2) + 'px'; x.style.bottom = ''; } else { x.style.left = (W - pw) / 2 + 'px'; x.style.top = ''; x.style.bottom = `calc(${borde}px + env(safe-area-inset-bottom))`; }
-  const Z = 1.9; colCielo(s, W * Z, H * Z, (my + p * (N + .8)) / H);
+  const Z = 1.9; D9T.cielo(s, W * Z, H * Z, (my + p * (N + C_CIMA + .25)) / H);
   // el recorrido: [ms, altura que mira, curva hasta el siguiente]
-  const y = i => R + (N - 1 - i) * P + Ch / 2, rec = [[0, y(0) + P * .7, 'cubic-bezier(.2,.7,.2,1)']]; let q = C_ENTRA; C.lleg = [];
-  for (let i = 0; i < N; i++) { C.lleg.push(q); rec.push([q, y(i) + P * .012, 'linear']); q += i === N - 1 ? C_JEFE : C_QUEDA; rec.push([q, y(i) - P * .012, i === N - 1 ? 'cubic-bezier(.6,0,.2,1)' : 'cubic-bezier(.65,0,.15,1)']); if (i < N - 1) q += C_SUBE; }
+  const y = i => R + (N - 1 - i) * P + Ch / 2, yR = Ht + sl * 1.6 + Ch / 2, yL = P * C_ALM + (P * C_FRENTE - sl) / 2, rec = [[0, yR + P * .5, 'cubic-bezier(.2,.7,.2,1)'], [C_ENTRA, yR + P * .012, 'linear'], [C_ENTRA + C_RETA, yR - P * .012, 'cubic-bezier(.65,0,.15,1)']]; let q = C_ENTRA + C_RETA + C_SUBE * 1.5; C.reta = C_ENTRA; C.lleg = [];
+  for (let i = 0; i < N; i++) { C.lleg.push(q); rec.push([q, y(i) + P * .012, 'linear']); q += i === N - 1 ? C_JEFE : C_QUEDA; rec.push([q, y(i) - P * .012, 'cubic-bezier(.65,0,.15,1)']); q += C_SUBE; }
+  C.logo = q; rec.push([q, yL + P * .012, 'linear'], [q += C_LOGO, yL - P * .012, 'cubic-bezier(.6,0,.2,1)']);      // y al final, el logo
   const T = C.T = q + C_LEJOS, z0 = q / T, tf = (a, b, e) => `translate(${a}px,${b}px) scale(${e})`, cerca = a => [W / 2 - Wg / 2, H / 2 - a], fin = cerca(rec[rec.length - 1][1]), dur = {duration: T, fill: 'both'};
   const cielo = a => tf(-W * (Z - 1) / 2, -H * (Z - 1) * (1 - clamp((y(0) - a) / (y(0) - y(N - 1)), 0, 1)), 1), chFin = tf(mx, my, 1), gFin = tf(mx + w / 2 - k * Wg / 2, my, k), sFin = tf(0, 0, 1 / Z);
   C.an.forEach(a => a.cancel()); C.an = []; m.style.transform = chFin; s.style.transform = sFin;
@@ -753,34 +787,20 @@ function colMide(ms) {                            // medidas y recorrido de la c
     g.animate([{offset: 0, opacity: 1}, {offset: z0 + (1 - z0) * .5, opacity: 1}, {offset: z0 + (1 - z0) * .52, opacity: 0}, {offset: 1, opacity: 0}], dur)];
   C.an.forEach(a => { a.currentTime = ms; });
 }
-function colCielo(c, W, H, hz) {                  // el fondo: brasas abajo, noche violeta y estrellas arriba. hz: dónde queda el suelo (0 a 1)
-  const k = Math.min(.6, 2000 / W), g = c.getContext('2d'); if (c.w === W && c.h === H && c.hz === hz) return; Object.assign(c, {w: W, h: H, hz});
-  c.width = W * k; c.height = H * k; c.style.width = W + 'px'; c.style.height = H + 'px'; let sem = 9; const az = () => (sem = sem * 16807 % 2147483647) / 2147483647, w = c.width, h = c.height, y0 = h * hz;
-  let q = g.createLinearGradient(0, y0, 0, 0); [[0, '#8a3420'], [.06, '#5c2130'], [.2, '#33173f'], [.45, '#1a1238'], [.72, '#0c0c22'], [1, '#05060f']].forEach(([o, col]) => q.addColorStop(o, col)); g.fillStyle = q; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 420; i++) { const y = az() * az() * y0 * .85, r = az(); g.globalAlpha = (.25 + r * .75) * (1 - y / y0); g.fillStyle = r > .9 ? '#ffd9a8' : '#e6e0ff'; const t = Math.max(1, (r > .93 ? 3.2 : 1.7) * k); g.fillRect(az() * w, y, t, t); }
-  g.globalAlpha = 1; const lx = w * .5, ly = h * .2, lr = h * .13; q = g.createRadialGradient(lx, ly, lr * .5, lx, ly, lr * 3.2); q.addColorStop(0, 'rgba(178,140,255,.42)'); q.addColorStop(1, 'rgba(178,140,255,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h);      // la luna, detrás de la punta
-  q = g.createLinearGradient(lx - lr, ly - lr, lx + lr, ly + lr); q.addColorStop(0, '#e9ddff'); q.addColorStop(1, '#7a5fb8'); g.fillStyle = q; g.beginPath(); g.arc(lx, ly, lr, 0, 7); g.fill(); g.fillStyle = 'rgba(70,48,120,.3)'; [[-.35, -.2, .22], [.3, .15, .3], [-.1, .5, .16], [.45, -.42, .13]].forEach(([a, b, r]) => { g.beginPath(); g.arc(lx + a * lr, ly + b * lr, r * lr, 0, 7); g.fill(); });
-  for (let i = 0; i < 26; i++) { const x = az() * w, y = y0 * (.32 + az() * .4), rx = w * (.08 + az() * .16); g.save(); g.translate(x, y); g.scale(1, .1); q = g.createRadialGradient(0, 0, 0, 0, 0, rx); q.addColorStop(0, 'rgba(150,110,190,.2)'); q.addColorStop(1, 'rgba(150,110,190,0)'); g.fillStyle = q; g.fillRect(-rx, -rx, rx * 2, rx * 2); g.restore(); }      // nubes
-  for (const [col, a, b, n] of [['#3a1a33', .1, .3, 26], ['#1c0f1f', .05, .19, 34]]) for (let i = 0; i < n; i++) {      // ruinas a lo lejos, con alguna luz prendida
-    const x = (i + az() * .8) / n * w, an = w / n * (.35 + az() * .5), al = h * (a + az() * (b - a)); g.fillStyle = col; g.beginPath(); g.moveTo(x, y0 + 2); g.lineTo(x + an * .1, y0 - al * .86); g.lineTo(x + an * .5, y0 - al * (az() > .5 ? 1.1 : .86)); g.lineTo(x + an * .9, y0 - al * .86); g.lineTo(x + an, y0 + 2); g.fill();
-    g.fillStyle = '#ff9a4a'; for (let j = 0; j < 3; j++) if (az() > .6) { g.globalAlpha = .7; g.fillRect(x + an * (.3 + az() * .4), y0 - al * (.15 + az() * .6), 3 * k, 5 * k); g.globalAlpha = 1; }
-  }
-  g.fillStyle = '#120b12'; g.fillRect(0, y0, w, h - y0);
-}
 function colPaso() {                              // 20 veces por segundo: prende el piso que toca, mueve los avatares y avisa cuando se ve completa
   const C = COL; if (!C) return; const ahora = performance.now();
   if (C.fase === 'sube' && C.an.length) {
-    const ms = +C.an[0].currentTime || 0; let i = -1; C.lleg.forEach((l, j) => { if (ms >= l - 130) i = j; });
+    const ms = +C.an[0].currentTime || 0; let i = -1;
+    if (!C.Y.t0 && ms >= C.reta - 130) { C.Y.t0 = ahora; C.Y.g.classList.add('on'); D9S.fx('boom', {rate: 1, vol: .45}); }
+    if (!C.pren && ms >= C.logo - 130) { C.pren = true; $('#col .cg .frente').classList.add('on'); D9S.fx('boom', {rate: .65, vol: .9}); } C.lleg.forEach((l, j) => { if (ms >= l - 130) i = j; });
     while (C.i < i) { const f = C.F[++C.i]; f.t0 = ahora; f.g.classList.add('on'); if (C.i === i) { const u = i === TORRE_N - 1; D9S.fx('boom', {rate: u ? .8 : 1.25, vol: u ? .9 : .3}); D9S.fx('escudo', {rate: .75 + i * .09}); if (u) D9S.decir(f.pj, 'poder', 'el', {}); } }
     if (ms >= C.T) colToda();
   }
   if (C.fase === 'toda' && !CALMO.matches && ahora > C.gesto) { C.gesto = ahora + 1300 + Math.random() * 1500; C.F[Math.floor(Math.random() * TORRE_N)].t0 = ahora; }
-  for (const f of C.F) {
-    if (C.fase === 'sube' && Math.abs(f.i - C.i) > 1 && C.i < TORRE_N - 1 && f.k) continue;      // los que no se ven no se dibujan
-    const s = f.t0 ? ahora - f.t0 : 9999; let q = 0, gesto = 'normal', ap = '';
-    if (CALMO.matches) { /* quieto */ } else if (s < 420) { ap = 'arriba'; gesto = 'grita'; q = s % 210 < 105 ? 11 : 0; } else if (s < 1000) { const z = (s - 420) % 290; gesto = 'enojo'; if (z < 110) { q = 5; ap = 'fuerte'; } } else if (s < 2300) gesto = f.i === TORRE_N - 1 ? 'risa' : 'burla';
-    else { q = (ahora + f.i * 377) % 1900 > 1000 ? 8 : 0; if ((ahora + f.i * 911) % 3700 < 140) gesto = 'parpadea'; }
-    const k = q + gesto + ap + C.fase; if (f.k === k) continue; f.k = k; const im = D9P.figura(f.pj, 'b', f.a, q, {col: ARMAS[f.arma].col, gesto, arma: ap});
+  for (const f of [C.Y, ...C.F]) {
+    const yo = f === C.Y; if (C.fase === 'sube' && (yo ? C.i > 0 : Math.abs(f.i - C.i) > 1 && C.i < TORRE_N - 1) && f.k) continue;      // los que no se ven no se dibujan
+    const [q, gesto, ap] = D9T.pose(f.t0 ? ahora - f.t0 : 9999, f.i, ahora, !yo && f.i === TORRE_N - 1);
+    const k = q + gesto + ap + C.fase; if (f.k === k) continue; f.k = k; const im = D9P.figura(f.pj, yo ? 'r' : 'b', f.a, q, {col: ARMAS[f.arma].col, gesto, arma: ap});
     for (const li of C.fase === 'toda' ? [f.m] : [f.g, f.m]) { const g = li.querySelector('canvas').getContext('2d'); g.clearRect(0, 0, 60, 44); g.drawImage(im, 0, 0); }
   }
 }
@@ -820,7 +840,7 @@ function finPiso(gano) {                          // en la torre, cuando alguien
   const guarda = '<p id="torre-g" role="status" style="font-size:.82rem">Guardando en los récords…</p>';
   if (!t.fin) capa(`<h2 style="color:var(--verde)">¡Piso ${t.n} superado!</h2><p>Le ganaste a ${esc(x.p.nombre)} ${J.sc.yo}–${J.sc.el}. Sigue el piso ${t.n + 1}: <b>${esc(sig.p.nombre)}</b> ${D9NV.placa(D9NV.de(sig.p.id))} en ${esc(sig.m.nombre)}.</p>${habHtml(sig.p)}${pisosHtml(t)}${tablero()}
     <div class="bts"><button class="si" data-a="torre-sig">Subir al piso ${t.n + 1}</button><button data-a="salir">Abandonar</button></div>`);
-  else if (gano) capa(`<h2 style="color:var(--oro)">¡Conquistaste la Torre Δ9!</h2><p>Le ganaste a los ${TORRE_N}. El último fue ${esc(x.p.nombre)}, ${J.sc.yo}–${J.sc.el}.</p>${res}${guarda}${tablero()}
+  else if (gano) capa(`<h2 style="color:var(--oro)">¡Conquistaste la Torre Δ9!</h2><p>Le ganaste a los ${TORRE_N}. El último fue ${esc(x.p.nombre)}, ${J.sc.yo}–${J.sc.el}.</p>${res}<p class="prz">${PREMIO}<span id="torre-pz">Quien conquista la torre tendrá acceso a avatares exclusivos.</span></p>${guarda}${tablero()}
     <div class="bts"><button class="si" data-a="torre-otra">Otra torre</button><button data-a="ver">▶ Ver el último piso</button><button data-a="salir">Salir</button></div>`);
   else capa(`<h2 style="color:var(--rojo)">Caíste en el piso ${t.n + 1}</h2><p>Te ganó ${esc(x.p.nombre)} ${J.sc.el}–${J.sc.yo} en ${esc(x.m.nombre)}. Subiste ${t.n} de ${TORRE_N} pisos; la próxima torre empieza de cero.</p>${res}${guarda}${pisosHtml(t)}${tablero()}
     <div class="bts"><button class="si" data-a="torre-otra">Empezar otra torre</button><button data-a="ver">▶ Ver este piso</button><button data-a="salir">Salir</button></div>`);
@@ -839,7 +859,7 @@ async function guardaTorre(t, ante, x) {
       body: JSON.stringify({torre: {i, p: t.n, rw: t.rw, rl: t.rl, d: Math.round(t.d), a: t.t ? Math.round(t.a / t.t * 100) : 0, s: Math.round(t.s), c: ante, x}})});
     if (r.status === 401) aviso('No se guardó: tu sesión de Steam terminó. Vuelve a entrar.');
     else if (!r.ok) throw 0;
-    else { const j = await r.json(); aviso(j.mejor ? `¡Tu mejor torre!${j.puesto ? ` Quedaste #${j.puesto} en los récords.` : ''}` : `Guardada. Tu mejor torre sigue siendo otra${j.puesto ? ` (vas #${j.puesto})` : ''}.`); }
+    else { const j = await r.json(), z = $('#torre-pz'); if (z) z.textContent = 'Tu victoria quedó anotada: tendrás acceso a los avatares exclusivos.'; aviso(j.mejor ? `¡Tu mejor torre!${j.puesto ? ` Quedaste #${j.puesto} en los récords.` : ''}` : `Guardada. Tu mejor torre sigue siendo otra${j.puesto ? ` (vas #${j.puesto})` : ''}.`); }
   } catch { aviso('No se pudo guardar en los récords.'); }
   leeTorre();
 }

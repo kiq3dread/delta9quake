@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://www.delta9quake.com/simulador.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1b1d21">
+<link rel="stylesheet" href="torre.css?v=1">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -360,7 +361,8 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .modos{align-self:center}.modos button{flex:1 0 auto!important;padding:.6rem 1rem!important;font-size:.8rem;white-space:nowrap}
 .real #arma,.real #mio,.real #pron,.real #leyenda,.real #mapas,.real .nota{display:none!important}
 /* jugar online: la presentación (sin sesión) y el marco con el juego (#jgo) */
-main.jugar .gut>:not(#modos,#jonline,#jgo,#ultimas),main:not(.jugar) :is(#jonline,#jgo),.mini :is(#jonline,#jgo){display:none!important}
+main.jugar .gut>:not(#modos,#jonline,#jontorre,#jgo,#ultimas),main:not(.jugar) :is(#jonline,#jontorre,#jgo),.mini :is(#jonline,#jontorre,#jgo),#jonline[hidden]+#jontorre{display:none!important}
+#jontorre{margin:1rem 0;border:1px solid rgba(169,77,255,.6)}
 .jgo[hidden]{display:none}.jgo-t{margin:0 0 .9rem}.jgo-t h2{display:flex;align-items:center;gap:.6rem;font:700 1.3rem var(--display)}.jgo-t h2 em{text-transform:none;letter-spacing:.06em;font:600 .65rem var(--mono);color:var(--gold);border:1px solid rgba(255,176,32,.5);border-radius:4px;padding:.12rem .4rem}.jgo-t p{margin:.35rem 0 0;max-width:46rem;color:var(--muted);line-height:1.5}
 #jgo-c{min-height:420px}#jgo-c iframe{display:block;width:100%;height:100%;border:0;color-scheme:dark}
 .en-juego{overflow:hidden}.en-juego body>:not(main),.en-juego main>:not(:has(#jgo)){visibility:hidden}.en-juego #jgo-c iframe{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:9999;background:#000}.en-juego main,.en-juego main .gut{z-index:auto}
@@ -449,6 +451,13 @@ main:not(.real) #reales{display:none!important}
       <div class="jon-b"><a class="btn main" id="jon-ir" href="/jugar">▶ Jugar ahora</a><span class="muted" id="jon-n"></span></div>
     </div>
   </section>
+  <section class="d9t" id="jontorre" aria-label="Desafío: la Torre Δ9"><div class="d9t-x">
+    <span class="d9t-tag">Desafío · 7 pisos · una sola vida</span>
+    <h2>La Torre <b>Δ9</b></h2>
+    <p>Gánales a <b>7 jugadores del server</b>, del más fácil al más difícil. Si caes en un piso, empiezas de cero.</p>
+    <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Quien conquiste los 7 pisos tendrá acceso a avatares exclusivos.</span></p>
+    <a class="d9t-go" href="/api/steam/login?next=%2Fsimulador.html%23torre">Entrar con Steam y subir</a>
+  </div></section>
   <section class="jgo" id="jgo" aria-label="Jugar online" hidden>
     <div class="jgo-t"><h2>Jugar online <em>Beta 1.0b</em></h2><p>Tú contra la simulación de un jugador del server, en primera persona. Elige rival y mapa. El rival lo maneja el simulador; todavía no se juega contra otra persona conectada.</p></div>
     <div id="jgo-c"></div>
@@ -567,6 +576,7 @@ main:not(.real) #reales{display:none!important}
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=18"></script>
 <script src="nivel.js?v=2"></script>
+<script src="torre.js?v=1"></script>
 <script src="buscador.js?v=1"></script>
 <script src="menu.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
@@ -2579,6 +2589,10 @@ function elegirReal(id, ya, solo) {                              // ya: partir d
 const retratosReales = () => { if (REAL) document.querySelectorAll('#cab canvas').forEach(c => { const p = REAL[c.dataset.l][+c.dataset.i]; retrato(c, c.dataset.l, personajeDe(p), p.tipo); }); };
 // El juego (api/jugar.js, ya no hay página /jugar aparte) va en un marco: su menú se ve como parte de la página y, al jugar, el marco ocupa toda la pantalla.
 let IR_TORRE = location.hash === '#torre';      // desde la portada: abre Jugar y baja hasta el desafío de la torre
+function bajaA(y) {                                          // y(): a qué altura queda. Si la página se corre mientras termina de cargar, vuelve a apuntar; si la persona ya se movió, la deja
+  let suyo = false; ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(e => addEventListener(e, () => suyo = true, {once: true, passive: true}));
+  [300, 1300, 2600].forEach(ms => setTimeout(() => { if (!suyo && Math.abs(scrollY - y()) > 12) scrollTo({top: y(), behavior: 'smooth'}); }, ms));
+}
 function jugarDentro() {
   const caja = $('#jgo-c'); if (caja.firstChild) return;
   const f = document.createElement('iframe'); f.title = 'Jugar 1 contra 1'; f.allow = 'fullscreen; autoplay'; f.src = '/api/jugar?dentro=1';
@@ -2586,7 +2600,7 @@ function jugarDentro() {
     const d = f.contentDocument, menu = d && d.getElementById('menu'), juego = d && d.getElementById('juego');
     if (!menu || !juego) { f.remove(); $('#jgo').hidden = true; $('#jonline').hidden = false; return; }      // sesión vencida o error: queda la presentación, con su botón
     const alto = () => { if (menu.offsetHeight) caja.style.height = menu.offsetHeight + 'px'; }; new f.contentWindow.ResizeObserver(alto).observe(menu); alto();
-    const t = IR_TORRE && d.getElementById('torre'); IR_TORRE = false; if (t) setTimeout(() => scrollTo({top: f.getBoundingClientRect().top + scrollY + t.getBoundingClientRect().top - 70, behavior: 'smooth'}), 350);
+    const t = IR_TORRE && d.getElementById('torre'); IR_TORRE = false; if (t) bajaA(() => f.getBoundingClientRect().top + scrollY + t.getBoundingClientRect().top - 70);
     let y = 0; new f.contentWindow.MutationObserver(() => { const ya = !juego.hidden, r = document.documentElement; if (ya === r.classList.contains('en-juego')) return; if (ya) y = scrollY; r.classList.toggle('en-juego', ya); if (!ya) { scrollTo({top: y, behavior: 'instant'}); setTimeout(cargarOnline, 1500); } }).observe(juego, {attributes: true, attributeFilter: ['hidden']});
   };
   $('#jonline').hidden = true; $('#jgo').hidden = false; caja.append(f);
@@ -2595,7 +2609,9 @@ function cambiarModo(x) {
   MODO = x; const cl = document.querySelector('main').classList; cl.toggle('real', x === 'real'); cl.toggle('jugar', x === 'jugar');
   document.querySelectorAll('#modos button').forEach(b => { const si = b.dataset.modo === x; b.classList.toggle('on', si); b.setAttribute('aria-selected', si); });
   if (x === 'jugar') { REAL = null; $('#cab').hidden = true; $('#jonline').hidden = !!$('#jgo-c').firstChild; trabajo++; reiniciarArena(); history.replaceState(null, '', '#jugar');
-    SESION.then(() => { if (YO.logged) return jugarDentro(); $('#jon-ir').href = '/api/steam/login?next=' + encodeURIComponent(IR_TORRE ? '/simulador.html#torre' : '/simulador.html#jugar'); $('#jon-n').textContent = 'Para jugar se entra con Steam.'; }); }
+    SESION.then(() => { if (YO.logged) return jugarDentro(); $('#jon-ir').href = '/api/steam/login?next=' + encodeURIComponent(IR_TORRE ? '/simulador.html#torre' : '/simulador.html#jugar'); $('#jon-n').textContent = 'Para jugar se entra con Steam.';
+      const t = $('#jontorre'); if (!t.querySelector('canvas')) D9T.escena(t, {pisos: () => D9T.muestra(D9T.lista(D, ELEGIDOS))});
+      if (IR_TORRE) { IR_TORRE = false; bajaA(() => t.getBoundingClientRect().top + scrollY - 80); } }); }
   else if (x === 'real') { pintarReales(); if (!REAL) { trabajo++; reiniciarArena(); history.replaceState(null, '', '#partidas'); } }
   else { REAL = null; $('#cab').hidden = true; pintarSlots(); }
   verTodas = false; if (!MINI && !$('#ultimas').hidden) pintarPeleas();

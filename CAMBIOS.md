@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+- **La Torre Δ9, arte nuevo** (portada, Jugar online y la animación de entrada).
+  - Animación: el logo THC va grande dentro de la torre, arriba de los pisos, y se prende al final de la subida. Antes de subir se presenta el retador (avatar, foto, nick, skill, arquetipo, los 6 atributos y daño por round, precisión, K/D y victorias); en la vista final su ficha queda junto al botón de comenzar.
+  - Portada: recuadro con la torre animada (7 jugadores al azar en cada vuelta) y el top 3. Un clic en cualquier parte lleva al desafío.
+  - Jugar online: banner con la misma escena y tu avatar al pie. Sin sesión se ve la presentación del desafío con el botón para entrar con Steam.
+  - Aviso: quien conquiste la torre tendrá acceso a avatares exclusivos. **Los avatares y su desbloqueo todavía no existen**; las victorias quedan en los récords (`/api/jugadas`).
+  - Archivos nuevos: `torre.js` (cielo, poses y escena; lo usan las tres), `torre.css` e `img/thc-icon-440.webp`.
+
 **Simulador y Jugar: avatar nuevo «Garoto» y voz argentina para el Che (`personajes.js?v=11`, `sonido.js?v=18`)**
 - Garoto: brasileño, moreno, polera del color del equipo con un rombo, cinturón de cuerda y pantalón blanco de capoeira. Está en la elección de avatar para todos (`api/personaje.js` ya lo acepta), con su leyenda. No entra en el reparto al azar (`serie: 3`), así a nadie que no haya elegido le cambia el avatar.
 - Es el primero con poses propias dibujadas a mano (`poses` en `personajes.js`): esquiva baja, patada voladora al saltar, ginga, meia-lua y parado de manos. Al ganar baila samba y mezcla esos pasos de capoeira. En el perfil y en la elección de avatar también los hace.
