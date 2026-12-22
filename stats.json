@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T23:22:24Z",
+ "updated": "2026-12-22T23:24:36Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -14276,11 +14276,11 @@
      "games": 846
     },
     "bot": {
-     "elo": 810.7051735669644,
+     "elo": 829.3180582909523,
      "rango": 0,
-     "partidas": 1,
-     "ganadas": 0,
-     "nivelMax": null
+     "partidas": 2,
+     "ganadas": 1,
+     "nivelMax": 5
     }
    },
    "modes": {
@@ -27313,11 +27313,11 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1443,
    "bot": {
-    "elo": 810.7051735669644,
+    "elo": 829.3180582909523,
     "rango": 0,
-    "partidas": 1,
-    "ganadas": 0,
-    "nivelMax": null
+    "partidas": 2,
+    "ganadas": 1,
+    "nivelMax": 5
    }
   },
   {
@@ -27416,10 +27416,10 @@
     "deaths": 12,
     "dmgPerRound": 266,
     "acc": 33.4,
-    "nivelMax": null,
+    "nivelMax": 5,
     "rank": 0,
     "rankName": "Sin rango",
-    "elo": 811,
+    "elo": 829,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -27474,7 +27474,7 @@
     "scoreBlue": 10,
     "bots": 1,
     "duration": 260,
-    "level": 10,
+    "level": 5,
     "quit": null,
     "players": [
      {
@@ -27682,8 +27682,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 10,
-    "levelSrc": "servidor",
+    "level": 5,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
