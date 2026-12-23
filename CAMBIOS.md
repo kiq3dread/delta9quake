@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Jugar: el salto normal vuelve a ser el de antes; el manejo en el aire queda solo para los jump pads (`api/_beta/jugar.html`)**
+- Salto normal, tuyo y del rival: gravedad 800, 251 unidades corriendo y el mismo control de Quake en el aire, con su strafe jump. Lo de más abajo (gravedad 600 y `aire()`) vale solo mientras vuelas de un jump pad (`o.vuela`, `gravDe()`); al aterrizar vuelve el salto normal.
+- Los jump pads no cambian: agarran igual de lejos, lanzan igual y se manejan igual.
+
 **Simulador: partidas de otros servidores (`externas/`, `simulador.html`)**
 - Primera: THC Δ9 vs WSR en QuakeClub (WSR Privado, overkill, 21-12, 4–10), hecha con la demo de kikedread. Sale en «Partidas reales» entre las de Amistosos, con su servidor de origen: `simulador.html#partida=900001`.
 - Tiene repetición por round, primera persona y revancha. No está en `stats.json`: no suma en estadísticas, ELO ni récords.
