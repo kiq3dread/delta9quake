@@ -181,7 +181,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .mio{padding:1rem;display:flex;flex-direction:column;gap:.6rem}
 .mio-h{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}
 .mio p{margin:0;font-size:.82rem}.mio p a{color:var(--gold);text-decoration:underline}
-.mio-f{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:.9rem 1.1rem;align-items:start}.mio-f[hidden],.mio .btn[hidden],.pjs[hidden]{display:none}
+.mio-f{display:grid;grid-template-columns:230px minmax(0,1fr) clamp(320px,34vw,410px);gap:.9rem 1.1rem;align-items:start}.mio-f[hidden],.mio .btn[hidden],.pjs[hidden]{display:none}
 .mio-f h3{margin:0;font:700 .72rem var(--display);letter-spacing:.1em;text-transform:uppercase}.mio-f h3 small{font:400 .7rem var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
 .mio-n{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap}
 .mio-n strong{font:700 clamp(1.9rem,5.4vw,3.2rem)/1.05 var(--display);letter-spacing:.02em;overflow-wrap:anywhere;min-width:0;color:var(--fg);text-shadow:0 0 26px rgba(222,52,36,.55)}
@@ -200,10 +200,15 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .mio-a li{display:grid;grid-template-columns:2rem minmax(0,1fr) 3.4rem 4.6rem;gap:.5rem;align-items:center;font:600 .76rem var(--mono)}.mio-a b{color:var(--c)}.mio-a>li>i{height:7px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}.mio-a i i{display:block;height:100%;background:var(--c)}.mio-a span,.mio-a small{text-align:right}.mio-a small{font-size:.7rem;color:var(--muted)}
 .mio-k li{font-size:.78rem;line-height:1.4;color:var(--muted)}.mio-k b{color:var(--fg)}
 .mio-m{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.75rem;color:var(--muted)}.mio-m i{font-style:normal;color:var(--gold)}
-.mio-h6{display:flex;flex-direction:column;gap:.3rem;min-width:0}.mio-h6>small{font-size:.72rem;color:var(--muted);text-align:center}
-.hex{width:100%;max-width:360px;margin:0 auto;height:auto}.hr{fill:none;stroke:rgba(255,255,255,.13)}.hr.fuera{stroke:#3fd8e0;stroke-width:1.6}.hp{fill:none;stroke:rgba(236,235,231,.6);stroke-dasharray:2 4}.hv{fill:rgba(222,52,36,.42);stroke:#ff6a3d;stroke-width:2;stroke-linejoin:round}
-.hn{font:600 11px var(--display);fill:var(--fg)}.hx{font:700 14px var(--mono);fill:#3fd8e0}
-@media (max-width:1000px){.mio-f{grid-template-columns:210px minmax(0,1fr)}.mio-h6{grid-column:1/-1}}
+.mio-h6{position:relative;display:flex;flex-direction:column;gap:.3rem;min-width:0}.mio-h6>small{font-size:.72rem;color:var(--muted);text-align:center}
+.hex{display:block;width:100%;max-width:460px;margin:0 auto;height:auto}.hr{fill:none;stroke:rgba(255,255,255,.13)}.hr.fuera{stroke:#3fd8e0;stroke-width:1.6}.hp{fill:none;stroke:rgba(236,235,231,.6);stroke-dasharray:2 4}.hv{fill:rgba(222,52,36,.42);stroke:#ff6a3d;stroke-width:2;stroke-linejoin:round}
+.hn{font:600 14.5px var(--display);fill:var(--fg)}.hx{font:700 19px var(--mono);fill:#3fd8e0}
+/* cada atributo del hexágono: al pasar el mouse, tocarlo o llegar con Tab se marca y #hxq cuenta qué mide */
+.ha{cursor:help;outline:none;-webkit-tap-highlight-color:transparent}.hz{fill:var(--c);fill-opacity:0}.ha.on path.hz{fill-opacity:.13}.he{stroke:var(--c);stroke-width:2.5;opacity:0}.ha.on .he{opacity:.85}.hd{fill:#ffd0b8;stroke:#ff6a3d;stroke-width:1.5}.ha.on .hd{fill:#fff;stroke:var(--c);stroke-width:3}.ha.on :is(.hn,.hx){fill:var(--c)}
+.hxq{position:absolute;z-index:6;right:calc(100% + .5rem);top:0;width:340px;box-sizing:border-box;padding:.75rem .85rem;background:#101217;border:1px solid var(--c);border-radius:11px;box-shadow:0 12px 34px rgba(0,0,0,.65);pointer-events:none}.hxq:empty{display:none}
+.hxq p{font-size:.8rem;line-height:1.4}.hq-t{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;color:var(--c)}.hq-t b{font:700 1.05rem var(--display);letter-spacing:.04em}.hq-t span{font:700 1.3rem var(--mono)}.hq-t small{font:500 .72rem var(--body);color:var(--muted)}
+.hxq table{width:100%;margin:.5rem 0;border-collapse:collapse;font-size:.78rem}.hxq th,.hxq td{padding:.32rem 0 .32rem .6rem;border-top:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap;font:700 .8rem var(--mono)}.hxq thead th{padding-top:0;border:0;font:600 .62rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.hxq tr>:first-child{padding-left:0;text-align:left;white-space:normal}.hxq tbody th{font:600 .78rem/1.35 var(--body)}.hxq td:last-child{color:var(--muted)}.hxq th small{display:block;font:400 .7rem/1.35 var(--body);color:var(--muted)}.hxq .hq-f{font-size:.72rem;color:var(--muted)}
+@media (max-width:1000px){.mio-f{grid-template-columns:210px minmax(0,1fr)}.mio-h6{grid-column:1/-1}.hxq{position:static;width:100%;max-width:460px;margin:.2rem auto .4rem;box-shadow:none}}
 .voz-r{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap}.voz-r small{font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.voz-r button{font:600 .7rem var(--body);padding:.28rem .55rem;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}.voz-r button[aria-pressed=true]{border-color:#4ade6b;color:#4ade6b;background:rgba(74,222,107,.1)}.voz-r button:disabled{opacity:.5;cursor:default}
 @media (max-width:620px){.mio-f{grid-template-columns:minmax(0,1fr)}.mio-c canvas{width:108px;height:132px}}
 .mio>.btn{align-self:flex-start}
@@ -584,7 +589,7 @@ main:not(.real) #reales{display:none!important}
 <script src="mapas_lista.js?v=9"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=20"></script>
-<script src="nivel.js?v=3"></script>
+<script src="nivel.js?v=4"></script>
 <script src="torre.js?v=2"></script>
 <script src="buscador.js?v=2"></script>
 <script src="menu.js?v=1"></script>
@@ -1940,13 +1945,37 @@ const yoP = () => YO.logged && YO.sh ? (D.players || []).find(p => p.sh === YO.s
 // hexágono: los mismos 6 atributos de Estadísticas (nivel.js), contra los jugadores de CA con 30+ rounds
 const EJES = D9NV.RX;
 function dibujoHex(h) {
-  const cx = 170, cy = 128, R = 78, pt = (i, r) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  const cx = 210, cy = 182, R = 136, pt = (i, r) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
   const poli = f => EJES.map((_, i) => pt(i, R * f(i) / 100).map(n => n.toFixed(1)).join(',')).join(' ');
-  return `<svg class="hex" viewBox="0 0 340 262" role="img" aria-label="Hexágono: ${EJES.map(a => `${a.n} ${h.est && a.k === 'agi' ? 'sin medir' : h.sc[a.k] ?? 'sin datos'}`).join(', ')}">
+  const xy = (i, r) => pt(i, r).map(n => n.toFixed(1)).join(' ');
+  return `<svg class="hex" viewBox="0 0 420 362" role="group" aria-label="Hexágono de atributos">
     ${[25, 50, 75, 100].map(q => `<polygon points="${poli(() => q)}" class="hr${q === 100 ? ' fuera' : ''}"/>`).join('')}${EJES.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="hr"/>`; }).join('')}
     <polygon points="${poli(i => Math.max(4, D9NV.prom()[EJES[i].k] || 0))}" class="hp"/><polygon points="${poli(i => Math.max(4, h.sc[EJES[i].k] || 0))}" class="hv"/>
-    ${EJES.map((a, i) => { const [x, y] = pt(i, R + 12), lado = i % 3 === 0 ? 'middle' : i < 3 ? 'start' : 'end', dy = i === 0 ? -16 : i === 3 ? 10 : 0; return `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${lado}" class="hn">${a.n}</text><text x="${x.toFixed(1)}" y="${(y + dy + 15).toFixed(1)}" text-anchor="${lado}" class="hx">${h.est && a.k === 'agi' ? '~' : ''}${h.sc[a.k] ?? '—'}</text>`; }).join('')}</svg>`;
+    ${EJES.map((a, i) => { const [x, y] = pt(i, R + 12), [px, py] = pt(i, R * Math.max(4, h.sc[a.k] || 0) / 100), lado = i % 3 === 0 ? 'middle' : i < 3 ? 'start' : 'end', dy = i === 0 ? -22 : i === 3 ? 6 : -4, v = valorAt(h, a.k), k = 1.1 * R, m = k * Math.cos(Math.PI / 6);
+      return `<g class="ha" data-at="${a.k}" style="--c:${a.col}" tabindex="0" role="img" aria-label="${a.n}: ${v}. ${a.mide}"><path class="hz" d="M${cx} ${cy}L${xy(i - .5, m)}L${xy(i, k)}L${xy(i + .5, m)}Z"/><rect class="hz" x="${(lado === 'middle' ? x - 55 : i < 3 ? x - 8 : x - 82).toFixed(1)}" y="${(y + dy - 16).toFixed(1)}" width="${lado === 'middle' ? 110 : 90}" height="44"/>
+        <line x1="${cx}" y1="${cy}" x2="${pt(i, R)[0].toFixed(1)}" y2="${pt(i, R)[1].toFixed(1)}" class="he"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.6" class="hd"/><text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${lado}" class="hn">${a.n}</text><text x="${x.toFixed(1)}" y="${(y + dy + 21).toFixed(1)}" text-anchor="${lado}" class="hx">${v}</text></g>`; }).join('')}</svg>`;
 }
+const valorAt = (h, k) => (h.est && k === 'agi' ? '~' : '') + (h.sc[k] ?? '—');
+// qué mide un atributo, con tus datos al lado de los del server. hov: el mouse · foc: el teclado · pin: lo tocaste en una pantalla táctil
+const AT = {hov: null, foc: null, pin: null, dedo: false}, enAt = e => { const g = e.target.closest && e.target.closest('#mio-f .ha'); return g ? g.dataset.at : null; };
+function verAt() {
+  const q = $('#hxq'), p = yoP(), k = AT.hov || AT.foc || AT.pin, a = EJES.find(x => x.k === k); if (!q || !p) return;
+  let g; document.querySelectorAll('#mio-f .ha').forEach(x => { const si = x.dataset.at === k; x.classList.toggle('on', si); if (si) g = x; });
+  if (!a) { q.innerHTML = ''; return; }
+  const h = D9NV.de(p.id), s = h.sc[k]; q.style.setProperty('--c', a.col);
+  q.innerHTML = `<p class="hq-t"><b>${a.ic} ${a.n}</b><span>${valorAt(h, k)} <small>de 99</small></span></p><p>${a.mide}</p>
+    <table><thead><tr><th>Se calcula con</th><th>Tú</th><th>Server</th></tr></thead><tbody>${D9NV.detalle(k, p.id).map(x => `<tr><th scope="row">${x.n}<small>pesa ${Math.round(100 * x.w)}%${x.nota ? ' · ' + x.nota : ''}</small></th><td>${x.t}</td><td>${x.med}</td></tr>`).join('')}</tbody></table>
+    <p class="hq-f">${h.est && k === 'agi' ? D9NV.AGI_NOTA : s == null ? 'Todavía no hay datos para medirlo.' : `Superas al ${s}% de los jugadores con ${D9NV.MINR} o más rondas. «Server» es el jugador del medio.`}</p>`;
+  const c = q.parentElement.getBoundingClientRect(), t = g.querySelector('text').getBoundingClientRect(), al = q.offsetHeight;      // a la altura del atributo, sin salirse de la tarjeta ni de la pantalla (en pantallas angostas va debajo y esto no cuenta)
+  q.style.top = Math.max(64 - c.top, Math.min(Math.max(0, Math.min(t.bottom - c.top - al / 2, c.height - al)), innerHeight - 10 - al - c.top)) + 'px';
+}
+$('#mio-f').addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const k = enAt(e); if (k !== AT.hov) { AT.hov = k; verAt(); } });
+$('#mio-f').addEventListener('pointerleave', () => { if (AT.hov) { AT.hov = null; verAt(); } });
+$('#mio-f').addEventListener('focusin', e => { const k = e.target.matches(':focus-visible') ? enAt(e) : null; if (k !== AT.foc) { AT.foc = k; verAt(); } });
+$('#mio-f').addEventListener('focusout', () => { if (AT.foc) { AT.foc = null; verAt(); } });
+document.addEventListener('pointerdown', e => { AT.dedo = e.pointerType === 'touch'; }, true);
+document.addEventListener('click', e => { const k = AT.dedo ? enAt(e) : null, n = k === AT.pin ? null : k; if (n !== AT.pin) { AT.pin = n; verAt(); } });      // con el dedo: tocar el mismo, o fuera, lo cierra
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (AT.hov || AT.foc || AT.pin)) { AT.hov = AT.foc = AT.pin = null; verAt(); } });
 function fichaMia(p, mio) {              // nick, avatar con su leyenda y el resumen de CA de quien inició sesión
   const c = (p.modes && p.modes.ca) || {}, st = p.style && p.style.primary, pj = D9P.POR_ID[mio], T = TIPOS[st] && ARQ[st] ? TIPOS[st] : null;
   const num = (v, d) => v == null || !isFinite(v) ? '—' : v.toFixed(d), hay = c.matches > 0, nh = D9NV.de(p.id), h = nh.v == null ? null : nh;
@@ -1963,7 +1992,8 @@ function fichaMia(p, mio) {              // nick, avatar con su leyenda y el res
       ${armas.length ? `<h3>Armas <small>precisión y parte de sus kills</small></h3><ul class="mio-a">${armas.slice(0, 4).map(([k, w]) => `<li style="--c:${ARMAS[k].col}"><b>${ARMAS[k].nom}</b><i><i style="width:${Math.min(100, w.acc || 0)}%"></i></i><span>${num(w.acc, 1)}%</span><small>${Math.round(100 * w.kills / kills)}% kills</small></li>`).join('')}</ul>` : ''}
       <h3>Skills</h3>${skills.length ? `<ul class="mio-k">${skills.map(([i, n, d]) => `<li><b>${i} ${esc(n)}:</b> ${esc(d)}</li>`).join('')}</ul>` : '<p class="muted">Juega más partidas para descubrir tu tipo.</p>'}
       ${med.length ? `<div class="mio-m">${med.map(([k, n]) => `<span title="${MED_REAL[k][2]}"><i>${MED_REAL[k][0]}</i> ${MED_REAL[k][1]} x${n}</span>`).join('')}</div>` : ''}</div>
-    <div class="mio-h6"><h3>Atributos</h3>${h ? dibujoHex(h) + `<small>De 1 a 99 contra los jugadores del server. Punteado: el promedio.${c.rounds < 30 ? ' Provisional: menos de 30 rounds.' : ''}${h.est ? ' ~ ' + D9NV.AGI_NOTA : ''}</small>` : '<p class="muted">El hexágono aparece con 10 rounds de Clan Arena.</p>'}</div>`;
+    <div class="mio-h6"><h3>Atributos</h3>${h ? dibujoHex(h) + `<div class="hxq" id="hxq" aria-live="polite"></div><small>De 1 a 99 contra los jugadores del server. Punteado: el promedio. Pasa el mouse o toca un atributo para ver qué mide.${c.rounds < 30 ? ' Provisional: menos de 30 rounds.' : ''}${h.est ? ' ~ ' + D9NV.AGI_NOTA : ''}</small>` : '<p class="muted">El hexágono aparece con 10 rounds de Clan Arena.</p>'}</div>`;
+  AT.hov = AT.foc = AT.pin = null;
   D9P.animar($('#mio-f canvas'), mio, 'r', colorTipo(st), 1);      // tu avatar haciendo sus poses
 }
 function pintarMio(aviso) {

@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Simulador, «Tu personaje»: hexágono más grande y qué mide cada atributo (`simulador.html`, `nivel.js?v=4`)**
+- El hexágono pasa de 120 a 230 px de ancho en PC, sin alargar la tarjeta. Cada atributo tiene su punto marcado.
+- Al pasar el mouse por un atributo (o tocarlo, o llegar con Tab) sale qué mide, con qué datos se calcula, cuánto pesa cada uno y tus números al lado de los del jugador del medio. En PC el cuadro sale a la izquierda para no tapar el hexágono; en celular, debajo.
+- Los textos (`mide`) y los datos (`D9NV.detalle`) salen de `nivel.js`, el mismo lugar de las fórmulas. El cálculo no cambia.
+
 **Simulador: arreglado el buscador de jugadores (`buscador.js?v=2`, `simulador.html`, `api/_beta/jugar.html`)**
 - En «Armar pelea» y al elegir rival, cada jugador ocupaba unos 400 px de alto con una franja morada, y casi no se veía a quién elegir. Desde el 22-12 el arquetipo usaba la misma clase que el recuadro de la Torre (`.d9t`). Ahora es `.d9tp`.
 - La lista del juego compartía clase con la ventana de mapas (`.d9l`) y se desarmaba después de votar un mapa en una PvP. Ahora es `.d9bl`.

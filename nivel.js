@@ -1,6 +1,7 @@
 // Nivel de skill, rango, arquetipo y hexágono. ÚNICO lugar con los 6 atributos y sus fórmulas: lo usan stats.html, simulador.html y jugar.html.
 // (Los íconos de los tipos, PSI, siguen siendo copia de stats.html.) Al cambiar algo aquí, subir el ?v= en las tres páginas.
 // Clan Arena: D9NV.preparar(stats.json) · D9NV.de(id) → {v, t, sc, est, prov, tipo, arq, rar} · D9NV.placa(d) · D9NV.icono(d, px) · D9NV.hex(d, color)
+// D9NV.detalle(atributo, id) → los datos que forman ese atributo: [{n: nombre, w: peso, nota, s: 1 a 99, t: el suyo, med: la mitad del servidor}]
 // Otro modo (stats.html): D9NV.medir(jugadores con los datos de ese modo) → {de, grupo, promedio, detalle, crudo}
 window.D9NV = (() => {
 let PROM = {};
@@ -31,7 +32,7 @@ const skTier = v => SK_TIERS.reduce((t, x) => v >= x.min ? x : t, SK_TIERS[0]);
 const pctl = (arr, v) => { if (v == null || !arr.length) return null; let lo = 0, eq = 0; arr.forEach(x => { if (x < v) lo++; else if (x === v) eq++; });
   return Math.max(1, Math.min(99, Math.round(100 * (lo + eq/2) / arr.length))); };
 // ===== Los 6 atributos (desde el 2026-12-22): Ataque, Defensa, Destreza, Inteligencia, Agilidad y Aura =====
-// Cada uno junta 2 o 3 datos del servidor (c) con su peso (w). f = el dato, más alto es mejor; t = cómo se escribe; real = lo que se muestra si no es f.
+// sub = qué es, en corto · mide = lo mismo, hablándole al jugador. Cada uno junta 2 o 3 datos del servidor (c) con su peso (w). f = el dato, más alto es mejor; t = cómo se escribe; real = lo que se muestra si no es f.
 // 1) cada dato se compara con los jugadores de 30+ rondas (1 a 99); 2) se promedian con su peso; 3) ese promedio se compara otra vez (1 a 99).
 const MINR = 30, MINENC = 50, NEUTRO = 50;        // rondas para ser parte de la comparación · encuentros grabados para medir Agilidad (unas 12 rondas) · lo que vale Agilidad sin medir
 const nu = (v, d = 0, s = '') => v == null || !isFinite(v) ? '—' : v.toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d}) + s;
@@ -45,24 +46,24 @@ function punteria(p, X) {                         // con cada arma, contra quien
   return t ? s / t : pctl(X.acc, p.acc);
 }
 const RX = [
-  {k:'atk', n:'Ataque', ic:'⚔', col:'#ff6a3d', sub:'daño y kills por ronda', c:[
+  {k:'atk', n:'Ataque', ic:'⚔', col:'#ff6a3d', sub:'daño y kills por ronda', mide:'Cuánto daño haces y a cuántos botas en cada ronda.', c:[
     {w:.6, n:'Daño por ronda', f:p => porR(p, p.dmg), t:v => nu(v)},
     {w:.4, n:'Kills por ronda', f:p => porR(p, p.kills), t:v => nu(v, 2)}]},
-  {k:'def', n:'Defensa', ic:'🛡', col:'#4e8dff', sub:'muere poco y cuesta botarlo', c:[
+  {k:'def', n:'Defensa', ic:'🛡', col:'#4e8dff', sub:'muere poco y cuesta botarlo', mide:'Qué tan poco mueres y cuánto les cuesta botarte.', c:[
     {w:.6, n:'Muertes por ronda', nota:'menos es mejor', f:p => p.rounds ? -p.deaths / p.rounds : null, t:v => nu(-v, 2)},
     {w:.4, n:'Daño que aguanta por muerte', f:p => p.rounds ? p.dmgTaken / Math.max(1, p.deaths) : null, t:v => nu(v)}]},
-  {k:'des', n:'Destreza', ic:'🎯', col:'#5ef08a', sub:'puntería con cada arma', c:[
+  {k:'des', n:'Destreza', ic:'🎯', col:'#5ef08a', sub:'puntería con cada arma', mide:'Qué tan buena es tu puntería con cada arma que usas.', c:[
     {w:.7, n:'Puntería por arma', nota:'contra quienes usan la misma arma', f:punteria, t:v => nu(v, 0, ' de 99')},
     {w:.3, n:'Medallas de puntería', nota:'cada 10 rondas: Impressive, Accuracy, Midair, Headshot, Perforated', f:p => med10(p, ['IMPRESSIVE', 'ACCURACY', 'MIDAIR', 'HEADSHOT', 'PERFORATED']), t:v => nu(v, 1)}]},
-  {k:'int', n:'Inteligencia', ic:'🧠', col:'#c08bff', sub:'elige bien la pelea y el arma', c:[
+  {k:'int', n:'Inteligencia', ic:'🧠', col:'#c08bff', sub:'elige bien la pelea y el arma', mide:'Si eliges bien cuándo pelear y con qué arma.', c:[
     {w:.4, n:'Daño hecho vs recibido', nota:'sobre 100% gana el intercambio', f:p => p.dmgTaken ? p.dmg / p.dmgTaken : null, t:v => nu(100 * v, 0, '%')},
     {w:.3, n:'Reparto entre armas', nota:'usa el arma que toca, no siempre la misma', f:reparto, t:v => nu(100 * v, 0, '%')},
     {w:.3, n:'Kills con combo', nota:'cada 10 rondas: remata cambiando de arma', f:p => med10(p, ['COMBOKILL']), t:v => nu(v, 2)}]},
-  {k:'agi', n:'Agilidad', ic:'⚡', col:'#3fd8e0', sub:'velocidad de reacción en la pelea', c:[      // correr por el mapa sin pelear no suma: la velocidad solo cuenta cerca de un golpe. Pegar primero es lo que más se nota en el daño y el K/D
+  {k:'agi', n:'Agilidad', ic:'⚡', col:'#3fd8e0', sub:'velocidad de reacción en la pelea', mide:'Qué tan rápido reaccionas en la pelea. Correr por el mapa sin pelear no suma.', c:[      // correr por el mapa sin pelear no suma: la velocidad solo cuenta cerca de un golpe. Pegar primero es lo que más se nota en el daño y el K/D
     {w:.6, n:'Pega primero', nota:'de cada encuentro, cuántas veces da el primer golpe', f:p => mov(p, 'p'), t:v => nu(v, 0, '%')},
     {w:.2, n:'Responde al golpe', nota:'cuando le pegan primero, lo devuelve en menos de 1,5 segundos', f:p => mov(p, 'q'), t:v => nu(v, 0, '%')},
-    {w:.2, n:'Velocidad en la pelea', nota:'tiempo más rápido que corriendo mientras se dan', f:p => mov(p, 'f'), t:v => nu(v, 1, '%')}]},
-  {k:'aur', n:'Aura', ic:'✦', col:'#ffd23f', sub:'gana partidas y deja momentos épicos', c:[
+    {w:.2, n:'Velocidad en la pelea', nota:'cuánto de la pelea se mueve más rápido que corriendo', f:p => mov(p, 'f'), t:v => nu(v, 1, '%')}]},
+  {k:'aur', n:'Aura', ic:'✦', col:'#ffd23f', sub:'gana partidas y deja momentos épicos', mide:'Cuánto pesas en la partida: victorias y momentos épicos.', c:[
     {w:.6, n:'Victorias', nota:'con pocas partidas pesa menos', f:p => p.rounds ? (p.wins + 3) / (p.wins + p.losses + 6) : null, real:p => p.wins + p.losses ? p.wins / (p.wins + p.losses) : null, t:v => nu(100 * v, 0, '%')},
     {w:.4, n:'Momentos épicos', nota:'cada 10 rondas: Excellent, Perfect, First Frag, Humiliation', f:p => med10(p, ['EXCELLENT', 'PERFECT', 'FIRSTFRAG', 'HUMILIATION']), t:v => nu(v, 1)}]}
 ];
@@ -84,16 +85,17 @@ function medir(L) {
     grupo: P => cierra(i => media(P.map(p => crudo(i, p)).filter(x => x != null))),      // un equipo: el promedio de los suyos
     promedio: () => cierra(i => media(B[i])).sc,
     crudo: (k, p) => crudo(I(k), p),
-    detalle: (k, p) => RX[I(k)].c.map((c, j) => { const f = c.f(p, X), m = mitad(V[I(k)][j]); return {n: c.n, nota: c.nota || '', s: pctl(V[I(k)][j], f), t: f == null ? '—' : c.t(c.real ? c.real(p) : f), med: m == null ? '—' : c.t(m)}; })};
+    detalle: (k, p) => RX[I(k)].c.map((c, j) => { const f = c.f(p, X), m = mitad(V[I(k)][j]); return {n: c.n, w: c.w, nota: c.nota || '', s: pctl(V[I(k)][j], f), t: f == null ? '—' : c.t(c.real ? c.real(p) : f), med: m == null ? '—' : c.t(m)}; })};
 }
 // los ejes medidos, del más alto al más bajo (Agilidad sin medir no compite)
 const ejes = d => RX.filter(a => d.sc[a.k] != null && !(d.est && a.k === 'agi')).sort((a, b) => d.sc[b.k] - d.sc[a.k]);
 const AGI_NOTA = `Agilidad todavía sin medir: sale de las repeticiones de sus partidas y hacen falta ${MINENC} encuentros grabados (unas 12 rondas). Mientras tanto cuenta como el promedio (${NEUTRO}).`;
 const CORTO = {atk: 'ATA', def: 'DEF', des: 'DES', int: 'INT', agi: 'AGI', aur: 'AUR'}, VACIO = {rounds: 0, dmg: 0, dmgTaken: 0, kills: 0, deaths: 0, wins: 0, losses: 0, acc: null, weapons: {}, medals: {}};
+let DET = () => [];
 const M = new Map(), N = new Map(), limpio = s => String(s || '').replace(/\^[0-9]/g, '').trim().toLowerCase();
 function preparar(d) {
   M.clear(); N.clear(); const P = d.playstyles || {types: []}, L = (d.players || []).map(p => ({...VACIO, ...(p.modes || {}).ca, id: p.id, name: p.name, style: p.style}));
-  const X = medir(L); PROM = X.promedio();
+  const X = medir(L); PROM = X.promedio(); DET = (k, id) => { const p = L.find(x => x.id === id); return p ? X.detalle(k, p) : []; };
   for (const p of L) {
     const o = {v: null, t: null, sc: {}, est: false, prov: p.rounds < MINR, tipo: null, arq: null, rar: ''}, st = p.style;
     if (st && (st.matches || 0) >= (P.minMatches || 3)) o.tipo = P.types.find(t => t.id === st.primary) || null;
@@ -114,5 +116,5 @@ function hex(d, col = '#ff6a3d') {                // el hexágono de atributos, 
     ${d.v == null ? '' : `<polygon points="${pol(a => .6 * Math.max(4, d.sc[a.k] ?? 0))}" fill="${col}" fill-opacity=".4" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`}
     ${RX.map((a, i) => { const [x, y] = pt(i, 78); return `<text x="${x}" y="${+y - 1}" text-anchor="middle" font-size="12" font-weight="600" fill="#aab1bb">${CORTO[a.k]}</text><text x="${x}" y="${+y + 13}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${d.est && a.k === 'agi' ? '~' : ''}${d.sc[a.k] ?? '–'}</text>`; }).join('')}</svg>`;
 }
-return {preparar, de: id => M.get(id) || NADA, deNombre: n => N.get(limpio(n)) || null, placa, icono, hex, prom: () => PROM, medir, ejes, RX, SK_TIERS, skTier, pctl, EPI, MINR, AGI_NOTA};
+return {preparar, de: id => M.get(id) || NADA, deNombre: n => N.get(limpio(n)) || null, placa, icono, hex, prom: () => PROM, detalle: (k, id) => DET(k, id), medir, ejes, RX, SK_TIERS, skTier, pctl, EPI, MINR, AGI_NOTA};
 })();

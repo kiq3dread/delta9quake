@@ -123,7 +123,7 @@ Las condiciones de cada tipo están en `TIPOS`, dentro de `estilos.py`. Los íco
 
 Se calcula **en el navegador**, con los datos del modo elegido que ya trae `players[].modes[modo]`. El único campo aparte es la reacción, `players[].modes.ca.mov` (ver Agilidad).
 
-- **Dónde está el cálculo:** solo en **`nivel.js`** (`RX`, `medir`). Lo usan `stats.html`, `simulador.html`, `jugar.html` e `index.html` (la torre): al cambiarlo, subir el `?v=` en las cuatro.
+- **Dónde está el cálculo:** solo en **`nivel.js`** (`RX`, `medir`). Lo usan `stats.html`, `simulador.html`, `jugar.html` e `index.html` (la torre): al cambiarlo, subir el `?v=` en las cuatro. El texto que explica cada atributo al jugador es `mide`, y `D9NV.detalle(atributo, id)` da los datos que lo forman (los usa el hexágono de «Tu personaje»).
 - **Comparación:** jugadores del mismo modo con **30 o más rondas** ("servidor"). Cada dato se compara con ellos (percentil 1–99), los datos de un atributo se promedian con su peso y ese promedio se compara otra vez (1–99). Se dibuja una línea fantasma con el promedio del servidor. En Miembros, el hexágono del clan usa el promedio de los miembros (de `members` o con Δ9 en el tag) con 30+ rondas.
 - **Atributos (desde el 2026-12-22):**
   - **Ataque** = daño por ronda (60 %) + kills por ronda (40 %).
