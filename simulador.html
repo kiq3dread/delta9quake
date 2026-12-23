@@ -580,7 +580,7 @@ main:not(.real) #reales{display:none!important}
 <script src="mapas.js?v=1"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=7"></script>
-<script src="escena.js?v=1"></script>
+<script src="escena.js?v=2"></script>
 <script src="mapas_lista.js?v=9"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=20"></script>
@@ -1879,10 +1879,7 @@ function dibujarFP(t) {
   if (FP.frag && !A.msg) { ctx.textAlign = 'center'; ctx.globalAlpha = Math.min(1, FP.frag.t * 2); ctx.font = `700 ${17 * U}px "Chakra Petch", sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(FP.frag.txt, AW / 2, AH * .3); ctx.fillStyle = '#ffd23f'; ctx.fillText(FP.frag.txt, AW / 2, AH * .3); }
   ctx.restore(); U = u0; return true;
 }
-function mira(f) {
-  const x = AW / 2, y = AH / 2, r = 9 * U, g = FP.pega > 0; ctx.lineWidth = 2 * U; ctx.strokeStyle = 'rgba(0,0,0,.6)';
-  for (const c of ['rgba(0,0,0,.7)', g ? '#ff4b3e' : '#f4f6f8']) { ctx.strokeStyle = c; ctx.lineWidth = (c[0] === 'r' ? 4 : 2) * U; ctx.beginPath(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(x + a * 4 * U, y + b * 4 * U); ctx.lineTo(x + a * r, y + b * r); } if (g) for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { ctx.moveTo(x + a * 7 * U, y + b * 7 * U); ctx.lineTo(x + a * 12 * U, y + b * 12 * U); } ctx.stroke(); }
-}
+const mira = () => D9E.mira(ctx, AW / 2, AH / 2, U, FP.pega > 0);      // la que eligió cada uno en las opciones de Jugar (escena.js)
 // el arma en la mano, la cara y las barras son las del juego (escena.js)
 const CADENCIA = {g: .4, gt: .4, sg: 1, gl: .8, rl: .8, rg: 1.5};
 function armaEnMano(f, t, cam, ejes) {                     // devuelve la punta del cañón

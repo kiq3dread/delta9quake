@@ -2,7 +2,7 @@
    la cara del avatar y las barras de energía y armadura. Un solo lugar: lo usan simulador.html (peleas, partidas reales y mejores jugadas) y
    api/_beta/jugar.html (jugar contra la IA, la torre, online y sus repeticiones). Lo que se cambia aquí cambia en todos. Necesita fps.js y personajes.js.
    D9E.enMano(cam, ejes, s) -> punta del cañón · rail / bala / boom / cohete / granada / plasma · D9E.partes(() => dueño, tope) -> partículas y marcas
-   D9E.siente(c, o, ahora) -> gesto de la cara · D9E.caraHud(ctx, o) · D9E.barras(ctx, o) */
+   D9E.siente(c, o, ahora) -> gesto de la cara · D9E.caraHud(ctx, o) · D9E.barras(ctx, o) · D9E.mira(ctx, x, y, u, pega) -> la mira que eligió cada uno (D9E.ponMira) */
 (() => {
   const D9F = window.D9F, mas = (a, b, k) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const VERDE = '#5ef08a', PLASMA = '#8fa8ff', LENTA = new Set(['g', 'gt', 'sg', 'gl', 'rl', 'rg']);      // las que patean de a un tiro
@@ -172,5 +172,31 @@
   // cómo se reparten la energía y el armor de un total (las grabaciones traen la suma): el armor se lleva dos tercios de cada golpe mientras dure
   function reparte(total, topeV = 200, topeA = 100) { const falta = Math.max(0, topeV + topeA - total), armor = Math.max(0, topeA - falta * .66); return {vida: Math.max(0, total - armor), armor: Math.min(armor, total)}; }
 
-  window.D9E = {enMano, rail, bala, boom, plasma, granada, cohete, partes, siente, caraHud, barras, reparte, cercaDe, LENTA};
+  // ===================== la mira =====================
+  // Cada uno elige tipo, color y tamaño en las opciones de Jugar. Se guarda en este navegador y vale en todos los visores.
+  const MIRAS = [['cruz', 'Cruz'], ['cruzp', 'Cruz con punto'], ['llena', 'Cruz cerrada'], ['te', 'Cruz sin línea de arriba'], ['punto', 'Punto'], ['circulo', 'Círculo'], ['circulop', 'Círculo con punto'], ['equis', 'Equis']];
+  const CLAVE_M = 'd9-jugar-mira', FABRICA_M = {t: 'cruz', c: '#ffffff', s: 100}, MIRA = {...FABRICA_M}, GOLPE = '#ff4b3e';
+  function tomaMira(o) {                            // solo entra lo que sirve
+    if (!o || typeof o !== 'object') return; if (MIRAS.some(m => m[0] === o.t)) MIRA.t = o.t; if (/^#[0-9a-f]{6}$/i.test(o.c)) MIRA.c = o.c.toLowerCase();
+    if (Number.isFinite(o.s)) MIRA.s = clamp(Math.round(o.s / 10) * 10, 50, 300);
+  }
+  const leeMira = () => { try { tomaMira(JSON.parse(localStorage.getItem(CLAVE_M))); } catch { /* la de siempre */ } };
+  function ponMira(o) { tomaMira(o); try { localStorage.setItem(CLAVE_M, JSON.stringify(MIRA)); } catch { /* sin guardar */ } }
+  leeMira(); addEventListener('storage', e => { if (e.key === CLAVE_M) leeMira(); });      // Jugar va dentro del Simulador: si se cambia ahí, el visor de afuera se entera
+  // u: lo que mide un punto en la pantalla · pega: acabas de darle a alguien (cambia de color y salen cuatro marcas)
+  function mira(ctx, x, y, u, pega, m = MIRA) {
+    const k = m.s / 100, r = 9 * u * k, h = 3 * u * k, g = 2 * u * Math.sqrt(k), d = r * .75, [R, G, B] = rgb3(m.c), avisa = R > .75 && G < .55 && B < .5 ? '#ffffff' : GOLPE;      // con la mira roja, el golpe se avisa en blanco
+    const L = {cruz: [[-r, 0, -h, 0], [h, 0, r, 0], [0, -r, 0, -h], [0, h, 0, r]], llena: [[-r, 0, r, 0], [0, -r, 0, r]], te: [[-r, 0, -h, 0], [h, 0, r, 0], [0, h, 0, r]], equis: [-1, 1].flatMap(a => [-1, 1].map(b => [a * h * .75, b * h * .75, a * d, b * d]))};
+    const lineas = L[m.t === 'cruzp' ? 'cruz' : m.t] || [], punto = {punto: 2.6, cruzp: 1.4, circulop: 1.5}[m.t] * u * k, aro = m.t.startsWith('circulo') ? 8 * u * k : 0;
+    ctx.save(); ctx.lineCap = 'butt';
+    for (const [col, mas2] of [['rgba(0,0,0,.7)', u], [pega ? avisa : m.c, 0]]) {      // primero el borde oscuro, para que se vea en paredes claras
+      ctx.strokeStyle = ctx.fillStyle = col; ctx.lineWidth = g + mas2 * 2; ctx.beginPath();
+      for (const [a, b, c, e] of lineas) { ctx.moveTo(x + a, y + b); ctx.lineTo(x + c, y + e); } if (aro) { ctx.moveTo(x + aro, y); ctx.arc(x, y, aro, 0, 6.2832); } ctx.stroke();
+      if (punto) { ctx.beginPath(); ctx.arc(x, y, Math.max(punto, .8) + mas2, 0, 6.2832); ctx.fill(); }
+    }
+    if (pega) { const b = Math.max(7 * u, r * .78), a = b + 7 * u; ctx.strokeStyle = avisa; ctx.lineWidth = 2.5 * u; ctx.beginPath(); for (const [i, j] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { ctx.moveTo(x + i * b, y + j * b); ctx.lineTo(x + i * a, y + j * a); } ctx.stroke(); }
+    ctx.restore();
+  }
+
+  window.D9E = {enMano, rail, bala, boom, plasma, granada, cohete, partes, siente, caraHud, barras, reparte, cercaDe, LENTA, mira, MIRA, MIRAS, FABRICA_M, ponMira};
 })();

@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Jugar: elegir la mira (`escena.js?v=2`, `api/_beta/jugar.html`, `simulador.html`)**
+- En las opciones (menú y pausa): 8 tipos, 8 colores más uno propio, y tamaño de 50 a 300 %. Se ve de muestra en un fondo oscuro, uno medio y uno claro. Se guarda en el navegador (`d9-jugar-mira`); de fábrica es la de siempre.
+- La dibuja `escena.js` para todos: contra la IA, la torre, online, repeticiones y el visor de partidas reales. Con la mira roja, el golpe se avisa en blanco.
+
 **Portada: los servidores PVP del Simulador en la sección Servidores (`index.html`, `live.js?v=10`, `simulador.html`, `online.js?v=16`)**
 - Debajo de los de Quake Live y en violeta, «Δ9 Tetrahidrocannabinol PVP»: cada sala con su mapa, jugadores con su foto de Steam, ping y marcador. Se consulta solo con la sección a la vista, cada 20 segundos. El servidor del minijuego no cambia.
 - «Entrar» abre `simulador.html#sala=ca1` y entra a esa sala. En el celular la deja elegida y falta tocar Entrar, porque la pantalla completa necesita ese toque. Sin sesión pide entrar con Steam y vuelve a la misma sala.
@@ -17,7 +21,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Jump pads: siempre la misma velocidad de lanzamiento y caída normal. Se quitó la caída lenta. Se sigue agarrando desde un poco más lejos (`PAD`).
 - **Cambia lo del 23-12 sobre subidas**: vuelven los límites del server, pendientes de hasta 45 grados y peldaños de hasta 22. En las que sí se suben no hay trabas.
 - El rival ya no se queda congelado en un borde donde falta el piso aprendido: mira también el piso del mapa.
-- Online: el servidor del minijuego no cambia. Única diferencia que queda: un escopetazo completo gasta 66 de armadura y en el Bot Training 80, porque esa cuenta la hace el servidor.
+- Online: el mismo día se corrigió el servidor del minijuego (no está en este repo): el armor se redondea hacia arriba, y en la escopeta perdigón por perdigón, como en el Bot Training. Un escopetazo completo gasta 80 (antes 66).
 - `simulador.html`: las peleas de «Armar pelea» usan el daño real de LG, RL y GL y la velocidad y el salto del server. Los pronósticos no se mueven (cada jugador se ajusta a su daño real por round).
 
 **Portada: Bot Training y La Torre más chicos (`index.html`)**
