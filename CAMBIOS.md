@@ -2,7 +2,25 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-23
+
+**Jugar: subidas sin trabarse, hasta 80 grados (`choque.js?v=6`, `api/_beta/jugar.html`)**
+- Se suben caminando pendientes de hasta 80 grados (`EMPINA`), a la misma velocidad que en llano. Antes se frenaba en cada cuadro: a la mitad en una de 30 grados, a la cuarta parte en una de 40, y desde 45 no se podía.
+- Peldaños de hasta 33 (`PASO`; antes 18), solo si arriba hay una plataforma o el peldaño siguiente: por encima de una baranda delgada no se pasa sin saltar. La vista sube suave en vez de pegar el tirón.
+- Vale para ti, para el rival y online. Bajando una pendiente de más de 45 grados te despegas y caes, como antes; al terminar una subida no sales disparado hacia arriba.
+- El salto y los jump pads no cambian: en el aire el peldaño sigue siendo de 18. Lo único distinto es que ahora te puedes parar en una pendiente parada si caes yendo hacia ella.
+- En los 28 mapas, de 5486 pasos hacia arriba que se prueban derecho, los que no se podían subir bajaron de 126 a 32. Los que quedan son más altos, o no se suben derecho ni con un peldaño de 40.
+
 ## 2026-12-22
+
+**Jugar: sonido estéreo para saber dónde está el rival, tecla para caminar y sensibilidad del zoom (`sonido.js?v=20`, `online.js?v=12`, `api/_beta/jugar.html`)**
+- Tiros, golpes, saltos, explosiones y voces de los demás suenan desde donde están: de qué lado, más bajo si están lejos y opaco si están detrás o tras una pared. El oído del otro lado lo recibe más bajo, más apagado y hasta 0,6 ms después. Si giras mientras suena, el sonido gira (`desde()` en `jugar.html`, `ubicar()` y `D9S.oido()` en `sonido.js`). Antes solo se cargaba un poco a un lado, al mismo volumen a cualquier distancia.
+- Sonidos nuevos, hechos aquí: pasos al correr (`paso`) y golpe al caer de un salto (`caida`). Se oyen hasta 1400 unidades. Los tuyos no suenan, para que no tapen; los de tu equipo, más bajos.
+- Lo tuyo (tus armas, el tic y la campana) sigue al centro. Dos jugadores con la misma arma ya no se tapan entre ellos.
+- Vale también online y en las repeticiones, incluso las anteriores: los pasos salen del movimiento y no se graban.
+- Tecla nueva «Caminar sin ruido» (Shift izquierdo; se cambia en la pausa): a la mitad de la velocidad y sin pasos. Quien ya usaba Shift para otra cosa la tiene en la X. Agachado tampoco se oye. En el celular se camina moviendo poco el palito. El rival simulado no oye: sirve contra gente, online.
+- «Sensibilidad con zoom», de 50 % a 400 %, en el menú y en la pausa. 100 % es la de siempre; se guarda en el navegador.
+- Las peleas automáticas del simulador suenan igual que antes.
 
 **Hexágono: Agilidad ahora mide la reacción (`nivel.js?v=3`, `stats.html`, `agilidad_web.py` en el PC del clan)**
 - Antes era solo velocidad de desplazamiento (media y tiempo a más de 380) y premiaba correr por el mapa sin pelear. Ahora: pega primero en cada encuentro (60 %), devuelve el golpe en menos de 1,5 segundos (20 %) y velocidad mientras pelea (20 %).

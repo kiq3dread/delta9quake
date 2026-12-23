@@ -8,7 +8,7 @@
   const EQS = ['rojo', 'azul'], NOM_EQ = {rojo: 'Rojo', azul: 'Azul'}, ATRAS = 100;
   // 1v1 rotativo (como Rocket Arena 3): pelean los dos de 'rojo' y 'azul', el resto espera en la cola (eq 'cola'); a los 5 minutos gana quien ganó más rounds
   const mmss = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`, nomJ = (R, id) => (R.jug.get(id) || {}).n || '?';
-  const delEquipo = (R, q) => [...R.jug.values()].find(b => b.eq === q),      // ojo: no llamarla «lado», que tapa a lado(o) de jugar.html (de qué lado suena una voz)
+  const delEquipo = (R, q) => [...R.jug.values()].find(b => b.eq === q),
     puesto = R => (R.cola || []).indexOf(R.yo) + 1;      // los demás se dibujan 100 ms atrás, entre dos estados recibidos
   let BASE = null, SALAS = [], SEL = null, PING = {}, buscando = null;
   const caja = $('#srv'), ahoraMs = () => performance.now();
@@ -391,7 +391,7 @@
       if (Array.isArray(m.e) && (m.e[0] || m.e[1] || m.e[2]) && !J.yo.salto) { J.yo.v = mas(J.yo.v, m.e, 1); if (m.e[2] > 0) J.yo.suelo = false; }
       J.dmg.el += m.d;
     } else { a.vida = m.v; a.armor = m.r; if (de !== J.yo) a.flash = .12; }
-    if (m.v > 0 && (m.d < 25 || !D9S.decir(habla(a), 'dolor', a === J.yo ? 'yo' : 'el', {corto: true, x: lado(a)}))) son('dolor', a, {vol: m.d >= 60 ? 1 : .6});
+    if (m.v > 0 && (m.d < 25 || !D9S.decir(habla(a), 'dolor', a === J.yo ? 'yo' : 'el', {corto: true, lugar: desde(a)}))) son('dolor', a, {vol: m.d >= 60 ? 1 : .6});
   }
   function muere(R, m) {
     const a = m.a === R.yo ? J.yo : R.jug.get(m.a), de = m.de === R.yo ? J.yo : R.jug.get(m.de); if (!a) return;
@@ -400,7 +400,7 @@
     if (a !== J.yo) sangre(pecho(a), 26, 320);
     a.vida = 0; a.cayo = performance.now(); a.cayoW = a.w.slice(); if (de && de !== a && de !== J.yo) de.festeja = a.cayo + 1500;
     if (a === J.yo) { R.vivo = false; J.yo.kv = 0; J.yo.golpe = 1; J.msg = {txt: 'TE ELIMINARON', sub: de ? `${nom(de)} · ${ARMAS[m.k] ? ARMAS[m.k].nom : ''}` : '', t: 2.4, col: '#ff5a4a'}; }
-    son('frag', a); const dura = D9S.decir(habla(a), 'muerte', a === J.yo ? 'yo' : 'el', {x: lado(a)}); if (!dura) son('muerte', a);
+    son('frag', a); const dura = D9S.decir(habla(a), 'muerte', a === J.yo ? 'yo' : 'el', {lugar: desde(a)}); if (!dura) son('muerte', a);
     if (de === J.yo && a !== J.yo) {                // tu kill: la campana, y las rachas (dos kills en menos de 3 s, o 3 sin morir)
       D9S.fx('kill'); const t = ahoraMs(); J.yo.kv = (J.yo.kv || 0) + 1;
       if (t - (J.yo.tk || -1e9) < 3000) medalla(J.yo, 'MULTIKILL'); else if (J.yo.kv === 3) medalla(J.yo, 'UNSTOPPABLE'); J.yo.tk = t;

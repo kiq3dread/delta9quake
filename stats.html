@@ -1299,7 +1299,7 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('#avsim [data-voz]'), c = b && b.closest('#avsim'), p = c && byId[c.dataset.id]; if (!p) return;
   const v = b.dataset.voz, antes = VOZSIM[p.sh], pinta = () => { const q = document.querySelector('#avsim'); if (q && q.dataset.id === String(p.id)) { q.outerHTML = avatarSim(p); document.querySelector(`#avsim [data-voz=${VOZSIM[p.sh]}]`)?.focus({preventScroll: true}); } };
   const suena = () => window.D9S && D9S.probar(D9S.vozDe('rastaman', v));
-  if (window.D9S) suena(); else document.head.append(Object.assign(document.createElement('script'), {src: 'sonido.js?v=19', onload: suena}));
+  if (window.D9S) suena(); else document.head.append(Object.assign(document.createElement('script'), {src: 'sonido.js?v=20', onload: suena}));
   if (v === antes) return;
   VOZSIM[p.sh] = v; pinta(); const r = await fetch('/api/personaje', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({voz: v})}).catch(() => null);
   if (!r || !r.ok) { VOZSIM[p.sh] = antes; pinta(); const s = document.querySelector('#avsim .voz-r small'); if (s) s.textContent = 'No se guardó la voz'; }

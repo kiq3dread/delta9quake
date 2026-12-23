@@ -5,7 +5,8 @@
    - Al estilo de Quake (2026-12-22): «hit» (el tic al pegarle a alguien, más agudo cuanto menos daño) y «kill» (la campana de tu kill),
      y el anunciador más grave y con eco de arena. Todo propio, hecho aquí.
    El mismo archivo corre en un Worker para calcular sin trabar la página.
-   Uso: D9S.medalla('IMPRESSIVE') · D9S.locutor('FIGHT') · D9S.empezar('bastion') · D9S.parar() · D9S.ganar() · D9S.fx('rg', {x: 0..1, rate}) · D9S.ajustar({musica, efectos, vol}) */
+   Uso: D9S.medalla('IMPRESSIVE') · D9S.locutor('FIGHT') · D9S.empezar('bastion') · D9S.parar() · D9S.ganar() · D9S.fx('rg', {x: 0..1, rate}) · D9S.ajustar({musica, efectos, vol})
+   - De dónde viene (2026-12-22, solo Jugar): fx y decir aceptan lugar, una función que dice dónde está la fuente; ver ubicar(). D9S.oido() en cada cuadro. */
 (function () {
   const SR = 32000, CUADRO = Math.round(SR / 60), TAU = Math.PI * 2;
 
@@ -279,6 +280,11 @@
     muerte: () => voz(.72, 190, 62, 4.2, [760, 1120, .55], t => Math.min(1, t * 60) * Math.exp(-t * 4) * (1 + .3 * Math.sin(t * TAU * 17)), .45),
     salto: () => voz(.13, 120, 190, 16, [520, 980, 1.15], t => Math.min(1, t * 120) * Math.exp(-t * 20), .3),
     pad() { let p = 0; return hacer(.32, t => { p += (160 + 900 * t * t * 9) / SR; return (p % 1 < .5 ? 1 : -1) * Math.exp(-t * 8); }, 2, 15); },
+    // pisada de bota: el taco (grave) y la suela que roza; y el golpe de caer de un salto
+    paso() { const r = azar(41), lp = bajo(), l2 = bajo(); let p = 0; return hacer(.14, t => { p += rampa(t, 165, 70, 40) / SR; const x = r(), roce = lp(x, 3600) - l2(x, 650);
+      return Math.sin(p * TAU) * Math.exp(-t * 34) + roce * 2.6 * (Math.exp(-t * 55) + .55 * Math.exp(-Math.pow((t - .055) / .014, 2))); }, 2, 140); },
+    caida() { const r = azar(43), lp = bajo(), l2 = bajo(); let p = 0; return hacer(.24, t => { p += rampa(t, 150, 48, 26) / SR; const x = r(), roce = lp(x, 2800) - l2(x, 420);
+      return Math.tanh((Math.sin(p * TAU) * 1.2 * Math.exp(-t * 19) + roce * 2.8 * (Math.exp(-t * 40) + .6 * Math.exp(-Math.pow((t - .045) / .012, 2)))) * 1.3); }, 2, 140); },
     escudo: () => hacer(.35, t => [523, 1237, 1846, 2711].reduce((s, f, i) => s + Math.sin(TAU * f * t) * Math.exp(-t * (9 + i * 5)) / (i + 1), 0), 2, 50),
     hab() { let p = 0; return hacer(.24, t => { p += hz([76, 81, 88][Math.min(2, Math.floor(t * 18))]) / SR; return (p % 1 < .25 ? 1 : -1) * Math.exp(-t * 6); }, 2, 15); },
     medalla() { let p = 0, q = 0; return hacer(.5, t => { const n = hz([72, 79, 84, 91][Math.min(3, Math.floor(t * 22))]); p += n / SR; q += n * 1.5 / SR; return ((p % 1 < .25 ? 1 : -1) * .7 + Math.sin(q * TAU) * .5) * Math.exp(-t * 6); }, 2, 30); },
@@ -307,7 +313,7 @@
   // ===================== reproducción =====================
   const FUENTE = document.currentScript && document.currentScript.src, CLAVE = 'd9-sonido', AC = window.AudioContext || window.webkitAudioContext;
   // volumen de cada efecto y segundos mínimos entre dos iguales (a x8 se juntarían demasiados)
-  const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .36, muerte: .5, salto: .18, pad: .3, escudo: .25, hab: .28, round: .55, medalla: .5, frag: 1.05, hit: .42, kill: .62};
+  const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .36, muerte: .5, salto: .18, paso: 1, caida: .42, pad: .3, escudo: .25, hab: .28, round: .55, medalla: .5, frag: 1.05, hit: .42, kill: .62};
   // volumen de cada grupo: mandan los efectos y el anunciador; la música y las voces de los personajes van atrás
   const GRUPO = {musica: .62, efectos: .95, voces: .5, anunciador: 1.5}, AGACHA = .3, NIVEL = {musica: 1, efectos: 1, voces: 1, anunciador: 1};      // NIVEL: cuánto sube o baja cada grupo (solo jugar.html lo cambia)
   // voces de los personajes (voces/*.d9v): 2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar
@@ -329,7 +335,7 @@
   const PROPIAS = {rastaman: {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6, 7], muerte: [8], gana: [9, 10, 11], tos: [12]},
     'rastaman-es': {dolor: [0, 1], celebra: [2, 3, 4], poder: [5, 6], muerte: [7, 8], gana: [9, 10], tos: [11]}};
   const frasesDe = (pj, que) => PROPIAS[pj] ? PROPIAS[pj][que] || [] : (VOCES[que] || []).concat(EXTRA[pj] && EXTRA[pj][que] || []);
-  const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, pad: .6, boom: .07, escudo: .15, hab: .15, hit: .045}, MAX_VOCES = 18;
+  const CADA = {lg: .09, mg: .07, pg: .06, dolor: .25, salto: .7, paso: .12, caida: .3, pad: .6, boom: .07, escudo: .15, hab: .15, hit: .045}, MAX_VOCES = 18, MAX_LUGAR = 26;
   const aj = {musica: true, efectos: true, voces: true, anunciador: true, vozAnu: 'clasico', vol: .6, cancion: 'azar'};      // cancion: 'azar' o una de CANCIONES
   try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) for (const k in aj) if (typeof g[k] === typeof aj[k]) aj[k] = g[k]; } catch { /* ajustes de fábrica */ }
   if (!VOZ_ANU[aj.vozAnu]) aj.vozAnu = 'clasico';
@@ -405,6 +411,23 @@
       k += Math.ceil(L / 2); return b;
     });
     return {frases, corte: [...corte].map(x => x / V_SR)};
+  }
+  // ---- de dónde viene un sonido ----
+  // lugar(): {lado: -1 izquierda a 1 derecha, atras: 0 a 1, tapa: 0 a 1 (hay una pared entremedio), vol: 0 a 1}, visto por quien escucha.
+  // Se nota con audífonos y con parlantes: el oído del otro lado lo recibe más bajo, más apagado y hasta 0,6 ms después (como en la cabeza de verdad);
+  // lo que está detrás o tras una pared suena opaco. Mientras suena se vuelve a preguntar (D9S.oido), así que si giras el sonido gira.
+  const ubicados = new Set(), CABEZA = .0006;
+  function ubicar(destino, lugar) {
+    const ent = cx.createBiquadFilter(), sal = cx.createChannelMerger(2); ent.type = 'lowpass'; ent.Q.value = -3;
+    const oidos = [-1, 1].map((l, c) => { const f = cx.createBiquadFilter(), d = cx.createDelay(.01), g = cx.createGain(); f.type = 'lowpass'; f.Q.value = -3; ent.connect(f); f.connect(d); d.connect(g); g.connect(sal, 0, c); return {l, f, d, g}; });
+    sal.connect(destino);
+    const u = {ent, pon(ya) {
+      const q = lugar() || (ya && {lado: 0, atras: 0, tapa: 0, vol: 1}); if (!q) return; const t = cx.currentTime, fija = (p, v) => { if (ya) p.value = v; else p.setTargetAtTime(v, t, .02); };
+      const p = .94 * Math.sign(q.lado) * Math.pow(Math.abs(q.lado), .85), v = q.vol * (1 - .2 * q.atras) * (1 - .3 * q.tapa);
+      fija(ent.frequency, Math.max(900, 15000 * Math.pow(.17, q.atras) * Math.pow(.09, q.tapa)));
+      for (const {l, f, d, g} of oidos) { const lejos = Math.max(0, -l * p); fija(f.frequency, 15000 * Math.pow(.14, lejos)); fija(d.delayTime, CABEZA * lejos); fija(g.gain, v * Math.sin((l * p + 1) * Math.PI / 4)); }
+    }, quita() { ubicados.delete(u); sal.disconnect(); }};
+    u.pon(true); ubicados.add(u); return u;
   }
   const cargas = new Map();
   function cargarVoz(pj) {                                // una sola vez por personaje, y solo los que pelean. Devuelve cuándo terminó de cargar
@@ -491,23 +514,27 @@
       if (ya) ya.cortar(.04);
       const cuales = frasesDe(pj, que).filter(i => V.frases[i]), n = cuales.length, c = pj + que, i = turno[c] = turno[c] === undefined ? Math.floor(Math.random() * n) : (turno[c] + 1) % n;      // se turnan: no repite la misma
       const s = cx.createBufferSource(), g = cx.createGain(), t = cx.currentTime; s.buffer = V.frases[cuales[o.i ?? i]]; s.connect(g);
-      if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-.6, Math.min(.6, ((o.x ?? .5) - .5) * 1.1)); g.connect(p); p.connect(gVoz); } else g.connect(gVoz);
+      const u = o.lugar && ubicar(gVoz, o.lugar);
+      if (u) g.connect(u.ent); else if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-.6, Math.min(.6, ((o.x ?? .5) - .5) * 1.1)); g.connect(p); p.connect(gVoz); } else g.connect(gVoz);
       const dura = o.corto ? V.corte[o.i ?? i] || s.buffer.duration : s.buffer.duration, v = {r, cortar(seg) { g.gain.setTargetAtTime(0, cx.currentTime, seg / 3); try { s.stop(cx.currentTime + seg * 1.5); } catch { /* ya terminó */ } }};
-      hablando.set(quien, v); s.onended = () => { if (hablando.get(quien) === v) hablando.delete(quien); }; s.start(t, 0, dura);
+      hablando.set(quien, v); s.onended = () => { if (hablando.get(quien) === v) hablando.delete(quien); if (u) u.quita(); }; s.start(t, 0, dura);
       if (r >= 2) agachar(t, dura);
       return dura;
     },
-    fx(k, o = {}) {                                       // x: 0 izquierda, 1 derecha · rate: más agudo o más grave · vol
-      if (!cx || !buf[k] || !aj.efectos || cx.state !== 'running' || voces >= MAX_VOCES && k !== 'frag') return;
-      const t = cx.currentTime; if (t - (ultimo[k] || -9) < (CADA[k] || .04)) return; ultimo[k] = t;
+    // x: 0 izquierda, 1 derecha · lugar: de dónde viene (ver ubicar; manda sobre x) · q: quién lo hace, para que dos que disparan lo mismo no se tapen · rate: más agudo o más grave · vol
+    fx(k, o = {}) {
+      if (!cx || !buf[k] || !aj.efectos || cx.state !== 'running' || voces >= (o.lugar ? MAX_LUGAR : MAX_VOCES) && k !== 'frag') return;
+      const t = cx.currentTime, c = k + (o.q ?? ''); if (t - (ultimo[c] || -9) < (CADA[k] || .04)) return; ultimo[c] = t;
       const s = cx.createBufferSource(), g = cx.createGain(); s.buffer = buf[k]; s.playbackRate.value = (o.rate || 1) * (.97 + Math.random() * .06); g.gain.value = VOL[k] * (o.vol || 1);
-      if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, ((o.x ?? .5) - .5) * 1.3)); s.connect(g); g.connect(p); p.connect(gFx); } else { s.connect(g); g.connect(gFx); }
-      voces++; s.onended = () => voces--; s.start();
+      const u = o.lugar && ubicar(gFx, o.lugar); s.connect(g);
+      if (u) g.connect(u.ent); else if (cx.createStereoPanner) { const p = cx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, ((o.x ?? .5) - .5) * 1.3)); g.connect(p); p.connect(gFx); } else g.connect(gFx);
+      voces++; s.onended = () => { voces--; if (u) u.quita(); }; s.start();
     },
+    oido() { if (cx && cx.state === 'running') for (const u of ubicados) u.pon(); },      // en cada cuadro: lo que está sonando se acomoda a hacia dónde miras
     niveles(x) { Object.assign(NIVEL, x); volumenes(); return NIVEL; },
     ajustar(x) { const antes = aj.vozAnu; Object.assign(aj, x); if (!VOZ_ANU[aj.vozAnu]) aj.vozAnu = antes;
       if (cx && aj.vozAnu !== antes) { callarLocutor(); habla.delete('locutor'); cargas.delete('locutor'); cargarVoz('locutor'); }      // otra voz: se carga la nueva
       if (cx && !aj.voces) callarPersonajes(); if (cx && !aj.anunciador) callarLocutor(); volumenes(); try { localStorage.setItem(CLAVE, JSON.stringify(aj)); } catch { /* sin guardar */ } },
-    estado: () => ({ctx: cx && cx.state, sonando: sonando && sonando.que, pedida, voces, hablando: [...hablando.keys()], personajes: [...habla].filter(x => x[1]).map(x => x[0]), efectos: Object.keys(buf), anuncia: !!anuncia, salida: cx && {cx, gMaster, gVoz, gAnu}}),
+    estado: () => ({ctx: cx && cx.state, sonando: sonando && sonando.que, pedida, voces, hablando: [...hablando.keys()], personajes: [...habla].filter(x => x[1]).map(x => x[0]), efectos: Object.keys(buf), anuncia: !!anuncia, ubicados: ubicados.size, salida: cx && {cx, gMaster, gVoz, gAnu, gFx, gMus}}),
   };
 })();

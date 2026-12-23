@@ -1,10 +1,10 @@
 /* Choques reales del jugador con el mapa, para jugar.html. Los datos vienen en la cabecera de mapas/3d/<mapa>.bin ("c", ver mapas_3d.py);
    un mapa sin ellos sigue con el piso aprendido (pisos.js).
-   D9C.crear(d.c) -> {traza(p, q) -> {t: 0 a 1, n: hacia dónde mira} o null, libre(p), piso(p, sube, baja) -> altura o null, mover(o, dt, gravedad) -> chocó, saca(p) -> lugar libre o null}
+   D9C.crear(d.c) -> {traza(p, q) -> {t: 0 a 1, n: hacia dónde mira} o null, libre(p), piso(p, sube, baja) -> altura o null, mover(o, dt, gravedad, tope, paso) -> chocó (tope: hasta qué pendiente sube, como altura de su normal; sin él, 45 grados. paso: el peldaño más alto que sube caminando; sin él, 18), saca(p) -> lugar libre o null}
    Las posiciones son las de los pies; el cuerpo es la caja del jugador de Quake: 30 x 30 x 56, o 40 de alto agachado (o.agachado; en libre y saca, el último dato). */
 (function () {
   'use strict';
-  const LADO = 15, ALTO = 56, BAJO = 40, CEL = 128, EPS = .125, SUBE = 18;
+  const LADO = 15, ALTO = 56, BAJO = 40, CEL = 128, EPS = .125, SUBE = 18, LLANO = .7;      // LLANO: 45 grados, el piso de Quake
   function crear(c) {
     const S = [], SA = [], grid = new Map(), clave = (x, y) => (x + 512) * 1024 + y + 512;
     // P: planos [x, y, z, d] que miran hacia afuera, ya corridos por el tamaño del cuerpo: basta con mover un punto
@@ -48,26 +48,44 @@
     }
     const hasta = (p, q) => { const g = traza(p, q); return [g ? [p[0] + (q[0] - p[0]) * g.t, p[1] + (q[1] - p[1]) * g.t, p[2] + (q[2] - p[2]) * g.t] : q.slice(), g]; };
     function piso(p, sube = SUBE, baja = 64) { const a = [p[0], p[1], p[2] + sube]; if (!libre(a)) return null; const [r, g] = hasta(a, [p[0], p[1], p[2] - baja]); return g && g.n[2] >= .7 ? r[2] : null; }
-    function desliza(w, v, dt) {                           // avanza resbalando por lo que toca: [lugar, velocidad, chocó con una pared]
+    // avanza resbalando por lo que toca: [lugar, velocidad, chocó con una pared]. sube: va caminando, así que en una subida no pierde velocidad (si no, cada cuadro lo frena de nuevo y se queda pegado a la rampa)
+    function desliza(w, v, dt, tope = LLANO, sube = false) {
       let falta = dt, pared = false; const N = []; w = w.slice(); v = v.slice();
       for (let i = 0; i < 5 && falta > 1e-5; i++) {
         const [r, g] = hasta(w, [w[0] + v[0] * falta, w[1] + v[1] * falta, w[2] + v[2] * falta]); w = r; if (!g) break;
-        falta *= 1 - g.t; if (g.n[2] < .7) pared = true; N.push(g.n);
+        falta *= 1 - g.t; if (g.n[2] < tope) pared = true; N.push(g.n);
         const o = v; v = null;
-        for (const n of N) { const q = quita(o, n); if (N.every(m => m === n || punto(q, m) > -.01)) { v = q; break; } }
+        for (const n of N) { const q = quita(o, n); if (N.every(m => m === n || punto(q, m) > -.01)) { v = q; if (sube && n === g.n && n[2] >= tope && n[2] < .999) { const a = Math.hypot(...q); if (a > 1e-3) { const k = Math.hypot(...o) / a; v = q.map(x => x * k); } } break; } }
         if (!v) { const e = N.length > 1 && unidad(cruz(N[N.length - 1], N[N.length - 2])); if (!e) { v = [0, 0, 0]; break; } const k = punto(o, e); v = e.map(x => x * k); if (N.some(m => punto(v, m) < -.01)) { v = [0, 0, 0]; break; } }      // un rincón: solo se puede ir por la esquina
       }
       return [w, v, pared];
     }
-    function mover(o, dt, grav) {
+    // un peldaño alto se sube solo si arriba hay una plataforma (o el peldaño siguiente); por encima de una baranda delgada no se pasa sin saltar
+    const sigue = (p, v) => { const h = Math.hypot(v[0], v[1]) || 1, a = [p[0], p[1], p[2] + .2], b = [p[0] + v[0] / h * 60, p[1] + v[1] / h * 60, p[2] + .2]; return !!(traza(a, b) || traza(b, [b[0], b[1], b[2] - SUBE - .4])); };
+    // tope: la pendiente más parada que sube caminando (jugar.html: 80 grados para ti). Entre 45 y 80 solo es piso si vas subiendo, de lado o quieto;
+    // hacia abajo te despegas y caes como siempre, y si vienes por el aire te agarras solo si vas hacia ella
+    function mover(o, dt, grav, tope = LLANO, paso = SUBE) {
       const de = o.w.slice(), v0 = o.v.slice(), suelo = o.suelo && o.v[2] <= 0; if (suelo) v0[2] = 0; else v0[2] -= grav * dt;
-      let [w, v, pared] = desliza(de, v0, dt);
+      let [w, v, pared] = desliza(de, v0, dt, tope, suelo), salta = false;
       if (pared || Math.hypot(w[0] - de[0], w[1] - de[1]) < .05 && Math.hypot(v0[0], v0[1]) > 1) {      // un escalón (o la unión de dos pisos, que frena sin pared): lo mismo, pero desde 18 más arriba
-        const avance = q => Math.hypot(q[0] - de[0], q[1] - de[1]), [alto] = hasta(de, [de[0], de[1], de[2] + SUBE]), [w2, v2, p2] = desliza(alto, v0, dt), [baja, g] = hasta(w2, [w2[0], w2[1], w2[2] - (alto[2] - de[2])]);
-        if ((!g || g.n[2] >= .7) && (suelo || g) && (avance(baja) > avance(w) + 1e-4 || Math.hypot(v2[0], v2[1]) > Math.hypot(v[0], v[1]) + 1e-3) && v0[2] <= 0) { w = baja; v = v2; pared = p2; }      // aunque avance casi nada se queda con la velocidad: si no, a muchos cuadros por segundo parte de cero cada vez y se pega al escalón
+        const avance = q => Math.hypot(q[0] - de[0], q[1] - de[1]);
+        for (const p of suelo && paso > SUBE ? [SUBE, paso] : [SUBE]) {
+          if (p > SUBE && !pared) break;
+          const [alto] = hasta(de, [de[0], de[1], de[2] + p]), [w2, v2, p2] = desliza(alto, v0, dt, tope, suelo), [baja, g] = hasta(w2, [w2[0], w2[1], w2[2] - (alto[2] - de[2])]);
+          if (p > SUBE && (!g || baja[2] - de[2] < SUBE || !sigue(baja, v0))) continue;
+          if ((!g || g.n[2] >= tope) && (suelo || g) && (avance(baja) > avance(w) + 1e-4 || Math.hypot(v2[0], v2[1]) > Math.hypot(v[0], v[1]) + 1e-3) && v0[2] <= 0) { w = baja; v = v2; pared = p2; salta = true; }      // aunque avance casi nada se queda con la velocidad: si no, a muchos cuadros por segundo parte de cero cada vez y se pega al escalón
+        }
       }
       const [r, g] = hasta(w, [w[0], w[1], w[2] - (suelo ? SUBE : .3)]);
-      if (g && g.n[2] >= .7 && (suelo || v[2] <= 1)) { w = r; v[2] = 0; o.suelo = true; } else o.suelo = false;
+      const hacia = g && g.n[2] < LLANO ? (v0[0] * g.n[0] + v0[1] * g.n[1]) / (Math.hypot(v0[0], v0[1]) || 1) : 0;      // en una pendiente parada: menos de 0 sube, más de 0 baja
+      if (g && g.n[2] >= tope && (suelo || v[2] <= 1) && (g.n[2] >= LLANO || (suelo ? hacia < .1 : hacia < -.1))) {
+        if (suelo && v[2] > 0) { const h = Math.hypot(v[0], v[1]); if (h > v[2] * .16) { const k = Math.hypot(h, v[2]) / h; v[0] *= k; v[1] *= k; } }      // la velocidad se guarda como si fuera en llano
+        w = r; v[2] = 0; o.suelo = true;
+      } else {
+        if (suelo && v[2] > 0) { const h = Math.hypot(v[0], v[1]); v[2] *= h / Math.hypot(h, v[2]); }      // se acabó la subida: sigue de largo, sin salir disparado hacia arriba
+        o.suelo = false;
+      }
+      if (salta && w[2] - de[2] > 1) o.esc = Math.min(40, (o.esc || 0) + w[2] - de[2]);      // lo que acaba de subir de golpe: la vista lo sigue suave (jugar.html)
       for (let i = 0; i < 3; i++) { o.w[i] = w[i]; o.v[i] = v[i]; }
       return pared;
     }
@@ -82,7 +100,7 @@
       for (const q of L) { const x = (q[0] + .5) * lado, y = (q[1] + .5) * lado, z = q[2] * alto; for (const [i, j] of O) { const h = piso([x + i, y + j, z], 20, 24); if (h !== null && (!vale || vale([x + i, y + j, h]))) { M.push(q); C.push([x + i, y + j, h]); break; } } }
       return [M, C];
     }
-    return {traza, libre: (p, ag) => con(ag, () => libre(p)), piso, mover: (o, dt, grav) => con(o.agachado, () => mover(o, dt, grav)), saca: (p, ag) => con(ag, () => saca(p)), celdas, hasta, n: S.length};
+    return {traza, libre: (p, ag) => con(ag, () => libre(p)), piso, mover: (o, dt, grav, tope, paso) => con(o.agachado, () => mover(o, dt, grav, tope, paso)), saca: (p, ag) => con(ag, () => saca(p)), celdas, hasta, n: S.length};
   }
   const punto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], resta = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const unidad = a => { const m = Math.hypot(...a); return m < 1e-6 ? null : [a[0] / m, a[1] / m, a[2] / m]; };
