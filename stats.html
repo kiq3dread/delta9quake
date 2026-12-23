@@ -343,13 +343,13 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .wcard li:first-child .p{color:var(--gold)}
 
 /* miembros */
-.members{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.mem{padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem}
-.mem .r{font:600 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
-.mem .nm{font:700 1.1rem var(--display)}
-.mem dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:0;font-size:.8rem}
+.members{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+.mem{padding:.6rem .7rem .65rem;display:flex;flex-direction:column;gap:.3rem}
+.mem .r{display:flex;align-items:center;gap:.4rem;min-height:20px;font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green)}.mem .r i{display:flex;align-items:center;margin-left:auto;font-style:normal;letter-spacing:0}.mem .r .you{margin-left:0}
+.mem .nm{font:700 1rem var(--display)}.mem .nm .sav.lg{width:30px;height:30px}
+.mem dl{display:grid;gap:.1rem;margin:0;font-size:.74rem;line-height:1.4}.mem dl div{display:flex;justify-content:space-between;gap:.4rem;white-space:nowrap}.mem dt s{text-decoration:none}
 .mem dt{color:var(--muted)} .mem dd{margin:0;text-align:right;font-family:var(--mono)}
-.mem-hx{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:150px;margin-top:auto}.mem-hx .nvh{flex:0 1 178px;min-width:0;width:178px;height:auto}.mem-av{flex:none;display:flex;flex-direction:column;align-items:center;gap:.25rem;width:64px}.mem-av canvas{height:78px;width:auto;max-width:100%;object-fit:contain;image-rendering:pixelated}.mem-av small{font:600 .62rem/1.2 var(--mono);color:var(--gold);text-align:center;overflow-wrap:anywhere}.mem-hx p{margin:0;font-size:.74rem;line-height:1.4;color:var(--muted)}
+.mem-hx{display:flex;align-items:center;justify-content:center;gap:.2rem;min-height:122px}.mem-hx .nvh{flex:0 1 142px;min-width:0;width:142px;height:auto;overflow:visible}.mem-hx .nvh text{font-size:14px;transform:translateY(-2px)}.mem-hx .nvh text+text{font-size:17px;transform:translateY(1px)}.mem-av{flex:none;display:flex;flex-direction:column;align-items:center;gap:.2rem;width:54px}.mem-av canvas{height:66px;width:auto;max-width:100%;object-fit:contain;image-rendering:pixelated}.mem-av small{font:600 .6rem/1.2 var(--body);color:var(--gold);text-align:center;width:max-content;max-width:62px}.mem-hx p{margin:0;font-size:.74rem;line-height:1.4;color:var(--muted)}
 
 .note{color:var(--dim);font-size:.75rem;margin-top:.8rem}
 .empty{padding:2rem;text-align:center;color:var(--muted)}
@@ -645,7 +645,8 @@ footer img{height:26px;width:auto;opacity:.8}
 @keyframes mem-zap{0%,88%,100%{opacity:.12}89%,92%{opacity:1}90%{opacity:.35}94%{opacity:.7}96%{opacity:.12}}
 @keyframes mem-zap-h{0%{opacity:1}50%{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.mem,.mem::after,.mem .zap{animation:none}}
-@media(max-width:560px){.mem{padding:.8rem .9rem}.mem .nm{font-size:1rem}.mem dl{font-size:.74rem}}
+/* en celular, los datos al lado del hexágono; a la derecha queda libre lo que tapan los botones de Discord y Reclutamiento */
+@media(max-width:560px) and (min-width:350px){.mem{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.25rem .45rem;padding:.6rem 1.15rem .65rem .55rem}.mem .r,.mem .nm{grid-column:1/-1}.mem dl{grid-column:2;align-self:center;font-size:.68rem}.mem dl div{gap:.35rem}.mem dt s{display:none}.mem-hx{gap:0}.mem-av{width:44px}.mem-hx .nvh text{font-size:16px}.mem-hx .nvh text+text{font-size:19px;transform:translateY(2px)}}
 
 /* Nivel de skill: hexagono con el total y color por rango */
 .skb{display:inline-grid;place-items:center;vertical-align:middle;margin-left:.35rem;min-width:2.15em;height:1.35em;padding:0 .4em;
@@ -1855,14 +1856,15 @@ function vMiembros() {
     .sort((a,b) => rolOrden(a.m) - rolOrden(b.m) || (b.p?.elo ?? -1) - (a.p?.elo ?? -1));   // primero fundador y sublíderes; luego por ELO del modo elegido
   return `<div class="view"><section class="sec"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
     <div class="grid members">${L.map(({m, p}, i) => {
-      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/sub\s*-?\s*l[ií]der/i.test(m.role||'') ? ' sublider' : /fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}</span><span class="nm">${av(m.name, 'lg')}${skL(p)}${/\^[0-9]/.test(m.name) ? qlColor(m.name) : esc(m.name)}${psR(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}${isMe(m.name)?'<span class="you">TÚ</span>':''}</span>
+      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/sub\s*-?\s*l[ií]der/i.test(m.role||'') ? ' sublider' : /fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}${isMe(m.name) ? '<span class="you">TÚ</span>' : ''}<i>${skL(p)}${psR(m.name)}</i></span><span class="nm">${av(m.name, 'lg')}${/\^[0-9]/.test(m.name) ? qlColor(m.name) : esc(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>
         ${p ? `<div class="mem-hx">${memAv(p)}${p.rounds >= 10 ? hexChico(p) : `<p>Su hexágono aparece con 10 rondas de ${M}.</p>`}</div>` : ''}
-        <dl><dt>ELO QuakeClub ${M}</dt><dd>${nf(p?.elo ?? (modo === 'ca' ? m.elo : null))}</dd>
-        <dt>Partidas ${M} en QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd>
-        ${modo !== 'ra3' ? `<dt>Ganadas – perdidas ${M}</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd>` : `<dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd>`}
-        <dt>Daño por ronda ${M}</dt><dd>${nf(p ? (p.rounds > 0 ? p.dmgPerRound : null) : null)}</dd>
-        ${modo === 'ca' ? `<dt>Rango contra el bot</dt><dd>${m.bot?.rango ? esc((BOTW().rankNames || {})[m.bot.rango] || m.bot.rango) : '—'}</dd>` : ''}
-        <dt>En el clan desde</dt><dd>${m.joined ? new Date(m.joined).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'}) : '—'}</dd>
+        <dl><div><dt>ELO QuakeClub</dt><dd>${nf(p?.elo ?? (modo === 'ca' ? m.elo : null))}</dd></div>
+        <div><dt>Partidas QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd></div>
+        <div><dt>Partidas server Δ9</dt><dd>${p ? nf(p.matches) : '—'}</dd></div>
+        ${modo !== 'ra3' ? `<div><dt>Ganadas<s> </s>–<s> </s>perdidas</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd></div>` : `<div><dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd></div>`}
+        <div><dt>Daño por ronda</dt><dd>${nf(p ? (p.rounds > 0 ? p.dmgPerRound : null) : null)}</dd></div>
+        ${modo === 'ca' ? `<div><dt>Rango<s> vs.</s> bot</dt><dd>${m.bot?.rango ? esc((BOTW().rankNames || {})[m.bot.rango] || m.bot.rango) : '—'}</dd></div>` : ''}
+        <div><dt>En el clan<s> desde</s></dt><dd>${m.joined ? new Date(m.joined).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'}) : '—'}</dd></div>
         </dl></${p?'a':'div'}>`; }).join('')}</div></section>${clanStats()}</div>`;
 }
 

@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Miembros: tarjetas más chicas y partidas en el server Delta 9 (`stats.html`)**
+- Dato nuevo en cada tarjeta: «Partidas server Δ9», las que jugó en los servidores del clan en el modo elegido (`players[].modes[modo].matches`), debajo de las de QuakeClub.
+- En PC caben 5 por fila en vez de 4 y miden 343 px de alto en vez de 455. En celular, 204 en vez de unos 385: los datos van al lado del hexágono.
+- El cargo, la skill y el tipo quedan arriba; la foto de Steam, junto al nick. No se quitó ningún dato; los nombres de los datos ya no repiten el modo, que está en el título.
+
 **Qué mide cada atributo, en todos los hexágonos, y el hexágono al lado del avatar en Miembros (`nivel.js?v=5`, `stats.html`, `simulador.html`, `api/_beta/jugar.html`)**
 - El cuadro que explica cada atributo (mouse, toque o Tab) ahora sale en la ficha del jugador, el hexágono del clan, Miembros, y en el juego: tu ficha, la del rival y el resultado de la partida. Es uno solo, en `nivel.js`; antes vivía en `simulador.html`.
 - Si el hexágono es de otro jugador, el cuadro dice su nombre en vez de «Tú». El del clan muestra el promedio de los miembros.
