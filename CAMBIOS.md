@@ -4,12 +4,21 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Simulador y chat: el mismo fondo y la misma transparencia en todas las ventanas**
+- La medida es la de las tarjetas de Estadísticas: `--card` (66 %) sobre la foto de Quake, con desenfoque. La usan ahora los servidores online, tu ficha, el rival y las opciones de Jugar, los menús y la tabla en vivo dentro del juego, la votación de mapa, el elector de mapas, las estadísticas finales, el detalle de una pelea y la ventana pequeña que se abre desde Estadísticas (`?mini=1`), que además repite la misma foto. Siguen sólidos la pantalla de la pelea y los dibujos de la Torre.
+- Las ventanas que van encima del juego o de otra página llevan más desenfoque, para que no se mezclen los textos. Medido: los cuadros por segundo no cambian.
+- Chat (`chat.js?v=4`): deja los colores azules de Telegram y usa los del sitio, con transparencia.
+- Chat, arreglo: a quien ya tenía sesión de Steam y lo abría pasados 3 segundos no le salía dónde escribir hasta cambiar de pestaña.
+- Partidas reales: se quitó el historial de simulaciones de abajo. Queda la lista de partidas del server. En Armar pelea y Jugar online el historial sigue.
+
 **Simulador y Jugar: 25 mapas más, los jugados en los servers que faltaban (de 28 a 53)**
 - Nuevos: Trinity, Longest Yard, Railyard, Quarantine, Repent, Mid-Life Crisis, Use and Abuse, Leviathan, Servitude, Future Crossings, Divided Crossings, Somewhat Damaged, Electric Head y 12 arenas de Rocket Arena 3 (`ra3map1a`, `3c`, `9b`, `15b`, `15c`, `17a`, `17c`, `ra3mort1a`, `1b`, `ra3magic4b`, `4d` y `5betab`). Con esto está cada mapa que tiene partidas guardadas de los tres servers.
 - Seis ya estaban dibujados y no salían en la lista. A los otros 19 les faltaba el piso (dos tenían muy poco), porque se han jugado poco con grabación: ahora se calcula desde el archivo del mapa (por dónde se puede caminar, saltar, caer, subir en jump pad o cruzar un portal, partiendo de donde aparecen los jugadores). En los 12 mapas ya conocidos donde se comparó, el cálculo encuentra entre el 84 % y el 99 % de lo pisado de verdad. Lo que se pise en las próximas partidas se suma igual que siempre.
 - En Servitude y Repent la tierra salía casi blanca: si falta la imagen que usa el editor de mapas, ahora se usa la textura base.
 - Jugar ya no hace una consulta por cada mapa al abrir: usa `mapas/indice.json`.
 - Online (`online.js?v=14`): al pedir cambio de mapa solo salen los que el servidor acepta. Antes «The Try-Out» salía y el servidor lo rechazaba.
+- El servidor online del PC (`servidor_online.py`, no está en este repo) acepta votar los 53 desde las 1:37 del 23-12, y al entrar le dice a la página cuáles acepta. La rotación de cada sala no cambia.
+- «Jugar online» ya no dice que no se puede jugar contra otra persona: nombra las salas online (por equipos hasta 4 contra 4, y 1 contra 1 rotativo).
 
 **Partidas reales: la mira hace el recorrido real del jugador (`simulador.html`, `rounds/`, `rounds_web.py` en el PC)**
 - En primera persona la vista sigue la mira que grabó el servidor: giro y altura 20 veces por segundo, en pasos de medio grado (campo `y`, ver DATOS.md). Antes venía 5 veces por segundo en pasos de 9 grados y sin altura, y al disparar saltaba al rival. Vale para partidas, mejores jugadas y la ventana de Estadísticas.

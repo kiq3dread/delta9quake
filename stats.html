@@ -505,14 +505,14 @@ footer img{height:26px;width:auto;opacity:.8}
 .avsim-t{min-width:0;font-size:.78rem;line-height:1.3}.avsim-t small{display:block;font:600 .58rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.avsim-t b{font:700 .88rem var(--display);margin-right:.4rem}.avsim-t em{font-style:normal;color:var(--gold)}
 .voz-r{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap}.voz-r small{font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.voz-r button{font:600 .7rem var(--body);padding:.28rem .55rem;border-radius:7px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--muted);cursor:pointer}.voz-r button[aria-pressed=true]{border-color:#4ade6b;color:#4ade6b;background:rgba(74,222,107,.1)}.voz-r button:disabled{opacity:.5;cursor:default}@media (max-width:620px){.avsim:has(.voz-r){flex-wrap:wrap;max-width:calc(100% - 2.6rem)}}.avsim .simrow{margin:0}.avsim .simrow small{display:none}.avsim .simb{flex:none;padding:.35rem .6rem;font-size:.66rem;letter-spacing:.05em;text-decoration:none;box-shadow:none}
 .simrow{display:flex;align-items:center;gap:.5rem .8rem;flex-wrap:wrap;margin:-.4rem 0 1.4rem}.simrow small{color:var(--muted);font-size:.78rem}
-.simwin{width:min(780px,calc(100vw - 16px));max-width:none;height:min(830px,calc(100vh - 24px));height:min(830px,calc(100dvh - 24px));max-height:none;padding:0;margin:auto;border:1px solid var(--line2,#30363f);border-radius:12px;background:#0b0c0f;color:var(--fg);overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.75)}
+.simwin{width:min(780px,calc(100vw - 16px));max-width:none;height:min(830px,calc(100vh - 24px));height:min(830px,calc(100dvh - 24px));max-height:none;padding:0;margin:auto;border:1px solid var(--line2,#30363f);border-radius:12px;background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--fg);overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.75)}
 .simwin.chica{height:340px}
 .simwin[open]{display:flex;flex-direction:column}
-.simwin::backdrop{background:rgba(0,0,0,.72)}
+.simwin::backdrop{background:rgba(0,0,0,.5)}
 .simwin header{display:flex;align-items:center;justify-content:space-between;padding:.35rem .4rem .35rem .9rem;border-bottom:1px solid var(--line)}
 .simwin header b{font:700 .82rem var(--display);letter-spacing:.12em;text-transform:uppercase;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (max-width:480px){.simwin header b{font-size:.74rem;letter-spacing:.05em}}
 .simwin header button{flex:none;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer}.simwin header button:hover{color:var(--fg)}
-.simwin iframe{flex:1;width:100%;min-height:0;border:0;display:block;background:#0b0c0f}
+.simwin iframe{flex:1;width:100%;min-height:0;border:0;display:block;background:none;color-scheme:dark}
 .ckmodal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:1rem}
 .ckmodal[hidden]{display:none}
 .ckmodal .cosk{position:relative;margin:0;width:min(860px,100%);max-height:88vh;overflow:auto;background:#120d0b;box-shadow:0 20px 60px rgba(0,0,0,.7)}
@@ -1946,6 +1946,6 @@ Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json
 <script src="livebar.js?v=2"></script>
 <script src="menu.js?v=1"></script>
 <script src="discord.js?v=5"></script>
-<script src="chat.js?v=3"></script>
+<script src="chat.js?v=4"></script>
 </body>
 </html>
