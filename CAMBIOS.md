@@ -4,6 +4,21 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Partidas reales: la mira hace el recorrido real del jugador (`simulador.html`, `rounds/`, `rounds_web.py` en el PC)**
+- En primera persona la vista sigue la mira que grabó el servidor: giro y altura 20 veces por segundo, en pasos de medio grado (campo `y`, ver DATOS.md). Antes venía 5 veces por segundo en pasos de 9 grados y sin altura, y al disparar saltaba al rival. Vale para partidas, mejores jugadas y la ventana de Estadísticas.
+- A los demás se les ve unos 55 ms atrás, como los veía el jugador con su conexión. Sin eso la mira se adelanta al rival.
+- Al disparar: el rayo de la LG sale derecho por la mira y dura mientras se aprieta, y el rail vuelve a ser un rayo (desde el 22-12 salía como una bala).
+- Las partidas y jugadas que ya estaban se completaron desde las grabaciones del PC. La de QuakeClub sigue con la mira estimada: se hizo con una demo que no está en el PC.
+
+**Simulador: la misma primera persona en todas partes (`escena.js`, nuevo)**
+- El arma en la mano, los cohetes, rayos, explosiones, marcas, la cara y las barras se dibujan en un solo archivo, `escena.js`. Lo usan armar pelea, partidas reales, mejores jugadas, la ventana de Estadísticas, jugar contra la IA, la torre, online y las repeticiones. Lo que se cambia ahí cambia en todos.
+- El simulador tenía su propia versión, más vieja: arma plana y un cuadro de «vida + armadura».
+- Los cuatro videos de la portada (`img/sim-*`) y la foto de «Jugar online» (`img/jugar.webp`) se grabaron de nuevo con lo de ahora.
+
+**Online: las partidas PvP se guardan y se pueden volver a ver (`online.js?v=13`, `api/jugadas.js`, `simulador.html`)**
+- El navegador de cada jugador graba la partida y la sube al terminar. Queda la más completa. Aparece «▶ Ver» en las últimas partidas; se elige por los ojos de quién mirarla, con las mismas teclas de las otras repeticiones.
+- Solo desde ahora: las de antes no se grabaron. Se guardan las últimas 50, por 90 días. El servidor del minijuego no cambia.
+
 **Jugar: subidas sin trabarse, hasta 80 grados (`choque.js?v=6`, `api/_beta/jugar.html`)**
 - Se suben caminando pendientes de hasta 80 grados (`EMPINA`), a la misma velocidad que en llano. Antes se frenaba en cada cuadro: a la mitad en una de 30 grados, a la cuarta parte en una de 40, y desde 45 no se podía.
 - Peldaños de hasta 33 (`PASO`; antes 18), solo si arriba hay una plataforma o el peldaño siguiente: por encima de una baranda delgada no se pasa sin saltar. La vista sube suave en vez de pegar el tirón.

@@ -4,6 +4,9 @@
 //   POST /api/jugadas { rival: <id de stats.json>, mapa, yo, el, danoYo, danoEl, medallas, dif, det, rep }
 //   POST /api/jugadas { pvp: { sala, mapa, rota, sc: [rojo, azul], gana, tabla: [{n, eq, k, m, dmg, rw, rl, g}] } } → una partida PvP de las salas online (online.js).
 //     La manda cada navegador que jugó: la misma tabla da el mismo id y se guarda una vez (d9:pvp:todas, últimas 50; d9:pvp:p:<sh>, las de cada uno).
+//   GET  /api/jugadas?hay=<i> → { hay }: cuántos rounds tiene la grabación que ya se guardó de esa partida PvP (0 si no hay)
+//   POST /api/jugadas { pvpRep: { i, rep } } → la grabación de esa partida, solo de quien la jugó. Queda la más completa: la que tiene más rounds.
+//     d9:pvp:r:<i> (grabación, 90 días), d9:pvp:reps (las últimas 50) y d9:pvp:nr (de cada una, cuántos rounds y desde cuál). Se piden igual, con ?rep=<i>. Formato en online.js.
 //     det (opcional): { s: segundos, r: [[ganó quien juega 0/1, segundos, vida y armor con que quedó el ganador, daño, daño del rival]], w: {yo, el: {arma: [tiros, aciertos, daño]}}, m: {yo, el: {medalla: veces}} }
 //     rep (opcional): la grabación; lleva posiciones y tiros dentro del juego, nada de la cuenta
 //   GET  /api/jugadas?torre=top → { top: [5 mejores, con foto], jugadas, jugadores }: lo mismo sin sesión, para la portada (caché de 1 minuto)
@@ -41,6 +44,7 @@ async function redis(cmds) {                       // varios comandos en una sol
 const entero = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 const ARMAS = ['g', 'mg', 'sg', 'gl', 'rl', 'lg', 'rg', 'pg', 'hmg'], MEDALLAS = ['IMPRESSIVE', 'MIDAIR', 'COMBOKILL', 'HUMILIATION', 'PERFECT', 'REVENGE', 'RAMPAGE', 'HOLYSHIT'];
 const REPS = 'd9:jugar:reps', N_REPS = 100, repDe = (i) => 'd9:jugar:r:' + i;
+const P_REPS = 'd9:pvp:reps', P_NR = 'd9:pvp:nr', N_PVP = 50, repPvp = (i) => 'd9:pvp:r:' + i;
 const T_TOP = 'd9:torre:top2', T_DET = 'd9:torre:d', T_N = 'd9:torre:n', T_RUN = 'd9:torre:run:', PISOS = 7;
 function torreLimpia(t, run) {                    // que los números calcen con una torre de verdad: 2 rounds por piso ganado, 2 perdidos en el que te bajó
   if (!t || typeof t !== 'object') return null;
@@ -85,9 +89,14 @@ function pvpLimpia(c) {                           // solo números, nombres limp
   if (rota ? t.filter((x) => x.g).length !== 1 : !gana) return null;
   return { sala: limpio(c.sala).slice(0, 40), m: /^[a-z0-9_.-]{1,40}$/i.test(String(c.mapa)) ? String(c.mapa) : '', rota, sc: [c.sc[0], c.sc[1]], gana, t };
 }
-function grabacion(b) {                            // que sea de verdad una grabación y no otra cosa ni algo que al abrirse sea enorme
+function abre(b) {                                 // que sea de verdad una grabación y no otra cosa ni algo que al abrirse sea enorme
   if (typeof b !== 'string' || b.length > 600000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b)) return null;
-  try { const j = JSON.parse(zlib.gunzipSync(Buffer.from(b, 'base64'), { maxOutputLength: 6e6 }).toString('utf8')); return j && j.v === 1 && Array.isArray(j.r) && j.r.length <= 13 ? b : null; } catch { return null; }
+  try { const j = JSON.parse(zlib.gunzipSync(Buffer.from(b, 'base64'), { maxOutputLength: 6e6 }).toString('utf8')); return j && j.v === 1 && Array.isArray(j.r) ? j : null; } catch { return null; }
+}
+const grabacion = (b) => { const j = abre(b); return j && !j.q && j.r.length <= 13 ? b : null; };
+function grabacionPvp(b) {                         // cuántos rounds trae y desde cuál; el visor (online.js) revisa todo lo demás al abrirla
+  const j = abre(b); if (!j || j.q !== 'pvp' || !Array.isArray(j.jug) || j.jug.length < 2 || j.jug.length > 40 || !j.r.length || j.r.length > 60) return null;
+  return j.r.every((r, k) => r && entero(r.n, 999) && r.n > (k ? j.r[k - 1].n : 0) && Array.isArray(r.q) && Array.isArray(r.e)) ? [j.r.length, j.r[0].n] : null;
 }
 
 module.exports = async (req, res) => {
@@ -121,16 +130,22 @@ module.exports = async (req, res) => {
         const yo = mia ? lee(mia, sh) : null; if (yo) yo.puesto = puesto == null ? null : puesto + 1;
         return fin(200, { configured, top: ids.map((de, i) => lee(det[i], de)).filter(Boolean), yo, jugadas: +n || 0, jugadores: +total || 0 });
       }
+      const cual = new URL(req.url, 'http://x').searchParams.get('hay');
+      if (cual !== null) {
+        if (!/^[a-f0-9]{16}$/.test(cual)) return fin(400, { error: 'partida no válida' });
+        const [nr] = await redis([['HGET', P_NR, cual]]); return fin(200, { hay: parseInt(nr, 10) || 0 });
+      }
       const pide = new URL(req.url, 'http://x').searchParams.get('rep');
       if (pide !== null) {
         if (!/^[a-f0-9]{16}$/.test(pide)) return fin(400, { error: 'partida no válida' });
-        const [rep] = await redis([['GET', repDe(pide)]]);
+        const [suya, pvp] = await redis([['GET', repDe(pide)], ['GET', repPvp(pide)]]), rep = suya || pvp;
         return rep ? fin(200, { rep }) : fin(404, { error: 'esa grabación ya no está' });
       }
-      const [mias, todas, plano, reps, pvp, pvpMias] = await redis([['LRANGE', MIAS, 0, 29], ['LRANGE', TODAS, 0, 29], ['HGETALL', TOTAL], ['LRANGE', REPS, 0, N_REPS - 1], ['LRANGE', 'd9:pvp:todas', 0, 29], ['LRANGE', 'd9:pvp:p:' + sh, 0, 49]]);
+      const [mias, todas, plano, reps, pvp, pvpMias, planoNr] = await redis([['LRANGE', MIAS, 0, 29], ['LRANGE', TODAS, 0, 29], ['HGETALL', TOTAL], ['LRANGE', REPS, 0, N_REPS - 1], ['LRANGE', 'd9:pvp:todas', 0, 29], ['LRANGE', 'd9:pvp:p:' + sh, 0, 49], ['HGETALL', P_NR]]);
+      const nr = {}; for (let i = 0; i + 1 < (planoNr || []).length; i += 2) nr[planoNr[i]] = String(planoNr[i + 1]).split(':').map(Number);      // [rounds grabados, desde cuál]
       const hay = new Set(reps || []), lee = (l) => (l || []).map((x) => { try { const { sh: de, ...p } = JSON.parse(x); return { ...p, mia: de === sh, ver: hay.has(p.i) }; } catch { return null; } }).filter(Boolean);
       const total = { j: 0, g: 0, d: 0 }; for (let i = 0; i < (plano || []).length; i += 2) if (plano[i] in total) total[plano[i]] = +plano[i + 1] || 0;
-      const yoPvp = new Set(pvpMias || []), lpvp = (pvp || []).map((x) => { try { const p = JSON.parse(x); return { ...p, mia: yoPvp.has(p.i) }; } catch { return null; } }).filter(Boolean);
+      const yoPvp = new Set(pvpMias || []), lpvp = (pvp || []).map((x) => { try { const p = JSON.parse(x); return { ...p, mia: yoPvp.has(p.i), ver: !!nr[p.i], ...(nr[p.i] ? { nr: nr[p.i][0], desde: nr[p.i][1] } : {}) }; } catch { return null; } }).filter(Boolean);
       return fin(200, { configured, total, mias: lee(mias), todas: lee(todas), pvp: lpvp });
     }
 
@@ -157,6 +172,15 @@ module.exports = async (req, res) => {
       await redis(cmds);
       const [puesto] = await redis([['ZREVRANK', T_TOP, sh]]);
       return fin(200, { configured, ok: true, mejor, puesto: puesto == null ? null : puesto + 1 });
+    }
+    if (c && c.pvpRep && typeof c.pvpRep === 'object') {
+      const i = String(c.pvpRep.i), g = /^[a-f0-9]{16}$/.test(i) ? grabacionPvp(c.pvpRep.rep) : null; if (!g) return fin(400, { error: 'grabación no válida' });
+      const [suyas, antes] = await redis([['LRANGE', 'd9:pvp:p:' + sh, 0, 49], ['HGET', P_NR, i]]);
+      if (!(suyas || []).includes(i)) return fin(403, { error: 'esa partida no es tuya' });
+      const ya = parseInt(antes, 10) || 0; if (ya >= g[0]) return fin(200, { configured, ok: true, hay: ya });      // ya hay una igual o más completa
+      const [, , , , viejas] = await redis([['SET', repPvp(i), c.pvpRep.rep, 'EX', 90 * 86400], ['HSET', P_NR, i, g.join(':')], ['LREM', P_REPS, 0, i], ['LPUSH', P_REPS, i], ['LRANGE', P_REPS, N_PVP, -1], ['LTRIM', P_REPS, 0, N_PVP - 1]]);
+      if (viejas && viejas.length) await redis([['DEL', ...viejas.map(repPvp)], ['HDEL', P_NR, ...viejas]]);
+      return fin(200, { configured, ok: true, hay: g[0] });
     }
     if (c && c.pvp) {
       const p = pvpLimpia(c.pvp); if (!p) return fin(400, { error: 'partida no válida' });

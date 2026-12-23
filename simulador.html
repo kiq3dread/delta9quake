@@ -574,8 +574,9 @@ main:not(.real) #reales{display:none!important}
 
 <script src="personajes.js?v=13"></script>
 <script src="mapas.js?v=1"></script>
-<script src="pisos.js?v=2"></script>
+<script src="pisos.js?v=4"></script>
 <script src="fps.js?v=7"></script>
+<script src="escena.js?v=1"></script>
 <script src="mapas_lista.js?v=8"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="sonido.js?v=20"></script>
@@ -1083,7 +1084,7 @@ function nitidez(si) {
   if (r === RES && !si) return; RES = r; cv.width = AW * r; cv.height = AH * r; ctx.setTransform(r, 0, 0, r, 0, 0); $('#arena').style.setProperty('--ar', AW / AH);
 }
 const aerea3d = () => { if (!FP.hay) return false; const e = FP.d3[mapaAhora()]; return !!(e && e.seVe && vista() && D9F.sirve()); };      // la cámara aérea con el mapa en 3D; sin él queda el dibujo plano
-const FP = {on: false, llena: false, id: null, f: null, p3: [], n: -1, d3: {}};      // primera persona y pantalla completa
+const FP = {on: false, llena: false, id: null, f: null, parts: [], marcas: [], n: -1, d3: {}};      // primera persona y pantalla completa
 let PAUSA = false;
 let MAPA = MAPA_INICIAL, M, AW, AH, SUELO, U, PLAT, PADS;
 function medidas() {
@@ -1266,9 +1267,14 @@ function ev(tipo, de, a, arma, d) {
   }
 }
 function explosion(x, y, chica, w) {                        // w: lugar en el mapa, para la primera persona
-  chispas(w, chica ? 6 : 14, ['#ffb347', '#ff5a2a'], 380, .5, 3);
+  if (w && fpActiva()) {
+    let n = [0, 0, 1], m = null; const e = fpEscena();      // busca la pared o el piso más cercano: ahí queda la marca y hacia el otro lado sale el fuego
+    for (const v of [[0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1]]) { const g = e.golpe([w[0], w[1], w[2] + 2], [w[0] + v[0] * 44, w[1] + v[1] * 44, w[2] + 2 + v[2] * 44]); if (g && (!m || g.t < m.t)) m = {t: g.t, n: g.n, p: [0, 1, 2].map(i => w[i] + (i === 2 ? 2 : 0) + v[i] * 44 * g.t)}; }
+    if (m) { n = m.n; PT.mancha(m.p, n, chica ? 20 : 34); }
+    PT.explosion(w, n); const o = FP.f && FP.f.w; if (o) FP.tiembla = Math.max(FP.tiembla || 0, clamp(1 - Math.hypot(w[0] - o[0], w[1] - o[1], w[2] - o[2]) / 420, 0, 1) * .5);
+  }
   for (let i = 0; i < (chica ? 8 : 16); i++) A.parts.push({x, y, vx: (Math.random() - .5) * 300, vy: (Math.random() - .5) * (chica ? 120 : 300), t: .45, col: i % 2 ? '#ffb347' : '#ff5a2a', s: 4});
-  A.efectos.push({arma: 'boom', x, y, t: 0, vida: .3, chica, w});
+  A.efectos.push({arma: 'boom', x, y, t: 0, vida: w && fpActiva() ? .5 : .3, chica, w});
 }
 function sobre(b, nx, ny) {     // plataforma bajo los pies al caer
   for (const p of PLAT) if (nx > p.x && nx < p.x + p.w && b.y <= p.y + .5 && ny >= p.y) return p;
@@ -1709,17 +1715,14 @@ const fpEscena = () => FP.d3[mapaAhora()];
 const ojos = f => [f.w[0], f.w[1], f.w[2] + D9F.OJOS], cuerpoDe = f => [f.w[0], f.w[1], f.w[2] + D9F.CUERPO];
 const giroCorto = (a, b) => { const d = (b - a) % (2 * Math.PI); return d > Math.PI ? d - 2 * Math.PI : d < -Math.PI ? d + 2 * Math.PI : d; };
 function fpGiro(f) {                                       // hacia dónde mira: en una grabación, lo que miró de verdad; en una simulada, al rival
-  if (A.mov) {
-    const P = f.pos, x = Math.min(P.length - 1, A.ronda.q / 8), i = Math.floor(x), a = P[i][3], b = P[Math.min(P.length - 1, i + 1)][3];
-    return a + giroCorto(a, b) * (x - i);
-  }
+  if (A.mov) return f.gira || 0;
   const o = rivalDe(f); return o && o.w ? Math.atan2(o.w[1] - f.w[1], o.w[0] - f.w[0]) : f.gira || 0;
 }
-function fpSeguir(f) { FP.f = f; FP.nuevo = true; FP.muerto = 0; FP.dano = FP.pega = 0; }
+function fpSeguir(f) { FP.f = f; FP.nuevo = true; FP.muerto = 0; FP.dano = FP.pega = FP.iman = 0; FP.disp = FP.tiro = -9; FP.arma = null; FP.cara = {}; }
 function fpElegido() { const T = A.E.todos; return T.find(f => f.p.id === FP.id) || T.find(f => yoP() && f.p.id === yoP().id) || T[0]; }
 function fpCamara(dt) {
   const e = fpEscena(A.vista);
-  if (FP.A !== A || FP.n !== A.n) { if (FP.A !== A) FP.frag = null; FP.A = A; FP.n = A.n; FP.p3 = []; const q = fpElegido(); fpSeguir(q.w && q.vivo ? q : A.E.todos.find(f => f.vivo && f.w && f.lado === q.lado) || A.E.todos.find(f => f.w)); }
+  if (FP.A !== A || FP.n !== A.n) { if (FP.A !== A) FP.frag = null; FP.A = A; FP.n = A.n; FP.parts = []; FP.marcas = []; const q = fpElegido(); fpSeguir(q.w && q.vivo ? q : A.E.todos.find(f => f.vivo && f.w && f.lado === q.lado) || A.E.todos.find(f => f.w)); }
   let f = FP.f;
   if (!f.vivo) { FP.muerto += dt; if (FP.muerto > 1.4 && !A.ronda.fin) { const m = f.lado.mates.find(x => x.vivo && x.w); if (m) { fpSeguir(m); f = m; } } }      // si cae, sigue con un compañero, como en el juego
   const p = ojos(f), v = Math.max(1, vel), T = A.E.todos; let giro = fpGiro(f), sube = 0, rapido = 16;
@@ -1727,37 +1730,36 @@ function fpCamara(dt) {
     const o = rivalDe(f), ve = o && o.w && e.seVe(p, ojos(o)), r = f.cuerpo.ruta && f.cuerpo.ruta[0];
     if (ve) sube = Math.atan2(o.w[2] + D9F.CUERPO - p[2], Math.hypot(o.w[0] - p[0], o.w[1] - p[1])); else if (r && Math.hypot(r.p[0] - p[0], r.p[1] - p[1]) > 30) giro = Math.atan2(r.p[1] - p[1], r.p[0] - p[0]);
     rapido = ve ? 9 : 5;
-  } else {                                                 // la grabación guarda el giro, no la altura: apunta a la del rival que tiene al frente
+  } else if (f.mira) { sube = f.alto; rapido = 0; }          // la mira de verdad, 20 veces por segundo: se sigue tal cual
+  else {                                                   // grabaciones que solo traen el giro, y grueso: la altura es la del rival que tiene al frente
     let m = .35;
     for (const o of T) if (o.vivo && o.w && o.lado !== f.lado) {
       const dx = o.w[0] - p[0], dy = o.w[1] - p[1], d = Math.abs(giroCorto(giro, Math.atan2(dy, dx)));
       if (d < m && e.seVe(p, ojos(o))) { m = d; sube = Math.atan2(o.w[2] + D9F.CUERPO - p[2], Math.hypot(dx, dy)); if (d < .16) FP.acerca = Math.atan2(dy, dx); }
     }
-    if (m < .16 && f.cuerpo.disp > 0) giro = FP.acerca;
+    FP.iman = (FP.iman || 0) + ((m < .16 && f.cuerpo.disp > 0 ? 1 : 0) - (FP.iman || 0)) * (1 - Math.exp(-dt * 7 * v)); if (FP.iman > .02 && FP.acerca != null) giro += giroCorto(giro, FP.acerca) * FP.iman;      // al disparar se acerca al rival de a poco, sin saltos
   }
-  sube = clamp(sube, -1, 1);
+  sube = clamp(sube, -1.5, 1.5);
   if (!f.vivo) { giro = FP.giro; sube = FP.sube; }
   if (FP.nuevo) { FP.giro = giro; FP.sube = sube; FP.z = p[2]; FP.nuevo = false; }
-  const s = 1 - Math.exp(-dt * rapido * v); FP.giro += giroCorto(FP.giro, giro) * s; FP.sube += (sube - FP.sube) * (1 - Math.exp(-dt * 7 * v));
+  const s = rapido ? 1 - Math.exp(-dt * rapido * v) : 1; FP.giro += giroCorto(FP.giro, giro) * s; FP.sube += (sube - FP.sube) * (rapido ? 1 - Math.exp(-dt * 7 * v) : 1);
   FP.z = Math.abs(p[2] - FP.z) > 120 ? p[2] : FP.z + (p[2] - FP.z) * (1 - Math.exp(-dt * 22 * v));      // los escalones no sacuden la vista
   const cae = f.vivo ? 0 : Math.min(1, FP.muerto * 3), paso = f.cuerpo.suelo && !QUIETO ? Math.sin(f.cuerpo.pasoT * 1.1) * 1.3 : 0;
-  return {p: [p[0], p[1], FP.z - cae * 34 + paso], giro: FP.giro, sube: FP.sube, rueda: cae * .55};
+  const tm = QUIETO ? 0 : FP.tiembla || 0, h = performance.now() / 1000;      // las explosiones cercanas sacuden la vista
+  return {p: [p[0], p[1], FP.z - cae * 34 + paso], giro: FP.giro + Math.sin(h * 61) * tm * .012, sube: FP.sube + Math.sin(h * 73) * tm * .012, rueda: cae * .55 + Math.sin(h * 47) * tm * .012};
 }
 const QUIETO = matchMedia('(prefers-reduced-motion:reduce)').matches;
-function chispas(w, n, cols, fuerza, vida, s, alto = 8) {    // alto: a cuánto del suelo salen
-  if (!w || !fpActiva()) return;
-  for (let i = 0; i < n; i++) FP.p3.push({p: w.slice(), v: [0, 1, 2].map(k => (Math.random() - .5) * fuerza + (k === 2 ? fuerza * .35 : 0)), t: vida * (.5 + Math.random() * .5), vida, col: cols[i % cols.length], s: s * (.6 + Math.random() * .8), piso: w[2] - alto + 1});
-  if (FP.p3.length > 500) FP.p3.splice(0, FP.p3.length - 500);
-}
+const PT = D9E.partes(() => FP, MOVIL.matches ? 130 : 240);      // chispas, humo, sangre y marcas (escena.js); solo se juntan mirando en primera persona
+
 function fpEvento(tipo, de, a, arma, d) {                  // lo que le pasa al jugador que se mira
   if (tipo === 'golpe') {
-    chispas(a.w && cuerpoDe(a), 4, ['#b01818', '#7d1010'], 160, .5, 2.2, D9F.CUERPO);
+    if (a.w && a !== FP.f && fpActiva()) PT.sangre(cuerpoDe(a), Math.min(10, 2 + d / 10), 150);
     if (a === FP.f) FP.dano = Math.min(1, (FP.dano || 0) + d / 90); else if (de === FP.f) FP.pega = .22;
   } else if (tipo === 'muerte') {
-    chispas(a.w && cuerpoDe(a), 30, ['#9e1414', '#7d1010', '#e0d0c0'], 420, 1.2, 4, D9F.CUERPO);
+    if (a.w && a !== FP.f && fpActiva()) PT.sangre(cuerpoDe(a), 26, 320);
     if (de === FP.f && a !== de) FP.frag = {t: 1.8, txt: `Le diste frag a ${a.p.nombre}`}; else if (a === FP.f) FP.frag = {t: 1.8, txt: de === a ? 'Cayó solo' : `Te dio frag ${de.p.nombre}`};
     if (de && de !== a && de.cuerpo) de.cuerpo.mato = (de.cuerpo.mato || 0) + 1;      // el que hizo la kill se ríe
-  } else if (tipo === 'impacto' && (arma === 'mg' || arma === 'sg')) chispas(a.w && cuerpoDe(a), 3, ['#ffe9a8'], 120, .25, 1.4, D9F.CUERPO);
+  } else if (tipo === 'impacto' && (arma === 'mg' || arma === 'sg') && a.w && fpActiva()) PT.chispas(cuerpoDe(a), [0, 0, 1], '#ffe9a8', 3, 120);
 }
 // el personaje con su arma en la mano, para mostrarlo como figura en el mapa: personajes.js lo dibuja al doble de detalle, con su cara y sus manchas
 function figuraDe(f, cuadro, pj, o = {}) { return D9P.figura(pj, f.lado.id, colorTipo(f.p.tipo), cuadro, {col: armaDe(f.arma).col, ...o}); }
@@ -1785,7 +1787,8 @@ function dibujarFP(t) {
   const dt = clamp(t - fpAntes, 0, .05); fpAntes = t;
   const cam = fpCamara(dt), e = fpEscena(A.vista), yo = FP.f, T = A.E.todos, mas = D9F.mas;
   if (!D9F.empieza(e, cam, AW * RES, AH * RES, t)) return false;
-  const {R, U: arr, F} = D9F.ejes(), nav = navDe(A.vista), boca = mas(mas(mas(cam.p, F, 26), R, 9), arr, -8);
+  const {R, U: arr, F} = D9F.ejes(), nav = navDe(A.vista), boca = armaEnMano(yo, t, cam, {F, R, U: arr});
+  PT.pintaMarcas();
   for (const f of T) {
     if (!f.w || f === yo) continue;
     const tend = tendido(f, t); if (tend !== null && tend < .05) continue;
@@ -1813,30 +1816,37 @@ function dibujarFP(t) {
   }
   for (const x of [...A.rayos, ...A.efectos]) {
     const k = x.t / x.vida;
-    if (x.arma === 'boom') { if (x.w) { const z = x.chica ? .55 : 1; D9F.punto(x.w, (36 + k * 96) * z, '#ff7a2a', (1 - k) * .9, true); D9F.punto(x.w, (26 + k * 30) * z, '#ffe9a8', 1 - k, true); } continue; }
+    if (x.arma === 'boom') { if (x.w) D9E.boom(x.w, k, x.chica ? .6 : 1, cam.p); continue; }
     if (!x.de.w || !x.a.w) continue;
     const mio = x.de === yo, col = armaDe(x.arma).col, g = mio ? cam.giro : fpGiro(x.de), de = mio ? boca : [x.de.w[0] + Math.cos(g) * 20, x.de.w[1] + Math.sin(g) * 20, x.de.w[2] + 26];
-    let a = x.hasta; if (a && mio && x.vida === 1) a = mas(cam.p, F, 900);      // rayo que no toca a nadie: derecho al frente
+    let a = x.hasta;
+    if (x.vida === 1 && x.de.mira) {                        // LG y ametralladoras con la mira de verdad: el rayo va derecho por donde apunta y llega hasta el rival, la pared o su alcance
+      const p = ojos(x.de), c = Math.cos(x.de.alto), d = mio ? F : [Math.cos(g) * c, Math.sin(g) * c, Math.sin(x.de.alto)]; let L = x.arma === 'lg' ? 768 : 2400;
+      if (x.a !== x.de) L = Math.min(L, Math.hypot(...mas(cuerpoDe(x.a), p, -1))); else { const q = e.golpe(p, mas(p, d, L)); if (q) L *= q.t; }
+      a = mas(mio ? cam.p : p, d, L); if (x.a === yo && !mio) { a = cuerpoDe(yo); a[2] -= 12; }      // el que le llega pasa bajo la vista, sin taparla
+    } else if (a && mio && x.vida === 1) a = mas(cam.p, F, 768);      // rayo que no toca a nadie: derecho al frente
     if (!a) {
       a = cuerpoDe(x.a); const d = mas(a, de, -1), L = Math.hypot(d[0], d[1]) || 1;
       if (!x.golpe) { const o = x.off * 1.5 + Math.sign(x.off) * 16; a = mas([a[0] - d[1] / L * o, a[1] + d[0] / L * o, a[2] + x.off * .3], d, .25); }
       if (x.a === yo) a[2] -= 6;                            // lo que le llega pasa justo bajo la vista
     }
-    if (x.arma === 'lg') D9F.lg(de, a, !!x.golpe, performance.now() / 1000, col, mio ? 0 : x.de.p.id || 1);      // hebras que se enroscan, núcleo, halo y ramitas (fps.js) else if (x.arma === 'rg') { x.o = x.o || de; D9F.rayo(x.o, a, 12 * (1 - k) + 2, col, (1 - k) * .75); D9F.rayo(x.o, a, 3, '#ffffff', 1 - k); }
+    if (x.arma === 'lg') D9F.lg(de, a, x.vida === 1 && x.de.mira ? x.a !== x.de : !!x.golpe, performance.now() / 1000, col, mio ? 0 : x.de.p.id || 1);      // hebras que se enroscan, núcleo, halo y ramitas (fps.js)
+    else if (x.arma === 'rg') { x.o = x.o || de; x.f = x.f || a; D9E.rail(x.o, x.f, k, cam.p, MOVIL.matches ? 45 : 90); }      // queda donde se disparó
     else if (x.arma === 'sg') { const d = Math.hypot(...mas(a, de, -1)) * .09; for (let i = 0; i < 9; i++) D9F.rayo(de, a.map(v => v + (Math.random() - .5) * d * 2), 1.8, col, (1 - k) * .7); }
-    else if (x.arma === 'mg' || x.arma === 'hmg') D9F.rayo(mas(de, mas(a, de, -1), Math.random() * .5), a, 2, col, .8);
+    else if (x.arma === 'mg' || x.arma === 'hmg') D9E.bala(de, a, x.vida === 1 ? Math.random() : k);
     else if (x.arma === 'gt') continue;
     else {                                                  // proyectiles: rocket, granada, plasma
       x.o = x.o || de;
       const p = x.mundo ? [0, 1, 2].map(i => x.mundo[i] + (x.mundo[i + 3] - x.mundo[i]) * k) : mas(x.o, mas(a, x.o, -1), k); if (x.arma === 'gl' && !x.mundo) p[2] += Math.sin(k * Math.PI) * 70;
-      const r = x.arma === 'pg' ? 9 : 8; D9F.punto(p, r * 2.4, col, .6, true); D9F.punto(p, r, x.arma === 'pg' ? '#e8ecff' : '#fff0c8', 1, true);
-      if (x.arma === 'rl') FP.p3.push({p: p.slice(), v: [0, 0, 14], t: .5, vida: .5, col: '#8d8a88', s: 7, humo: true});
+      const an = x.an || p, v = [0, 1, 2].map(i => p[i] - an[i]), va = Math.hypot(...v), fin = x.mundo ? x.mundo.slice(3) : a, q = va > .01 ? v : mas(fin, x.o, -1), s = Math.hypot(...q) || 1, d = q.map(n => n / s); x.an = p;
+      if (x.arma === 'pg') D9E.plasma(p, d.map(n => n * 2000)); else if (x.arma === 'gl') { const h = nav.piso(p[0], p[1], p[2]); D9E.granada(p, x.gira = (x.gira || 0) + va * .014, x.t, h); } else D9E.cohete(p, d);
+      x.c = x.c || {arma: x.arma, humo: 0}; x.c.p = p; PT.estela(x.c, d, dt);
     }
   }
   const real = A.vista.real;                                // jump pads (verde) y portales (morado)
   for (const d of real && real.pads || []) { D9F.disco([d[0], d[1], d[2] + 3], 44, '#4ade6b', .55); for (let i = 0; i < 4; i++) { const q = (t * .8 + i / 4) % 1; D9F.punto([d[0], d[1], d[2] + 6 + q * 90], 20 * (1 - q * .6), '#4ade6b', (1 - q) * .35, true); } }
   for (const d of real && real.tele || []) { const p = [d[0], d[1], d[2] + clamp(d[5] / 2, 40, 64)]; D9F.punto(p, 58, '#a855f7', .6 + .15 * Math.sin(t * 4), true); D9F.punto(p, 30, '#f0e1ff', .55, true); }
-  for (const q of FP.p3) D9F.punto(q.p, q.humo ? q.s * (1.6 - q.t / q.vida) : q.s, q.col, Math.min(1, q.t / q.vida * 1.6) * (q.humo ? .4 : 1), false, !q.humo);
+  PT.pinta(cam.p);
   ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(D9F.fin(), 0, 0, AW, AH); ctx.restore();
   if (yo && yo.vivo) { const bl = bailaDe(yo, t), fu = fumada(yo, personajeDe(yo.p), bl); if (fu) D9P.nube(ctx, AW, AH, fu); }      // por los ojos del Rastaman: su propia nube
   const u0 = U, ojo = cam.p; ctx.save(); ctx.textAlign = 'center';
@@ -1858,7 +1868,7 @@ function dibujarFP(t) {
     const y = q[1] - x.t * (x.big ? 18 : 40); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(x.txt, q[0] + (x.big ? 0 : 22 * U), y); ctx.fillStyle = x.col; ctx.fillText(x.txt, q[0] + (x.big ? 0 : 22 * U), y);
   }
   ctx.globalAlpha = 1;
-  if (yo.vivo) { armaEnMano(yo, t); mira(yo); }
+  if (yo.vivo) mira(yo);
   if (FP.dano > 0) { const g = ctx.createRadialGradient(AW / 2, AH / 2, AH * .25, AW / 2, AH / 2, AW * .62); g.addColorStop(0, 'rgba(190,20,10,0)'); g.addColorStop(1, `rgba(190,20,10,${Math.min(.75, FP.dano)})`); ctx.fillStyle = g; ctx.fillRect(0, 0, AW, AH); }
   if (!yo.vivo) { ctx.fillStyle = `rgba(90,5,5,${Math.min(.45, FP.muerto)})`; ctx.fillRect(0, 0, AW, AH); }
   tableroFP(yo);
@@ -1869,34 +1879,28 @@ function mira(f) {
   const x = AW / 2, y = AH / 2, r = 9 * U, g = FP.pega > 0; ctx.lineWidth = 2 * U; ctx.strokeStyle = 'rgba(0,0,0,.6)';
   for (const c of ['rgba(0,0,0,.7)', g ? '#ff4b3e' : '#f4f6f8']) { ctx.strokeStyle = c; ctx.lineWidth = (c[0] === 'r' ? 4 : 2) * U; ctx.beginPath(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(x + a * 4 * U, y + b * 4 * U); ctx.lineTo(x + a * r, y + b * r); } if (g) for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { ctx.moveTo(x + a * 7 * U, y + b * 7 * U); ctx.lineTo(x + a * 12 * U, y + b * 12 * U); } ctx.stroke(); }
 }
-// el arma en la mano, dibujo propio: [ancho, largo, cañones, anillos]
-const MANO = {rl: [30, .84, 1, 2], rg: [17, 1, 1, 5], lg: [20, .84, 2, 3], sg: [15, .8, 2, 1], gl: [34, .66, 1, 1], pg: [22, .78, 2, 4], mg: [13, .88, 3, 2], hmg: [17, .88, 3, 3], gt: [34, .5, 1, 1]};
-function armaEnMano(f, t) {
-  const [an, la, ca, ri] = MANO[f.arma] || MANO.mg, b = f.cuerpo, col = armaDe(f.arma).col, s = AH / 540, ret = b.disp > 0 ? b.disp / .18 : 0;
-  const bal = b.suelo && !QUIETO ? Math.min(1, Math.abs(b.vx) / 250) : 0, dx = Math.sin(b.pasoT * .55) * 9 * bal * s, dy = (Math.abs(Math.cos(b.pasoT * .55)) * 8 * bal + ret * 16) * s;
-  const A0 = [AW / 2 + 150 * s + dx, AH + 30 * s + dy], B0 = [AW / 2 + (150 - 92 * la) * s + dx * .6, AH - 165 * la * s + dy], w0 = an * 2.5 * s, w1 = an * .95 * s;
-  const en = (k, l) => { const w = (w0 + (w1 - w0) * k) * l; return [A0[0] + (B0[0] - A0[0]) * k + w * .87, A0[1] + (B0[1] - A0[1]) * k + w * .5]; };
-  const tira = (k0, k1, l0, l1, c) => { ctx.fillStyle = c; ctx.beginPath(); [en(k0, l0), en(k1, l0), en(k1, l1), en(k0, l1)].forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.fill(); };
-  ctx.save();
-  tira(0, .62, -1.25, 1.25, '#14161a'); tira(0, .6, -1.1, .2, '#30343c'); tira(0, .6, .2, 1.1, '#1f2228');
-  for (let i = 0; i < ca; i++) { const m = -1 + 2 * i / ca, n = -1 + 2 * (i + 1) / ca, g = (n - m) * .07; tira(.45, 1, m, n, '#0d0f12'); tira(.45, .99, m + g, m + (n - m) * .42, '#6b727d'); tira(.45, .99, m + (n - m) * .42, n - g, '#3a3f48'); }
-  ctx.shadowColor = col; ctx.shadowBlur = 10 + ret * 16; for (let i = 0; i < ri; i++) { const k = .34 + (i + .5) / ri * .6; tira(k, k + .035, -1.08, 1.08, col); }
-  tira(.08, .3, -.35, .05, col); ctx.shadowBlur = 0;
-  if (ret > .3) { const p = en(1.02, 0), r = (an + 26) * s * ret; const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 1.6); g.addColorStop(0, '#fffbe0'); g.addColorStop(.35, col); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(p[0] - r * 2, p[1] - r * 2, r * 4, r * 4); }
-  ctx.restore();
+// el arma en la mano, la cara y las barras son las del juego (escena.js)
+const CADENCIA = {g: .4, gt: .4, sg: 1, gl: .8, rl: .8, rg: 1.5};
+function armaEnMano(f, t, cam, ejes) {                     // devuelve la punta del cañón
+  const b = f.cuerpo; if (b.disp > FP.disp + .001) FP.tiro = t; FP.disp = b.disp;      // acaba de disparar
+  if (f.arma !== FP.arma) { FP.cambia = FP.arma ? t : -9; FP.arma = f.arma; }          // cambió de arma: la baja un momento
+  const des = Math.max(0, t - FP.tiro), pum = clamp(1 - des / .07, 0, 1), c = CADENCIA[f.arma];
+  return D9E.enMano(cam, ejes, {arma: f.arma, vivo: f.vivo, corre: b.suelo && !QUIETO ? Math.min(1, Math.abs(b.vx) / 320) : .2, paso: b.pasoT * .35, pum, golpe: c ? clamp(1 - des / Math.min(.35, c), 0, 1) : pum, cambio: Math.max(0, .3 - (t - FP.cambia)) * .8});
 }
-function tableroFP(f) {                                    // abajo: vida y a quién se está mirando
-  const v = clamp(f.hp / (A.mov ? 300 : EHP), 0, 1), y = AH - 14 * U, n = Math.max(f.vivo ? 1 : 0, Math.round(f.hp)), c = v > .5 ? '#4ade6b' : v > .25 ? '#ffb020' : '#ff5d6c';
-  ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(10, y - 52 * U, 168 * U, 58 * U);
-  ctx.font = `600 ${12 * U}px Inter, sans-serif`; ctx.fillStyle = f.lado.id === 'r' ? '#ffb3aa' : '#b8d8ff'; let s = f.p.nombre; while (s.length > 3 && ctx.measureText(s).width > 150 * U) s = s.slice(0, -1); ctx.fillText(s, 10 + 9 * U, y - 36 * U);
-  ctx.font = `700 ${26 * U}px "JetBrains Mono", monospace`; ctx.fillStyle = c; ctx.fillText(n, 10 + 9 * U, y - 10 * U);
-  ctx.font = `600 ${10 * U}px Inter, sans-serif`; ctx.fillStyle = '#b4bac2'; ctx.fillText('vida + armadura', 10 + 66 * U, y - 18 * U);
-  ctx.fillStyle = '#16181c'; ctx.fillRect(10 + 66 * U, y - 13 * U, 92 * U, 5 * U); ctx.fillStyle = c; ctx.fillRect(10 + 66 * U, y - 13 * U, 92 * U * v, 5 * U);
+function tableroFP(f) {                                    // abajo: a quién se está mirando, su cara, su energía, su armadura y su arma
+  const u = clamp(Math.min(AH / 600, AW / 800), .55, 1.25), cx = AW / 2, hy = AH - 66 * u, fw = 76 * u, ha = 16 * u, hg = fw / 2 + 68 * u, hb = Math.min(180 * u, cx - hg - 8 * u), t = performance.now(), topeA = (A.mov ? 300 : EHP) - 200;
+  const {vida, armor} = D9E.reparte(f.vivo ? Math.max(1, f.hp) : 0, 200, topeA), pj = personajeDe(f.p), fu = fumada(f, pj, null);
+  const siente = D9E.siente(FP.cara || (FP.cara = {}), {quien: f, total: vida + armor, vivo: f.vivo, kills: f.m.k, otroVivo: null, dispara: f.cuerpo.disp > 0}, t);
+  D9E.caraHud(ctx, {pj, lado: f.lado.id, visor: colorTipo(f.p.tipo), siente, tose: fu && fu.nivel > 1 && D9P.tosiendo(fu.t), q: vida / 200, vivo: f.vivo, borde: f.lado.id === 'r' ? '#ff5a4a' : '#4f9dff', cx, abajo: hy + ha + 2 * u, fw, u, t: t / 1000});
+  D9E.barras(ctx, {vida, armor, topeV: 200, topeA, cx, hy, fw, hg, hb, ha, u, t: t / 1000, chico: false});
+  ctx.textAlign = 'center'; ctx.font = `700 ${12 * u}px Inter, sans-serif`; const L = ['g', 'mg', 'sg', 'gl', 'rl', 'lg', 'rg', 'pg', 'hmg'], an = Math.min(56 * u, (AW - 16) / L.length), mia = f.arma === 'gt' ? 'g' : f.arma;
+  L.forEach((a, i) => { const x = cx + (i - 4) * an, m = an / 2 - 2.5 * u, y = AH - 27 * u; ctx.fillStyle = a === mia ? armaDe(a === 'g' ? 'gt' : a).col : 'rgba(20,24,32,.6)'; ctx.fillRect(x - m, y, m * 2, 20 * u); ctx.fillStyle = a === mia ? '#0b0d12' : '#fff'; ctx.fillText(a.toUpperCase(), x, y + 14 * u, m * 2 - 4 * u); });
+  ctx.font = `700 ${13 * u}px Inter, sans-serif`; ctx.lineWidth = 3.5 * u; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.fillStyle = f.lado.id === 'r' ? '#ffb3aa' : '#b8d8ff'; const y = hy + ha - fw * .86 - 4 * u; ctx.strokeText(f.p.nombre, cx, y); ctx.fillText(f.p.nombre, cx, y);
 }
 function fpPaso(dt, dtV) {
   if (!FP.on) return;
   FP.dano = Math.max(0, (FP.dano || 0) - dtV * 1.4); FP.pega = Math.max(0, (FP.pega || 0) - dtV); if (FP.frag && (FP.frag.t -= dtV) <= 0) FP.frag = null;
-  FP.p3 = FP.p3.filter(q => { q.t -= dt; for (let i = 0; i < 3; i++) q.p[i] += q.v[i] * dt; if (!q.humo) { q.v[2] -= 620 * dt; if (q.p[2] < q.piso) { q.p[2] = q.piso; q.v = [0, 0, 0]; } } return q.t > 0; });
+  PT.paso(dt);
 }
 function fpMirar(id) { FP.id = id; FP.A = null; pintarVista(); if (A && (A.fin || PAUSA)) dibujar(performance.now() / 1000); }
 function fpOtro(d) { const o = [...$('#fp-q').options].map(x => +x.value); if (o.length) fpMirar(o[(o.indexOf(FP.id) + d + o.length) % o.length]); }
@@ -2066,7 +2070,7 @@ const quien = p => { const j = p.q && porSh(p.q);          // reconocido por su 
   return j ? `<a href="stats.html#p-${j.id}" title="Entró con Steam. Ver su perfil">${esc(limpio(j.name))}</a>` : p.qn ? `<b title="Entró con Steam">${esc(limpio(p.qn))}</b>` : 'visitante sin Steam'; };
 // Una sola lista para los tres apartados; la de «Partidas jugadas» del juego también sale aquí (dentro del Simulador el juego la esconde).
 // Cada partida dice qué fue: PvE (una persona contra el avatar IA de un jugador, api/jugadas.js), PvP online (personas contra personas
-// en las salas del PC del clan: todavía no se guardan) o IA vs IA (las simulaciones, api/peleas.js).
+// en las salas del PC del clan; desde el 23-12 también se graban) o IA vs IA (las simulaciones, api/peleas.js).
 // Al tocar una se abre su detalle con el estilo de una partida de Estadísticas.
 let ONLINE = [], PVP = [], JUGT = null, MEZCLA = false, SOLO_MIAS = false, ABIERTA = null;
 async function cargarOnline() {                            // solo con sesión de Steam; sin ella /api/jugadas responde 401
@@ -2111,7 +2115,7 @@ function pintarPeleas() {
   $('#ult-mias').hidden = !YO.logged; $('#ult-mias').setAttribute('aria-pressed', SOLO_MIAS);
   const mio = p => p.o || p.pvp ? p.mia : !!(YO.logged && p.q && p.q === YO.sh);
   const l = listaPeleas().filter(p => (ap === 'todas' || apartadoDe(p) === ap) && (!SOLO_MIAS || mio(p))).sort((x, y) => y.t - x.t);
-  $('#ult-yo').innerHTML = ap === 'jugar' || ap === 'todas' ? (YO.logged ? 'Toca una partida para ver su detalle completo y, si se grabó, su repetición. Las PvP online se guardan desde el 22-12.' : '<a href="/api/steam/login?next=/simulador.html%23jugar">Entra con Steam</a> para ver las partidas PvE y jugar online.')
+  $('#ult-yo').innerHTML = ap === 'jugar' || ap === 'todas' ? (YO.logged ? 'Toca una partida para ver su detalle completo y, si se grabó, su repetición. Las PvP online se guardan desde el 22-12 y se graban desde el 23-12.' : '<a href="/api/steam/login?next=/simulador.html%23jugar">Entra con Steam</a> para ver las partidas PvE y jugar online.')
     : YO.logged ? `Las que hagas salen a nombre de <b>${esc(limpio((yoP() || YO).name))}</b>. Toca una para ver su detalle.` : YO.configured ? '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para que tus peleas salgan con tu nombre.' : '';
   if (!l.length) {
     const caido = ap === 'jugar' ? ONLINE === null && YO.logged : !PELEAS;
@@ -2131,7 +2135,7 @@ function pintarPeleas() {
     const gr = p.s[0] > p.s[1], q = p.raw;
     const pie = p.pvp ? `${q.rota ? `1v1 rotativo · ${q.t.length} jugadores · ${Math.round(q.rota / 60)} min` : 'Clan Arena por equipos'}${q.sala ? ' · ' + esc(q.sala) : ''}` : p.o ? `Daño: <b>${nfx(q.dy)}</b> – <b>${nfx(q.de)}</b>${DIFN[q.dif] ? ` · rival en dificultad ${DIFN[q.dif]}` : ''}` : `Más daño: <b>${nomP(p.mvp)}</b><br>La hizo: ${quien(p)}${p.sola ? ' · no se guardó' : ''}`;
     const bot = `<button class="btn" type="button" data-det="${p.key}" aria-expanded="${ABIERTA === p.key}">${ABIERTA === p.key ? 'Cerrar ▴' : 'Detalle ▾'}</button>` +
-      (p.o && q.ver ? `<button class="btn" type="button" data-ver="${p.key}" title="Ver la grabación en primera persona">▶ Ver</button>` : '') +
+      ((p.o || p.pvp) && q.ver ? `<button class="btn" type="button" data-ver="${p.key}" title="${p.pvp ? 'Ver la grabación por los ojos de cualquiera de los que jugaron' : 'Ver la grabación en primera persona'}">▶ Ver</button>` : '') +
       (puedeRep(p) ? `<button class="btn" type="button" data-rep="${p.key}" title="Cargar estos equipos en el simulador">↻ Revancha</button>` : '');
     return `<li data-k="${p.key}"${ABIERTA === p.key ? ' class="on"' : ''}><span class="eqn r${gr ? '' : ' pierde'}">${p.r.map(nomP).join(', ')}</span><span class="mar"><span class="r">${p.s[0]}</span> <i>–</i> <span class="b">${p.s[1]}</span></span><span class="eqn b${gr ? ' pierde' : ''}">${p.b.map(nomP).join(', ')}</span>` +
       `<small>${marca(p)}${hace(p.t)} · ${esc(nombreMapa(p.m))}<br>${pie}</small><span class="acc">${bot}</span></li>` + (ABIERTA === p.key ? `<li class="pd">${detalleP(p)}</li>` : '');
@@ -2160,7 +2164,7 @@ async function verOnline(p, b) {                           // la grabación se v
   let w = null;
   for (let k = 0; k < 80 && !w; k++) { const f = $('#jgo-c iframe'); try { w = f && f.contentWindow && f.contentWindow.D9VER ? f.contentWindow : null; } catch { w = null; } if (!w) await new Promise(r => setTimeout(r, 250)); }
   const ok = w ? await w.D9VER(p.raw.i).catch(() => false) : false;
-  if (b.isConnected) { b.disabled = false; b.textContent = ok ? '▶ Ver' : 'No se pudo abrir'; }
+  if (b.isConnected) { b.disabled = false; b.textContent = ok === 'jugando' ? 'Termina de jugar primero' : ok ? '▶ Ver' : 'No se pudo abrir'; }
 }
 function detalleP(p) {
   const gr = p.s[0] > p.s[1], fecha = new Date(p.t).toLocaleString('es-CL', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false});
@@ -2203,8 +2207,9 @@ function detPvp(p, sc, fecha) {
   const tablas = q.rota ? `<h4>Jugadores <small>1v1 rotativo: el que pierde el round va a la cola</small></h4><div class="tw"><table>${cab}${t.sort((a, b) => b.rw - a.rw || a.rl - b.rl || b.dmg - a.dmg).map(fila).join('')}</table></div>`
     : ['rojo', 'azul'].map(e => `<h4>${EQN[e]}${q.gana === e ? ' <small class="gana">ganó</small>' : ''}</h4><div class="tw"><table>${cab}${t.filter(x => x.eq === e).sort((a, b) => b.dmg - a.dmg).map(fila).join('') || '<tr><td>—</td></tr>'}</table></div>`).join('');
   return `<div class="pd-h"><div><small>${MARCA.pvp[1]}${q.sala ? ' · ' + esc(q.sala) : ''} · ${fecha}${q.rota ? ' · ' + Math.round(q.rota / 60) + ' minutos' : ''}</small><h3>${esc(nombreMapa(p.m))}</h3></div>${sc}</div>
-    <div class="pd-b">${cajas.join('')}</div>${tablas}
-    <p class="pd-n">Personas contra personas en las salas online del clan. El resultado lo mandan los navegadores de quienes jugaron: es historial, no cuenta para el ranking. Las PvP todavía no se graban para verlas de nuevo.</p>`;
+    <div class="pd-b">${cajas.join('')}</div>
+    <div class="pd-a">${q.ver ? `<button class="btn main" type="button" data-ver="${p.key}">▶ Ver repetición</button><span class="muted" style="font-size:.78rem">Eliges por los ojos de quién mirar${q.desde > 1 ? `; se grabó desde el round ${+q.desde}` : ''}.</span>` : '<span class="muted" style="font-size:.78rem">Esta partida no tiene grabación.</span>'}</div>${tablas}
+    <p class="pd-n">Personas contra personas en las salas online del clan. El resultado y la grabación los mandan los navegadores de quienes jugaron: es historial, no cuenta para el ranking. Las anteriores al 23-12 no se grabaron.</p>`;
 }
 function detSim(p, sc, fecha) {
   const x = p.x, n = p.s[0] + p.s[1], todos = [...p.r, ...p.b], st = sh => x && x.p[todos.indexOf(sh)];
@@ -2238,6 +2243,19 @@ function posiciones(s) {                                   // texto -> [[x, y, z
     const m = letraN(s, i++); o.push([a[0] * 8, a[1] * 8, a[2] * 8, m % 40 * Math.PI / 20, m >= 40, salto]);
   }
   return o;
+}
+function miradas(s) {                                      // texto -> [[giro, altura]...] en radianes, una cada 0,05 s; el giro va seguido (puede pasar de una vuelta) para poder suavizarlo
+  const o = []; let g = 0, h = 0, i = 0, k = Math.PI / 360;
+  while (i < s.length) {
+    if (s[i] === '~') { const n = letraN(s, i + 1) * 89 + letraN(s, i + 2); g += ((n - g) % 720 + 1080) % 720 - 360; h = letraN(s, i + 3) * 89 + letraN(s, i + 4) - 180; i += 5; } else { g += letraN(s, i) - 44; h += letraN(s, i + 1) - 44; i += 2; }
+    o.push([g * k, -h * k]);
+  }
+  return o;
+}
+const curva = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+function mirando(f, q) {                                   // hacia dónde mira en el cuadro q
+  const M = f.mira; if (M) { const x = Math.min(M.length - 1, q / 2), i = Math.floor(x), t = x - i, n = M.length - 1, a = M[Math.max(0, i - 1)], b = M[i], c = M[Math.min(n, i + 1)], d = M[Math.min(n, i + 2)]; f.gira = curva(a[0], b[0], c[0], d[0], t); f.alto = curva(a[1], b[1], c[1], d[1], t); return; }
+  const P = f.pos, x = Math.min(P.length - 1, q / 8), i = Math.floor(x), n = P.length - 1, b = P[i][3], c = b + giroCorto(b, P[Math.min(n, i + 1)][3]), a = b - giroCorto(P[Math.max(0, i - 1)][3], b), d = c + giroCorto(c, P[Math.min(n, i + 2)][3]); f.gira = curva(a, b, c, d, x - i);
 }
 let GIRO = false, CAM = null;                              // GIRO: el mapa es más largo de sur a norte y se mira de costado
 const plana = (x, y, z) => GIRO ? [y, x * .55 - z * .8] : [x, -y * .55 - z * .8];      // vista en 3/4, en unidades del juego
@@ -2284,7 +2302,7 @@ async function cargarMov(R) {                              // deja R.mov = null 
   if (R.mov !== undefined) return R.mov;
   return R.espera = R.espera || (async () => {
     const trae = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), m = R.m;
-    const [d, piso, real] = await Promise.all([R.jug || trae(m.externa ? `externas/${m.id}-mov.json?v=1` : `rounds/${m.id}-mov.json?v=2`), trae(`rounds/mapas/${idMapa(m.map)}.json`), cargarDibujo(idMapa(m.map))]);
+    const [d, piso, real] = await Promise.all([R.jug || trae(m.externa ? `externas/${m.id}-mov.json?v=1` : `rounds/${m.id}-mov.json?v=3`), trae(`rounds/mapas/${idMapa(m.map)}.json`), cargarDibujo(idMapa(m.map))]);
     const js = [...m.red, ...m.blue];
     if (!d || d.date !== m.date || !piso || !piso.p.length || js.some(j => !d.p.includes(j.sh))) return R.mov = null;
     d.orden = js.map(j => d.p.indexOf(j.sh)); d.piso = piso; d.real = real;
@@ -2344,7 +2362,7 @@ function rondaMov() {
   A.ronda = {d, t: 0, q: 0, i: 0, fin: null, pend: [], primero: Math.min(...d.e.filter(e => e[1] === 'p' || e[1] === 'h').map(e => e[0]))};
   A.E.todos.forEach((f, i) => {
     const k = n[i], s = d.j[k];
-    Object.assign(f, {k, pos: s ? posiciones(s) : null, hp: d.h[k], vivo: !!s, armas: d.a[k], ai: -3, arma: 'rl', fuego: 0, ks: [], fase: 'mov', tgt: null, oculto: 0, marca: 0, toca: null, sonT: 0});
+    Object.assign(f, {k, pos: s ? posiciones(s) : null, mira: s && d.y && d.y[k] ? miradas(d.y[k]) : null, alto: 0, hp: d.h[k], vivo: !!s, armas: d.a[k], ai: -3, arma: 'rl', fuego: 0, ks: [], fase: 'mov', tgt: null, oculto: 0, marca: 0, toca: null, sonT: 0});
     Object.assign(f.cuerpo, {flash: 0, dash: 0, trail: [], escudo: 0, golpe: 0, disp: 0, vx: 0, suelo: true});
   });
   CAM = null; A.efectos = []; A.textos = []; A.parts = []; A.rayos = [];
@@ -2355,9 +2373,12 @@ function rondaMov() {
   }
   ubicar(r.q, 0); camara(0);
 }
-function ubicar(q, dt) {                                   // dónde está cada uno en el cuadro q (curva suave entre muestras)
+const ATRASO = 2.2;                                        // en el juego cada uno ve a los demás unos 55 ms atrás, por la conexión: con sus ojos se muestran igual y la mira calza
+function ubicar(ahora, dt) {                               // dónde está cada uno en el cuadro `ahora` (curva suave entre muestras)
+  const conOjos = fpActiva() && FP.f && FP.f.mira;
   for (const f of A.E.todos) {
     if (!f.pos || !f.vivo) continue;
+    const q = conOjos && f !== FP.f ? Math.max(0, ahora - ATRASO) : ahora;
     const gx = (A.ronda.d.x || [])[f.k]; if (gx) f.oculto = gx.some(g => q > g[0] && q < g[1]) ? 1 : 0;      // la grabación no lo vio: recorrido estimado, medio transparente
     const P = f.pos, x = Math.min(P.length - 1, q / 8), i = Math.floor(x), t = x - i, p1 = P[i], p2 = P[Math.min(P.length - 1, i + 1)], b = f.cuerpo;
     let w;
@@ -2367,7 +2388,7 @@ function ubicar(q, dt) {                                   // dónde está cada 
       w = [0, 1, 2].map(k => .5 * (2 * p1[k] + (p2[k] - p0[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - fin[k]) * t * t + (3 * p1[k] - p0[k] - 3 * p2[k] + fin[k]) * t * t * t));
     }
     const va = f.w && dt ? Math.hypot(w[0] - f.w[0], w[1] - f.w[1]) / dt : 0;
-    f.w = w; f.gira = (t < .5 ? p1 : p2)[3]; b.suelo = p1[4] || p2[4];
+    f.w = w; mirando(f, q); b.suelo = p1[4] || p2[4];
     b.vx = va; if (b.suelo && va > 30) b.pasoT += dt * Math.min(va, 500) / 38;
     const lado = GIRO ? Math.sin(f.gira) : Math.cos(f.gira); if (Math.abs(lado) > .2) b.mira = lado > 0 ? 1 : -1;
     while (f.ai + 3 < f.armas.length && f.armas[f.ai + 3] <= q) { f.ai += 3; f.arma = f.armas[f.ai + 1]; f.fuego = f.armas[f.ai + 2]; }
@@ -2683,7 +2704,7 @@ function cabecera(sub) {
   $('#cargando').hidden = true; $('#cab').hidden = false;
 }
 async function verJugada(c) {                             // ?mini=1&jugada=ARCHIVO → una jugada sola, por los ojos de quien la hizo
-  const J = /^\d+-\d+-\d+$/.test(c) && await fetch(`rounds/jugadas/${c}.json?v=1`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const J = /^\d+-\d+-\d+$/.test(c) && await fetch(`rounds/jugadas/${c}.json?v=2`).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!J) return aviso('<p>No encontramos esa jugada. Puede que ya haya una mejor: vuelve a cargar la página.</p>');
   const al = l => l.map(x => ({...x, name: ((D.players || []).find(p => p.sh === x.sh) || x).name}));      // con el nombre que usan hoy
   const m = {id: J.j.id, date: J.date, map: J.map, server: J.server, mode: 'ca', duration: 0, scoreRed: J.score[0], scoreBlue: J.score[1], red: al(J.red), blue: al(J.blue)};

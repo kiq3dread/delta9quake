@@ -3,7 +3,7 @@
    D9F.empieza(e, cam, ancho, alto, t) · sprite/punto/rayo/disco · D9F.fin() -> canvas · D9F.proy(p) · e.seVe(a, b)
    D9F.tira(puntos, ancho, color, alfa): una cinta de luz por varios puntos, sin costuras · D9F.lg(de, a, pega, t, color, semilla): el rayo de la LG
    D9F.aerea(e, cam, ancho, alto, res, caja, jugadores, t) -> canvas: el mapa visto desde arriba, en perspectiva (la cámara la mueve camara() de simulador.html)
-   Para jugar.html (el simulador no los usa): cam.fov (grados), cam.cara (no dibuja el revés de las paredes), e.golpe(a, b) -> {t, n} del primer choque,
+   También: cam.fov (grados), cam.cara (no dibuja el revés de las paredes), e.golpe(a, b) -> {t, n} del primer choque,
    D9F.malla(modelo, p, ejes, escala, mano), D9F.marca(p, n, radio, color, alfa) y D9F.suave = false antes de empezar (bordes sin suavizar: más rápido).
    Posiciones en unidades del juego, medidas a los pies del jugador: el cuerpo está CUERPO más arriba y los ojos, OJOS. */
 (function () {

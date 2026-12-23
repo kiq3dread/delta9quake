@@ -76,12 +76,68 @@
     try { const r = await fetch('/api/steam/me?online=1', {credentials: 'same-origin', cache: 'no-store'}); f = r.ok && (await r.json()).ficha; } catch { /* sin ficha */ }
     if (!f) return falla('Para jugar online hay que iniciar sesión con Steam.');
     let ws; try { ws = new WebSocket(BASE.replace(/^http/, 'ws') + '/ws'); } catch { return falla('No se pudo conectar con el servidor.'); }
-    const R = {ws, sala: null, yo: 0, jug: new Map(), feed: [], chat: [], fase: 'espera', sc: {rojo: 0, azul: 0}, meta: 7, envio: 0, pingT: 0, ms: null, sigue: 0, cargando: false, abierto: false};
+    const R = {ws, sala: null, yo: 0, jug: new Map(), feed: [], chat: [], fase: 'espera', sc: {rojo: 0, azul: 0}, meta: 7, envio: 0, pingT: 0, ms: null, sigue: 0, cargando: false, abierto: false, gr: grNueva()};
     ws.onopen = () => ws.send(JSON.stringify({t: 'hola', f}));
     ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; } recibe(R, m, id).catch(err => console.warn(err)); };
     ws.onclose = () => { if (J && J.red === R) { salir(); alert('Se cortó la conexión con el servidor.'); } else if (!R.abierto) falla('No se pudo conectar con el servidor del clan.'); };
   }
-  const manda = (R, o) => { if (R.ws.readyState === 1) R.ws.send(JSON.stringify(o)); };
+  const manda = (R, o) => { if (R.ws.readyState !== 1) return; R.ws.send(JSON.stringify(o)); if (o.t === 'tiro') grTiro(R, {...o, de: R.yo}); else if (o.t === 'boom') grBoom(R, {...o, de: R.yo}); };
+
+  // ===================== grabar la partida =====================
+  // Cada navegador anota lo que ya recibe para jugar: dónde está cada uno (20 veces por segundo) y cada tiro, explosión, golpe y muerte. El servidor no hace nada.
+  // El reloj son los mensajes 's' (uno cada 50 ms): así todo queda en orden aunque la conexión dé saltos. Lo propio se anota cuando le llegaría a los demás (una ida y vuelta después),
+  // que es también cuando el servidor contesta el golpe. De cada round queda desde 1 s antes de la pelea hasta 2,4 s después; el que no terminó se bota.
+  // Formato: {v: 1, q: 'pvp', p: paso (1, 2 o 4 cuadros de 50 ms), rota, meta, jug: [{n, pi, pj, eq}], r: [{n, sc, f: cuadro en que empieza la pelea, u: en que termina, g: 1 rojo, 2 azul, 0 empate, rj: reloj,
+  //   q: [[quién, 0 rojo o 1 azul, ganados, perdidos, x, y, z, giro, sube, [cuadro, arma * 8 + banderas, ...]]], e: [[tiempo en centésimas, tipo, ...]]}]}; posiciones y tiempos van en diferencias, los ángulos en pasos de 3 milirradianes.
+  // Tipos: 1 tiro [quién, arma, ...], 2 explosión [quién, id, arma, x, y, z, normal], 3 golpe [a quién, de quién, daño, arma, energía, armadura], 4 muerte [quién, de quién, arma]
+  const ANTES = 20, DESPUES = 48, PASO_A = 3, V1000 = 2000 * Math.PI;
+  const grNueva = () => ({jug: [], por: new Map(), r: [], c: null});
+  function grQuien(R, id) {                       // el número de cada jugador en la grabación (el mismo aunque salga y vuelva)
+    const G = R.gr, b = R.jug.get(id); if (!b) return -1; const k = b.sh || id; let i = G.por.get(k);
+    if (i == null) { const st = deStats(b.sh); i = G.jug.length; G.por.set(k, i); G.jug.push({n: b.n, pi: st ? st.id : null, pj: b.pj}); }
+    G.jug[i].eq = b.eq === 'azul' ? 1 : b.eq === 'rojo' ? 0 : G.jug[i].eq || 0; return i;
+  }
+  function grRonda(R, m) {
+    if (m.n === 1) R.gr = grNueva(); else grCierra(R);
+    const G = R.gr, c = G.c = {n: m.n, sc: [m.sc.rojo | 0, m.sc.azul | 0], rj: R.rota ? Math.round(R.reloj || 0) : null, k: 0, f: -1, u: -1, g: 0, tl: ahoraMs(), q: new Map(), e: []};
+    for (const [id, l] of Object.entries(m.lados)) { const b = R.jug.get(+id), i = grQuien(R, +id); if (i >= 0) c.q.set(+id, {i, eq: l[0] === 'azul' ? 1 : 0, rw: b.rw || 0, rl: b.rl || 0, x: [], y: [], z: [], g: [], s: [], a: []}); }
+  }
+  function grEstado(R, m) {
+    const c = R.gr && R.gr.c; if (!c) return; c.tl = ahoraMs();
+    if (c.u < 0 || c.k <= c.u + DESPUES) for (const p of m.p) {
+      const q = c.q.get(p[0]); if (!q || !p[13] || q.x.length !== c.k) continue;      // sin huecos: el que cayó o salió ya no sigue
+      q.x.push(p[1]); q.y.push(p[2]); q.z.push(p[3]); const n = q.g.length, u = n ? q.g[n - 1] : p[7]; let d = (p[7] - u) % V1000; if (d > V1000 / 2) d -= V1000; if (d < -V1000 / 2) d += V1000;
+      q.g.push(u + d); q.s.push(p[8]); q.a.push(p[9] * 8 + (p[10] & 7));
+    }
+    c.k++;
+  }
+  function grHecho(R, m, tipo, ...a) {            // m: el mensaje; lo propio lleva además lo que se demora en llegar al servidor y volver
+    const c = R.gr && R.gr.c; if (!c || c.f < 0 || c.e.length > 20000) return;
+    c.e.push([Math.max(0, c.k - 1) * 5 + Math.min(4, Math.floor((ahoraMs() - c.tl) / 10)) + (m.de === R.yo && tipo < 3 ? Math.round(clamp(R.ms || 0, 0, 400) / 10) : 0), tipo, ...a]);
+  }
+  const ent3 = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite) ? v.map(Math.round) : null;
+  function grTiro(R, m) {
+    const i = grQuien(R, m.de), k = ORDEN.indexOf(m.k); if (i < 0 || k < 0) return;
+    if (ARMAS[m.k].vel) { const p = ent3(m.ini), v = ent3(m.v); if (p && v) grHecho(R, m, 1, i, k, +m.id || 0, ...p, ...v); return; }
+    if (Array.isArray(m.fins)) return grHecho(R, m, 1, i, k, ...m.fins.slice(0, 7).map(ent3).filter(Boolean).flat());
+    const f = ent3(m.fin); if (f && m.k !== 'g') grHecho(R, m, 1, i, k, m.pega ? 1 : 0, ...f); else grHecho(R, m, 1, i, k);
+  }
+  function grBoom(R, m) { const i = grQuien(R, m.de), k = ORDEN.indexOf(m.k), p = ent3(m.p), n = Array.isArray(m.n) && ent3(m.n.map(x => x * 100)); if (i >= 0 && k >= 0 && p) grHecho(R, m, 2, i, +m.id || 0, k, ...p, ...(n || [])); }
+  function grCierra(R) {                          // guarda el round si terminó
+    const G = R.gr, c = G && G.c; if (!c) return; G.c = null;
+    if (c.f >= 0 && c.u > c.f && G.r.length < 60) G.r.push(c);
+  }
+  function grArma(R, G, p) {                      // a lo que se manda; p: cada cuántos cuadros se guarda dónde está cada uno (más si la partida quedó muy pesada)
+    const dif = l => l.map((v, i) => i ? v - l[i - 1] : v), dif2 = l => dif(dif(l));
+    return {v: 1, q: 'pvp', p, rota: R.rota || 0, meta: R.meta || 0, jug: G.jug, r: G.r.map(c => {
+      const de = Math.max(0, c.f - ANTES), t0 = de * 5, cada = (l, f = 1) => { const s = []; for (let i = de; i < l.length; i += p) s.push(Math.round(l[i] / f)); return s; };
+      const e = c.e.filter(x => x[0] >= t0).sort((a, b) => a[0] - b[0]); let u = t0;
+      return {n: c.n, sc: c.sc, f: c.f - de, u: c.u - de, g: c.g, ...(c.rj != null ? {rj: c.rj} : {}),
+        q: [...c.q.values()].map(q => { const a = []; q.a.slice(de).forEach((v, i, l) => { if (!i || v !== l[i - 1]) a.push(i, v); }); return [q.i, q.eq, q.rw, q.rl, dif2(cada(q.x)), dif2(cada(q.y)), dif2(cada(q.z)), dif(cada(q.g, PASO_A)), dif(cada(q.s, PASO_A)), a]; }),
+        e: e.map(x => { const y = [x[0] - u, ...x.slice(1)]; u = x[0]; return y; })};
+    })};
+  }
+
 
   async function recibe(R, m, id) {
     const t = m.t;
@@ -89,19 +145,19 @@
     if (t === 'error') { if (J && J.red === R) aviso(R, m.x); else { R.ws.close(); alert(m.x); const b = $('#srv-e'); if (b) { b.disabled = false; b.textContent = 'Entrar'; } } return; }
     if (t === 'bienvenida') { R.sala = m.sala; R.meta = m.sala.meta; R.sc = m.sc; R.rota = m.rota || 0; R.reloj = m.reloj; R.cola = m.cola || []; R.mapa = m.mapa; lista(R, m.jug); await empiezaRed(R, m); if (m.voto) votacion(R, m.voto); return; }
     if (!J || J.red !== R) return;
-    if (t === 's') return estados(R, m);
+    if (t === 's') { grEstado(R, m); return estados(R, m); }
     if (t === 'lista') { if (m.cola) R.cola = m.cola; return lista(R, m.jug); }
     if (t === 'p') { R.ms = Math.round(ahoraMs() - m.c); return; }
-    if (t === 'tiro') return tiroDe(R, m);
-    if (t === 'boom') return boomDe(R, m);
-    if (t === 'dmg') return daño(R, m);
-    if (t === 'muere') return muere(R, m);
+    if (t === 'tiro') { grTiro(R, m); return tiroDe(R, m); }
+    if (t === 'boom') { grBoom(R, m); return boomDe(R, m); }
+    if (t === 'dmg') { grHecho(R, m, 3, grQuien(R, m.a), grQuien(R, m.de), m.d, ORDEN.indexOf(m.k), m.v, m.r); return daño(R, m); }
+    if (t === 'muere') { grHecho(R, m, 4, grQuien(R, m.a), grQuien(R, m.de), ORDEN.indexOf(m.k)); return muere(R, m); }
     if (t === 'chat') { R.chat.push({n: m.n, eq: m.eq, x: m.x, t: 0}); D9S.fx('medalla', {vol: .25, rate: 1.6}); return; }
     if (t === 'aviso') return aviso(R, m.x);
-    if (t === 'ronda') return ronda(R, m);
-    if (t === 'pelea') { J.fase = R.fase = 'pelea'; J.t = 0; R.solo = false; J.msg = {txt: 'FIGHT!', t: .8, col: '#ff5a4a', tam: 1.3}; D9S.locutor('FIGHT', true); D9S.fx('round'); return; }
+    if (t === 'ronda') { grRonda(R, m); return ronda(R, m); }
+    if (t === 'pelea') { if (R.gr.c) R.gr.c.f = R.gr.c.k; J.fase = R.fase = 'pelea'; J.t = 0; R.solo = false; J.msg = {txt: 'FIGHT!', t: .8, col: '#ff5a4a', tam: 1.3}; D9S.locutor('FIGHT', true); D9S.fx('round'); return; }
     if (t === 'finRonda') {
-      J.fase = R.fase = 'fin'; R.sc = m.sc;
+      J.fase = R.fase = 'fin'; R.sc = m.sc; if (R.gr.c) { R.gr.c.u = R.gr.c.k; R.gr.c.g = m.gana === 'rojo' ? 1 : m.gana === 'azul' ? 2 : 0; }
       if (R.rota) {
         const antes = punta(R); if (m.rw) for (const [id, n] of Object.entries(m.rw)) { const b = R.jug.get(+id); if (b) b.rw = n; }
         const ahora = punta(R), dice = ahora === antes ? null : ahora === 'va' ? 'LEAD' : ahora === 'iguales' ? 'TIED' : 'LOSTLEAD';      // la punta de los rounds ganados, como en el duelo
@@ -146,7 +202,7 @@
   function votar(si) { const R = J && J.red, v = R && R.voto; if (!v || (v.ya || []).includes(R.yo)) return; v.mio = si; v.ya = [...(v.ya || []), R.yo]; v[si ? 'si' : 'no']++; manda(R, {t: 'voto', si}); pintaVoto(R); D9S.fx('medalla', {vol: .2, rate: 1.5}); }
   vj.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) votar(b.dataset.v === 'si'); });
   addEventListener('keydown', e => {
-    if (!J || !J.red || (e.code !== 'F1' && e.code !== 'F2')) return;
+    if (!J || !J.red || J.rep || (e.code !== 'F1' && e.code !== 'F2')) return;
     e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && cj.hidden) votar(e.code === 'F1');      // F1 del navegador (ayuda) queda bloqueado mientras se juega online
   }, true);
   function pedirMapa() {
@@ -169,12 +225,12 @@
     if (R.rota) {                                 // 1v1 rotativo: arriba los dos que pelean, con sus rounds ganados
       const f = {rojo: delEquipo(R, 'rojo'), azul: delEquipo(R, 'azul')};
       J.sc = {yo: f.rojo ? f.rojo.rw : 0, el: f.azul ? f.azul.rw : 0};
-      J.lados = EQS.map((q, i) => ({q: i ? 'el' : 'yo', eq: q, nombre: f[q] ? f[q].n : 'Esperando', corto: f[q] ? f[q].n + (f[q].id === R.yo ? ' · tú' : '') : 'Esperando rival', d: {v: null},
+      J.lados = EQS.map((q, i) => ({q: i ? 'el' : 'yo', eq: q, nombre: f[q] ? f[q].n : 'Esperando', corto: f[q] ? f[q].n + (f[q].id === R.yo && !R.ver ? ' · tú' : '') : 'Esperando rival', d: {v: null},
         sub: f[q] ? `${f[q].rw} ganados · ${f[q].rl} perdidos` : (R.cola || []).length ? 'entra el siguiente' : 'falta un jugador'}));
       return;
     }
     J.sc = {yo: R.sc.rojo, el: R.sc.azul};
-    J.lados = EQS.map((q, i) => ({q: i ? 'el' : 'yo', eq: q, nombre: NOM_EQ[q], corto: NOM_EQ[q] + (eqYo(R) === q ? ' · tú' : ''), d: {v: null},
+    J.lados = EQS.map((q, i) => ({q: i ? 'el' : 'yo', eq: q, nombre: NOM_EQ[q], corto: NOM_EQ[q] + (eqYo(R) === q && !R.ver ? ' · tú' : ''), d: {v: null},
       sub: R.fase === 'pelea' || R.fase === 'cuenta' ? `${vivos(q)} de ${n(q)} vivos` : `${n(q)} jugador${n(q) === 1 ? '' : 'es'}`}));
   }
 
@@ -399,7 +455,7 @@
     R.feed.push({de: nom(de), a: nom(a), k: m.k, eqd: de === J.yo ? eqYo(R) : de && de.eq, eqa: a === J.yo ? eqYo(R) : a.eq, t: 0});
     if (a !== J.yo) sangre(pecho(a), 26, 320);
     a.vida = 0; a.cayo = performance.now(); a.cayoW = a.w.slice(); if (de && de !== a && de !== J.yo) de.festeja = a.cayo + 1500;
-    if (a === J.yo) { R.vivo = false; J.yo.kv = 0; J.yo.golpe = 1; J.msg = {txt: 'TE ELIMINARON', sub: de ? `${nom(de)} · ${ARMAS[m.k] ? ARMAS[m.k].nom : ''}` : '', t: 2.4, col: '#ff5a4a'}; }
+    if (a === J.yo) { R.vivo = false; J.yo.kv = 0; J.yo.golpe = 1; J.msg = {txt: R.ver ? `CAYÓ ${String(nom(a)).toUpperCase()}` : 'TE ELIMINARON', sub: de ? `${nom(de)} · ${ARMAS[m.k] ? ARMAS[m.k].nom : ''}` : '', t: 2.4, col: '#ff5a4a', cayo: true}; }
     son('frag', a); const dura = D9S.decir(habla(a), 'muerte', a === J.yo ? 'yo' : 'el', {lugar: desde(a)}); if (!dura) son('muerte', a);
     if (de === J.yo && a !== J.yo) {                // tu kill: la campana, y las rachas (dos kills en menos de 3 s, o 3 sin morir)
       D9S.fx('kill'); const t = ahoraMs(); J.yo.kv = (J.yo.kv || 0) + 1;
@@ -415,12 +471,22 @@
 
   // ===================== pantallas =====================
   async function guardaPvp(R, m) {                // la tabla final la manda cada navegador que jugó; api/jugadas.js junta las repetidas
+    grCierra(R); const G = R.gr, turno = Math.max(0, (m.tabla || []).findIndex(p => p.id === R.yo)), avisa = () => { try { if (parent !== window && parent.D9ONLINE) parent.D9ONLINE(); } catch { /* fuera del Simulador */ } };
     try {
       const t = (m.tabla || []).slice(0, 8).map(p => ({n: String(p.n || '').slice(0, 32), eq: p.eq, k: p.k | 0, m: p.m | 0, dmg: Math.round(p.dmg) | 0, rw: p.rw | 0, rl: p.rl | 0, g: m.rota && p.id === m.gana ? 1 : 0}));
       if (t.length < 2) return;
       const r = await fetch('/api/jugadas', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pvp: {sala: R.sala.nombre, mapa: J.m.id, rota: m.rota ? Math.round(m.rota) : 0, sc: [m.sc.rojo | 0, m.sc.azul | 0], gana: m.rota ? '' : m.gana, tabla: t}})});
-      if (r.ok && parent !== window && parent.D9ONLINE) parent.D9ONLINE();
+      if (!r.ok) return; avisa(); const {i} = await r.json(); if (!i || !G.r.length) return;
+      if (await subeRep(R, G, i, turno)) { avisa(); const e = $('#guardada'); if (e) e.textContent = 'Partida grabada: la puedes volver a ver en «Partidas jugadas».'; }
     } catch { /* no se guardó: el juego sigue igual */ }
+  }
+  // Todos tienen la grabación, pero basta con una: cada uno espera su turno (4 s por puesto en la tabla) y la sube solo si falta o si la suya tiene más rounds.
+  async function subeRep(R, G, i, turno) {
+    await new Promise(ok => setTimeout(ok, 300 + turno * 4000));
+    const q = await fetch('/api/jugadas?hay=' + i, {credentials: 'same-origin', cache: 'no-store'}); if (q.ok && (await q.json()).hay >= G.r.length) return true;
+    let rep = null; for (const p of [1, 2, 4]) { rep = await comprime(grArma(R, G, p)); if (rep) break; }      // si quedó muy pesada, con menos cuadros
+    if (!rep) return false;
+    return (await fetch('/api/jugadas', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pvpRep: {i, rep}})})).ok;
   }
   function final(R, m) {
     guardaPvp(R, m);
@@ -429,14 +495,14 @@
       const gano = m.gana === R.yo, c = m.tabla.find(p => p.id === m.gana); if (gano) D9S.ganar(); D9S.decir(habla(J.yo), gano ? 'gana' : 'muerte', 'yo', {espera: .4});
       const w = R.jug.get(m.gana); if (w && w.vida > 0) w.baila = performance.now();      // el que ganó la arena baila
       capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--oro)'}">${gano ? '¡Ganaste la arena!' : `Ganó ${esc(c ? c.n : '?')}`}</h2>${BAILA}<p>${esc(J.m.nombre)} · ${Math.round(m.rota / 60)} minutos · ${c ? `${c.rw} rounds ganados` : ''}</p>${tabla(R, m.tabla)}
-        <p style="font-size:.82rem">En unos segundos sigue en el próximo mapa.</p><div class="bts"><button class="si" data-a="seguir">Seguir aquí</button><button data-a="salir">Salir del servidor</button></div>`);
+        <p style="font-size:.82rem">En unos segundos sigue en el próximo mapa. <span id="guardada"></span></p><div class="bts"><button class="si" data-a="seguir">Seguir aquí</button><button data-a="salir">Salir del servidor</button></div>`);
       if (w) bailaEn($('#tarj'), [[voz(w), w.eqR || 'r']]);
       return;
     }
     const gano = m.gana === eqYo(R); if (gano) D9S.ganar(); D9S.decir(habla(J.yo), gano ? 'gana' : 'muerte', 'yo', {espera: .4});
     const ganan = [...R.jug.values()].filter(b => b.eq === m.gana); ganan.forEach(b => { if (b.vida > 0) b.baila = performance.now(); });      // los que quedaron en pie bailan
     capa(`<h2 style="color:${gano ? 'var(--verde)' : 'var(--rojo)'}">${gano ? '¡Ganó tu equipo!' : 'Ganó el equipo ' + NOM_EQ[m.gana].toLowerCase()}</h2>${BAILA}<p>${esc(J.m.nombre)} · <b style="color:${COL_EQ.rojo}">${m.sc.rojo}</b> – <b style="color:${COL_EQ.azul}">${m.sc.azul}</b></p>${tabla(R, m.tabla)}
-      <p style="font-size:.82rem">En unos segundos sigue en el próximo mapa.</p><div class="bts"><button class="si" data-a="seguir">Seguir aquí</button><button data-a="salir">Salir del servidor</button></div>`);
+      <p style="font-size:.82rem">En unos segundos sigue en el próximo mapa. <span id="guardada"></span></p><div class="bts"><button class="si" data-a="seguir">Seguir aquí</button><button data-a="salir">Salir del servidor</button></div>`);
     bailaEn($('#tarj'), ganan.map(b => [voz(b), b.eqR || 'r']));
   }
   function tabla(R, l) {
@@ -447,6 +513,112 @@
     const fila = p => `<tr${p.id === R.yo ? ' class="yo"' : ''}><td>${esc(p.n)}</td><td class="n">${p.k}</td><td class="n">${p.m}</td><td class="n">${p.dmg}</td><td class="n">${p.ping || '–'}</td></tr>`;
     return `<div class="rt">${EQS.map(q => `<table class="${q}"><caption>${NOM_EQ[q]} · ${R.sc[q]}</caption><tr><th>Jugador</th><th class="n" title="Kills">K</th><th class="n" title="Muertes">M</th><th class="n">Daño</th><th class="n">Ping</th></tr>${l.filter(p => p.eq === q).sort((a, b) => b.dmg - a.dmg).map(fila).join('') || '<tr><td colspan="5">—</td></tr>'}</table>`).join('')}</div>`;
   }
+  // ===================== volver a ver una partida =====================
+  // La grabación mueve a todos y repite cada tiro, golpe y muerte con los mismos dibujos y sonidos del juego. R.yo es a quien se sigue: se mira por sus ojos y J.yo es su copia.
+  // La barra de abajo (pausa, rounds, momento, velocidad) es la misma de las partidas contra la IA: por eso J.rep.r trae de, t0 y fin por round. El segundo 0 de cada round es el FIGHT.
+  function grAbre(d) {                            // revisa y desarma: la puede haber mandado otra persona
+    const mal = () => { throw new Error('grabación'); }, lista = Array.isArray, num = l => lista(l) && l.length <= 2600 && l.every(Number.isFinite), suma = l => { let u = 0; return l.map(v => u += v); };
+    if (!d || d.v !== 1 || d.q !== 'pvp' || ![1, 2, 4].includes(d.p) || !lista(d.jug) || d.jug.length < 2 || d.jug.length > 40 || !lista(d.r) || !d.r.length || d.r.length > 60) mal();
+    const jug = d.jug.map((j, i) => { const st = j && Number.isInteger(j.pi) && D && D.players.find(p => p.id === j.pi) || null; return {id: i + 1, n: limpio(String(j && j.n || '?')).slice(0, 32), pj: j && D9P.POR_ID[j.pj] ? j.pj : personaje(st || {id: 0}), sh: st ? st.sh : null, nv: D9NV.de(st ? st.id : null), eqF: j && j.eq ? 'azul' : 'rojo'}; });
+    let de = 0; const r = d.r.map(c => {
+      if (!c || !lista(c.q) || c.q.length > 16 || !lista(c.e) || c.e.length > 20000 || !(c.f >= 0 && c.u > c.f && c.u < 2600) || !lista(c.sc)) mal();
+      const f = c.f / 20, q = c.q.map(a => {
+        if (!lista(a) || !jug[a[0]] || !a.slice(4, 10).every(num) || a.length < 10 || !a[4].length || a.slice(5, 9).some(l => l.length !== a[4].length)) mal();
+        return {i: a[0], eq: a[1] ? 'azul' : 'rojo', rw: a[2] | 0, rl: a[3] | 0, n: a[4].length, w: [4, 5, 6].map(k => suma(suma(a[k]))), g: suma(a[7]).map(v => v * PASO_A / 1000), s: suma(a[8]).map(v => clamp(v * PASO_A / 1000, -1.5, 1.5)), a: a[9]};
+      });
+      let u = 0; const e = c.e.filter(x => lista(x) && x.length < 40 && x.every(Number.isFinite)).map(x => [(u += x[0]) / 100 - f, ...x.slice(1)]);
+      const s = {n: c.n | 0, sc: [c.sc[0] | 0, c.sc[1] | 0], rj: Number.isFinite(c.rj) ? c.rj : null, g: c.g | 0, f, u: c.u / 20 - f, q, e, t0: -f, fin: c.u / 20 - f + DESPUES / 20, de}; de += s.fin - s.t0; return s;
+    });
+    return {jug, r, p: d.p, rota: +d.rota || 0, meta: +d.meta || 0, total: de};
+  }
+  async function ver(datos, p, m) {               // p: la partida de la lista (sala y tabla); m: el mapa
+    const v = grAbre(datos), j = await montar({id: 0, nombre: '', tipo: null, punt: {}, real: []}, m), corre = !!J; if (J && J.red && !J.rep) return false;      // entró a jugar mientras cargaba
+    const R = {ver: true, ws: {readyState: 3, close() {}}, sala: {nombre: p.sala || ''}, yo: 0, jug: new Map(), feed: [], chat: [], fase: 'pelea', sc: {rojo: 0, azul: 0}, meta: v.meta, rota: v.rota, reloj: null, cola: [], mapa: m.id, vivo: true, ms: null, yaExploto: new Set()};
+    for (const x of v.jug) R.jug.set(x.id, cuerpoDe({...x, eq: x.eqF, rw: 0, rl: 0, c: null}));
+    capa(''); const yoN = limpio((enStats() || {}).name || YO && YO.name || ''), mas_ = n => (p.t || []).filter(x => x.n === n)[0] || {}, orden = v.jug.slice().sort((a, b) => (mas_(b.n).dmg || 0) - (mas_(a.n).dmg || 0)), yo = v.jug.find(x => x.n === yoN) || orden[0];
+    J = Object.assign(j, {red: R, meta: v.meta, graba: null, el: cuerpoDe({}), yo: cuerpoDe({}), rep: {red: true, r: v.r, p: v.p, k: 0, i: 0, vista: String(yo.id), vel: 1, total: v.total, l: {q: 'yo', eq: 'rojo', nombre: '', d: {v: null}}, pj: yo.pj, sh: yo.sh}});
+    D9S.empezar(CANCION = D9S.cual(CANCION)); D9S.voces(v.jug.map(b => D9S.vozDe(b.pj, VOZ_PJ[b.sh])));
+    $('#menu').hidden = true; $('#juego').hidden = false; $('#juego').classList.remove('activo'); $('#tactil').hidden = true; $('#rep').hidden = false;
+    const op = l => l.map(x => `<option value="${x.id}">Ojos de ${esc(x.n)}</option>`).join('');
+    $('#rep-v').innerHTML = v.rota ? op(orden) : EQS.map(q => `<optgroup label="Equipo ${NOM_EQ[q].toLowerCase()}">${op(orden.filter(x => x.eqF === q))}</optgroup>`).join(''); $('#rep-v').value = J.rep.vista; $('#rep-x').value = '1'; $('#rep-t').max = Math.round(v.total * 10);
+    Object.assign(CAL, {k: 1, l: [], antes: 0, malas: 0, listo: false}); medir(); irA(0); ultimo = ahoraMs(); if (!corre) requestAnimationFrame(bucle); return true;
+  }
+  function verIrA(t) {                            // al segundo t de la partida entera
+    const R = J.red, V = J.rep, x = clamp(t, 0, V.total - .05); let k = V.r.findIndex(r => x < r.de + r.fin - r.t0 - 1e-6); if (k < 0) k = V.r.length - 1; const r = V.r[k];
+    Object.assign(V, {k, i: 0}); Object.assign(J, {n: r.n, t: r.t0 + x - r.de, fin: false, cohetes: [], efectos: [], numeros: [], parts: [], marcas: [], avisos: [], medEl: null, msg: null, cambio: 0, marca: 0, tiembla: 0}); Object.assign(R, {feed: [], yaExploto: new Set(), solo: false, vivo: true, sc: {rojo: r.sc[0], azul: r.sc[1]}});
+    for (const b of R.jug.values()) Object.assign(b, {c: null, eq: R.rota ? 'cola' : null, vida: 0, armor: 0, buf: [], cayo: -1e9, cayoW: null, cayoT: null, flash: 0, pum: 0, lgT: 0, baila: 0, festeja: 0, ag: 0});
+    for (const q of r.q) Object.assign(R.jug.get(q.i + 1), {c: q, eq: q.eq, eqR: q.eq === 'rojo' ? 'r' : 'a', rw: q.rw, rl: q.rl, vida: VIDA, armor: ARMOR, buf: [1]});
+    for (; V.i < r.e.length && r.e[V.i][0] < J.t; V.i++) {      // lo que ya había pasado: solo las cuentas
+      const [te, tipo, a, , , , v, ar] = r.e[V.i], b = R.jug.get(a + 1); if (!b) continue;
+      if (tipo === 3) { b.vida = v; b.armor = ar; } else if (tipo === 4) { verPone(b, te, 0); Object.assign(b, {vida: 0, cayoT: te, cayo: performance.now() - (J.t - te) * 1000, cayoW: b.w.slice()}); }
+    }
+    J.fase = R.fase = J.t < 0 ? 'cuenta' : 'pelea'; if (J.t >= r.u) verFin(true); verTodos(0); sigue(true); marcador(R);
+    if (x - r.de < .3) { const gente = r.q.map(q => R.jug.get(q.i + 1).n); J.msg = {txt: `ROUND ${r.n}`, sub: R.rota ? gente.join(' contra ') : `${r.sc[0]} – ${r.sc[1]}`, t: 1, col: '#ffb020'}; }
+  }
+  function verPone(b, t, dt) {                    // dónde está b en el segundo t del round. Los estados llegan en promedio 25 ms después de haber pasado
+    const c = b.c, p = J.rep.p, T = Math.max(0, (t + J.rep.r[J.rep.k].f + .025) * 20 / p), i = Math.min(c.n - 1, Math.floor(T)), j = Math.min(c.n - 1, i + 1), k = clamp(T - i, 0, 1), W = c.w, x = b.w.slice();
+    if (b.vida > 0 && T > c.n - 1 + 10 / p && t < J.rep.r[J.rep.k].u + 1.8) { b.vida = 0; b.buf = []; return; }      // salió del servidor o se cambió de equipo
+    const lejos = Math.abs(W[0][j] - W[0][i]) + Math.abs(W[1][j] - W[1][i]) + Math.abs(W[2][j] - W[2][i]) > 200 * p, h = lejos ? Math.round(k) : k; for (let q = 0; q < 3; q++) b.w[q] = W[q][i] + (W[q][j] - W[q][i]) * h;      // un portal no se recorre
+    const g = Math.atan2(Math.sin(c.g[j] - c.g[i]), Math.cos(c.g[j] - c.g[i])); b.giro = c.g[i] + g * k; b.sube = c.s[i] + (c.s[j] - c.s[i]) * k;
+    const a = Math.max(0, i - 1), z = Math.min(c.n - 1, j + 1); b.v = lejos || z === a ? [0, 0, 0] : W.map(l => (l[z] - l[a]) * 20 / p / (z - a)); if (Math.hypot(...b.v) > 2500) b.v = [0, 0, 0];
+    let v = c.a[1]; for (let q = 0; q < c.a.length && c.a[q] <= T * p; q += 2) v = c.a[q + 1];
+    b.arma = ORDEN[v >> 3] || 'rl'; b.suelo = !!(v & 1); b.agachado = !!(v & 2); b.zoom = !!(v & 4); b.ag = dt ? clamp((b.ag || 0) + (b.agachado ? 1 : -1) * dt * 9, 0, 1) : +b.agachado;
+    if (b.suelo) b.paso += Math.min(40, Math.hypot(b.w[0] - x[0], b.w[1] - x[1])) / 40;
+  }
+  function verTodos(dt) { for (const b of J.red.jug.values()) if (b.c && b.vida > 0) verPone(b, J.t, dt); copia(dt); }
+  function copia(dt) {                            // los ojos de quien se sigue
+    const b = J.red.jug.get(J.red.yo), yo = J.yo; if (!b) return;
+    if (yo.arma !== b.arma && dt) J.cambio = .6;
+    Object.assign(yo, {w: b.w.slice(), v: b.v.slice(), giro: b.giro, sube: b.sube, arma: b.arma, ag: b.ag, agachado: b.agachado, suelo: b.suelo, paso: b.paso, vida: b.vida, armor: b.armor});
+    J.zoom = clamp(J.zoom + (b.zoom && b.vida > 0 ? 1 : -1) * dt * 8, 0, 1);
+  }
+  function sigue(ya) {                            // el elegido; si cayó (o no juega este round), un compañero vivo hasta el próximo
+    const R = J.red, V = J.rep, q = R.jug.get(+V.vista), act = R.jug.get(R.yo), viva = b => b && b.c && b.vida > 0; let o = viva(q) ? q : null;
+    if (!o && !ya && act && act.cayoT != null && J.t - act.cayoT < 1.2 && J.t >= act.cayoT) o = act;      // un momento para ver que cayó
+    if (!o && !ya && viva(act)) o = act;
+    if (!o) { const l = [...R.jug.values()].filter(viva); o = l.find(b => q && q.c && b.eq === q.eq) || l[0] || (act && act.c ? act : null) || [...R.jug.values()].find(b => b.c); }
+    if (!o || o === act) return; if (J.msg && J.msg.cayo) J.msg = null;      // deja ver a quién se está mirando
+    R.yo = o.id; R.vivo = true; R.solo = false; V.pj = o.pj; V.sh = o.sh; J.numeros = []; J.avisos = []; J.marca = 0; J.zoom = 0;
+    J.yo = cuerpoDe({pj: o.pj, sh: o.sh, eqR: o.eqR, n: o.n, arma: o.arma, tele: 0, kv: 0}); copia(0); marcador(R);
+  }
+  function verFin(callado) {                      // terminó el round
+    const R = J.red, r = J.rep.r[J.rep.k], q = r.g === 1 ? 'rojo' : r.g === 2 ? 'azul' : null; J.fase = R.fase = 'fin'; if (q) R.sc[q]++;
+    const w = q && R.rota ? delEquipo(R, q) : null, l = w && delEquipo(R, q === 'rojo' ? 'azul' : 'rojo'); if (w) w.rw++; if (l) l.rl++;
+    if (callado) return; const gana = q && !R.rota && R.meta && R.sc[q] >= R.meta;
+    J.msg = {txt: !q ? 'EMPATE' : w ? `${w.n.toUpperCase()} GANA EL ROUND` : `${NOM_EQ[q].toUpperCase()} GANA ${gana ? 'LA PARTIDA' : 'EL ROUND'}`, sub: R.rota ? '' : `${R.sc.rojo} – ${R.sc.azul}`, t: 2, col: q ? COL_EQ[q] : '#ffb020'};
+    if (q && !R.rota) D9S.locutor(q === 'rojo' ? 'RED' : 'BLUE');
+  }
+  const VER = {                                   // cada hecho grabado, con lo mismo que se ve y se oye jugando
+    1(R, i, a, ...x) {
+      const b = R.jug.get(i + 1), k = ORDEN[a], A = ARMAS[k]; if (!b || !b.c || !k || b.vida <= 0) return; const yo = b.id === R.yo, o = yo ? J.yo : b; b.arma = o.arma = k; tiro(o, k);
+      const p = ojo(o), hacia = f => { const v = mas(f, p, -1), L = Math.hypot(...v) || 1; return v.map(q => q / L); };
+      if (A.vel) { if (x.length < 7) return; const ini = x.slice(1, 4), v = x.slice(4, 7), L = Math.hypot(...v) || 1, off = mas(boca(o, v.map(q => q / L)), ini, -1); lanzar(b, k, ini, v, Math.hypot(...off) < 90 ? off : [0, 0, 0], 'r' + b.id + '_' + x[0]); return; }
+      if (A.perd) { for (let q = 0; q + 2 < x.length; q += 3) { const f = x.slice(q, q + 3); bala(o, f, hacia(f)); } return; }
+      if (x.length < 4) return; const f = x.slice(1, 4), d = hacia(f), pega = !!x[0];
+      if (yo && !pega) { const q = pared(p, d, A.alcance || 8192); if (q.n) { if (k === 'rg') { chispas(f, q.n, A.col, 12, 220); mancha(f, q.n, 9); } else if (k === 'lg') { if (Math.random() < .5) chispas(f, q.n, A.col, 2, 160); } else polvo(f, q.n); } }
+      if (yo && k === 'rg') railes(o, pega); rayo(o, f, k, pega, d);
+    },
+    2(R, i, id, a, ...x) { if (x.length >= 3) boomDe(R, {de: i + 1, id, k: ORDEN[a], p: x.slice(0, 3), n: x.length >= 6 ? x.slice(3, 6).map(v => v / 100) : null}); },
+    3(R, a, de, d, w, v, r) {
+      const b = R.jug.get(a + 1), k = ORDEN[w]; if (!b || !b.c || !k || b.vida <= 0) return; const suyo = de + 1 === R.yo && a !== de; b.vida = Math.max(1, v); b.armor = r;
+      if (a + 1 !== R.yo) sangre(pecho(b), Math.min(10, 2 + d / 10), 150); if (suyo) marca(b, d, k); daño(R, {a: a + 1, de: de + 1, d, k, v: b.vida, r});
+    },
+    4(R, a, de, w) {
+      const b = R.jug.get(a + 1); if (!b || !b.c || b.cayoT != null) return; if (a + 1 === R.yo) copia(0);
+      b.vida = 0; b.cayoT = J.t; b.cayo = performance.now(); b.cayoW = b.w.slice(); muere(R, {a: a + 1, de: de + 1, k: ORDEN[w]});
+    }
+  };
+  function pasoVer(dt) {
+    const R = J.red, V = J.rep, r = V.r[V.k]; dt *= V.vel; J.t += dt; decae(dt); J.yo.cd -= dt; for (const c of R.feed) c.t += dt; R.feed = R.feed.filter(c => c.t < 6).slice(-5);
+    if (r.rj != null) R.reloj = r.rj - 3 - J.t;      // el reloj del rotativo corre también en la cuenta de 3 s
+    for (const b of R.jug.values()) { b.flash = Math.max(0, b.flash - dt); b.lgT = Math.max(0, b.lgT - dt); b.pum = Math.max(0, b.pum - dt); }
+    if (J.fase === 'cuenta' && J.t >= 0) { J.fase = R.fase = 'pelea'; J.msg = {txt: 'FIGHT!', t: .8, col: '#ff5a4a', tam: 1.3}; D9S.locutor('FIGHT', true); D9S.fx('round'); }
+    verTodos(dt); pasoCohetesRed(dt);
+    for (; V.i < r.e.length && r.e[V.i][0] <= J.t; V.i++) { const [, k, ...a] = r.e[V.i]; try { if (VER[k]) VER[k](R, ...a); } catch (e) { console.warn(e); } }
+    if (J.fase === 'pelea' && J.t >= r.u) verFin(); copia(0); sigue(); marcador(R);
+    if (J.t >= r.fin) { if (V.k + 1 < V.r.length) verIrA(V.r[V.k + 1].de); else J.pausa = J.fin = true; }
+  }
+
   let vivoT = 0;
   function vivo(ahora) {                          // la tabla con Tab (o tocando el marcador)
     const v = $('#vivo'), R = J.red, si = !J.pausa && J.fase !== 'final' && (baja('stats') || !!ent.stats);
@@ -489,7 +661,8 @@
     ctx.globalAlpha = 1; ctx.textAlign = 'center';
     // lo que está pasando
     let txt = '', sub = '';
-    if (J.fase === 'espera') { txt = 'CALENTAMIENTO'; sub = R.rota ? 'Falta un rival para empezar' : 'Falta al menos un jugador en cada equipo para empezar'; }
+    if (R.ver) { const q = R.jug.get(+J.rep.vista), o = R.jug.get(R.yo); if (q && o && q !== o) { txt = q.c ? `${q.n.toUpperCase()} CAYÓ` : `${q.n.toUpperCase()} NO JUEGA ESTE ROUND`; sub = `Mirando a ${o.n}${q.c ? ' hasta el próximo round' : ''}`; } }
+    else if (J.fase === 'espera') { txt = 'CALENTAMIENTO'; sub = R.rota ? 'Falta un rival para empezar' : 'Falta al menos un jugador en cada equipo para empezar'; }
     else if (J.fase === 'previa') { txt = 'LA PARTIDA EMPIEZA EN ' + Math.max(0, Math.ceil(((R.previa || 0) - ahoraMs()) / 1000)); sub = R.rota ? `El que pierde el round va a la cola · en ${Math.round(R.rota / 60)} minutos gana quien gane más rounds` : `Gana el equipo que llega a ${R.meta} rounds`; }
     else if (R.rota && eqYo(R) === 'cola' && J.fase !== 'final') { txt = `EN LA COLA · TE TOCA ${puesto(R) === 1 ? 'EN EL PRÓXIMO ROUND' : `EN ${puesto(R)} ROUNDS`}`; sub = R.mira ? `Mirando a ${R.mira.n} · clic para cambiar` : ''; }
     else if ((yo.vida <= 0 || R.vivo === false) && J.fase !== 'final') { txt = 'FUERA HASTA EL PRÓXIMO ROUND'; sub = R.mira ? `Mirando a ${R.mira.n} · clic para cambiar` : 'No queda nadie vivo de tu equipo'; }
@@ -510,11 +683,11 @@
   ci.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); ci.value = ''; cierraChat(); } });
   ci.addEventListener('keyup', e => e.stopPropagation());
   addEventListener('keydown', e => {
-    if (!J || !J.red || J.pausa || !cj.hidden || e.repeat) return;
+    if (!J || !J.red || J.rep || J.pausa || !cj.hidden || e.repeat) return;
     if ((e.code === 'KeyT' || e.code === 'KeyY') && !accion(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); cj.hidden = false; for (const k in T) T[k] = false; ent.fuego = false; setTimeout(() => ci.focus(), 0); }
   }, true);
   document.addEventListener('pointerlockchange', () => { if (!cj.hidden && J && J.red) cierraChat(); });
 
   const cuerpos = () => [...J.red.jug.values()].filter(b => b.id !== J.red.yo && (b.vida > 0 || performance.now() - (b.cayo || -1e9) < 4200) && b !== J.red.mira && b.buf.length);      // los recién caídos quedan tendidos un rato
-  window.D9ON = {paso, disparar, hud, vivo, pausa, cierra, salas, cuerpos};
+  window.D9ON = {paso, disparar, hud, vivo, pausa, cierra, salas, cuerpos, ver, pasoVer, irA: verIrA, mira: () => sigue(true)};
 })();
