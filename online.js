@@ -67,6 +67,13 @@
     const espera = setInterval(() => { if (MAPAS.length) { clearInterval(espera); salas(); } }, 200);
   }
 
+  // «Entrar» de un servidor en la portada (simulador.html#sala=ca1): lo deja elegido y entra. En el celular falta tocar Entrar, porque la pantalla completa necesita ese toque.
+  window.D9SALA = async id => {
+    for (let k = 0; k < 60 && !(MAPAS.length && SALAS.length); k++) await new Promise(ok => setTimeout(ok, 200));
+    const s = SALAS.find(x => x.id === id); if (!s || J) return; SEL = id; pinta();
+    if (!TACTIL && s.jug.length < s.max && mapaDe(s.mapa)) entrar(id);
+  };
+
   // ===================== conexión =====================
   async function entrar(id) {
     const b = $('#srv-e'); if (b) { b.disabled = true; b.textContent = 'Conectando…'; }
@@ -283,7 +290,7 @@
     }
     return L.map(i => P[i]);
   }
-  function ponEn(p, mira) { const yo = J.yo; Object.assign(yo, cuerpo(p), {vida: VIDA, armor: ARMOR, arma: 'rl', cd: 0, giro: Math.atan2(mira[1] - p[1], mira[0] - p[0]), sube: 0, golpe: 0, tele: 0, lgT: 0, agachado: false, ag: 0}); J.cohetes = J.cohetes.filter(c => c.de !== yo); }
+  function ponEn(p, mira) { const yo = J.yo; Object.assign(yo, cuerpo(p), {vida: VIDA, armor: ARMOR, arma: 'rl', pide: null, eA: '', tA: 0, tS: 1e6, tG: 0, gK: false, cd: 0, giro: Math.atan2(mira[1] - p[1], mira[0] - p[0]), sube: 0, golpe: 0, tele: 0, lgT: 0, agachado: false, ag: 0}); J.cohetes = J.cohetes.filter(c => c.de !== yo); }
   function spawnLibre() { const B = bases(Math.random() * 1e9), q = B.a.slice(); ponEn(q, B.b); }
   function ronda(R, m) {
     const B = bases(m.semilla), mi = m.lados[R.yo], P = J.nav.P;
@@ -326,7 +333,7 @@
     if (!todos.length) { R.mira = null; return; }
     if (!todos.includes(R.mira)) R.mira = todos[0];
     if (ent.fuego || baja('fuego')) { if (!R.clic) R.mira = todos[(todos.indexOf(R.mira) + 1) % todos.length]; R.clic = true; } else R.clic = false;
-    const b = R.mira, yo = J.yo; yo.w = b.w.slice(); yo.giro = b.giro; yo.sube = b.sube; yo.arma = b.arma; yo.ag = b.ag; yo.v = b.v.slice();
+    const b = R.mira, yo = J.yo; yo.w = b.w.slice(); yo.giro = b.giro; yo.sube = b.sube; yo.arma = b.arma; yo.pide = null; yo.ag = b.ag; yo.v = b.v.slice();
   }
   function otros(R, dt) {                         // los demás, entre los dos estados que les tocan
     const tr = ahoraMs() - ATRAS;
@@ -359,29 +366,30 @@
 
   // ===================== tiros =====================
   const enemigos = () => [...J.red.jug.values()].filter(b => b.id !== J.red.yo && b.vida > 0 && b.eq !== eqYo(J.red));
+  const solidos = () => [...J.red.jug.values()].filter(b => b.id !== J.red.yo && b.vida > 0);      // con quiénes se choca: con todos, como en Quake
   function pega(R, b, d, k, extra) { if (J.fase !== 'pelea' || d <= 0) return; manda(R, {t: 'hit', a: b.id, d: Math.round(d), k, ...extra}); }
   function primero(p, d, L) { let m = null; for (const b of enemigos()) { const t = choque(p, d, b, L); if (t != null && (!m || t < m[1])) m = [b, t]; } return m; }
   function disparar(o, apunta) {                  // solo los tuyos: tú decides a quién le pegaste y el servidor lo aplica
-    const R = J.red, k = o.arma, A = ARMAS[k], st = J.st.yo[k], p = ojo(o); if (R.vivo === false) return;
-    o.cd = A.c + Math.max(-.02, Math.min(0, o.cd)); tiro(o, k);
+    const R = J.red, k = o.arma, A = ARMAS[k], st = J.st.yo[k], p = cano(o, apunta), e = D9Q.empuje(apunta, A.d, A.emp); if (R.vivo === false) return;      // e: cuánto empuja cada acierto
+    tiro(o, k);
     if (A.vel) {
       let d = apunta; if (A.cae) { const v = [d[0], d[1], d[2] + .2], L = Math.hypot(...v); d = v.map(x => x / L); }
-      const ini = mas(mas(p, d, Math.min(18, pared(p, d, 24).L * .7)), [0, 0, 1], -6), off = mas(boca(o, d), ini, -1), id = ++J.ids, v = d.map(x => x * A.vel);
+      const ini = p, off = mas(boca(o, d), ini, -1), id = ++J.ids, v = d.map(x => x * A.vel);
       st.t++; lanzar(o, k, ini, v, off, id); manda(R, {t: 'tiro', k, ini: ini.map(Math.round), v: v.map(Math.round), off: off.map(Math.round), id}); return;
     }
     if (A.perd) {
       const n = new Map(), fins = [];
-      for (let i = 0; i < A.perd; i++) {
-        const d = abrir(apunta, A.abre), q = pared(p, d, 8192), h = primero(p, d, q.L), fin = mas(p, d, h ? h[1] : q.L);
+      for (const [i, d] of D9Q.perdigones(apunta).entries()) {      // los 20 perdigones, siempre en los mismos lugares
+        const q = pared(p, d, 8192), h = primero(p, d, q.L), fin = mas(p, d, h ? h[1] : q.L);
         if (h) n.set(h[0], (n.get(h[0]) || 0) + 1);
         if (i % 3 === 0) { bala(o, fin, d); fins.push(fin.map(Math.round)); } if (!h && q.n && i % 2) polvo(fin, q.n);
       }
-      st.t += A.perd; for (const [b, c] of n) { st.a += c; sangre(pecho(b), Math.min(10, c), 160); pega(R, b, c * A.d, k); marca(b, c * A.d, k); }
+      st.t += A.perd; for (const [b, c] of n) { st.a += c; sangre(pecho(b), Math.min(10, c), 160); pega(R, b, c * A.d, k, {e: e.map(x => Math.round(x * c))}); marca(b, c * A.d, k); }
       manda(R, {t: 'tiro', k, fins}); return;
     }
     st.t++;
-    const d = abrir(apunta, A.abre), q = pared(p, d, A.alcance || 8192), h = primero(p, d, q.L), fin = mas(p, d, h ? h[1] : q.L);
-    if (h) { st.a++; if (k !== 'lg' || Math.random() < .3) sangre(fin, k === 'rg' ? 12 : 3, 150); pega(R, h[0], A.d, k); marca(h[0], A.d, k); }
+    const d = D9Q.abre(apunta, A.abre), q = pared(p, d, A.alcance || 8192), h = primero(p, d, q.L), fin = mas(p, d, h ? h[1] : q.L);
+    if (h) { st.a++; if (k !== 'lg' || Math.random() < .3) sangre(fin, k === 'rg' ? 12 : 3, 150); pega(R, h[0], A.d, k, {e: e.map(Math.round)}); marca(h[0], A.d, k); }
     else if (q.n) { if (k === 'rg') { chispas(fin, q.n, A.col, 12, 220); mancha(fin, q.n, 9); } else if (k === 'lg') { if (Math.random() < .5) chispas(fin, q.n, A.col, 2, 160); } else if (k !== 'g') polvo(fin, q.n); }
     if (k === 'rg') railes(o, !!h);
     if (k !== 'g') rayo(o, fin, k, !!h, d);
@@ -411,42 +419,33 @@
     J.cohetes = J.cohetes.filter(c => {
       const A = ARMAS[c.arma], mio = c.de === J.yo; c.t += dt;
       const fin = (p, n, directo) => { if (mio) explotarRed(c, p, n, directo); else { R.yaExploto.add(c.id); if (R.yaExploto.size > 200) R.yaExploto.delete(R.yaExploto.values().next().value); estallido(c.id, c.arma, p, n); } return false; };
-      if (A.cae) {
-        if (c.t > A.mecha) return fin(c.p, c.quieta ? [0, 0, 1] : null);
-        if (c.quieta) { if (mio) for (const o of enemigos()) if (Math.hypot(o.w[0] - c.p[0], o.w[1] - c.p[1]) < RADIO + 6 && c.p[2] > o.w[2] - 8 && c.p[2] < o.w[2] + alto(o)) return fin(c.p, [0, 0, 1], o); return true; }
-        c.v[2] -= GRAV * dt;
-      }
-      const paso = Math.hypot(...c.v) * dt || 1e-6, d = c.v.map(x => x * dt / paso), sig = mas(c.p, d, paso); c.giro += paso * .014;
-      if (mio) { const h = primero(c.p, d, paso); if (h) return fin(mas(c.p, d, h[1]), null, h[0]); }
-      else if (J.yo.vida > 0 && c.de.eq !== eqYo(R)) { const t = choque(c.p, d, J.yo, paso); if (t != null) { c.p = mas(c.p, d, t); c.quieta = true; c.v = [0, 0, 0]; return c.t < 5; } }      // le llegó a uno: espera el estallido que manda quien disparó
-      const q = pared(c.p, d, paso + 3), n = q.n, en = n ? mas(c.p, d, Math.max(0, q.L - 3)) : null;
+      if (A.cae && c.t > A.mecha) return fin(c.p, c.quieta ? [0, 0, 1] : null);
+      if (c.quieta) { if (mio) for (const o of enemigos()) if (pisa(o, c.p)) return fin(c.p, [0, 0, 1], o); return c.t < (A.dura || 5); }
+      const [d, paso, n, en] = avanza(c, dt), sig = mas(c.p, d, paso), hay = n ? dist(c.p, en) : paso; c.giro += paso * .014;
+      if (mio) { const h = primero(c.p, d, hay); if (h) return fin(mas(c.p, d, h[1]), null, h[0]); }
+      else if (J.yo.vida > 0 && c.de.eq !== eqYo(R)) { const t = choque(c.p, d, J.yo, hay); if (t != null) { c.p = mas(c.p, d, t); c.quieta = true; c.v = [0, 0, 0]; return true; } }      // le llegó a uno: espera el estallido que manda quien disparó
       if (n) {
         if (!A.cae) return fin(en, n);
-        const vn = c.v[0] * n[0] + c.v[1] * n[1] + c.v[2] * n[2]; c.v = mas(c.v, n, -2 * vn).map(x => x * .65); c.p = mas(en, n, 1.5);
-        if (n[2] > .2 && Math.hypot(...c.v) < 60) { c.quieta = true; c.v = [0, 0, 0]; } else if (Math.abs(vn) > 60) son('escudo', {w: c.p}, {rate: 1.7, vol: clamp(Math.abs(vn) / 420, .25, .9)});
+        const f = rebote(c, en, n); if (!c.quieta && f > 60) son('escudo', {w: c.p}, {rate: 1.7, vol: clamp(f / 420, .25, .9)});
         return true;
       }
-      c.p = sig; estela(c, d, dt); return c.t < 5;
+      c.p = sig; estela(c, d, dt); return c.t < (A.dura || 5);
     });
   }
   function explotarRed(c, p, n, directo) {
     const R = J.red, k = c.arma, A = ARMAS[k], aire = directo && enAire(directo);
-    estallido(c.id, k, p, n); manda(R, {t: 'boom', id: c.id, k, p: p.map(Math.round), n: n && n.map(x => Math.round(x * 100) / 100)});
-    for (const o of [J.yo, ...enemigos()]) {
-      if (o.vida <= 0) continue;
-      const cc = pecho(o), dd = dist(cc, p), propio = o === J.yo;
-      if (dd >= A.radio + 10 && directo !== o) continue;
-      const q = clamp(1 - dd / (A.radio + 10), 0, 1), d = directo === o ? A.d : Math.round(A.splash * q);
-      const empuje = (propio ? 820 : 420) * Math.max(q, directo === o ? .5 : 0) * A.d / 100, v = mas(cc, p, -1), L = Math.hypot(...v) || 1, e = k === 'pg' ? [0, 0, 0] : [v[0] / L * empuje * .6, v[1] / L * empuje * .6, Math.max(0, v[2] / L + .6) * empuje];
-      if (propio) { if (!o.salto && k !== 'pg') { o.v = mas(o.v, e, 1); o.suelo = false; } continue; }      // rocket jump: sin daño propio, como en CA
-      if (d > 0) { if (!c.cuenta) { c.st.a++; c.cuenta = true; } pega(R, o, d, k, {e: e.map(Math.round)}); marca(o, d, k); if (directo === o && aire && k !== 'pg') { J.yo.aires = (J.yo.aires || 0) + 1; medalla(J.yo, J.yo.aires === 2 ? 'HOLYSHIT' : 'MIDAIR'); } }
+    estallido(c.id, k, n ? mas(p, n, 2) : p, n); manda(R, {t: 'boom', id: c.id, k, p: p.map(Math.round), n: n && n.map(x => Math.round(x * 100) / 100)});
+    const L = Math.hypot(...c.v);
+    for (const {o, d, e} of D9Q.explosion(A, p, n, L ? c.v.map(x => x / L) : null, J.yo, directo, [J.yo, ...enemigos()].filter(o => o.vida > 0), (a, b) => J.e.seVe(a, b))) {
+      if (o === J.yo) { empuja(o, e); continue; }      // rocket jump: sin daño propio, como en CA
+      if (!c.cuenta) { c.st.a++; c.cuenta = true; } pega(R, o, d, k, {e: e.map(Math.round)}); marca(o, d, k); if (directo === o && aire && k !== 'pg') { J.yo.aires = (J.yo.aires || 0) + 1; medalla(J.yo, J.yo.aires === 2 ? 'HOLYSHIT' : 'MIDAIR'); }
     }
   }
   function daño(R, m) {
     const a = m.a === R.yo ? J.yo : R.jug.get(m.a), de = m.de === R.yo ? J.yo : R.jug.get(m.de); if (!a) return;
     if (a === J.yo) {
       J.yo.vida = m.v; J.yo.armor = m.r; J.yo.golpe = Math.min(1, (J.yo.golpe || 0) + m.d / 60); if (de) J.yo.deDonde = Math.atan2(de.w[1] - J.yo.w[1], de.w[0] - J.yo.w[0]);
-      if (Array.isArray(m.e) && (m.e[0] || m.e[1] || m.e[2]) && !J.yo.salto) { J.yo.v = mas(J.yo.v, m.e, 1); if (m.e[2] > 0) J.yo.suelo = false; }
+      if (Array.isArray(m.e) && m.e.length === 3 && m.e.every(Number.isFinite)) empuja(J.yo, m.e);
       J.dmg.el += m.d;
     } else { a.vida = m.v; a.armor = m.r; if (de !== J.yo) a.flash = .12; }
     if (m.v > 0 && (m.d < 25 || !D9S.decir(habla(a), 'dolor', a === J.yo ? 'yo' : 'el', {corto: true, lugar: desde(a)}))) son('dolor', a, {vol: m.d >= 60 ? 1 : .6});
@@ -691,5 +690,5 @@
   document.addEventListener('pointerlockchange', () => { if (!cj.hidden && J && J.red) cierraChat(); });
 
   const cuerpos = () => [...J.red.jug.values()].filter(b => b.id !== J.red.yo && (b.vida > 0 || performance.now() - (b.cayo || -1e9) < 4200) && b !== J.red.mira && b.buf.length);      // los recién caídos quedan tendidos un rato
-  window.D9ON = {paso, disparar, hud, vivo, pausa, cierra, salas, cuerpos, ver, pasoVer, irA: verIrA, mira: () => sigue(true)};
+  window.D9ON = {paso, disparar, solidos, alcanza: (p, d, L) => !!primero(p, d, L), hud, vivo, pausa, cierra, salas, cuerpos, ver, pasoVer, irA: verIrA, mira: () => sigue(true)};
 })();

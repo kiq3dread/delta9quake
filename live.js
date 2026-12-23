@@ -15,7 +15,7 @@
   const css = document.createElement('style');
   css.textContent = '.lsav{display:inline-block;flex:none;width:16px;height:16px;border-radius:3px;object-fit:cover;vertical-align:middle;margin-right:.3rem;background:#1b2838;box-shadow:0 0 0 1px rgba(102,192,244,.35)}'
     + '.lsav.none{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1f3a52,#0f1923);color:#c7d5e0}.lsav.none svg{width:80%;height:80%}'
-    + '.srv-list li img.lsav{height:16px;margin-right:0}';
+    + '.srv-list li img.lsav{height:16px;margin-right:0}.srv-list li .lsav.none{margin:0}';
   document.head.append(css);
   const repintar = () => { if (lastData) { renderCards(lastData); renderMembers(lastData); } };
   fetch('stats.json').then(r => r.json()).then(d => { stats = d; (d.players || []).forEach(p => { if (esUrl(p.avatar)) FOTO[clave(p.name)] = p.avatar; }); repintar(); }).catch(() => {});
@@ -137,4 +137,40 @@
   }
   load();
   setInterval(load, 60000);
+
+  // ===== servidores PVP del Simulador Δ9 (portada) =====
+  // No son de Quake Live: se juegan en el navegador y los atiende servidor_online.py en el PC del clan. Se buscan igual que en online.js:
+  // primero la conexión directa y, si no responde, el túnel. Solo se consulta con la sección a la vista, cada 20 segundos.
+  const pvp = document.getElementById('pvpServers');
+  if (pvp) {
+    const DIRECTA = 'https://delta9.servebeer.com:27970', FASE = { espera: 'Esperando jugadores', previa: 'Por empezar', final: 'Terminando' }, PING = {};
+    let base = null, mapas = {}, salas = null, aLaVista = false, pidiendo = false;
+    const pide = async (u, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, { cache: 'no-store', signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } };
+    const deSalas = async b => { const u = b + '/salas', t0 = performance.now(), j = await pide(u, 4000), e = performance.getEntriesByName(u).filter(x => x.startTime >= t0 - 1 && x.requestStart > 0).pop();
+      const ms = Math.round(e ? e.responseStart - e.requestStart : performance.now() - t0); base = b; return (j.salas || []).map(s => ({ ...s, ms: PING[s.id] = Math.min(PING[s.id] ?? 1e9, ms) })); };
+    const mmss = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
+    const estado = s => FASE[s.fase] ? FASE[s.fase] + (s.rota ? ' · el que pierde va a la cola' : ` · gana el equipo que llega a ${s.meta}`)
+      : s.rota ? `Jugando · round ${s.ronda} · quedan ${mmss(s.reloj)}` : `Jugando · <b class="r">Rojo ${s.sc.rojo}</b> – <b class="b">${s.sc.azul} Azul</b>`;
+    function pintaPvp() {
+      if (!salas) { pvp.innerHTML = '<p class="srv-empty">Los servidores PVP no responden ahora. Prueba más rato.</p>'; return; }
+      pvp.innerHTML = salas.map(s => { const n = s.jug.length, lleno = n >= s.max, map = mapas[s.mapa] || s.mapa;
+        return `<div class="srv pv">
+          <img class="pv-m" src="mapas/mini/${esc(s.mapa)}.webp?v=1" width="300" height="200" alt="" loading="lazy" onerror="this.onerror=null;this.src='mapas/${esc(s.mapa)}.webp?v=1'">
+          <div class="srv-top"><span class="srv-dot"></span><b>${esc(s.nombre.replace(/^Δ9 · /, ''))}</b><span class="srv-mode">${s.rota ? 'RA3 1v1' : 'CA 4v4'}</span><a class="srv-btn" href="simulador.html#sala=${encodeURIComponent(s.id)}">${lleno ? 'Lleno · ver' : '▶ Entrar'}</a></div>
+          <div class="srv-meta"><span>Mapa <b>${esc(map)}</b></span><span><b>${n}</b>/${s.max} jugando · ping ${s.ms}</span></div>
+          <div class="srv-bar"><i style="width:${Math.round(n / s.max * 100)}%"></i></div>
+          <p class="srv-name">${estado(s)}</p>
+          ${n ? `<ul class="srv-list">${s.jug.map(j => `<li class="${j.eq === 'rojo' || j.eq === 'azul' ? j.eq : ''}">${foto(j.n)}${esc(j.n)}${j.eq === 'cola' ? '<span>en la cola</span>' : ''}</li>`).join('')}</ul>` : '<p class="srv-empty">Vacío · ¡sé el primero!</p>'}
+        </div>`; }).join('');
+    }
+    async function cargaPvp() {
+      if (pidiendo || !aLaVista || document.hidden) return; pidiendo = true;
+      try { salas = await deSalas(base || DIRECTA); }
+      catch { base = null; try { const j = await pide('/api/servers?online=1', 5000); salas = j.url ? await deSalas(j.url) : null; } catch { salas = null; } }
+      pidiendo = false; pintaPvp();
+    }
+    fetch('mapas-reales.json').then(r => r.json()).then(j => { mapas = j.nombres || {}; if (salas) pintaPvp(); }).catch(() => {});
+    new IntersectionObserver(l => { const si = l.some(x => x.isIntersecting), antes = aLaVista; aLaVista = si; if (si && !antes) cargaPvp(); }, { rootMargin: '500px' }).observe(pvp);
+    document.addEventListener('visibilitychange', cargaPvp); setInterval(cargaPvp, 20000);
+  }
 })();

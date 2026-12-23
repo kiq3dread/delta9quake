@@ -4,6 +4,25 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Portada: los servidores PVP del Simulador en la sección Servidores (`index.html`, `live.js?v=10`, `simulador.html`, `online.js?v=16`)**
+- Debajo de los de Quake Live y en violeta, «Δ9 Tetrahidrocannabinol PVP»: cada sala con su mapa, jugadores con su foto de Steam, ping y marcador. Se consulta solo con la sección a la vista, cada 20 segundos. El servidor del minijuego no cambia.
+- «Entrar» abre `simulador.html#sala=ca1` y entra a esa sala. En el celular la deja elegida y falta tocar Entrar, porque la pantalla completa necesita ese toque. Sin sesión pide entrar con Steam y vuelve a la misma sala.
+- Arreglo: en las tarjetas de servidores, el nick de quien no tiene foto de Steam se iba a la derecha.
+
+**Jugar: movimiento, gravedad y armas iguales a los del server Bot Training (`fisica.js`, nuevo; `choque.js?v=7`, `online.js?v=16`, `api/_beta/jugar.html`)**
+- `fisica.js` trae los valores y las cuentas del server: gravedad 800, velocidad 320, salto 275 (más alto si se encadena antes de medio segundo), roce, aceleración, bunny hop, agacharse, caída, empuje de cada arma y tiempos de disparo y de cambio de arma. Lo usan las partidas contra la IA, la torre y online, para ti y para el rival.
+- Se comparó con partidas grabadas del server, moviendo un personaje con las mismas teclas: en tramos de un cuarto de segundo, 98 de cada 100 terminan a menos de 1 unidad del jugador real. El daño de las explosiones coincide en 169 de 174 (3 puntos o menos de diferencia) y el de la armadura en las 2916 veces.
+- Armas: LG 6 por toque (antes 7) y alcance 768; escopeta con su dibujo fijo de perdigones; MG y HMG con su dispersión; granadas que rebotan y se detienen como allá; cambiar de arma toma 0,4 s; el guante solo se gasta si pega.
+- Los empujes (rocket jump, plasma, golpes) salen de la misma cuenta que el server. Los jugadores chocan entre ellos: ya no se atraviesan.
+- Jump pads: siempre la misma velocidad de lanzamiento y caída normal. Se quitó la caída lenta. Se sigue agarrando desde un poco más lejos (`PAD`).
+- **Cambia lo del 23-12 sobre subidas**: vuelven los límites del server, pendientes de hasta 45 grados y peldaños de hasta 22. En las que sí se suben no hay trabas.
+- El rival ya no se queda congelado en un borde donde falta el piso aprendido: mira también el piso del mapa.
+- Online: el servidor del minijuego no cambia. Única diferencia que queda: un escopetazo completo gasta 66 de armadura y en el Bot Training 80, porque esa cuenta la hace el servidor.
+- `simulador.html`: las peleas de «Armar pelea» usan el daño real de LG, RL y GL y la velocidad y el salto del server. Los pronósticos no se mueven (cada jugador se ajusta a su daño real por round).
+
+**Portada: Bot Training y La Torre más chicos (`index.html`)**
+- Temporada 1 pasa de 209 a 81 de alto en PC, en una sola franja con el mismo texto. La Torre pasa de 479 a 302, en tres columnas: el desafío y el premio, la torre, y el Top 5 con todos sus datos.
+
 **Simulador y chat: el mismo fondo y la misma transparencia en todas las ventanas**
 - La medida es la de las tarjetas de Estadísticas: `--card` (66 %) sobre la foto de Quake, con desenfoque. La usan ahora los servidores online, tu ficha, el rival y las opciones de Jugar, los menús y la tabla en vivo dentro del juego, la votación de mapa, el elector de mapas, las estadísticas finales, el detalle de una pelea y la ventana pequeña que se abre desde Estadísticas (`?mini=1`), que además repite la misma foto. Siguen sólidos la pantalla de la pelea y los dibujos de la Torre.
 - Las ventanas que van encima del juego o de otra página llevan más desenfoque, para que no se mezclen los textos. Medido: los cuadros por segundo no cambian.

@@ -153,6 +153,20 @@
   .srv-ok{font:700 .62rem 'Chakra Petch',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--green);padding-left:.5rem;border-left:1px solid rgba(74,222,107,.35)}
   .srv-ip.done{background:rgba(74,222,107,.22)}
   .srv{min-width:0}
+  /* servidores PVP del Simulador: en violeta, como todo lo del simulador, para no confundirlos con los de Quake Live */
+  .pvp{max-width:1180px;margin:1.6rem auto 0;text-align:left}
+  .pv-h{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .7rem;margin:0 0 .7rem}
+  .pv-h h3{font:700 1.15rem var(--display);letter-spacing:.05em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9)}.pv-h h3 b{color:#c9a8ff}
+  .pv-t{font:700 .66rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;background:#c9a8ff;color:#17102b;border-radius:3px;padding:.16rem .45rem}
+  .pv-h p{font-size:.85rem;flex:1 1 300px}.pv-h>a{font:600 .85rem var(--display);color:#c9a8ff;text-shadow:0 2px 10px rgba(0,0,0,.9)}.pv-h>a:hover{color:#fff}
+  .pv-g{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .srv.pv{display:grid;grid-template-columns:132px minmax(0,1fr);gap:.45rem 1rem;padding:.9rem 1rem;align-content:start;border-color:rgba(167,120,255,.45)}
+  .pv-m{grid-row:1/6;align-self:start;width:132px;height:88px;border-radius:8px;object-fit:cover;background:#0b0c10;border:1px solid var(--line)}
+  .pv .srv-bar i{background:linear-gradient(90deg,#6d3bff,#a94dff)}.pv .srv-top{font-size:.95rem;letter-spacing:.04em}.pv .srv-meta{gap:.6rem}.pv .srv-meta span:last-child{white-space:nowrap}.pv .srv-mode{white-space:nowrap;color:#c9a8ff;border-color:rgba(167,120,255,.5)}
+  .srv.pv .srv-btn{background:linear-gradient(90deg,#6d3bff,#a03df5);border-color:transparent}
+  .pv .srv-list li::before{content:"";width:3px;height:14px;border-radius:2px;background:#8b919b}.pv .srv-list li.rojo::before{background:#ff6b5b}.pv .srv-list li.azul::before{background:#4ea1ff}
+  @media(max-width:860px){.pv-g{grid-template-columns:1fr}}
+  @media(max-width:480px){.srv.pv{grid-template-columns:84px minmax(0,1fr);gap:.4rem .75rem;padding:.8rem}.pv-m{width:84px;height:56px;grid-row:1}.pv .srv-top{font-size:.9rem;flex-wrap:wrap;gap:.4rem .5rem}.pv .srv-top b{flex:1 0 calc(100% - 20px)}.pv .srv-top .srv-mode{margin-left:0}.srv.pv .srv-top .srv-btn{margin-left:auto}.pv>:nth-child(n+3){grid-column:1/-1}}
   .srv-ip{max-width:100%}
   @media (max-width:480px){.srv-ip{gap:.35rem;padding:.4rem .55rem}.srv-ip code{font-size:.7rem;letter-spacing:0}.srv-ok{padding-left:.35rem}}
 
@@ -302,13 +316,14 @@
   footer .ft-slogan{color:var(--muted);font-style:italic}
 
   /* cartel Temporada 1 del Bot Training (2026-12-17) */
-  .temp1{position:relative;display:grid;justify-items:center;gap:.45rem;text-align:center;text-decoration:none;color:#f3f1ec;margin:0 0 1.6rem;padding:1.5rem 1.2rem 1.3rem;border:1px solid rgba(255,176,32,.6);border-radius:12px;background:linear-gradient(135deg,rgba(255,176,32,.2),rgba(20,21,24,.92) 55%,rgba(74,222,107,.12));box-shadow:0 0 30px rgba(255,176,32,.14);transition:box-shadow .2s,transform .2s}
+  .temp1{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.15rem 1.6rem;text-decoration:none;color:#f3f1ec;margin:0 0 1rem;padding:.7rem 1.2rem;border:1px solid rgba(255,176,32,.6);border-radius:12px;background:linear-gradient(135deg,rgba(255,176,32,.2),rgba(20,21,24,.92) 55%,rgba(74,222,107,.12));box-shadow:0 0 30px rgba(255,176,32,.14);transition:box-shadow .2s,transform .2s}
   .temp1:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(255,176,32,.32)}
-  .t1-tag{font:700 .68rem 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#0b0c0f;background:#ffb020;padding:.22rem .6rem;border-radius:4px}
-  .t1-tit{font:700 clamp(1.9rem,7vw,3.2rem)/1.05 'Chakra Petch',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffb020;text-shadow:0 0 18px rgba(255,176,32,.45)}
-  .t1-sub{font-size:1rem;line-height:1.5} .t1-sub b{color:#4ade6b;white-space:nowrap}
-  .t1-fecha{font:500 .82rem 'JetBrains Mono',monospace;color:#d6d4cf}
-  .t1-go{font:700 .9rem 'Chakra Petch',sans-serif;letter-spacing:.06em;color:#ffb020}
+  .t1-tag{justify-self:start;font:700 .64rem 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#0b0c0f;background:#ffb020;padding:.14rem .5rem;border-radius:4px}
+  .t1-tit{grid-column:1;font:700 clamp(1.45rem,5vw,1.85rem)/1.1 'Chakra Petch',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffb020;text-shadow:0 0 18px rgba(255,176,32,.45)}
+  .t1-sub{grid-area:1/2;font-size:.95rem;line-height:1.4} .t1-sub b{color:#4ade6b;white-space:nowrap}
+  .t1-fecha{grid-area:2/2;font:500 .8rem 'JetBrains Mono',monospace;color:#d6d4cf}
+  .t1-go{grid-area:1/3/3/4;font:700 .9rem 'Chakra Petch',sans-serif;letter-spacing:.06em;color:#ffb020}
+  @media(max-width:760px){.temp1{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem;padding:.75rem 1rem}.t1-tit{grid-area:1/1}.t1-tag{grid-area:1/2;justify-self:end}.t1-sub{grid-area:2/1/3/3;font-size:.9rem}.t1-fecha{grid-area:3/1/4/3;font-size:.66rem;letter-spacing:-.02em}.t1-go{grid-area:4/1/5/3;font-size:.85rem}.t1-tag{white-space:nowrap}}
 
   /* boton Historia (spoiler) */
   .hist{margin:0 auto;text-align:center}
@@ -475,27 +490,30 @@
 @media (min-width:861px) and (max-width:1120px){.nav{font-size:.7rem;letter-spacing:.04em;gap:1rem}}
 @media (min-width:861px) and (max-width:960px){.nav{font-size:.66rem;letter-spacing:0;gap:.8rem}}
   /* desafío: la Torre Δ9. La escena y el recuadro son de torre.js y torre.css; el juego está en simulador.html#torre y los récords salen de /api/jugadas?torre=top */
-  .torre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr) minmax(0,.9fr);align-items:center;min-height:470px;margin:0 0 1.6rem;border:1px solid rgba(169,77,255,.6);box-shadow:0 0 44px rgba(130,60,255,.22);transition:border-color .25s,box-shadow .25s}
+  .torre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.84fr) minmax(0,1.1fr);align-items:center;min-height:0;margin:0 0 1.6rem;border:1px solid rgba(169,77,255,.6);box-shadow:0 0 34px rgba(130,60,255,.2);transition:border-color .25s,box-shadow .25s}
   .torre:hover{border-color:#c9a8ff;box-shadow:0 0 60px rgba(150,80,255,.4)}
-  .torre .d9t-c{--x:.52;--zona:.4}.torre::before{background:linear-gradient(90deg,rgba(8,7,16,.93),rgba(8,7,16,.84) 31%,transparent 40%,transparent 64%,rgba(8,7,16,.72) 74%)}
-  .torre .d9t-x{width:auto;padding-right:.4rem}.torre .d9t-x p{font-size:.98rem}.torre .d9t-x p b{white-space:nowrap}
-  .torre .d9t-go{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}.torre .d9t-go::after{content:'';position:absolute;inset:0;z-index:1}
-  .tr-top{grid-column:3;padding:1.4rem 1.5rem 1.4rem .3rem}
-  .tr-top h3{font:700 1.05rem var(--display);letter-spacing:.05em;text-transform:uppercase;color:#fff;margin:0 0 .7rem}.tr-top h3 b{color:#ffb020}
-  .tr-top ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
-  .tr-top li{--m:#9a8ac8;--f:34px;display:grid;grid-template-columns:1.9rem 40px minmax(0,1fr) auto;gap:.25rem .6rem;align-items:center;padding:.36rem .7rem .42rem .4rem;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--m) 26%,transparent),transparent 62%),rgba(11,10,18,.84);border:1px solid color-mix(in srgb,var(--m) 65%,transparent)}
-  .tr-top li:nth-child(1){--m:#ffb020;--f:40px;padding-block:.55rem;box-shadow:0 0 18px rgba(255,176,32,.28)}.tr-top li:nth-child(2){--m:#c3cbd6}.tr-top li:nth-child(3){--m:#d08a52}
-  .tr-n{font:700 1.5rem/1 var(--display);color:var(--m);text-align:center}
+  .torre .d9t-c{--x:.482;--zona:.3}.torre::before{background:linear-gradient(90deg,rgba(8,7,16,.93),rgba(8,7,16,.84) 31%,transparent 37%,transparent 60%,rgba(8,7,16,.72) 66%)}
+  .torre .d9t-x{width:auto;gap:.5rem;padding:.9rem .5rem .9rem 1.2rem}.torre h2{font-size:clamp(1.6rem,3vw,2.1rem)}.torre .d9t-x p{font-size:.92rem;line-height:1.42}.torre .d9t-x p b{white-space:nowrap}
+  .torre .d9t-x .d9t-premio{flex-wrap:nowrap;gap:.5rem;align-self:stretch;padding:.3rem .35rem .3rem .55rem;font-size:.84rem;line-height:1.3}.torre .d9t-premio svg{width:20px;height:20px}
+  .torre .d9t-premio .d9t-av{flex:0 0 52%;min-height:0;padding:13px 9px 5px 4px}.torre .d9t-x .d9t-premio b{white-space:normal}
+  .torre .d9t-go{min-height:44px;padding:.45rem 1.2rem;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}.torre .d9t-go::after{content:'';position:absolute;inset:0;z-index:1}
+  .tr-top{grid-column:3;padding:.8rem 1.1rem .7rem .2rem}
+  .tr-top h3{font:700 .95rem var(--display);letter-spacing:.05em;text-transform:uppercase;color:#fff;margin:0 0 .4rem}.tr-top h3 b{color:#ffb020}
+  .tr-top ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.25rem}
+  .tr-top li{--m:#9a8ac8;--f:30px;display:grid;grid-template-columns:1.4rem 32px minmax(0,1fr) 74px;gap:.12rem .55rem;align-items:center;padding:.2rem .6rem .2rem .35rem;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--m) 26%,transparent),transparent 62%),rgba(11,10,18,.84);border:1px solid color-mix(in srgb,var(--m) 65%,transparent)}
+  .tr-top li:nth-child(1){--m:#ffb020;box-shadow:0 0 16px rgba(255,176,32,.28)}.tr-top li:nth-child(2){--m:#c3cbd6}.tr-top li:nth-child(3){--m:#d08a52}
+  .tr-top .tr-n,.tr-top .tr-f,.tr-top .tr-q{grid-row:1/3}.tr-top .tr-p{grid-area:1/4;justify-self:end}.tr-top .tr-b{grid-area:2/4}
+  .tr-n{font:700 1.25rem/1 var(--display);color:var(--m);text-align:center}
   .tr-f{width:var(--f);height:var(--f);justify-self:center;border-radius:7px;overflow:hidden;display:grid;place-items:center;background:#1e2230;border:1px solid var(--m);color:#8b93a0;font:700 1rem var(--body)}.tr-f img{width:100%;height:100%;object-fit:cover;display:block}
-  .tr-q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-weight:700;line-height:1.3}.tr-q small{display:block;color:#aaa6b8;font-weight:400;font-size:.74rem;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.tr-q small b{color:#fff;font-weight:700}
-  .tr-top li:not(.libre) .tr-q{grid-column:3/-1;grid-row:1}.tr-top li:not(.libre) .tr-p{grid-column:4;grid-row:1;align-self:start}.tr-k{display:block;overflow:hidden;text-overflow:ellipsis;padding-right:4rem}
-  .tr-p{font:700 1.05rem var(--display);color:#c9a8ff;white-space:nowrap}.tr-p.ok{color:#ffb020}
-  .tr-b{grid-column:3/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.tr-b i{height:4px;border-radius:2px;background:rgba(255,255,255,.14)}.tr-b i.si{background:var(--m)}
+  .tr-q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-weight:700;font-size:.93rem;line-height:1.25}.tr-q small{display:block;color:#aaa6b8;font-weight:400;font-size:.74rem;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.tr-q small b{color:#fff;font-weight:700}
+  .tr-k{display:block;overflow:hidden;text-overflow:ellipsis}
+  .tr-p{font:700 .95rem/1.1 var(--display);color:#c9a8ff;white-space:nowrap}.tr-p.ok{color:#ffb020}
+  .tr-b{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.tr-b i{height:4px;border-radius:2px;background:rgba(255,255,255,.14)}.tr-b i.si{background:var(--m)}
   .tr-top li.libre{border-style:dashed}.libre .tr-f{border-style:dashed;background:none;color:var(--m)}.libre .tr-q{color:#cfcada;font-weight:600}
-  .tr-pie{margin-top:.6rem;color:#aaa6b8;font-size:.78rem}
-  @media(max-width:1000px) and (min-width:761px){.torre{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.torre .d9t-c{--x:.76;--zona:.46;height:440px}.torre .d9t-x{min-height:430px;justify-content:center}.torre::before{background:linear-gradient(90deg,rgba(8,7,16,.92),rgba(8,7,16,.7) 42%,transparent 60%),linear-gradient(180deg,transparent 380px,#0d0b16 440px)}.tr-top{grid-column:1/-1;padding:0 1.5rem 1.4rem}}
-  @media(max-width:760px){.torre{display:block;min-height:0}.torre .d9t-c{--x:.5;--zona:.94}.torre::before{background:linear-gradient(180deg,transparent 288px,#0d0b16 318px)}.torre .d9t-x{padding-right:1.1rem}.tr-top{padding:0 1.1rem 1.2rem}}
-  @media(max-width:480px),(min-width:1001px) and (max-width:1240px){.tr-w{display:none}.tr-k{padding-right:3.4rem}}
+  .tr-pie{margin-top:.35rem;color:#aaa6b8;font-size:.74rem}
+  @media(max-width:1000px) and (min-width:761px){.torre{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.torre .d9t-c{--x:.77;--zona:.42;height:270px}.torre .d9t-x{min-height:262px;justify-content:center}.torre::before{background:linear-gradient(90deg,rgba(8,7,16,.92),rgba(8,7,16,.7) 46%,transparent 58%),linear-gradient(180deg,transparent 225px,#0d0b16 268px)}.tr-top{grid-column:1/-1;padding:0 1.2rem .9rem}}
+  @media(max-width:760px){.torre{display:block;padding-top:196px}.torre .d9t-c{height:190px;--x:.5;--zona:.94}.torre::before{background:linear-gradient(180deg,transparent 160px,#0d0b16 190px)}.torre .d9t-x{padding:0 1rem .8rem}.tr-top{padding:0 1rem .9rem}.torre .d9t-premio .d9t-av{flex-basis:50%}}
+  @media(max-width:480px){.tr-w{display:none}.tr-top li{grid-template-columns:1.1rem 30px minmax(0,1fr) 46px;gap:.12rem .4rem;padding-right:.45rem}.tr-q small{font-size:.7rem}.tr-p{font-size:.88rem}.tr-b{gap:2px}}
 </style>
 </head>
 <body>
@@ -534,8 +552,8 @@
     <div class="d9t-x">
       <span class="d9t-tag">Desafío del simulador</span>
       <h2 id="torre-t">La Torre <b>Δ9</b></h2>
-      <p>Sube <b>7 pisos</b> peleando contra 7 jugadores del server, del más fácil al más difícil. Cada piso es al mejor de 3 y tienes <b>una sola vida</b>.</p>
-      <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Conquista la torre y desbloqueas <b>6 avatares exclusivos</b>.</span><span class="d9t-av" role="img" aria-label="Militar, Lagarto, Hippie, Punk, Cagabundo y Policía"></span></p>
+      <p><b>7 pisos</b> contra 7 jugadores del server, del más fácil al más difícil. Cada piso al mejor de 3 y con <b>una sola vida</b>.</p>
+      <p class="d9t-premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zm0 4H5v1a2 2 0 0 0 1 1.700zm12 0v2.700A2 2 0 0 0 19 8V7z"/></svg><span>Conquístala y ganas <b>6 avatares exclusivos</b></span><span class="d9t-av" role="img" aria-label="Militar, Lagarto, Hippie, Punk, Cagabundo y Policía"></span></p>
       <a class="d9t-go" href="simulador.html#torre">Entrar al desafío</a>
     </div>
     <div class="tr-top" id="torreTop"><h3>Top 5 de la <b>Torre</b></h3><p class="tr-pie">Cargando…</p></div>
@@ -576,6 +594,10 @@
   <h2>Únete a la arena</h2>
   <p>Nuestros servidores en Chile · estado en vivo <span id="liveUpdated" class="live-up"></span></p>
   <div class="servers" id="liveServers"><p class="srv-empty">Consultando servidores…</p></div>
+  <div class="pvp">
+    <div class="pv-h"><h3>Δ9 Tetrahidrocannabinol <b>PVP</b></h3><span class="pv-t">Simulador Δ9™</span><p>Contra gente de verdad, en el navegador y sin instalar Quake. Se entra con Steam.</p><a href="simulador.html#jugar">Ver en el simulador →</a></div>
+    <div class="pv-g" id="pvpServers"><p class="srv-empty">Consultando servidores…</p></div>
+  </div>
 </section>
 
 <div class="lower">
@@ -745,7 +767,7 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
   if (document.readyState === 'complete') escena(); else addEventListener('load', escena);
 })();
 </script>
-<script src="live.js?v=9"></script>
+<script src="live.js?v=10"></script>
 <script src="menu.js?v=1"></script>
 <script src="discord.js?v=5"></script>
 <script src="chat.js?v=4"></script>

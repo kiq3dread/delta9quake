@@ -597,12 +597,12 @@ main:not(.real) #reales{display:none!important}
 // ===================== datos =====================
 const PARAM = new URLSearchParams(location.search), MINI = PARAM.get('mini') === '1';
 const MIN_PARTIDAS = 3, PRIOR = 5, ROUNDS = 10, EHP = 325, T_ROUND = 28, MAX_T = 120, DT = 0.1, NSIM = MINI ? 200 : 500;
-const ARMAS = {      // c: segundos entre disparos, d: daño por acierto, vuelo: segundos hasta llegar (0 = instantánea)
-  lg: {c: .1, d: 14, vuelo: 0, nom: 'LG', col: '#9fd8ff'},
+const ARMAS = {      // c: segundos entre disparos, d: daño por acierto (los del server Bot Training; RL y GL llegan a 100 en directo), vuelo: segundos hasta llegar (0 = instantánea)
+  lg: {c: .1, d: 12, vuelo: 0, nom: 'LG', col: '#9fd8ff'},
   rg: {c: 1.5, d: 80, vuelo: 0, nom: 'RG', col: '#5ef08a'},
-  rl: {c: .8, d: 85, vuelo: .35, nom: 'RL', col: '#ff7a4d'},
+  rl: {c: .8, d: 87, vuelo: .35, nom: 'RL', col: '#ff7a4d'},
   sg: {c: 1, d: 100, vuelo: 0, nom: 'SG', col: '#ffd23f'},
-  gl: {c: .8, d: 80, vuelo: .5, nom: 'GL', col: '#8ad35f'},
+  gl: {c: .8, d: 87, vuelo: .5, nom: 'GL', col: '#8ad35f'},
   pg: {c: .1, d: 20, vuelo: .2, nom: 'PG', col: '#8fa8ff'},
   mg: {c: .1, d: 5, vuelo: 0, nom: 'MG', col: '#e8e8e8'}
 };
@@ -2455,7 +2455,7 @@ function moverPiso(dt) {
     if (!b.salto && (b.tm <= 0 || !b.ruta.length || (f.oculto > 0) !== b.huye)) {
       b.huye = f.oculto > 0; b.ruta = nav.ruta(nav.cerca(...w), meta(f, o)); b.tm = .9 + Math.random() * 1.3;
     }
-    const x0 = w[0], y0 = w[1], rapido = (f.fase === 'pelea' ? 270 : 350) * (b.dash > 0 ? 1.9 : 1); b.dash = Math.max(0, b.dash - dt);
+    const x0 = w[0], y0 = w[1], rapido = 320 * (b.dash > 0 ? 1.9 : 1); b.dash = Math.max(0, b.dash - dt);
     b.va += (rapido - b.va) * Math.min(1, dt * 8);
     if (b.salto) {                                         // en el aire entre dos pisos
       const s = b.salto; s.t += dt; const k = Math.min(1, s.t / s.T);
@@ -2485,7 +2485,7 @@ function moverPiso(dt) {
       // saltitos: solo esquivando mientras pelea (más los que pelean saltando); el artillero, con rocket
       if (!b.alza && !b.vz && f.fase === 'pelea') {
         if (f.p.arq === 'artillero' && (b.golpe > 0 || Math.random() < dt * .22)) { b.vz = 520; b.golpe = 0; explosion(b.x, b.y - 4, true, [w[0], w[1], w[2] + 4]); son('boom', b, {vol: .6, rate: 1.15}); if (HAB) decir(f, 'poder'); }
-        else if (Math.random() < dt * (.15 + .35 * Q.salta)) { b.vz = 270; son('salto', b, {rate: tono(f)}); }
+        else if (Math.random() < dt * (.15 + .35 * Q.salta)) { b.vz = 275; son('salto', b, {rate: tono(f)}); }
       }
       if (b.vz || b.alza) { b.vz -= 800 * dt; b.alza += b.vz * dt; if (b.alza <= 0) { b.alza = 0; b.vz = 0; } }
     }
@@ -2664,6 +2664,7 @@ function elegirReal(id, ya, solo) {                              // ya: partir d
 const retratosReales = () => { if (REAL) document.querySelectorAll('#cab canvas').forEach(c => { const p = REAL[c.dataset.l][+c.dataset.i]; retrato(c, c.dataset.l, personajeDe(p), p.tipo); }); };
 // El juego (api/jugar.js, ya no hay página /jugar aparte) va en un marco: su menú se ve como parte de la página y, al jugar, el marco ocupa toda la pantalla.
 let IR_TORRE = location.hash === '#torre';      // desde la portada: abre Jugar y baja hasta el desafío de la torre
+let IR_SALA = (location.hash.match(/^#sala=([a-z0-9]{1,12})$/) || [])[1] || null;      // desde la portada: abre Jugar y entra a ese servidor PVP
 function bajaA(y) {                                          // y(): a qué altura queda. Si la página se corre mientras termina de cargar, vuelve a apuntar; si la persona ya se movió, la deja
   let suyo = false; ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(e => addEventListener(e, () => suyo = true, {once: true, passive: true}));
   [300, 1300, 2600].forEach(ms => setTimeout(() => { if (!suyo && Math.abs(scrollY - y()) > 12) scrollTo({top: y(), behavior: 'smooth'}); }, ms));
@@ -2676,6 +2677,7 @@ function jugarDentro() {
     if (!menu || !juego) { f.remove(); $('#jgo').hidden = true; $('#jonline').hidden = false; return; }      // sesión vencida o error: queda la presentación, con su botón
     const alto = () => { if (menu.offsetHeight) caja.style.height = menu.offsetHeight + 'px'; }; new f.contentWindow.ResizeObserver(alto).observe(menu); alto();
     const t = IR_TORRE && d.getElementById('torre'); IR_TORRE = false; if (t) bajaA(() => f.getBoundingClientRect().top + scrollY + t.getBoundingClientRect().top - 70);
+    const sala = IR_SALA, s = sala && d.getElementById('srv'); IR_SALA = null; if (s && f.contentWindow.D9SALA) { f.contentWindow.D9SALA(sala); bajaA(() => f.getBoundingClientRect().top + scrollY + s.getBoundingClientRect().top - 70); }
     let y = 0; new f.contentWindow.MutationObserver(() => { const ya = !juego.hidden, r = document.documentElement; if (ya === r.classList.contains('en-juego')) return; if (ya) y = scrollY; r.classList.toggle('en-juego', ya); if (!ya) { scrollTo({top: y, behavior: 'instant'}); setTimeout(cargarOnline, 1500); } }).observe(juego, {attributes: true, attributeFilter: ['hidden']});
   };
   $('#jonline').hidden = true; $('#jgo').hidden = false; caja.append(f);
@@ -2684,7 +2686,7 @@ function cambiarModo(x) {
   MODO = x; const cl = document.querySelector('main').classList; cl.toggle('real', x === 'real'); cl.toggle('jugar', x === 'jugar');
   document.querySelectorAll('#modos button').forEach(b => { const si = b.dataset.modo === x; b.classList.toggle('on', si); b.setAttribute('aria-selected', si); });
   if (x === 'jugar') { REAL = null; $('#cab').hidden = true; $('#jonline').hidden = !!$('#jgo-c').firstChild; trabajo++; reiniciarArena(); history.replaceState(null, '', '#jugar');
-    SESION.then(() => { if (YO.logged) return jugarDentro(); $('#jon-ir').href = '/api/steam/login?next=' + encodeURIComponent(IR_TORRE ? '/simulador.html#torre' : '/simulador.html#jugar'); $('#jon-n').textContent = 'Para jugar se entra con Steam.';
+    SESION.then(() => { if (YO.logged) return jugarDentro(); $('#jon-ir').href = '/api/steam/login?next=' + encodeURIComponent(IR_TORRE ? '/simulador.html#torre' : IR_SALA ? '/simulador.html#sala=' + IR_SALA : '/simulador.html#jugar'); $('#jon-n').textContent = 'Para jugar se entra con Steam.';
       const t = $('#jontorre'); D9T.premio(t); if (!t.querySelector('.d9t-c')) D9T.escena(t, {pisos: () => D9T.muestra(D9T.lista(D, ELEGIDOS))});
       if (IR_TORRE) { IR_TORRE = false; bajaA(() => t.getBoundingClientRect().top + scrollY - 80); } }); }
   else if (x === 'real') { pintarReales(); if (!REAL) { trabajo++; reiniciarArena(); history.replaceState(null, '', '#partidas'); } }
@@ -2779,7 +2781,7 @@ function arrancar() {
     const va = location.hash.slice(1);                     // #partidas abre el apartado; #partida=ID, además, esa partida
     if (!leerHash()) { N = 1; await Promise.race([SESION, new Promise(r => setTimeout(r, 2500))]); if (!peleaInicial()) azar(); }      // si la sesión no responde, al azar
     $('#modos').hidden = false; pintarMapas(); cambiarModo('armar');
-    if (va === 'jugar' || va === 'torre') cambiarModo('jugar');
+    if (va === 'jugar' || va === 'torre' || IR_SALA) cambiarModo('jugar');
     if (va.startsWith('partida')) { cambiarModo('real');
       if (elegirReal(+new URLSearchParams(va).get('partida'))) document.fonts.ready.then(() => setTimeout(() => { if (scrollY < 40) $('#cab').scrollIntoView({block: 'start'}); }, 150));      // un link a una partida baja hasta ella
     }

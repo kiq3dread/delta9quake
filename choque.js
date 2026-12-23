@@ -32,12 +32,12 @@
       return false;
     };
     const libre = p => !cada(p, p, P => { for (const n of P) if (n[0] * p[0] + n[1] * p[1] + n[2] * p[2] - n[3] > -.01) return false; return true; });
-    function traza(p, q) {
+    function traza(p, q, menos = 0) {              // menos: con el cuerpo así de más angosto
       let m = 1, nm = null;
       cada(p, q, P => {
         let en = -1, sale = 1, ne = null, fuera = false;
         for (const n of P) {
-          const a = n[0] * p[0] + n[1] * p[1] + n[2] * p[2] - n[3], b = n[0] * q[0] + n[1] * q[1] + n[2] * q[2] - n[3];
+          const k = n[3] - (menos && menos * (Math.abs(n[0]) + Math.abs(n[1]))), a = n[0] * p[0] + n[1] * p[1] + n[2] * p[2] - k, b = n[0] * q[0] + n[1] * q[1] + n[2] * q[2] - k;
           if (a > 0) fuera = true; if (a > 0 && (b >= EPS || b >= a)) return false; if (a <= 0 && b <= 0) continue;
           if (a > b) { const t = Math.max(0, (a - EPS) / (a - b)); if (t > en) { en = t; ne = n; } } else sale = Math.min(sale, (a + EPS) / (a - b));
         }
@@ -100,7 +100,7 @@
       for (const q of L) { const x = (q[0] + .5) * lado, y = (q[1] + .5) * lado, z = q[2] * alto; for (const [i, j] of O) { const h = piso([x + i, y + j, z], 20, 24); if (h !== null && (!vale || vale([x + i, y + j, h]))) { M.push(q); C.push([x + i, y + j, h]); break; } } }
       return [M, C];
     }
-    return {traza, libre: (p, ag) => con(ag, () => libre(p)), piso, mover: (o, dt, grav, tope, paso) => con(o.agachado, () => mover(o, dt, grav, tope, paso)), saca: (p, ag) => con(ag, () => saca(p)), celdas, hasta, n: S.length};
+    return {traza, con, libre: (p, ag) => con(ag, () => libre(p)), piso, mover: (o, dt, grav, tope, paso) => con(o.agachado, () => mover(o, dt, grav, tope, paso)), saca: (p, ag) => con(ag, () => saca(p)), celdas, hasta, n: S.length};
   }
   const punto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], resta = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const unidad = a => { const m = Math.hypot(...a); return m < 1e-6 ? null : [a[0] / m, a[1] / m, a[2] / m]; };
