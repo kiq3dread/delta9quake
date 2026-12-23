@@ -10,6 +10,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 **Miembros: quien se cambia el nombre en QuakeClub ya no sale dos veces (`api/clan.js`, `stats.html`)**
 - «Mike» era MikeDaniels con otro nombre en QuakeClub y la página lo sumaba como alguien nuevo, con una tarjeta casi vacía. Ahora se unen por cuenta: `/api/clan` manda la misma huella (`sh`) de `stats.json`, nunca el Steam ID. Se muestra el nombre que ya usa la página.
 
+**Portada: nuevo arte del clan (`index.html`, `img/banner-thc6.webp`)**
+- Reemplaza a `banner-thc5.webp` (borrado). Mismo tamaño (2400×1210) y alineado con el anterior: el logo, el letrero verde y los soldados caen en el mismo lugar, así que no cambia nada de los estilos.
+- Tono algo más oscuro, sobre todo arriba, para que se lean el menú y los textos. Se quitó el difuminado de los costados: el arte llega nítido hasta los bordes; abajo sigue fundiéndose con la página. El demonio flotante se achicó y se bajó un poco: en su lugar original quedaba cortado detrás del menú.
+
 **Miembros: tarjetas más chicas y partidas en el server Delta 9 (`stats.html`)**
 - Dato nuevo en cada tarjeta: «Partidas server Δ9», las que jugó en los servidores del clan en el modo elegido (`players[].modes[modo].matches`), debajo de las de QuakeClub.
 - En PC caben 5 por fila en vez de 4 y miden 343 px de alto en vez de 455. En celular, 204 en vez de unos 385: los datos van al lado del hexágono.
