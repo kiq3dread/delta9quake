@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T01:33:50Z",
+ "updated": "2026-12-23T01:39:15Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -15353,10 +15353,10 @@
      "games": 846
     },
     "bot": {
-     "elo": 829.3180582909523,
+     "elo": 849.6924487519459,
      "rango": 0,
-     "partidas": 2,
-     "ganadas": 1,
+     "partidas": 3,
+     "ganadas": 2,
      "nivelMax": 5
     }
    },
@@ -15551,7 +15551,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-23T01:33:47Z",
+   "lastPlayed": "2026-12-23T01:39:12Z",
    "favMode": "ca",
    "aliases": [
     "yisus (AFK)"
@@ -28388,10 +28388,10 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1443,
    "bot": {
-    "elo": 829.3180582909523,
+    "elo": 849.6924487519459,
     "rango": 0,
-    "partidas": 2,
-    "ganadas": 1,
+    "partidas": 3,
+    "ganadas": 2,
     "nivelMax": 5
    }
   },
@@ -28458,7 +28458,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 12,
+  "matches": 13,
   "players": [
    {
     "id": 33,
@@ -28484,17 +28484,17 @@
     "id": 75,
     "name": "yisus",
     "sh": "c60af8ef96792f35035e",
-    "matches": 3,
-    "wins": 2,
+    "matches": 4,
+    "wins": 3,
     "losses": 1,
-    "kills": 26,
-    "deaths": 13,
-    "dmgPerRound": 278,
-    "acc": 35.4,
+    "kills": 36,
+    "deaths": 15,
+    "dmgPerRound": 286,
+    "acc": 36.6,
     "nivelMax": 5,
     "rank": 0,
     "rankName": "Sin rango",
-    "elo": 829,
+    "elo": 850,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -28543,13 +28543,37 @@
   ],
   "recent": [
    {
+    "date": "2026-12-23T01:39:12Z",
+    "map": "thunderstruck",
+    "scoreRed": 2,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 249,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 75,
+      "name": "yisus",
+      "sh": "c60af8ef96792f35035e",
+      "kills": 10,
+      "deaths": 2,
+      "dmg": 3754,
+      "dmgTaken": 2788,
+      "acc": 42.3,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-23T01:33:47Z",
     "map": "thunderstruck",
     "scoreRed": 1,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 242,
-    "level": 10,
+    "level": 5,
     "quit": null,
     "players": [
      {
@@ -28775,14 +28799,78 @@
   ],
   "history": [
    {
-    "n": 12,
-    "date": "2026-12-23T01:33:47Z",
+    "n": 13,
+    "date": "2026-12-23T01:39:12Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
     "level": 10,
     "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 2,
+    "scoreHum": 10,
+    "scoreRed": 2,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 249,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 75,
+      "name": "yisus",
+      "sh": "c60af8ef96792f35035e",
+      "kills": 10,
+      "deaths": 2,
+      "dmg": 3754,
+      "dmgTaken": 2788,
+      "acc": 42.3,
+      "pts": 45,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 5,
+       "IMPRESSIVE": 1
+      },
+      "w": {
+       "lg": [
+        36.3,
+        0,
+        294
+       ],
+       "rg": [
+        44.4,
+        2,
+        320
+       ],
+       "rl": [
+        72.8,
+        5,
+        3070
+       ],
+       "sg": [
+        21.2,
+        3,
+        70
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "date": "2026-12-23T01:33:47Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 5,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
