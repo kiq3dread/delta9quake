@@ -53,20 +53,22 @@
   function fila(x, tipos, nota) {                 // avatar · nombre · nivel, ELO y tipo
     const c = [...x.p.nombre], t = tipos[x.p.tipo], d = D9NV.de(x.p.id);
     const nom = x.de >= 0 ? esc(c.slice(0, x.de).join('')) + '<mark>' + esc(c.slice(x.de, x.a + 1).join('')) + '</mark>' + esc(c.slice(x.a + 1).join('')) : esc(x.p.nombre);
-    return `${foto(x.p.id, x.p.nombre)}<div class="d9q"><span class="d9n">${nom}</span><small>${nota ? esc(nota) : `${D9NV.placa(d)}<span class="d9e">ELO <b>${x.p.elo ?? '—'}</b></span>${t ? `<span class="d9t" style="color:${t.color}">${esc(t.name)}</span>` : ''}`}</small></div><canvas width="18" height="22"></canvas>`;
+    return `${foto(x.p.id, x.p.nombre)}<div class="d9q"><span class="d9n">${nom}</span><small>${nota ? esc(nota) : `${D9NV.placa(d)}<span class="d9e">ELO <b>${x.p.elo ?? '—'}</b></span>${t ? `<span class="d9tp" style="color:${t.color}">${esc(t.name)}</span>` : ''}`}</small></div><canvas width="18" height="22"></canvas>`;
   }
-  const css = document.createElement('style');
+  const css = document.createElement('style');      // nombres propios: .d9t es de torre.css y .d9l de mapas_lista.js
   css.textContent = `.d9f{position:relative;flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:7px;overflow:hidden;background:#1b2838;color:#8b93a0;font:800 1rem/1 system-ui,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.14)}.d9f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .d9q{min-width:0}.d9q small{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .6rem;margin-top:.12rem}.d9n{display:block}.d9e b{color:#fff}
 .nv{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}.nv b{min-width:2.9em;padding:.2em .7em;text-align:center;font:800 1em/1.2 monospace;color:#0b0c0f;background:linear-gradient(180deg,var(--c),var(--c2));clip-path:polygon(16% 0,84% 0,100% 50%,84% 100%,16% 100%,0 50%)}.nv i{font-style:normal;font-weight:700;color:var(--c,#9aa2ad)}.nv.prov b{opacity:.6}
 .d9c{position:relative}.d9c>input{width:100%;padding:.65rem 2.2rem .65rem .7rem;border-radius:8px;border:1px solid #2c3240;background:#0c0f15;color:inherit;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3}.d9c>input:focus{outline:2px solid #ffb020;outline-offset:0}.d9c>svg{position:absolute;right:.7rem;top:50%;width:17px;height:17px;margin-top:-8px;color:#8b93a0;pointer-events:none}
-.d9l{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);margin:0;padding:.3rem;list-style:none;max-height:min(21rem,55vh);overflow-y:auto;overscroll-behavior:contain;background:#12151a;border:1px solid #333b4d;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.65)}.d9l[hidden]{display:none}
-.d9l li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.65rem;align-items:center;padding:.4rem .5rem;border-radius:7px;cursor:pointer}.d9l li.on{background:#242a33}.d9l li.nada{display:block;color:#9aa2ad;cursor:default}.d9l .d9n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.d9l mark{background:none;color:#ffb020}.d9l small{font-size:.8rem;color:#9aa2ad}.d9l canvas{width:27px;height:33px;image-rendering:pixelated}`;
+.d9bl{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);margin:0;padding:.3rem;list-style:none;max-height:min(21rem,55vh);overflow-y:auto;overscroll-behavior:contain;background:#12151a;border:1px solid #333b4d;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.65)}.d9bl[hidden]{display:none}
+.d9bl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.65rem;align-items:center;padding:.4rem .5rem;border-radius:7px;cursor:pointer}.d9bl li.on{background:#242a33}.d9bl li.nada{display:block;color:#9aa2ad;cursor:default}.d9bl .d9n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.d9bl mark{background:none;color:#ffb020}.d9bl small{font-size:.8rem;color:#9aa2ad}.d9bl canvas{width:27px;height:33px;image-rendering:pixelated}`;
   document.head.prepend(css);
+  // tocar un nombre ya marcado lo desmarca después del clic, y lo que se escribe quedaba pegado a él: se marca de nuevo
+  function marcaTodo(inp) { const n = inp.selectionEnd - inp.selectionStart; if (!n || n === inp.value.length) setTimeout(() => { if (document.activeElement === inp) inp.select(); }); }
   function combo(inp, o) {                        // caja de texto con sugerencias. actual(): id elegido · elegir(p) · retrato(canvas, p)
-    const ul = document.createElement('ul'); ul.className = 'd9l'; ul.id = inp.id + '-l'; ul.hidden = true; ul.setAttribute('role', 'listbox'); ul.setAttribute('aria-label', 'Jugadores'); inp.after(ul);
+    const ul = document.createElement('ul'); ul.className = 'd9bl'; ul.id = inp.id + '-l'; ul.hidden = true; ul.setAttribute('role', 'listbox'); ul.setAttribute('aria-label', 'Jugadores'); inp.after(ul);
     for (const [k, v] of Object.entries({role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': ul.id, autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done'})) inp.setAttribute(k, v);
-    let res = null, on = -1;
+    let res = null, on = -1, limpio = true;      // limpio: todavía no se escribe nada
     const puesto = () => { const p = o.lista().find(x => x.id === o.actual()); inp.value = p ? p.nombre : ''; };
     const marca = k => { const l = ul.children; if (l[on]) { l[on].classList.remove('on'); l[on].setAttribute('aria-selected', 'false'); } on = k; const e = l[k]; if (!e || !res.length) return inp.removeAttribute('aria-activedescendant');
       e.classList.add('on'); e.setAttribute('aria-selected', 'true'); inp.setAttribute('aria-activedescendant', e.id);
@@ -79,9 +81,9 @@
     };
     const cerrar = () => { if (!res) return; res = null; ul.hidden = true; ul.innerHTML = ''; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); puesto(); };      // sin elegir: vuelve el nombre que estaba
     const elige = k => { const x = res && res[k]; if (!x) return; o.elegir(x.p); cerrar(); inp.blur(); };
-    inp.addEventListener('focus', () => { inp.select(); abrir(''); if (matchMedia('(pointer: coarse)').matches) setTimeout(() => { const y = inp.getBoundingClientRect().top; if (res && y > 120) scrollBy({top: y - 70, behavior: 'smooth'}); }, 350); });      // en celular sube, para que el teclado no tape la lista
-    inp.addEventListener('click', () => { if (!res) { inp.select(); abrir(''); } });
-    inp.addEventListener('blur', cerrar); inp.addEventListener('input', () => abrir(inp.value));
+    inp.addEventListener('focus', () => { limpio = true; inp.select(); abrir(''); if (matchMedia('(pointer: coarse)').matches) setTimeout(() => { const y = inp.getBoundingClientRect().top; if (res && y > 120) scrollBy({top: y - 70, behavior: 'smooth'}); }, 350); });      // en celular sube, para que el teclado no tape la lista
+    inp.addEventListener('click', () => { if (!res) { limpio = true; abrir(''); } if (limpio) marcaTodo(inp); });
+    inp.addEventListener('blur', cerrar); inp.addEventListener('input', () => { limpio = false; abrir(inp.value); });
     inp.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!res) return abrir(''); const n = res.length; if (n) marca((on + (e.key === 'ArrowDown' ? 1 : -1) + n) % n); }
       else if (e.key === 'Enter' && res) { e.preventDefault(); elige(on); } else if (e.key === 'Escape' && res) { e.preventDefault(); cerrar(); inp.select(); }
@@ -90,5 +92,5 @@
     ul.addEventListener('click', e => { const li = e.target.closest('li[data-k]'); if (li) elige(+li.dataset.k); });
     puesto(); return {puesto, cerrar};
   }
-  window.D9B = {buscar, preparar, foto, url, fila, combo};
+  window.D9B = {buscar, preparar, foto, url, fila, combo, marcaTodo};
 })();

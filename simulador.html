@@ -150,7 +150,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .bus input::placeholder{color:var(--muted);font-weight:500}
 .bus input:focus{outline:2px solid var(--gold);outline-offset:0;border-color:transparent}
 .bus svg{position:absolute;right:.55rem;top:50%;width:14px;height:14px;margin-top:-7px;color:var(--muted);pointer-events:none}
-.sug{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);margin:0;padding:.25rem;list-style:none;max-height:17rem;overflow-y:auto;overscroll-behavior:contain;background:#12151a;border:1px solid var(--line2);border-radius:9px;box-shadow:0 14px 34px rgba(0,0,0,.65)}
+.sug{position:absolute;z-index:5;right:0;min-width:100%;width:min(21rem,calc(100vw - 4rem));box-sizing:border-box;top:calc(100% + 4px);margin:0;padding:.25rem;list-style:none;max-height:17rem;overflow-y:auto;overscroll-behavior:contain;background:#12151a;border:1px solid var(--line2);border-radius:9px;box-shadow:0 14px 34px rgba(0,0,0,.65)}
 .sug[hidden]{display:none}
 .sug li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 .55rem;align-items:center;padding:.3rem .45rem;border-radius:6px;cursor:pointer}
 .sug li.on{background:#242a33}
@@ -586,7 +586,7 @@ main:not(.real) #reales{display:none!important}
 <script src="sonido.js?v=20"></script>
 <script src="nivel.js?v=3"></script>
 <script src="torre.js?v=2"></script>
-<script src="buscador.js?v=1"></script>
+<script src="buscador.js?v=2"></script>
 <script src="menu.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
 <script src="sesion.js?v=4"></script>
@@ -2794,20 +2794,20 @@ function arrancar() {
   }).catch(() => { $('#cargando').textContent = 'No se pudieron cargar las estadísticas. Intenta de nuevo en un rato.'; });
 
   if (MINI) document.addEventListener('keydown', e => { if (e.key === 'Escape' && parent !== window) parent.postMessage({d9: 'cerrar-simulador'}, location.origin); });
-  const eqs = $('.equipos'), esBus = e => e.target.matches('.bus input');
+  const eqs = $('.equipos'), esBus = e => e.target.matches('.bus input'); let sinTocar = true;      // sinTocar: todavía no se escribe nada
   eqs.addEventListener('focusin', e => { if (esBus(e) && !e.target.dataset.quieto) {
-    const inp = e.target; inp.select(); abrirBus(inp, '');
+    const inp = e.target; sinTocar = true; inp.select(); abrirBus(inp, '');
     if (MOVIL.matches) setTimeout(() => {          // en celular sube el buscador, para que el teclado no tape las sugerencias
       const y = inp.getBoundingClientRect().top; if (BUS && BUS.inp === inp && y > 160) scrollBy({top: y - 90, behavior: 'smooth'});
     }, 350);
   } });
   eqs.addEventListener('focusout', e => { if (esBus(e) && BUS && BUS.inp === e.target) cerrarBus(); });
-  eqs.addEventListener('input', e => { if (esBus(e)) abrirBus(e.target, e.target.value); });
+  eqs.addEventListener('input', e => { if (esBus(e)) { sinTocar = false; abrirBus(e.target, e.target.value); } });
   eqs.addEventListener('keydown', e => { if (esBus(e)) teclaBus(e); });
   eqs.addEventListener('mousedown', e => { if (e.target.closest('.sug')) e.preventDefault(); });      // que tocar la lista no le quite el foco al buscador
   eqs.addEventListener('click', e => {
     const li = e.target.closest('.sug li[data-k]');
-    if (li) elegirBus(+li.dataset.k); else if (esBus(e) && !BUS) { e.target.select(); abrirBus(e.target, ''); }
+    if (li) elegirBus(+li.dataset.k); else if (esBus(e)) { if (!BUS) { sinTocar = true; abrirBus(e.target, ''); } if (sinTocar) D9B.marcaTodo(e.target); }
   });
   $('#tabs').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;

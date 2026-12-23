@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Simulador: arreglado el buscador de jugadores (`buscador.js?v=2`, `simulador.html`, `api/_beta/jugar.html`)**
+- En «Armar pelea» y al elegir rival, cada jugador ocupaba unos 400 px de alto con una franja morada, y casi no se veía a quién elegir. Desde el 22-12 el arquetipo usaba la misma clase que el recuadro de la Torre (`.d9t`). Ahora es `.d9tp`.
+- La lista del juego compartía clase con la ventana de mapas (`.d9l`) y se desarmaba después de votar un mapa en una PvP. Ahora es `.d9bl`.
+- Si se tocaba dos veces la caja, lo escrito se pegaba al nombre anterior y salía «Nadie con ese nombre». Mientras no se escriba, tocar la caja marca el nombre completo.
+- En celular la lista de «Armar pelea» usa el ancho de la pantalla: antes cortaba los nombres.
+
 **Online: las PvP que quedan a medias también se guardan y se graban (`online.js?v=18`, `api/jugadas.js`, `simulador.html`)**
 - Antes solo se guardaba al llegar al final (7 rounds o los 5 minutos). Ahora, si se va el rival, sales tú, se vota otro mapa o se corta la conexión, queda como «Sin terminar» con los rounds que terminaron (al menos uno) y su «▶ Ver». No tiene ganador y no cuenta en «Más victorias».
 - Si después entra alguien y la partida sigue, no sale dos veces: la reemplaza la más avanzada o la terminada. Se reconoce por las semillas de sus rounds, que solo conoce quien estuvo ahí.
