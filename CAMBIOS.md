@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Ficha de jugador: resumen de arriba más chico y «Perfil de juego» como protagonista (`stats.html`)**
+- Arriba, el nombre, el avatar y la mejor jugada comparten una fila, y las 8 tarjetas son ahora una sola tira. No se quitó ningún dato: partidas de QuakeClub, rango del bot y arma se ven resumidos, y el detalle del bot sale al pasar el mouse.
+- «Perfil de juego» tiene título grande, marco con el color de su tipo de jugador y fondo más oscuro. A la izquierda el hexágono más grande; a la derecha el skill general, el arquetipo y las skills clave; abajo los 6 atributos en 3 columnas.
+- El botón «Más» deja el título de la sección a la vista: antes quedaba tapado por el menú fijo.
+
 **Ficha de jugador: el recuadro «Avatar en el simulador» ya no trae el hexágono (`stats.html`)**
 - Estaba repetido: el hexágono grande sale más abajo, en el perfil de juego. En Miembros sigue junto al avatar.
 

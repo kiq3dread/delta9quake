@@ -277,8 +277,8 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .gsr .none{padding:.6rem .7rem;color:var(--muted);font-size:.82rem}
 .sortby{display:inline-flex;gap:.3rem;align-items:center;font-size:.78rem;color:var(--muted)}
 @media(max-width:760px){.subnav .gut{flex-wrap:wrap;gap:.3rem;padding-bottom:.3rem}.gsearch{flex:1 1 100%;margin-left:0}}
-.origin{font-size:.8rem;color:var(--muted);margin:-.6rem 0 1rem;padding:.55rem .8rem;border-left:2px solid var(--gold);background:rgba(255,176,32,.06);border-radius:0 6px 6px 0}
-.origin b{color:var(--fg);font-weight:600}
+.origin{font-size:.7rem;line-height:1.4;color:var(--dim);margin:0 0 1.2rem}
+.origin b{color:var(--muted);font-weight:600}
 .bt h2{color:var(--fg)}
 .bt-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.8rem}
 .bt-last{padding:.9rem 1rem;display:flex;flex-direction:column;gap:.55rem}
@@ -317,7 +317,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .jugw canvas,.jugw img{width:54px;height:66px;image-rendering:pixelated;flex:none}.jugw>div{flex:1;min-width:min(200px,100%);display:flex;flex-direction:column;gap:.2rem}.jugw .eyebrow{color:#8cc4ff}.jugw strong{font:700 1.15rem var(--display);color:var(--gold)}
 .jugb{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .65rem;border:1px solid rgba(255,176,32,.55);border-radius:7px;background:rgba(255,176,32,.1);color:var(--gold);font:700 .68rem var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap}.jugb:hover,.jugb:focus-visible{background:rgba(255,176,32,.24)}
 .mrow .jugb{margin-top:.35rem}.awards .jugb{margin-left:0}.awards .jq{display:flex;align-items:center;gap:.7rem}
-.fila-av{display:flex;flex-wrap:wrap;gap:.6rem;margin:-.3rem 0 1.4rem}.fila-av .avsim{margin:0}.jugh{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.8rem;padding:.3rem .6rem;border-color:rgba(255,176,32,.35)}
+.jugh{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.8rem;padding:.3rem .6rem;border-color:rgba(255,176,32,.35)}
 .mvps{display:flex;gap:1.4rem}
 .mvps small{display:block;font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .mvps strong{font:700 1.3rem var(--mono)}
@@ -456,8 +456,9 @@ footer img{height:26px;width:auto;opacity:.8}
 .mt-more{margin-top:.5rem;font-size:.75rem;color:var(--dim);text-align:center}
 
 /* Perfil de juego: hexagono */
-.pstyle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.2rem;padding:1.2rem;position:relative;overflow:hidden;
-  background:linear-gradient(135deg,rgba(222,52,36,.07),transparent 40%),linear-gradient(315deg,rgba(63,216,224,.06),transparent 45%),var(--card)}
+.pj>h2{font-size:1.5rem;align-items:center;margin-bottom:.8rem}.pj>h2::before{content:"";width:6px;height:1.15em;border-radius:2px;background:var(--pc);box-shadow:0 0 16px var(--pc)}.pj>h2 small{font-size:.76rem}.pj .ckbtn{margin-left:auto}
+.pstyle{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.1rem 1.4rem;padding:1.3rem;position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--pc) 60%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--pc) 22%,transparent),0 18px 60px -22px color-mix(in srgb,var(--pc) 75%,transparent);
+  background:radial-gradient(70% 60% at 27% 26%,color-mix(in srgb,var(--pc) 15%,transparent),transparent 72%),linear-gradient(315deg,rgba(63,216,224,.07),transparent 45%),rgba(11,13,17,.93)}
 .pstyle::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px)}
 .pst-radar{position:relative;display:flex;flex-direction:column;align-items:center}
 .radar{width:100%;max-width:540px;height:auto;overflow:visible}
@@ -478,7 +479,10 @@ footer img{height:26px;width:auto;opacity:.8}
 .rleg i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:.35rem;vertical-align:0}
 .rleg i.me{background:#de3424;box-shadow:0 0 6px #ff6a3d}.rleg i.av{border:1.5px dashed #3fd8e0}
 .pstyle .note{font-size:.72rem;color:var(--gold);margin-top:.4rem;text-align:center}
-.pst-info{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;align-content:start}
+.pj .radar{max-width:620px}.pst-lado{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.9rem}.pst-lado .pcol.skl{margin:0}
+.pst-lado .ovr{position:static;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 1.1rem;padding:.7rem 1.1rem;border-color:color-mix(in srgb,var(--tc) 55%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 14%,transparent),transparent 75%),rgba(10,11,14,.7);align-self:stretch}
+.pst-lado .ovr strong{grid-row:1/3;font-size:3.3rem;letter-spacing:-.02em}.pst-lado .ovr strong em{font-size:.95rem;letter-spacing:0}.pst-lado .ovr small{align-self:end;font-size:.78rem}.pst-lado .ovr .ovd{align-self:start;font-size:.76rem;opacity:.9}
+.pst-info{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;align-content:start}
 .pcol{border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;background:rgba(10,11,14,.45)}
 .pcol.skl{width:100%;margin-top:1rem}
 .pcol h3{font:700 .8rem var(--display);letter-spacing:.14em;text-transform:uppercase;margin:0 0 .55rem;display:flex;gap:.45rem;align-items:center}
@@ -502,8 +506,19 @@ footer img{height:26px;width:auto;opacity:.8}
 .simb:hover{filter:brightness(1.1)}
 .simb:disabled{filter:grayscale(1);opacity:.55;cursor:not-allowed}
 .avsim{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.6rem;margin:-.3rem 0 1.4rem;padding:.3rem .6rem .3rem .45rem}.avsim img{image-rendering:pixelated;flex:none}.avsim canvas{image-rendering:pixelated;flex:none;height:44px;width:auto}
-/* en la ficha: el avatar grande y sus datos al lado */
-#avsim{display:grid;grid-template-columns:auto minmax(0,auto);gap:.35rem .9rem;padding:.6rem .9rem}#avsim canvas{grid-row:1/4;height:110px;max-width:120px;object-fit:contain}#avsim .avsim-t{align-self:end}#avsim .avsim-t b{display:block;font-size:1.05rem}#avsim .voz-r{justify-content:flex-start}#avsim .avsim-b{align-self:start}#avsim .simrow{margin:0}#avsim+.jugh{align-self:flex-start}
+/* arriba de la ficha: quién es, su avatar y una tira con sus números; el protagonista es el perfil de juego */
+.fich{display:flex;gap:.8rem 1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:.8rem}.fich-id{flex:1 1 420px;min-width:0}.fich h1{font-size:clamp(1.5rem,3.6vw,2.1rem);text-transform:none}
+.fich-top,.fich-l{display:flex;flex-wrap:wrap;gap:.3rem .9rem;align-items:center}.fich-l{margin-top:.45rem;gap:.4rem .7rem}.fich-top .back{margin:0}.fich .tw-l{margin:0}
+.fich .jugh{padding:.2rem .25rem .2rem .6rem;gap:.6rem}.fich .jugh .avsim-t{font-size:.74rem}.fich .jugh .avsim-t b{font-size:.8rem}.fich .jugh .jugb{margin:0}
+#avsim{display:grid;grid-template-columns:auto minmax(0,auto);gap:.25rem .8rem;margin:0;padding:.45rem .8rem .45rem .6rem}#avsim canvas{grid-row:1/4;height:92px;max-width:104px;object-fit:contain}#avsim .avsim-t{align-self:end}#avsim .voz-r{justify-content:flex-start}#avsim .avsim-b{align-self:start}#avsim .simrow{margin:0}#avsim .simb{padding:.38rem .75rem;font-size:.7rem}
+.tira{display:grid;grid-template-columns:.95fr 1.5fr 1fr 1.25fr 1fr 1fr .75fr 1.35fr;gap:1px;margin:0 0 .4rem;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line)}
+.tira>*{display:block;min-width:0;padding:.42rem .7rem .45rem;background:rgba(16,18,23,.94);color:inherit;line-height:1.3}.tira>*>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tira small{font:600 .56rem/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.tira strong{font:700 1rem/1.35 var(--mono)}.tira span.s{font-size:.68rem;color:var(--muted)}.tira .hl strong{color:var(--gold)}
+.tira .arma strong{font:600 .84rem/1.6 var(--body)}.tira .arma strong>*{display:inline-block;vertical-align:-3px;margin-right:.35rem}.tira .lvl{margin-left:.45rem;vertical-align:1px}.tira .lvl i{width:8px;height:7px}.tira a:hover{background:var(--card2)}
+@media (max-width:1100px){.tira{grid-template-columns:1fr 1.4fr 1fr 1.2fr}}
+@media (max-width:640px){.tira{grid-template-columns:repeat(12,minmax(0,1fr))}.tira>*{grid-column:span 6;order:3}.tira>.hl{grid-column:span 5;order:0}.tira>.bot{grid-column:span 7;order:0}.tira>.pt{grid-column:span 5;order:1}.tira>.arma{grid-column:span 7;order:1}.tira>.gp,.tira>.km{order:2}.tira>*{padding:.28rem .65rem .32rem}
+  .fich{gap:.6rem;margin-bottom:.6rem}.fich-id{flex-basis:100%}.fich h1{font-size:1.3rem}.fich h1 .sav.xl{width:42px;height:42px;margin-right:.45rem;vertical-align:-11px}.fich h1 .psa{margin-right:.3rem}.fich h1 .tag{font-size:.8rem!important;margin-left:.2rem}.fich h1 .skb.big{font-size:.62rem;margin-left:.3rem}.fich .eyebrow{font-size:.6rem;letter-spacing:0}.fich .jugh{max-width:calc(100% - 1.4rem)}.fich-l{margin-top:.3rem}
+  #avsim{width:100%;grid-template-columns:auto minmax(0,1fr);gap:.2rem .7rem;padding:.4rem .6rem}#avsim canvas{height:74px;max-width:82px}#avsim .avsim-t{font-size:.72rem;line-height:1.25}#avsim .voz-r{gap:.25rem}#avsim .voz-r button{padding:.22rem .42rem;font-size:.66rem}.origin{margin-bottom:1rem}}
 .jugh .avsim-t em{text-transform:capitalize}
 .avsim-t{min-width:0;font-size:.78rem;line-height:1.3}.avsim-t small{display:block;font:600 .58rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.avsim-t b{font:700 .88rem var(--display);margin-right:.4rem}.avsim-t em{font-style:normal;color:var(--gold)}
 .voz-r{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap}.voz-r small{font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.voz-r button{font:600 .7rem var(--body);padding:.28rem .55rem;border-radius:7px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--muted);cursor:pointer}.voz-r button[aria-pressed=true]{border-color:#4ade6b;color:#4ade6b;background:rgba(74,222,107,.1)}.voz-r button:disabled{opacity:.5;cursor:default}@media (max-width:620px){.avsim:has(.voz-r){flex-wrap:wrap;max-width:calc(100% - 2.6rem)}}.avsim .simrow{margin:0}.avsim .simrow small{display:none}.avsim .simb{flex:none;padding:.35rem .6rem;font-size:.66rem;letter-spacing:.05em;text-decoration:none;box-shadow:none}
@@ -537,9 +552,9 @@ footer img{height:26px;width:auto;opacity:.8}
 .cosk details ul{padding-left:1.1rem;line-height:1.6;margin:.5rem 0 0}
 .pstyle-empty{display:flex;gap:.9rem;align-items:center;padding:1rem 1.2rem}.pstyle-empty b{display:block}.pstyle-empty span{font-size:.82rem;color:var(--muted)}.pstyle-empty .sstar{font-size:2rem;color:#3fd8e0}
 .skill .sstar{font-size:1.5rem;color:var(--gold);width:26px;text-align:center;text-shadow:0 0 10px rgba(255,210,63,.6)}
-@media(max-width:900px){.pstyle{grid-template-columns:1fr}}
+@media(max-width:900px){.pj>h2 small{order:3;flex-basis:100%}.pstyle{grid-template-columns:minmax(0,1fr)}.pst-info{grid-template-columns:1fr 1fr}}
 @media(max-width:1220px){.ovr{position:static;flex-direction:row;gap:.6rem;align-items:baseline;align-self:flex-start}}      /* al lado no cabe: tapa Aura */
-@media(max-width:560px){.pst-info{grid-template-columns:1fr}.radar .rl{font-size:15px}.radar .rv{font-size:25px}}
+@media(max-width:560px){.pj>h2{font-size:1.15rem;gap:.55rem;letter-spacing:.08em}.pj .ckbtn{font-size:.6rem;padding:.35rem .5rem;letter-spacing:.05em}.pst-lado .ovr strong{font-size:2.6rem}.pst-info{grid-template-columns:1fr}.radar .rl{font-size:15px}.radar .rv{font-size:25px}}
 @media (prefers-reduced-motion:reduce){.radar .rp{animation:none}}
 
 .arq{grid-column:1/-1;display:flex;gap:1rem;align-items:center;padding:.85rem 1rem;border:1px solid color-mix(in srgb,var(--pc) 55%,transparent);border-radius:10px;
@@ -714,7 +729,7 @@ h1 .sav.xl{vertical-align:-14px}
 .lockbox b{font:700 .95rem var(--display);letter-spacing:.06em;display:flex;align-items:center;gap:.5rem}
 .lockbox p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.5}
 /* Bot Training en la ficha: rango contra el bot y sus partidas (botTraining.history, bot_web.py) */
-a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.botst .lvl{display:flex;margin:.2rem 0 .3rem}
+
 .bml{display:flex;flex-direction:column;gap:.45rem}
 .bmd{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .bmd[open]{border-color:rgba(255,176,32,.35)}
@@ -840,8 +855,8 @@ a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.bot
     down.classList.toggle('on', !fin);
   }
   down.onclick = () => {
-    const sig = partes().find(e => e.getBoundingClientRect().top > 90);
-    if (sig) scrollTo({ top: scrollY + sig.getBoundingClientRect().top - 70, behavior: 'smooth' });
+    const m = (document.querySelector('.top')?.offsetHeight || 60) + 14, sig = partes().find(e => e.getBoundingClientRect().top > m + 20);      // m: bajo el menú fijo
+    if (sig) scrollTo({ top: scrollY + sig.getBoundingClientRect().top - m, behavior: 'smooth' });
     else scrollBy({ top: innerHeight * 0.8, behavior: 'smooth' });
   };
   up.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
@@ -1036,6 +1051,10 @@ const dpr = p => p.rounds > 0 ? p.dmgPerRound : null;
 const bestW = p => {                // el arma con la que más mata, y su precisión
   const b = Object.entries(p.weapons||{}).sort((a,b) => b[1].kills - a[1].kills || b[1].acc - a[1].acc)[0];
   return b && b[1].kills ? `<span style="display:inline-flex;gap:.35rem;align-items:center;vertical-align:-3px">${wicon(b[0],16)}${esc(W()[b[0]]||b[0])}</span> <span class="muted num">${pct(b[1].acc)} · ${b[1].kills} k</span>` : '<span class="dim">—</span>';
+};
+const armaD = p => {                // lo mismo, para la tira de la ficha: [arma, detalle]
+  const b = Object.entries(p.weapons||{}).sort((a,b) => b[1].kills - a[1].kills || b[1].acc - a[1].acc)[0];
+  return b && b[1].kills ? [wicon(b[0],16) + esc(W()[b[0]]||b[0]), `${pct(b[1].acc)} · ${nf(b[1].kills)} kills`] : ['—'];
 };
 
 function kpis() {
@@ -1523,12 +1542,12 @@ const BOTW = () => D.botTraining || {};
 const botP = p => (BOTW().players || []).find(x => x.id === p.id);
 const scb = n => n == null ? '—' : n < 0 ? 'abandonó' : n;             // -999 = ese equipo se quedó vacío
 const lvlBar = n => `<span class="lvl" title="Nivel ${n ?? 0} de 5">${[1,2,3,4,5].map(i => `<i class="${(n||0) >= i ? 'on' : ''}"></i>`).join('')}</span>`;
+const dato = (cls, l, v, s = '', tit = '') => `<div class="${cls}"${tit ? ` title="${esc(tit)}"` : ''}><small>${l}</small><strong>${v}</strong><span class="s">${s}</span></div>`;      // una casilla de la tira de la ficha
 function botCard(p) {
   const b = botP(p);
-  if (!b) return `<div class="box stat"><small>Rango contra el bot</small><strong>—</strong><div class="muted" style="font-size:.75rem">todavía no juega contra el bot</div></div>`;
-  return `<a class="box stat botst" href="#pb-${p.id}" title="El rango sube solo ganando el !examen contra el nivel siguiente. Toca para ver sus partidas contra el bot."><small>Rango contra el bot</small>
-    <strong>${b.rank ? esc(b.rankName) : 'Sin rango'}</strong>${lvlBar(b.rank)}
-    <div class="muted" style="font-size:.75rem">${b.matches} partidas · ${b.wins} ganadas${b.nivelMax ? ` · le ganó al nivel ${b.nivelMax}` : ''}${b.elo ? ` · ELO bot ${b.elo}` : ''}</div></a>`;
+  if (!b) return dato('bot', 'Rango contra el bot', '—', 'todavía no juega contra el bot');
+  return `<a class="bot" href="#pb-${p.id}" title="${b.matches} partidas contra el bot, ${b.wins} ganadas${b.nivelMax ? ` · le ganó al nivel ${b.nivelMax}` : ''}${b.elo ? ` · ELO bot ${b.elo}` : ''}. El rango sube solo ganando el !examen contra el nivel siguiente. Toca para ver sus partidas contra el bot."><small>Rango contra el bot</small>
+    <strong>${b.rank ? esc(b.rankName) : 'Sin rango'}${lvlBar(b.rank)}</strong><span class="s">${b.wins}/${b.matches} ganadas${b.nivelMax ? ` · nivel ${b.nivelMax}` : ''}${b.elo ? ` · ELO ${b.elo}` : ''}</span></a>`;
 }
 function botMatches(p) {
   const H = (BOTW().history || []).map(m => ({m, j: m.players.find(x => x.id === p.id)})).filter(x => x.j);
@@ -1563,7 +1582,7 @@ function botMatches(p) {
 function playStyle(p) {
   const P = PLAYERS.filter(x => x.rounds >= 30);
   if (!p.rounds) return '';
-  if (p.rounds < 10) return `<section class="sec"><h2>Perfil de juego <small>${modo.toUpperCase()}</small></h2>
+  if (p.rounds < 10) return `<section class="sec pj" style="--pc:#ff6a3d"><h2>Perfil de juego <small>${modo.toUpperCase()}</small></h2>
     <div class="box pstyle-empty"><span class="sstar">⬡</span><div><b>Hexágono de atributos en camino</b><span>Lleva ${p.rounds} ${p.rounds === 1 ? 'ronda' : 'rondas'} en ${modo.toUpperCase()}. Con 10 rondas aparece su perfil de juego (los 6 atributos y sus skills clave).</span></div></div></section>`;
   const {d, sc, est, avg, n} = radarScores(p), ws = W();
   const wk = Object.entries(p.weapons||{}).filter(([,w]) => w.kills > 0).sort((a,b) => b[1].kills - a[1].kills);
@@ -1596,19 +1615,21 @@ function playStyle(p) {
     def: row('Daño recibido por ronda', nf(p.dmgTaken / r), '') + row('K/D', f2(kd(p)), ''),
     des: row('Precisión total', pct(p.acc), ''),
     aur: row('Revenge / Perfect', `${nf(med.REVENGE||0)} / ${nf(med.PERFECT||0)}`, 'se vengó · ronda sin daño')};
-  return `<section class="sec"><h2>Perfil de juego <small>${modo.toUpperCase()} · comparado con ${n} jugadores del servidor con 30+ rondas</small><button type="button" class="ckbtn" data-ckopen>? Ayuda skills</button></h2>
+  return `<section class="sec pj" style="--pc:${arq?.t ? arq.t.color : '#ff6a3d'}"><h2>Perfil de juego <small>${modo.toUpperCase()} · comparado con ${n} jugadores del servidor con 30+ rondas</small><button type="button" class="ckbtn" data-ckopen>? Ayuda skills</button></h2>
     <div class="box pstyle${few ? ' few' : ''}">
-      ${arq ? `<div class="arq" style="--pc:${arq.t ? arq.t.color : '#9aa0a8'}">
-        <div class="arq-ic">${arq.t ? psAvatar(arq.t.id, 44) : psAvatar('nuevo', 44, true)}</div>
-        <div class="arq-tx"><span class="eyebrow">Arquetipo · tipo de jugador + rasgo del hexágono</span><b>${esc(arq.name)}</b><span>${arq.desc}</span>
-          ${arq.others.length ? `<div class="arq-also">También desbloqueó: ${arq.others.map(o => `<span class="pschip">${psAvatar(o.id, 14)}${esc(o.name)}</span>`).join('')}</div>` : ''}</div>
-      </div>` : ''}
       <div class="pst-radar">
-        ${ovrBox('General', sc, avg)}
         ${radarSVG(sc, avg, est, p.id)}
         <div class="rleg"><span><i class="me"></i>${av(p.name)}${esc(p.name)}</span><span><i class="sv"></i>Promedio del servidor</span></div>
         ${few ? `<p class="note">Solo ${r} rondas en ${modo.toUpperCase()}: el hexágono es referencial hasta llegar a 30.</p>` : ''}
         ${est ? `<p class="note">~ ${AGI_MODO()}</p>` : ''}
+      </div>
+      <div class="pst-lado">
+        ${ovrBox('Skill general', sc, avg)}
+        ${arq ? `<div class="arq" style="--pc:${arq.t ? arq.t.color : '#9aa0a8'}">
+          <div class="arq-ic">${arq.t ? psAvatar(arq.t.id, 44) : psAvatar('nuevo', 44, true)}</div>
+          <div class="arq-tx"><span class="eyebrow">Arquetipo · tipo de jugador + rasgo del hexágono</span><b>${esc(arq.name)}</b><span>${arq.desc}</span>
+            ${arq.others.length ? `<div class="arq-also">También desbloqueó: ${arq.others.map(o => `<span class="pschip">${psAvatar(o.id, 14)}${esc(o.name)}</span>`).join('')}</div>` : ''}</div>
+        </div>` : ''}
         <div class="pcol skl"><h3><span>✦</span> Skills clave</h3>
           ${skills.length ? `<div class="skills">${skills.map(x => `<div class="skill">${x.ps ? psAvatar(x.ps, 26) : x.wi ? wicon(x.wi, 26) : x.mi ? micon(x.mi, 26) : '<span class="sstar">★</span>'}<div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join('')}</div>`
             : `<p class="muted" style="font-size:.85rem">Todavía no destaca sobre el 75% del servidor en ningún atributo. ${few ? 'Las skills clave aparecen desde 30 rondas.' : 'Su mejor eje: <b>' + esc((D9NV.ejes(d)[0] || RX[0]).n) + '</b>.'}</p>`}
@@ -1699,23 +1720,22 @@ function vPlayer(id, yo) {
   const mineT = hist ? `Sus últimas ${mine.length === HMAX ? HMAX : mine.length} partidas <small>${mine.length < HMAX ? 'todas las que ha jugado en ' + modo.toUpperCase() : 'en ' + modo.toUpperCase()}</small>`
                      : `Sus partidas <small>${HIST[p.id] === 'cargando' ? 'cargando su historial…' : 'entre las últimas ' + MATCHES.length + ' del sitio'}</small>`;
   return `<section class="view">
-    ${yo ? '' : '<a class="back" href="#ranking">← Ranking</a>'}
-    <div class="head"><div>
-        <div class="eyebrow">${p.country?esc(p.country.toUpperCase())+' · ':''}${p.favMode?'Modo favorito '+esc(p.favMode.toUpperCase())+' · ':''}Última vez ${fecha(p.lastPlayed)}</div>
-        <h1>${av(p.name, 'xl')}${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}${skBadge(p, true)}</h1>${window.D9TW ? D9TW.perfil(p.sh, isMe(p.name)) : ''}</div>
-      <div>${form(p.last5)}</div></div>
-    <div class="fila-av">${avatarSim(p)}${modo === 'ca' && JGS.jugadores[p.sh] ? (j => `<div class="box jugh" title="${esc(D9J.detalle(j))}"><div class="avsim-t"><small>Su mejor jugada histórica</small><b>${esc(D9J.titulo(j))}</b><em>${esc(j.map)} · ${fecha(j.date)}</em></div>${jugB(j, 'Verla')}</div>`)(JGS.jugadores[p.sh]) : ''}</div>
-    <p class="origin"><b>ELO QC</b> y <b>partidas en QuakeClub</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás (ganadas, daño, precisión, armas, medallas y partidas) es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
-    <div class="grid cards sec">
-      <div class="box stat hl"><small>ELO QuakeClub (${modo.toUpperCase()})</small><strong>${p.elo != null ? nf(p.elo) : '<span class="muted" style="font-size:1rem">sin ELO</span>'}</strong><div class="muted" style="font-size:.75rem">${nf(p.ratings?.quakeclub?.games ?? 0)} partidas en QuakeClub${p.elo == null ? ` · se muestra con ${QC_MIN} o más` : ''}</div></div>
+    <div class="fich"><div class="fich-id">
+        <div class="fich-top">${yo ? '' : '<a class="back" href="#ranking">← Ranking</a>'}<span class="eyebrow">${p.country?esc(p.country.toUpperCase())+' · ':''}${p.favMode?'Modo favorito '+esc(p.favMode.toUpperCase())+' · ':''}Última vez ${fecha(p.lastPlayed)}</span></div>
+        <h1>${av(p.name, 'xl')}${p.style?.matches >= (PS().minMatches||3) ? psAvatar(p.style.primary, 30) : ''}${esc(p.name)}${p.clan?` <span class="tag" style="font-size:1rem">${qlColor(p.clan)}</span>`:''}${skBadge(p, true)}</h1>
+        <div class="fich-l">${form(p.last5)}${window.D9TW ? D9TW.perfil(p.sh, isMe(p.name)) : ''}${modo === 'ca' && JGS.jugadores[p.sh] ? (j => `<div class="box jugh" title="${esc(D9J.detalle(j))}"><div class="avsim-t"><small>Su mejor jugada histórica</small><b>${esc(D9J.titulo(j))}</b><em>${esc(j.map)} · ${fecha(j.date)}</em></div>${jugB(j, 'Verla')}</div>`)(JGS.jugadores[p.sh]) : ''}</div></div>
+      ${avatarSim(p)}</div>
+    <div class="tira">
+      ${dato('hl', 'ELO QuakeClub', p.elo != null ? nf(p.elo) : '<span class="muted">sin ELO</span>', `${nf(p.ratings?.quakeclub?.games ?? 0)} partidas QC`, `${nf(p.ratings?.quakeclub?.games ?? 0)} partidas de ${modo.toUpperCase()} en QuakeClub${p.elo == null ? ` · el ELO se muestra con ${QC_MIN} o más` : ''}`)}
       ${botCard(p)}
-      <div class="box stat"><small>Ganadas – perdidas</small><strong><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></strong><div class="muted" style="font-size:.75rem">${g?Math.round(100*p.wins/g)+'% de victorias':'sin partidas por equipos'}</div></div>
-      <div class="box stat"><small>Kills / muertes</small><strong>${nf(p.kills)} / ${nf(p.deaths)}</strong><div class="muted" style="font-size:.75rem">K/D ${kd(p).toFixed(2)}</div></div>
-      <div class="box stat"><small>Daño hecho</small><strong>${nf(p.dmg)}</strong><div class="muted" style="font-size:.75rem">${nf(dpr(p))} por ronda</div></div>
-      <div class="box stat"><small>Daño recibido</small><strong>${nf(p.dmgTaken)}</strong><div class="muted" style="font-size:.75rem">neto <span class="${p.dmg>=p.dmgTaken?'good':'bad'}">${p.dmg>=p.dmgTaken?'+':''}${nf(p.dmg-p.dmgTaken)}</span></div></div>
-      <div class="box stat"><small>Precisión total</small><strong>${pct(p.acc)}</strong></div>
-      <div class="box stat"><small>Mejor arma</small><strong style="font-size:1rem">${bestW(p)}</strong></div>
+      ${dato('gp', 'Ganadas – perdidas', `<span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span>`, g ? Math.round(100*p.wins/g)+'% de victorias' : 'sin partidas', g ? '' : 'Sin partidas por equipos')}
+      ${dato('km', 'Kills / muertes', `${nf(p.kills)} / ${nf(p.deaths)}`, `K/D ${kd(p).toFixed(2)}`)}
+      ${dato('dh', 'Daño hecho', nf(p.dmg), `${nf(dpr(p))} por ronda`)}
+      ${dato('dr', 'Daño recibido', nf(p.dmgTaken), `neto <span class="${p.dmg>=p.dmgTaken?'good':'bad'}">${p.dmg>=p.dmgTaken?'+':''}${nf(p.dmg-p.dmgTaken)}</span>`)}
+      ${dato('pt', 'Precisión', pct(p.acc), 'en total')}
+      ${dato('arma', 'Mejor arma', ...armaD(p))}
     </div>
+    <p class="origin"><b>ELO y partidas QC</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
     ${playStyle(p)}
     ${coachSection(p)}
     ${psSection(p)}
