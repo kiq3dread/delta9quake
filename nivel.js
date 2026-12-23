@@ -1,7 +1,7 @@
 // Nivel de skill, rango, arquetipo y hexágono. ÚNICO lugar con los 6 atributos y sus fórmulas: lo usan stats.html, simulador.html y jugar.html.
 // (Los íconos de los tipos, PSI, siguen siendo copia de stats.html.) Al cambiar algo aquí, subir el ?v= en las tres páginas.
 // Clan Arena: D9NV.preparar(stats.json) · D9NV.de(id) → {v, t, sc, est, prov, tipo, arq, rar} · D9NV.placa(d) · D9NV.icono(d, px) · D9NV.hex(d, color)
-// D9NV.detalle(atributo, id) → los datos que forman ese atributo: [{n: nombre, w: peso, nota, s: 1 a 99, t: el suyo, med: la mitad del servidor}]
+// Al pasar por cualquier hexágono sale qué mide cada atributo (abajo, zona): D9NV.soy(() => mi id) para tratarlo de tú · D9NV.fuente(fn) si los datos no son los de Clan Arena
 // Otro modo (stats.html): D9NV.medir(jugadores con los datos de ese modo) → {de, grupo, promedio, detalle, crudo}
 window.D9NV = (() => {
 let PROM = {};
@@ -32,7 +32,7 @@ const skTier = v => SK_TIERS.reduce((t, x) => v >= x.min ? x : t, SK_TIERS[0]);
 const pctl = (arr, v) => { if (v == null || !arr.length) return null; let lo = 0, eq = 0; arr.forEach(x => { if (x < v) lo++; else if (x === v) eq++; });
   return Math.max(1, Math.min(99, Math.round(100 * (lo + eq/2) / arr.length))); };
 // ===== Los 6 atributos (desde el 2026-12-22): Ataque, Defensa, Destreza, Inteligencia, Agilidad y Aura =====
-// sub = qué es, en corto · mide = lo mismo, hablándole al jugador. Cada uno junta 2 o 3 datos del servidor (c) con su peso (w). f = el dato, más alto es mejor; t = cómo se escribe; real = lo que se muestra si no es f.
+// sub = qué es, en corto · mide = la explicación del cuadro: [si es el tuyo, si es de otro]. Cada uno junta 2 o 3 datos del servidor (c) con su peso (w). f = el dato, más alto es mejor; t = cómo se escribe; real = lo que se muestra si no es f.
 // 1) cada dato se compara con los jugadores de 30+ rondas (1 a 99); 2) se promedian con su peso; 3) ese promedio se compara otra vez (1 a 99).
 const MINR = 30, MINENC = 50, NEUTRO = 50;        // rondas para ser parte de la comparación · encuentros grabados para medir Agilidad (unas 12 rondas) · lo que vale Agilidad sin medir
 const nu = (v, d = 0, s = '') => v == null || !isFinite(v) ? '—' : v.toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d}) + s;
@@ -46,24 +46,24 @@ function punteria(p, X) {                         // con cada arma, contra quien
   return t ? s / t : pctl(X.acc, p.acc);
 }
 const RX = [
-  {k:'atk', n:'Ataque', ic:'⚔', col:'#ff6a3d', sub:'daño y kills por ronda', mide:'Cuánto daño haces y a cuántos botas en cada ronda.', c:[
+  {k:'atk', n:'Ataque', ic:'⚔', col:'#ff6a3d', sub:'daño y kills por ronda', mide:['Cuánto daño haces y a cuántos botas en cada ronda.', 'Cuánto daño hace y a cuántos bota en cada ronda.'], c:[
     {w:.6, n:'Daño por ronda', f:p => porR(p, p.dmg), t:v => nu(v)},
     {w:.4, n:'Kills por ronda', f:p => porR(p, p.kills), t:v => nu(v, 2)}]},
-  {k:'def', n:'Defensa', ic:'🛡', col:'#4e8dff', sub:'muere poco y cuesta botarlo', mide:'Qué tan poco mueres y cuánto les cuesta botarte.', c:[
+  {k:'def', n:'Defensa', ic:'🛡', col:'#4e8dff', sub:'muere poco y cuesta botarlo', mide:['Qué tan poco mueres y cuánto les cuesta botarte.', 'Qué tan poco muere y cuánto daño aguanta antes de caer.'], c:[
     {w:.6, n:'Muertes por ronda', nota:'menos es mejor', f:p => p.rounds ? -p.deaths / p.rounds : null, t:v => nu(-v, 2)},
     {w:.4, n:'Daño que aguanta por muerte', f:p => p.rounds ? p.dmgTaken / Math.max(1, p.deaths) : null, t:v => nu(v)}]},
-  {k:'des', n:'Destreza', ic:'🎯', col:'#5ef08a', sub:'puntería con cada arma', mide:'Qué tan buena es tu puntería con cada arma que usas.', c:[
+  {k:'des', n:'Destreza', ic:'🎯', col:'#5ef08a', sub:'puntería con cada arma', mide:['Qué tan buena es tu puntería con cada arma que usas.', 'Qué tan buena es su puntería con cada arma que usa.'], c:[
     {w:.7, n:'Puntería por arma', nota:'contra quienes usan la misma arma', f:punteria, t:v => nu(v, 0, ' de 99')},
     {w:.3, n:'Medallas de puntería', nota:'cada 10 rondas: Impressive, Accuracy, Midair, Headshot, Perforated', f:p => med10(p, ['IMPRESSIVE', 'ACCURACY', 'MIDAIR', 'HEADSHOT', 'PERFORATED']), t:v => nu(v, 1)}]},
-  {k:'int', n:'Inteligencia', ic:'🧠', col:'#c08bff', sub:'elige bien la pelea y el arma', mide:'Si eliges bien cuándo pelear y con qué arma.', c:[
+  {k:'int', n:'Inteligencia', ic:'🧠', col:'#c08bff', sub:'elige bien la pelea y el arma', mide:['Si eliges bien cuándo pelear y con qué arma.', 'Si elige bien cuándo pelear y con qué arma.'], c:[
     {w:.4, n:'Daño hecho vs recibido', nota:'sobre 100% gana el intercambio', f:p => p.dmgTaken ? p.dmg / p.dmgTaken : null, t:v => nu(100 * v, 0, '%')},
     {w:.3, n:'Reparto entre armas', nota:'usa el arma que toca, no siempre la misma', f:reparto, t:v => nu(100 * v, 0, '%')},
     {w:.3, n:'Kills con combo', nota:'cada 10 rondas: remata cambiando de arma', f:p => med10(p, ['COMBOKILL']), t:v => nu(v, 2)}]},
-  {k:'agi', n:'Agilidad', ic:'⚡', col:'#3fd8e0', sub:'velocidad de reacción en la pelea', mide:'Qué tan rápido reaccionas en la pelea. Correr por el mapa sin pelear no suma.', c:[      // correr por el mapa sin pelear no suma: la velocidad solo cuenta cerca de un golpe. Pegar primero es lo que más se nota en el daño y el K/D
+  {k:'agi', n:'Agilidad', ic:'⚡', col:'#3fd8e0', sub:'velocidad de reacción en la pelea', mide:['Qué tan rápido reaccionas en la pelea. Correr por el mapa sin pelear no suma.', 'Qué tan rápido reacciona en la pelea. Correr por el mapa sin pelear no suma.'], c:[      // correr por el mapa sin pelear no suma: la velocidad solo cuenta cerca de un golpe. Pegar primero es lo que más se nota en el daño y el K/D
     {w:.6, n:'Pega primero', nota:'de cada encuentro, cuántas veces da el primer golpe', f:p => mov(p, 'p'), t:v => nu(v, 0, '%')},
     {w:.2, n:'Responde al golpe', nota:'cuando le pegan primero, lo devuelve en menos de 1,5 segundos', f:p => mov(p, 'q'), t:v => nu(v, 0, '%')},
     {w:.2, n:'Velocidad en la pelea', nota:'cuánto de la pelea se mueve más rápido que corriendo', f:p => mov(p, 'f'), t:v => nu(v, 1, '%')}]},
-  {k:'aur', n:'Aura', ic:'✦', col:'#ffd23f', sub:'gana partidas y deja momentos épicos', mide:'Cuánto pesas en la partida: victorias y momentos épicos.', c:[
+  {k:'aur', n:'Aura', ic:'✦', col:'#ffd23f', sub:'gana partidas y deja momentos épicos', mide:['Cuánto pesas en la partida: victorias y momentos épicos.', 'Cuánto pesa en la partida: victorias y momentos épicos.'], c:[
     {w:.6, n:'Victorias', nota:'con pocas partidas pesa menos', f:p => p.rounds ? (p.wins + 3) / (p.wins + p.losses + 6) : null, real:p => p.wins + p.losses ? p.wins / (p.wins + p.losses) : null, t:v => nu(100 * v, 0, '%')},
     {w:.4, n:'Momentos épicos', nota:'cada 10 rondas: Excellent, Perfect, First Frag, Humiliation', f:p => med10(p, ['EXCELLENT', 'PERFECT', 'FIRSTFRAG', 'HUMILIATION']), t:v => nu(v, 1)}]}
 ];
@@ -85,6 +85,8 @@ function medir(L) {
     grupo: P => cierra(i => media(P.map(p => crudo(i, p)).filter(x => x != null))),      // un equipo: el promedio de los suyos
     promedio: () => cierra(i => media(B[i])).sc,
     crudo: (k, p) => crudo(I(k), p),
+    // el mismo detalle para un grupo: el promedio de los suyos
+    detalleDe: (k, P) => RX[I(k)].c.map((c, j) => { const f = media(P.map(p => (c.real || (q => c.f(q, X)))(p)).filter(x => x != null)), m = mitad(V[I(k)][j]); return {n: c.n, w: c.w, nota: c.nota || '', t: f == null ? '—' : c.t(f), med: m == null ? '—' : c.t(m)}; }),
     detalle: (k, p) => RX[I(k)].c.map((c, j) => { const f = c.f(p, X), m = mitad(V[I(k)][j]); return {n: c.n, w: c.w, nota: c.nota || '', s: pctl(V[I(k)][j], f), t: f == null ? '—' : c.t(c.real ? c.real(p) : f), med: m == null ? '—' : c.t(m)}; })};
 }
 // los ejes medidos, del más alto al más bajo (Agilidad sin medir no compite)
@@ -97,7 +99,7 @@ function preparar(d) {
   M.clear(); N.clear(); const P = d.playstyles || {types: []}, L = (d.players || []).map(p => ({...VACIO, ...(p.modes || {}).ca, id: p.id, name: p.name, style: p.style}));
   const X = medir(L); PROM = X.promedio(); DET = (k, id) => { const p = L.find(x => x.id === id); return p ? X.detalle(k, p) : []; };
   for (const p of L) {
-    const o = {v: null, t: null, sc: {}, est: false, prov: p.rounds < MINR, tipo: null, arq: null, rar: ''}, st = p.style;
+    const o = {id: p.id, n: p.name, v: null, t: null, sc: {}, est: false, prov: p.rounds < MINR, tipo: null, arq: null, rar: ''}, st = p.style;
     if (st && (st.matches || 0) >= (P.minMatches || 3)) o.tipo = P.types.find(t => t.id === st.primary) || null;
     if (p.rounds >= 10) {
       Object.assign(o, X.de(p)); o.t = skTier(o.v);
@@ -110,11 +112,59 @@ function preparar(d) {
 const NADA = {v: null, t: null, sc: {}, est: false, prov: true, tipo: null, arq: null, rar: ''};
 const placa = (d, rango = true) => d && d.v != null ? `<span class="nv${d.prov ? ' prov' : ''}" style="--c:${d.t.c};--c2:${d.t.c2}" title="${d.t.n} · ${d.v} de skill"><b>${d.v}</b>${rango ? `<i>${d.t.n}</i>` : ''}</span>` : rango ? '<span class="nv nada"><i>Sin nivel</i></span>' : '';
 const icono = (d, px = 20) => `<svg class="nvi" width="${px}" height="${px}" viewBox="0 0 24 24" aria-hidden="true" style="color:${d && d.tipo ? d.tipo.color : '#7d8590'}">${PSI[d && d.tipo ? d.tipo.id : 'nuevo'] || PSI.nuevo}</svg>`;
-function hex(d, col = '#ff6a3d') {                // el hexágono de atributos, chico
+function hex(d, col = '#ff6a3d', {id = d.id, tab = false} = {}) {                // el hexágono de atributos, chico. tab: se puede llegar a cada atributo con el teclado
   const pt = (i, r) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [(100 + r * Math.cos(a)).toFixed(1), (92 + r * Math.sin(a)).toFixed(1)]; }, pol = f => RX.map((a, i) => pt(i, f(a)).join(',')).join(' ');
-  return `<svg class="nvh" viewBox="0 0 200 184" role="img" aria-label="Hexágono: ${RX.map(a => `${a.n} ${d.est && a.k === 'agi' ? 'sin medir' : d.sc[a.k] ?? 'sin datos'}`).join(', ')}">${[20, 40, 60].map(r => `<polygon points="${pol(() => r)}" fill="none" stroke="rgba(255,255,255,${r === 60 ? .4 : .13})"/>`).join('')}
+  return `<svg class="nvh" data-hx="${id ?? ''}" viewBox="0 0 200 184" role="${tab ? 'group' : 'img'}" aria-label="Hexágono: ${RX.map(a => `${a.n} ${d.est && a.k === 'agi' ? 'sin medir' : d.sc[a.k] ?? 'sin datos'}`).join(', ')}">${[20, 40, 60].map(r => `<polygon points="${pol(() => r)}" fill="none" stroke="rgba(255,255,255,${r === 60 ? .4 : .13})"/>`).join('')}
     ${d.v == null ? '' : `<polygon points="${pol(a => .6 * Math.max(4, d.sc[a.k] ?? 0))}" fill="${col}" fill-opacity=".4" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`}
-    ${RX.map((a, i) => { const [x, y] = pt(i, 78); return `<text x="${x}" y="${+y - 1}" text-anchor="middle" font-size="12" font-weight="600" fill="#aab1bb">${CORTO[a.k]}</text><text x="${x}" y="${+y + 13}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${d.est && a.k === 'agi' ? '~' : ''}${d.sc[a.k] ?? '–'}</text>`; }).join('')}</svg>`;
+    ${RX.map((a, i) => { const [x, y] = pt(i, 78); return zona(i, d, {cx: 100, cy: 92, R: 60, caja: [x - 20, y - 12, 40, 28], tab}, `<text x="${x}" y="${+y - 1}" text-anchor="middle" font-size="12" font-weight="600" fill="#aab1bb">${CORTO[a.k]}</text><text x="${x}" y="${+y + 13}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${valor(d, a.k)}</text>`); }).join('')}</svg>`;
 }
-return {preparar, de: id => M.get(id) || NADA, deNombre: n => N.get(limpio(n)) || null, placa, icono, hex, prom: () => PROM, detalle: (k, id) => DET(k, id), medir, ejes, RX, SK_TIERS, skTier, pctl, EPI, MINR, AGI_NOTA};
+// ===== Qué mide cada atributo: el cuadro que sale al pasar el mouse, tocar o llegar con Tab a cualquier hexágono de la página =====
+// Cada hexágono es un <svg data-hx="id del jugador"> con 6 zona(). El cuadro busca los datos con datosDe(data-hx): los de Clan Arena, o los que diga la página con D9NV.fuente(fn).
+let SOY = () => null, FUENTE = q => { const d = M.get(+q); return d ? {d, n: d.n, det: k => DET(k, d.id)} : null; };
+const texto = s => String(s ?? '').replace(/\^[0-9]/g, '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const punta = (i, r, cx, cy) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+const valor = (d, k) => (d.est && k === 'agi' ? '~' : '') + (d.sc[k] ?? '—');
+// la parte sensible de un atributo: su sexto del hexágono y la caja [x, y, ancho, alto] de su nombre. dentro = el nombre y el número, que dibuja cada página
+function zona(i, d, {cx, cy, R, caja, tab}, dentro) {
+  const a = RX[i], k = 1.1 * R, m = k * Math.cos(Math.PI / 6), xy = (j, r) => punta(j, r, cx, cy).map(n => n.toFixed(1)), [x, y] = xy(i, R), [px, py] = xy(i, R * Math.max(4, d.sc[a.k] || 0) / 100), g = R / 136;
+  return `<g class="d9ha" data-at="${a.k}" style="--c:${a.col}"${tab ? ` tabindex="0" role="img" aria-label="${a.n}: ${valor(d, a.k)}. ${a.mide[1]}"` : ''}><path class="d9hz" d="M${cx} ${cy}L${xy(i - .5, m).join(' ')}L${xy(i, k).join(' ')}L${xy(i + .5, m).join(' ')}Z"/><rect class="d9hz" x="${caja[0].toFixed(1)}" y="${caja[1].toFixed(1)}" width="${caja[2]}" height="${caja[3]}"/>
+    <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" class="d9he" stroke-width="${(2.5 * Math.max(.7, g)).toFixed(1)}"/><circle cx="${px}" cy="${py}" r="${(3.8 * Math.max(.8, g)).toFixed(1)}" class="d9hd" stroke-width="${(3 * Math.max(.7, g)).toFixed(1)}"/>${dentro}</g>`;
+}
+if (typeof document !== 'undefined') {
+  document.head.append(Object.assign(document.createElement('style'), {textContent: `.d9ha{cursor:help;outline:none;-webkit-tap-highlight-color:transparent}.d9hz{fill:var(--c);fill-opacity:0}.d9ha.on path.d9hz{fill-opacity:.15}.d9he{stroke:var(--c);opacity:0}.d9ha.on .d9he{opacity:.85}.d9hd{fill:#fff;stroke:var(--c);opacity:0}.d9ha.on .d9hd{opacity:1}.d9ha.on text{fill:var(--c)!important}
+.d9hq{position:absolute;left:0;top:0;z-index:150;width:340px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:12px 14px;background:#101217;border:1px solid var(--c);border-radius:11px;box-shadow:0 12px 34px rgba(0,0,0,.65);color:#ecebe7;text-align:left;pointer-events:none;font:400 12.8px/1.4 var(--body,Inter,system-ui,sans-serif)}.d9hq[hidden]{display:none}.d9hq.dedo{pointer-events:auto}
+.d9hq p{margin:0;font-size:12.8px;line-height:1.4;color:#ecebe7}.d9hq .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--c)}.d9hq .t b{font:700 17px/1.4 var(--display,Inter,system-ui,sans-serif);letter-spacing:.04em}.d9hq .t span{white-space:nowrap;font:700 21px/1.3 var(--mono,monospace)}.d9hq .t small{font:500 11.5px var(--body,Inter,system-ui,sans-serif);color:#9aa2ad}
+.d9hq table{display:table;width:100%;min-width:0;margin:8px 0;border-collapse:collapse;font-size:12.8px}.d9hq thead{position:static}.d9hq th,.d9hq td{padding:5px 0 5px 12px;border:0;border-top:1px solid rgba(255,255,255,.11);text-align:right;vertical-align:top;white-space:nowrap;font:700 12.8px/1.4 var(--mono,monospace);color:#ecebe7;letter-spacing:0;text-transform:none;background:none;position:static;cursor:default}.d9hq tr:hover>*{background:none}.d9hq thead th{max-width:92px;overflow:hidden;text-overflow:ellipsis;padding-top:0;border:0;font:600 10px/1.4 var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:#9aa2ad}.d9hq tr>:first-child{max-width:none;padding-left:0;text-align:left;white-space:normal}.d9hq tbody th{font:600 12.5px/1.35 var(--body,Inter,system-ui,sans-serif)}.d9hq td:last-child{color:#9aa2ad}.d9hq th small{display:block;font:400 11.2px/1.35 var(--body,Inter,system-ui,sans-serif);color:#9aa2ad}.d9hq .f{font-size:11.5px;color:#9aa2ad}`}));
+  const V = {hov: null, foc: null, pin: null, dedo: false, ver: null, reloj: 0}, en = e => e.target && e.target.closest ? e.target.closest('.d9ha') : null; let q = null;      // hov: el mouse · foc: el teclado · pin: lo tocaron en una pantalla táctil
+  // lo que se ve de esta página, de arriba a abajo: el juego vive en un marco más alto que la ventana
+  const aLaVista = () => { try { const m = window.frameElement; if (m) { const y = m.getBoundingClientRect().top; return [Math.max(0, -y), Math.min(innerHeight, parent.innerHeight - y)]; } } catch {} return [0, innerHeight]; };
+  const pinta = () => {
+    const g = V.hov || V.foc || V.pin; if (g === V.ver) return;
+    if (V.ver) V.ver.classList.remove('on'); V.ver = g; clearInterval(V.reloj); if (!g) { if (q) q.hidden = true; return; }
+    g.classList.add('on'); const s = g.closest('svg'), a = RX.find(x => x.k === g.dataset.at), hx = s.dataset.hx || '', f = hx ? FUENTE(hx) : null, d = f ? f.d : NADA, yo = !!hx && String(SOY()) === hx, v = d.sc[a.k];
+    const det = f ? f.det(a.k) : a.c.map(c => ({n: c.n, w: c.w, nota: c.nota || '', t: '—', med: '—'}));
+    if (!q) { q = document.createElement('div'); q.className = 'd9hq'; q.setAttribute('role', 'status'); }
+    const c = document.fullscreenElement && document.fullscreenElement.contains(g) ? document.fullscreenElement : document.body; if (q.parentNode !== c) c.append(q);      // a pantalla completa solo se ve lo que está dentro
+    q.style.setProperty('--c', a.col); q.classList.toggle('dedo', V.dedo); q.hidden = false;
+    q.innerHTML = `<p class="t"><b>${a.ic} ${a.n}</b><span>${valor(d, a.k)} <small>de 99</small></span></p><p>${f && f.mide ? f.mide(a.k) : a.mide[yo ? 0 : 1]}</p>
+      <table><thead><tr><th>Se calcula con</th><th>${yo ? 'Tú' : f ? texto(f.n) : 'Suyo'}</th><th>Server</th></tr></thead><tbody>${det.map(x => `<tr><th scope="row">${x.n}<small>pesa ${Math.round(100 * x.w)}%${x.nota ? ' · ' + x.nota : ''}</small></th><td>${x.t}</td><td>${x.med}</td></tr>`).join('')}</tbody></table>
+      <p class="f">${v == null ? 'Todavía no hay datos para medirlo.' : d.est && a.k === 'agi' ? f.nota || AGI_NOTA : `${f.pie || `Supera${yo ? 's' : ''} al ${v}% de los jugadores con ${MINR} o más rondas.`} «Server» es el jugador del medio.`}</p>`;
+    // al lado del hexágono, sin taparlo, a la altura del atributo; si no cabe al lado, debajo o encima
+    const r = s.getBoundingClientRect(), t = (g.querySelector('text') || g).getBoundingClientRect(), w = q.offsetWidth, h = q.offsetHeight, W = document.documentElement.clientWidth, [A, H] = aLaVista(), fondo = V.dedo ? Math.max(H, document.documentElement.scrollHeight - scrollY) : H, entre = (x, a, b) => Math.max(a, Math.min(b, x));
+    let x, y; if (r.left - 8 - w >= 6) x = r.left - 8 - w; else if (r.right + 8 + w <= W - 6) x = r.right + 8;
+    if (x != null) y = entre(t.bottom - h / 2, A + 8, Math.max(A + 8, H - 8 - h)); else { x = entre(r.left + r.width / 2 - w / 2, 8, Math.max(8, W - 8 - w)); y = r.bottom + 6 + h <= fondo ? r.bottom + 6 : r.top - 6 - h >= A + 8 ? r.top - 6 - h : Math.max(A + 8, H - 8 - h); }
+    q.style.left = q.style.top = '0'; const o = q.getBoundingClientRect(); q.style.left = x - o.left + 'px'; q.style.top = y - o.top + 'px';
+    V.reloj = setInterval(() => { if (!g.isConnected || !g.getClientRects().length) nada(); }, 300);      // la página cambió con el cuadro abierto
+  };
+  const nada = () => { V.hov = V.foc = V.pin = null; pinta(); };
+  document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const g = en(e); if (g !== V.hov) { V.hov = g; if (g) V.dedo = false; pinta(); } });
+  document.documentElement.addEventListener('pointerleave', () => { if (V.hov) { V.hov = null; pinta(); } });
+  document.addEventListener('focusin', e => { const g = en(e), n = g && g.matches(':focus-visible') ? g : null; if (n !== V.foc) { V.foc = n; pinta(); } });
+  document.addEventListener('focusout', () => { if (V.foc) { V.foc = null; pinta(); } });
+  document.addEventListener('pointerdown', e => { V.dedo = e.pointerType === 'touch'; }, true);
+  document.addEventListener('click', e => { const g = V.dedo ? en(e) : null; if (g) e.preventDefault(); const n = g === V.pin ? null : g; if (n !== V.pin) { V.pin = n; pinta(); } }, true);      // con el dedo: tocar el mismo, o fuera, lo cierra. Si el hexágono está dentro de un link, tocarlo explica en vez de abrirlo
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && V.ver) nada(); });
+  document.addEventListener('scroll', e => { if (V.ver && e.target !== document && e.target.contains && e.target.contains(V.ver)) nada(); }, true);
+}
+return {preparar, de: id => M.get(id) || NADA, deNombre: n => N.get(limpio(n)) || null, placa, icono, hex, prom: () => PROM, zona, valor, soy: f => { SOY = f; }, fuente: f => { FUENTE = f; }, medir, ejes, RX, SK_TIERS, skTier, pctl, EPI, MINR, AGI_NOTA};
 })();

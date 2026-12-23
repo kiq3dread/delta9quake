@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Qué mide cada atributo, en todos los hexágonos, y el hexágono al lado del avatar en Miembros (`nivel.js?v=5`, `stats.html`, `simulador.html`, `api/_beta/jugar.html`)**
+- El cuadro que explica cada atributo (mouse, toque o Tab) ahora sale en la ficha del jugador, el hexágono del clan, Miembros, y en el juego: tu ficha, la del rival y el resultado de la partida. Es uno solo, en `nivel.js`; antes vivía en `simulador.html`.
+- Si el hexágono es de otro jugador, el cuadro dice su nombre en vez de «Tú». El del clan muestra el promedio de los miembros.
+- Miembros: cada tarjeta muestra el avatar del simulador y su hexágono al lado. En la ficha, el recuadro «Avatar en el simulador» también lo trae, con el avatar más grande. Con menos de 10 rondas no hay hexágono.
+- Más grandes: el de la ficha y el del clan, y en el juego el tuyo y el del rival. El cálculo no cambia.
+
 **Simulador, «Tu personaje»: hexágono más grande y qué mide cada atributo (`simulador.html`, `nivel.js?v=4`)**
 - El hexágono pasa de 120 a 230 px de ancho en PC, sin alargar la tarjeta. Cada atributo tiene su punto marcado.
 - Al pasar el mouse por un atributo (o tocarlo, o llegar con Tab) sale qué mide, con qué datos se calcula, cuánto pesa cada uno y tus números al lado de los del jugador del medio. En PC el cuadro sale a la izquierda para no tapar el hexágono; en celular, debajo.

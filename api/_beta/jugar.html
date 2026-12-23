@@ -80,7 +80,7 @@
   .nv i{font-style:normal;font-weight:700;color:var(--c,#9aa2ad)} .nv.prov b{opacity:.6} #jl .nv{font-size:.72rem}
   .foto{position:relative;flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:8px;overflow:hidden;background:var(--card2);border:2px solid var(--eq,#2c3240);font-weight:800;font-size:1.5rem;color:#8b93a0} .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .quien{flex:1;min-width:0;text-align:left} .nom{display:block;font:800 1.35rem/1.15 Inter,system-ui,sans-serif;overflow-wrap:anywhere} .lin{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:5px} .arq{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;font-weight:600;color:#d5dae2} .arq small{color:#9aa2ad;font-weight:500} .nvi{flex:none} .nvh{display:block;width:150px;height:auto;flex:none}
-  .ficha{flex-wrap:wrap} .ficha .quien{flex:1 1 200px} .ficha .mas{flex:1 1 220px} .roja,.eq.rojo{--eq:#ff5a4a} .azul{--eq:#4f9dff}
+  .ficha{flex-wrap:wrap} .ficha .quien{flex:1 1 200px} .ficha .mas{flex:1 1 220px} .ficha .nvh{width:190px} .roja,.eq.rojo{--eq:#ff5a4a} .azul{--eq:#4f9dff}
   #vivo{position:absolute;left:50%;top:104px;transform:translateX(-50%);width:min(94vw,900px);max-height:calc(100% - 230px);overflow:hidden;padding:8px 12px 12px;background:var(--card);border:1px solid var(--line2);border-radius:12px;pointer-events:none;z-index:3}
   /* online: navegador de servidores (como el de Quake Live), tablas y chat */
   #srv .logo-clan{height:32px;width:auto;vertical-align:-8px;margin-right:8px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
@@ -154,12 +154,12 @@
   @media (max-width:860px){#caja-yo{order:1} .ayuda{order:2} #jugadas{order:3}}
   .dentro,.dentro body{background:transparent;height:auto;overflow:hidden} .dentro #menu{max-width:none;padding:0 0 2px} .dentro #menu>:is(.volver,.beta,h1,.sub,.dev),.dentro #d9chat,.dentro #jugadas{display:none}
   /* tu ficha */
-  .tu{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px 24px} .tu h3{font:700 .72rem/1 monospace;letter-spacing:.1em;color:#8b93a0;text-transform:uppercase;margin:0 0 8px}
+  .tu{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px 24px} .tu h3{font:700 .72rem/1 monospace;letter-spacing:.1em;color:#8b93a0;text-transform:uppercase;margin:0 0 8px}
   .tu-c{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap} .tu-c .foto{width:76px;height:76px} .tu-c .nom{font-size:1.7rem} .tu-c .quien{flex:1 1 230px} .tu-c canvas{width:52px;height:65px;image-rendering:pixelated;flex:none}
   .tu-n{flex:1 1 210px;max-width:290px;font-size:.82rem;color:#aab1bb} .tu-n i{display:block;height:8px;margin:6px 0 0;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden} .tu-n i i{height:100%;margin:0;background:var(--c)} .tu-n b{color:var(--tinta)}
   .tu-d{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0} .tu-d div{padding:9px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--line)} .tu-d dt{font-size:.76rem;color:#9aa2ad} .tu-d dd{margin:2px 0 0;font:800 1.3rem/1.15 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums} .tu-d small{display:block;margin-top:2px;font-size:.72rem;color:#8b93a0} .tu-d small.si{color:var(--verde)} .tu-d small.no{color:#ff8a7d}
   .tu .tu-t{margin:16px 0 9px;line-height:1.3} .tu-a{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.85rem} .tu-a li{display:grid;grid-template-columns:8.6em minmax(0,1fr) 3.4em 6em;gap:10px;align-items:center} .tu-a b{color:var(--a);font-weight:700;white-space:nowrap} .tu-a i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.08)} .tu-a i i{background:var(--a)} .tu-a span{text-align:right;font-weight:700;font-variant-numeric:tabular-nums} .tu-a small{color:#9aa2ad;text-align:right}
-  .tu-h{text-align:center} .tu-h .nvh{width:100%;max-width:250px;margin:0 auto} .tu-h p{margin:8px 0 0;font-size:.84rem;color:#b9c0ca} .tu-h p b{color:var(--tinta)}
+  .tu-h{text-align:center} .tu-h .nvh{width:100%;max-width:310px;margin:0 auto} .tu-h p{margin:8px 0 0;font-size:.84rem;color:#b9c0ca} .tu-h p b{color:var(--tinta)}
   .tu-p{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-size:.84rem;color:#aab1bb} .tu-p span{white-space:nowrap} .tu-p b{color:var(--tinta)} .tu-p em{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:4px;border-radius:5px;font:800 .72rem/1 monospace;font-style:normal;color:#0b0c0f;background:var(--rojo)} .tu-p em.g{background:var(--verde)} .tu-p a{margin-left:auto;color:#cfd5de}
   @media (max-width:760px){.tu{grid-template-columns:minmax(0,1fr)} .tu-d{grid-template-columns:1fr 1fr} .tu-n{max-width:none} .tu-p a{margin-left:0}}
   @media (max-width:420px){.tu-c .quien{flex-basis:150px} .tu-a li{grid-template-columns:8.8em minmax(0,1fr) 3.2em;gap:8px} .tu-a small{display:none} .tu-c .nom{font-size:1.4rem} .tu-c .foto{width:60px;height:60px}}
@@ -324,7 +324,7 @@
   <div id="girar"><div><b style="font-size:1.3rem">Gira el celular</b><p>Se juega de lado.</p></div></div>
 </div>
 <script src="personajes.js?v=13"></script>
-<script src="nivel.js?v=4"></script>
+<script src="nivel.js?v=5"></script>
 <script src="torre.js?v=2"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=7"></script>
@@ -402,7 +402,7 @@ const nomDe = o => o === J.el ? J.p.nombre : lado2('yo').nombre;
 let RIVAL = null;                                 // el id del rival elegido
 async function cargar() {
   const [d, mr, ind] = await Promise.all([fetch('stats.json').then(r => r.json()), fetch('mapas-reales.json').then(r => r.json()), fetch('mapas/indice.json?v=2').then(r => r.json())]);
-  D = d; D9NV.preparar(d); D9B.preparar(d).then(() => { if (J) J.lados = null; ficha(); tuFicha(); pintaTorre(); }); (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
+  D = d; D9NV.preparar(d); D9NV.soy(() => (enStats() || {}).id); D9B.preparar(d).then(() => { if (J) J.lados = null; ficha(); tuFicha(); pintaTorre(); }); (d.playstyles && d.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
   PERF = (d.players || []).filter(p => p.modes && p.modes.ca && p.modes.ca.matches >= 3 && p.modes.ca.rounds > 0).map(perfil)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', {sensitivity: 'base'}));
   fetch('/api/personaje').then(r => r.ok ? r.json() : null).then(j => { if (j && j.elegidos) { ELEGIDOS = j.elegidos; VOZ_PJ = j.voces || {}; ficha(); tuFicha(); } }).catch(() => {});
@@ -482,7 +482,7 @@ async function verJ(p, b) {                     // abre la grabación; la usa ta
 document.querySelectorAll('.jp button').forEach(b => b.addEventListener('click', () => { jLista = b.dataset.l; verJugadas(); }));
 function ficha() {
   const p = PERF.find(x => x.id === RIVAL); if (!p) return;
-  $('#ficha').innerHTML = `${quienEs(lado2('el', p))}<canvas width="16" height="20"></canvas>${D9NV.hex(D9NV.de(p.id), COL_EQ.azul)}<div class="mas"><small>${p.partidas} partidas · ${Math.round(p.dpr)} de daño por round</small>
+  $('#ficha').innerHTML = `${quienEs(lado2('el', p))}<canvas width="16" height="20"></canvas>${D9NV.hex(D9NV.de(p.id), COL_EQ.azul, {tab: true})}<div class="mas"><small>${p.partidas} partidas · ${Math.round(p.dpr)} de daño por round</small>
     <div class="arms">${p.real.map(k => `<span style="color:${ARMAS[k].col}">${ARMAS[k].corto} ${Math.round(p.punt[k] * 100)}%</span>`).join('')}</div></div>`;
   D9P.animar($('#ficha canvas'), personaje(p), 'b', colorTipo(p.tipo), -1); D9P.rotulo($('#ficha canvas'), personaje(p));
 }
@@ -500,7 +500,7 @@ function tuFicha() {                              // tu propia ficha: sale cuand
   const MED = {IMPRESSIVE: 'Impressive', EXCELLENT: 'Excellent', ACCURACY: 'Accuracy', COMBOKILL: 'Combo kill', FIRSTFRAG: 'First frag', REVENGE: 'Revenge', PERFECT: 'Perfect', MIDAIR: 'Midair', HUMILIATION: 'Humiliation', HEADSHOT: 'Headshot', PERFORATED: 'Perforated'};
   const med = Object.entries(c.medals || {}).filter(([k, n]) => MED[k] && n).sort((a, b) => b[1] - a[1]).slice(0, 4);
   $('#tuficha').innerHTML = `${cab}<div><dl class="tu-d">${datos}</dl>${arm.length ? `<h3 class="tu-t">Tus armas · precisión y parte de tus kills</h3><ul class="tu-a">${arm.slice(0, 4).map(([k, w]) => `<li style="--a:${ARMAS[k].col}"><b>${ARMAS[k].nom}</b><i><i style="width:${Math.min(100, w.acc || 0)}%"></i></i><span title="Precisión">${num(w.acc, 1)}%</span><small>${Math.round(100 * w.kills / tot)}% kills</small></li>`).join('')}</ul>` : ''}</div>
-    <div class="tu-h">${d.v == null ? '<p>El hexágono y tu nivel aparecen con 10 rounds de Clan Arena.</p>' : `${D9NV.hex(d, COL_EQ.rojo)}${ejes.length > 1 ? `<p>Tu fuerte: <b>${ejes[0].n.toLowerCase()}</b><br>Por mejorar: <b>${ejes[ejes.length - 1].n.toLowerCase()}</b></p>` : ''}`}</div>
+    <div class="tu-h">${d.v == null ? '<p>El hexágono y tu nivel aparecen con 10 rounds de Clan Arena.</p>' : `${D9NV.hex(d, COL_EQ.rojo, {tab: true})}${ejes.length > 1 ? `<p>Tu fuerte: <b>${ejes[0].n.toLowerCase()}</b><br>Por mejorar: <b>${ejes[ejes.length - 1].n.toLowerCase()}</b></p>` : ''}`}</div>
     <div class="tu-p">${(c.last5 || []).length ? `<span>Últimas ${c.last5.length}${c.last5.map(r => `<em class="${r === 'W' ? 'g' : 'p'}" title="${r === 'W' ? 'Ganada' : 'Perdida'}">${r === 'W' ? 'G' : 'P'}</em>`).join('')}</span>` : ''}${med.map(([k, n]) => `<span>${MED[k]} <b>${num(n)}</b></span>`).join('')}<a href="stats.html#p-${x.id}" target="_top">Ver perfil completo</a></div>`;
   pinta();
 }

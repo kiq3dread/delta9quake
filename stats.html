@@ -349,6 +349,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .mem .nm{font:700 1.1rem var(--display)}
 .mem dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:0;font-size:.8rem}
 .mem dt{color:var(--muted)} .mem dd{margin:0;text-align:right;font-family:var(--mono)}
+.mem-hx{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:150px;margin-top:auto}.mem-hx .nvh{flex:0 1 178px;min-width:0;width:178px;height:auto}.mem-av{flex:none;display:flex;flex-direction:column;align-items:center;gap:.25rem;width:64px}.mem-av canvas{height:78px;width:auto;max-width:100%;object-fit:contain;image-rendering:pixelated}.mem-av small{font:600 .62rem/1.2 var(--mono);color:var(--gold);text-align:center;overflow-wrap:anywhere}.mem-hx p{margin:0;font-size:.74rem;line-height:1.4;color:var(--muted)}
 
 .note{color:var(--dim);font-size:.75rem;margin-top:.8rem}
 .empty{padding:2rem;text-align:center;color:var(--muted)}
@@ -464,7 +465,7 @@ footer img{height:26px;width:auto;opacity:.8}
 .radar .rr.out{stroke:#3fd8e0;stroke-width:2.2;filter:drop-shadow(0 0 6px rgba(63,216,224,.7))}
 .radar .ra{stroke:rgba(255,255,255,.08)}
 .radar .ravg{fill:rgba(63,216,224,.06);stroke:#3fd8e0;stroke-width:1.4;stroke-dasharray:5 4;opacity:.8}
-.radar .rp{fill:url(#rgf);stroke:#ff6a3d;stroke-width:2.4;stroke-linejoin:round;animation:rgrow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:270px 205px}
+.radar .rp{fill:url(#rgf);stroke:#ff6a3d;stroke-width:2.4;stroke-linejoin:round;animation:rgrow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:270px 214px}
 .radar .rd{fill:#ffd0b8;stroke:#ff6a3d;stroke-width:1.5}
 .radar .rl{font:600 12px var(--display,'Chakra Petch');letter-spacing:.1em;fill:#e8e6e1}
 .radar .rv{font:700 20px var(--mono,'JetBrains Mono');fill:#3fd8e0}
@@ -500,7 +501,10 @@ footer img{height:26px;width:auto;opacity:.8}
 .simb{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:8px;border:1px solid #e0533f;background:linear-gradient(180deg,#c83a2c,#9c2a1f);color:#fff;font:700 .78rem var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px -8px rgba(222,52,36,.8)}
 .simb:hover{filter:brightness(1.1)}
 .simb:disabled{filter:grayscale(1);opacity:.55;cursor:not-allowed}
-.avsim{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.6rem;margin:-.3rem 0 1.4rem;padding:.3rem .6rem .3rem .45rem}.avsim img{image-rendering:pixelated;flex:none}.avsim canvas{image-rendering:pixelated;flex:none}
+.avsim{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.6rem;margin:-.3rem 0 1.4rem;padding:.3rem .6rem .3rem .45rem}.avsim img{image-rendering:pixelated;flex:none}.avsim canvas{image-rendering:pixelated;flex:none;height:44px;width:auto}
+/* con su hexágono al lado del avatar */
+.avsim.conhx{display:grid;grid-template-columns:auto auto minmax(0,auto);gap:.35rem .9rem;padding:.7rem .9rem;align-items:center}.avsim.conhx canvas{grid-row:1/4;height:132px;max-width:150px;object-fit:contain}.avsim.conhx .nvh{grid-row:1/4;display:block;width:215px;height:auto}.avsim.conhx .avsim-t{align-self:end}.avsim.conhx .avsim-t b{display:block;font-size:1.05rem}.avsim.conhx .voz-r{justify-content:flex-start}.avsim.conhx .avsim-b{align-self:start}.avsim.conhx .simrow{margin:0}.avsim.conhx+.jugh{align-self:flex-start}
+@media (max-width:640px){.avsim.conhx{grid-template-columns:auto minmax(0,1fr);width:100%}.avsim.conhx canvas,.avsim.conhx .nvh{grid-row:1}.avsim.conhx canvas{height:110px}.avsim.conhx .nvh{width:100%;max-width:230px;justify-self:center}.avsim.conhx>div{grid-column:1/-1}}
 .jugh .avsim-t em{text-transform:capitalize}
 .avsim-t{min-width:0;font-size:.78rem;line-height:1.3}.avsim-t small{display:block;font:600 .58rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.avsim-t b{font:700 .88rem var(--display);margin-right:.4rem}.avsim-t em{font-style:normal;color:var(--gold)}
 .voz-r{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap}.voz-r small{font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.voz-r button{font:600 .7rem var(--body);padding:.28rem .55rem;border-radius:7px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--muted);cursor:pointer}.voz-r button[aria-pressed=true]{border-color:#4ade6b;color:#4ade6b;background:rgba(74,222,107,.1)}.voz-r button:disabled{opacity:.5;cursor:default}@media (max-width:620px){.avsim:has(.voz-r){flex-wrap:wrap;max-width:calc(100% - 2.6rem)}}.avsim .simrow{margin:0}.avsim .simrow small{display:none}.avsim .simb{flex:none;padding:.35rem .6rem;font-size:.66rem;letter-spacing:.05em;text-decoration:none;box-shadow:none}
@@ -769,7 +773,7 @@ a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.bot
 @media (max-width:760px){.rdg{grid-template-columns:1fr}.rdg .sb+.sb{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <script src="ids.js?v=1"></script>
-<script src="nivel.js?v=4"></script>
+<script src="nivel.js?v=5"></script>
 <script src="personajes.js?v=13"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
@@ -959,6 +963,14 @@ const {RX, SK_TIERS, skTier, pctl, EPI} = D9NV;
 let NVC = {};
 const nv = () => { if (NVC.p !== PLAYERS) NVC = {p: PLAYERS, m: D9NV.medir(PLAYERS), v: new Map()}; return NVC; };      // PLAYERS se rehace al cambiar de modo
 const nivelDe = p => { const c = nv(); if (!c.v.has(p)) c.v.set(p, c.m.de(p)); return c.v.get(p); };
+// el cuadro de los hexágonos (nivel.js), con los datos del modo elegido. «clan»: el promedio de los miembros
+const AGI_MODO = () => modo === 'ca' ? D9NV.AGI_NOTA : `En ${modo.toUpperCase()} no se graban repeticiones: Agilidad no se puede medir y cuenta como el promedio (50).`;
+D9NV.soy(() => (myP() || {}).id);
+D9NV.fuente(q => {
+  if (q === 'clan') { const L = delClan(); return {d: nv().m.grupo(L), n: 'Clan', det: k => nv().m.detalleDe(k, L), mide: k => RX.find(a => a.k === k).mide[1], pie: `El promedio de los ${L.length} miembros con ${D9NV.MINR} o más rondas.`, nota: AGI_MODO()}; }
+  const p = byId[q]; return p ? {d: nivelDe(p), n: p.name, det: k => nv().m.detalle(k, p), nota: AGI_MODO()} : null;
+});
+const delClan = () => nv().m.pares.filter(isMemberP);      // los que cuentan para el hexágono del clan
 const skillOf = p => p && p.rounds >= 10 ? nivelDe(p).v : null;            // null si tiene menos de 10 rondas en el modo
 // Con 10–29 rondas el skill es provisional (se muestra más tenue y con aviso)
 const skProv = p => (p?.rounds || 0) < 30;
@@ -1290,12 +1302,24 @@ function simPartida(m) {
 }
 // Avatar del simulador: el que eligió el jugador (/api/personaje) o el que le toca, con su leyenda (personajes.js)
 let AVSIM = null, VOZSIM = {};      // VOZSIM: huella sh -> idioma de la voz de su Rastaman; solo viene quien lo puede cambiar
+function traeAvSim() {      // los elegidos llegan después: se redibuja lo que ya esté en pantalla
+  if (AVSIM) return; AVSIM = {};
+  fetch('/api/personaje').then(r => r.json()).then(j => { AVSIM = j.elegidos || {}; VOZSIM = j.voces || {}; const c = document.querySelector('#avsim'), q = c && byId[c.dataset.id]; if (q) c.outerHTML = avatarSim(q);
+    document.querySelectorAll('.mem-av').forEach(m => { const p = byId[m.dataset.id]; if (p) m.outerHTML = memAv(p); }); }).catch(() => {});
+}
+const elegidoSim = p => D9P.POR_ID[AVSIM[p.sh]] ? AVSIM[p.sh] : null;
+const posaSim = (sel, id, p) => setTimeout(() => { const c = document.querySelector(sel), t = p.style && psType(p.style.primary); if (c) D9P.animar(c, id, 'r', t ? t.color : '#e6ebf2', 1); });      // haciendo sus poses
+// En Miembros: su avatar al lado de su hexágono
+function memAv(p) {
+  if (!window.D9P) return ''; traeAvSim(); const a = D9P.POR_ID[elegidoSim(p) || D9P.porDefecto(p)];
+  posaSim(`.mem-av[data-id="${p.id}"] canvas`, a.id, p);
+  return `<span class="mem-av" data-id="${p.id}" title="${esc(a.titulo)}"><canvas width="${a.fuma ? 24 : 18}" height="22" aria-hidden="true"></canvas><small>${esc(a.nombre)}</small></span>`;
+}
+const hexChico = p => D9NV.hex({id: p.id, ...nivelDe(p)});
 function avatarSim(p) {
   if (!window.D9P) return simReto(p);
-  if (!AVSIM) { AVSIM = {}; fetch('/api/personaje').then(r => r.json()).then(j => { AVSIM = j.elegidos || {}; VOZSIM = j.voces || {}; const c = document.querySelector('#avsim'), q = c && byId[c.dataset.id]; if (q) c.outerHTML = avatarSim(q); }).catch(() => {}); }
-  const suyo = D9P.POR_ID[AVSIM[p.sh]] ? AVSIM[p.sh] : null, a = D9P.POR_ID[suyo || D9P.porDefecto(p)], t = p.style && psType(p.style.primary);
-  setTimeout(() => { const c = document.querySelector('#avsim canvas'); if (c) D9P.animar(c, a.id, 'r', t ? t.color : '#e6ebf2', 1); });      // haciendo sus poses
-  return `<div class="box avsim" id="avsim" data-id="${p.id}" title="${esc(a.historia)}"><canvas width="${a.fuma ? 24 : 18}" height="22" style="width:${a.fuma ? 48 : 36}px;height:44px" aria-label="${esc(a.nombre)}"></canvas>
+  traeAvSim(); const suyo = elegidoSim(p), a = D9P.POR_ID[suyo || D9P.porDefecto(p)], hx = p.rounds >= 10; posaSim('#avsim canvas', a.id, p);
+  return `<div class="box avsim${hx ? ' conhx' : ''}" id="avsim" data-id="${p.id}"><canvas width="${a.fuma ? 24 : 18}" height="22" title="${esc(a.historia)}" aria-label="${esc(a.nombre)}"></canvas>${hx ? hexChico(p) : ''}
     <div class="avsim-t"><small>Avatar en el simulador</small><b>${esc(a.nombre)}</b><em>${esc(a.titulo)}</em></div>
     ${a.fuma && VOZSIM[p.sh] && ME.logged && ME.sh === p.sh ? `<div class="voz-r" role="group" aria-label="Idioma de la voz de tu Rastaman"><small>Voz</small><button type="button" data-voz="en" aria-pressed="${VOZSIM[p.sh] === 'en'}">Raggamuffin</button><button type="button" data-voz="es" aria-pressed="${VOZSIM[p.sh] === 'es'}">Español</button></div>` : ''}<div class="avsim-b">${isMe(p.name) ? `<a class="simb" href="simulador.html">${suyo ? 'Cambiar avatar' : 'Elegir avatar'}</a>` : simReto(p)}</div></div>`;
 }
@@ -1414,18 +1438,18 @@ function vMatch(id) {
 const isMemberP = p => { const set = new Set((D.members || []).map(m => psClean(m.name)));
   return set.has(psClean(p.name)) || /Δ9|delta ?9/i.test(String(p.clan || '').replace(/\^[0-9]/g, '')); };
 function radarScores(p) { const d = nivelDe(p); return {d, sc: d.sc, est: d.est, avg: nv().m.promedio(), n: nv().m.pares.length}; }
-function radarSVG(sc, avg, est) {
-  const W0 = 540, H0 = 430, cx = 270, cy = 205, R = 138, N = RX.length;
+function radarSVG(sc, avg, est, hx) {      // hx: el id del jugador, o «clan»
+  const W0 = 540, H0 = 436, cx = 270, cy = 214, R = 168, N = RX.length;
   const pt = (i, r) => { const a = -Math.PI/2 + i * 2*Math.PI/N; return [cx + r*Math.cos(a), cy + r*Math.sin(a)]; };
   const poly = vals => vals.map((v,i) => pt(i, R * Math.max(4, v ?? 0) / 100).map(n => n.toFixed(1)).join(',')).join(' ');
   const rings = [20,40,60,80,100].map(q => `<polygon points="${RX.map((_,i) => pt(i, R*q/100).join(',')).join(' ')}" class="rr${q===100?' out':''}"/>`).join('');
   const axes = RX.map((_,i) => { const [x,y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" class="ra"/>`; }).join('');
-  const labels = RX.map((a,i) => { const [x,y] = pt(i, R + 34); const anchor = Math.abs(x-cx) < 8 ? 'middle' : x > cx ? 'start' : 'end';
-    const dy = y < cy - 60 ? -14 : y > cy + 60 ? 8 : -6;
-    return `<text x="${x}" y="${y+dy}" text-anchor="${anchor}" class="rl">${a.n.toUpperCase()}</text>
-      <text x="${x}" y="${y+dy+21}" text-anchor="${anchor}" class="rv">${est && a.k === 'agi' ? '~' : ''}${sc[a.k] ?? '—'}</text>`; }).join('');
+  const labels = RX.map((a,i) => { const [x,y] = pt(i, R + 14); const anchor = Math.abs(x-cx) < 8 ? 'middle' : x > cx ? 'start' : 'end';
+    const dy = i === 0 ? -20 : i === 3 ? 10 : -4;
+    return D9NV.zona(i, {sc, est}, {cx, cy, R, caja: [anchor === 'middle' ? x - 70 : anchor === 'start' ? x - 6 : x - 104, y + dy - 17, anchor === 'middle' ? 140 : 110, 46], tab: true}, `<text x="${x}" y="${y+dy}" text-anchor="${anchor}" class="rl">${a.n.toUpperCase()}</text>
+      <text x="${x}" y="${y+dy+22}" text-anchor="${anchor}" class="rv">${D9NV.valor({sc, est}, a.k)}</text>`); }).join('');
   const dots = RX.map((a,i) => { const [x,y] = pt(i, R * Math.max(4, sc[a.k] ?? 0)/100); return `<circle cx="${x}" cy="${y}" r="3.6" class="rd"/>`; }).join('');
-  return `<svg class="radar" viewBox="0 0 ${W0} ${H0}" role="img" aria-label="Hexágono de atributos: ${RX.map(a => `${a.n} ${est && a.k === 'agi' ? 'sin medir' : sc[a.k] ?? 'sin datos'}`).join(', ')}">
+  return `<svg class="radar" data-hx="${hx ?? ''}" viewBox="0 0 ${W0} ${H0}" role="group" aria-label="Hexágono de atributos">
     <defs><radialGradient id="rgf" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ff7a3d" stop-opacity=".25"/><stop offset="1" stop-color="#de3424" stop-opacity=".62"/></radialGradient>
       <filter id="rglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
     ${rings}${axes}
@@ -1581,10 +1605,10 @@ function playStyle(p) {
       </div>` : ''}
       <div class="pst-radar">
         ${ovrBox('General', sc, avg)}
-        ${radarSVG(sc, avg, est)}
+        ${radarSVG(sc, avg, est, p.id)}
         <div class="rleg"><span><i class="me"></i>${av(p.name)}${esc(p.name)}</span><span><i class="sv"></i>Promedio del servidor</span></div>
         ${few ? `<p class="note">Solo ${r} rondas en ${modo.toUpperCase()}: el hexágono es referencial hasta llegar a 30.</p>` : ''}
-        ${est ? `<p class="note">~ ${modo === 'ca' ? D9NV.AGI_NOTA : `En ${modo.toUpperCase()} no se graban repeticiones: Agilidad no se puede medir y cuenta como el promedio (50).`}</p>` : ''}
+        ${est ? `<p class="note">~ ${AGI_MODO()}</p>` : ''}
         <div class="pcol skl"><h3><span>✦</span> Skills clave</h3>
           ${skills.length ? `<div class="skills">${skills.map(x => `<div class="skill">${x.ps ? psAvatar(x.ps, 26) : x.wi ? wicon(x.wi, 26) : x.mi ? micon(x.mi, 26) : '<span class="sstar">★</span>'}<div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join('')}</div>`
             : `<p class="muted" style="font-size:.85rem">Todavía no destaca sobre el 75% del servidor en ningún atributo. ${few ? 'Las skills clave aparecen desde 30 rondas.' : 'Su mejor eje: <b>' + esc((D9NV.ejes(d)[0] || RX[0]).n) + '</b>.'}</p>`}
@@ -1748,7 +1772,7 @@ function clanStats() {
   const rounds = sum('rounds'), dmg = sum('dmg'), kills = sum('kills'), deaths = sum('deaths'), taken = sum('dmgTaken');
   const acc = mean(act.map(p => p.acc).filter(v => v != null));
   // hexágono del clan: promedio de los miembros con 30+ rondas vs promedio del servidor
-  const cl = nv().m.pares.filter(isMemberP), cd = cl.length ? nv().m.grupo(cl) : {sc: {}, est: false}, csc = cd.sc, savg = nv().m.promedio();
+  const cl = delClan(), cd = cl.length ? nv().m.grupo(cl) : {sc: {}, est: false}, csc = cd.sc, savg = nv().m.promedio();
   // ganadas/perdidas por miembro
   const wl = act.filter(p => p.wins + p.losses > 0).sort((a,b) => (b.wins/(b.wins+b.losses)) - (a.wins/(a.wins+a.losses)) || b.wins - a.wins);
   const wlBars = wl.map(p => { const g = p.wins + p.losses, w = Math.round(100*p.wins/g);
@@ -1802,7 +1826,7 @@ function clanStats() {
     </div>
     <div class="clan-grid">
       <div class="box cbox"><h3>Hexágono del clan <small>${cl.length} miembros con 30+ rondas</small></h3>
-        ${cl.length ? `<div class="pst-radar">${ovrBox('Clan', csc, savg)}${radarSVG(csc, savg, cd.est)}
+        ${cl.length ? `<div class="pst-radar">${ovrBox('Clan', csc, savg)}${radarSVG(csc, savg, cd.est, 'clan')}
         <div class="rleg"><span><i class="me"></i>Clan Δ9</span><span><i class="sv"></i>Promedio del servidor</span></div></div>` : '<p class="muted">Ningún miembro llega a 30 rondas en este modo.</p>'}</div>
       <div class="box cbox trainer"><h3>Entrenador <small>${ME.member ? 'qué mejorar y qué aprovechar' : 'solo integrantes Δ9'}</small></h3>${ME.member ? (tipH || '<p class="muted">Faltan partidas para dar recomendaciones.</p>') : trainerLock()}</div>
       <div class="box cbox"><h3>Ganadas y perdidas por miembro <small>${M}</small></h3><div class="wl">${wlBars || '<p class="muted">Sin partidas por equipos.</p>'}</div></div>
@@ -1832,6 +1856,7 @@ function vMiembros() {
   return `<div class="view"><section class="sec"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
     <div class="grid members">${L.map(({m, p}, i) => {
       return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/sub\s*-?\s*l[ií]der/i.test(m.role||'') ? ' sublider' : /fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}</span><span class="nm">${av(m.name, 'lg')}${skL(p)}${/\^[0-9]/.test(m.name) ? qlColor(m.name) : esc(m.name)}${psR(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}${isMe(m.name)?'<span class="you">TÚ</span>':''}</span>
+        ${p ? `<div class="mem-hx">${memAv(p)}${p.rounds >= 10 ? hexChico(p) : `<p>Su hexágono aparece con 10 rondas de ${M}.</p>`}</div>` : ''}
         <dl><dt>ELO QuakeClub ${M}</dt><dd>${nf(p?.elo ?? (modo === 'ca' ? m.elo : null))}</dd>
         <dt>Partidas ${M} en QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd>
         ${modo !== 'ra3' ? `<dt>Ganadas – perdidas ${M}</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd>` : `<dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd>`}
