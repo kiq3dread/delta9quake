@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-22
 
+**Hexágono: Agilidad ahora mide la reacción (`nivel.js?v=3`, `stats.html`, `agilidad_web.py` en el PC del clan)**
+- Antes era solo velocidad de desplazamiento (media y tiempo a más de 380) y premiaba correr por el mapa sin pelear. Ahora: pega primero en cada encuentro (60 %), devuelve el golpe en menos de 1,5 segundos (20 %) y velocidad mientras pelea (20 %).
+- Sale de las mismas repeticiones (64 partidas, 980 rondas). `rounds/agilidad.json` pasa a la versión 2 y `modes.ca.mov` suma `e`, `q`, `p` y `f`.
+- Se mide con 50 encuentros grabados (unas 12 rondas); con menos sale «~50».
+- Los pesos se eligieron con los 22 jugadores que tienen medición y 40 o más rondas grabadas: pegar primero es lo que más se relaciona con el daño por ronda y el K/D. Son pocos jugadores: conviene revisarlos cuando haya más partidas.
+- Cambian el nivel de skill y el arquetipo de quienes tienen Agilidad medida; el resto queda igual. Ayuda, entrenador, skills clave y consejos del clan hablan de reacción.
+
 **Jugar: el salto normal vuelve a ser el de antes; el manejo en el aire queda solo para los jump pads (`api/_beta/jugar.html`)**
 - Salto normal, tuyo y del rival: gravedad 800, 251 unidades corriendo y el mismo control de Quake en el aire, con su strafe jump. Lo de más abajo (gravedad 600 y `aire()`) vale solo mientras vuelas de un jump pad (`o.vuela`, `gravDe()`); al aterrizar vuelve el salto normal.
 - Los jump pads no cambian: agarran igual de lejos, lanzan igual y se manejan igual.

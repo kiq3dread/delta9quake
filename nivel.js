@@ -33,11 +33,11 @@ const pctl = (arr, v) => { if (v == null || !arr.length) return null; let lo = 0
 // ===== Los 6 atributos (desde el 2026-12-22): Ataque, Defensa, Destreza, Inteligencia, Agilidad y Aura =====
 // Cada uno junta 2 o 3 datos del servidor (c) con su peso (w). f = el dato, más alto es mejor; t = cómo se escribe; real = lo que se muestra si no es f.
 // 1) cada dato se compara con los jugadores de 30+ rondas (1 a 99); 2) se promedian con su peso; 3) ese promedio se compara otra vez (1 a 99).
-const MINR = 30, MINMOV = 10, NEUTRO = 50;        // rondas para ser parte de la comparación · rondas grabadas para medir Agilidad · lo que vale Agilidad sin medir
+const MINR = 30, MINENC = 50, NEUTRO = 50;        // rondas para ser parte de la comparación · encuentros grabados para medir Agilidad (unas 12 rondas) · lo que vale Agilidad sin medir
 const nu = (v, d = 0, s = '') => v == null || !isFinite(v) ? '—' : v.toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d}) + s;
 const porR = (p, x) => p.rounds ? x / p.rounds : null;
 const med10 = (p, ks) => p.rounds ? 10 * ks.reduce((t, k) => t + ((p.medals || {})[k] || 0), 0) / p.rounds : null;
-const mov = (p, k) => p.mov && p.mov.r >= MINMOV ? p.mov[k] : null;
+const mov = (p, k) => p.mov && p.mov.e >= MINENC ? p.mov[k] : null;
 const reparto = p => { const v = Object.values(p.weapons || {}).map(w => w.kills || 0).filter(x => x > 0), t = v.reduce((a, b) => a + b, 0);
   return t < 5 ? (p.rounds ? 0 : null) : -v.reduce((a, x) => a + (x/t) * Math.log(x/t), 0) / Math.log(7); };      // 0 = una sola arma · 1 = las 7 por igual
 function punteria(p, X) {                         // con cada arma, contra quienes usan esa misma arma: así no gana el que solo usa las fáciles
@@ -58,16 +58,17 @@ const RX = [
     {w:.4, n:'Daño hecho vs recibido', nota:'sobre 100% gana el intercambio', f:p => p.dmgTaken ? p.dmg / p.dmgTaken : null, t:v => nu(100 * v, 0, '%')},
     {w:.3, n:'Reparto entre armas', nota:'usa el arma que toca, no siempre la misma', f:reparto, t:v => nu(100 * v, 0, '%')},
     {w:.3, n:'Kills con combo', nota:'cada 10 rondas: remata cambiando de arma', f:p => med10(p, ['COMBOKILL']), t:v => nu(v, 2)}]},
-  {k:'agi', n:'Agilidad', ic:'⚡', col:'#3fd8e0', sub:'velocidad real en la partida', c:[
-    {w:.6, n:'Velocidad media', nota:'unidades por segundo; correr normal son 320', f:p => mov(p, 'v'), t:v => nu(v)},
-    {w:.4, n:'Tiempo a alta velocidad', nota:'más rápido que corriendo: strafe y rocket jump', f:p => mov(p, 's'), t:v => nu(v, 1, '%')}]},
+  {k:'agi', n:'Agilidad', ic:'⚡', col:'#3fd8e0', sub:'velocidad de reacción en la pelea', c:[      // correr por el mapa sin pelear no suma: la velocidad solo cuenta cerca de un golpe. Pegar primero es lo que más se nota en el daño y el K/D
+    {w:.6, n:'Pega primero', nota:'de cada encuentro, cuántas veces da el primer golpe', f:p => mov(p, 'p'), t:v => nu(v, 0, '%')},
+    {w:.2, n:'Responde al golpe', nota:'cuando le pegan primero, lo devuelve en menos de 1,5 segundos', f:p => mov(p, 'q'), t:v => nu(v, 0, '%')},
+    {w:.2, n:'Velocidad en la pelea', nota:'tiempo más rápido que corriendo mientras se dan', f:p => mov(p, 'f'), t:v => nu(v, 1, '%')}]},
   {k:'aur', n:'Aura', ic:'✦', col:'#ffd23f', sub:'gana partidas y deja momentos épicos', c:[
     {w:.6, n:'Victorias', nota:'con pocas partidas pesa menos', f:p => p.rounds ? (p.wins + 3) / (p.wins + p.losses + 6) : null, real:p => p.wins + p.losses ? p.wins / (p.wins + p.losses) : null, t:v => nu(100 * v, 0, '%')},
     {w:.4, n:'Momentos épicos', nota:'cada 10 rondas: Excellent, Perfect, First Frag, Humiliation', f:p => med10(p, ['EXCELLENT', 'PERFECT', 'FIRSTFRAG', 'HUMILIATION']), t:v => nu(v, 1)}]}
 ];
 // Los rasgos del arquetipo: el atributo más alto le da el apellido al tipo de jugador
 const EPI = {atk:['Devastador','pega más fuerte que casi todos'], def:['Blindado','cuesta un mundo botarlo'], des:['Certero','no regala disparos'],
-  int:['Estratega','elige bien cada pelea'], agi:['Veloz','nunca se queda quieto'], aur:['Imponente','pesa en cada partida']};
+  int:['Estratega','elige bien cada pelea'], agi:['Veloz','reacciona antes que casi todos'], aur:['Imponente','pesa en cada partida']};
 const media = v => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 const mitad = v => v.length ? v.slice().sort((a, b) => a - b)[Math.floor(v.length / 2)] : null;
 // medir(jugadores de un modo, con sus datos de ese modo) → de(p) = {sc: {atk, def, des, int, agi, aur}, v: nivel de skill, est: true si Agilidad no está medida}
@@ -87,7 +88,7 @@ function medir(L) {
 }
 // los ejes medidos, del más alto al más bajo (Agilidad sin medir no compite)
 const ejes = d => RX.filter(a => d.sc[a.k] != null && !(d.est && a.k === 'agi')).sort((a, b) => d.sc[b.k] - d.sc[a.k]);
-const AGI_NOTA = `Agilidad todavía sin medir: sale de las repeticiones de sus partidas y hacen falta ${MINMOV} rondas grabadas. Mientras tanto cuenta como el promedio (${NEUTRO}).`;
+const AGI_NOTA = `Agilidad todavía sin medir: sale de las repeticiones de sus partidas y hacen falta ${MINENC} encuentros grabados (unas 12 rondas). Mientras tanto cuenta como el promedio (${NEUTRO}).`;
 const CORTO = {atk: 'ATA', def: 'DEF', des: 'DES', int: 'INT', agi: 'AGI', aur: 'AUR'}, VACIO = {rounds: 0, dmg: 0, dmgTaken: 0, kills: 0, deaths: 0, wins: 0, losses: 0, acc: null, weapons: {}, medals: {}};
 const M = new Map(), N = new Map(), limpio = s => String(s || '').replace(/\^[0-9]/g, '').trim().toLowerCase();
 function preparar(d) {

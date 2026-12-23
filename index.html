@@ -739,7 +739,7 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
     const l = j.top || []; pon('<ol>' + [0, 1, 2, 3, 4].map(i => fila(l[i], i)).join('') + '</ol>' + (j.jugadas ? `<p class="tr-pie">${j.jugadas} ${j.jugadas === 1 ? 'torre jugada' : 'torres jugadas'} por ${j.jugadores} ${j.jugadores === 1 ? 'jugador' : 'jugadores'}.</p>` : ''));
   }).catch(() => pon('<p class="tr-pie">Los récords se ven dentro del desafío.</p>'));
   const trae = u => new Promise((si, no) => { const s = document.createElement('script'); s.src = u; s.onload = si; s.onerror = no; document.head.append(s); });
-  const escena = () => Promise.all([window.D9ST, fetch('/api/personaje').then(r => r.ok ? r.json() : null).catch(() => null), trae('personajes.js?v=13'), trae('nivel.js?v=2')]).then(async ([d, e]) => {
+  const escena = () => Promise.all([window.D9ST, fetch('/api/personaje').then(r => r.ok ? r.json() : null).catch(() => null), trae('personajes.js?v=13'), trae('nivel.js?v=3')]).then(async ([d, e]) => {
     await trae('torre.js?v=2'); D9NV.preparar(d); D9T.escena(document.getElementById('torre'), {pisos: () => D9T.muestra(D9T.lista(d, e && e.elegidos || {}))}); D9T.premio(document.getElementById('torre'));
   }).catch(() => { /* queda el fondo quieto */ });
   if (document.readyState === 'complete') escena(); else addEventListener('load', escena);

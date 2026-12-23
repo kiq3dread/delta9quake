@@ -769,7 +769,7 @@ a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.bot
 @media (max-width:760px){.rdg{grid-template-columns:1fr}.rdg .sb+.sb{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <script src="ids.js?v=1"></script>
-<script src="nivel.js?v=2"></script>
+<script src="nivel.js?v=3"></script>
 <script src="personajes.js?v=13"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
@@ -1459,7 +1459,7 @@ const TIPS = {
   def: ['No entres solo a un 1 contra 2: espera a tu equipo y juega con coberturas.', 'Retírate con poca vida en vez de pelear hasta el final; seguir vivo también suma.'],
   des: ['Dispara menos al voleo: no hagas spam de rockets o plasma desde lejos sin chance de pegar.', 'Practica rail y LG en el Bot Training o en duelos: cuenta la puntería de cada arma que usas.'],
   int: ['Elige el arma según la distancia (rocket de cerca, LG a media, rail de lejos) y cambia de arma para rematar.', 'Pega y sal de la línea de fuego: gana el intercambio antes de comerte el daño de vuelta.'],
-  agi: ['No te quedes parado: entra y sal de cada pelea en movimiento, encadenando saltos.', 'Practica strafe jump y rocket jump en un mapa vacío hasta que te salgan sin pensar.'],
+  agi: ['Entra a cada esquina con el arma lista y la mira a la altura del rival: el primer golpe casi siempre es de quien ya estaba apuntando.', 'Si te pegan primero, no huyas sin mirar: gira y devuelve el golpe de inmediato, aunque sea con LG o escopeta.'],
   aur: ['Juega para ganar la ronda: apoya a tu dupla y cuida al último que queda vivo.', 'Busca el primer frag y encadena: dos kills seguidas o una ronda sin recibir daño suman.']};
 // Los datos de un eje: el suyo contra la mitad del servidor (la mitad está arriba y la otra mitad abajo)
 const datosEje = (k, p) => nv().m.detalle(k, p).map(x => `${x.n}: <b>${x.t}</b> (servidor ${x.med})`).join(' · ');
@@ -1481,7 +1481,7 @@ function comoSubir(p, sc) {
     <details><summary>Cómo funciona el nivel de skill y consejos para los 6 ejes</summary>
       <ul><li>Cada eje es un <b>percentil del 1 al 99</b>: te compara con los jugadores de ${modo.toUpperCase()} que tienen 30 o más rondas. 70 en Destreza = apuntas mejor que el 70% del servidor.</li>
         <li>Cada eje junta varios datos con distinto peso: ${RX.map(a => `<b>${esc(a.n)}</b> = ${a.c.map(x => `${esc(x.n.toLowerCase())} ${Math.round(x.w * 100)}%`).join(' + ')}`).join(' · ')}.</li>
-        <li>Agilidad se mide con las repeticiones de tus partidas. Con menos de 10 rondas grabadas sale con «~» y cuenta como el promedio (50). Solo se graba Clan Arena.</li>
+        <li>Agilidad es tu velocidad de reacción: quién pega primero en cada encuentro (60%), si devuelves el golpe en menos de 1,5 segundos (20%) y qué tan rápido te mueves mientras peleas (20%). Se mide con las repeticiones de tus partidas. Con menos de 50 encuentros grabados (unas 12 rondas) sale con «~» y cuenta como el promedio (50). Solo se graba Clan Arena.</li>
         <li>El nivel de skill es la suma de los 6 ejes (máximo 594). Se mide <b>por ronda</b>: jugar más no lo sube solo, jugar mejor cada ronda sí.</li>
         <li>Es una comparación con los demás: puede bajar si el resto mejora o entran jugadores buenos, aunque tú no hayas jugado peor.</li>
         <li>Se actualiza cada vez que el servidor sube estadísticas nuevas (la hora sale en el Resumen).</li>
@@ -1545,7 +1545,7 @@ function playStyle(p) {
   const sk = [];
   const SKN = {atk:['Máquina de daño','Más daño y kills por ronda que el {p}% del servidor'], def:['Duro de matar','Cuesta más botarlo que al {p}% del servidor'],
     des:['Puntería fina','Mejor puntería que el {p}% del servidor'], int:['Cabeza fría','Elige mejor la pelea y el arma que el {p}% del servidor'],
-    agi:['Pies de viento','Se mueve más rápido que el {p}% del servidor'], aur:['Presencia','Gana y deja más momentos épicos que el {p}% del servidor']};
+    agi:['Reflejos','Reacciona más rápido que el {p}% del servidor'], aur:['Presencia','Gana y deja más momentos épicos que el {p}% del servidor']};
   D9NV.ejes(d).forEach(a => { const v = sc[a.k]; if (v >= 75) sk.push({w: v, ic: '★', t: SKN[a.k][0], d: SKN[a.k][1].replace('{p}', v)}); });
   Object.entries(p.weapons||{}).forEach(([k,w]) => { if (!['rg','lg','rl','sg'].includes(k) || (w.kills||0) < 20) return;
     const accs = P.map(x => x.weapons?.[k]).filter(x => x && x.kills >= 20).map(x => x.acc); if (accs.length < 8) return; const q = pctl(accs, w.acc);
@@ -1587,7 +1587,7 @@ function playStyle(p) {
       </div>
       <div class="pst-info">
         ${RX.map(a => `<div class="pcol at" style="--ac:${a.col}"><h3><span>${a.ic}</span> ${a.n}<em>${est && a.k === 'agi' ? '~' : ''}${sc[a.k] ?? '—'}</em></h3><p>${esc(a.sub)}</p>
-          ${est && a.k === 'agi' ? row('Rondas grabadas', p.mov ? p.mov.r : 0, modo === 'ca' ? 'con 10 se mide' : 'solo se graba Clan Arena') : nv().m.detalle(a.k, p).map(x => row(x.n, x.t, x.nota, x.s ?? 0)).join('')}${EXTRA[a.k] || ''}</div>`).join('')}
+          ${est && a.k === 'agi' ? row('Encuentros grabados', p.mov ? p.mov.e || 0 : 0, modo === 'ca' ? 'con 50 se mide' : 'solo se graba Clan Arena') : nv().m.detalle(a.k, p).map(x => row(x.n, x.t, x.nota, x.s ?? 0)).join('')}${EXTRA[a.k] || ''}</div>`).join('')}
       </div>
     </div>
     ${comoSubir(p, sc)}</section>`;
@@ -1599,7 +1599,7 @@ const TIPS3 = {atk:'Ejercicio: en el Bot Training juega 5 rondas buscando meter 
   def:'Ejercicio: cuenta cuántas veces mueres sin haber hecho daño en la ronda y apunta a la mitad la próxima vez.',
   des:'Ejercicio: 10 minutos de rail y LG contra el bot antes de jugar; si te pasas del objetivo, baja un poco la sensibilidad.',
   int:'Ejercicio: una partida entera usando a propósito tu segunda y tercera arma, y cambiando de posición después de cada intercambio.',
-  agi:'Ejercicio: 10 minutos de strafe jump en un mapa vacío; mira tu velocidad con cg_speedometer y trata de no bajar de 400.',
+  agi:'Ejercicio: 10 minutos en Bot Training buscando pegar tú primero; si el bot te pega antes, gira y devuelve el golpe en menos de 1,5 segundos.',
   aur:'Ejercicio: elige una dupla fija y jueguen 5 partidas cruzando fuego sobre el mismo rival.'};
 function coachTips(p) {
   const tips = [], ws = W(), r = p.rounds || 0;
@@ -1611,7 +1611,7 @@ function coachTips(p) {
   if (!tips.length && low.length) { const a = low[0];
     tips.push({t:'mejorar', w: 10, h: `${a.n} · ${sc[a.k]}/99 (tu eje más bajo)`, d: `No tienes ejes bajo el promedio. Para subir de nivel, lo que más rinde es mejorar aquí: ${TIPS[a.k][0]}`}); }
   D9NV.ejes(d).filter(a => sc[a.k] >= 65).slice(0, 2).forEach(a =>
-    tips.push({t:'fuerte', w: sc[a.k] - 50, h: `${a.n} · ${sc[a.k]}/99`, d: `Es tu fortaleza: superas al ${sc[a.k]}% del servidor. Juega a esto: ${({atk:'entra primero a la pelea y abre espacio para tu equipo', def:'puedes jugar más adelantado, tu equipo depende de que sigas vivo', des:'toma posiciones de lejos con rail o LG', int:'elige tú las peleas: marca a quién van y con qué arma', agi:'flanquea y llega primero: a ti cuesta alcanzarte', aur:'toma las rondas decisivas, tu equipo rinde más contigo'})[a.k]}.`}));
+    tips.push({t:'fuerte', w: sc[a.k] - 50, h: `${a.n} · ${sc[a.k]}/99`, d: `Es tu fortaleza: superas al ${sc[a.k]}% del servidor. Juega a esto: ${({atk:'entra primero a la pelea y abre espacio para tu equipo', def:'puedes jugar más adelantado, tu equipo depende de que sigas vivo', des:'toma posiciones de lejos con rail o LG', int:'elige tú las peleas: marca a quién van y con qué arma', agi:'busca los encuentros cortos: reaccionas antes que la mayoría', aur:'toma las rondas decisivas, tu equipo rinde más contigo'})[a.k]}.`}));
   // armas: la peor y la mejor frente a quienes las usan (20+ kills)
   const wq = Object.entries(p.weapons || {}).filter(([k,w]) => ['rg','lg','rl','sg','pg','gl'].includes(k) && (w.kills||0) >= 10).map(([k,w]) => {
     const accs = PLAYERS.filter(x => x.rounds >= 10).map(x => x.weapons?.[k]).filter(x => x && x.kills >= 10).map(x => x.acc);
@@ -1766,7 +1766,7 @@ function clanStats() {
     def:['Defensa','Mueren más que el promedio: menos peleas a campo abierto, retrocedan para seguir vivos y no entren solos.'],
     des:['Destreza','La puntería está bajo el servidor: 10 minutos de calentamiento con rail y LG contra el bot antes de jugar (Bot Training) y bajar la sensibilidad si sobrecorrigen.'],
     int:['Inteligencia','Eligen mal los intercambios o dependen de una sola arma: peleen desde coberturas, cambien de posición después de cada intercambio y practiquen la segunda arma de cada uno.'],
-    agi:['Agilidad','Se mueven menos que el servidor: practiquen strafe jump y rutas de cada mapa, y no se queden esperando parados.'],
+    agi:['Agilidad','Reaccionan más lento que el servidor: avisen por dónde viene el rival, entren con el arma lista y devuelvan el golpe de inmediato.'],
     aur:['Aura','Se ganan pocas partidas: armen duplas fijas, busquen el primer frag y jueguen la ronda juntos hasta el último.']};
   const mentor = k => { const val = p => nv().m.crudo(k, p), best = cl.filter(p => val(p) != null).sort((x,y) => val(y) - val(x))[0]; return best ? best.name.replace(/\^[0-9]/g, '') : null; };
   D9NV.ejes(cd).forEach(a => { const v = csc[a.k];
