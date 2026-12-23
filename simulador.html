@@ -345,11 +345,11 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .ult-l .pierde{opacity:.65;font-weight:500}
 .ult-l .mar{font:700 1.05rem var(--mono);white-space:nowrap;text-align:center}.ult-l .mar i{font-style:normal;color:var(--dim)}.ult-l .mar .r,.ult-l .mar .b{text-align:center}
 .ult-l small{color:var(--muted);font-size:.72rem;line-height:1.4}.ult-l small b{color:var(--fg);font-weight:600}
-.ult-l em{font:600 .6rem var(--mono);font-style:normal;color:var(--gold);border:1px solid rgba(255,176,32,.5);border-radius:4px;padding:.02rem .3rem;margin-right:.3rem}
+.ult-l em{white-space:nowrap;font:600 .6rem var(--mono);font-style:normal;color:var(--gold);border:1px solid rgba(255,176,32,.5);border-radius:4px;padding:.02rem .3rem;margin-right:.3rem}
 .ult-l .btn{padding:.35rem .6rem;font-size:.68rem}
 #ult-mas,#real-mas{align-self:center}
 .ult-f{display:flex;gap:.4rem;flex-wrap:wrap}.ult-f button{font:600 .72rem var(--mono);color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;cursor:pointer}.ult-f button[aria-pressed="true"]{color:var(--gold);border-color:rgba(255,176,32,.6)}
-.ult-l em.pve{color:#5ef0c8;border-color:rgba(94,240,200,.5)}.ult-l em.pvp{color:#ff8ad8;border-color:rgba(255,138,216,.5)}.ult-l em.sim{color:#9fd8ff;border-color:rgba(159,216,255,.45)}
+.ult-l em.pve{color:#5ef0c8;border-color:rgba(94,240,200,.5)}.ult-l em.pvp{color:#ff8ad8;border-color:rgba(255,138,216,.5)}.ult-l em.sim{color:#9fd8ff;border-color:rgba(159,216,255,.45)}.ult-l em.corta{color:var(--muted);border-style:dashed;border-color:currentColor}
 .ult-l .acc{display:flex;flex-direction:column;gap:.3rem;align-items:stretch}.ult-l li.on{border-color:var(--gold)}
 .ult-l li.pd{display:block;padding:1rem;background:var(--bg2);border-color:rgba(255,176,32,.35)}
 .pd-h{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}.pd-h small{font:600 .66rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.pd-h h3{margin:.2rem 0 0;font:700 1.35rem var(--display)}
@@ -2094,16 +2094,17 @@ const TXT_AP = {
   jugar: ['Partidas online', 'PvE: una persona contra el avatar IA de un jugador · PvP: personas contra personas en las salas del clan', 'Todavía nadie ha terminado una partida online.'],
   todas: ['Todas las partidas', 'IA vs IA, PvE y PvP, de la más nueva a la más antigua', 'Todavía no hay partidas. ¡Haz la primera!']};
 const MARCA = {pve: ['pve', 'PvE · vs avatar IA', 'Una persona contra la simulación (avatar IA) de un jugador'], pvp: ['pvp', 'PvP online', 'Personas contra personas en las salas del clan'], sim: ['sim', 'IA vs IA', 'Simulación: los dos lados los maneja el simulador']};
-const marca = p => { const [c, t, ti] = MARCA[TIPO(p)]; return `<em class="${c}" title="${ti}">${t}</em>` + (p.k === 'reto' ? '<em>RETO</em>' : p.k === 'partida' ? '<em title="Los mismos jugadores de una partida real">MATCH</em>' : ''); };
+const marca = p => { const [c, t, ti] = MARCA[TIPO(p)]; return `<em class="${c}" title="${ti}">${t}</em><wbr>` + (p.corta ? '<em class="corta" title="Se cortó antes del final: nadie ganó">Sin terminar</em><wbr>' : '') + (p.k === 'reto' ? '<em>RETO</em><wbr>' : p.k === 'partida' ? '<em title="Los mismos jugadores de una partida real">MATCH</em><wbr>' : ''); };
 const MEDN = {IMPRESSIVE: 'Impressive', MIDAIR: 'Midair', COMBOKILL: 'Combo', HUMILIATION: 'Humiliation', PERFECT: 'Perfect', REVENGE: 'Revenge', RAMPAGE: 'Rampage', HOLYSHIT: 'Holy Shit'};
 const ARMN = k => k === 'g' ? {nom: 'Gauntlet', col: '#c9d3df'} : armaDe(k), DIFN = {'0.6': 'fácil', '1': 'real', '1.25': 'difícil'};
 const nfx = v => Math.round(+v || 0).toLocaleString('es-CL'), pctx = (a, t) => t ? (a / t * 100).toFixed(1) + '%' : '–';
 const relojx = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const puntaPvp = q => q.corta ? q.t.slice().sort((a, b) => b.rw - a.rw || a.rl - b.rl || b.dmg - a.dmg)[0] : q.t.find(x => x.g);      // 1v1 rotativo: quien ganó o, si quedó sin terminar, quien iba primero
 function listaPeleas() {
   const sims = (PELEAS || []).filter(p => [...p.r, ...p.b].every(porSh) && (D9M.POR_ID[p.m] || NOMBRES[p.m])).map(p => Object.assign(p, {key: 's' + p.t + p.r.join('')}));
   const onl = (ONLINE || []).map(p => ({o: 1, key: 'o' + p.i, raw: p, t: +p.f || 0, r: ['n:' + p.pi + ':' + p.n], b: ['n:' + p.ri + ':' + p.r], s: [+p.y || 0, +p.e || 0], m: p.m, mia: p.mia}));
-  const pvp = (PVP || []).map(p => { const t = p.t || [], g = p.rota ? t.find(x => x.g) : null, de = q => t.filter(x => x.eq === q).map(x => 'n::' + x.n);
-    return {pvp: 1, key: 'v' + p.i, raw: p, t: +p.f || 0, m: p.m, mia: p.mia, r: g ? ['n::' + g.n] : de('rojo'), b: g ? t.filter(x => x !== g).map(x => 'n::' + x.n) : de('azul'), s: g ? [g.rw, g.rl] : [p.sc[0], p.sc[1]]}; });
+  const pvp = (PVP || []).map(p => { const t = p.t || [], g = p.rota ? puntaPvp(p) : null, de = q => t.filter(x => x.eq === q).map(x => 'n::' + x.n);
+    return {pvp: 1, corta: p.corta, key: 'v' + p.i, raw: p, t: +p.f || 0, m: p.m, mia: p.mia, r: g ? ['n::' + g.n] : de('rojo'), b: g ? t.filter(x => x !== g).map(x => 'n::' + x.n) : de('azul'), s: g ? [g.rw, g.rl] : [p.sc[0], p.sc[1]]}; });
   return [...sims, ...onl, ...pvp];
 }
 const nomP = k => { if (k.startsWith('n:')) { const [, id, ...n] = k.split(':'), nn = n.join(':'), j = id ? null : (D.players || []).find(p => limpio(p.name) === nn); return aStats(j ? j.id : +id, esc(nn)); } return aStats(porSh(k).id, esc(limpio(porSh(k).name))); };
@@ -2118,29 +2119,29 @@ function pintarPeleas() {
   $('#ult-mias').hidden = !YO.logged; $('#ult-mias').setAttribute('aria-pressed', SOLO_MIAS);
   const mio = p => p.o || p.pvp ? p.mia : !!(YO.logged && p.q && p.q === YO.sh);
   const l = listaPeleas().filter(p => (ap === 'todas' || apartadoDe(p) === ap) && (!SOLO_MIAS || mio(p))).sort((x, y) => y.t - x.t);
-  $('#ult-yo').innerHTML = ap === 'jugar' || ap === 'todas' ? (YO.logged ? 'Toca una partida para ver su detalle completo y, si se grabó, su repetición. Las PvP online se guardan desde el 22-12 y se graban desde el 23-12.' : pideSteam('/simulador.html%23jugar', 'para ver las partidas PvE y jugar online.'))
+  $('#ult-yo').innerHTML = ap === 'jugar' || ap === 'todas' ? (YO.logged ? 'Toca una partida para ver su detalle completo y, si se grabó, su repetición. Las PvP online se guardan desde el 22-12 y se graban desde el 23-12. Si se cortan antes del final, quedan «sin terminar» con los rounds que alcanzaron a jugar.' : pideSteam('/simulador.html%23jugar', 'para ver las partidas PvE y jugar online.'))
     : YO.logged ? `Las que hagas salen a nombre de <b>${esc(limpio((yoP() || YO).name))}</b>. Toca una para ver su detalle.` : YO.configured || YO.duda ? pideSteam('/simulador.html', 'para que tus peleas salgan con tu nombre.') : '';
   if (!l.length) {
     const caido = ap === 'jugar' ? ONLINE === null && YO.logged : !PELEAS;
     $('#ult-res').textContent = caido ? 'No se pudieron cargar. Intenta de nuevo en un rato.' : SOLO_MIAS ? 'Todavía no tienes partidas aquí.' : ap === 'jugar' && !YO.logged ? '' : vacio;
     $('#ult-l').innerHTML = ''; $('#ult-mas').hidden = true; return;
   }
-  const g = {}; l.forEach(p => (p.s[0] > p.s[1] ? p.r : p.b).forEach(x => g[x] = (g[x] || 0) + 1));
+  const fin = l.filter(p => !p.corta), g = {}; fin.forEach(p => (p.s[0] > p.s[1] ? p.r : p.b).forEach(x => g[x] = (g[x] || 0) + 1));      // sin terminar no cuenta: nadie ganó
   const top = Math.max(...Object.values(g)), lid = Object.keys(g).filter(x => g[x] === top);
-  const justa = l.slice().sort((x, y) => Math.abs(x.s[0] - x.s[1]) - Math.abs(y.s[0] - y.s[1]))[0], paliza = l.slice().sort((x, y) => Math.abs(y.s[0] - y.s[1]) - Math.abs(x.s[0] - x.s[1]))[0];
+  const justa = fin.slice().sort((x, y) => Math.abs(x.s[0] - x.s[1]) - Math.abs(y.s[0] - y.s[1]))[0], paliza = fin.slice().sort((x, y) => Math.abs(y.s[0] - y.s[1]) - Math.abs(x.s[0] - x.s[1]))[0];
   const cuenta = ['sim', 'pve', 'pvp'].map(t => [t, l.filter(p => TIPO(p) === t).length]).filter(x => x[1]).map(([t, n]) => `${MARCA[t][1]}: ${n}`).join(' · ');
   const tuyas = ap !== 'jugar' || !JUGT || !JUGT.j ? '' : `<span>Tus PvE: <b>${JUGT.j}</b> jugadas · <b>${JUGT.g}</b> ganadas (${Math.round(JUGT.g / JUGT.j * 100)}%) · <b>${nfx(JUGT.d / JUGT.j)}</b> de daño por partida</span>`;
-  $('#ult-res').innerHTML = `<span>En la lista: <b>${l.length}</b> <small class="muted">(${cuenta})</small></span>${tuyas}` + (l.length < 3 ? '' :
+  $('#ult-res').innerHTML = `<span>En la lista: <b>${l.length}</b> <small class="muted">(${cuenta})</small></span>${tuyas}` + (fin.length < 3 ? '' :
     `<span>Más victorias: <b>${lid.slice(0, 2).map(nomP).join(', ')}${lid.length > 2 ? ` y ${lid.length - 2} más` : ''}</b> (${top})</span><span>La más reñida: <b>${justa.s.join(' – ')}</b></span><span>La mayor paliza: <b>${paliza.s.join(' – ')}</b></span>`);
   const vista = l.slice(0, verTodas ? 60 : 8);
   if (ABIERTA && !vista.some(p => p.key === ABIERTA)) ABIERTA = null;
   $('#ult-l').innerHTML = vista.map(p => {
     const gr = p.s[0] > p.s[1], q = p.raw;
-    const pie = p.pvp ? `${q.rota ? `1v1 rotativo · ${q.t.length} jugadores · ${Math.round(q.rota / 60)} min` : 'Clan Arena por equipos'}${q.sala ? ' · ' + esc(q.sala) : ''}` : p.o ? `Daño: <b>${nfx(q.dy)}</b> – <b>${nfx(q.de)}</b>${DIFN[q.dif] ? ` · rival en dificultad ${DIFN[q.dif]}` : ''}` : `Más daño: <b>${nomP(p.mvp)}</b><br>La hizo: ${quien(p)}${p.sola ? ' · no se guardó' : ''}`;
+    const pie = p.pvp ? `${q.rota ? `1v1 rotativo · ${q.t.length} jugadores${p.corta ? '' : ` · ${Math.round(q.rota / 60)} min`}` : 'Clan Arena por equipos'}${p.corta ? ` · llegó al round ${+p.corta}` : ''}${q.sala ? ' · ' + esc(q.sala) : ''}` : p.o ? `Daño: <b>${nfx(q.dy)}</b> – <b>${nfx(q.de)}</b>${DIFN[q.dif] ? ` · rival en dificultad ${DIFN[q.dif]}` : ''}` : `Más daño: <b>${nomP(p.mvp)}</b><br>La hizo: ${quien(p)}${p.sola ? ' · no se guardó' : ''}`;
     const bot = `<button class="btn" type="button" data-det="${p.key}" aria-expanded="${ABIERTA === p.key}">${ABIERTA === p.key ? 'Cerrar ▴' : 'Detalle ▾'}</button>` +
       ((p.o || p.pvp) && q.ver ? `<button class="btn" type="button" data-ver="${p.key}" title="${p.pvp ? 'Ver la grabación por los ojos de cualquiera de los que jugaron' : 'Ver la grabación en primera persona'}">▶ Ver</button>` : '') +
       (puedeRep(p) ? `<button class="btn" type="button" data-rep="${p.key}" title="Cargar estos equipos en el simulador">↻ Revancha</button>` : '');
-    return `<li data-k="${p.key}"${ABIERTA === p.key ? ' class="on"' : ''}><span class="eqn r${gr ? '' : ' pierde'}">${p.r.map(nomP).join(', ')}</span><span class="mar"><span class="r">${p.s[0]}</span> <i>–</i> <span class="b">${p.s[1]}</span></span><span class="eqn b${gr ? ' pierde' : ''}">${p.b.map(nomP).join(', ')}</span>` +
+    return `<li data-k="${p.key}"${ABIERTA === p.key ? ' class="on"' : ''}><span class="eqn r${gr || p.corta ? '' : ' pierde'}">${p.r.map(nomP).join(', ')}</span><span class="mar"><span class="r">${p.s[0]}</span> <i>–</i> <span class="b">${p.s[1]}</span></span><span class="eqn b${gr && !p.corta ? ' pierde' : ''}">${p.b.map(nomP).join(', ')}</span>` +
       `<small>${marca(p)}${hace(p.t)} · ${esc(nombreMapa(p.m))}<br>${pie}</small><span class="acc">${bot}</span></li>` + (ABIERTA === p.key ? `<li class="pd">${detalleP(p)}</li>` : '');
   }).join('');
   const de = k => l.find(p => p.key === k);
@@ -2171,7 +2172,7 @@ async function verOnline(p, b) {                           // la grabación se v
 }
 function detalleP(p) {
   const gr = p.s[0] > p.s[1], fecha = new Date(p.t).toLocaleString('es-CL', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false});
-  const sc = `<div class="pd-sc"><span class="r${gr ? '' : ' pierde'}">${p.s[0]}</span><i>–</i><span class="b${gr ? ' pierde' : ''}">${p.s[1]}</span></div>`;
+  const sc = `<div class="pd-sc"><span class="r${gr || p.corta ? '' : ' pierde'}">${p.s[0]}</span><i>–</i><span class="b${gr && !p.corta ? ' pierde' : ''}">${p.s[1]}</span></div>`;
   return p.pvp ? detPvp(p, sc, fecha) : p.o ? detPve(p, sc, fecha) : detSim(p, sc, fecha);
 }
 const caja = (t, b, s) => `<div><small>${t}</small><b>${b}</b>${s ? `<span>${s}</span>` : ''}</div>`;
@@ -2203,16 +2204,16 @@ function detPve(p, sc, fecha) {
 }
 function detPvp(p, sc, fecha) {
   const q = p.raw, t = q.t.slice(), nm = x => nomP('n::' + x.n), top = f => t.slice().sort(f)[0], EQN = {rojo: 'Equipo rojo', azul: 'Equipo azul', cola: 'En la cola'};
-  const g = q.rota ? t.find(x => x.g) : null, dmg = top((a, b) => b.dmg - a.dmg), kil = top((a, b) => b.k - a.k || a.m - b.m);
-  const cajas = [caja('Ganó', g ? nm(g) : EQN[q.gana], g ? `${g.rw} rounds ganados y ${g.rl} perdidos` : `${q.sc[0]} – ${q.sc[1]} en rounds`), caja('Más daño', nm(dmg), `${nfx(dmg.dmg)} de daño`), caja('Más kills', nm(kil), `${kil.k} kills y ${kil.m} muertes`)];
+  const g = q.rota ? puntaPvp(q) : null, par = q.corta && (g ? t.filter(x => x.rw === g.rw).length > 1 : q.sc[0] === q.sc[1]), dmg = top((a, b) => b.dmg - a.dmg), kil = top((a, b) => b.k - a.k || a.m - b.m);
+  const cajas = [caja(q.corta ? par ? 'Iban' : 'Iba ganando' : 'Ganó', par ? 'Iguales' : g ? nm(g) : EQN[q.gana || (q.sc[0] > q.sc[1] ? 'rojo' : 'azul')], g ? `${g.rw} rounds ganados y ${g.rl} perdidos` : `${q.sc[0]} – ${q.sc[1]} en rounds`), caja('Más daño', nm(dmg), `${nfx(dmg.dmg)} de daño`), caja('Más kills', nm(kil), `${kil.k} kills y ${kil.m} muertes`)];
   const fila = x => `<tr class="${x.eq === 'azul' ? 'b' : x.eq === 'rojo' ? 'r' : ''}"><td>${nm(x)}${x.g ? ' <span class="w">ganó</span>' : ''}</td>${q.rota ? `<td>${x.rw}</td><td>${x.rl}</td>` : ''}<td>${x.k}</td><td>${x.m}</td><td>${nfx(x.dmg)}</td></tr>`;
   const cab = `<tr><th>Jugador</th>${q.rota ? '<th>Ganados</th><th>Perdidos</th>' : ''}<th>Kills</th><th>Muertes</th><th>Daño</th></tr>`;
   const tablas = q.rota ? `<h4>Jugadores <small>1v1 rotativo: el que pierde el round va a la cola</small></h4><div class="tw"><table>${cab}${t.sort((a, b) => b.rw - a.rw || a.rl - b.rl || b.dmg - a.dmg).map(fila).join('')}</table></div>`
     : ['rojo', 'azul'].map(e => `<h4>${EQN[e]}${q.gana === e ? ' <small class="gana">ganó</small>' : ''}</h4><div class="tw"><table>${cab}${t.filter(x => x.eq === e).sort((a, b) => b.dmg - a.dmg).map(fila).join('') || '<tr><td>—</td></tr>'}</table></div>`).join('');
-  return `<div class="pd-h"><div><small>${MARCA.pvp[1]}${q.sala ? ' · ' + esc(q.sala) : ''} · ${fecha}${q.rota ? ' · ' + Math.round(q.rota / 60) + ' minutos' : ''}</small><h3>${esc(nombreMapa(p.m))}</h3></div>${sc}</div>
+  return `<div class="pd-h"><div><small>${MARCA.pvp[1]}${q.sala ? ' · ' + esc(q.sala) : ''} · ${fecha}${q.corta ? ` · sin terminar, llegó al round ${+q.corta}` : q.rota ? ' · ' + Math.round(q.rota / 60) + ' minutos' : ''}</small><h3>${esc(nombreMapa(p.m))}</h3></div>${sc}</div>
     <div class="pd-b">${cajas.join('')}</div>
     <div class="pd-a">${q.ver ? `<button class="btn main" type="button" data-ver="${p.key}">▶ Ver repetición</button><span class="muted" style="font-size:.78rem">Eliges por los ojos de quién mirar${q.desde > 1 ? `; se grabó desde el round ${+q.desde}` : ''}.</span>` : '<span class="muted" style="font-size:.78rem">Esta partida no tiene grabación.</span>'}</div>${tablas}
-    <p class="pd-n">Personas contra personas en las salas online del clan. El resultado y la grabación los mandan los navegadores de quienes jugaron: es historial, no cuenta para el ranking. Las anteriores al 23-12 no se grabaron.</p>`;
+    <p class="pd-n">Personas contra personas en las salas online del clan. El resultado y la grabación los mandan los navegadores de quienes jugaron: es historial, no cuenta para el ranking. ${q.corta ? 'Esta se cortó antes del final: nadie ganó, y la repetición trae solo los rounds que terminaron.' : 'Las anteriores al 23-12 no se grabaron.'}</p>`;
 }
 function detSim(p, sc, fecha) {
   const x = p.x, n = p.s[0] + p.s[1], todos = [...p.r, ...p.b], st = sh => x && x.p[todos.indexOf(sh)];

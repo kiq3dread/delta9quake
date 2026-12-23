@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Online: las PvP que quedan a medias también se guardan y se graban (`online.js?v=18`, `api/jugadas.js`, `simulador.html`)**
+- Antes solo se guardaba al llegar al final (7 rounds o los 5 minutos). Ahora, si se va el rival, sales tú, se vota otro mapa o se corta la conexión, queda como «Sin terminar» con los rounds que terminaron (al menos uno) y su «▶ Ver». No tiene ganador y no cuenta en «Más victorias».
+- Si después entra alguien y la partida sigue, no sale dos veces: la reemplaza la más avanzada o la terminada. Se reconoce por las semillas de sus rounds, que solo conoce quien estuvo ahí.
+- Si el rival se iba justo después de perder el último round, la partida terminada tampoco se guardaba. Ahora sí, con sus cuentas.
+- Al cerrar la página de golpe alcanza a salir el resultado; la grabación la sube quien sigue en la sala. El servidor del minijuego no cambia.
+
 **Sesión de Steam: la página ya no pide entrar si sigues conectado (`sesion.js?v=4`, `chat.js?v=5`, `online.js?v=17`, `api/steam/login.js`, `vercel.json`)**
 - Antes, mientras se preguntaba quién entró o si esa consulta fallaba una vez, se veía «Entrar con Steam» aunque la sesión (30 días) siguiera vigente. Publicar cambios no la cierra.
 - `sesion.js` pregunta por todas las páginas (`D9SES.yo()`), con dos reintentos, y recuerda en el navegador nombre y foto (`d9-sesion`) solo para dibujar mientras espera. Si no se pudo saber, lo dice y ofrece «Reintentar»; pide Steam solo cuando el servidor responde que no hay sesión.

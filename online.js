@@ -102,16 +102,22 @@
   //   q: [[quién, 0 rojo o 1 azul, ganados, perdidos, x, y, z, giro, sube, [cuadro, arma * 8 + banderas, ...]]], e: [[tiempo en centésimas, tipo, ...]]}]}; posiciones y tiempos van en diferencias, los ángulos en pasos de 3 milirradianes.
   // Tipos: 1 tiro [quién, arma, ...], 2 explosión [quién, id, arma, x, y, z, normal], 3 golpe [a quién, de quién, daño, arma, energía, armadura], 4 muerte [quién, de quién, arma]
   const ANTES = 20, DESPUES = 48, PASO_A = 3, V1000 = 2000 * Math.PI;
-  const grNueva = () => ({jug: [], por: new Map(), r: [], c: null});
+  // Además lleva las cuentas de todos los que pelearon (cu), también de los que ya se fueron: el servidor solo manda las de quienes siguen en la sala.
+  const grNueva = () => ({jug: [], por: new Map(), r: [], c: null, cu: new Map(), mapa: null, corta: 0, final: false});
+  function grLista(R, l) { const G = R.gr; if (G) for (const p of l) G.cu.set(p.id, {pe: !!(p.k || p.m || p.dmg || p.rw || p.rl || (G.cu.get(p.id) || {}).pe), id: p.id, sh: p.sh, n: p.n, eq: p.eq, k: p.k | 0, m: p.m | 0, dmg: p.dmg || 0, rw: p.rw | 0, rl: p.rl | 0}); }
+  function grTabla(G) {                           // una fila por persona, aunque haya salido y vuelto a entrar (el servidor le parte la cuenta de cero)
+    const v = new Map(); for (const x of G.cu.values()) if (x.pe) { const c = x.sh || x.id, y = v.get(c) || {k: 0, m: 0, dmg: 0, rw: 0, rl: 0}; v.set(c, {...x, k: x.k + y.k, m: x.m + y.m, dmg: x.dmg + y.dmg, rw: x.rw + y.rw, rl: x.rl + y.rl}); }
+    return [...v.values()].sort((a, b) => b.rw - a.rw || a.rl - b.rl || b.dmg - a.dmg);
+  }
   function grQuien(R, id) {                       // el número de cada jugador en la grabación (el mismo aunque salga y vuelva)
     const G = R.gr, b = R.jug.get(id); if (!b) return -1; const k = b.sh || id; let i = G.por.get(k);
     if (i == null) { const st = deStats(b.sh); i = G.jug.length; G.por.set(k, i); G.jug.push({n: b.n, pi: st ? st.id : null, pj: b.pj}); }
     G.jug[i].eq = b.eq === 'azul' ? 1 : b.eq === 'rojo' ? 0 : G.jug[i].eq || 0; return i;
   }
   function grRonda(R, m) {
-    if (m.n === 1) R.gr = grNueva(); else grCierra(R);
-    const G = R.gr, c = G.c = {n: m.n, sc: [m.sc.rojo | 0, m.sc.azul | 0], rj: R.rota ? Math.round(R.reloj || 0) : null, k: 0, f: -1, u: -1, g: 0, tl: ahoraMs(), q: new Map(), e: []};
-    for (const [id, l] of Object.entries(m.lados)) { const b = R.jug.get(+id), i = grQuien(R, +id); if (i >= 0) c.q.set(+id, {i, eq: l[0] === 'azul' ? 1 : 0, rw: b.rw || 0, rl: b.rl || 0, x: [], y: [], z: [], g: [], s: [], a: []}); }
+    if (m.n === 1) { R.gr = grNueva(); grLista(R, [...R.jug.values()]); } else grCierra(R);
+    const G = R.gr, c = G.c = {n: m.n, se: m.semilla, sc: [m.sc.rojo | 0, m.sc.azul | 0], rj: R.rota ? Math.round(R.reloj || 0) : null, k: 0, f: -1, u: -1, g: 0, tl: ahoraMs(), q: new Map(), e: []};
+    G.mapa = R.mapa; for (const [id, l] of Object.entries(m.lados)) { const b = R.jug.get(+id), i = grQuien(R, +id), u = G.cu.get(+id); if (u) { u.pe = true; u.eq = l[0]; } if (i >= 0) c.q.set(+id, {i, eq: l[0] === 'azul' ? 1 : 0, rw: b.rw || 0, rl: b.rl || 0, x: [], y: [], z: [], g: [], s: [], a: []}); }
   }
   function grEstado(R, m) {
     const c = R.gr && R.gr.c; if (!c) return; c.tl = ahoraMs();
@@ -161,8 +167,8 @@
     if (t === 'p') { R.ms = Math.round(ahoraMs() - m.c); return; }
     if (t === 'tiro') { grTiro(R, m); return tiroDe(R, m); }
     if (t === 'boom') { grBoom(R, m); return boomDe(R, m); }
-    if (t === 'dmg') { grHecho(R, m, 3, grQuien(R, m.a), grQuien(R, m.de), m.d, ORDEN.indexOf(m.k), m.v, m.r); return daño(R, m); }
-    if (t === 'muere') { grHecho(R, m, 4, grQuien(R, m.a), grQuien(R, m.de), ORDEN.indexOf(m.k)); return muere(R, m); }
+    if (t === 'dmg') { const u = R.gr.cu.get(m.de); if (u) u.dmg += m.d; grHecho(R, m, 3, grQuien(R, m.a), grQuien(R, m.de), m.d, ORDEN.indexOf(m.k), m.v, m.r); return daño(R, m); }
+    if (t === 'muere') { const u = R.gr.cu.get(m.de), v = R.gr.cu.get(m.a); if (u) u.k++; if (v) v.m++; grHecho(R, m, 4, grQuien(R, m.a), grQuien(R, m.de), ORDEN.indexOf(m.k)); return muere(R, m); }
     if (t === 'chat') { R.chat.push({n: m.n, eq: m.eq, x: m.x, t: 0}); D9S.fx('medalla', {vol: .25, rate: 1.6}); return; }
     if (t === 'aviso') return aviso(R, m.x);
     if (t === 'ronda') { grRonda(R, m); return ronda(R, m); }
@@ -170,6 +176,7 @@
     if (t === 'finRonda') {
       J.fase = R.fase = 'fin'; R.sc = m.sc; if (R.gr.c) { R.gr.c.u = R.gr.c.k; R.gr.c.g = m.gana === 'rojo' ? 1 : m.gana === 'azul' ? 2 : 0; }
       if (R.rota) {
+        if (m.gj) for (const u of R.gr.cu.values()) { if (m.rw && u.id in m.rw) u.rw = m.rw[u.id]; if (u.id !== m.gj && u.eq !== 'cola' && R.jug.has(u.id)) u.rl++; }
         const antes = punta(R); if (m.rw) for (const [id, n] of Object.entries(m.rw)) { const b = R.jug.get(+id); if (b) b.rw = n; }
         const ahora = punta(R), dice = ahora === antes ? null : ahora === 'va' ? 'LEAD' : ahora === 'iguales' ? 'TIED' : 'LOSTLEAD';      // la punta de los rounds ganados, como en el duelo
         setTimeout(() => { if (J && J.red === R) { if (dice) D9S.medalla(dice); if (m.entra && m.entra !== m.sale) D9S.medalla('CHALLENGER'); } }, 400);
@@ -183,10 +190,11 @@
       if (m.gana) setTimeout(() => { if (J && J.red === R) { D9S.locutor(m.gana === 'rojo' ? 'RED' : 'BLUE'); if (punto) D9S.medalla('MATCHPOINT'); } }, 400); return;
     }
     if (t === 'final') return final(R, m);
-    if (t === 'mapa') { R.mapa = m.m; return cambiaMapa(R, m.m); }
+    if (t === 'mapa') { guardaCorta(R, turnoDe(R)); R.mapa = m.m; return cambiaMapa(R, m.m); }
     if (t === 'voto') return votacion(R, m);
     if (t === 'votoFin') { R.voto = null; pintaVoto(R); aviso(R, m.ok ? `Votación aprobada (${m.si}–${m.no}): se cambia a ${nomMapa(m.m)}` : `Votación rechazada (${m.si}–${m.no}): se sigue en este mapa`); D9S.fx('medalla', {vol: .3, rate: m.ok ? 1.2 : .8}); D9S.medalla(m.ok ? 'VOTEYES' : 'VOTENO'); return; }
     if (t === 'espera' || t === 'previa') {
+      if (t === 'espera') guardaCorta(R, turnoDe(R));
       J.fase = R.fase = t; R.vivo = !(R.rota && eqYo(R) === 'cola'); if (m.sc) R.sc = m.sc; marcador(R); if (t === 'previa') { R.previa = ahoraMs() + m.queda * 1000; D9S.fx('round'); D9S.medalla('PREPARE'); }
       const yo = J.yo; if (yo.vida <= 0 && R.vivo) { yo.vida = VIDA; yo.armor = ARMOR; spawnLibre(); } return;
     }
@@ -231,6 +239,7 @@
       Object.assign(b, {n: p.n, sh: p.sh, eq: p.eq, k: p.k, m: p.m, dmg: p.dmg, ping: p.ping, rw: p.rw || 0, rl: p.rl || 0, pj, nv: D9NV.de(st ? st.id : null), eqR: p.eq === 'rojo' ? 'r' : 'a'});
     }
     for (const k of [...R.jug.keys()]) if (!ya.has(k)) R.jug.delete(k);
+    grLista(R, l);
     if (J && J.red === R) { J.yo.pj = (R.jug.get(R.yo) || {}).pj; D9S.voces([...R.jug.values()].map(b => D9S.vozDe(b.pj, VOZ_PJ[b.sh]))); marcador(R); }
   }
   function marcador(R) {                          // el de arriba: rojo a la izquierda, azul a la derecha, con cuántos quedan vivos
@@ -475,16 +484,31 @@
   }
 
   // ===================== pantallas =====================
-  async function guardaPvp(R, m) {                // la tabla final la manda cada navegador que jugó; api/jugadas.js junta las repetidas
-    grCierra(R); const G = R.gr, turno = Math.max(0, (m.tabla || []).findIndex(p => p.id === R.yo)), avisa = () => { try { if (parent !== window && parent.D9ONLINE) parent.D9ONLINE(); } catch { /* fuera del Simulador */ } };
+  const turnoDe = R => Math.max(0, [...R.jug.keys()].sort((a, b) => a - b).indexOf(R.yo));
+  function guardaPvp(R, m) {                      // la tabla final la manda cada navegador que jugó; api/jugadas.js junta las repetidas
+    grCierra(R); const G = R.gr, l = m.tabla || [], turno = Math.max(0, l.findIndex(p => p.id === R.yo)); G.final = true;
+    if (m.rota ? l.length < 2 : !EQS.every(q => l.some(p => p.eq === q))) { const ya = new Set(l.map(p => p.sh || p.id)); l.push(...grTabla(G).filter(p => !ya.has(p.sh || p.id))); }      // los del otro lado se fueron apenas perdieron: el servidor ya no los manda
+    mandaPvp(R, G, {mapa: J.m.id, sc: m.sc, gana: m.gana}, l, turno, () => { const e = $('#guardada'); if (e) e.textContent = 'Partida grabada: la puedes volver a ver en «Partidas jugadas».'; });
+  }
+  // La que no llegó al final: se fue el rival, te fuiste tú, cambiaron el mapa o se cortó la conexión. Queda «sin terminar», con los rounds que sí terminaron (al menos uno).
+  // Si después entra alguien y sigue, api/jugadas.js la reconoce por las semillas de sus rounds y la reemplaza: no sale dos veces.
+  function guardaCorta(R, turno, cierra) {
+    const G = R.gr; if (!G || G.final) return; grCierra(R); const u = G.r[G.r.length - 1], yo = G.cu.get(R.yo); if (!u || u.n <= G.corta || !yo || !yo.pe) return;
+    const l = grTabla(G); if (l.length < 2) return; G.corta = u.n;
+    const gana = !R.rota && EQS.find(q => R.sc[q] >= R.meta); if (gana) G.final = true;      // te fuiste apenas terminó el último round: esa sí tiene ganador
+    mandaPvp(R, G, {mapa: G.mapa, sc: R.sc, gana, corta: gana ? 0 : u.n}, l, turno, () => { if (!gana && J && J.red === R) aviso(R, 'Partida sin terminar: quedó guardada en «Partidas jugadas»'); }, cierra);
+  }
+  async function mandaPvp(R, G, o, l, turno, listo, cierra) {      // cierra: se está cerrando la página, alcanza a salir solo el resultado
+    const avisa = () => { try { if (parent !== window && parent.D9ONLINE) parent.D9ONLINE(); } catch { /* fuera del Simulador */ } };
     try {
-      const t = (m.tabla || []).slice(0, 8).map(p => ({n: String(p.n || '').slice(0, 32), eq: p.eq, k: p.k | 0, m: p.m | 0, dmg: Math.round(p.dmg) | 0, rw: p.rw | 0, rl: p.rl | 0, g: m.rota && p.id === m.gana ? 1 : 0}));
+      const t = l.slice(0, 8).map(p => ({n: String(p.n || '').slice(0, 32), eq: p.eq, k: p.k | 0, m: p.m | 0, dmg: Math.round(p.dmg) | 0, rw: p.rw | 0, rl: p.rl | 0, g: !o.corta && R.rota && p.id === o.gana ? 1 : 0}));
       if (t.length < 2) return;
-      const r = await fetch('/api/jugadas', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pvp: {sala: R.sala.nombre, mapa: J.m.id, rota: m.rota ? Math.round(m.rota) : 0, sc: [m.sc.rojo | 0, m.sc.azul | 0], gana: m.rota ? '' : m.gana, tabla: t}})});
+      const r = await fetch('/api/jugadas', {method: 'POST', credentials: 'same-origin', keepalive: !!cierra, headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pvp: {sala: R.sala.nombre, mapa: o.mapa, rota: Math.round(R.rota || 0), sc: [o.sc.rojo | 0, o.sc.azul | 0], gana: R.rota || o.corta ? '' : o.gana, tabla: t, rs: G.r.map(c => c.se), ...(o.corta ? {corta: o.corta} : {})}})});
       if (!r.ok) return; avisa(); const {i} = await r.json(); if (!i || !G.r.length) return;
-      if (await subeRep(R, G, i, turno)) { avisa(); const e = $('#guardada'); if (e) e.textContent = 'Partida grabada: la puedes volver a ver en «Partidas jugadas».'; }
+      if (await subeRep(R, G, i, turno)) { avisa(); listo(); }
     } catch { /* no se guardó: el juego sigue igual */ }
   }
+  addEventListener('pagehide', () => { if (J && J.red && !J.rep) guardaCorta(J.red, 0, true); });
   // Todos tienen la grabación, pero basta con una: cada uno espera su turno (4 s por puesto en la tabla) y la sube solo si falta o si la suya tiene más rounds.
   async function subeRep(R, G, i, turno) {
     await new Promise(ok => setTimeout(ok, 300 + turno * 4000));
@@ -637,7 +661,7 @@
     const b = $('#tarj [data-a=seguir]'), falta = 1150 - (ahoraMs() - soltado); if (!TACTIL && falta > 0) { b.disabled = true; setTimeout(() => { b.disabled = false; }, falta); }
   }
   $('#capa').addEventListener('click', e => { if (e.target.closest('[data-vm]') && J && J.red) return pedirMapa(); const b = e.target.closest('[data-eq]'); if (b && J && J.red) { manda(J.red, {t: 'eq', eq: b.dataset.eq}); tomar(); } });
-  function cierra() { vj.hidden = true; const R = J && J.red; if (R) { R.ws.onclose = null; try { manda(R, {t: 'salir'}); R.ws.close(); } catch { /* ya cerrado */ } } $('#chatj').hidden = true; setTimeout(salas, 300); }
+  function cierra() { vj.hidden = true; const R = J && J.red; if (R) { if (!R.ver) guardaCorta(R, 0); R.ws.onclose = null; try { manda(R, {t: 'salir'}); R.ws.close(); } catch { /* ya cerrado */ } } $('#chatj').hidden = true; setTimeout(salas, 300); }
 
   function hud(t, u) {                            // nombres, muertes, chat y avisos
     const R = J.red, W = cv.width, H = cv.height, cx = W / 2, yo = J.yo, ojoYo = ojo(yo);

@@ -4,6 +4,8 @@
 //   POST /api/jugadas { rival: <id de stats.json>, mapa, yo, el, danoYo, danoEl, medallas, dif, det, rep }
 //   POST /api/jugadas { pvp: { sala, mapa, rota, sc: [rojo, azul], gana, tabla: [{n, eq, k, m, dmg, rw, rl, g}] } } → una partida PvP de las salas online (online.js).
 //     La manda cada navegador que jugó: la misma tabla da el mismo id y se guarda una vez (d9:pvp:todas, últimas 50; d9:pvp:p:<sh>, las de cada uno).
+//     rs (opcional): las semillas de los rounds terminados. Las sabe solo quien estuvo ahí: con ellas (d9:pvp:k:s:<semilla>, 1 día) se reconoce la misma partida aunque la tabla no calce.
+//     corta (opcional): la partida no terminó y llevaba esos rounds. Se guarda sin ganador, y si después sigue la reemplaza la más avanzada (o la terminada) con el mismo id.
 //   GET  /api/jugadas?hay=<i> → { hay }: cuántos rounds tiene la grabación que ya se guardó de esa partida PvP (0 si no hay)
 //   POST /api/jugadas { pvpRep: { i, rep } } → la grabación de esa partida, solo de quien la jugó. Queda la más completa: la que tiene más rounds.
 //     d9:pvp:r:<i> (grabación, 90 días), d9:pvp:reps (las últimas 50) y d9:pvp:nr (de cada una, cuántos rounds y desde cuál). Se piden igual, con ?rep=<i>. Formato en online.js.
@@ -85,10 +87,12 @@ function pvpLimpia(c) {                           // solo números, nombres limp
   const EQ = ['rojo', 'azul', 'cola'], t = c.tabla.map((p) => p && typeof p === 'object' && EQ.includes(p.eq) && [p.k, p.m, p.dmg, p.rw, p.rl].every((v) => entero(v, 100000)) && (p.g === 0 || p.g === 1)
     ? { n: limpio(p.n) || 'Jugador', eq: p.eq, k: p.k, m: p.m, dmg: p.dmg, rw: p.rw, rl: p.rl, g: p.g } : null);
   if (t.some((x) => !x) || !Array.isArray(c.sc) || c.sc.length !== 2 || !c.sc.every((v) => entero(v, 100))) return null;
-  const rota = entero(c.rota, 7200) ? c.rota : 0, gana = ['rojo', 'azul'].includes(c.gana) ? c.gana : '';
-  if (rota ? t.filter((x) => x.g).length !== 1 : !gana) return null;
-  return { sala: limpio(c.sala).slice(0, 40), m: /^[a-z0-9_.-]{1,40}$/i.test(String(c.mapa)) ? String(c.mapa) : '', rota, sc: [c.sc[0], c.sc[1]], gana, t };
+  const rota = entero(c.rota, 7200) ? c.rota : 0, corta = c.corta === undefined ? 0 : entero(c.corta, 999) && c.corta ? c.corta : -1, gana = !corta && ['rojo', 'azul'].includes(c.gana) ? c.gana : '';
+  if (corta ? corta < 0 || t.some((x) => x.g) || c.sc[0] + c.sc[1] > corta : rota ? t.filter((x) => x.g).length !== 1 : !gana) return null;
+  return { sala: limpio(c.sala).slice(0, 40), m: /^[a-z0-9_.-]{1,40}$/i.test(String(c.mapa)) ? String(c.mapa) : '', rota, sc: [c.sc[0], c.sc[1]], gana, t, ...(corta ? { corta } : {}) };
 }
+const avance = (p) => p.corta || 1e6;             // cuántos rounds llevaba una partida PvP; la terminada les gana a todas
+const leePvp = (x) => { try { const p = JSON.parse(x); return p && typeof p === 'object' ? p : null; } catch { return null; } };
 function abre(b) {                                 // que sea de verdad una grabación y no otra cosa ni algo que al abrirse sea enorme
   if (typeof b !== 'string' || b.length > 600000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b)) return null;
   try { const j = JSON.parse(zlib.gunzipSync(Buffer.from(b, 'base64'), { maxOutputLength: 6e6 }).toString('utf8')); return j && j.v === 1 && Array.isArray(j.r) ? j : null; } catch { return null; }
@@ -145,7 +149,9 @@ module.exports = async (req, res) => {
       const nr = {}; for (let i = 0; i + 1 < (planoNr || []).length; i += 2) nr[planoNr[i]] = String(planoNr[i + 1]).split(':').map(Number);      // [rounds grabados, desde cuál]
       const hay = new Set(reps || []), lee = (l) => (l || []).map((x) => { try { const { sh: de, ...p } = JSON.parse(x); return { ...p, mia: de === sh, ver: hay.has(p.i) }; } catch { return null; } }).filter(Boolean);
       const total = { j: 0, g: 0, d: 0 }; for (let i = 0; i < (plano || []).length; i += 2) if (plano[i] in total) total[plano[i]] = +plano[i + 1] || 0;
-      const yoPvp = new Set(pvpMias || []), lpvp = (pvp || []).map((x) => { try { const p = JSON.parse(x); return { ...p, mia: yoPvp.has(p.i), ver: !!nr[p.i], ...(nr[p.i] ? { nr: nr[p.i][0], desde: nr[p.i][1] } : {}) }; } catch { return null; } }).filter(Boolean);
+      const yoPvp = new Set(pvpMias || []), unica = new Map();
+      for (const p of (pvp || []).map(leePvp)) if (p && (!unica.has(p.i) || avance(p) > avance(unica.get(p.i)))) unica.set(p.i, p);      // si dos navegadores la avanzaron a la vez, queda la más completa
+      const lpvp = [...unica.values()].map((p) => ({ ...p, mia: yoPvp.has(p.i), ver: !!nr[p.i], ...(nr[p.i] ? { nr: nr[p.i][0], desde: nr[p.i][1] } : {}) }));
       return fin(200, { configured, total, mias: lee(mias), todas: lee(todas), pvp: lpvp });
     }
 
@@ -184,11 +190,17 @@ module.exports = async (req, res) => {
     }
     if (c && c.pvp) {
       const p = pvpLimpia(c.pvp); if (!p) return fin(400, { error: 'partida no válida' });
-      const i = crypto.createHash('sha256').update(JSON.stringify(p)).digest('hex').slice(0, 16), MIAS_PVP = 'd9:pvp:p:' + sh;
-      const [nueva] = await redis([['SET', 'd9:pvp:x:' + i, 1, 'NX', 'EX', 86400]]);
-      const cmds = [['LREM', MIAS_PVP, 0, i], ['LPUSH', MIAS_PVP, i], ['LTRIM', MIAS_PVP, 0, 49]];
-      if (nueva) cmds.push(['LPUSH', 'd9:pvp:todas', JSON.stringify({ i, f: Date.now(), ...p })], ['LTRIM', 'd9:pvp:todas', 0, 49]);
-      await redis(cmds); return fin(200, { configured, ok: true, i });
+      const rs = Array.isArray(c.pvp.rs) ? c.pvp.rs.filter((v) => Number.isInteger(v) && v > 0 && v < 2 ** 31).slice(-60) : []; if (p.corta && !rs.length) return fin(400, { error: 'partida no válida' });
+      const h = crypto.createHash('sha256').update(JSON.stringify(p) + (p.corta ? ':' + rs[rs.length - 1] : '')).digest('hex').slice(0, 16), MIAS_PVP = 'd9:pvp:p:' + sh, LISTA = 'd9:pvp:todas';
+      const claves = [...(p.corta ? [] : ['d9:pvp:k:h:' + h]), ...rs.map((v) => 'd9:pvp:k:s:' + v)], ultima = claves[claves.length - 1];      // el último round terminado es el mismo para todos: ahí se ponen de acuerdo
+      const ya = (await redis([['MGET', ...claves]]))[0].filter(Boolean);
+      const i = (await redis([['SET', ultima, ya[ya.length - 1] || h, 'NX', 'EX', 86400], ['GET', ultima]]))[1];
+      const todas = (await redis([['LREM', MIAS_PVP, 0, i], ['LPUSH', MIAS_PVP, i], ['LTRIM', MIAS_PVP, 0, 49], ...claves.map((k) => ['SET', k, i, 'NX', 'EX', 86400]), ['LRANGE', LISTA, 0, 49]])).pop() || [];
+      const suyas = todas.map((x) => [x, leePvp(x)]).filter(([, q]) => q && (q.i === i || q.corta && ya.includes(q.i)));
+      const cmds = suyas.filter(([, q]) => avance(q) < avance(p)).map(([x]) => ['LREM', LISTA, 0, x]);      // lo que había quedado a medias de esta misma partida
+      if (!suyas.some(([, q]) => avance(q) >= avance(p)) && (await redis([['SET', 'd9:pvp:x:' + i + (p.corta ? ':' + p.corta : ''), 1, 'NX', 'EX', 86400]]))[0]) cmds.push(['LPUSH', LISTA, JSON.stringify({ i, f: Date.now(), ...p })], ['LTRIM', LISTA, 0, 49]);
+      if (cmds.length) await redis(cmds);
+      return fin(200, { configured, ok: true, i });
     }
     const jugadores = stats.players || [], rival = c && jugadores.find((p) => p.id === c.rival), meta = c && Math.max(c.yo, c.el);
     if (!rival || !/^[a-z0-9_-]{2,40}$/i.test(String(c.mapa)) || !entero(c.yo, 7) || !entero(c.el, 7) || c.yo === c.el || ![3, 5, 7].includes(meta)
