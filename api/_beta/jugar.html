@@ -393,8 +393,7 @@ async function cargar() {
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', {sensitivity: 'base'}));
   fetch('/api/personaje').then(r => r.ok ? r.json() : null).then(j => { if (j && j.elegidos) { ELEGIDOS = j.elegidos; VOZ_PJ = j.voces || {}; ficha(); tuFicha(); } }).catch(() => {});
   fetch('/api/steam/me', {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.logged) { YO_SH = j.sh; YO = j; if (J) J.lados = null; tuFicha(); } }).catch(() => {});
-  const hay = await Promise.all(mr.aprendidos.map(id => fetch(`mapas/3d/${id}.bin?v=2`, {method: 'HEAD'}).then(r => r.ok ? id : null).catch(() => null)));
-  MAPAS = hay.filter(Boolean).map(id => ({id, nombre: (mr.nombres || {})[id] || id, real: ind[id] || null}));
+  MAPAS = mr.aprendidos.filter(id => ind[id]).map(id => ({id, nombre: (mr.nombres || {})[id] || id, real: ind[id] || null}));
   const r = PERF[Math.floor(Math.random() * PERF.length)]; if (r) RIVAL = r.id;
   $('#rival').disabled = false; $('#rival').placeholder = 'Busca un jugador…';
   D9B.combo($('#rival'), {lista: () => PERF, tipos: () => TIPOS, actual: () => RIVAL, elegir: p => { RIVAL = p.id; ficha(); }, retrato: (c, p) => { D9P.dibujar(c.getContext('2d'), personaje(p), 'b', colorTipo(p.tipo), 1, 1, 1, 0, -1); D9P.rotulo(c, personaje(p)); }});
@@ -1949,6 +1948,6 @@ function hud(t, u) {
 
 cargar().catch(e => { console.error(e); $('#jugar').textContent = 'No se pudieron cargar los datos'; });
 </script>
-<script src="online.js?v=13"></script>
+<script src="online.js?v=14"></script>
 </body>
 </html>

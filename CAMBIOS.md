@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Simulador y Jugar: 25 mapas más, los jugados en los servers que faltaban (de 28 a 53)**
+- Nuevos: Trinity, Longest Yard, Railyard, Quarantine, Repent, Mid-Life Crisis, Use and Abuse, Leviathan, Servitude, Future Crossings, Divided Crossings, Somewhat Damaged, Electric Head y 12 arenas de Rocket Arena 3 (`ra3map1a`, `3c`, `9b`, `15b`, `15c`, `17a`, `17c`, `ra3mort1a`, `1b`, `ra3magic4b`, `4d` y `5betab`). Con esto está cada mapa que tiene partidas guardadas de los tres servers.
+- Seis ya estaban dibujados y no salían en la lista. A los otros 19 les faltaba el piso (dos tenían muy poco), porque se han jugado poco con grabación: ahora se calcula desde el archivo del mapa (por dónde se puede caminar, saltar, caer, subir en jump pad o cruzar un portal, partiendo de donde aparecen los jugadores). En los 12 mapas ya conocidos donde se comparó, el cálculo encuentra entre el 84 % y el 99 % de lo pisado de verdad. Lo que se pise en las próximas partidas se suma igual que siempre.
+- En Servitude y Repent la tierra salía casi blanca: si falta la imagen que usa el editor de mapas, ahora se usa la textura base.
+- Jugar ya no hace una consulta por cada mapa al abrir: usa `mapas/indice.json`.
+- Online (`online.js?v=14`): al pedir cambio de mapa solo salen los que el servidor acepta. Antes «The Try-Out» salía y el servidor lo rechazaba.
+
 **Partidas reales: la mira hace el recorrido real del jugador (`simulador.html`, `rounds/`, `rounds_web.py` en el PC)**
 - En primera persona la vista sigue la mira que grabó el servidor: giro y altura 20 veces por segundo, en pasos de medio grado (campo `y`, ver DATOS.md). Antes venía 5 veces por segundo en pasos de 9 grados y sin altura, y al disparar saltaba al rival. Vale para partidas, mejores jugadas y la ventana de Estadísticas.
 - A los demás se les ve unos 55 ms atrás, como los veía el jugador con su conexión. Sin eso la mira se adelanta al rival.

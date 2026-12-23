@@ -143,7 +143,7 @@
     const t = m.t;
     if (t === 'ok') { R.abierto = true; R.yo = m.id; manda(R, {t: 'entrar', s: id}); return; }
     if (t === 'error') { if (J && J.red === R) aviso(R, m.x); else { R.ws.close(); alert(m.x); const b = $('#srv-e'); if (b) { b.disabled = false; b.textContent = 'Entrar'; } } return; }
-    if (t === 'bienvenida') { R.sala = m.sala; R.meta = m.sala.meta; R.sc = m.sc; R.rota = m.rota || 0; R.reloj = m.reloj; R.cola = m.cola || []; R.mapa = m.mapa; lista(R, m.jug); await empiezaRed(R, m); if (m.voto) votacion(R, m.voto); return; }
+    if (t === 'bienvenida') { R.sala = m.sala; R.meta = m.sala.meta; R.sc = m.sc; R.rota = m.rota || 0; R.reloj = m.reloj; R.cola = m.cola || []; R.mapa = m.mapa; R.votables = m.votables || null; lista(R, m.jug); await empiezaRed(R, m); if (m.voto) votacion(R, m.voto); return; }
     if (!J || J.red !== R) return;
     if (t === 's') { grEstado(R, m); return estados(R, m); }
     if (t === 'lista') { if (m.cola) R.cola = m.cola; return lista(R, m.jug); }
@@ -205,9 +205,11 @@
     if (!J || !J.red || J.rep || (e.code !== 'F1' && e.code !== 'F2')) return;
     e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && cj.hidden) votar(e.code === 'F1');      // F1 del navegador (ayuda) queda bloqueado mientras se juega online
   }, true);
+  // los mapas que el servidor acepta votar: los dice al entrar (votables). Un servidor anterior no los dice y acepta solo estos.
+  const VOTA_ANTES = 'asylum awoken caffeine campgrounds deadandgone drunkenmummy eviscerated evolution eyetoeye hellsgate hiddenfortress overkill ra3map10a ra3map12b ra3map13b ra3map13c ra3map16 ra3map16b ra3map17b ra3map18c ra3map19a ra3map19c ra3map6c ra3mort1c smash tetrahydrocannabinol thunderstruck'.split(' ');
   function pedirMapa() {
     const R = J && J.red; if (!R) return;
-    D9L.elegir({aqui: true, mapas: MAPAS.filter(x => x.id !== R.mapa), actual: R.mapa, elige: id => { manda(R, {t: 'votar', m: id}); if (!TACTIL) tomar(); }});
+    D9L.elegir({aqui: true, mapas: MAPAS.filter(x => x.id !== R.mapa && (R.votables || VOTA_ANTES).includes(x.id)), actual: R.mapa, elige: id => { manda(R, {t: 'votar', m: id}); if (!TACTIL) tomar(); }});
   }
   function aviso(R, x) { R.chat.push({x, t: 0, aviso: true}); }
   function lista(R, l) {
