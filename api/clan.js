@@ -1,8 +1,12 @@
 // GET /api/clan → plantilla oficial del clan en QuakeClub, para que la pestaña Miembros muestre
 // a los integrantes nuevos sin esperar a que armar_web.py (PC del clan) los agregue a stats.json.
-// Responde { members: [{ name, role, elo, rank, avatar }] } — nunca el Steam ID (el repo y la web son públicos).
+// Responde { members: [{ name, sh, role, elo, rank, avatar }] } — nunca el Steam ID (el repo y la web son públicos): sh es la misma huella de stats.json,
+// para reconocer a quien se cambió el nombre en QuakeClub.
+const crypto = require('crypto');
 const CLAN = 'delta_9_tetrahidrocannabinol_2t3h1c_9';
 const ROL = { FOUNDER: 'Fundador', LEADER: 'Líder', ADMIN: 'Admin', MEMBER: 'Miembro' };
+
+const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
 
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -19,6 +23,7 @@ module.exports = async (req, res) => {
       const av = String(p.avatar || '');
       return {
         name: p.username || '',
+        sh: /^7656\d{13}$/.test(String(p.steamId || '')) ? huella(String(p.steamId)) : null,
         role: ROL[m.role] || 'Miembro',
         elo: p.PlayerRating?.[0]?.rating ?? null,
         rank: p.ranking?.rank ?? null,

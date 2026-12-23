@@ -502,9 +502,8 @@ footer img{height:26px;width:auto;opacity:.8}
 .simb:hover{filter:brightness(1.1)}
 .simb:disabled{filter:grayscale(1);opacity:.55;cursor:not-allowed}
 .avsim{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.6rem;margin:-.3rem 0 1.4rem;padding:.3rem .6rem .3rem .45rem}.avsim img{image-rendering:pixelated;flex:none}.avsim canvas{image-rendering:pixelated;flex:none;height:44px;width:auto}
-/* con su hexágono al lado del avatar */
-.avsim.conhx{display:grid;grid-template-columns:auto auto minmax(0,auto);gap:.35rem .9rem;padding:.7rem .9rem;align-items:center}.avsim.conhx canvas{grid-row:1/4;height:132px;max-width:150px;object-fit:contain}.avsim.conhx .nvh{grid-row:1/4;display:block;width:215px;height:auto}.avsim.conhx .avsim-t{align-self:end}.avsim.conhx .avsim-t b{display:block;font-size:1.05rem}.avsim.conhx .voz-r{justify-content:flex-start}.avsim.conhx .avsim-b{align-self:start}.avsim.conhx .simrow{margin:0}.avsim.conhx+.jugh{align-self:flex-start}
-@media (max-width:640px){.avsim.conhx{grid-template-columns:auto minmax(0,1fr);width:100%}.avsim.conhx canvas,.avsim.conhx .nvh{grid-row:1}.avsim.conhx canvas{height:110px}.avsim.conhx .nvh{width:100%;max-width:230px;justify-self:center}.avsim.conhx>div{grid-column:1/-1}}
+/* en la ficha: el avatar grande y sus datos al lado */
+#avsim{display:grid;grid-template-columns:auto minmax(0,auto);gap:.35rem .9rem;padding:.6rem .9rem}#avsim canvas{grid-row:1/4;height:110px;max-width:120px;object-fit:contain}#avsim .avsim-t{align-self:end}#avsim .avsim-t b{display:block;font-size:1.05rem}#avsim .voz-r{justify-content:flex-start}#avsim .avsim-b{align-self:start}#avsim .simrow{margin:0}#avsim+.jugh{align-self:flex-start}
 .jugh .avsim-t em{text-transform:capitalize}
 .avsim-t{min-width:0;font-size:.78rem;line-height:1.3}.avsim-t small{display:block;font:600 .58rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.avsim-t b{font:700 .88rem var(--display);margin-right:.4rem}.avsim-t em{font-style:normal;color:var(--gold)}
 .voz-r{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap}.voz-r small{font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.voz-r button{font:600 .7rem var(--body);padding:.28rem .55rem;border-radius:7px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--muted);cursor:pointer}.voz-r button[aria-pressed=true]{border-color:#4ade6b;color:#4ade6b;background:rgba(74,222,107,.1)}.voz-r button:disabled{opacity:.5;cursor:default}@media (max-width:620px){.avsim:has(.voz-r){flex-wrap:wrap;max-width:calc(100% - 2.6rem)}}.avsim .simrow{margin:0}.avsim .simrow small{display:none}.avsim .simb{flex:none;padding:.35rem .6rem;font-size:.66rem;letter-spacing:.05em;text-decoration:none;box-shadow:none}
@@ -1319,8 +1318,8 @@ function memAv(p) {
 const hexChico = p => D9NV.hex({id: p.id, ...nivelDe(p)});
 function avatarSim(p) {
   if (!window.D9P) return simReto(p);
-  traeAvSim(); const suyo = elegidoSim(p), a = D9P.POR_ID[suyo || D9P.porDefecto(p)], hx = p.rounds >= 10; posaSim('#avsim canvas', a.id, p);
-  return `<div class="box avsim${hx ? ' conhx' : ''}" id="avsim" data-id="${p.id}"><canvas width="${a.fuma ? 24 : 18}" height="22" title="${esc(a.historia)}" aria-label="${esc(a.nombre)}"></canvas>${hx ? hexChico(p) : ''}
+  traeAvSim(); const suyo = elegidoSim(p), a = D9P.POR_ID[suyo || D9P.porDefecto(p)]; posaSim('#avsim canvas', a.id, p);
+  return `<div class="box avsim" id="avsim" data-id="${p.id}"><canvas width="${a.fuma ? 24 : 18}" height="22" title="${esc(a.historia)}" aria-label="${esc(a.nombre)}"></canvas>
     <div class="avsim-t"><small>Avatar en el simulador</small><b>${esc(a.nombre)}</b><em>${esc(a.titulo)}</em></div>
     ${a.fuma && VOZSIM[p.sh] && ME.logged && ME.sh === p.sh ? `<div class="voz-r" role="group" aria-label="Idioma de la voz de tu Rastaman"><small>Voz</small><button type="button" data-voz="en" aria-pressed="${VOZSIM[p.sh] === 'en'}">Raggamuffin</button><button type="button" data-voz="es" aria-pressed="${VOZSIM[p.sh] === 'es'}">Español</button></div>` : ''}<div class="avsim-b">${isMe(p.name) ? `<a class="simb" href="simulador.html">${suyo ? 'Cambiar avatar' : 'Elegir avatar'}</a>` : simReto(p)}</div></div>`;
 }
@@ -1932,16 +1931,17 @@ function bind() {
 
 // Plantilla oficial de QuakeClub (api/clan): agrega a Miembros a quien ya está en el clan en QuakeClub
 // pero todavía no llega en stats.json (lo arma armar_web.py en el PC del clan). No quita a nadie.
+// Reconoce a cada uno por su cuenta (sh): quien se cambió el nombre en QuakeClub sigue siendo el mismo, con el nombre que usa la página.
 function sumarPlantillaQC(clan) {
   if (!clan?.members?.length || !Array.isArray(D.members)) return 0;
-  const ya = new Set(D.members.map(m => psClean(m.name)));
-  const jug = new Map((D.players || []).map(p => [psClean(p.name), p.name]));
+  const ya = new Set(D.members.flatMap(m => [m.sh, psClean(m.name)]).filter(Boolean));
+  const jug = new Map((D.players || []).flatMap(p => [[psClean(p.name), p.name], [p.sh, p.name]]));
   let n = 0;
   for (const q of clan.members) {
-    const k = psClean(q.name);
+    const name = (q.sh && jug.get(q.sh)) || jug.get(psClean(q.name)) || q.name, k = psClean(name);
     if (q.avatar && !AV[k]) AV[k] = q.avatar;
-    if (ya.has(k)) continue;
-    D.members.push({ name: jug.get(k) || q.name, role: q.role || 'Miembro', clan: D.members.find(m => m.clan)?.clan, joined: null, verified: true, elo: q.elo ?? null, bot: null, qc: true });
+    if (ya.has(q.sh) || ya.has(k)) continue;
+    D.members.push({ name, sh: q.sh, role: q.role || 'Miembro', clan: D.members.find(m => m.clan)?.clan, joined: null, verified: true, elo: q.elo ?? null, bot: null, qc: true });
     ya.add(k); n++;
   }
   return n;

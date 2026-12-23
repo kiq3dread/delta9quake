@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Ficha de jugador: el recuadro «Avatar en el simulador» ya no trae el hexágono (`stats.html`)**
+- Estaba repetido: el hexágono grande sale más abajo, en el perfil de juego. En Miembros sigue junto al avatar.
+
+**Miembros: quien se cambia el nombre en QuakeClub ya no sale dos veces (`api/clan.js`, `stats.html`)**
+- «Mike» era MikeDaniels con otro nombre en QuakeClub y la página lo sumaba como alguien nuevo, con una tarjeta casi vacía. Ahora se unen por cuenta: `/api/clan` manda la misma huella (`sh`) de `stats.json`, nunca el Steam ID. Se muestra el nombre que ya usa la página.
+
 **Miembros: tarjetas más chicas y partidas en el server Delta 9 (`stats.html`)**
 - Dato nuevo en cada tarjeta: «Partidas server Δ9», las que jugó en los servidores del clan en el modo elegido (`players[].modes[modo].matches`), debajo de las de QuakeClub.
 - En PC caben 5 por fila en vez de 4 y miden 343 px de alto en vez de 455. En celular, 204 en vez de unos 385: los datos van al lado del hexágono.
