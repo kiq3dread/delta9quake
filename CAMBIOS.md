@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Jugar: el menú de Escape, ordenado por secciones (`api/_beta/jugar.html`)**
+- Antes era una sola lista larga. Ahora tiene pestañas. En PC: Mouse (sensibilidad y zoom), Teclas (movimiento, combate, armas y otras), Mira y pantalla, y Sonido (volumen y qué suena). En celular: Controles, Mira y Sonido.
+- Seguir, Salir y los botones de las salas online quedan siempre a la vista: se desplaza solo la sección abierta. El menú se acuerda de la última que se usó, y con las flechas se pasa de una a otra.
+- Celular de lado: la partida a la izquierda y las opciones a la derecha.
+- Es el mismo menú contra la IA, en la torre, online y antes de empezar. No se quitó ninguna opción y lo guardado sigue igual.
+- Arreglo: al cambiar una tecla, el aviso («Guardado», «Adelante usaba esa tecla…») salía arriba, al lado de «Pantalla completa», fuera de la vista. Ahora sale en Teclas.
+
 **Ficha de jugador: resumen de arriba más chico y «Perfil de juego» como protagonista (`stats.html`)**
 - Arriba, el nombre, el avatar y la mejor jugada comparten una fila, y las 8 tarjetas son ahora una sola tira. No se quitó ningún dato: partidas de QuakeClub, rango del bot y arma se ven resumidos, y el detalle del bot sale al pasar el mouse.
 - «Perfil de juego» tiene título grande, marco con el color de su tipo de jugador y fondo más oscuro. A la izquierda el hexágono más grande; a la derecha el skill general, el arquetipo y las skills clave; abajo los 6 atributos en 3 columnas.

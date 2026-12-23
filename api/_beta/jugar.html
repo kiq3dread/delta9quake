@@ -75,7 +75,20 @@
   #ops .teclas div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.88rem;color:#b9c0ca}
   #capa #ops .teclas button{min-width:104px;padding:.4rem .5rem;font:600 .82rem monospace} #capa #ops .teclas button.oye{border-color:var(--oro);color:var(--oro)}
   #ops .pista{min-height:1.4em;margin:8px 0;font-size:.82rem;color:#9aa2ad}
-  @media (max-width:480px){#ops .teclas{grid-template-columns:1fr}}
+  @media (max-width:480px){#ops .teclas,#ops .tecg{grid-template-columns:1fr}}
+  /* las opciones van por sección: el título, los botones y las pestañas quedan quietos y se desplaza solo la sección abierta */
+  #ops .secs{display:flex;gap:4px;border-bottom:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+  #capa #ops .secs button{flex:1 0 auto;padding:.75rem .7rem .65rem;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:#aab1bb;font-size:.9rem;font-weight:700;white-space:nowrap}
+  #capa #ops .secs button:hover{color:#fff} #capa #ops .secs [aria-selected=true]{color:var(--tinta);border-bottom-color:var(--oro)} #capa #ops .secs button:focus-visible{outline:2px solid var(--oro);outline-offset:-2px}
+  #ops .sec{padding:0 2px 4px} #ops .sec[hidden]{display:none}
+  #ops .tecg{display:grid;grid-template-columns:1fr 1fr;gap:0 26px} #ops .tecg .teclas{grid-template-columns:1fr;gap:4px} #ops .tecg h3{margin:12px 0 6px}
+  #ops .tec-p{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px} #ops .tec-p .pista{margin:0;flex:1}
+  #capa .tarj.opc{display:flex;flex-direction:column;width:min(94vw,660px);height:min(94vh,790px);height:min(94dvh,790px)} #capa .opc::before,#capa .opc>*{flex:none}
+  #capa .opc>#ops{flex:1 0 250px;min-height:0;display:flex;flex-direction:column;border-top:0;margin-top:10px} .opc .secs{flex:none} .opc .sec-c{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+  @media (max-height:520px) and (min-width:600px){      /* celular acostado: la partida a la izquierda, las opciones a la derecha */
+    #capa .tarj.opc{display:grid;grid-template-columns:minmax(170px,30%) minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;gap:0 20px;width:min(96vw,860px);padding:10px 12px 10px 16px}
+    #capa .opc::before,#capa .opc>*{grid-column:1} #capa .opc>#ops{grid-column:2;grid-row:1/-1;margin:0} #capa .opc h2{font-size:1.25rem} #capa .opc .bts{flex-direction:column;gap:6px;margin-top:8px} #capa .opc .bts button{padding:.5rem .8rem} #ops .sec{padding-right:12px}
+  }
   .nv{display:inline-flex;align-items:center;gap:.4em;vertical-align:middle;white-space:nowrap;font-size:.82rem} .nv b{min-width:2.9em;padding:.2em .7em;text-align:center;font:800 1em/1.2 monospace;color:#0b0c0f;background:linear-gradient(180deg,var(--c),var(--c2));clip-path:polygon(16% 0,84% 0,100% 50%,84% 100%,16% 100%,0 50%)}
   .nv i{font-style:normal;font-weight:700;color:var(--c,#9aa2ad)} .nv.prov b{opacity:.6} #jl .nv{font-size:.72rem}
   .foto{position:relative;flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:8px;overflow:hidden;background:var(--card2);border:2px solid var(--eq,#2c3240);font-weight:800;font-size:1.5rem;color:#8b93a0} .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1321,7 +1334,7 @@ function asigna(c, n) {
   B[a] = {c, n}; oye = null; guardaTeclas(); opciones(); pista((txt || 'Guardado.') + (c.startsWith('Control') ? ' Ojo: Ctrl + W cierra la pestaña del navegador.' : ''));
 }
 function guardaTeclas() { ayudaTeclas(); try { localStorage.setItem(CLAVE_T, JSON.stringify(B)); } catch { /* sin guardar */ } }
-function pista(t) { const p = $('#ops .pista'); if (p) p.textContent = t; }
+function pista(t) { const p = $('#ops [role=status]'); if (p) p.textContent = t; }
 addEventListener('keydown', e => {
   if (!oye) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return;
   if (e.code === 'Escape') { oye = null; opciones(); return; }
@@ -1454,7 +1467,7 @@ const finArr = e => { if (!arr || e.pointerId !== arr.id) return; arr = null; $(
 $('#tactil').addEventListener('pointerup', finArr); $('#tactil').addEventListener('pointercancel', finArr);
 
 // ===================== pausa y pantallas =====================
-function capa(html) { oye = null; $('#tarj').innerHTML = html; $('#tarj').classList.toggle('ancha', html.includes('class="eqs"')); $('#capa').hidden = !html; }
+function capa(html) { oye = null; $('#tarj').innerHTML = html; $('#tarj').classList.toggle('ancha', html.includes('class="eqs"')); $('#tarj').classList.toggle('opc', html.includes('id="ops"') && !html.includes('class="tmini"')); $('#capa').hidden = !html; }
 const SONIDOS = [['musica', '♪ Música'], ['efectos', '🔊 Efectos'], ['voces', '🗣 Voces'], ['anunciador', '📣 Anunciador']];
 // sensibilidad de 0 a 10, de a 0.1, con la escala de Quake (0.022 grados por punto del mouse); 5.7 es la «Normal» de antes. Se guarda en este navegador
 const CLAVE_S = 'd9-jugar-sens'; let SENS = 5.7;
@@ -1504,13 +1517,35 @@ const vocesAnu = () => (D9S.anunciadores || []).map(([k, n]) => `<option value="
 $('#anuvoz0').innerHTML = vocesAnu();
 document.addEventListener('change', e => { if (!e.target.matches('.rv')) return; const v = e.target.value; D9S.elegirAnunciador(v, true); document.querySelectorAll('.rv').forEach(q => { q.value = v; }); if ($('#ops')) { opciones(); $('#anuvoz1').focus(); } });      // voz del anunciador: la nueva dice FIGHT al cargar
 document.addEventListener('change', e => { if (!e.target.matches('.rc')) return; const v = e.target.value; D9S.elegirCancion(v); document.querySelectorAll('.rc').forEach(q => { q.value = v; }); if ($('#ops')) { opciones(); $('#cancion1').focus(); } });
-function opciones() {                             // sonido (los mismos ajustes del simulador, se guardan juntos) y teclas
-  const o = $('#ops'); if (!o) return; const aj = D9S.ajustes, v = Math.round(aj.vol * 100);
-  const barra = (id, val, nom) => `<input type="range" ${id} min="0" max="100" step="5" value="${val}" aria-label="Volumen: ${nom}"><output>${val}%</output>`;
-  o.innerHTML = `${TACTIL ? '' : `<h3>Pantalla</h3><button type="button" data-pc aria-pressed="${!!document.fullscreenElement}">${document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'}</button> <span class="pista">o tecla <kbd>${esc(B.pantalla.n || '–')}</kbd></span>`}<h3>Sensibilidad</h3>${barraSens('sens2')}<h3>Sensibilidad con zoom</h3>${barraZoom('sensz2')}<h3>Mira</h3>${panelMira('mira-s2')}${TACTIL ? '<h3>Botones</h3><button type="button" data-ed="1">Mover y cambiar tamaño</button>' : ''}<h3>Sonido</h3><div class="son" role="group" aria-label="Sonido"><div><span>General</span>${barra('id="vol"', v, 'general')}</div>${SONIDOS.map(([k, n]) => `<div class="${aj[k] ? '' : 'no'}"><button type="button" data-s="${k}" aria-pressed="${aj[k]}" title="Prender o apagar">${n}</button>${barra(`data-n="${k}"`, NIV[k], k)}</div>${k === 'musica' ? `<div><span>Canción</span><select id="cancion1" class="rc" aria-label="Qué canción suena">${temas()}</select><i></i></div>` : ''}${k === 'anunciador' ? `<div><span>Voz</span><select id="anuvoz1" class="rv" aria-label="Voz del anunciador">${vocesAnu()}</select><i></i></div>` : ''}`).join('')}</div>` +
-    (TACTIL ? '' : `<h3>Teclas</h3><div class="teclas">${ACC.map(([a, n]) => `<div><span${ARMAS[a] ? ` style="color:${ARMAS[a].col}"` : ''}>${n}</span><button type="button" data-t="${a}" class="${oye === a ? 'oye' : ''}" aria-label="Tecla de ${n}: ${esc(B[a].n)}">${oye === a ? 'Aprieta…' : esc(B[a].n)}</button></div>`).join('')}</div>
-    <p class="pista" role="status">${oye ? 'Aprieta una tecla, un botón del mouse o la rueda. Esc cancela.' : 'Toca una para cambiarla.'}</p><button type="button" data-t="fabrica">Volver a las teclas de fábrica</button>`); $('#cancion1').value = cancionAhora(); pintaMira();
+// las opciones, por sección. Queda abierta la última que se usó
+const SECS = TACTIL ? [['control', 'Controles'], ['mira', 'Mira'], ['sonido', 'Sonido']] : [['mouse', 'Mouse'], ['teclas', 'Teclas'], ['mira', 'Mira y pantalla'], ['sonido', 'Sonido']];
+const GRUPOS_T = [[['Movimiento', ['adel', 'atras', 'izq', 'der', 'salto', 'agacha', 'camina']], ['Combate', ['fuego', 'zoom', 'ant', 'sig']]], [['Armas', ORDEN], ['Otras', ['stats', 'pantalla']]]];      // dos columnas parejas
+let SEC = SECS[0][0];
+function ponSec(k) {
+  SEC = k; document.querySelectorAll('#ops [data-sec]').forEach(b => { const si = b.dataset.sec === k; b.setAttribute('aria-selected', si); b.tabIndex = si ? 0 : -1; });
+  document.querySelectorAll('#ops .sec').forEach(p => { p.hidden = p.id !== 'sec-' + k; }); $('#ops .sec-c').scrollTop = 0; pintaMira();      // la muestra de la mira se dibuja recién cuando se ve
 }
+function opciones() {                             // los ajustes de sonido son los mismos del simulador: se guardan juntos
+  const o = $('#ops'); if (!o) return; const aj = D9S.ajustes, v = Math.round(aj.vol * 100), y = o.firstChild ? $('#ops .sec-c').scrollTop : 0;
+  const barra = (id, val, nom) => `<input type="range" ${id} min="0" max="100" step="5" value="${val}" aria-label="Volumen: ${nom}"><output>${val}%</output>`;
+  const sens = `<h3>Sensibilidad</h3>${barraSens('sens2')}<h3>Sensibilidad con zoom</h3>${barraZoom('sensz2')}`;
+  const tecla = a => { const n = ACC.find(x => x[0] === a)[1]; return `<div><span${ARMAS[a] ? ` style="color:${ARMAS[a].col}"` : ''}>${n}</span><button type="button" data-t="${a}" class="${oye === a ? 'oye' : ''}" aria-label="Tecla de ${n}: ${esc(B[a].n)}">${oye === a ? 'Aprieta…' : esc(B[a].n)}</button></div>`; };
+  const PANEL = {
+    mouse: () => sens,
+    control: () => `${sens}<h3>Botones</h3><button type="button" data-ed="1">Mover y cambiar tamaño</button>`,
+    teclas: () => `<div class="tec-p"><p class="pista" role="status">${oye ? 'Aprieta una tecla, un botón del mouse o la rueda. Esc cancela.' : 'Toca una para cambiarla.'}</p><button type="button" data-t="fabrica">Volver a las de fábrica</button></div>
+      <div class="tecg">${GRUPOS_T.map(c => `<div>${c.map(([n, l]) => `<h3>${n}</h3><div class="teclas">${l.map(tecla).join('')}</div>`).join('')}</div>`).join('')}</div>`,
+    mira: () => `<h3>Mira</h3>${panelMira('mira-s2')}${TACTIL ? '' : `<h3>Pantalla</h3><button type="button" data-pc aria-pressed="${!!document.fullscreenElement}">${document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'}</button> <span class="pista">o tecla <kbd>${esc(B.pantalla.n || '–')}</kbd></span>`}`,
+    sonido: () => `<h3>Volumen</h3><div class="son" role="group" aria-label="Volumen"><div><span>General</span>${barra('id="vol"', v, 'general')}</div>${SONIDOS.map(([k, n]) => `<div class="${aj[k] ? '' : 'no'}"><button type="button" data-s="${k}" aria-pressed="${aj[k]}" title="Prender o apagar">${n}</button>${barra(`data-n="${k}"`, NIV[k], k)}</div>`).join('')}</div>
+      <h3>Qué suena</h3><div class="son"><div><span>Canción</span><select id="cancion1" class="rc" aria-label="Qué canción suena">${temas()}</select><i></i></div><div><span>Anunciador</span><select id="anuvoz1" class="rv" aria-label="Voz del anunciador">${vocesAnu()}</select><i></i></div></div>`
+  };
+  o.innerHTML = `<div class="secs" role="tablist" aria-label="Opciones">${SECS.map(([k, n]) => `<button type="button" role="tab" id="tab-${k}" data-sec="${k}" aria-controls="sec-${k}">${n}</button>`).join('')}</div><div class="sec-c">${SECS.map(([k]) => `<div class="sec" role="tabpanel" id="sec-${k}" aria-labelledby="tab-${k}">${PANEL[k]()}</div>`).join('')}</div>`;
+  $('#cancion1').value = cancionAhora(); ponSec(SEC); $('#ops .sec-c').scrollTop = y;
+}
+$('#capa').addEventListener('keydown', e => {     // las flechas pasan de una sección a otra
+  const b = e.target.closest('[data-sec]'), d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!b || !d) return;
+  e.preventDefault(); const i = SECS.findIndex(x => x[0] === SEC); ponSec(SECS[(i + d + SECS.length) % SECS.length][0]); $('#tab-' + SEC).focus();
+});
 // nivel de cada sonido: 50 es la mezcla normal, 100 casi el triple y 0 silencio. Se guarda en este navegador
 const CLAVE_N = 'd9-jugar-niveles', NIV = {musica: 50, efectos: 50, voces: 50, anunciador: 50};
 try { const g = JSON.parse(localStorage.getItem(CLAVE_N)); if (g) for (const k in NIV) if (Number.isFinite(g[k])) NIV[k] = clamp(Math.round(g[k]), 0, 100); } catch { /* de fábrica */ }
@@ -1526,7 +1561,7 @@ $('#capa').addEventListener('change', e => {      // para oír cómo quedó
   const k = e.target.dataset.n; if (e.target.id === 'vol') D9S.fx('medalla'); else if (k === 'efectos') D9S.fx('rl'); else if (k === 'anunciador') D9S.locutor('IMPRESSIVE', true); else if (k === 'voces' && J) D9S.decir(vozMia(), 'celebra', 'yo', {});
 });
 $('#capa').addEventListener('click', e => {
-  const b = e.target.closest('#ops button'); if (!b || !J) return;
+  const b = e.target.closest('#ops button'); if (!b || !J) return; if (b.dataset.sec) { ponSec(b.dataset.sec); return; }
   if (b.dataset.s) { D9S.ajustar({[b.dataset.s]: !D9S.ajustes[b.dataset.s]}); D9S.voces([vozP(J.p), vozMia()]); opciones(); const q = $(`#ops [data-s=${b.dataset.s}]`); if (q) q.focus(); return; }
   if (b.dataset.ed) { editar(); return; } if (b.hasAttribute('data-pc')) { pantalla(); return; } if (!b.dataset.t) return;
   if (b.dataset.t === 'fabrica') { deFabrica(); guardaTeclas(); opciones(); pista('Listo: teclas de fábrica.'); return; }
