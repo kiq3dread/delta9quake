@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "delta9quake.vercel.app" }], "destination": "https://www.delta9quake.com/", "permanent": false },
     { "source": "/:path*", "has": [{ "type": "host", "value": "delta9quake.vercel.app" }], "destination": "https://www.delta9quake.com/:path*", "permanent": false },
     { "source": "/jugar", "destination": "/simulador.html#jugar", "permanent": false }
   ],

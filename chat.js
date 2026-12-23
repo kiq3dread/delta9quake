@@ -250,7 +250,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   const memo = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* sin guardar */ } return null; };
   const json = (k, d) => { try { return JSON.parse(memo(k)) || d; } catch { return d; } };
 
-  let YO = null, abierto = false, VISTA = 'general', CON = null, MSJ = [], mios = [], DMS = [], misDm = [], VIVOS = null, CONV = [], BLOQ = false;
+  let YO = null, DUDA = false, abierto = false, VISTA = 'general', CON = null, MSJ = [], mios = [], DMS = [], misDm = [], VIVOS = null, CONV = [], BLOQ = false;
   let pintado = '', visto = +memo('d9chat-visto') || 0, reloj = 0, rLatido = 0, rVivos = 0, ultimo = Date.now(), pidiendo = false, configurado = true, cargado = false, vuelta = 'privados';
   const leidos = json('d9chat-leidos', {}), fuera = new Set();                    // leidos: hasta cuándo leí cada privado · fuera: borrados que la caché todavía puede traer
   const oculto = () => memo('d9chat-oculto') === '1';
@@ -359,6 +359,11 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
       + `<div class="d9k-cat">${cats.map(([id, i, n], j) => `<button type="button" data-c="${id}" title="${esc(n)}" aria-label="${esc(n)}" aria-pressed="${j === 0}">${i}</button>`).join('')}</div>`;
   }
   function pintarPie() {
+    if (!YO || DUDA && !YO.logged) {                                     // todavía no se sabe, o no se pudo saber: no es lo mismo que no tener sesión
+      pie.innerHTML = DUDA ? '<div class="dc9-bl">No se pudo comprobar tu sesión. <button type="button" class="d9k-otra">Reintentar</button></div>' : '<div class="dc9-bl">Comprobando tu sesión…</div>';
+      if (DUDA) $('.d9k-otra').onclick = async () => { YO = null; DUDA = false; pintarPie(); await quienSoy(); pintarPie(); pintar(true); if (logueado()) { latido(); traerVivos(); programar(); } };
+      return;
+    }
     if (!logueado()) {
       const vuelve = encodeURIComponent((location.pathname + location.hash).replace(/,/g, '%2C'));      // el login no acepta comas sueltas
       pie.innerHTML = `<a class="dc9-s" href="/api/steam/login?next=${vuelve}">${STEAM}Entrar con Steam para escribir</a><p class="dc9-a">Todos ven tu nombre y tu foto de Steam.</p>`;
@@ -411,7 +416,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   async function manda(cuerpo) {
     try {
       const r = await fetch(URL_CHAT, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(cuerpo)}), j = await r.json();
-      if (r.status === 401) { YO = {logged: false}; memo('d9chat-yo', null); pintarPie(); pintar(true); }
+      if (r.status === 401) { YO = {logged: false}; DUDA = false; memo('d9chat-yo', null); pintarPie(); pintar(true); }
       return r.ok ? j : {error: j.error || 'No se pudo enviar, intenta de nuevo'};
     } catch { return {error: 'No se pudo enviar, revisa tu conexión'}; }
   }
@@ -432,7 +437,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
     if (!CON || !logueado()) return; const u = CON.u;
     try {
       const r = await fetch('/api/peleas?chat=dm&con=' + encodeURIComponent(u), {credentials: 'same-origin'}), j = r.ok ? await r.json() : null;
-      if (r.status === 401) { YO = {logged: false}; memo('d9chat-yo', null); pintarPie(); }
+      if (r.status === 401) { YO = {logged: false}; DUDA = false; memo('d9chat-yo', null); pintarPie(); }
       if (!j || !Array.isArray(j.mensajes) || !CON || CON.u !== u) return;
       const antes = DMS.length ? DMS[DMS.length - 1].i : '', b = !!j.bloqueado;
       DMS = j.mensajes.filter(m => m && m.i && m.m && m.t); if (j.el) CON = {...CON, ...j.el, u};
@@ -453,7 +458,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
     clearTimeout(rLatido); if (document.hidden) return;
     try {
       const r = await fetch(URL_CHAT, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({hola: 1, oculto: oculto()})});
-      if (r.status === 401) { if (YO && YO.logged) { YO = {logged: false}; pintarPie(); } memo('d9chat-yo', null); return; }
+      if (r.status === 401) { if (YO && YO.logged) { YO = {logged: false}; DUDA = false; pintarPie(); } memo('d9chat-yo', null); return; }
       const j = r.ok ? await r.json() : null;
       if (j && Array.isArray(j.conv)) {
         if (YO && YO.logged && j.yo) YO.perfil = j.yo;
@@ -508,14 +513,19 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
 
   // ===== Abrir y cerrar =====
   async function quienSoy() {
-    try { const r = await fetch('/api/peleas?chat=yo', {credentials: 'same-origin'}); YO = r.ok ? await r.json() : null; } catch { YO = null; }
-    YO = YO || {logged: false}; memo('d9chat-yo', YO.logged ? '1' : null);
+    let j = null;
+    for (const ms of [0, 1200]) {
+      if (ms) await new Promise(r => setTimeout(r, ms));
+      try { const r = await fetch('/api/peleas?chat=yo', {credentials: 'same-origin'}); if (r.ok) j = await r.json(); } catch { /* otra vez */ }
+      if (j) break;
+    }
+    DUDA = !j; YO = j || {logged: false}; if (j) memo('d9chat-yo', YO.logged ? '1' : null);      // si no respondió, lo que se sabía queda como estaba
     return YO;
   }
   async function abrir() {
     abierto = true; caja.hidden = false; raiz.classList.add('abierto'); ultimo = Date.now(); pintado = ''; medir();
     pintar(true); (VISTA === 'dm' ? traerDm() : traer()).then(programar);
-    if (!logueado()) { await quienSoy(); pintarPie(); pintar(true); if (logueado()) { latido(); traerVivos(); programar(); } }
+    if (!logueado()) { if (!YO) pintarPie(); await quienSoy(); pintarPie(); pintar(true); if (logueado()) { latido(); traerVivos(); programar(); } }
     else { if (!pie.firstChild) pintarPie(); traerVivos(); }                      // la sesión ya se sabía (se revisa a los 3 s): falta dibujar dónde escribir
     if (abierto && matchMedia('(hover:hover)').matches) (pie.querySelector('input') || lista).focus({preventScroll: true});
   }

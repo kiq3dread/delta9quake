@@ -79,9 +79,13 @@
     const b = $('#srv-e'); if (b) { b.disabled = true; b.textContent = 'Conectando…'; }
     const falla = x => { if (b) { b.disabled = false; b.textContent = 'Entrar'; } alert(x); };
     if (!BASE) return falla('El servidor del clan está apagado.');
-    let f;
-    try { const r = await fetch('/api/steam/me?online=1', {credentials: 'same-origin', cache: 'no-store'}); f = r.ok && (await r.json()).ficha; } catch { /* sin ficha */ }
-    if (!f) return falla('Para jugar online hay que iniciar sesión con Steam.');
+    let f, sin = false;                                        // sin: el servidor dijo que no hay sesión (401). Cualquier otra falla se intenta otra vez y se avisa como lo que es
+    for (const ms of [0, 900]) {
+      if (ms) await new Promise(r => setTimeout(r, ms));
+      try { const r = await fetch('/api/steam/me?online=1', {credentials: 'same-origin', cache: 'no-store'}); sin = r.status === 401; f = r.ok && (await r.json()).ficha; } catch { /* sin ficha */ }
+      if (f || sin) break;
+    }
+    if (!f) return falla(sin ? 'Para jugar online hay que iniciar sesión con Steam.' : 'No se pudo comprobar tu sesión de Steam. Intenta de nuevo en unos segundos.');
     let ws; try { ws = new WebSocket(BASE.replace(/^http/, 'ws') + '/ws'); } catch { return falla('No se pudo conectar con el servidor.'); }
     const R = {ws, sala: null, yo: 0, jug: new Map(), feed: [], chat: [], fase: 'espera', sc: {rojo: 0, azul: 0}, meta: 7, envio: 0, pingT: 0, ms: null, sigue: 0, cargando: false, abierto: false, gr: grNueva()};
     ws.onopen = () => ws.send(JSON.stringify({t: 'hola', f}));

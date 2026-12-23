@@ -773,6 +773,7 @@ a.botst{display:block;color:inherit}a.botst:hover{border-color:var(--line2)}.bot
 <script src="personajes.js?v=13"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
+<script src="sesion.js?v=4"></script>
 <style>/* menú con 9 enlaces: que quepa entero en todos los anchos */
 @media (min-width:861px){.nav{gap:.1rem}.nav a{padding:.5rem .43rem;letter-spacing:.03em;font-size:.76rem}}
 @media (min-width:861px) and (max-width:1240px){.top .gut{gap:1rem}}
@@ -968,7 +969,7 @@ const skBadge = (p, big) => { const v = skillOf(p); if (v == null) return '';
 // Insignia corta para listas, partidas, líderes y tarjetas: hexágono con el color del rango y el número de skill (tenue si es provisional)
 const skL = p => skBadge(p).replace(/class="skb( prov)?"/, (m, pr) => `class="skb l${pr || ''}"`);
 // ===== Steam: sesión (api/steam/me) y avatares (stats.json players[].avatar + api/steam/avatars para miembros) =====
-let ME = {logged: false}, AV = {};
+let ME = {logged: false}, AV = {}, SES = 'espera';      // SES: 'espera' mientras se pregunta (sesion.js), 'falla' si no se pudo saber, 'lista' con la respuesta en ME
 const STEAM = '<svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><circle cx="21.2" cy="11.4" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="21.2" cy="11.4" r="2.3" fill="currentColor"/><path d="M17.4 14.6l-6.4 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="10.2" cy="20.4" r="3.6" fill="currentColor"/><path d="M2 17.2l6.6 2.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const avUrl = name => AV[psClean(name)] || byName[name]?.avatar || null;
 const avNone = cls => `<span class="sav none ${cls}" title="Sin avatar de Steam todavía">${STEAM}</span>`;
@@ -985,14 +986,18 @@ const isMe = name => { const m = myP(); return !!m && psClean(m.name) === psClea
 // El entrenador personal lo ve el propio jugador y los miembros Δ9 (que pueden ver el de cualquiera)
 const canCoach = p => ME.logged && (ME.member || isMe(p.name));
 const loginUrl = () => '/api/steam/login?next=' + encodeURIComponent('/stats.html' + (location.hash || '#miembros'));
+// El recuadro que pide entrar: solo cuando de verdad no hay sesión. Mientras se pregunta, o si la pregunta falló, lo dice
+const sinSesion = (pide, cls = '') => SES === 'lista' ? pide : `<div class="${cls}lockbox">${SES === 'espera' ? '<b>Comprobando tu sesión de Steam…</b>' : '<b>No se pudo comprobar tu sesión de Steam</b><p>La página no respondió. Prueba de nuevo en unos segundos.</p><button type="button" class="stm-btn" data-ses style="padding:.6rem .9rem;cursor:pointer">Reintentar</button>'}</div>`;
 function renderLogin() {
   const el = document.getElementById('stm'); if (!el) return;
-  const rol = ME.member ? 'Miembro Δ9' : 'Steam';
-  el.innerHTML = ME.logged
-    ? `<div class="stm-user"><button type="button" class="stm-av" data-stm aria-haspopup="true" aria-expanded="false" title="${esc(ME.name)} · ${rol}">
-          ${ME.avatar ? `<img class="sav" src="${esc(ME.avatar)}" alt="" referrerpolicy="no-referrer">` : avNone('')}<span class="who2"><b>${esc(ME.name)}</b><small class="${ME.member ? 'mb' : ''}">${rol}</small></span><svg class="stm-car" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  const o = SES !== 'lista' && D9SES.recuerda(), M = o ? {logged: true, name: o.n, avatar: o.a, member: o.m} : ME;      // mientras no se sepa, la cuenta de la última vez
+  if (SES === 'espera' && !o) { el.innerHTML = `<span class="stm-btn" style="visibility:hidden" aria-hidden="true">${STEAM}<span>Entrar con Steam</span></span>`; return; }
+  const rol = M.member ? 'Miembro Δ9' : 'Steam';
+  el.innerHTML = M.logged
+    ? `<div class="stm-user"><button type="button" class="stm-av" data-stm aria-haspopup="true" aria-expanded="false" title="${esc(M.name)} · ${rol}">
+          ${M.avatar ? `<img class="sav" src="${esc(M.avatar)}" alt="" referrerpolicy="no-referrer">` : avNone('')}<span class="who2"><b>${esc(M.name)}</b><small class="${M.member ? 'mb' : ''}">${rol}</small></span><svg class="stm-car" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
         <div class="stm-menu" role="menu" hidden>
-          <div class="stm-who"><b>${esc(ME.name)}</b><small class="${ME.member ? 'mb' : ''}">${rol}</small></div>
+          <div class="stm-who"><b>${esc(M.name)}</b><small class="${M.member ? 'mb' : ''}">${rol}</small></div>
           <a href="#yo" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mi perfil</a>
           ${window.D9TW ? D9TW.item() : ''}
           <a href="/api/steam/logout?next=${encodeURIComponent('/stats.html' + location.hash)}" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>Cerrar sesión</a>
@@ -1308,7 +1313,7 @@ function simReto(p) {
   if (isMe(p.name)) return '';
   const ca = D.players.find(x => x.id === p.id)?.modes?.ca, dis = !(ca?.rounds > 0);
   return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="reto=${p.id}" data-simt="Reto" title="1 vs 1 de Clan Arena contra tu personaje"`}>⚔ Retar</button>
-    <small>${dis ? 'Todavía no tiene partidas de Clan Arena en nuestros servidores.' : ME.logged ? '1 vs 1 de Clan Arena contra tu personaje.' : '1 vs 1 contra tu personaje. Necesitas entrar con Steam.'}</small></div>`;
+    <small>${dis ? 'Todavía no tiene partidas de Clan Arena en nuestros servidores.' : ME.logged || SES !== 'lista' ? '1 vs 1 de Clan Arena contra tu personaje.' : '1 vs 1 contra tu personaje. Necesitas entrar con Steam.'}</small></div>`;
 }
 const SIMT = 'Simulador Δ9™ · ';      // todas las ventanas del simulador parten con su nombre
 function abrirSim(q, titulo) {
@@ -1640,7 +1645,7 @@ function coachTips(p) {
 function coachSection(p) {
   const M = modo.toUpperCase(), lock = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2" fill="#66c0f4"/><path d="M8 10.5V7.5a4 4 0 018 0v3" fill="none" stroke="#66c0f4" stroke-width="2.2"/></svg>';
   let body;
-  if (!ME.logged) body = `<div class="lockbox"><b>${lock}Entrenador privado</b><p>Los puntos débiles y consejos de cada jugador solo los ve él mismo y los miembros de Delta 9. Si este es tu perfil, entra con tu cuenta de Steam.</p><a class="stm-btn" href="${loginUrl()}">${STEAM}<span>Entrar con Steam</span></a></div>`;
+  if (!ME.logged) body = sinSesion(`<div class="lockbox"><b>${lock}Entrenador privado</b><p>Los puntos débiles y consejos de cada jugador solo los ve él mismo y los miembros de Delta 9. Si este es tu perfil, entra con tu cuenta de Steam.</p><a class="stm-btn" href="${loginUrl()}">${STEAM}<span>Entrar con Steam</span></a></div>`);
   else if (!canCoach(p)) body = `<div class="lockbox"><b>${lock}Entrenador privado</b><p>Este entrenador solo lo ve <span style="color:var(--fg)">${esc(p.name.replace(/\^[0-9]/g, ''))}</span> y los miembros Δ9.${myP() ? ` Tu entrenador está en <a href="#yo">Mi perfil</a>.` : ''}</p></div>`;
   else { const {tips, few} = coachTips(p);
     body = few ? `<p class="muted">Con 10 rondas en ${M} aparecen los consejos (lleva ${p.rounds || 0}).</p>`
@@ -1650,7 +1655,7 @@ function coachSection(p) {
 }
 function vYo() {
   const head = '<section class="view"><section class="sec"><h2>Mi perfil</h2>';
-  if (!ME.logged) return `${head}<div class="box lockbox"><b>Entra con tu Steam para ver tu perfil</b><p>Aquí verás tus estadísticas y tu Entrenador personal: tus puntos débiles, tus fortalezas y qué practicar. Solo tú (y los miembros Δ9) pueden verlo.</p><a class="stm-btn" href="${loginUrl().replace(encodeURIComponent('#miembros'), encodeURIComponent('#yo'))}">${STEAM}<span>Entrar con Steam</span></a></div></section></section>`;
+  if (!ME.logged) return head + sinSesion(`<div class="box lockbox"><b>Entra con tu Steam para ver tu perfil</b><p>Aquí verás tus estadísticas y tu Entrenador personal: tus puntos débiles, tus fortalezas y qué practicar. Solo tú (y los miembros Δ9) pueden verlo.</p><a class="stm-btn" href="${loginUrl().replace(encodeURIComponent('#miembros'), encodeURIComponent('#yo'))}">${STEAM}<span>Entrar con Steam</span></a></div>`, 'box ') + '</section></section>';
   const p = myP();
   if (!p) return `${head}<div class="box empty">Iniciaste sesión como <b>${esc(ME.name)}</b>, pero todavía no encontramos partidas tuyas en nuestros servidores (o el PC del clan aún no sube la última actualización). Juega en los servidores Delta 9 y vuelve en un rato.</div></section></section>`;
   return vPlayer(p.id, true);
@@ -1811,7 +1816,7 @@ function clanStats() {
 
 function trainerLock() {   // el entrenador solo se ve con una cuenta de Steam de la lista de miembros (DELTA9_MIEMBROS en Vercel)
   const lock = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2" fill="#66c0f4"/><path d="M8 10.5V7.5a4 4 0 018 0v3" fill="none" stroke="#66c0f4" stroke-width="2.2"/></svg>';
-  if (!ME.logged) return `<div class="lockbox"><b>${lock}Solo para integrantes de Delta 9</b><p>Las recomendaciones del entrenador son para el clan. Inicia sesión con tu cuenta de Steam: si está en la lista de miembros Δ9, se desbloquean.</p><a class="stm-btn" href="${loginUrl()}">${STEAM}<span>Entrar con Steam</span></a></div>`;
+  if (!ME.logged) return sinSesion(`<div class="lockbox"><b>${lock}Solo para integrantes de Delta 9</b><p>Las recomendaciones del entrenador son para el clan. Inicia sesión con tu cuenta de Steam: si está en la lista de miembros Δ9, se desbloquean.</p><a class="stm-btn" href="${loginUrl()}">${STEAM}<span>Entrar con Steam</span></a></div>`);
   return `<div class="lockbox"><b>${lock}Tu cuenta no está en la lista Δ9</b><p>Iniciaste sesión como <span style="color:var(--fg)">${esc(ME.name)}</span>, pero esa cuenta de Steam no figura entre los integrantes. Si eres del clan, pídele a un admin que la agregue.</p></div>`;
 }
 
@@ -1931,14 +1936,23 @@ Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json
   addEventListener('d9twitch', () => { if (/^#(p-|yo)/.test(location.hash)) render(); });      // llegó la lista de canales, o cambió el mío
   // sesión de Steam y avatares de miembros (funciones de Vercel; si no responden, la página sigue igual)
   const j = u => fetch(u, {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([j('/api/steam/me'), j('/api/steam/avatars'), j('/api/clan')]).then(([me, a, clan]) => {
-    if (me) ME = me; if (a?.avatars) AV = a.avatars;
-    if (me?.logged && window.D9TW) D9TW.soy(me.sh);
-    const nuevos = sumarPlantillaQC(clan);
-    renderLogin(); if (me?.logged || Object.keys(AV).length || nuevos) render();
+  // la sesión no espera a los avatares ni al clan (tardan más, sobre todo recién publicada la página); si llegan casi juntos se dibuja una sola vez
+  let pr = 0; const pronto = () => { clearTimeout(pr); pr = setTimeout(render, 120); };
+  const sesion = otra => D9SES.yo(otra).then(me => {
+    SES = me ? 'lista' : 'falla'; if (me) ME = me;
+    if (ME.logged && window.D9TW) D9TW.soy(ME.sh);
+    renderLogin(); pronto();
     // vuelve de Steam después de tocar "Retar": se abre el reto que quedó pendiente
     const reto = +new URLSearchParams(location.search).get('reto');
     if (reto) { history.replaceState(null, '', location.pathname + location.hash); if (ME.logged) abrirSim('reto=' + reto, 'Reto'); }
+  });
+  sesion();
+  // entró o salió en otra pestaña, o volvió con el botón Atrás: se pregunta de nuevo
+  addEventListener('storage', e => { if (e.key === 'd9-sesion') sesion(true); });
+  addEventListener('pageshow', e => { if (e.persisted) sesion(true); });
+  Promise.all([j('/api/steam/avatars'), j('/api/clan')]).then(([a, clan]) => {
+    if (a?.avatars) AV = a.avatars;
+    if (sumarPlantillaQC(clan) || Object.keys(AV).length) pronto();
   });
 }).catch(() => { app.innerHTML = '<div class="empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
 })();
@@ -1946,6 +1960,6 @@ Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json
 <script src="livebar.js?v=2"></script>
 <script src="menu.js?v=1"></script>
 <script src="discord.js?v=5"></script>
-<script src="chat.js?v=4"></script>
+<script src="chat.js?v=5"></script>
 </body>
 </html>

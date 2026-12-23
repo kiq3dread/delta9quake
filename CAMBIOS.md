@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Sesión de Steam: la página ya no pide entrar si sigues conectado (`sesion.js?v=4`, `chat.js?v=5`, `online.js?v=17`, `api/steam/login.js`, `vercel.json`)**
+- Antes, mientras se preguntaba quién entró o si esa consulta fallaba una vez, se veía «Entrar con Steam» aunque la sesión (30 días) siguiera vigente. Publicar cambios no la cierra.
+- `sesion.js` pregunta por todas las páginas (`D9SES.yo()`), con dos reintentos, y recuerda en el navegador nombre y foto (`d9-sesion`) solo para dibujar mientras espera. Si no se pudo saber, lo dice y ofrece «Reintentar»; pide Steam solo cuando el servidor responde que no hay sesión.
+- La portada muestra la cuenta en el encabezado. Estadísticas ya no espera a los avatares ni al clan para mostrarla.
+- `/api/steam/login` con una sesión vigente vuelve directo, sin pasar por Steam.
+- La portada en `delta9quake.vercel.app` también lleva a `www.delta9quake.com`, donde está la sesión.
+
 **Jugar: elegir la mira (`escena.js?v=2`, `api/_beta/jugar.html`, `simulador.html`)**
 - En las opciones (menú y pausa): 8 tipos, 8 colores más uno propio, y tamaño de 50 a 300 %. Se ve de muestra en un fondo oscuro, uno medio y uno claro. Se guarda en el navegador (`d9-jugar-mira`); de fábrica es la de siempre.
 - La dibuja `escena.js` para todos: contra la IA, la torre, online, repeticiones y el visor de partidas reales. Con la mira roja, el golpe se avisa en blanco.

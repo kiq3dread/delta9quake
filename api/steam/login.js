@@ -1,5 +1,6 @@
 // GET /api/steam/login?next=/stats.html%23miembros → redirige a Steam para iniciar sesión.
-const { origin } = require('../_lib/steam');
+// Si ya hay una sesión vigente vuelve directo a next, sin pasar por Steam (para cambiar de cuenta está "Cerrar sesión").
+const { origin, readSession } = require('../_lib/steam');
 
 const safeNext = (n) => (typeof n === 'string' && /^\/(?!\/)[\w\-./#?=&%]*$/.test(n) ? n : '/stats.html#miembros');
 
@@ -11,6 +12,7 @@ module.exports = (req, res) => {
   }
   const o = origin(req);
   const next = safeNext(new URL(req.url, 'http://x').searchParams.get('next'));
+  if (readSession(req)) { res.statusCode = 302; res.setHeader('Location', next); res.setHeader('Cache-Control', 'no-store'); return res.end(); }
   const params = new URLSearchParams({
     'openid.ns': 'http://specs.openid.net/auth/2.0',
     'openid.mode': 'checkid_setup',

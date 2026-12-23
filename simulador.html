@@ -589,8 +589,8 @@ main:not(.real) #reales{display:none!important}
 <script src="buscador.js?v=1"></script>
 <script src="menu.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
-<script src="sesion.js?v=3"></script>
-<script src="chat.js?v=4"></script>
+<script src="sesion.js?v=4"></script>
+<script src="chat.js?v=5"></script>
 <script>if (!document.body.classList.contains('mini')) document.body.append(Object.assign(document.createElement('script'), {src: 'livebar.js?v=2'}));      // barra de servidores; en la ventana pequeña no</script>
 <script>
 'use strict';
@@ -1931,9 +1931,11 @@ function ponerVista(on) {
 }
 
 // ===================== tu personaje (sesión de Steam) =====================
-let YO = {logged: false}, GUARDA = false, guardando = false, eligiendo = false, PISOS_YO = null;      // PISOS_YO: hasta qué piso llegó mi mejor torre (null: todavía no se sabe)
+let YO = {logged: false, espera: true}, GUARDA = false, guardando = false, eligiendo = false, PISOS_YO = null;      // PISOS_YO: hasta qué piso llegó mi mejor torre (null: todavía no se sabe)
 const LOCAL = 'd9-personaje';                     // respaldo en este navegador si todavía no hay base de datos
 const pedir = (u, o) => fetch(u, Object.assign({credentials: 'same-origin'}, o)).then(r => r.json().catch(() => null).then(j => ({ok: r.ok && !!j, j}))).catch(() => ({ok: false, j: null}));
+// Para pedir que entre con Steam: solo cuando de verdad no hay sesión (espera: todavía se pregunta; duda: no se pudo saber)
+const pideSteam = (ruta, para) => YO.espera ? 'Comprobando tu sesión de Steam…' : YO.duda ? 'No se pudo comprobar tu sesión de Steam. <a href="#" data-ses>Reintentar</a>' : `<a href="/api/steam/login?next=${ruta}">Entra con Steam</a> ${para}`;
 const yoP = () => YO.logged && YO.sh ? (D.players || []).find(p => p.sh === YO.sh) || null : null;
 // hexágono: los mismos 6 atributos de Estadísticas (nivel.js), contra los jugadores de CA con 30+ rounds
 const EJES = D9NV.RX;
@@ -1969,7 +1971,7 @@ function pintarMio(aviso) {
   $('#mio').hidden = false;
   $('#mio-quien').textContent = !p && YO.logged ? YO.name : '';
   if (aviso) txt.textContent = aviso;
-  else if (!YO.logged) txt.innerHTML = '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para elegir con cuál peleas. Mientras tanto, a cada jugador le toca uno fijo.';
+  else if (!YO.logged) txt.innerHTML = pideSteam('/simulador.html', 'para elegir con cuál peleas. Mientras tanto, a cada jugador le toca uno fijo.');
   else if (!p) txt.textContent = 'Todavía no tienes partidas en nuestros servidores. Juega una y podrás elegir tu personaje.';
   else if (!eligiendo) txt.textContent = '';
   else txt.textContent = 'Toca uno para pelear con él.' + (GUARDA ? ' Todos te verán así en el simulador.' : ' Por ahora solo se guarda en este navegador.');
@@ -2031,11 +2033,11 @@ function quedarEnAvatar() {        // devuelve cuándo terminó de subir
   scrollTo({top: y, behavior: 'smooth'});
   return new Promise(r => { let listo = false; const fin = () => { if (listo) return; listo = true; clearTimeout(t); removeEventListener('scroll', mira); r(); }, mira = () => { if (Math.abs(scrollY - y) <= 4) fin(); }, t = setTimeout(fin, 3000); addEventListener('scroll', mira, {passive: true}); });      // llegó arriba (o 3 s como máximo)
 }
-const SESION = pedir('/api/steam/me').then(me => { if (me.ok) YO = me.j; return me; });
+const SESION = D9SES.yo().then(me => { YO = me || {logged: false, duda: true}; return {ok: !!me, j: me}; });
 async function cargarPersonajes() {
   pintarMio();
   const [me, pj] = await Promise.all([SESION, pedir('/api/personaje')]);
-  if (me.ok) { YO = me.j; if (!$('#ultimas').hidden) pintarPeleas(); }
+  if (!$('#ultimas').hidden) pintarPeleas();
   if (pj.ok) { GUARDA = !!pj.j.configured; ELEGIDOS = Object.assign({}, pj.j.elegidos); VOZ_PJ = Object.assign({}, pj.j.voces); }
   if (!GUARDA) try { const l = JSON.parse(localStorage.getItem(LOCAL)); if (l && l.sh && l.sh === YO.sh) ELEGIDOS[l.sh] = l.pj; } catch { /* sin respaldo */ }
   if (PARAM.has('avatar') && !MINI) { eligiendo = true; await miTorre(); }      // viene de conquistar la torre: abre la elección en los exclusivos
@@ -2116,8 +2118,8 @@ function pintarPeleas() {
   $('#ult-mias').hidden = !YO.logged; $('#ult-mias').setAttribute('aria-pressed', SOLO_MIAS);
   const mio = p => p.o || p.pvp ? p.mia : !!(YO.logged && p.q && p.q === YO.sh);
   const l = listaPeleas().filter(p => (ap === 'todas' || apartadoDe(p) === ap) && (!SOLO_MIAS || mio(p))).sort((x, y) => y.t - x.t);
-  $('#ult-yo').innerHTML = ap === 'jugar' || ap === 'todas' ? (YO.logged ? 'Toca una partida para ver su detalle completo y, si se grabó, su repetición. Las PvP online se guardan desde el 22-12 y se graban desde el 23-12.' : '<a href="/api/steam/login?next=/simulador.html%23jugar">Entra con Steam</a> para ver las partidas PvE y jugar online.')
-    : YO.logged ? `Las que hagas salen a nombre de <b>${esc(limpio((yoP() || YO).name))}</b>. Toca una para ver su detalle.` : YO.configured ? '<a href="/api/steam/login?next=/simulador.html">Entra con Steam</a> para que tus peleas salgan con tu nombre.' : '';
+  $('#ult-yo').innerHTML = ap === 'jugar' || ap === 'todas' ? (YO.logged ? 'Toca una partida para ver su detalle completo y, si se grabó, su repetición. Las PvP online se guardan desde el 22-12 y se graban desde el 23-12.' : pideSteam('/simulador.html%23jugar', 'para ver las partidas PvE y jugar online.'))
+    : YO.logged ? `Las que hagas salen a nombre de <b>${esc(limpio((yoP() || YO).name))}</b>. Toca una para ver su detalle.` : YO.configured || YO.duda ? pideSteam('/simulador.html', 'para que tus peleas salgan con tu nombre.') : '';
   if (!l.length) {
     const caido = ap === 'jugar' ? ONLINE === null && YO.logged : !PELEAS;
     $('#ult-res').textContent = caido ? 'No se pudieron cargar. Intenta de nuevo en un rato.' : SOLO_MIAS ? 'Todavía no tienes partidas aquí.' : ap === 'jugar' && !YO.logged ? '' : vacio;
@@ -2666,12 +2668,16 @@ function bajaA(y) {                                          // y(): a qué altu
   let suyo = false; ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(e => addEventListener(e, () => suyo = true, {once: true, passive: true}));
   [300, 1300, 2600].forEach(ms => setTimeout(() => { if (!suyo && Math.abs(scrollY - y()) > 12) scrollTo({top: y(), behavior: 'smooth'}); }, ms));
 }
+function pedirSteam() {
+  $('#jon-ir').href = '/api/steam/login?next=' + encodeURIComponent(IR_TORRE ? '/simulador.html#torre' : IR_SALA ? '/simulador.html#sala=' + IR_SALA : '/simulador.html#jugar'); $('#jon-n').textContent = 'Para jugar se entra con Steam.';
+}
 function jugarDentro() {
   const caja = $('#jgo-c'); if (caja.firstChild) return;
   const f = document.createElement('iframe'); f.title = 'Jugar 1 contra 1'; f.allow = 'fullscreen; autoplay'; f.src = '/api/jugar?dentro=1';
   f.onload = () => {
     const d = f.contentDocument, menu = d && d.getElementById('menu'), juego = d && d.getElementById('juego');
-    if (!menu || !juego) { f.remove(); $('#jgo').hidden = true; $('#jonline').hidden = false; return; }      // sesión vencida o error: queda la presentación, con su botón
+    if (!menu || !juego) { f.remove(); $('#jgo').hidden = true; $('#jonline').hidden = false;      // queda la presentación, con su botón: entrar si la sesión venció, o intentar de nuevo si fue otra cosa
+      if (d && d.querySelector('a[href*="/api/steam/login"]')) pedirSteam(); else { $('#jon-ir').href = '/jugar'; $('#jon-n').textContent = 'No se pudo abrir el juego. Toca el botón para intentarlo de nuevo.'; } return; }
     const alto = () => { if (menu.offsetHeight) caja.style.height = menu.offsetHeight + 'px'; }; new f.contentWindow.ResizeObserver(alto).observe(menu); alto();
     const t = IR_TORRE && d.getElementById('torre'); IR_TORRE = false; if (t) bajaA(() => f.getBoundingClientRect().top + scrollY + t.getBoundingClientRect().top - 70);
     const sala = IR_SALA, s = sala && d.getElementById('srv'); IR_SALA = null; if (s && f.contentWindow.D9SALA) { f.contentWindow.D9SALA(sala); bajaA(() => f.getBoundingClientRect().top + scrollY + s.getBoundingClientRect().top - 70); }
@@ -2683,7 +2689,7 @@ function cambiarModo(x) {
   MODO = x; const cl = document.querySelector('main').classList; cl.toggle('real', x === 'real'); cl.toggle('jugar', x === 'jugar');
   document.querySelectorAll('#modos button').forEach(b => { const si = b.dataset.modo === x; b.classList.toggle('on', si); b.setAttribute('aria-selected', si); });
   if (x === 'jugar') { REAL = null; $('#cab').hidden = true; $('#jonline').hidden = !!$('#jgo-c').firstChild; trabajo++; reiniciarArena(); history.replaceState(null, '', '#jugar');
-    SESION.then(() => { if (YO.logged) return jugarDentro(); $('#jon-ir').href = '/api/steam/login?next=' + encodeURIComponent(IR_TORRE ? '/simulador.html#torre' : IR_SALA ? '/simulador.html#sala=' + IR_SALA : '/simulador.html#jugar'); $('#jon-n').textContent = 'Para jugar se entra con Steam.';
+    SESION.then(() => { if (YO.logged || YO.duda) return jugarDentro(); pedirSteam();      // con duda se intenta igual: lo decide el servidor
       const t = $('#jontorre'); D9T.premio(t); if (!t.querySelector('.d9t-c')) D9T.escena(t, {pisos: () => D9T.muestra(D9T.lista(D, ELEGIDOS))});
       if (IR_TORRE) { IR_TORRE = false; bajaA(() => t.getBoundingClientRect().top + scrollY - 80); } }); }
   else if (x === 'real') { pintarReales(); if (!REAL) { trabajo++; reiniciarArena(); history.replaceState(null, '', '#partidas'); } }
@@ -2733,6 +2739,7 @@ async function arrancarMini() {
     const rival = (D.players || []).find(p => p.id === reto);
     if (!rival) return aviso('<p>No encontramos a ese jugador.</p>');
     const n = esc(limpio(rival.name));
+    if (YO.duda) return aviso(`<h2>Retar a ${n}</h2><p>No se pudo comprobar tu sesión de Steam.</p><a class="btn main" href="#" data-ses>Reintentar</a>`);
     if (!YO.logged) return aviso(`<h2>Retar a ${n}</h2><p>Para retar tienes que entrar con tu cuenta de Steam: así sabemos con qué jugador peleas.</p><a class="btn main" target="_top" href="/api/steam/login?next=${encodeURIComponent(`/stats.html?reto=${reto}#p-${reto}`)}">${LOGIN}</a>`);
     const yo = yoP() || (YO.player && D.players.find(p => limpio(p.name).trim().toLowerCase() === limpio(YO.player).trim().toLowerCase()));
     if (!yo) return aviso('<h2>Todavía no puedes retar</h2><p>No encontramos partidas tuyas en los servidores de Delta 9. Juega una de Clan Arena y vuelve en un rato.</p>');

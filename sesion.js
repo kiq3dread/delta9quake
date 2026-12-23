@@ -1,8 +1,33 @@
-/* Sesión de Steam en el encabezado (Bot Training y Simulador): el mismo ícono y menú de Estadísticas.
-   Sin sesión: botón para entrar con Steam, que vuelve a la misma página. Con sesión: avatar con "Mi perfil" y "Cerrar sesión".
-   Si /api/steam/me no responde, queda el botón de entrar. En la ventana pequeña del simulador (?mini=1) no hace nada. */
+/* Sesión de Steam para todas las páginas. Primera parte, D9SES: quién entró. Segunda parte: el ícono del encabezado.
+   D9SES.yo()       → lo que dice /api/steam/me, preguntado una vez por página y con dos reintentos. null: no se pudo saber (no es lo mismo que "sin sesión").
+   D9SES.recuerda() → { n: nombre, a: foto, m: miembro } de la última vez, guardado en este navegador. Solo para dibujar mientras llega la respuesta: no abre nada.
+   Un enlace con data-ses vuelve a cargar la página (para "Reintentar"). */
 (() => {
-  const gut = document.querySelector('header.top .gut');
+  if (window.D9SES) return;
+  const K = 'd9-sesion', espera = ms => new Promise(r => setTimeout(r, ms));
+  const recuerda = () => { try { const o = JSON.parse(localStorage.getItem(K)); return o && typeof o.n === 'string' ? {n: o.n, a: typeof o.a === 'string' ? o.a : null, m: !!o.m} : null; } catch { return null; } };
+  const guarda = me => { try { if (me) localStorage.setItem(K, JSON.stringify({n: String(me.name || ''), a: me.avatar || null, m: !!me.member})); else localStorage.removeItem(K); } catch { /* sin memoria: igual funciona */ } };
+  async function una() {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 6000);
+    try { const r = await fetch('/api/steam/me', {credentials: 'same-origin', cache: 'no-store', signal: c.signal}), j = r.ok ? await r.json() : null; if (!j || typeof j.logged !== 'boolean') throw 0; return j; } finally { clearTimeout(t); }
+  }
+  async function pregunta() {
+    for (const ms of [0, 700, 2000]) { if (ms) await espera(ms); try { const me = await una(); guarda(me.logged ? me : null); return me; } catch { /* otra vez */ } }
+    return null;
+  }
+  let p = null;
+  window.D9SES = {recuerda, yo: otra => p = otra || !p ? pregunta() : p};
+  document.addEventListener('click', e => {
+    if (!e.target.closest) return;
+    if (e.target.closest('a[href*="/api/steam/logout"]')) guarda(null);
+    if (e.target.closest('[data-ses]')) { e.preventDefault(); location.reload(); }
+  }, true);
+})();
+/* El ícono del encabezado (Portada, Bot Training y Simulador), igual al de Estadísticas.
+   Sin sesión: botón para entrar con Steam, que vuelve a la misma página. Con sesión: avatar con "Mi perfil" y "Cerrar sesión".
+   Mientras se pregunta, o si no se pudo saber, se ve la cuenta de la última vez. En la ventana pequeña del simulador (?mini=1) no hace nada. */
+(() => {
+  const portada = !document.querySelector('header.top .gut'), gut = document.querySelector('header.top .gut') || document.querySelector('header.top');
   if (!gut || document.getElementById('stm') || new URLSearchParams(location.search).get('mini') === '1') return;
   const css = `
 .stm{margin-left:auto;flex:none;display:flex;align-items:center}
@@ -18,7 +43,7 @@
 .stm-car{width:10px;height:6px;transition:transform .15s}
 .stm-av .who2{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;max-width:130px;margin:0 .15rem}
 .stm-av .who2 b{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 .74rem var(--display);letter-spacing:.06em;color:#dfe9f2}
-.stm-av .who2 small{font:600 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#66c0f4}
+.stm-av .who2 small{font:600 .58rem var(--mono,ui-monospace,Consolas,monospace);letter-spacing:.1em;text-transform:uppercase;color:#66c0f4}
 .stm-av .who2 small.mb{color:var(--green)}
 /* el nombre junto al avatar solo cuando hay espacio; si no, va dentro del menú de usuario */
 @media (max-width:1700px){.stm-av .who2{display:none}}
@@ -28,7 +53,7 @@
 header.top.stm-open{z-index:10001}
 .stm-who{display:flex;flex-direction:column;gap:.15rem;padding:.55rem .7rem .6rem;border-bottom:1px solid var(--line);margin-bottom:.25rem}
 .stm-who b{font:700 .8rem var(--display);letter-spacing:.06em;color:#dfe9f2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
-.stm-who small{font:600 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#66c0f4}
+.stm-who small{font:600 .58rem var(--mono,ui-monospace,Consolas,monospace);letter-spacing:.1em;text-transform:uppercase;color:#66c0f4}
 .stm-who small.mb{color:var(--green)}
 .stm-menu a{display:flex;align-items:center;gap:.6rem;padding:.6rem .7rem;border-radius:7px;font:600 .74rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .stm-menu a svg{width:16px;height:16px;flex:none}
@@ -39,16 +64,26 @@ header.top.stm-open{z-index:10001}
   box-shadow:0 0 0 1px rgba(102,192,244,.35)}
 .sav.none{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1f3a52,#0f1923);color:#c7d5e0}
 .sav.none svg{width:78%;height:78%}
+.stm-esp{visibility:hidden}`
+  + (portada ? `
+header.top>.nav{margin-left:auto}header.top>.stm{margin-left:1.1rem}
+@media (max-width:860px){header.top>.stm{margin-left:.55rem}}
+@media (min-width:861px) and (max-width:1120px){header.top>.stm{margin-left:.7rem}}
+@media (min-width:861px) and (max-width:960px){header.top>.nav{gap:.7rem}header.top>.stm{margin-left:.4rem}header.top>.brand{font-size:1.1rem}}
+@media (max-width:560px){header.top{padding-left:.8rem;padding-right:.8rem}}
+@media (max-width:460px){header.top>.brand{font-size:.9rem;gap:.4rem}}
+@media (max-width:345px){header.top>.brand{font-size:.72rem}}` : `
 @media (min-width:861px){header.top .nav{margin-right:0}header.top .brand{flex:none}}
 @media (min-width:861px) and (max-width:1400px){header.top .nav a{padding:.5rem .55rem;letter-spacing:.07em}}
 @media (min-width:861px) and (max-width:960px){header.top .nav a{padding:.5rem .4rem;letter-spacing:.02em}}
-@media (min-width:1401px){header.top .nav a{padding:.5rem .48rem;letter-spacing:.06em}}`;
+@media (min-width:1401px){header.top .nav a{padding:.5rem .48rem;letter-spacing:.06em}}`);
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const el = document.createElement('div'); el.className = 'stm'; el.id = 'stm'; gut.appendChild(el);
   const STEAM = '<svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><circle cx="21.2" cy="11.4" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="21.2" cy="11.4" r="2.3" fill="currentColor"/><path d="M17.4 14.6l-6.4 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="10.2" cy="20.4" r="3.6" fill="currentColor"/><path d="M2 17.2l6.6 2.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const aca = ruta => `/api/steam/${ruta}?next=` + encodeURIComponent((location.pathname + location.hash).replace(/,/g, '%2C'));      // el login no acepta comas sueltas en la dirección
-  function pintar(me) {
+  function pintar(me) {                                        // null: todavía no se sabe
+    if (!me) { el.innerHTML = `<span class="stm-btn stm-esp" aria-hidden="true">${STEAM}<span>Entrar con Steam</span></span>`; return; }
     const rol = me.member ? 'Miembro Δ9' : 'Steam', quien = `<b>${esc(me.name)}</b><small class="${me.member ? 'mb' : ''}">${rol}</small>`;
     el.innerHTML = me.logged
       ? `<div class="stm-user"><button type="button" class="stm-av" aria-haspopup="true" aria-expanded="false" title="${esc(me.name)} · ${rol}">
@@ -67,6 +102,10 @@ header.top.stm-open{z-index:10001}
     else if (!e.target.closest('.stm-menu') || e.target.closest('a')) abrir(false);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
-  pintar({});
-  fetch('/api/steam/me', {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(me => { if (me && me.logged) { if (window.D9TW) D9TW.soy(me.sh); pintar(me); } }).catch(() => {});
+  const deAntes = () => { const o = D9SES.recuerda(); return o && {logged: true, name: o.n, avatar: o.a, member: o.m}; };
+  const revisar = otra => D9SES.yo(otra).then(me => { if (me && me.logged && window.D9TW) D9TW.soy(me.sh); pintar(me || deAntes() || {}); });
+  pintar(deAntes()); revisar();
+  // entró o salió en otra pestaña, o volvió con el botón Atrás: se pregunta de nuevo
+  addEventListener('storage', e => { if (e.key === 'd9-sesion') revisar(true); });
+  addEventListener('pageshow', e => { if (e.persisted) revisar(true); });
 })();
