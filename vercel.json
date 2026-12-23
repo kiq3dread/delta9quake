@@ -1,4 +1,7 @@
 {
-  "redirects": [{ "source": "/jugar", "destination": "/simulador.html#jugar", "permanent": false }],
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "delta9quake.vercel.app" }], "destination": "https://www.delta9quake.com/:path*", "permanent": false },
+    { "source": "/jugar", "destination": "/simulador.html#jugar", "permanent": false }
+  ],
   "functions": { "api/jugar.js": { "includeFiles": "api/_beta/**" } }
 }
