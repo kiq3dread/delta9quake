@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:07:03Z",
+ "updated": "2026-12-23T15:24:36Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -8769,7 +8769,13 @@
      "ca": 1366,
      "games": 1202
     },
-    "bot": null
+    "bot": {
+     "elo": 815.1690445098775,
+     "rango": 0,
+     "partidas": 1,
+     "ganadas": 1,
+     "nivelMax": 5
+    }
    },
    "modes": {
     "ca": {
@@ -30577,7 +30583,13 @@
    "verified": true,
    "clan": "^2『^0Δ9^2』",
    "elo": 1366,
-   "bot": null
+   "bot": {
+    "elo": 815.1690445098775,
+    "rango": 0,
+    "partidas": 1,
+    "ganadas": 1,
+    "nivelMax": 5
+   }
   },
   {
    "name": "KAKAROTTO",
@@ -30685,10 +30697,10 @@
     "deaths": 16,
     "dmgPerRound": 307,
     "acc": 36.8,
-    "nivelMax": null,
+    "nivelMax": 5,
     "rank": 0,
     "rankName": "Sin rango",
-    "elo": null,
+    "elo": 815,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -30723,7 +30735,7 @@
     "scoreBlue": 10,
     "bots": 1,
     "duration": 321,
-    "level": 10,
+    "level": 5,
     "quit": null,
     "players": [
      {
@@ -30967,8 +30979,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 10,
-    "levelSrc": "servidor",
+    "level": 5,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
