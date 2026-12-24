@@ -1923,8 +1923,8 @@ function trainerLock() {   // el entrenador solo se ve con una cuenta de Steam d
 }
 
 // Rangos dentro del clan que la web destaca (QuakeClub solo distingue fundador y miembro). Clave: nombre limpio en minúsculas.
-const ROLES_CLAN = { 'yisus': 'Sublíder', 'mike': 'Sublíder', 'mikedaniels': 'Sublíder' };
-const aplicarRoles = () => (D.members || []).forEach(m => { const r = ROLES_CLAN[psClean(m.name)]; if (r && !/fundador/i.test(m.role || '')) m.role = r; });
+const ROLES_CLAN = { 'c60af8ef96792f35035e': 'Sublíder', '3ffb2edbb4a76b6a7635': 'Sublíder' };      // por cuenta (sh) y no por nick, que cambia: yisus y Mike (antes MikeDaniels)
+const aplicarRoles = () => (D.members || []).forEach(m => { const r = ROLES_CLAN[m.sh]; if (r && !/fundador/i.test(m.role || '')) m.role = r; });
 const rolOrden = m => /fundador/i.test(m.role || '') ? 0 : /sub\s*-?\s*l[ií]der/i.test(m.role || '') ? 1 : /l[ií]der|admin/i.test(m.role || '') ? 1 : 2;
 // En Miembros: su arquetipo y con qué armas mata (parte de sus kills; al pasar el mouse, kills y precisión)
 const memArq = p => { const a = p && p.rounds >= 10 ? archetype(p, nivelDe(p)) : null; return a ? `<span class="mem-arq" style="--pc:${a.t ? a.t.color : '#aeb4bd'}" title="Arquetipo: su tipo de jugador más su mejor rasgo del hexágono">${esc(a.name)}</span>` : ''; };

@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-24
 
+**Miembros: el cargo de Sublíder va por cuenta y no por nick (`stats.html`)**
+- MikeDaniels jugó como «Mike» y la página lo dejó como Miembro. `ROLES_CLAN` ahora usa la huella (`sh`) en vez del nombre, así el cargo no se pierde si alguien se cambia el nick.
+
 **Hexágono: el texto de Ataque dice «a cuántos mata» en vez de «a cuántos bota» (`nivel.js?v=6`)**
 
 **Estadísticas: «Mejores por arma» y Partidas (`stats.html`)**
