@@ -8,6 +8,8 @@
 //   POST /api/peleas?chat=1 { hola: 1, oculto } → { yo, conv: [{ u, t, de, m, n, a, p, c }] }   "tengo la página abierta" (cada 1 o 2 min)
 //                                                   y mis conversaciones privadas, de la más nueva a la más vieja. oculto: no aparecer
 //   GET  /api/peleas?chat=vivos                 → { vivos: [{ u, n, a, p, c }] }   quién tuvo la página abierta en los últimos 3 minutos
+//   GET  /api/peleas?chat=hoy                   → { hoy: [{ u, n, a, p, c, t }] }   quién abrió la página hoy (día de Chile) con sesión; t: la última vez.
+//                                                   Quien elige no aparecer sale también de esta lista
 //   GET  /api/peleas?chat=dm&con=<u>            → { mensajes: [{ i, t, u, m }], el, bloqueado }   una conversación privada (la mía con u)
 //   POST /api/peleas?chat=1 { para: "<u>", m }  → { mensaje }     mensaje privado
 //   POST /api/peleas?chat=1 { bloquear: "<u>", si } → { bloqueado }   la persona bloqueada no puede escribirte
@@ -48,6 +50,10 @@ function perfil(s, u, clan) {                      // cómo se ve alguien en el 
   const sh = huella(s.sid), yo = (stats.players || []).find((p) => p.sh === sh);
   return { u, n: limpio(String((yo && yo.name) || s.n || '').replace(/\^[0-9]/g, '')).slice(0, 32) || 'Jugador de Steam', a: avatar(s.a), p: yo ? yo.id : null, c: clan ? 1 : 0 };
 }
+function inicioDia(t = Date.now()) {              // las 00:00 de hoy en Chile
+  const [h, m, s] = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Santiago', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(t).split(':').map(Number);
+  return t - ((h * 60 + m) * 60 + s) * 1000 - (t % 1000);
+}
 const pares = (h) => (Array.isArray(h) ? Array.from({ length: h.length >> 1 }, (_, i) => [h[2 * i], h[2 * i + 1]]) : Object.entries(h || {}));      // lo que devuelve HGETALL
 
 module.exports = async (req, res) => {
@@ -65,15 +71,20 @@ module.exports = async (req, res) => {
         const s = readSession(req);
         return fin(200, s ? { logged: true, u: codigo(s.sid), clan: miembros().has(s.sid) } : { logged: false });
       }
-      if (que === 'vivos' || que === 'dm') {
+      if (que === 'vivos' || que === 'hoy' || que === 'dm') {
         const s = readSession(req);
         if (!s) return fin(401, { error: 'Inicia sesión con Steam' });
-        if (!configured) return fin(200, { configured, vivos: [], mensajes: [] });
+        if (!configured) return fin(200, { configured, vivos: [], hoy: [], mensajes: [] });
         const u = codigo(s.sid);
         if (que === 'vivos') {
-          const [, us] = await redis([['ZREMRANGEBYSCORE', VIVOS, '-inf', Date.now() - VENTANA], ['ZREVRANGE', VIVOS, 0, 99]]);
+          const [us] = await redis([['ZREVRANGEBYSCORE', VIVOS, '+inf', Date.now() - VENTANA, 'LIMIT', 0, 100]]);
           const l = (us || []).length ? (await redis([['HMGET', PERFIL, ...us]]))[0] : [];
           return fin(200, { configured, vivos: (l || []).map(lee).filter((x) => x && esCodigo(x.u)) });
+        }
+        if (que === 'hoy') {                           // la misma lista de Conectados, desde las 00:00; aquí se limpia lo de ayer
+          const desde = inicioDia(), [, z] = await redis([['ZREMRANGEBYSCORE', VIVOS, '-inf', '(' + (desde - VENTANA)], ['ZREVRANGEBYSCORE', VIVOS, '+inf', desde, 'WITHSCORES', 'LIMIT', 0, 200]]);
+          const us = pares(z), l = us.length ? (await redis([['HMGET', PERFIL, ...us.map((x) => x[0])]]))[0] : [];
+          return fin(200, { configured, hoy: us.map(([, t], i) => ({ ...lee((l || [])[i]), t: +t })).filter((x) => esCodigo(x.u)) });
         }
         const el = q.get('con');
         if (!esCodigo(el) || el === u) return fin(400, { error: 'Conversación no válida' });

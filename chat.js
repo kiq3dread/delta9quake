@@ -1,6 +1,7 @@
 /* Chat del sitio: pestaña en el borde izquierdo de todas las páginas (Discord y Reclutamiento van a la derecha).
    Funciona solo: basta con cargar este archivo en la página. Leer el general es libre; para escribir se entra con Steam.
    Colores, letra y transparencia son los de las tarjetas del sitio (--card de stats.html), con desenfoque para que se lea sobre la página.
+   El icono del clan, arriba, abre un menú oculto con quién se conectó hoy (los mismos que aceptan aparecer en Conectados).
    Tiene globos de mensaje, «Conectados» (quién tiene alguna página del sitio abierta
    con sesión de Steam; cada uno puede ocultarse), mensajes privados con bloqueo y un panel de emojis por categorías.
    Todo sale de /api/peleas?chat=… (ver api/_lib/chat.js). Los iconos son dibujos propios: en el mensaje viajan como :rl: y aquí
@@ -93,6 +94,14 @@
 .dc9-h{flex:none;background:var(--barra);border-bottom:1px solid var(--line)}
 .dc9-top{display:flex;align-items:center;gap:.55rem;min-height:50px;padding:.3rem .3rem .3rem .75rem}
 .d9k-cara{flex:none;display:grid;place-items:center}.d9k-cara>.dci{width:26px;height:26px}
+.d9k-cara .d9k-clan{display:grid;place-items:center;width:48px;height:40px;margin-left:-.3rem;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
+.d9k-clan img{display:block;width:44px;height:auto;transition:transform .15s,filter .15s}
+.d9k-clan:hover img,.d9k-clan[aria-expanded="true"] img{transform:scale(1.07);filter:drop-shadow(0 0 5px rgba(74,222,107,.75))}
+.dc9-hoy{position:absolute;left:8px;right:8px;top:54px;z-index:3;max-height:min(330px,calc(100% - 64px));overflow-y:auto;overscroll-behavior:contain;padding:.15rem .35rem .4rem;border:1px solid var(--line2);border-radius:10px;background:#12151a;box-shadow:0 14px 30px -8px rgba(0,0,0,.9);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.dc9-hoy[hidden]{display:none}
+.dc9-hoy .dc9-u{padding:.35rem .4rem}.dc9-hoy .dc9-u .d9k-av{width:34px;height:34px;font-size:14px}
+.dc9-hoy .dc9-u.d9k-yo{cursor:default}.dc9-hoy .dc9-u.d9k-yo:hover{background:none}
+.dc9-hoy .dc9-v{margin:1.1rem .6rem}
 .dc9-top .d9k-av{width:36px;height:36px;font-size:15px}
 .dc9-ti{flex:1;min-width:0}
 .dc9-ti h2{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15px var(--disp);letter-spacing:.06em;text-transform:none;color:#fff}
@@ -232,25 +241,27 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   const RELOJ = svg('<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>');
   const VISTO = '<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5.5 4.5 8.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ABAJO = svg('<path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>');
+  const CLAN = '<button type="button" class="d9k-clan" aria-label="Quién se conectó hoy" title="Quién se conectó hoy" aria-expanded="false" aria-controls="dc9-hoy"><img src="/img/thc-icon-112.webp" width="44" height="35" alt=""></button>';
   const raiz = document.createElement('div'); raiz.id = 'd9chat';
   raiz.innerHTML = `<button type="button" class="dc9-tab" aria-label="Abrir el chat" title="Chat de la página">${GLOBO}<span>Chat</span><b hidden></b></button>
 <section class="dc9" role="dialog" aria-label="Chat de Delta 9" data-v="general" hidden>
   <div class="dc9-h">
-    <div class="dc9-top"><button type="button" class="d9k-x d9k-atras" aria-label="Volver" hidden>${ATRAS}</button><span class="d9k-cara">${dib.rl}</span><div class="dc9-ti"><h2>Chat Δ9</h2><small></small></div><button type="button" class="d9k-x d9k-bloq" hidden></button><button type="button" class="d9k-x d9k-cerrar" aria-label="Cerrar el chat">${CERRAR}</button></div>
+    <div class="dc9-top"><button type="button" class="d9k-x d9k-atras" aria-label="Volver" hidden>${ATRAS}</button><span class="d9k-cara">${CLAN}</span><div class="dc9-ti"><h2>Chat Δ9</h2><small></small></div><button type="button" class="d9k-x d9k-bloq" hidden></button><button type="button" class="d9k-x d9k-cerrar" aria-label="Cerrar el chat">${CERRAR}</button></div>
     <div class="dc9-t" role="tablist" aria-label="Partes del chat"><button type="button" role="tab" data-v="general" aria-selected="true">General <span class="d9k-b" hidden></span></button><button type="button" role="tab" data-v="vivos" aria-selected="false">Conectados <span class="d9k-b d9k-gris" hidden></span></button><button type="button" role="tab" data-v="privados" aria-selected="false">Privados <span class="d9k-b" hidden></span></button></div>
   </div>
+  <div class="dc9-hoy" id="dc9-hoy" role="region" aria-label="Se conectaron hoy" tabindex="-1" hidden></div>
   <div class="dc9-l" role="log" aria-live="polite" tabindex="0" aria-label="Mensajes"><p class="dc9-v">Cargando…</p></div>
   <div class="dc9-p"><button type="button" class="dc9-n" aria-label="Bajar a los mensajes nuevos" hidden>${ABAJO}</button><div class="d9k-pie"></div></div>
 </section>`;
   document.body.appendChild(raiz);
   const $ = s => raiz.querySelector(s), tab = $('.dc9-tab'), caja = $('.dc9'), lista = $('.dc9-l'), pie = $('.d9k-pie'), num = $('.dc9-tab>b'), nuevos = $('.dc9-n');
-  const atras = $('.d9k-atras'), cara = $('.d9k-cara'), titulo = $('.dc9-ti h2'), sub = $('.dc9-ti small'), bloq = $('.d9k-bloq'), pestanas = $('.dc9-t');
+  const atras = $('.d9k-atras'), cara = $('.d9k-cara'), titulo = $('.dc9-ti h2'), sub = $('.dc9-ti small'), bloq = $('.d9k-bloq'), pestanas = $('.dc9-t'), menuHoy = $('.dc9-hoy');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const conIconos = s => esc(s).replace(/:([a-z]{2,10}):/g, (t, k) => Object.hasOwn(dib, k) ? dib[k] : t);
   const memo = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* sin guardar */ } return null; };
   const json = (k, d) => { try { return JSON.parse(memo(k)) || d; } catch { return d; } };
 
-  let YO = null, DUDA = false, abierto = false, VISTA = 'general', CON = null, MSJ = [], mios = [], DMS = [], misDm = [], VIVOS = null, CONV = [], BLOQ = false;
+  let YO = null, DUDA = false, abierto = false, VISTA = 'general', CON = null, MSJ = [], mios = [], DMS = [], misDm = [], VIVOS = null, HOY = null, CONV = [], BLOQ = false;
   let pintado = '', visto = +memo('d9chat-visto') || 0, reloj = 0, rLatido = 0, rVivos = 0, ultimo = Date.now(), pidiendo = false, configurado = true, cargado = false, vuelta = 'privados';
   const leidos = json('d9chat-leidos', {}), fuera = new Set();                    // leidos: hasta cuándo leí cada privado · fuera: borrados que la caché todavía puede traer
   const oculto = () => memo('d9chat-oculto') === '1';
@@ -295,7 +306,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
       const on = enLinea(CON.u); sub.textContent = BLOQ ? 'Bloqueado' : on ? 'en línea' : 'privado · solo lo ven ustedes dos'; sub.className = on && !BLOQ ? 'd9k-on' : '';
       if (!bloq.classList.contains('d9k-ok')) { bloq.innerHTML = BLOQUEO; bloq.setAttribute('aria-label', BLOQ ? 'Desbloquear' : 'Bloquear'); bloq.title = BLOQ ? 'Desbloquear' : 'Bloquear'; }
     } else {
-      cara.innerHTML = dib.rl; titulo.textContent = 'Chat Δ9';
+      if (!cara.querySelector('.d9k-clan')) cara.innerHTML = CLAN; titulo.textContent = 'Chat Δ9';
       const n = VIVOS ? VIVOS.length : 0; sub.textContent = !logueado() ? 'Entra con Steam para escribir' : n ? `${n} ${n === 1 ? 'conectado' : 'conectados'}` : 'Delta 9'; sub.className = '';
       pestanas.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === VISTA)));
     }
@@ -339,6 +350,25 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
     return `<div class="dc9-yo">${foto(yo, !oculto())}<span>Tú</span><label>Aparecer conectado <input type="checkbox" class="d9k-vis"${oculto() ? '' : ' checked'} aria-label="Aparecer como conectado"></label></div>`
       + (VIVOS === null ? '<p class="dc9-v">Cargando…</p>' : otros.length ? `<p class="dc9-sub">En línea · ${otros.length}</p>` + otros.map(x => `<button type="button" class="dc9-u" data-u="${esc(x.u)}">${foto(x, true)}<span class="d9k-tx"><span><b>${esc(x.n)}</b>${insignia(x)}</span><small class="d9k-on">en línea</small></span><aside>${SOBRE}</aside></button>`).join('')
         : `<div class="dc9-v">${dib.ping}<br>No hay nadie más conectado ahora.<br>Aquí aparecen los que tienen la página abierta con Steam.</div>`);
+  }
+  function pintarHoy(falla) {                                                     // el menú oculto del icono del clan
+    const l = HOY || [], fila = x => {
+      const yo = x.u === YO.u, on = enLinea(x.u), dentro = `${foto(x, on)}<span class="d9k-tx"><span><b>${esc(x.n)}</b>${insignia(x)}</span><small${on ? ' class="d9k-on"' : ''}>${on ? 'en línea' : 'última vez ' + hora(x.t)}</small></span>`;
+      return yo ? `<div class="dc9-u d9k-yo">${dentro}<aside>Tú</aside></div>` : `<button type="button" class="dc9-u" data-u="${esc(x.u)}" title="Mensaje privado">${dentro}<aside>${SOBRE}</aside></button>`;
+    };
+    menuHoy.innerHTML = !logueado() ? '<div class="dc9-v">Entra con Steam para ver quién se conectó hoy.</div>'
+      : `<p class="dc9-sub">Se conectaron hoy${HOY ? ' · ' + l.length : ''}</p>` + (l.length ? l.map(fila).join('') : `<p class="dc9-v">${falla ? 'No se pudo cargar, intenta de nuevo.' : HOY ? 'Todavía no se conecta nadie hoy.' : 'Cargando…'}</p>`);
+  }
+  async function verHoy(si) {
+    menuHoy.hidden = !si; const b = $('.d9k-clan'); if (b) b.setAttribute('aria-expanded', String(si));
+    if (!si) return;
+    pintarHoy(); menuHoy.scrollTop = 0; if (!logueado()) return;
+    let falla = false;
+    try {
+      const [r] = await Promise.all([fetch('/api/peleas?chat=hoy', {credentials: 'same-origin'}), traerVivos()]), j = r.ok ? await r.json() : null;
+      if (j && Array.isArray(j.hoy)) HOY = j.hoy.filter(x => x && x.u && x.t); else falla = true;
+    } catch { falla = true; }
+    if (!menuHoy.hidden) pintarHoy(falla);
   }
   function privadosHtml() {
     if (!CONV.length) return `<div class="dc9-v">${SOBRE.replace('width="15" height="15"', 'width="38" height="38"')}<br><br>No tienes mensajes privados.<br>Abre <b>Conectados</b> o toca ✉ junto a un nombre del general.</div>`;
@@ -483,7 +513,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
 
   // ===== Moverse =====
   function ir(v) {
-    VISTA = v; pintado = ''; nuevos.hidden = true;
+    VISTA = v; pintado = ''; nuevos.hidden = true; verHoy(false);
     if (v !== 'dm') { CON = null; DMS = []; misDm = []; BLOQ = false; bloq.classList.remove('d9k-ok'); }
     pintarPie(); pintar(true); programar();
     if (v === 'vivos') traerVivos(); if (v === 'privados' && logueado()) latido(); if (v === 'general') traer();
@@ -491,10 +521,10 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   function abrirDm(x) {
     if (!logueado() || !x || !x.u || x.u === YO.u) return;
     vuelta = VISTA === 'dm' ? vuelta : VISTA === 'general' ? 'general' : VISTA; CON = {u: x.u, n: x.n, a: x.a, p: x.p, c: x.c}; DMS = []; misDm = []; BLOQ = false;
-    VISTA = 'dm'; pintado = ''; pintarPie(); pintar(true); traerDm().then(programar);
+    verHoy(false); VISTA = 'dm'; pintado = ''; pintarPie(); pintar(true); traerDm().then(programar);
     if (matchMedia('(hover:hover)').matches) { const i = pie.querySelector('input'); if (i) i.focus({preventScroll: true}); }
   }
-  const persona = u => (VIVOS || []).find(x => x.u === u) || CONV.find(x => x.u === u) || [...MSJ].reverse().find(m => m.u === u);
+  const persona = u => (VIVOS || []).find(x => x.u === u) || CONV.find(x => x.u === u) || (HOY || []).find(x => x.u === u) || [...MSJ].reverse().find(m => m.u === u);
   async function bloquear(si) {
     const r = await manda({bloquear: CON.u, si}); if (r.error) return error(r.error);
     BLOQ = !!r.bloqueado; bloq.classList.remove('d9k-ok'); pintarPie(); pintar(true);
@@ -529,11 +559,14 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
     else { if (!pie.firstChild) pintarPie(); traerVivos(); }                      // la sesión ya se sabía (se revisa a los 3 s): falta dibujar dónde escribir
     if (abierto && matchMedia('(hover:hover)').matches) (pie.querySelector('input') || lista).focus({preventScroll: true});
   }
-  function cerrar() { abierto = false; caja.hidden = true; raiz.classList.remove('abierto'); programar(); tab.focus({preventScroll: true}); }
+  function cerrar() { verHoy(false); abierto = false; caja.hidden = true; raiz.classList.remove('abierto'); programar(); tab.focus({preventScroll: true}); }
   // en celular el panel ocupa lo que deja libre el teclado
   function medir() { const v = window.visualViewport; if (!v || !abierto) return; const abajo = alFinal(); caja.style.setProperty('--alto', v.height + 'px'); caja.style.setProperty('--arriba', v.offsetTop + 'px'); if (abajo) bajar(); }
   if (window.visualViewport) { visualViewport.addEventListener('resize', medir); visualViewport.addEventListener('scroll', medir); }
   tab.onclick = abrir; $('.d9k-cerrar').onclick = cerrar; nuevos.onclick = bajar;
+  cara.addEventListener('click', e => { if (e.target.closest('.d9k-clan')) verHoy(menuHoy.hidden); });
+  caja.addEventListener('click', e => { if (!menuHoy.hidden && !e.target.closest('.dc9-hoy, .d9k-clan')) verHoy(false); });
+  menuHoy.addEventListener('click', e => { const b = e.target.closest('button.dc9-u'); if (b) { const x = persona(b.dataset.u); if (x) abrirDm({...x, u: b.dataset.u}); } });
   lista.addEventListener('scroll', () => { if (alFinal()) nuevos.hidden = true; }, {passive: true});
   lista.addEventListener('change', e => { if (e.target.classList.contains('d9k-vis')) { memo('d9chat-oculto', e.target.checked ? null : '1'); latido(); setTimeout(traerVivos, 600); } });
   lista.addEventListener('click', async e => {
@@ -545,7 +578,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   });
   // las teclas que se escriben aquí no llegan a los atajos de la página (simulador, buscadores)
   ['keydown', 'keyup', 'keypress'].forEach(t => caja.addEventListener(t, e => {
-    if (t === 'keydown' && e.key === 'Escape') { const p = $('.dc9-i'); if (p && !p.hidden) { p.hidden = true; $('.d9k-ic').setAttribute('aria-expanded', 'false'); } else if (VISTA === 'dm') ir(vuelta); else cerrar(); }
+    if (t === 'keydown' && e.key === 'Escape') { if (!menuHoy.hidden) { verHoy(false); $('.d9k-clan')?.focus(); e.stopPropagation(); return; } const p = $('.dc9-i'); if (p && !p.hidden) { p.hidden = true; $('.d9k-ic').setAttribute('aria-expanded', 'false'); } else if (VISTA === 'dm') ir(vuelta); else cerrar(); }
     e.stopPropagation();
   }));
 

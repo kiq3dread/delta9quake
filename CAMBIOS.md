@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Chat: icono del clan en vez del cohete y menú oculto con quién se conectó hoy (`chat.js?v=6`, `api/_lib/chat.js`, `img/thc-icon-112.webp`)**
+- Arriba del chat va el icono del clan. Al tocarlo se abre el menú con todos los que abrieron la página hoy con sesión de Steam: foto, nombre, si están en línea o la hora de la última vez. Tocar a alguien abre un privado.
+- El día empieza a las 00:00 de Chile. Lo ve quien entró con Steam; quien apaga «Aparecer conectado» sale también de esta lista. A quien no entra con Steam no se le puede identificar.
+- Usa la misma lista de Conectados en Redis (`d9:chat:vivos`), que ahora guarda el día completo en vez de 3 minutos: no gasta más comandos por visita.
+- El cohete sigue entre los iconos para escribir (`:rl:`).
+
 **Todo el sitio: revisión de errores, más liviano y secciones con las mismas medidas (`medidas.css` nuevo, las cuatro páginas, `livebar.js`, `live.js`, `vercel.json`)**
 - Secciones: las cuatro páginas usan el mismo ancho (1168 px), el mismo tamaño de títulos, las mismas esquinas y separaciones, y el logo y el menú de la portada caen en la misma línea que en las otras. Los datos no cambiaron: ni las cifras ni su tamaño de letra.
 - Estadísticas: el ranking entra completo en PC (antes se cortaban «Mejor arma» y «Forma»), con el arma en dos líneas. Las filas de partidas ocupan menos alto, las armas van en 3 columnas, y el MVP y la mejor jugada miden lo mismo. «Rendimiento del clan» usa todo el ancho. Arriba ya no queda un casillero vacío en RA3.
