@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:24:36Z",
+ "updated": "2026-12-24T03:25:44Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -577,23 +577,6 @@
      "elo": 1655,
      "qcGames": 764
     },
-    "tdm": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -646,6 +629,23 @@
      "qcGames": 0
     },
     "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -1122,7 +1122,7 @@
    "ratings": {
     "quakeclub": {
      "ca": 1543,
-     "games": 1611
+     "games": 1619
     },
     "bot": null
    },
@@ -1170,7 +1170,7 @@
       }
      },
      "elo": 1543,
-     "qcGames": 1611
+     "qcGames": 1619
     },
     "ctf": {
      "matches": 0,
@@ -1260,12 +1260,12 @@
    "sh": "22d41c422672d865c1cb",
    "country": "cl",
    "clan": "^5gs^7",
-   "elo": 1923,
+   "elo": 1905,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1923,
-     "games": 1010
+     "ca": 1905,
+     "games": 1014
     },
     "bot": null
    },
@@ -1314,8 +1314,8 @@
        "kills": 6
       }
      },
-     "elo": 1923,
-     "qcGames": 1010
+     "elo": 1905,
+     "qcGames": 1014
     }
    },
    "lastPlayed": "2026-12-01T01:53:00Z",
@@ -1399,12 +1399,12 @@
    "sh": "9585a9bd709c781db328",
    "country": "cl",
    "clan": "^1w4r |",
-   "elo": 1740,
+   "elo": 1768,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1740,
-     "games": 1444
+     "ca": 1768,
+     "games": 1453
     },
     "bot": null
    },
@@ -1446,8 +1446,8 @@
        "kills": 0
       }
      },
-     "elo": 1740,
-     "qcGames": 1444
+     "elo": 1768,
+     "qcGames": 1453
     },
     "ctf": {
      "matches": 0,
@@ -1883,12 +1883,12 @@
    "sh": "55843b73057280ae8e62",
    "country": "cl",
    "clan": "^7rT^1!",
-   "elo": 1269,
+   "elo": 1305,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1269,
-     "games": 57
+     "ca": 1305,
+     "games": 58
     },
     "bot": null
    },
@@ -1953,8 +1953,8 @@
        "kills": 0
       }
      },
-     "elo": 1269,
-     "qcGames": 57,
+     "elo": 1305,
+     "qcGames": 58,
      "mov": {
       "r": 323,
       "v": 288,
@@ -2199,12 +2199,12 @@
    "sh": "e28388836c7521e628e6",
    "country": "cl",
    "clan": "^5SkF ^1乂",
-   "elo": 1748,
+   "elo": 1701,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1748,
-     "games": 655
+     "ca": 1701,
+     "games": 664
     },
     "bot": null
    },
@@ -2260,8 +2260,8 @@
        "kills": 5
       }
      },
-     "elo": 1748,
-     "qcGames": 655,
+     "elo": 1701,
+     "qcGames": 664,
      "mov": {
       "r": 1,
       "v": 189,
@@ -2460,12 +2460,12 @@
    "sh": "ae229d4d75173dc0bf36",
    "country": "cl",
    "clan": "^6vzx.",
-   "elo": 1492,
+   "elo": 1535,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1492,
-     "games": 2501
+     "ca": 1535,
+     "games": 2505
     },
     "bot": null
    },
@@ -2525,8 +2525,8 @@
        "kills": 1
       }
      },
-     "elo": 1492,
-     "qcGames": 2501,
+     "elo": 1535,
+     "qcGames": 2505,
      "mov": {
       "r": 110,
       "v": 261,
@@ -2643,12 +2643,12 @@
    "sh": "56100e1d60d0fe1e2a9f",
    "country": "cl",
    "clan": null,
-   "elo": 1689,
+   "elo": 1840,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1689,
-     "games": 328
+     "ca": 1840,
+     "games": 336
     },
     "bot": null
    },
@@ -2688,8 +2688,8 @@
        "kills": 0
       }
      },
-     "elo": 1689,
-     "qcGames": 328
+     "elo": 1840,
+     "qcGames": 336
     },
     "ctf": {
      "matches": 0,
@@ -3213,12 +3213,12 @@
    "sh": "e51a31cb08918185b43e",
    "country": "ar",
    "clan": "^5gs^7",
-   "elo": 1657,
+   "elo": 1579,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1657,
-     "games": 1527
+     "ca": 1579,
+     "games": 1532
     },
     "bot": null
    },
@@ -3275,8 +3275,8 @@
        "kills": 0
       }
      },
-     "elo": 1657,
-     "qcGames": 1527
+     "elo": 1579,
+     "qcGames": 1532
     },
     "ctf": {
      "matches": 0,
@@ -3346,12 +3346,12 @@
    "sh": "ebb806cd44f2df6ab830",
    "country": "ar",
    "clan": "^5gs^7",
-   "elo": 2413,
+   "elo": 2388,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2413,
-     "games": 1696
+     "ca": 2388,
+     "games": 1704
     },
     "bot": null
    },
@@ -3397,8 +3397,8 @@
        "kills": 0
       }
      },
-     "elo": 2413,
-     "qcGames": 1696
+     "elo": 2388,
+     "qcGames": 1704
     },
     "duel": {
      "matches": 0,
@@ -3937,12 +3937,12 @@
    "sh": "c0704a9f1c5adb2f8bda",
    "country": "cl",
    "clan": "^7wsR^3.^5-",
-   "elo": 2552,
+   "elo": 2553,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2552,
-     "games": 2772
+     "ca": 2553,
+     "games": 2774
     },
     "bot": null
    },
@@ -3998,8 +3998,8 @@
        "kills": 1
       }
      },
-     "elo": 2552,
-     "qcGames": 2772
+     "elo": 2553,
+     "qcGames": 2774
     },
     "duel": {
      "matches": 0,
@@ -4015,8 +4015,8 @@
      "acc": null,
      "medals": {},
      "weapons": {},
-     "elo": 1449,
-     "qcGames": 433
+     "elo": 1452,
+     "qcGames": 435
     },
     "ctf": {
      "matches": 0,
@@ -4385,12 +4385,12 @@
    "sh": "afe59e944e783f5398db",
    "country": "cl",
    "clan": null,
-   "elo": 1628,
+   "elo": 1644,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1628,
-     "games": 718
+     "ca": 1644,
+     "games": 720
     },
     "bot": null
    },
@@ -4450,8 +4450,8 @@
        "kills": 1
       }
      },
-     "elo": 1628,
-     "qcGames": 718
+     "elo": 1644,
+     "qcGames": 720
     },
     "ffa": {
      "matches": 1,
@@ -4801,12 +4801,12 @@
    "sh": "299fbc3ec1da42442980",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
-   "elo": 1498,
+   "elo": 1406,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1498,
-     "games": 1315
+     "ca": 1406,
+     "games": 1325
     },
     "bot": {
      "elo": 809.371840233631,
@@ -4873,8 +4873,8 @@
        "kills": 18
       }
      },
-     "elo": 1498,
-     "qcGames": 1315,
+     "elo": 1406,
+     "qcGames": 1325,
      "mov": {
       "r": 139,
       "v": 268,
@@ -5161,12 +5161,12 @@
    "sh": "8d294172a1ad6aa90978",
    "country": "ar",
    "clan": "^7rT^1!",
-   "elo": 1362,
+   "elo": 1471,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1362,
-     "games": 66
+     "ca": 1471,
+     "games": 68
     },
     "bot": null
    },
@@ -5223,8 +5223,8 @@
        "kills": 1
       }
      },
-     "elo": 1362,
-     "qcGames": 66,
+     "elo": 1471,
+     "qcGames": 68,
      "mov": {
       "r": 116,
       "v": 276,
@@ -5726,12 +5726,12 @@
    "sh": "58d5e76316acbdc3ef8f",
    "country": "cl",
    "clan": null,
-   "elo": 1718,
+   "elo": 1741,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1718,
-     "games": 534
+     "ca": 1741,
+     "games": 538
     },
     "bot": null
    },
@@ -5774,8 +5774,8 @@
        "kills": 4
       }
      },
-     "elo": 1718,
-     "qcGames": 534
+     "elo": 1741,
+     "qcGames": 538
     },
     "duel": {
      "matches": 0,
@@ -5879,12 +5879,12 @@
    "sh": "5462a4e0acf45b7b70f8",
    "country": "cl",
    "clan": "^7「Ɍ^0ʂ^7」",
-   "elo": 1946,
+   "elo": 1925,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1946,
-     "games": 2393
+     "ca": 1925,
+     "games": 2395
     },
     "bot": null
    },
@@ -5929,8 +5929,8 @@
        "kills": 2
       }
      },
-     "elo": 1946,
-     "qcGames": 2393
+     "elo": 1925,
+     "qcGames": 2395
     },
     "ctf": {
      "matches": 0,
@@ -6123,12 +6123,12 @@
    "sh": "463adf2c8492b1d677fa",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
-   "elo": 1776,
+   "elo": 1676,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1776,
-     "games": 2265
+     "ca": 1676,
+     "games": 2280
     },
     "bot": null
    },
@@ -6189,8 +6189,8 @@
        "kills": 0
       }
      },
-     "elo": 1776,
-     "qcGames": 2265,
+     "elo": 1676,
+     "qcGames": 2280,
      "mov": {
       "r": 141,
       "v": 290,
@@ -6905,12 +6905,12 @@
    "sh": "772b1edec17b2bb72e61",
    "country": "cl",
    "clan": "^7rT^1!",
-   "elo": 2157,
+   "elo": 2142,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2157,
-     "games": 1021
+     "ca": 2142,
+     "games": 1023
     },
     "bot": null
    },
@@ -6974,8 +6974,8 @@
        "kills": 0
       }
      },
-     "elo": 2157,
-     "qcGames": 1021,
+     "elo": 2142,
+     "qcGames": 1023,
      "mov": {
       "r": 157,
       "v": 286,
@@ -7360,12 +7360,12 @@
    "sh": "c839857b8fd2206e7192",
    "country": "cl",
    "clan": null,
-   "elo": 1661,
+   "elo": 1637,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1661,
-     "games": 4437
+     "ca": 1637,
+     "games": 4447
     },
     "bot": null
    },
@@ -7407,8 +7407,8 @@
        "kills": 4
       }
      },
-     "elo": 1661,
-     "qcGames": 4437
+     "elo": 1637,
+     "qcGames": 4447
     }
    },
    "lastPlayed": "2026-11-30T22:21:00Z",
@@ -8462,12 +8462,12 @@
    "sh": "0a4781bea759a8c7555b",
    "country": "cl",
    "clan": "^7wsR^3.^5-",
-   "elo": 2159,
+   "elo": 2146,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2159,
-     "games": 546
+     "ca": 2146,
+     "games": 547
     },
     "bot": null
    },
@@ -8524,8 +8524,8 @@
        "kills": 0
       }
      },
-     "elo": 2159,
-     "qcGames": 546,
+     "elo": 2146,
+     "qcGames": 547,
      "mov": {
       "r": 62,
       "v": 265,
@@ -8994,12 +8994,12 @@
    "sh": "3ffb2edbb4a76b6a7635",
    "country": "cl",
    "clan": "^2『^0Δ9^2』",
-   "elo": 1394,
+   "elo": 1263,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1394,
-     "games": 1205
+     "ca": 1263,
+     "games": 1213
     },
     "bot": {
      "elo": 815.1690445098775,
@@ -9070,8 +9070,8 @@
        "kills": 0
       }
      },
-     "elo": 1394,
-     "qcGames": 1205,
+     "elo": 1263,
+     "qcGames": 1213,
      "mov": {
       "r": 478,
       "v": 284,
@@ -9443,12 +9443,12 @@
    "sh": "c05af96363c4ef572072",
    "country": "cl",
    "clan": null,
-   "elo": 1978,
+   "elo": 1965,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1978,
-     "games": 1829
+     "ca": 1965,
+     "games": 1830
     },
     "bot": null
    },
@@ -9509,8 +9509,8 @@
        "kills": 1
       }
      },
-     "elo": 1978,
-     "qcGames": 1829,
+     "elo": 1965,
+     "qcGames": 1830,
      "mov": {
       "r": 40,
       "v": 309,
@@ -9782,12 +9782,12 @@
    "sh": "191aa606f9f925eff4b9",
    "country": "ar",
    "clan": "^6vzx.",
-   "elo": 2816,
+   "elo": 2819,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2816,
-     "games": 1785
+     "ca": 2819,
+     "games": 1787
     },
     "bot": null
    },
@@ -9848,8 +9848,8 @@
        "kills": 1
       }
      },
-     "elo": 2816,
-     "qcGames": 1785
+     "elo": 2819,
+     "qcGames": 1787
     },
     "ctf": {
      "matches": 0,
@@ -9915,12 +9915,12 @@
    "sh": "d3e5655fc11124d27da0",
    "country": "us",
    "clan": null,
-   "elo": 1470,
+   "elo": 1452,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1470,
-     "games": 384
+     "ca": 1452,
+     "games": 388
     },
     "bot": null
    },
@@ -9962,8 +9962,8 @@
        "kills": 4
       }
      },
-     "elo": 1470,
-     "qcGames": 384
+     "elo": 1452,
+     "qcGames": 388
     }
    },
    "lastPlayed": "2026-11-30T22:21:00Z",
@@ -10073,12 +10073,12 @@
    "sh": "37f0495586be2d1cba25",
    "country": "cl",
    "clan": "^7rT^1!",
-   "elo": 1648,
+   "elo": 1668,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1648,
-     "games": 1161
+     "ca": 1668,
+     "games": 1162
     },
     "bot": null
    },
@@ -10140,8 +10140,8 @@
        "kills": 2
       }
      },
-     "elo": 1648,
-     "qcGames": 1161,
+     "elo": 1668,
+     "qcGames": 1162,
      "mov": {
       "r": 526,
       "v": 289,
@@ -10981,12 +10981,12 @@
    "sh": "abe1fb243fee32f27ffe",
    "country": "ar",
    "clan": null,
-   "elo": 1253,
+   "elo": 1212,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1253,
-     "games": 63
+     "ca": 1212,
+     "games": 65
     },
     "bot": null
    },
@@ -11027,8 +11027,8 @@
      "acc": null,
      "medals": {},
      "weapons": {},
-     "elo": 1253,
-     "qcGames": 63
+     "elo": 1212,
+     "qcGames": 65
     },
     "ctf": {
      "matches": 0,
@@ -11757,12 +11757,12 @@
    "sh": "cb3440c74c153045e4a7",
    "country": "ar",
    "clan": "^5gs^7",
-   "elo": 1883,
+   "elo": 1852,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1883,
-     "games": 1296
+     "ca": 1852,
+     "games": 1304
     },
     "bot": null
    },
@@ -11821,8 +11821,8 @@
        "kills": 0
       }
      },
-     "elo": 1883,
-     "qcGames": 1296
+     "elo": 1852,
+     "qcGames": 1304
     },
     "duel": {
      "matches": 0,
@@ -12092,12 +12092,12 @@
    "sh": "f06a4788dcf9f53190ce",
    "country": "cl",
    "clan": "^1w4r |",
-   "elo": 2133,
+   "elo": 2131,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2133,
-     "games": 1233
+     "ca": 2131,
+     "games": 1235
     },
     "bot": null
    },
@@ -12144,8 +12144,8 @@
        "kills": 0
       }
      },
-     "elo": 2133,
-     "qcGames": 1233
+     "elo": 2131,
+     "qcGames": 1235
     }
    },
    "lastPlayed": "2026-11-18T19:56:00Z",
@@ -12421,12 +12421,12 @@
    "sh": "3dc5136427dcfd30cfae",
    "country": "cl",
    "clan": null,
-   "elo": 1580,
+   "elo": 1541,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1580,
-     "games": 2732
+     "ca": 1541,
+     "games": 2744
     },
     "bot": null
    },
@@ -12485,8 +12485,8 @@
        "kills": 0
       }
      },
-     "elo": 1580,
-     "qcGames": 2732
+     "elo": 1541,
+     "qcGames": 2744
     },
     "ra3": {
      "matches": 3,
@@ -12721,12 +12721,12 @@
    "sh": "24751bf8c01a223a683e",
    "country": "cl",
    "clan": "^6vzx.",
-   "elo": 2152,
+   "elo": 2163,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2152,
-     "games": 2474
+     "ca": 2163,
+     "games": 2477
     },
     "bot": null
    },
@@ -12787,8 +12787,8 @@
        "kills": 2
       }
      },
-     "elo": 2152,
-     "qcGames": 2474,
+     "elo": 2163,
+     "qcGames": 2477,
      "mov": {
       "r": 194,
       "v": 256,
@@ -13102,12 +13102,12 @@
    "sh": "771ac745a96aa17ccc19",
    "country": "cl",
    "clan": null,
-   "elo": 1866,
+   "elo": 1876,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1866,
-     "games": 417
+     "ca": 1876,
+     "games": 420
     },
     "bot": null
    },
@@ -13155,8 +13155,8 @@
        "kills": 10
       }
      },
-     "elo": 1866,
-     "qcGames": 417,
+     "elo": 1876,
+     "qcGames": 420,
      "mov": {
       "r": 62,
       "v": 266,
@@ -13740,12 +13740,12 @@
    "sh": "55fd84ac4a1b29438984",
    "country": "cl",
    "clan": null,
-   "elo": 2748,
+   "elo": 2758,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2748,
-     "games": 832
+     "ca": 2758,
+     "games": 834
     },
     "bot": null
    },
@@ -13789,8 +13789,8 @@
        "kills": 6
       }
      },
-     "elo": 2748,
-     "qcGames": 832
+     "elo": 2758,
+     "qcGames": 834
     },
     "duel": {
      "matches": 0,
@@ -14403,12 +14403,12 @@
    "sh": "e8b8cdd6d5769053cb9f",
    "country": "cl",
    "clan": "^2<^6))^2><",
-   "elo": 2580,
+   "elo": 2608,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2580,
-     "games": 1636
+     "ca": 2608,
+     "games": 1644
     },
     "bot": null
    },
@@ -14467,8 +14467,8 @@
        "kills": 0
       }
      },
-     "elo": 2580,
-     "qcGames": 1636
+     "elo": 2608,
+     "qcGames": 1644
     },
     "duel": {
      "matches": 0,
@@ -15106,12 +15106,12 @@
    "sh": "7208d897542dfef60f9e",
    "country": "cl",
    "clan": "^7rT^1!",
-   "elo": 1398,
+   "elo": 1402,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1398,
-     "games": 2360
+     "ca": 1402,
+     "games": 2363
     },
     "bot": null
    },
@@ -15160,8 +15160,8 @@
        "kills": 0
       }
      },
-     "elo": 1398,
-     "qcGames": 2360
+     "elo": 1402,
+     "qcGames": 2363
     },
     "ctf": {
      "matches": 0,
@@ -15531,12 +15531,12 @@
    "sh": "bdc9f659d140f370eb41",
    "country": "cl",
    "clan": "^7wsR^3.^5-",
-   "elo": 2545,
+   "elo": 2550,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2545,
-     "games": 1937
+     "ca": 2550,
+     "games": 1940
     },
     "bot": null
    },
@@ -15589,8 +15589,8 @@
        "kills": 0
       }
      },
-     "elo": 2545,
-     "qcGames": 1937,
+     "elo": 2550,
+     "qcGames": 1940,
      "mov": {
       "r": 62,
       "v": 247,
@@ -17313,12 +17313,12 @@
    "sh": "ef6e3f62e77b2149292a",
    "country": "cl",
    "clan": "^1«^7M^1g^7L^1»",
-   "elo": 1819,
+   "elo": 1762,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1819,
-     "games": 1787
+     "ca": 1762,
+     "games": 1791
     },
     "bot": null
    },
@@ -17369,8 +17369,8 @@
        "kills": 2
       }
      },
-     "elo": 1819,
-     "qcGames": 1787,
+     "elo": 1762,
+     "qcGames": 1791,
      "mov": {
       "r": 19,
       "v": 296,
@@ -32050,7 +32050,7 @@
    "role": "Miembro",
    "verified": true,
    "clan": "^2『^0Δ9^2』",
-   "elo": 1394,
+   "elo": 1263,
    "bot": {
     "elo": 815.1690445098775,
     "rango": 0,
@@ -32066,7 +32066,7 @@
    "role": "Miembro",
    "verified": true,
    "clan": "^2『^0Δ9^2』",
-   "elo": 1776,
+   "elo": 1676,
    "bot": null
   },
   {
@@ -32096,7 +32096,7 @@
    "role": "Miembro",
    "verified": true,
    "clan": "^2『^0Δ9^2』",
-   "elo": 1498,
+   "elo": 1406,
    "bot": {
     "elo": 809.371840233631,
     "rango": 0,
