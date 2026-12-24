@@ -624,17 +624,26 @@ function tabla() {
     || `<tr><td colspan="13" class="muted">${P.length ? 'Nadie con ese nombre.' : 'Todavía no hay jugadores en esta temporada.'}</td></tr>`}</tbody></table>`;
 }
 
-// ===== Partidas recientes: examen de rango (dorado) o casual (azul); al tocar una, el detalle del match como en Amistosos =====
+// ===== Partidas recientes: reto (dorado) o casual (azul); al tocar una, el detalle del match como en Amistosos =====
 // Datos: botTraining.history (bot_web.py). El bot no deja estadísticas propias: su fila se calcula con lo de los humanos.
 let rf = 'all', rn = 20;
 const scb2 = n => n == null ? '—' : n < 0 ? 'abandonó' : n;
-const kindOf = m => m.exam ? 'ex' : 'ca';
+// La calibración (3 matches contra el escalón 5) llega sin marca desde el servidor. Solo se rotula a quien ya tiene escalón:
+// en la temporada no hay otra forma de conseguirlo, así que sus 3 primeras contra el 5 fueron ese reto.
+function calib(m) {
+  if (enPre || m.exam || m.badge || m.level !== 5 || m.levelSrc !== 'registro' || m.bots !== 1 || m.players.length !== 1 || m.players[0].quit) return 0;
+  const id = m.players[0].id, p = (B.players || []).find(x => x.id === id); if (!p || !p.rank) return 0;
+  const L = (B.history || []).filter(x => !x.exam && !x.badge && x.level === 5 && x.levelSrc === 'registro' && x.bots === 1 && x.players.length === 1 && x.players[0].id === id && !x.players[0].quit).sort((a, b) => a.date < b.date ? -1 : 1);
+  const i = L.indexOf(m) + 1; return L.length >= 3 && i <= 3 ? i : 0;
+}
+const esReto = m => !!(m.exam || m.badge || calib(m));
+const kindOf = m => esReto(m) ? 'ex' : 'ca';
 function lvTxt(m) {
   if (!m.level) return '<span class="srv" title="Antes del 1 de diciembre el nivel dependía del rango de cada uno y la partida no lo dejó guardado">nivel sin dato</span>';
   return `<b>Bot escalón ${m.level} · ${esc(escNombre(m.level))}</b>${nivel(m.level)}${m.badge ? ' ' + chip(m.badge) : ''}${m.levelSrc === 'servidor' ? '<span class="srv" title="Desde el 1 de diciembre el servidor de entrenamiento juega siempre contra el bot del clan (escalón 9, Maestro I); esta partida no lo dejó guardado">escalón por defecto del servidor</span>' : ''}`;
 }
 // Examen: bot contra la persona que lo toma. Casual: por equipo (rojo / azul), con los bots en su equipo.
-const porEquipo = m => !m.exam && m.scoreRed !== undefined && m.players.some(j => j.team != null);
+const porEquipo = m => !m.exam && !calib(m) && m.scoreRed !== undefined && m.players.some(j => j.team != null);
 function matchDetail(m) {
   const H = m.players, sum = (L, k) => L.reduce((a, j) => a + (j[k] || 0), 0);
   const res = w => w == null ? '—' : `<span class="res ${w ? 'W' : 'L'}">${w ? 'GANÓ' : 'PERDIÓ'}</span>`;
@@ -675,7 +684,7 @@ function matchDetail(m) {
   const wt = {}; H.forEach(j => Object.entries(j.w || {}).forEach(([k, w]) => { if (w[2] > 0 && (!wt[k] || w[0] > wt[k].acc)) wt[k] = {acc: w[0], kills: w[1], dmg: w[2], name: j.name}; }));
   const gano = m.badge && BADGE(m.badge) ? ` · ganó la insignia ${esc(BADGE(m.badge).name)}${m.badgeData ? ` (${esc(m.badgeData)})` : ''}` : '';
   const tipo = m.exam ? `Reto · bot escalón ${m.level}${m.rankUp ? ` · ganó y subió a ${esc(m.rankUp)}` : ''}${gano}`
-    : `${m.badge ? 'Reto' : 'Casual'} · ${m.level ? `bot escalón ${m.level} (${esc(escNombre(m.level))})${m.levelSrc === 'servidor' ? ' (por defecto del servidor)' : ''}` : 'escalón del bot sin dato'}${gano}`;
+    : `${calib(m) ? `Reto · calibración ${calib(m)} de 3` : m.badge ? 'Reto' : 'Casual'} · ${m.level ? `bot escalón ${m.level} (${esc(escNombre(m.level))})${m.levelSrc === 'servidor' ? ' (por defecto del servidor)' : ''}` : 'escalón del bot sin dato'}${gano}`;
   const tl = porEquipo(m) ? ['Equipo rojo', 'Equipo azul'] : ['Bot', 'Humanos'];
   return `<div class="head"><div>
       <div class="eyebrow">${fecha(m.date)} · ${esc(m.server || 'Entrenamiento')} · ${esc((m.mode || '').toUpperCase())} · ${dur(m.duration)}</div>
@@ -695,18 +704,18 @@ function quienes(m) {
   return `${lado(R, m.botsRed, '#ff8a7d')} vs ${lado(A, m.botsBlue, '#8cc4ff')}`;
 }
 function recientes() {
-  const H = B.history || [], nEx = H.filter(m => m.exam).length;
+  const H = B.history || [], nEx = H.filter(esReto).length;
   const L = H.filter(m => rf === 'all' || kindOf(m) === rf);
   const row = m => { const j = m.players.find(x => x.won != null) || m.players[0] || {};
-    return `<details class="rm ${m.exam ? 'ex' : ''}" data-n="${m.n}"><summary>
-      <span class="kind">${m.exam ? 'EXAMEN' : 'CASUAL'}</span>
+    return `<details class="rm ${esReto(m) ? 'ex' : ''}" data-n="${m.n}"><summary>
+      <span class="kind">${esReto(m) ? 'RETO' : 'CASUAL'}</span>
       <span class="when">${fecha(m.date)}</span>
-      <span class="mapb"><span class="map">${esc(m.map)}</span><br><span class="det">${quienes(m)} · ${dur(m.duration)}${m.rankUp ? ` · <b style="color:#ffcf6a">subió a ${esc(m.rankUp)}</b>` : ''}</span></span>
+      <span class="mapb"><span class="map">${esc(m.map)}</span><br><span class="det">${quienes(m)} · ${dur(m.duration)}${calib(m) ? ` · <b style="color:#ffcf6a">calibración ${calib(m)} de 3</b>` : ''}${m.rankUp ? ` · <b style="color:#ffcf6a">subió a ${esc(m.rankUp)}</b>` : ''}</span></span>
       <span class="lv">${lvTxt(m)}</span>
       ${porEquipo(m) ? `<span class="sc"><span class="r" title="Equipo rojo">${scb2(m.scoreRed)}</span><span class="dim">–</span><span class="b" title="Equipo azul">${scb2(m.scoreBlue)}</span></span>`
         : `<span class="sc"><span class="r" title="Bot">${scb2(m.scoreBot)}</span><span class="dim">–</span><span class="b" title="Humanos">${scb2(m.scoreHum)}</span></span>`}
       ${j.won == null ? '<span class="res0"></span>' : `<span class="res ${j.won ? 'W' : 'L'}">${j.won ? 'GANÓ' : 'PERDIÓ'}</span>`}</summary><div class="rmx"></div></details>`; };
-  return `<div class="rflt">${[['all', 'Todas', H.length], ['ex', 'Exámenes', nEx], ['ca', 'Casuales', H.length - nEx]].map(([k, n, c]) =>
+  return `<div class="rflt">${[['all', 'Todas', H.length], ['ex', 'Retos', nEx], ['ca', 'Casuales', H.length - nEx]].map(([k, n, c]) =>
       `<button type="button" data-f="${k}" class="${rf === k ? 'on' : ''}">${n}<i>${c}</i></button>`).join('')}</div>
     <div class="rlist">${L.slice(0, rn).map(row).join('') || '<div class="box empty">Todavía no hay partidas de este tipo.</div>'}</div><div class="pleg-hint"></div>
     ${L.length > rn ? `<button type="button" class="rmore">Ver ${Math.min(20, L.length - rn)} más · quedan ${L.length - rn}</button>` : ''}`;
@@ -871,9 +880,9 @@ function render() {
     <div class="tw" id="tbl">${tabla()}</div><div class="pleg-hint"></div>
     <p class="note">Nivel ganado: el escalón más alto (1 a 12) al que le ganó al bot en cualquier match de la ${enPre ? 'pretemporada (lo de antes del 10 de diciembre, de 5 niveles, se pasó a la escala de 12)' : 'temporada'}. Escalón: sube con <b>!reto</b>, ganándole al escalón siguiente; desde la Temporada 1 hay que ganar y cumplir su insignia en ese match (Novato I/II, Aprendiz I/II, Soldado I/II, Veterano I/II, Maestro I/II, Gran Maestro I/II). Toca un jugador para ver todas sus partidas contra el bot. % de victoria y líderes solo cuentan a quienes tienen ${MIN} partidas o más.</p></section>
 
-  ${(B.history || []).length ? `<section class="sec" id="recientes"><h2>Partidas recientes <small><span style="color:#ffcf6a">dorado = reto o examen</span> · <span style="color:#9fd0ff">azul = casual</span> · toca una para ver el detalle del match</small></h2>
+  ${(B.history || []).length ? `<section class="sec" id="recientes"><h2>Partidas recientes <small><span style="color:#ffcf6a">dorado = reto</span> · <span style="color:#9fd0ff">azul = casual</span> · toca una para ver el detalle del match</small></h2>
     <div id="rec">${recientes()}</div>
-    <p class="note">Marcador: en los exámenes <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humano</span>; en las casuales <span style="color:#ff6b5b">equipo rojo</span> – <span style="color:var(--blue)">equipo azul</span>, con los bots en su equipo. Reto = <b>!reto</b> (o !examen) contra el escalón siguiente al tuyo: para subir, gana y cumple su insignia. Casual = cualquier otra partida contra el bot; si nadie eligió otro, es el ${enPre ? 'escalón 9 (Maestro I)' : 'escalón 10 (Maestro II)'}. El bot no deja estadísticas propias: su fila (≈) sale de lo que hicieron y recibieron los humanos del otro equipo (si hay humanos en los dos equipos, queda sin stats).</p></section>` : ''}
+    <p class="note">Marcador: en los retos <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humano</span>; en las casuales <span style="color:#ff6b5b">equipo rojo</span> – <span style="color:var(--blue)">equipo azul</span>, con los bots en su equipo. Reto = <b>!reto</b>: primero 3 matches de calibración contra el escalón 5 y después el escalón siguiente al tuyo; para subir, gana y cumple su insignia. Casual = cualquier otra partida contra el bot; si nadie eligió otro, es el ${enPre ? 'escalón 9 (Maestro I)' : 'escalón 10 (Maestro II)'}. El bot no deja estadísticas propias: su fila (≈) sale de lo que hicieron y recibieron los humanos del otro equipo (si hay humanos en los dos equipos, queda sin stats).</p></section>` : ''}
 
   ${P.length ? `<div class="sec">
     <section><h2>Más activos <small>partidas ganadas y perdidas</small></h2>

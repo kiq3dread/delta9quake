@@ -17,6 +17,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 **Jugar online: los servidores en una tabla verde, estilo servidor de Quake (`api/_beta/jugar.html`, `online.js?v=19`)**
 - La lista va en un cuadro verde de consola: luz de encendido, modo, mapa, estado, jugadores con barritas y ping. Arriba, cuántos servidores hay en línea y cuánta gente. En celular se ocultan modo y estado.
 
+**Bot: las partidas de `!reto` ya no salen como casual (`bot.html`)**
+- «Examen» pasa a llamarse «Reto». Las 3 primeras partidas contra el escalón 5 de quien ya tiene escalón salen como «Reto · calibración 1, 2 o 3 de 3». A quien va a medias de la calibración todavía no se le puede marcar: el servidor no manda ese dato (`bot_web.py`).
+
 **Simulador: cada frag suena a caja registradora antigua (`sonido.js?v=22`)**
 - Reemplaza al palitroque, que sonaba a huesos raspados. Palanca, dos golpes de campanilla («chin chin») y el cajón que salta con monedas. Hecho por código, sin grabaciones de terceros.
 
