@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Portada: arte un poco más arriba, centrado en la primera pantalla (`index.html`, `img/banner-thc8.webp`)**
+- En computador el arte sube 4vw (unos 77 px en 1920): el logo y el letrero quedan al centro de la primera pantalla y los botones, más cerca.
+- `banner-thc8.webp` reemplaza a `banner-thc7.webp` (borrado): es el mismo arte con el demonio algo más chico y más abajo, para que el menú no lo tape.
+
 **Portada: arte nuevo del clan, completo a todo el ancho y todo el alto (`index.html`, `img/banner-thc7.webp`)**
 - Reemplaza a `banner-thc6.webp` (borrado). Es la versión de los soldados con habano, en 2560×1440 y con sus colores originales, sin oscurecer ni recortar.
 - En computador y tablet la cabecera mide 16:9 (`56.25vw`): ya no se recorta el cielo cuando la ventana es baja, así que en pantallas bajas los botones quedan un poco más abajo. Solo se funde el borde de abajo con la página.
