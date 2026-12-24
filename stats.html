@@ -978,7 +978,7 @@ function setMode(m) {
   document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   kpis();
 }
-let D, byName = {}, byId = {}, sortKey = 'elo', sortDir = -1, query = '', onlyD9 = true;
+let D, byName = {}, byId = {}, sortKey = 'elo', sortDir = -1, query = '';
 
 const W = () => D.weaponNames || {};
 // ===== Nivel de skill: suma de los 6 atributos del hexágono (máx. 594), con color por rango =====
@@ -1183,7 +1183,7 @@ function vRanking() {
     ['dpr','Daño/ronda','n'],['kd','K/D','n'],['acc','Precisión','n'],['best','Mejor arma',''],['form','Forma','']];
   const val = {elo:p=>p.elo, skill:p=>skillOf(p), qcg:p=>p.ratings?.quakeclub?.games, wl:p=>p.wins, wr:p=>p.wins+p.losses ? p.wins/(p.wins+p.losses) : null,
     dpr, kd, acc:p=>p.acc, name:p=>p.name.toLowerCase()};
-  let L = PLAYERS.filter(p => (!onlyD9 || played(p)) && p.name.toLowerCase().includes(query));
+  let L = PLAYERS.filter(p => p.name.toLowerCase().includes(query));
   const f = val[sortKey] || val.elo;
   L.sort((a,b) => { const x=f(a), y=f(b); if (x==null) return 1; if (y==null) return -1; return (x>y?1:x<y?-1:0)*sortDir; });
   // Con puesto solo quien tiene season.minRounds rondas en el modo; el resto va abajo, sin puesto
@@ -1223,14 +1223,12 @@ function vRanking() {
     ${skLegend()}
     <div class="tools">
       <label class="search"><span class="dim">⌕</span><input id="q" type="search" placeholder="Buscar jugador" value="${esc(query)}" autocomplete="off"></label>
-      <button class="chip ${onlyD9?'on':''}" id="f1">Jugaron en Delta 9</button>
-      <button class="chip ${!onlyD9?'on':''}" id="f2">Todos</button>
       <span class="sortby">Ordenar por:
         <button class="chip ${sortKey==='elo'?'on':''}" data-sort="elo">ELO</button>
         <button class="chip ${sortKey==='skill'?'on':''}" data-sort="skill">Skill</button></span>
     </div>
     <div class="tw"><table class="rk"><thead><tr>${cols.map(([k,t,c]) => `<th class="${c} ${k===sortKey?'sorted':''}" ${['pos','form','best'].includes(k)?'':`data-k="${k}"`}>${t}${k===sortKey?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead>
-    <tbody>${rows || `<tr><td colspan="12" class="empty">${query ? `Nadie coincide con “${esc(query)}”.` : `Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores. Toca «Todos» para ver el ELO de ${modo.toUpperCase()} en QuakeClub.`}</td></tr>`}</tbody></table></div>
+    <tbody>${rows || `<tr><td colspan="12" class="empty">${query ? `Nadie coincide con “${esc(query)}”.` : `Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores.`}</td></tr>`}</tbody></table></div>
     <p class="note">Precisión: disparos acertados sobre disparos hechos, todas las armas. Mejor arma: con la que más kills hizo. Daño/ronda y K/D: solo partidas sin bots.</p></section>`;
 }
 
@@ -1955,8 +1953,6 @@ function bind() {
     const esc1 = e => { if (e.key === 'Escape') close(); };
     app.querySelector('[data-ckopen]').onclick = () => { ckm.hidden = false; document.addEventListener('keydown', esc1); ckm.querySelector('.ckx').focus(); };
     ckm.onclick = e => { if (e.target === ckm || e.target.closest('[data-ckclose]')) close(); }; }
-  const f1 = document.getElementById('f1'), f2 = document.getElementById('f2');
-  if (f1) { f1.onclick = () => { onlyD9 = true; render(); }; f2.onclick = () => { onlyD9 = false; render(); }; }
   app.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.hash = 'p-' + tr.dataset.id; });
   app.querySelectorAll('tr[data-m]').forEach(tr => tr.onclick = () => location.hash = 'm-' + tr.dataset.m);
 }
