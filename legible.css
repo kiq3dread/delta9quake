@@ -1,0 +1,9 @@
+/* Mejoras de lectura (24-12-2026). No cambia el diseño ni el orden: contraste, fondo detrás del texto y menos movimiento. */
+:root{--muted:#b3b9c2;--dim:#8d939d;--card:rgba(19,22,27,.88);--card2:rgba(25,29,35,.92);--bg2:rgba(15,17,22,.82)}
+.bgfix::after{background:linear-gradient(180deg,rgba(11,12,15,.68),rgba(11,12,15,.77) 30%,rgba(11,12,15,.77) 85%,rgba(11,12,15,.86)),radial-gradient(ellipse at center,transparent 45%,rgba(11,12,15,.5) 100%)}
+/* quietos: rayos del menú, letras que tiemblan y barrido de la barra de servidores (la barra sigue pasando, más lenta) */
+.nav a+a::before,.brand .g,.brand .g::before,.brand .g::after,.livebar::after,.lb-head .lb-live{animation:none!important}
+.livebar .lb-run{animation-duration:80s!important}
+/* celular: Discord, Reclutamiento y Chat quedan solo con su icono, para no tapar los datos */
+@media (max-width:760px){.side-tabs .dc-tab span,.dc9-tab>span:not([class]){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.mrow .when{white-space:nowrap;font-size:.75rem}

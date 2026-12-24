@@ -10,6 +10,9 @@
 //   GET  /api/peleas?chat=vivos                 → { vivos: [{ u, n, a, p, c }] }   quién tuvo la página abierta en los últimos 3 minutos
 //   GET  /api/peleas?chat=hoy                   → { hoy: [{ u, n, a, p, c, t }] }   quién abrió la página hoy (día de Chile) con sesión; t: la última vez.
 //                                                   Quien elige no aparecer sale también de esta lista
+//   GET  /api/peleas?chat=semana              → { semana: [{ u, n, a, p, c, t }], desde }   lo mismo, últimos 7 días; desde = las 00:00 de hoy
+//   GET  /api/peleas?chat=resumen             → { hoy, semana, visitasHoy, visitasTotal }    solo cantidades, sin sesión
+//   POST /api/peleas?chat=1 { visita: 1 }      → { ok }      cuenta una visita (máximo una cada 30 min por conexión; la IP no se guarda)
 //   GET  /api/peleas?chat=dm&con=<u>            → { mensajes: [{ i, t, u, m }], el, bloqueado }   una conversación privada (la mía con u)
 //   POST /api/peleas?chat=1 { para: "<u>", m }  → { mensaje }     mensaje privado
 //   POST /api/peleas?chat=1 { bloquear: "<u>", si } → { bloqueado }   la persona bloqueada no puede escribirte
@@ -24,6 +27,8 @@ const stats = require('../../stats.json');
 const CLAVE = 'd9:chat', GUARDA = 100, MUESTRA = 60, LARGO = 240, ESPERA = 3;
 const VIVOS = 'd9:chat:vivos', PERFIL = 'd9:chat:perfil', VENTANA = 180000, GUARDA_DM = 100, MUESTRA_DM = 60, DIAS30 = 30 * 86400;
 const DM = (a, b) => 'd9:chat:dm:' + [a, b].sort().join(':'), ULT = (u) => 'd9:chat:ult:' + u, BLOQ = (u) => 'd9:chat:bloq:' + u;
+const VISITAS = 'd9:visitas:total', DIAS7 = 7 * 86400000;
+const diaChile = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(Date.now());      // 2026-12-24
 const esCodigo = (x) => typeof x === 'string' && /^[0-9a-f]{12}$/.test(x);
 const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
 const codigo = (sid) => crypto.createHmac('sha256', process.env.SESSION_SECRET).update('chat:' + sid).digest('hex').slice(0, 12);
@@ -71,20 +76,25 @@ module.exports = async (req, res) => {
         const s = readSession(req);
         return fin(200, s ? { logged: true, u: codigo(s.sid), clan: miembros().has(s.sid) } : { logged: false });
       }
-      if (que === 'vivos' || que === 'hoy' || que === 'dm') {
+      if (que === 'resumen') {
+        if (!configured) return fin(200, { configured });
+        const [hoy, semana, vh, vt] = await redis([['ZCOUNT', VIVOS, inicioDia(), '+inf'], ['ZCOUNT', VIVOS, Date.now() - DIAS7, '+inf'], ['GET', 'd9:visitas:' + diaChile()], ['GET', VISITAS]]);
+        return fin(200, { configured, hoy: +hoy || 0, semana: +semana || 0, visitasHoy: +vh || 0, visitasTotal: +vt || 0 }, 'public, max-age=0, s-maxage=60');
+      }
+      if (['vivos', 'hoy', 'semana', 'dm'].includes(que)) {
         const s = readSession(req);
         if (!s) return fin(401, { error: 'Inicia sesión con Steam' });
-        if (!configured) return fin(200, { configured, vivos: [], hoy: [], mensajes: [] });
+        if (!configured) return fin(200, { configured, vivos: [], hoy: [], semana: [], mensajes: [] });
         const u = codigo(s.sid);
         if (que === 'vivos') {
           const [us] = await redis([['ZREVRANGEBYSCORE', VIVOS, '+inf', Date.now() - VENTANA, 'LIMIT', 0, 100]]);
           const l = (us || []).length ? (await redis([['HMGET', PERFIL, ...us]]))[0] : [];
           return fin(200, { configured, vivos: (l || []).map(lee).filter((x) => x && esCodigo(x.u)) });
         }
-        if (que === 'hoy') {                           // la misma lista de Conectados, desde las 00:00; aquí se limpia lo de ayer
-          const desde = inicioDia(), [, z] = await redis([['ZREMRANGEBYSCORE', VIVOS, '-inf', '(' + (desde - VENTANA)], ['ZREVRANGEBYSCORE', VIVOS, '+inf', desde, 'WITHSCORES', 'LIMIT', 0, 200]]);
+        if (que === 'hoy' || que === 'semana') {       // la misma lista de Conectados, desde las 00:00 o de los últimos 7 días; aquí se limpia lo más viejo
+          const hoy0 = inicioDia(), desde = que === 'hoy' ? hoy0 : Date.now() - DIAS7, [, z] = await redis([['ZREMRANGEBYSCORE', VIVOS, '-inf', '(' + (Date.now() - DIAS7 - VENTANA)], ['ZREVRANGEBYSCORE', VIVOS, '+inf', desde, 'WITHSCORES', 'LIMIT', 0, 200]]);
           const us = pares(z), l = us.length ? (await redis([['HMGET', PERFIL, ...us.map((x) => x[0])]]))[0] : [];
-          return fin(200, { configured, hoy: us.map(([, t], i) => ({ ...lee((l || [])[i]), t: +t })).filter((x) => esCodigo(x.u)) });
+          return fin(200, { configured, desde: hoy0, [que]: us.map(([, t], i) => ({ ...lee((l || [])[i]), t: +t })).filter((x) => esCodigo(x.u)) });
         }
         const el = q.get('con');
         if (!esCodigo(el) || el === u) return fin(400, { error: 'Conversación no válida' });
@@ -98,10 +108,18 @@ module.exports = async (req, res) => {
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return fin(405, { error: 'método no permitido' }); }
 
     if (req.headers.origin !== origin(req)) return fin(403, { error: 'origen no permitido' });   // solo desde nuestra página
+    let c; try { c = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { c = null; }
+    if (c && c.visita) {                             // una visita: también cuenta a quien no entra con Steam
+      if (!configured) return fin(200, { configured });
+      const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+      const quien = crypto.createHmac('sha256', token).update('visita:' + ip).digest('hex').slice(0, 16), dia = 'd9:visitas:' + diaChile();
+      const [nueva] = await redis([['SET', 'd9:visitas:freno:' + quien, '1', 'NX', 'EX', 1800]]);
+      if (nueva) await redis([['INCR', VISITAS], ['INCR', dia], ['EXPIRE', dia, 3 * 86400]]);
+      return fin(200, { ok: !!nueva });
+    }
     const s = readSession(req);
     if (!s) return fin(401, { error: 'Inicia sesión con Steam para escribir' });
     if (!configured) return fin(503, { configured, error: 'Falta conectar la base de datos' });
-    let c; try { c = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { c = null; }
     const u = codigo(s.sid), clan = miembros().has(s.sid);
 
     if (c && c.hola) {                               // estoy en la página: aparezco en Conectados (salvo oculto) y veo mis privados

@@ -2,6 +2,17 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-24
+
+**Todo el sitio: más fácil de leer, sin cambiar el diseño ni el orden (`legible.css` nuevo, las cuatro páginas)**
+- La letra más chica sube de tamaño y los grises se aclaran. Los cuadros y el fondo son un poco más oscuros detrás del texto.
+- Se quedan quietos los rayos del menú y el nombre del sitio; la barra de servidores pasa más lento.
+- En celular, Chat, Discord y Reclutamiento muestran solo su icono.
+
+**Conectados y visitas, en el menú oculto del chat (`api/_lib/chat.js`, `chat.js?v=7`)**
+- El icono del clan muestra visitas de hoy y totales, y quiénes se conectaron hoy y en 7 días (los nombres, con sesión de Steam).
+- Las visitas empiezan a contarse al publicar, máximo una cada 30 minutos por conexión. La IP no se guarda, solo un resumen cifrado que se borra solo.
+
 ## 2026-12-23
 
 **Portada: arte un poco más arriba, centrado en la primera pantalla (`index.html`, `img/banner-thc8.webp`)**

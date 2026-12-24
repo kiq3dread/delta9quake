@@ -102,6 +102,8 @@
 .dc9-hoy .dc9-u{padding:.35rem .4rem}.dc9-hoy .dc9-u .d9k-av{width:34px;height:34px;font-size:14px}
 .dc9-hoy .dc9-u.d9k-yo{cursor:default}.dc9-hoy .dc9-u.d9k-yo:hover{background:none}
 .dc9-hoy .dc9-v{margin:1.1rem .6rem}
+.dc9-res{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.45rem .2rem .5rem}.dc9-res span{padding:.5rem .7rem;border-radius:8px;background:rgba(255,255,255,.05);font-size:12px;color:var(--gris)}.dc9-res b{display:block;font:700 20px/1.2 var(--disp);color:#fff}
+.dc9-ran{display:flex;gap:.4rem;margin:0 .2rem .4rem}.dc9-ran button{flex:1;padding:.4rem;border:1px solid var(--line2);border-radius:8px;background:none;color:var(--gris);font:600 13px var(--disp);cursor:pointer}.dc9-ran button[aria-pressed="true"]{background:rgba(74,222,107,.14);border-color:#4ade6b;color:#fff}
 .dc9-top .d9k-av{width:36px;height:36px;font-size:15px}
 .dc9-ti{flex:1;min-width:0}
 .dc9-ti h2{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15px var(--disp);letter-spacing:.06em;text-transform:none;color:#fff}
@@ -241,7 +243,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   const RELOJ = svg('<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>');
   const VISTO = '<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5.5 4.5 8.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ABAJO = svg('<path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>');
-  const CLAN = '<button type="button" class="d9k-clan" aria-label="Quién se conectó hoy" title="Quién se conectó hoy" aria-expanded="false" aria-controls="dc9-hoy"><img src="/img/thc-icon-112.webp" width="44" height="35" alt=""></button>';
+  const CLAN = '<button type="button" class="d9k-clan" aria-label="Quién se conectó" title="Quién se conectó" aria-expanded="false" aria-controls="dc9-hoy"><img src="/img/thc-icon-112.webp" width="44" height="35" alt=""></button>';
   const raiz = document.createElement('div'); raiz.id = 'd9chat';
   raiz.innerHTML = `<button type="button" class="dc9-tab" aria-label="Abrir el chat" title="Chat de la página">${GLOBO}<span>Chat</span><b hidden></b></button>
 <section class="dc9" role="dialog" aria-label="Chat de Delta 9" data-v="general" hidden>
@@ -249,7 +251,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
     <div class="dc9-top"><button type="button" class="d9k-x d9k-atras" aria-label="Volver" hidden>${ATRAS}</button><span class="d9k-cara">${CLAN}</span><div class="dc9-ti"><h2>Chat Δ9</h2><small></small></div><button type="button" class="d9k-x d9k-bloq" hidden></button><button type="button" class="d9k-x d9k-cerrar" aria-label="Cerrar el chat">${CERRAR}</button></div>
     <div class="dc9-t" role="tablist" aria-label="Partes del chat"><button type="button" role="tab" data-v="general" aria-selected="true">General <span class="d9k-b" hidden></span></button><button type="button" role="tab" data-v="vivos" aria-selected="false">Conectados <span class="d9k-b d9k-gris" hidden></span></button><button type="button" role="tab" data-v="privados" aria-selected="false">Privados <span class="d9k-b" hidden></span></button></div>
   </div>
-  <div class="dc9-hoy" id="dc9-hoy" role="region" aria-label="Se conectaron hoy" tabindex="-1" hidden></div>
+  <div class="dc9-hoy" id="dc9-hoy" role="region" aria-label="Se conectaron" tabindex="-1" hidden></div>
   <div class="dc9-l" role="log" aria-live="polite" tabindex="0" aria-label="Mensajes"><p class="dc9-v">Cargando…</p></div>
   <div class="dc9-p"><button type="button" class="dc9-n" aria-label="Bajar a los mensajes nuevos" hidden>${ABAJO}</button><div class="d9k-pie"></div></div>
 </section>`;
@@ -351,23 +353,28 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
       + (VIVOS === null ? '<p class="dc9-v">Cargando…</p>' : otros.length ? `<p class="dc9-sub">En línea · ${otros.length}</p>` + otros.map(x => `<button type="button" class="dc9-u" data-u="${esc(x.u)}">${foto(x, true)}<span class="d9k-tx"><span><b>${esc(x.n)}</b>${insignia(x)}</span><small class="d9k-on">en línea</small></span><aside>${SOBRE}</aside></button>`).join('')
         : `<div class="dc9-v">${dib.ping}<br>No hay nadie más conectado ahora.<br>Aquí aparecen los que tienen la página abierta con Steam.</div>`);
   }
-  function pintarHoy(falla) {                                                     // el menú oculto del icono del clan
-    const l = HOY || [], fila = x => {
-      const yo = x.u === YO.u, on = enLinea(x.u), dentro = `${foto(x, on)}<span class="d9k-tx"><span><b>${esc(x.n)}</b>${insignia(x)}</span><small${on ? ' class="d9k-on"' : ''}>${on ? 'en línea' : 'última vez ' + hora(x.t)}</small></span>`;
+  let RES = null, RANGO = 'hoy', DESDE = 0;
+  const cifra = v => v == null ? '—' : Number(v).toLocaleString('es-CL');
+  function pintarHoy(falla) {                                                     // el menú oculto del icono del clan: resumen y quién se conectó
+    const todos = HOY || [], deHoy = todos.filter(x => x.t >= DESDE), l = RANGO === 'hoy' ? deHoy : todos, fila = x => {
+      const yo = x.u === YO.u, on = enLinea(x.u), dentro = `${foto(x, on)}<span class="d9k-tx"><span><b>${esc(x.n)}</b>${insignia(x)}</span><small${on ? ' class="d9k-on"' : ''}>${on ? 'en línea' : x.t >= DESDE ? 'última vez ' + hora(x.t) : 'última vez ' + cuando(x.t)}</small></span>`;
       return yo ? `<div class="dc9-u d9k-yo">${dentro}<aside>Tú</aside></div>` : `<button type="button" class="dc9-u" data-u="${esc(x.u)}" title="Mensaje privado">${dentro}<aside>${SOBRE}</aside></button>`;
     };
-    menuHoy.innerHTML = !logueado() ? '<div class="dc9-v">Entra con Steam para ver quién se conectó hoy.</div>'
-      : `<p class="dc9-sub">Se conectaron hoy${HOY ? ' · ' + l.length : ''}</p>` + (l.length ? l.map(fila).join('') : `<p class="dc9-v">${falla ? 'No se pudo cargar, intenta de nuevo.' : HOY ? 'Todavía no se conecta nadie hoy.' : 'Cargando…'}</p>`);
+    const R = RES || {}, pest = (k, t, n) => `<button type="button" data-rango="${k}" aria-pressed="${RANGO === k}">${t} <b>${cifra(n)}</b></button>`;
+    menuHoy.innerHTML = `<div class="dc9-res"><span><b>${cifra(R.visitasHoy)}</b>visitas hoy</span><span><b>${cifra(R.visitasTotal)}</b>visitas en total</span></div>
+      <div class="dc9-ran">${pest('hoy', 'Hoy', HOY ? deHoy.length : R.hoy)}${pest('semana', '7 días', HOY ? todos.length : R.semana)}</div>`
+      + (!logueado() ? '<div class="dc9-v">Entra con Steam para ver quiénes se conectaron.</div>'
+      : l.length ? l.map(fila).join('') : `<p class="dc9-v">${falla ? 'No se pudo cargar, intenta de nuevo.' : HOY ? (RANGO === 'hoy' ? 'Todavía no se conecta nadie hoy.' : 'Nadie se ha conectado en los últimos 7 días.') : 'Cargando…'}</p>`);
   }
   async function verHoy(si) {
     menuHoy.hidden = !si; const b = $('.d9k-clan'); if (b) b.setAttribute('aria-expanded', String(si));
     if (!si) return;
-    pintarHoy(); menuHoy.scrollTop = 0; if (!logueado()) return;
+    pintarHoy(); menuHoy.scrollTop = 0;
     let falla = false;
-    try {
-      const [r] = await Promise.all([fetch('/api/peleas?chat=hoy', {credentials: 'same-origin'}), traerVivos()]), j = r.ok ? await r.json() : null;
-      if (j && Array.isArray(j.hoy)) HOY = j.hoy.filter(x => x && x.u && x.t); else falla = true;
-    } catch { falla = true; }
+    const pide = u => fetch('/api/peleas?chat=' + u, {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).catch(() => null);
+    const [res, j] = await Promise.all([pide('resumen'), logueado() ? pide('semana') : null, logueado() ? traerVivos() : null]);
+    if (res && res.configured) RES = res;
+    if (j && Array.isArray(j.semana)) { DESDE = j.desde; HOY = j.semana.filter(x => x && x.u && x.t); } else falla = logueado();
     if (!menuHoy.hidden) pintarHoy(falla);
   }
   function privadosHtml() {
@@ -566,7 +573,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   tab.onclick = abrir; $('.d9k-cerrar').onclick = cerrar; nuevos.onclick = bajar;
   cara.addEventListener('click', e => { if (e.target.closest('.d9k-clan')) verHoy(menuHoy.hidden); });
   caja.addEventListener('click', e => { if (!menuHoy.hidden && !e.target.closest('.dc9-hoy, .d9k-clan')) verHoy(false); });
-  menuHoy.addEventListener('click', e => { const b = e.target.closest('button.dc9-u'); if (b) { const x = persona(b.dataset.u); if (x) abrirDm({...x, u: b.dataset.u}); } });
+  menuHoy.addEventListener('click', e => { const r = e.target.closest('[data-rango]'); if (r) { RANGO = r.dataset.rango; pintarHoy(); $(`[data-rango="${RANGO}"]`)?.focus(); return; } const b = e.target.closest('button.dc9-u'); if (b) { const x = persona(b.dataset.u); if (x) abrirDm({...x, u: b.dataset.u}); } });
   lista.addEventListener('scroll', () => { if (alFinal()) nuevos.hidden = true; }, {passive: true});
   lista.addEventListener('change', e => { if (e.target.classList.contains('d9k-vis')) { memo('d9chat-oculto', e.target.checked ? null : '1'); latido(); setTimeout(traerVivos, 600); } });
   lista.addEventListener('click', async e => {
@@ -581,6 +588,9 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
     if (t === 'keydown' && e.key === 'Escape') { if (!menuHoy.hidden) { verHoy(false); $('.d9k-clan')?.focus(); e.stopPropagation(); return; } const p = $('.dc9-i'); if (p && !p.hidden) { p.hidden = true; $('.d9k-ic').setAttribute('aria-expanded', 'false'); } else if (VISTA === 'dm') ir(vuelta); else cerrar(); }
     e.stopPropagation();
   }));
+
+  // cuenta la visita, una vez por pestaña (el servidor junta las de la misma conexión en 30 minutos)
+  try { if (!sessionStorage.getItem('d9visita')) { sessionStorage.setItem('d9visita', '1'); fetch('/api/peleas?chat=1', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: '{"visita":1}'}).catch(() => {}); } } catch { /* nada */ }
 
   let volvio = false; try { volvio = sessionStorage.getItem('d9chat') === '1'; sessionStorage.removeItem('d9chat'); } catch { /* nada */ }
   if (volvio) abrir(); else setTimeout(() => traer().then(programar), 2500);
