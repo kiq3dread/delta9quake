@@ -571,6 +571,28 @@ footer img{height:26px;width:auto;opacity:.8}
 @media(max-width:1220px){.ovr{position:static;flex-direction:row;gap:.6rem;align-items:baseline;align-self:flex-start}}      /* al lado no cabe: tapa Aura */
 @media(max-width:560px){.pj>h2{font-size:1.15rem;gap:.55rem;letter-spacing:.08em}.pj .ckbtn{font-size:.72rem;padding:.35rem .5rem;letter-spacing:.05em}.pst-lado .ovr strong{font-size:2.6rem}.pst-info{grid-template-columns:1fr}.radar .rl{font-size:15px}.radar .rv{font-size:25px}}
 @media (prefers-reduced-motion:reduce){.radar .rp{animation:none}}
+/* resumen: atributos con detalle al pasar, armas y medallas dentro del perfil, entrenador y tipos tras un botón (24 dic 2026) */
+.pj{position:relative;z-index:3}.pj .pstyle{overflow:visible}
+.pcol.at.mini{position:relative;cursor:help;outline:0}
+.pcol.at.mini>h3{margin:0}
+.at-bar{display:block;height:6px;margin-top:.55rem;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.at-bar i{display:block;height:100%;background:var(--ac)}
+.at-det{position:absolute;left:-1px;right:-1px;top:-1px;z-index:8;padding:.8rem .9rem;border:1px solid var(--ac);border-radius:10px;background:#0f1217;box-shadow:0 18px 40px -10px #000;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.pcol.at.mini:hover .at-det,.pcol.at.mini:focus .at-det{opacity:1;visibility:visible}
+.pst-extra{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:start}
+.pst-extra>div{min-width:0;border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;background:rgba(255,255,255,.02)}
+.pst-extra h3{font:700 .82rem var(--display);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .6rem}.pst-extra h3 small{display:block;font:400 .77rem var(--body,Inter);letter-spacing:0;text-transform:none;color:var(--muted)}
+.cmp{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 3.6rem 2.6rem;gap:.6rem;align-items:center;font-size:.82rem;padding:.18rem 0}
+.cmp>span:first-child{display:flex;gap:.4rem;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+.cmp .t{position:relative;height:9px;border-radius:5px;background:var(--line)}.cmp .t i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:linear-gradient(90deg,var(--green),#9be26a)}
+.cmp .t em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.8}
+.cmp .n{text-align:right;font-family:var(--mono)}
+.arq.abre{cursor:pointer}.arq.abre:hover,.arq.abre:focus-visible{border-color:var(--pc);filter:brightness(1.15)}
+.arq-tx .arq-ver{display:block;margin-top:.45rem;font:700 .77rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--pc)}
+.plegar{display:flex;align-items:center;gap:.5rem;width:100%;justify-content:center;padding:.8rem 1rem;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:inherit;font:700 .85rem var(--display);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.plegar:hover{border-color:#66c0f4}.plegar::after{content:"▾"}.plegar[aria-expanded=true]::after{content:"▴"}
+.plegado{margin-top:.8rem}.plegado[hidden]{display:none}
+@media(max-width:900px){.pst-extra{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.cmp{grid-template-columns:8.6rem minmax(0,1fr) 3.2rem 2rem;gap:.35rem;font-size:.77rem}}
 
 .arq{grid-column:1/-1;display:flex;gap:1rem;align-items:center;padding:.85rem 1rem;border:1px solid color-mix(in srgb,var(--pc) 55%,transparent);border-radius:10px;
   background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 16%,transparent),transparent 70%)}
@@ -993,7 +1015,7 @@ function psSection(p) {
       <span>${esc(x.legend)}</span>
       <span>${on ? '' : '<span style="color:var(--fg)">Para desbloquear:</span> '}${esc(x.how)}${on ? '' : `<span class="pbar" style="display:block"><i style="width:${ok ? pr : 0}%"></i></span>`}</span></div>`;
   }).join('');
-  return `<section class="sec"><h2>Tipo de jugador <small>según sus partidas en ${esc(P.server)}${n ? ` · ${n} partidas` : ''}</small></h2>
+  return `<section class="sec plegado" data-caja="tipo"${ABIERTO.tipo ? '' : ' hidden'}><h2>Tipo de jugador <small>según sus partidas en ${esc(P.server)}${n ? ` · ${n} partidas` : ''}</small></h2>
     <div class="box psbox">${main}
       <details open><summary>Los ${P.types.length} tipos · desbloqueados ${un.length} de ${P.types.length}</summary><div class="psgrid">${grid}</div></details>
     </div></section>`;
@@ -1637,6 +1659,23 @@ function botMatches(p) {
     <p class="note">Marcador: <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humanos</span>.${conNivel < H.length ? ' El nivel del bot queda guardado solo en los match de 1 contra 1 que llegan al final (los que cuentan para el rango); en el resto sale "nivel sin dato".' : ''}</p></section>`;
 }
 
+// Precisión por arma y medallas dentro del perfil, comparadas con los jugadores del servidor con 30+ rondas
+function armasMedallas(p) {
+  const P = PLAYERS.filter(x => x.rounds >= 30), ws = W(), r = Math.max(1, p.rounds || 0);
+  const filasA = Object.entries(p.weapons || {}).sort((a,b) => b[1].kills - a[1].kills).map(([k,w]) => {
+    const L = P.map(x => x.weapons?.[k]).filter(x => x && x.kills >= 5), prom = L.length ? L.reduce((t,x) => t + x.acc, 0) / L.length : null;
+    return `<div class="cmp" title="${prom == null ? '' : 'Promedio del servidor: ' + pct(prom)}"><span>${wicon(k,16)}${esc(ws[k]||k)}</span><span class="t"><i style="width:${w.acc}%"></i>${prom == null ? '' : `<em style="left:${prom}%"></em>`}</span><span class="n">${pct(w.acc)}</span><span class="n muted">${w.kills}</span></div>`; }).join('');
+  const filasM = Object.entries(p.medals || {}).filter(([,v]) => v > 0).map(([k,v]) => ({k, v, q: pctl(P.map(x => (x.medals?.[k]||0) / Math.max(1, x.rounds)), v / r)}))
+    .sort((a,b) => (b.q ?? -1) - (a.q ?? -1))
+    .map(x => `<div class="cmp" title="${x.q == null ? '' : `Más por ronda que el ${x.q}% del servidor`}"><span>${micon(x.k,18)}${esc(MEDAL[x.k]||x.k)}</span><span class="t"><i style="width:${x.q || 0}%;background:var(--gold)"></i><em style="left:50%"></em></span><span class="n">${x.q == null ? '—' : x.q + '%'}</span><span class="n muted">${nf(x.v)}</span></div>`).join('');
+  return `<div class="pst-extra">
+    <div><h3>Precisión por arma<small>precisión y kills · la raya blanca es el promedio del servidor</small></h3>${filasA || '<p class="muted">Sin disparos registrados.</p>'}</div>
+    <div><h3>Medallas<small>% del servidor que supera por ronda y cuántas tiene · la raya es la mitad</small></h3>${filasM || '<p class="muted">Todavía ninguna.</p>'}</div>
+  </div>`;
+}
+const ABIERTO = {};      // lo que quedó abierto sobrevive a que la página se redibuje; se cierra al cambiar de perfil
+let abiertoDe = null;
+
 function playStyle(p) {
   const P = PLAYERS.filter(x => x.rounds >= 30);
   if (!p.rounds) return '';
@@ -1683,9 +1722,9 @@ function playStyle(p) {
       </div>
       <div class="pst-lado">
         ${ovrBox('Skill general', sc, avg)}
-        ${arq ? `<div class="arq" style="--pc:${arq.t ? arq.t.color : '#9aa0a8'}">
+        ${arq ? `<div class="arq${PS().types.length ? ' abre' : ''}"${PS().types.length ? ` role="button" tabindex="0" data-plegar="tipo" aria-expanded="${!!ABIERTO.tipo}"` : ''} style="--pc:${arq.t ? arq.t.color : '#9aa0a8'}">
           <div class="arq-ic">${arq.t ? psAvatar(arq.t.id, 44) : psAvatar('nuevo', 44, true)}</div>
-          <div class="arq-tx"><span class="eyebrow">Arquetipo · tipo de jugador + rasgo del hexágono</span><b>${esc(arq.name)}</b><span>${arq.desc}</span>
+          <div class="arq-tx"><span class="eyebrow">Arquetipo · tipo de jugador + rasgo del hexágono</span><b>${esc(arq.name)}</b><span>${arq.desc}</span>${PS().types.length ? '<span class="arq-ver">Toca para ver los tipos de jugador</span>' : ''}
             ${arq.others.length ? `<div class="arq-also">También desbloqueó: ${arq.others.map(o => `<span class="pschip">${psAvatar(o.id, 14)}${esc(o.name)}</span>`).join('')}</div>` : ''}</div>
         </div>` : ''}
         <div class="pcol skl"><h3><span>✦</span> Skills clave</h3>
@@ -1694,9 +1733,11 @@ function playStyle(p) {
         </div>
       </div>
       <div class="pst-info">
-        ${RX.map(a => `<div class="pcol at" style="--ac:${a.col}"><h3><span>${a.ic}</span> ${a.n}<em>${est && a.k === 'agi' ? '~' : ''}${sc[a.k] ?? '—'}</em></h3><p>${esc(a.sub)}</p>
-          ${est && a.k === 'agi' ? row('Encuentros grabados', p.mov ? p.mov.e || 0 : 0, modo === 'ca' ? 'con 50 se mide' : 'solo se graba Clan Arena') : nv().m.detalle(a.k, p).map(x => row(x.n, x.t, x.nota, x.s ?? 0)).join('')}${EXTRA[a.k] || ''}</div>`).join('')}
+        ${RX.map(a => { const til = est && a.k === 'agi', h3 = `<h3><span>${a.ic}</span> ${a.n}<em>${til ? '~' : ''}${sc[a.k] ?? '—'}</em></h3>`;
+          return `<div class="pcol at mini" style="--ac:${a.col}" tabindex="0">${h3}<i class="at-bar"><i style="width:${sc[a.k] || 0}%"></i></i><div class="at-det">${h3}<p>${esc(a.sub)}</p>
+          ${til ? row('Encuentros grabados', p.mov ? p.mov.e || 0 : 0, modo === 'ca' ? 'con 50 se mide' : 'solo se graba Clan Arena') : nv().m.detalle(a.k, p).map(x => row(x.n, x.t, x.nota, x.s ?? 0)).join('')}${EXTRA[a.k] || ''}</div></div>`; }).join('')}
       </div>
+      ${armasMedallas(p)}
     </div>
     ${comoSubir(p, sc)}</section>`;
 }
@@ -1754,7 +1795,8 @@ function coachSection(p) {
     body = few ? `<p class="muted">Con 10 rondas en ${M} aparecen los consejos (lleva ${p.rounds || 0}).</p>`
       : tips.slice(0, 8).map(x => `<div class="tip ${x.t}"><span class="ti">${x.t==='mejorar'?'▲':x.t==='fuerte'?'★':'i'}</span><div><b>${x.h}</b><p>${x.d}</p></div></div>`).join('') || '<p class="muted">Faltan partidas para dar recomendaciones.</p>'; }
   const who = canCoach(p) && !isMe(p.name) ? ' · lo ves porque eres miembro Δ9' : '';
-  return `<section class="sec"><h2>Entrenador <small>${M} · tus falencias, fortalezas y qué practicar · privado${who}</small></h2><div class="box cbox trainer">${body}</div></section>`;
+  return `<section class="sec"><h2>Entrenador <small>${M} · tus falencias, fortalezas y qué practicar · privado${who}</small></h2><button type="button" class="plegar" data-plegar="coach" aria-expanded="${!!ABIERTO.coach}">Ver entrenador</button>
+    <div class="plegado" data-caja="coach"${ABIERTO.coach ? '' : ' hidden'}><div class="box cbox trainer">${body}</div></div></section>`;
 }
 function vYo() {
   const head = '<section class="view"><section class="sec"><h2>Mi perfil</h2>';
@@ -1766,7 +1808,9 @@ function vYo() {
 function vPlayer(id, yo) {
   const p = byId[id];
   if (!p) return `<div class="empty">No encontramos a ese jugador.</div>`;
+  if (abiertoDe !== p.id) { abiertoDe = p.id; delete ABIERTO.tipo; delete ABIERTO.coach; }
   const ws = W(), bot = p.ratings?.bot;
+  const conPerfil = p.rounds >= 10;      // con perfil, armas, medallas y tipos van dentro o detrás del arquetipo
   const g = p.wins + p.losses;
   const weapons = Object.entries(p.weapons||{}).sort((a,b) => b[1].kills - a[1].kills);
   const meds = Object.entries(p.medals||{}).sort((a,b) => b[1]-a[1]);
@@ -1796,8 +1840,9 @@ function vPlayer(id, yo) {
     <p class="origin"><b>ELO y partidas QC</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
     ${playStyle(p)}
     ${coachSection(p)}
+    ${PS().types.length && !(conPerfil && archetype(p, radarScores(p).d)) ? `<section class="sec"><button type="button" class="plegar" data-plegar="tipo" aria-expanded="${!!ABIERTO.tipo}">Tipo de jugador</button></section>` : ''}
     ${psSection(p)}
-    <div class="two sec">
+    ${conPerfil ? '' : `<div class="two sec">
       <div><h2>Precisión por arma</h2>
         <div class="box wbars">
           <div class="scale"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span class="n">Prec.</span><span class="n">Kills</span></div>
@@ -1805,7 +1850,7 @@ function vPlayer(id, yo) {
         </div></div>
       <div><h2>Medallas</h2>
         <div class="box medals">${meds.length ? meds.map(([k,v]) => medal(k,v)).join('') : '<span class="muted">Todavía ninguna.</span>'}</div></div>
-    </div>
+    </div>`}
     <section class="sec"><h2>${mineT}</h2>
       ${mine.length ? `<div class="tw"><table><thead><tr><th>Fecha</th><th>Mapa</th><th>Resultado</th><th class="n">Marcador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Precisión</th></tr></thead><tbody>
       ${mine.map(({m,j}) => `<tr class="click" data-m="${m.id}"><td class="muted num">${fecha(m.date)}</td><td style="text-transform:capitalize">${esc(m.map)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}</td>
@@ -1998,6 +2043,15 @@ function render() {
 }
 
 function bind() {
+  app.querySelectorAll('[data-plegar]').forEach(b => {
+    const k = b.dataset.plegar, pone = () => {
+      const caja = app.querySelector(`[data-caja="${k}"]`); if (!caja) return;
+      caja.hidden = !caja.hidden; ABIERTO[k] = !caja.hidden;
+      app.querySelectorAll(`[data-plegar="${k}"]`).forEach(x => x.setAttribute('aria-expanded', !caja.hidden));
+      if (!caja.hidden && k === 'tipo') caja.scrollIntoView({behavior: 'smooth', block: 'nearest'}); };
+    b.onclick = pone;
+    if (b.tagName !== 'BUTTON') b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pone(); } };
+  });
   app.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
     const k = th.dataset.k; if (k === sortKey) sortDir *= -1; else { sortKey = k; sortDir = k === 'name' ? 1 : -1; } render(); });
   const q = document.getElementById('q');

@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-24
 
+**Perfil de juego resumido (`stats.html`)**
+- Los 6 atributos muestran nombre, puntaje y barra; el detalle aparece al pasar el mouse o tocar.
+- Precisión por arma y medallas van dentro del perfil, comparadas con el servidor (30+ rondas).
+- El entrenador queda tras un botón y los tipos de jugador se abren al tocar el arquetipo.
+
 **Jugar online: la sección de servidores va con los colores de la página (`api/_beta/jugar.html`, `online.js?v=20`)**
 - El verde queda solo en la tabla. Letras: verde el servidor, amarillo los títulos y el mapa. Estado, jugadores y ping van en verde, amarillo o rojo según haya lugar, se esté jugando o esté lleno (o el ping sea alto).
 
