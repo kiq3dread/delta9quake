@@ -4,6 +4,18 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Todo el sitio: revisión de errores, más liviano y secciones con las mismas medidas (`medidas.css` nuevo, las cuatro páginas, `livebar.js`, `live.js`, `vercel.json`)**
+- Secciones: las cuatro páginas usan el mismo ancho (1168 px), el mismo tamaño de títulos, las mismas esquinas y separaciones, y el logo y el menú de la portada caen en la misma línea que en las otras. Los datos no cambiaron: ni las cifras ni su tamaño de letra.
+- Estadísticas: el ranking entra completo en PC (antes se cortaban «Mejor arma» y «Forma»), con el arma en dos líneas. Las filas de partidas ocupan menos alto, las armas van en 3 columnas, y el MVP y la mejor jugada miden lo mismo. «Rendimiento del clan» usa todo el ancho. Arriba ya no queda un casillero vacío en RA3.
+- Bot Training: la escalera va en dos columnas y las insignias quedan alineadas.
+- Simulador: mapa, cámara y pantalla completa comparten una fila.
+- La página ya no salta al abrir: la barra de servidores y las cifras de arriba guardan su lugar desde el principio (el salto medido bajó de 0,49–1,03 a menos de 0,01).
+- La portada baja la mitad (3,1 → 1,6 MB en la prueba): `stats.json` se pide una sola vez, las fotos de más abajo cargan al acercarse, y dos animaciones pesan menos (`img/ioquakezero-logo.webp` reemplaza al gif, que queda en `img/`).
+- «¿Quién ganaría?» ya no traba la página mientras calcula. El cálculo es el mismo; en 4 vs 4 tarda cerca de 0,7 s más en terminar.
+- Archivos con `?v=`, imágenes, voces y mapas: el navegador los guarda 1 hora y los renueva solo. Ver el aviso nuevo en `README.md`.
+- Arreglo: Bot Training cargaba una versión anterior de `sesion.js` y `chat.js`.
+- Revisado sin errores: todas las vistas de Estadísticas en los cuatro modos, los controles de Bot Training y las partidas reales del simulador.
+
 **Jugar: el menú de Escape, ordenado por secciones (`api/_beta/jugar.html`)**
 - Antes era una sola lista larga. Ahora tiene pestañas. En PC: Mouse (sensibilidad y zoom), Teclas (movimiento, combate, armas y otras), Mira y pantalla, y Sonido (volumen y qué suena). En celular: Controles, Mira y Sonido.
 - Seguir, Salir y los botones de las salas online quedan siempre a la vista: se desplaza solo la sección abierta. El menú se acuerda de la última que se usó, y con las flechas se pasa de una a otra.

@@ -1,7 +1,8 @@
 /* Barra de estado en vivo (servidores) para las paginas internas: estadisticas y Bot Training.
    Misma barra que la portada; se inserta sola arriba de todo y se actualiza cada minuto. */
 (() => {
-  if (document.getElementById('liveBar')) return;
+  const puesta = document.getElementById('liveBar');      // las páginas la traen vacía, para que al llenarse no empuje el contenido
+  if (puesta && puesta.firstElementChild) return;
   const css = `.livebar *{box-sizing:border-box}.lb-item{flex-direction:row!important;line-height:1!important;font-family:'JetBrains Mono',monospace}.lb-item>span,.lb-item>a{display:inline-block;white-space:nowrap}.livebar{position:relative;z-index:6;height:34px;display:flex;align-items:stretch;overflow:hidden;background:linear-gradient(180deg,#07090b,#0c0f12);border-bottom:1px solid rgba(74,222,107,.35);font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.06em;color:#c9d1c9;box-shadow:0 0 18px -6px rgba(74,222,107,.5)}
 .livebar::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);z-index:2}
 .livebar::after{content:"";position:absolute;top:0;bottom:0;width:120px;left:-120px;pointer-events:none;z-index:2;background:linear-gradient(90deg,transparent,rgba(74,222,107,.18),transparent);animation:lb-sweep 6s linear infinite}
@@ -32,11 +33,11 @@
 @media (prefers-reduced-motion:reduce){.lb-run,.livebar::after,.lb-item .lbd,.lb-head .lb-live{animation:none}}
 @media(max-width:560px){.lb-head .lb-txt{display:none}.lb-run{animation-duration:26s}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  const bar = document.createElement('div');
+  const bar = puesta || document.createElement('div');
   bar.className = 'livebar'; bar.id = 'liveBar'; bar.setAttribute('aria-label', 'Estado de los servidores en vivo');
   bar.innerHTML = '<div class="lb-head"><span class="lb-live">LIVE</span><span class="lb-txt">Jugadores <b id="lbTotal">—</b></span></div>' +
     '<div class="lb-track"><div class="lb-run" id="lbRun"><span class="lb-item nd"><span class="lbd"></span><span class="lbst nd">CONECTANDO…</span></span></div></div>';
-  document.body.prepend(bar);
+  if (!puesta) document.body.prepend(bar);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function render(data) {
     const run = document.getElementById('lbRun'), tot = document.getElementById('lbTotal');

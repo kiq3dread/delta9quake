@@ -12,6 +12,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `stats.html` | Estadísticas por modo (CA, CTF, Duel, RA3): Resumen, Ranking, Partidas, Armas, Miembros y el perfil de cada jugador (`#p-<id>`). |
 | `bot.html` | Bot Training: partidas contra el bot Delta 9. |
 | `stats.json` | Todos los datos de estadísticas. Lo sube solo el PC del clan (commits "Estadisticas Delta 9 (automatico)"). Formato en **`DATOS.md`**. |
+| `medidas.css` | Medidas comunes de las cuatro páginas: ancho del contenido, tamaño de los títulos, esquinas y separaciones. Se carga al final del `<head>` y manda sobre los estilos de cada página. |
 | `live.js` | Estado en vivo de la portada (tarjetas de servidores y barra). |
 | `livebar.js` | La misma barra en vivo para `stats.html`, `bot.html` y `simulador.html` (se inserta sola). |
 | `sonido.js` | Música y efectos del simulador, generados por código al estilo de 8 bits (sin archivos de audio): una canción propia por mapa, los sonidos de las armas y, al estilo de Quake, el tic al pegar («hit»), la campana de la kill («kill») y el eco de arena del anunciador. Las melodías están en `CANCIONES`. |
@@ -35,6 +36,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 - **Repo público:** nunca subir Steam ID, IP de jugadores, datos del anticheat ni claves.
 - **Letras:** Chakra Petch (títulos, menú), Inter (textos) y JetBrains Mono (números). Se probó una tipografía retro en todo el sitio y se descartó porque deformaba la página; mantener estas tres.
 - **Fondo de la portada:** gris oscuro liso (`--bg: #1b1d21`); la cabecera y la lava se difuminan hacia ese gris. Estadísticas y Bot Training usan su fondo de Quake III Arena.
+- **Si cambias un archivo que se carga con `?v=`** (`.js`, `.css`, mapas), súbele el número en todas las páginas que lo usan: el navegador lo guarda hasta 1 hora (`headers` en `vercel.json`). Las imágenes, las voces y los mapas también se guardan 1 hora. Las páginas, `stats.json` y `/api` se piden siempre de nuevo.
 - **Celular:** probar siempre en 360–390 px de ancho; nada debe desbordar horizontalmente.
 - **Google:** cada página tiene `canonical`, descripción y Open Graph en el `<head>`. Si agregas una página nueva, ponle lo mismo y súmala a `sitemap.xml`.
 - Revisa `CAMBIOS.md` para ver qué cambió últimamente y por qué.

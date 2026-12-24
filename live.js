@@ -18,7 +18,7 @@
     + '.srv-list li img.lsav{height:16px;margin-right:0}.srv-list li .lsav.none{margin:0}';
   document.head.append(css);
   const repintar = () => { if (lastData) { renderCards(lastData); renderMembers(lastData); } };
-  fetch('stats.json').then(r => r.json()).then(d => { stats = d; (d.players || []).forEach(p => { if (esUrl(p.avatar)) FOTO[clave(p.name)] = p.avatar; }); repintar(); }).catch(() => {});
+  (window.D9ST || fetch('stats.json').then(r => r.json())).then(d => { stats = d; (d.players || []).forEach(p => { if (esUrl(p.avatar)) FOTO[clave(p.name)] = p.avatar; }); repintar(); }).catch(() => {});
   fetch('/api/steam/avatars').then(r => r.ok ? r.json() : null).then(j => { let hay = false; for (const k in (j && j.avatars) || {}) if (!FOTO[k] && esUrl(j.avatars[k])) { FOTO[k] = j.avatars[k]; hay = true; } if (hay) repintar(); }).catch(() => {});
   const hora = iso => new Date(iso).toLocaleString('es-CL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'America/Santiago' });
   const sc = n => n < 0 ? 'abandono' : n;

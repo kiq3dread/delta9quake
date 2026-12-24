@@ -36,6 +36,8 @@
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/banner-thc6.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#1b1d21;--card:#15181d;--line:#23272e;--fg:#ecebe7;--muted:#8b919b;--accent:#de3424;--accent2:#ffb020;--green:#4ade6b;
@@ -204,7 +206,7 @@
   @media(max-width:560px){.ioql .dl{grid-template-columns:1fr}}
 
   .ioql-logo{display:block;width:88px;height:88px;border-radius:16px;overflow:hidden;position:relative;background:#000;box-shadow:0 8px 24px -8px rgba(64,115,255,.6)}
-  .ioql-logo img{position:absolute;height:352px;width:auto;max-width:none;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .ioql-logo img{display:block;width:88px;height:88px}
 
   .scrollnav{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;gap:.5rem;align-items:center}
   .scrollnav button{display:none;align-items:center;justify-content:center;gap:.15rem;flex-direction:column;width:46px;min-height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(15,17,21,.85);backdrop-filter:blur(6px);color:#fff;cursor:pointer;box-shadow:0 8px 24px -8px rgba(0,0,0,.8)}
@@ -370,7 +372,7 @@
   main.wrap,.band{position:relative}
   /* historia del clan hacia abajo: imagen de lava estirada que termina abajo */
   .lower{position:relative;isolation:isolate;padding:1px 0 0}
-  .lower::after{content:"";position:absolute;inset:0;z-index:-1;background:url(img/bg-doom.webp) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 18%,rgba(0,0,0,.8) 45%,#000 70%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 18%,rgba(0,0,0,.8) 45%,#000 70%,#000 86%,transparent 100%)}
+  .lower::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg-abajo,none) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 18%,rgba(0,0,0,.8) 45%,#000 70%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 18%,rgba(0,0,0,.8) 45%,#000 70%,#000 86%,transparent 100%)}
   .lower .clan{margin-top:4rem}
   .lower .story,.lower .close,.lower .motto,.friends>p{text-shadow:0 2px 10px rgba(0,0,0,.95)}
   .hero .cta{margin-top:1.4rem}
@@ -515,6 +517,7 @@
   @media(max-width:760px){.torre{display:block;padding-top:196px}.torre .d9t-c{height:190px;--x:.5;--zona:.94}.torre::before{background:linear-gradient(180deg,transparent 160px,#0d0b16 190px)}.torre .d9t-x{padding:0 1rem .8rem}.tr-top{padding:0 1rem .9rem}.torre .d9t-premio .d9t-av{flex-basis:50%}}
   @media(max-width:480px){.tr-w{display:none}.tr-top li{grid-template-columns:1.1rem 30px minmax(0,1fr) 46px;gap:.12rem .4rem;padding-right:.45rem}.tr-q small{font-size:.7rem}.tr-p{font-size:.88rem}.tr-b{gap:2px}}
 </style>
+<link rel="stylesheet" href="medidas.css?v=1">
 </head>
 <body>
 <div class="livebar" id="liveBar" aria-label="Estado de los servidores en vivo">
@@ -578,13 +581,13 @@
     </div>
   </section>
   <div class="cards">
-    <a class="card" href="stats.html"><div class="art" style="background-image:url(img/doom-hell.webp)"></div>
+    <a class="card" href="stats.html"><div class="art" data-bg="img/doom-hell.webp"></div>
       <img class="badge" src="img/thc-emblem-sm.png" alt="">
       <h3>Ranking</h3><p>El ranking del clan con las partidas de nuestros servidores: daño, precisión por arma, medallas y ELO de QuakeClub.</p><span class="go">Ver ranking →</span></a>
-    <a class="card" href="#servidores"><div class="art" style="background-image:url(img/quake3.webp);background-position:center 30%"></div>
+    <a class="card" href="#servidores"><div class="art" data-bg="img/quake3.webp" style="background-position:center 30%"></div>
       <img class="badge" src="img/thc-emblem-sm.png" alt="">
       <h3>Servidores</h3><p>Nuestros servidores, quién está jugando ahora y las últimas partidas de cada uno.</p><span class="go">Ver servidores →</span></a>
-    <a class="card" href="stats.html#miembros"><div class="art" style="background-image:url(img/roster.webp)"></div>
+    <a class="card" href="stats.html#miembros"><div class="art" data-bg="img/roster.webp"></div>
       <img class="badge" src="img/thc-emblem-sm.png" alt="">
       <h3>Miembros</h3><p>Los miembros oficiales del clan en QuakeClub, con su ELO y su nivel contra el bot.</p><span class="go">Ver miembros →</span></a>
   </div>
@@ -600,7 +603,7 @@
   </div>
 </section>
 
-<div class="lower">
+<div class="lower" data-bg="img/bg-doom.webp">
 <section class="clan" id="clan">
   <span class="ftag">Desde 1998</span>
   <h2>El clan <span>THC Δ9</span></h2>
@@ -641,7 +644,7 @@
     </div>
   </div>
   <div class="ioql">
-    <span class="ioql-logo"><img src="img/ioquakezero-banner.gif" alt="ioquakezero"></span>
+    <span class="ioql-logo"><img src="img/ioquakezero-logo.webp" width="100" height="100" alt="ioquakezero" loading="lazy"></span>
     <div class="ioql-t">
       <span class="ftag">El cliente que usamos · por Forest y el equipo de Quake Club</span>
       <h3>ioquakezero</h3>
@@ -670,6 +673,13 @@
   <p>© 2026 delta9quake.com</p>
 </footer>
 <script>
+// las fotos de fondo de más abajo se bajan cuando la pantalla se acerca a ellas
+{
+  const pone = e => { const u = `url("${new URL(e.dataset.bg, location.href)}")`; if (e.classList.contains('art')) e.style.backgroundImage = u; else e.style.setProperty('--bg-abajo', u); };
+  const fondos = document.querySelectorAll('[data-bg]');
+  if (!('IntersectionObserver' in window)) fondos.forEach(pone);
+  else { const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); pone(x.target); } }), {rootMargin: '700px 0px'}); fondos.forEach(e => io.observe(e)); }
+}
 (window.D9ST = fetch('stats.json').then(r => r.json())).then(d => {
   const m = d.members || [], e = m.map(x => x.elo).filter(x => typeof x === 'number');
   document.getElementById('qcMiembros').textContent = m.length || '—';
@@ -767,7 +777,7 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
   if (document.readyState === 'complete') escena(); else addEventListener('load', escena);
 })();
 </script>
-<script src="live.js?v=10"></script>
+<script src="live.js?v=11"></script>
 <script src="sesion.js?v=4"></script>
 <script src="menu.js?v=1"></script>
 <script src="discord.js?v=5"></script>

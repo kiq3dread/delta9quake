@@ -1,0 +1,39 @@
+/* Medidas comunes de las cuatro páginas (portada, estadísticas, Bot Training y simulador): ancho, títulos de sección, esquinas y separaciones.
+   Se carga después de los estilos de cada página y manda sobre ellos: para cambiar una medida en todo el sitio se cambia aquí (y se sube el ?v= en las cuatro).
+   Los tamaños de letra de los datos (tablas, cifras, nombres) siguen en cada página. */
+:root{
+  --ancho:1168px;                          /* contenido, sin los 16px de cada lado */
+  --esq:12px;                              /* esquinas de los cuadros */
+  --junta:1rem;                            /* entre cuadros seguidos */
+  --t-pagina:clamp(1.8rem,4.5vw,2.8rem);   /* título de la página */
+  --t-grande:clamp(1.6rem,3.5vw,2.3rem);   /* títulos centrados de la portada */
+  --t-cuadro:clamp(1.5rem,3vw,2.1rem);     /* título dentro de un cuadro destacado */
+  --t-seccion:1.05rem;                     /* título de cada sección */
+}
+
+/* la barra de servidores (livebar.js) ocupa su lugar desde el principio, para que al llegar no empuje la página */
+.livebar{height:34px;background:#0a0d10}
+.mini .livebar{display:none}
+/* mientras cargan los datos, el pie de página espera abajo */
+#app:has(>.empty:only-child),main:has(#cargando:not([hidden])){min-height:100vh}
+main:has(#cargando:not([hidden])) .nota{display:none}
+.kpis:empty{visibility:hidden;min-height:var(--alto-cifras,67px)}      /* las cifras de arriba guardan su lugar */
+
+/* ancho */
+.wrap,.friends{max-width:calc(var(--ancho) + 32px);padding-inline:16px}
+.band{padding-inline:16px}.servers,.pvp{max-width:var(--ancho)}
+.kpis{width:100%}
+@media (min-width:761px){.kpis:has(>:last-child:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:760px){.kpis>:last-child:nth-child(odd){grid-column:1/-1}}      /* sin casilleros vacíos */
+header.top:not(:has(>.gut)){padding-inline:max(16px,calc((100% - var(--ancho)) / 2))}      /* portada: el logo y el menú, en la misma línea que en las otras páginas */
+@media (min-width:1701px){header.top:not(:has(>.gut)){padding-inline:calc((100% - 1288px) / 2)}}
+
+/* títulos */
+.cover h1{font-size:var(--t-pagina);margin:.25rem 0}
+.band h2,.clan h2,.friends h2{font-size:var(--t-grande)}
+.torre h2,.simp h2,.qc-main h3{font-size:var(--t-cuadro)}
+body:not(.mini) :is(.mio-h,.pron-h,.arena-h,.ult-h,.jgo-t,.leyenda,.nota)>h2{font-size:var(--t-seccion);letter-spacing:.12em}
+
+/* esquinas y separaciones */
+.box,.tw,.kpis,.mrow,.mcard,.step,.badge:is(div),.card,.srv:is(div),.qc,.ioql,.simp,.torre,.temp1{border-radius:var(--esq)}
+.temp1,.torre,.simp{margin-bottom:var(--junta)}
+.friends{margin-top:4rem}

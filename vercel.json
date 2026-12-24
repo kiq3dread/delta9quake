@@ -4,5 +4,9 @@
     { "source": "/:path*", "has": [{ "type": "host", "value": "delta9quake.vercel.app" }], "destination": "https://www.delta9quake.com/:path*", "permanent": false },
     { "source": "/jugar", "destination": "/simulador.html#jugar", "permanent": false }
   ],
+  "headers": [
+    { "source": "/(img|voces|mapas)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=604800" }] },
+    { "source": "/((?!api/).+\\.(?:js|css|webp|bin|d9v|json))", "has": [{ "type": "query", "key": "v" }], "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=604800" }] }
+  ],
   "functions": { "api/jugar.js": { "includeFiles": "api/_beta/**" } }
 }

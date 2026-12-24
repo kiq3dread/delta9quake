@@ -22,6 +22,7 @@
 <meta property="og:image:alt" content="Clan THC Δ9 · Delta9 Quake">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Diseño: barra de secciones arriba, franja de portada con el banner del clan, y debajo una vista por sección
@@ -88,7 +89,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .eyebrow{font:600 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
 h1{font:700 clamp(1.8rem,4.5vw,2.8rem)/1.05 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:.25rem 0;text-wrap:balance}
 .sub{color:var(--muted);font-size:.85rem;margin:0}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:min(100%,520px)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:min(100%,520px);--alto-cifras:87px}
 .kpi{background:rgba(20,23,28,.92);padding:.75rem 1rem}
 .kpi small{display:block;font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .kpi strong{font:700 1.35rem var(--mono)}
@@ -124,6 +125,8 @@ tbody tr.click{cursor:pointer}
 tbody tr.click:hover td{background:var(--card2)}
 td.pos{color:var(--dim);font-family:var(--mono);width:2.5rem}
 tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} tr:nth-child(3) td.pos{color:#d08a4e}
+/* ranking: entra completo en el ancho de la página (el arma en dos líneas, títulos largos en dos) */
+.rk th,.rk td{padding:.42rem .5rem}.rk th{white-space:normal;line-height:1.25;vertical-align:bottom}.rk .mejor-n{display:block}.rk .bar{width:44px}
 .pname{font-weight:600}
 .cc{display:inline-block;font:600 .6rem var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:3px;padding:0 .25rem;margin-right:.4rem;text-transform:uppercase;vertical-align:1px}
 .tag{font-family:var(--mono);font-size:.8rem;margin-left:.35rem}
@@ -143,7 +146,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 
 /* partidas */
 .matches{display:flex;flex-direction:column;gap:.5rem}
-.mrow{display:grid;grid-template-columns:7.5rem 1fr auto 6.5rem;gap:1rem;align-items:center;padding:.7rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.mrow{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 6rem minmax(0,23rem);gap:1rem;align-items:center;padding:.7rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .mrow:hover{border-color:var(--line2);background:var(--card2)}
 .mrow .when{font:500 .75rem var(--mono);color:var(--muted)}
 .mrow .map{font:600 .95rem var(--display);letter-spacing:.04em;text-transform:capitalize}
@@ -151,7 +154,9 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .srv.ent{color:var(--blue);background:rgba(78,161,255,.12)} .srv.ra3{color:#ff7a4d;background:rgba(255,122,77,.12)} .srv.ami{color:var(--gold);background:rgba(255,176,32,.12)}
 .score{font:700 1.15rem var(--mono);display:flex;gap:.45rem;align-items:center}
 .score .r{color:#ff6b5b} .score .b{color:var(--blue)} .score .lose{opacity:.45}
-.mrow .who{font-size:.75rem;color:var(--muted);text-align:right;line-height:1.35}
+.mrow .who{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;align-items:center;font-size:.75rem;color:var(--muted);line-height:1.35}
+.mrow .who>span{grid-column:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .score{justify-content:center}
 .mrow .who b{color:var(--fg);font-weight:600}
 
 /* ficha */
@@ -159,7 +164,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .back:hover{color:var(--fg)}
 .head{display:flex;gap:1.5rem;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:1.4rem}
 .head h1{font-size:clamp(1.6rem,4vw,2.3rem);text-transform:none}
-.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.cards.parejas{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .stat{padding:.75rem .9rem}
 .stat small{display:block;font:600 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .stat strong{font:700 1.3rem var(--mono)}
@@ -191,7 +196,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .bigscore{display:flex;align-items:center;gap:1rem;font:700 2.4rem var(--mono)}
 
 /* armas */
-.weapons{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.weapons{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:960px){.weapons{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:620px){.weapons{grid-template-columns:minmax(0,1fr)}}
 .wcard{padding:1rem 1.1rem}
 .mcards{display:flex;flex-direction:column;gap:1rem}
 .mcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -312,11 +317,11 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .mvpw>div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:.2rem;min-width:min(240px,100%)}
 .mvpw .eyebrow{color:var(--gold)}
 .mvpn{font:700 clamp(1.5rem,3.5vw,2.1rem)/1.1 var(--display);letter-spacing:.03em}
-.semana{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}@media (min-width:1000px){.semana.dos{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}.semana .mvpw{height:100%}
-.jugw{display:flex;align-items:center;gap:1rem 1.2rem;flex-wrap:wrap;padding:1.2rem 1.4rem;border-color:rgba(78,161,255,.45);background:linear-gradient(110deg,rgba(78,161,255,.16),rgba(140,80,255,.08) 45%,var(--card) 75%)}
-.jugw canvas,.jugw img{width:54px;height:66px;image-rendering:pixelated;flex:none}.jugw>div{flex:1;min-width:min(200px,100%);display:flex;flex-direction:column;gap:.2rem}.jugw .eyebrow{color:#8cc4ff}.jugw strong{font:700 1.15rem var(--display);color:var(--gold)}
+.semana{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}@media (min-width:1000px){.semana.dos{grid-template-columns:repeat(2,minmax(0,1fr))}}.semana .mvpw{height:100%}
+.jugw{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.7rem 1.2rem;padding:1.2rem 1.4rem;border-color:rgba(78,161,255,.45);background:linear-gradient(110deg,rgba(78,161,255,.16),rgba(140,80,255,.08) 45%,var(--card) 75%)}
+.jugw canvas,.jugw img{width:54px;height:66px;image-rendering:pixelated;flex:none}.jugw>div{flex:1;min-width:min(200px,100%);display:flex;flex-direction:column;gap:.2rem}.jugw>button{grid-column:2;justify-self:start}.jugw .eyebrow{color:#8cc4ff}.jugw strong{font:700 1.15rem var(--display);color:var(--gold)}
 .jugb{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .65rem;border:1px solid rgba(255,176,32,.55);border-radius:7px;background:rgba(255,176,32,.1);color:var(--gold);font:700 .68rem var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap}.jugb:hover,.jugb:focus-visible{background:rgba(255,176,32,.24)}
-.mrow .jugb{margin-top:.35rem}.awards .jugb{margin-left:0}.awards .jq{display:flex;align-items:center;gap:.7rem}
+.mrow .jugb{grid-column:2;grid-row:1/3;margin:0}.awards .jugb{margin-left:0}.awards .jq{display:flex;align-items:center;gap:.7rem}
 .jugh{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.8rem;padding:.3rem .6rem;border-color:rgba(255,176,32,.35)}
 .mvps{display:flex;gap:1.4rem}
 .mvps small{display:block;font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -359,10 +364,10 @@ footer img{height:26px;width:auto;opacity:.8}
 
 @media (max-width:760px){
   .two{grid-template-columns:1fr}
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;width:100%}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;width:100%;--alto-cifras:183px}
   .mrow{grid-template-columns:1fr auto;gap:.3rem .8rem}
   .mrow .when{grid-column:1/-1}
-  .mrow .who{grid-column:1/-1;text-align:left}
+  .mrow .who{grid-column:1/-1}
   .cover-id img{width:120px}
   .wb,.scale{grid-template-columns:6.5rem 1fr 3.2rem 3rem}
   .preview{display:none}
@@ -801,8 +806,10 @@ h1 .sav.xl{vertical-align:-14px}
 @media (min-width:861px) and (max-width:899px){.nav a{padding:.5rem .22rem;font-size:.65rem}}
 @media (min-width:1701px){.top .gut{max-width:1320px}} /* aquí el botón de Steam lleva texto */
 </style>
+<link rel="stylesheet" href="medidas.css?v=1">
 </head>
 <body>
+<div class="livebar" id="liveBar" aria-label="Estado de los servidores en vivo"></div>
 
 <div class="bgfix" aria-hidden="true"></div>
 <header class="top"><div class="gut">
@@ -1050,7 +1057,7 @@ const played = p => p.wins + p.losses > 0 || p.kills > 0;
 const dpr = p => p.rounds > 0 ? p.dmgPerRound : null;
 const bestW = p => {                // el arma con la que más mata, y su precisión
   const b = Object.entries(p.weapons||{}).sort((a,b) => b[1].kills - a[1].kills || b[1].acc - a[1].acc)[0];
-  return b && b[1].kills ? `<span style="display:inline-flex;gap:.35rem;align-items:center;vertical-align:-3px">${wicon(b[0],16)}${esc(W()[b[0]]||b[0])}</span> <span class="muted num">${pct(b[1].acc)} · ${b[1].kills} k</span>` : '<span class="dim">—</span>';
+  return b && b[1].kills ? `<span style="display:inline-flex;gap:.35rem;align-items:center;vertical-align:-3px">${wicon(b[0],16)}${esc(W()[b[0]]||b[0])}</span> <span class="muted num mejor-n">${pct(b[1].acc)} · ${b[1].kills} k</span>` : '<span class="dim">—</span>';
 };
 const armaD = p => {                // lo mismo, para la tira de la ficha: [arma, detalle]
   const b = Object.entries(p.weapons||{}).sort((a,b) => b[1].kills - a[1].kills || b[1].acc - a[1].acc)[0];
@@ -1091,7 +1098,7 @@ function matchRow(m) {
     <span class="when">${fecha(m.date)}</span>
     <span><span class="map">${esc(m.map)}</span><span class="srv ${s}">${esc(m.server)}</span><br><span class="muted" style="font-size:.75rem">${esc((m.mode||'').toUpperCase())} · ${dur(m.duration)} · ${m.red.length} vs ${m.blue.length}</span></span>
     <span class="score"><span class="r ${bw?'lose':''}">${sc(m.scoreRed)}</span><span class="dim">–</span><span class="b ${rw?'lose':''}">${sc(m.scoreBlue)}</span></span>
-    <span class="who">MVP <b>${avq(m.mvp)}${psTag(m.mvp)}${esc(m.mvp||'—')}</b><br>Menos daño ${avq(m.leastDmg)}${esc(m.leastDmg||'—')}${jugDe(m) ? '<br>' + jugB(jugDe(m)) : ''}</span>
+    <span class="who"><span>MVP <b>${avq(m.mvp)}${psTag(m.mvp)}${esc(m.mvp||'—')}</b></span><span>Menos daño ${avq(m.leastDmg)}${esc(m.leastDmg||'—')}</span>${jugDe(m) ? jugB(jugDe(m)) : ''}</span>
   </a>`;
 }
 
@@ -1112,7 +1119,7 @@ function vInicio() {
       <div><span class="eyebrow">MVP de la semana · últimos 7 días</span><span class="mvpn">${av(mvpW.name, 'lg')}${psTag(mvpW.name)}${esc(mvpW.name)}</span>
         <span class="muted">Jugó ${mvpW.n} de las ${semana.length} partidas de la semana y fue MVP en ${mvpW.mvp}</span></div>
       <div class="mvps"><div><small>Daño</small><strong>${nf(mvpW.dmg)}</strong></div><div><small>Kills</small><strong>${nf(mvpW.k)}</strong></div><div><small>Ganadas</small><strong>${mvpW.won}</strong></div></div>
-    </a>` : `<div class="box mvpw"><div><span class="eyebrow">MVP de la semana</span><span class="muted">Sin partidas en los últimos 7 días.</span></div></div>`;
+    </a>` : `<div class="box mvpw"><div><span class="eyebrow">MVP de la semana</span> <span class="muted" style="margin-left:.6rem">Sin partidas en los últimos 7 días.</span></div></div>`;
   return `
   <section class="sec semana${jugW ? ' dos' : ''}">${mvpBox}${jugW ? `<div class="box jugw">${jugMini(D.players.find(p => p.sh === jugW.sh) || {id: 0})}<div><span class="eyebrow">Mejor jugada de la semana</span><span class="mvpn">${av(jugN(jugW), 'lg')}${esc(jugN(jugW))}</span><strong>${esc(D9J.titulo(jugW))}</strong><span class="muted">${esc(D9J.detalle(jugW))} · <span style="text-transform:capitalize">${esc(jugW.map)}</span>, ${fecha(jugW.date)}</span></div>${jugB(jugW, 'Ver en primera persona', 'simb')}</div>` : ''}</section>
   <section class="sec"><h2>Líderes <small>con 30 rondas o más</small></h2>
@@ -1217,7 +1224,7 @@ function vRanking() {
         <button class="chip ${sortKey==='elo'?'on':''}" data-sort="elo">ELO</button>
         <button class="chip ${sortKey==='skill'?'on':''}" data-sort="skill">Skill</button></span>
     </div>
-    <div class="tw"><table><thead><tr>${cols.map(([k,t,c]) => `<th class="${c} ${k===sortKey?'sorted':''}" ${['pos','form','best'].includes(k)?'':`data-k="${k}"`}>${t}${k===sortKey?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead>
+    <div class="tw"><table class="rk"><thead><tr>${cols.map(([k,t,c]) => `<th class="${c} ${k===sortKey?'sorted':''}" ${['pos','form','best'].includes(k)?'':`data-k="${k}"`}>${t}${k===sortKey?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead>
     <tbody>${rows || `<tr><td colspan="12" class="empty">${query ? `Nadie coincide con “${esc(query)}”.` : `Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores. Toca «Todos» para ver el ELO de ${modo.toUpperCase()} en QuakeClub.`}</td></tr>`}</tbody></table></div>
     <p class="note">Precisión: disparos acertados sobre disparos hechos, todas las armas. Mejor arma: con la que más kills hizo. Daño/ronda y K/D: solo partidas sin bots.</p></section>`;
 }
@@ -1838,7 +1845,7 @@ function clanStats() {
   tips.sort((a,b) => order[a.t] - order[b.t] || b.w - a.w);
   const tipH = tips.slice(0, 7).map(x => `<div class="tip ${x.t}"><span class="ti">${x.t==='mejorar'?'▲':x.t==='fuerte'?'★':'i'}</span><div><b>${x.h}</b><p>${x.d}</p></div></div>`).join('');
   return `<section class="sec"><h2>Rendimiento del clan <small>${M} · miembros en nuestros servidores, sin bots</small></h2>
-    <div class="grid cards">
+    <div class="grid cards parejas">
       <div class="box stat hl"><small>Ganadas – perdidas del clan</small><strong><span class="good">${W_}</span> – <span class="bad">${L_}</span></strong><div class="muted" style="font-size:.75rem">${wr==null?'sin partidas':Math.round(wr*100)+'% de victorias'} · ${cm.filter(x=>x.interna).length} internas</div></div>
       <div class="box stat"><small>Daño por ronda (clan)</small><strong>${nf(rounds ? dmg/rounds : null)}</strong><div class="muted" style="font-size:.75rem">${nf(rounds)} rondas jugadas</div></div>
       <div class="box stat"><small>K/D del clan</small><strong>${(kills/Math.max(1,deaths)).toFixed(2)}</strong><div class="muted" style="font-size:.75rem">${nf(kills)} kills · ${nf(deaths)} muertes</div></div>
@@ -2004,7 +2011,7 @@ Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json
 }).catch(() => { app.innerHTML = '<div class="empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
 })();
 </script>
-<script src="livebar.js?v=2"></script>
+<script src="livebar.js?v=3"></script>
 <script src="menu.js?v=1"></script>
 <script src="discord.js?v=5"></script>
 <script src="chat.js?v=5"></script>

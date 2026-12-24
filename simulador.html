@@ -23,6 +23,7 @@
 <meta property="og:image:alt" content="Clan THC Δ9 · Delta9 Quake">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Simulador de encuentros de Clan Arena: equipos con jugadores reales (stats.json → players[].modes.ca),
@@ -111,7 +112,7 @@ option{background:#14171c;color:#ecebe7}
 .cover .gut{padding-block:1.8rem 1.4rem}
 .eyebrow{font:600 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
 h1{font:700 clamp(1.7rem,4.5vw,2.6rem)/1.05 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:.25rem 0 .4rem;text-wrap:balance}
-.sub{color:var(--muted);font-size:.88rem;margin:0;max-width:720px}
+.sub{color:var(--muted);font-size:.85rem;margin:0;max-width:110ch}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:.75rem}
 footer .gut{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding-block:1.4rem}
 footer img{height:26px;width:auto;opacity:.8}
@@ -313,7 +314,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 @media (max-width:480px){.marcador{padding:.5rem}.mk-eq .op{display:none}.mk-eq th,.mk-eq td{padding-left:.25rem;padding-right:.25rem}.mk-a{grid-template-columns:1.8rem minmax(20px,1fr) 3.1rem 3rem 3.4rem;gap:.35rem;font-size:.68rem}}
 .ctl{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
 .vistas{display:flex;align-items:center;gap:.4rem .5rem;flex-wrap:wrap;font:600 .8rem var(--display);letter-spacing:.04em}.vistas button{padding:.5rem .75rem;border-radius:8px;border:1px solid var(--line2);font:700 .76rem var(--display);color:var(--muted)}.vistas button.on{color:var(--fg);border-color:var(--gold)}.vistas button:disabled{opacity:.45;cursor:not-allowed}.fp-de{display:flex;align-items:center;gap:.35rem;min-width:0;max-width:100%}.fp-de[hidden]{display:none}.vistas .fp-de button{padding:.5rem .6rem}.vistas .pc-b{margin-left:auto;color:var(--fg)}
-.mandos{display:contents}
+.mandos{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem}.mandos>.arena-h,.mandos>.rondas{flex:1 1 100%}.mandos>.vistas{flex:1 1 auto}
 /* pantalla completa: la pelea y sus controles, nada más */
 .arena.pc{position:fixed;inset:0;z-index:9999;margin:0;padding:0;border:0;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center;max-width:none;width:100%;height:100%;backdrop-filter:none;gap:0}
 .arena.pc:has(.lienzo.fin){background:linear-gradient(rgba(11,12,15,.68),rgba(11,12,15,.68)),url(img/bg-quake3-arena.webp) center/cover}.arena.pc .marcador{padding:.9rem;max-width:1400px;margin:0 auto}
@@ -418,9 +419,11 @@ main:not(.real) #reales{display:none!important}
 @media (min-width:861px) and (max-width:899px){.nav a{padding:.5rem .22rem;font-size:.65rem}}
 @media (min-width:1701px){.top .gut{max-width:1320px}} /* aquí el botón de Steam lleva texto */
 </style>
+<link rel="stylesheet" href="medidas.css?v=1">
 </head>
 <body>
 <script>if (/[?&]mini=1\b/.test(location.search)) document.body.className = 'mini';</script>
+<div class="livebar" id="liveBar" aria-label="Estado de los servidores en vivo"></div>
 <div class="bgfix" aria-hidden="true"></div>
 <header class="top"><div class="gut">
   <a class="brand" href="index.html"><img src="img/thc-emblem-menu.webp" alt="THC Δ9"><span class="bt" aria-label="Delta9 Quake"><span class="bt-r"><span class="bt-d g" data-t="DELTA9">DELTA<b>9</b></span></span> <span class="bt-q g" data-t="QUAKE">QUAKE</span></span></a>
@@ -591,7 +594,7 @@ main:not(.real) #reales{display:none!important}
 <script src="twitch.js?v=2"></script>
 <script src="sesion.js?v=4"></script>
 <script src="chat.js?v=5"></script>
-<script>if (!document.body.classList.contains('mini')) document.body.append(Object.assign(document.createElement('script'), {src: 'livebar.js?v=2'}));      // barra de servidores; en la ventana pequeña no</script>
+<script>if (!document.body.classList.contains('mini')) document.body.append(Object.assign(document.createElement('script'), {src: 'livebar.js?v=3'}));      // barra de servidores; en la ventana pequeña no</script>
 <script>
 'use strict';
 // ===================== datos =====================
@@ -842,15 +845,16 @@ function pronosticar() {
   const yo = ++trabajo, R = rng(Date.now() & 0xffffffff), acum = {gr: 0, n: 0, rondas: 0, marc: {}, j: {}};
   for (const p of [...pr, ...pb]) acum.j[p.id] = {dmg: 0, k: 0, d: 0};
   $('#pron-n').textContent = 'simulando…';
-  const tanda = () => {
+  let pintado = 0;
+  const tanda = () => {                  // de a poco (unos 30 ms por vez), para que la página responda mientras calcula
     if (yo !== trabajo) return;
-    for (let i = 0; i < 50 && acum.n < NSIM; i++) {
+    for (const t0 = performance.now(), n0 = acum.n; acum.n < NSIM && (acum.n === n0 || performance.now() - t0 < 30);) {
       const res = partida(pr, pb, R);
       acum.n++; acum.rondas += res.rondas; if (res.sc.r > res.sc.b) acum.gr++;
       const k = res.sc.r + '-' + res.sc.b; acum.marc[k] = (acum.marc[k] || 0) + 1;
       for (const f of res.E.todos) { const j = acum.j[f.p.id]; j.dmg += f.m.dmg / res.rondas; j.k += f.m.k; j.d += f.m.d; j.rondas = (j.rondas || 0) + res.rondas; }
     }
-    pintarPron(pr, pb, acum);
+    if (acum.n - pintado >= 50 || acum.n >= NSIM) { pintado = acum.n; pintarPron(pr, pb, acum); }
     if (acum.n < NSIM) setTimeout(tanda, 0);
     else if (alPronosticar) { const f = alPronosticar; alPronosticar = null; f(); }
   };

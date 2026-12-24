@@ -22,6 +22,7 @@
 <meta property="og:image:alt" content="Clan THC Δ9 · Delta9 Quake">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Diseño: barra de secciones arriba, franja de portada con el banner del clan, y debajo una vista por sección
@@ -86,7 +87,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .eyebrow{font:600 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
 h1{font:700 clamp(1.8rem,4.5vw,2.8rem)/1.05 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:.25rem 0;text-wrap:balance}
 .sub{color:var(--muted);font-size:.85rem;margin:0}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:min(100%,520px)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:min(100%,520px);--alto-cifras:67px}
 .kpi{background:rgba(20,23,28,.92);padding:.75rem 1rem}
 .kpi small{display:block;font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .kpi strong{font:700 1.35rem var(--mono)}
@@ -336,7 +337,7 @@ footer img{height:26px;width:auto;opacity:.8}
 
 @media (max-width:760px){
   .two{grid-template-columns:1fr}
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;width:100%}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;width:100%;--alto-cifras:146px}
   .mrow{grid-template-columns:1fr auto;gap:.3rem .8rem}
   .mrow .when{grid-column:1/-1}
   .mrow .who{grid-column:1/-1;text-align:left}
@@ -383,8 +384,8 @@ footer img{height:26px;width:auto;opacity:.8}
 </style>
 <style>
 /* página Bot Training: mismos estilos que stats.html + lo propio de esta página */
-.ladder{display:grid;gap:.5rem}
-.step{display:grid;grid-template-columns:7.5rem 1fr auto;gap:1rem;align-items:center;padding:.75rem 1rem;background:rgba(20,23,28,.94);border:1px solid var(--line);border-radius:10px}
+.ladder{columns:2;column-gap:.8rem}.ladder .step{break-inside:avoid;margin-bottom:.5rem}@media (max-width:900px){.ladder{columns:1}}      /* dos columnas: de Gran Maestro II a Veterano I y de Soldado II a Novato I */
+.step{display:grid;grid-template-columns:10rem minmax(0,1fr) auto;gap:1rem;align-items:center;padding:.75rem 1rem;background:rgba(20,23,28,.94);border:1px solid var(--line);border-radius:10px}
 .step .lv{display:flex;flex-direction:column;gap:.3rem}
 .step .lv b{font:700 .95rem var(--display);letter-spacing:.12em;text-transform:uppercase}
 .step .who{display:flex;flex-wrap:wrap;gap:.35rem}
@@ -416,8 +417,8 @@ footer img{height:26px;width:auto;opacity:.8}
 .rk.r9,.rk.r10{color:#d58bff;background:rgba(197,139,255,.14)}.rk.r11,.rk.r12{color:#ff6b5b;background:rgba(255,90,61,.14)}.rk.ley{color:#fff;background:linear-gradient(90deg,#a3170b,#ff5a3d)}
 .bd{display:inline-block;font:700 .6rem var(--mono);letter-spacing:.06em;padding:.1rem .35rem;margin:0 .15rem .15rem 0;border-radius:3px;border:1px solid currentColor;background:rgba(0,0,0,.25);white-space:nowrap;width:max-content}
 .bd.off{color:var(--line2)!important;border-style:dashed}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem}
-.badge{padding:.75rem .9rem;background:rgba(20,23,28,.94);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:.35rem}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:.6rem}
+.badge{margin:0;padding:.75rem .9rem;background:rgba(20,23,28,.94);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:.35rem}
 .badge .t{display:flex;align-items:center;gap:.5rem;font:700 .9rem var(--display);letter-spacing:.08em;text-transform:uppercase}
 .badge .q{font-size:.78rem;color:var(--muted)}.badge .w{font-size:.75rem}
 .lvc{display:inline-flex;align-items:center;gap:.35rem;font:600 .7rem var(--mono);color:var(--gold)}
@@ -493,8 +494,10 @@ footer img{height:26px;width:auto;opacity:.8}
 @media (min-width:861px) and (max-width:899px){.nav a{padding:.5rem .22rem;font-size:.65rem}}
 @media (min-width:1701px){.top .gut{max-width:1320px}} /* aquí el botón de Steam lleva texto */
 </style>
+<link rel="stylesheet" href="medidas.css?v=1">
 </head>
 <body>
+<div class="livebar" id="liveBar" aria-label="Estado de los servidores en vivo"></div>
 
 <div class="bgfix" aria-hidden="true"></div>
 <header class="top"><div class="gut">
@@ -858,7 +861,7 @@ function render() {
 
   ${(B.badges || []).length ? `<section class="sec" id="insignias"><h2>Insignias <small>se ganan con <b>!reto</b>: venciendo al escalón y cumpliendo lo que pide en ese match · entre paréntesis, lo que hizo cada uno · las 12 = <b style="color:#ff5a3d">LEYENDA</b></small></h2>
     <div class="badges">${B.badges.map(b => { const L = P.filter(p => (p.badges||[]).includes(b.id));
-      return `<div class="badge"><div class="t">${chip(b.id)}<span style="color:${b.color}">${esc(b.name)}</span><span class="muted" style="margin-left:auto;font-size:.7rem">escalón ${b.step}</span></div>
+      return `<div class="badge"><div class="t">${chip(b.id)}<span style="color:${b.color}">${esc(b.name)}</span><span class="muted" style="margin-left:auto;font-size:.7rem;white-space:nowrap">escalón ${b.step}</span></div>
         <div class="q">${esc(b.how)}</div><div class="w">${L.length ? L.map(p => `<a href="stats.html#p-${p.id}">${foto(p.name)}${esc(p.name)}</a>${(p.badgeData||{})[b.id] ? ` <span class="muted" style="font-size:.7rem">(${esc(p.badgeData[b.id])})</span>` : ''}`).join('<br>') : '<span class="dim">nadie todavía</span>'}</div></div>`; }).join('')}</div>
     ${P.some(p => p.legend) ? `<p class="note"><b style="color:#ff5a3d">Leyendas</b>: ${P.filter(p => p.legend).map(p => foto(p.name) + esc(p.name)).join(', ')}</p>` : ''}</section>` : ''}
 
@@ -932,11 +935,11 @@ fetch('stats.json', {cache:'no-store'}).then(r => r.json()).then(d => {
 }).catch(() => { app.innerHTML = '<div class="box empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
 })();
 </script>
-<script src="livebar.js?v=2"></script>
+<script src="livebar.js?v=3"></script>
 <script src="menu.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
-<script src="sesion.js?v=3"></script>
+<script src="sesion.js?v=4"></script>
 <script src="discord.js?v=5"></script>
-<script src="chat.js?v=4"></script>
+<script src="chat.js?v=5"></script>
 </body>
 </html>
