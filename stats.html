@@ -830,7 +830,7 @@ h1 .sav.xl{vertical-align:-14px}
   <div class="gsearch"><label class="search"><span class="dim">⌕</span><input id="gq" type="search" placeholder="Buscar player…" autocomplete="off" aria-label="Buscar jugador"></label><div class="gsr" id="gsr" role="listbox"></div></div></div></div>
 </header>
 
-<section class="cover"><div class="gut">
+<section class="cover"><script>if (/^#(ranking|partidas|armas|miembros|yo$|pb?-|m-)/.test(location.hash)) document.currentScript.parentNode.style.display = 'none';      // al entrar directo a otra vista no aparece y desaparece (igual que en render)</script><div class="gut">
   <div class="cover-id">
     <div>
       <div class="eyebrow" id="season">Temporada 1</div>
