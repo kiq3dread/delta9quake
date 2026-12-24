@@ -665,8 +665,21 @@ footer img{height:26px;width:auto;opacity:.8}
 @keyframes mem-zap{0%,88%,100%{opacity:.12}89%,92%{opacity:1}90%{opacity:.35}94%{opacity:.7}96%{opacity:.12}}
 @keyframes mem-zap-h{0%{opacity:1}50%{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.mem,.mem::after,.mem .zap{animation:none}}
-/* en celular, los datos al lado del hexágono; a la derecha queda libre lo que tapan los botones de Discord y Reclutamiento */
-@media(max-width:560px) and (min-width:350px){.mem{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.25rem .45rem;padding:.6rem 1.15rem .65rem .55rem}.mem .r,.mem .nm{grid-column:1/-1}.mem dl{grid-column:2;align-self:center;font-size:.68rem}.mem dl div{gap:.35rem}.mem dt s{display:none}.mem-hx{gap:0}.mem-av{width:44px}.mem-hx .nvh text{font-size:16px}.mem-hx .nvh text+text{font-size:19px;transform:translateY(2px)}}
+/* tarjeta horizontal: quién es | avatar y hexágono | tabla de datos */
+.members{grid-template-columns:minmax(0,1fr);gap:.7rem;max-width:1180px;margin-inline:auto}
+.mem{display:grid;grid-template-columns:200px 220px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:1.1rem;row-gap:.35rem;align-items:center;padding:.55rem 1rem}
+.mem .r{grid-column:1;grid-row:2}.mem .nm{grid-column:1;grid-row:3;overflow-wrap:anywhere}.mem .r i{margin-left:.2rem}
+.mem-hx{grid-column:2;grid-row:1/-1}
+.mem dl{grid-column:3;grid-row:1/-1;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden;background:rgba(0,0,0,.22)}
+.mem dl div{display:grid;grid-template:44px 44px/minmax(0,1fr);justify-content:stretch;align-items:stretch;gap:0;white-space:normal;text-align:center;border-left:1px solid rgba(255,255,255,.1)}.mem dl div:first-child{border-left:0}
+.mem dt{display:flex;align-items:center;justify-content:center;padding:.4rem .3rem;font-size:.68rem;line-height:1.25;background:rgba(255,255,255,.045);border-bottom:1px solid rgba(255,255,255,.1)}
+.mem dd{display:flex;align-items:center;justify-content:center;padding:.2rem .25rem;text-align:center;font-size:.86rem;line-height:1.2;font-weight:600}
+.mem .zap{right:auto;left:178px}
+@media(max-width:1020px){.mem{grid-template-columns:minmax(0,1fr) 220px;grid-template-rows:1fr auto auto 1fr auto}.mem-hx{grid-row:1/5}.mem dl{grid-column:1/-1;grid-row:5}}
+/* en celular la tabla va en filas; a la derecha queda libre lo que tapan los botones de Discord y Reclutamiento */
+@media(max-width:620px){.mem{grid-template-columns:minmax(0,1fr) 176px;column-gap:.3rem;padding:.55rem 1.15rem .65rem .6rem}.mem-hx{gap:0}.mem-hx .nvh{width:122px;flex-basis:122px}.mem-av{width:50px}.mem .zap{left:38%}
+  .mem dl{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.mem dl div,.mem dl div:first-child{display:flex;justify-content:space-between;align-items:center;border-left:0}.mem dl div+div{border-top:1px solid rgba(255,255,255,.08)}
+  .mem dl div:nth-child(even){background:rgba(255,255,255,.035)}.mem dt{background:none;border:0;padding:.28rem .55rem;font-size:.74rem;text-align:left}.mem dd{padding:.28rem .55rem;font-size:.78rem;text-align:right}}
 
 /* Nivel de skill: hexagono con el total y color por rango */
 .skb{display:inline-grid;place-items:center;vertical-align:middle;margin-left:.35rem;min-width:2.15em;height:1.35em;padding:0 .4em;
@@ -1355,7 +1368,7 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('#avsim [data-voz]'), c = b && b.closest('#avsim'), p = c && byId[c.dataset.id]; if (!p) return;
   const v = b.dataset.voz, antes = VOZSIM[p.sh], pinta = () => { const q = document.querySelector('#avsim'); if (q && q.dataset.id === String(p.id)) { q.outerHTML = avatarSim(p); document.querySelector(`#avsim [data-voz=${VOZSIM[p.sh]}]`)?.focus({preventScroll: true}); } };
   const suena = () => window.D9S && D9S.probar(D9S.vozDe('rastaman', v));
-  if (window.D9S) suena(); else document.head.append(Object.assign(document.createElement('script'), {src: 'sonido.js?v=20', onload: suena}));
+  if (window.D9S) suena(); else document.head.append(Object.assign(document.createElement('script'), {src: 'sonido.js?v=21', onload: suena}));
   if (v === antes) return;
   VOZSIM[p.sh] = v; pinta(); const r = await fetch('/api/personaje', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({voz: v})}).catch(() => null);
   if (!r || !r.ok) { VOZSIM[p.sh] = antes; pinta(); const s = document.querySelector('#avsim .voz-r small'); if (s) s.textContent = 'No se guardó la voz'; }
@@ -1873,7 +1886,7 @@ function trainerLock() {   // el entrenador solo se ve con una cuenta de Steam d
 }
 
 // Rangos dentro del clan que la web destaca (QuakeClub solo distingue fundador y miembro). Clave: nombre limpio en minúsculas.
-const ROLES_CLAN = { 'mikedaniels': 'Sublíder', 'yisus': 'Sublíder' };
+const ROLES_CLAN = { 'yisus': 'Sublíder' };
 const aplicarRoles = () => (D.members || []).forEach(m => { const r = ROLES_CLAN[psClean(m.name)]; if (r && !/fundador/i.test(m.role || '')) m.role = r; });
 const rolOrden = m => /fundador/i.test(m.role || '') ? 0 : /sub\s*-?\s*l[ií]der/i.test(m.role || '') ? 1 : /l[ií]der|admin/i.test(m.role || '') ? 1 : 2;
 function vMiembros() {
@@ -1888,10 +1901,10 @@ function vMiembros() {
         <dl><div><dt>ELO QuakeClub</dt><dd>${nf(p?.elo ?? (modo === 'ca' ? m.elo : null))}</dd></div>
         <div><dt>Partidas QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd></div>
         <div><dt>Partidas server Δ9</dt><dd>${p ? nf(p.matches) : '—'}</dd></div>
-        ${modo !== 'ra3' ? `<div><dt>Ganadas<s> </s>–<s> </s>perdidas</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd></div>` : `<div><dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd></div>`}
+        ${modo !== 'ra3' ? `<div><dt>Ganadas – perdidas</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd></div>` : `<div><dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd></div>`}
         <div><dt>Daño por ronda</dt><dd>${nf(p ? (p.rounds > 0 ? p.dmgPerRound : null) : null)}</dd></div>
-        ${modo === 'ca' ? `<div><dt>Rango<s> vs.</s> bot</dt><dd>${m.bot?.rango ? esc((BOTW().rankNames || {})[m.bot.rango] || m.bot.rango) : '—'}</dd></div>` : ''}
-        <div><dt>En el clan<s> desde</s></dt><dd>${m.joined ? new Date(m.joined).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'}) : '—'}</dd></div>
+        ${modo === 'ca' ? `<div><dt>Rango vs. bot</dt><dd>${m.bot?.rango ? esc((BOTW().rankNames || {})[m.bot.rango] || m.bot.rango) : '—'}</dd></div>` : ''}
+        <div><dt>En el clan desde</dt><dd>${m.joined ? new Date(m.joined).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'}) : '—'}</dd></div>
         </dl></${p?'a':'div'}>`; }).join('')}</div></section>${clanStats()}</div>`;
 }
 

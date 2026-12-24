@@ -2,6 +2,18 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-24
+
+**Miembros: tarjetas horizontales con los datos en una tabla (`stats.html`)**
+- Cada integrante ocupa una fila: nombre y rol a la izquierda, avatar y hexágono al medio y los datos en una tabla con las mismas columnas para todos. En celular la tabla baja y va en filas.
+- **MikeDaniels** vuelve a **Miembro** (sale de `ROLES_CLAN`). yisus sigue como Sublíder.
+
+**Jugar online: los servidores en una tabla verde, estilo servidor de Quake (`api/_beta/jugar.html`, `online.js?v=19`)**
+- La lista va en un cuadro verde de consola: luz de encendido, modo, mapa, estado, jugadores con barritas y ping. Arriba, cuántos servidores hay en línea y cuánta gente. En celular se ocultan modo y estado.
+
+**Simulador: el palitroque suena a pinos de madera (`sonido.js?v=21`)**
+- Sonaba a huesos porque los golpes eran agudos, secos y muy separados. Ahora los pinos caen casi todos juntos, son más graves y huecos, la bola pega más fuerte y hay un eco corto de salón.
+
 ## 2026-12-23
 
 **Portada: arte un poco más arriba, centrado en la primera pantalla (`index.html`, `img/banner-thc8.webp`)**

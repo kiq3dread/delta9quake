@@ -288,15 +288,17 @@
     escudo: () => hacer(.35, t => [523, 1237, 1846, 2711].reduce((s, f, i) => s + Math.sin(TAU * f * t) * Math.exp(-t * (9 + i * 5)) / (i + 1), 0), 2, 50),
     hab() { let p = 0; return hacer(.24, t => { p += hz([76, 81, 88][Math.min(2, Math.floor(t * 18))]) / SR; return (p % 1 < .25 ? 1 : -1) * Math.exp(-t * 6); }, 2, 15); },
     medalla() { let p = 0, q = 0; return hacer(.5, t => { const n = hz([72, 79, 84, 91][Math.min(3, Math.floor(t * 22))]); p += n / SR; q += n * 1.5 / SR; return ((p % 1 < .25 ? 1 : -1) * .7 + Math.sin(q * TAU) * .5) * Math.exp(-t * 6); }, 2, 30); },
-    frag() {                                              // palitroque: la bola pega y los pinos de madera se desparraman
-      const r = azar(21), N = 17, pinos = Array.from({length: N}, (_, i) => { const u = i / N, t0 = i < 5 ? .012 + i * .011 : .06 + .62 * Math.pow(u, 1.5) + r() * .025, f = 760 + (r() * .5 + .5) * 900;
-        return {t0, f, v: (i < 5 ? 1 : .85 * (1 - u * .72)) * (.8 + r() * .2), c: 34 + (r() * .5 + .5) * 26, fase: r() * 3}; });
-      const lp = bajo(), l2 = bajo(); let p = 0;
-      return hacer(1.15, t => { p += rampa(t, 150, 52, 18) / SR; const x = r();
-        let s = Math.sin(p * TAU) * 1.5 * Math.exp(-t * 15) + lp(x, rampa(t, 5200, 500, 16)) * 1.3 * Math.exp(-t * 20) + l2(x, 170) * .9 * Math.exp(-t * 4);      // golpe de la bola y la pista que retumba
-        for (const k of pinos) { const u = t - k.t0; if (u < 0 || u > .22) continue; const e = Math.exp(-u * k.c) * k.v;
-          s += e * (Math.sin(TAU * k.f * u + k.fase) + .6 * Math.sin(TAU * k.f * 2.57 * u) * Math.exp(-u * 30) + .3 * Math.sin(TAU * k.f * 4.1 * u) * Math.exp(-u * 70)) + x * .8 * k.v * Math.exp(-u * 420); }
-        return Math.tanh(s * 1.25); }, 1, 500); },
+    frag() {                                              // palitroque: la bola revienta los pinos casi a la vez (madera gruesa y hueca), un par queda rodando y la pista resuena
+      const r = azar(21), az = () => r() * .5 + .5, N = 15, pinos = Array.from({length: N}, (_, i) => { const tarde = i >= 12;
+        return {t0: i < 5 ? .004 + i * .007 : tarde ? .3 + (i - 12) * .13 + az() * .04 : .045 + (i - 5) * .021 + az() * .014, f: 390 + az() * 430, v: tarde ? .34 - (i - 12) * .09 : 1 - i * .035, c: 15 + az() * 9, fase: az() * 3}; });
+      const lp = bajo(), l2 = bajo(), l3 = bajo(), l4 = bajo(), eco = [[.031, .3], [.053, .24], [.089, .17]].map(([d, g]) => ({b: new Float32Array(Math.round(d * SR)), i: 0, g})); let p = 0;
+      return hacer(1.25, t => { p += rampa(t, 128, 44, 14) / SR; const x = r();
+        let s = Math.sin(p * TAU) * 1.7 * Math.exp(-t * 11) + lp(x, rampa(t, 3000, 380, 12)) * 2.4 * Math.exp(-t * 13) + l2(x, 130) * 1.6 * Math.exp(-t * 3.6);      // la bola, el estallido y la pista que retumba
+        for (const k of pinos) { const u = t - k.t0; if (u < 0 || u > .4) continue; const a = TAU * k.f * u;
+          s += k.v * (Math.sin(a + k.fase) * Math.exp(-u * k.c) + .55 * Math.sin(a * 1.83) * Math.exp(-u * k.c * 1.7) + .28 * Math.sin(a * 2.94) * Math.exp(-u * 60)) * .8 + l3(x, 2600) * 1.3 * k.v * Math.exp(-u * 210); }
+        let e = 0; for (const c of eco) e += c.b[c.i] * c.g;                                    // el eco del salón
+        const w = s + l4(e, 1900); for (const c of eco) { c.b[c.i] = w; c.i = (c.i + 1) % c.b.length; }
+        return Math.tanh(w * .8); }, 1, 60); },
     hit: () => hacer(.075, t => (Math.sin(TAU * 1720 * t) * .8 + Math.sin(TAU * 3440 * t) * .25 + Math.sin(TAU * 5160 * t) * .1) * Math.min(1, t * 900) * Math.exp(-t * 55), 1, 4000),      // tic limpio y corto
     kill() {                                              // dos golpes de campana: el segundo más agudo
       const camp = (u, f) => u < 0 ? 0 : (Math.sin(TAU * f * u) + .5 * Math.sin(TAU * f * 2.76 * u) * Math.exp(-u * 18) + .25 * Math.sin(TAU * f * 5.4 * u) * Math.exp(-u * 40)) * Math.min(1, u * 1500) * Math.exp(-u * 9);

@@ -107,6 +107,16 @@
   .sd-e{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.84rem} .sd-e h3{margin:0 0 3px;font:800 .7rem monospace;letter-spacing:.08em;text-transform:uppercase} .sd-e .rojo h3{color:var(--rojo)} .sd-e .azul h3{color:var(--azul)} .sd-e ul{margin:0;padding:0;list-style:none} .sd-e li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .sd-e .v{color:#5c6370}
   #srv-e{width:auto;min-width:140px;padding:.75rem 1.4rem;border:0;border-radius:10px;background:var(--rojo);color:#fff;font:800 1rem system-ui,sans-serif;cursor:pointer} #srv-e:disabled{background:var(--card2);color:#8b93a0;cursor:default}
   #srv-l .ct{display:none} @media (max-width:560px){#srv-l .lg{display:none} #srv-l .ct{display:inline} #srv-l table{font-size:.82rem} #srv-l th,#srv-l td{padding-left:4px;padding-right:4px}}
+  /* navegador de servidores en verde, como la consola de un servidor de Quake */
+  #srv{border-color:#1f5a33;background:linear-gradient(180deg,rgba(74,222,107,.09),transparent 60%),var(--card)} #srv .jt h2 em{color:#7dff9b} #srv-r{border-color:#2a7a45;color:#9dffb5} #srv-r:hover{border-color:#4ade6b;color:#4ade6b}
+  .sv{border:1px solid #2a7a45;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(125,255,155,.025) 0 1px,transparent 1px 3px),#050d08;box-shadow:inset 0 0 30px rgba(74,222,107,.1),0 0 18px -8px rgba(74,222,107,.6)} .sv .jn{margin:0;padding:14px 12px;color:#9dc9a8}
+  .sv-t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;background:#0b2414;border-bottom:1px solid #2a7a45;color:#9dffb5;font:700 .74rem monospace;letter-spacing:.05em;text-transform:uppercase} .sv-t.off{color:#ff9d8f} .sv-t.off .sv-on{background:#ff5a45;box-shadow:0 0 7px #ff5a45;animation:none}
+  .sv-on{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade6b;box-shadow:0 0 7px #4ade6b;margin-right:8px;animation:sv-l 2.2s ease-in-out infinite} .sv td .sv-on{margin:0} @keyframes sv-l{50%{opacity:.45}} @media (prefers-reduced-motion:reduce){.sv-on{animation:none}}
+  #srv-l .sv table{font-family:ui-monospace,Consolas,monospace;font-size:.86rem;color:#8fe6a5} #srv-l .sv th{padding:8px 10px;color:#5fae76;background:rgba(74,222,107,.06)} #srv-l .sv td{padding:10px;border-top:1px solid rgba(74,222,107,.17)} #srv-l .sv th+th,#srv-l .sv td+td{border-left:1px solid rgba(74,222,107,.1)} #srv-l .sv .sv-i{width:28px;padding-right:0} #srv-l .sv .sv-i+*{border-left:0}
+  #srv-l .sv td b{color:#4ade6b;text-shadow:0 0 9px rgba(74,222,107,.45)} #srv-l .sv tr.con td{color:#d2ffdd} #srv-l .sv tr:nth-child(odd) td{background:rgba(74,222,107,.035)} #srv-l .sv tr[data-s]:hover td{background:rgba(74,222,107,.13)} #srv-l .sv tr[aria-selected=true] td{background:rgba(74,222,107,.22);color:#fff} #srv-l .sv tr[aria-selected=true] td:first-child{box-shadow:inset 3px 0 #4ade6b}
+  .sv-b{display:inline-flex;gap:2px;margin-right:8px;vertical-align:-1px} .sv-b i{width:5px;height:11px;background:rgba(74,222,107,.17)} .sv-b i.l{background:#4ade6b;box-shadow:0 0 5px #4ade6b}
+  #srv-e:not(:disabled){background:#1f9d47} #srv-e:not(:disabled):hover{background:#27bd57}
+  @media (max-width:560px){.sv-b{display:none} #srv-l .sv th,#srv-l .sv td{padding-left:6px;padding-right:6px} #srv-l .sv table{font-size:.76rem} #srv-l .sv .sv-i{width:18px}}
   @media (max-width:700px){#srv-l .o{display:none} #srv-d{grid-template-columns:1fr} .sd-m img{width:96px;height:60px} #srv-e{width:100%}}
   .rt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;text-align:left} .rt table{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums} .rt caption{text-align:left;font:800 .8rem monospace;letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-top:4px solid}
   .rt .rojo caption{color:var(--rojo);border-color:var(--rojo)} .rt .azul caption{color:var(--azul);border-color:var(--azul)} .rt th{font:700 .64rem monospace;color:#8b93a0;text-transform:uppercase;text-align:left;padding:3px 6px} .rt td{padding:4px 6px;border-top:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:12em} .rt .n{text-align:right}
@@ -345,7 +355,7 @@
 <script src="mapas_lista.js?v=9"></script>
 <script src="choque.js?v=7"></script>
 <script src="fisica.js?v=1"></script>
-<script src="sonido.js?v=20"></script>
+<script src="sonido.js?v=21"></script>
 <script src="buscador.js?v=2"></script>
 <script src="sesion.js?v=4"></script>
 <script src="/chat.js?v=6"></script>
@@ -1981,6 +1991,6 @@ function hud(t, u) {
 
 cargar().catch(e => { console.error(e); $('#jugar').textContent = 'No se pudieron cargar los datos'; });
 </script>
-<script src="online.js?v=18"></script>
+<script src="online.js?v=19"></script>
 </body>
 </html>
