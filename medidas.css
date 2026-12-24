@@ -14,6 +14,8 @@
 /* la barra de servidores (livebar.js) ocupa su lugar desde el principio, para que al llegar no empuje la página */
 .livebar{height:34px;background:#0a0d10}
 .mini .livebar{display:none}
+/* celular: el menú parte cerrado, igual que lo deja menu.js, para que no se vea un instante mientras ese archivo carga */
+@media (max-width:860px){header.top .nav{position:absolute;opacity:0;visibility:hidden;transform:translateY(-8px)}}
 /* mientras cargan los datos, el pie de página espera abajo */
 #app:has(>.empty:only-child),main:has(#cargando:not([hidden])){min-height:100vh}
 main:has(#cargando:not([hidden])) .nota{display:none}
