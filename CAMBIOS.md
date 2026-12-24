@@ -4,6 +4,8 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-24
 
+**Hexágono: el texto de Ataque dice «a cuántos mata» en vez de «a cuántos bota» (`nivel.js?v=6`)**
+
 **Estadísticas: «Mejores por arma» y Partidas (`stats.html`)**
 - «Mejores por arma»: cada tarjeta con el color de su arma, el icono en su recuadro y una barra de precisión. El icono ya no tapa el nombre.
 - Partidas dibuja 20 y un botón trae las demás: abre más rápido, sobre todo en el celular.

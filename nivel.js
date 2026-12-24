@@ -46,7 +46,7 @@ function punteria(p, X) {                         // con cada arma, contra quien
   return t ? s / t : pctl(X.acc, p.acc);
 }
 const RX = [
-  {k:'atk', n:'Ataque', ic:'⚔', col:'#ff6a3d', sub:'daño y kills por ronda', mide:['Cuánto daño haces y a cuántos botas en cada ronda.', 'Cuánto daño hace y a cuántos bota en cada ronda.'], c:[
+  {k:'atk', n:'Ataque', ic:'⚔', col:'#ff6a3d', sub:'daño y kills por ronda', mide:['Cuánto daño haces y a cuántos matas en cada ronda.', 'Cuánto daño hace y a cuántos mata en cada ronda.'], c:[
     {w:.6, n:'Daño por ronda', f:p => porR(p, p.dmg), t:v => nu(v)},
     {w:.4, n:'Kills por ronda', f:p => porR(p, p.kills), t:v => nu(v, 2)}]},
   {k:'def', n:'Defensa', ic:'🛡', col:'#4e8dff', sub:'muere poco y cuesta botarlo', mide:['Qué tan poco mueres y cuánto les cuesta botarte.', 'Qué tan poco muere y cuánto daño aguanta antes de caer.'], c:[
