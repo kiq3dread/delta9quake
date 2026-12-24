@@ -701,6 +701,17 @@ footer img{height:26px;width:auto;opacity:.8}
 @media(max-width:620px){.mem{grid-template-columns:minmax(0,1fr) 156px;column-gap:.3rem;padding:.1rem .9rem .5rem .6rem}.mem .zap{left:38%}
   .mem dl{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}.mem dl div,.mem dl div:first-child{padding:0 .4rem}.mem dl div:nth-child(2){border-top:0}.mem dl div:nth-child(even){background:none;border-left:1px solid rgba(255,255,255,.08)}
   .mem dl div:last-child:nth-child(odd){grid-column:1/-1}.mem dt,.mem dd{padding:.2rem 0}.mem dt{font-size:.68rem}.mem dd{font-size:.74rem}}
+/* arquetipo y dominio de armas */
+.mem{grid-template-rows:1fr auto auto auto 1fr}
+.mem-arq{grid-column:1;grid-row:4;font:700 .78rem/1.2 var(--body);color:var(--pc)}
+.mem-d{grid-column:3;grid-row:1/-1;min-width:0;display:grid;gap:.2rem;padding:.2rem 0}
+.mem .mem-d dl{grid-column:1;grid-row:1}
+.mem-w{grid-row:2;display:flex;align-items:center;gap:.5rem}.mem-w small{flex:none;font-size:.68rem;color:var(--muted)}
+.mw-b{flex:1;min-width:0;display:flex;gap:2px;height:19px;border-radius:5px;overflow:hidden}
+.mw-b span{min-width:3px;display:flex;align-items:center;justify-content:center;gap:.25rem;overflow:hidden;background:color-mix(in srgb,var(--wc) 34%,#14171c);border-bottom:2px solid var(--wc)}
+.mw-b b{font:600 .7rem var(--mono);color:#fff}.mw-b .wi{width:15px;height:15px}.mw-b .mini>*{display:none}
+@media(max-width:1020px){.mem{grid-template-rows:1fr auto auto auto 1fr auto}.mem-hx{grid-row:1/6}.mem-d{grid-column:1/-1;grid-row:6;padding:0}.mem{padding-bottom:.35rem}.mem dl div{grid-template-rows:20px 22px}}
+@media(max-width:620px){.mem{padding-bottom:.2rem}.mem dt,.mem dd{padding:.04rem 0}.mw-b{height:18px}.mw-b .chica b{display:none}.mem-w{gap:.35rem}.mem-w small{font-size:0}.mem-w small::after{content:'Armas';font-size:.68rem}.mw-b span{gap:.15rem}}
 
 /* Nivel de skill: hexagono con el total y color por rango */
 .skb{display:inline-grid;place-items:center;vertical-align:middle;margin-left:.35rem;min-width:2.15em;height:1.35em;padding:0 .4em;
@@ -1915,23 +1926,31 @@ function trainerLock() {   // el entrenador solo se ve con una cuenta de Steam d
 const ROLES_CLAN = { 'yisus': 'Sublíder', 'mike': 'Sublíder', 'mikedaniels': 'Sublíder' };
 const aplicarRoles = () => (D.members || []).forEach(m => { const r = ROLES_CLAN[psClean(m.name)]; if (r && !/fundador/i.test(m.role || '')) m.role = r; });
 const rolOrden = m => /fundador/i.test(m.role || '') ? 0 : /sub\s*-?\s*l[ií]der/i.test(m.role || '') ? 1 : /l[ií]der|admin/i.test(m.role || '') ? 1 : 2;
+// En Miembros: su arquetipo y con qué armas mata (parte de sus kills; al pasar el mouse, kills y precisión)
+const memArq = p => { const a = p && p.rounds >= 10 ? archetype(p, nivelDe(p)) : null; return a ? `<span class="mem-arq" style="--pc:${a.t ? a.t.color : '#aeb4bd'}" title="Arquetipo: su tipo de jugador más su mejor rasgo del hexágono">${esc(a.name)}</span>` : ''; };
+function memArmas(p) {
+  const L = Object.entries((p && p.weapons) || {}).filter(([, w]) => w.kills > 0).sort((a, b) => b[1].kills - a[1].kills), T = L.reduce((t, [, w]) => t + w.kills, 0);
+  if (!T) return '';
+  return `<div class="mem-w"><small>Dominio de armas</small><div class="mw-b">${L.map(([k, w]) => { const q = 100 * w.kills / T, n = Math.round(q);
+    return `<span class="${q < 5 ? 'mini' : q < 13 ? 'chica' : ''}" style="flex:${q.toFixed(1)} 1 0;--wc:${WCOL[k] || '#8b939e'}" title="${esc(W()[k] || k)}: ${n < 1 ? 'menos de 1' : n}% de sus kills · ${nf(w.kills)} kills · ${pct(w.acc)} de precisión">${wicon(k, 15)}<b>${n}%</b></span>`; }).join('')}</div></div>`;
+}
 function vMiembros() {
   const M = modo.toUpperCase();
   aplicarRoles();
   const L = D.members.map(m => ({m, p: byName[m.name]}))
     .sort((a,b) => rolOrden(a.m) - rolOrden(b.m) || (b.p?.elo ?? -1) - (a.p?.elo ?? -1));   // primero fundador y sublíderes; luego por ELO del modo elegido
-  return `<div class="view"><section class="sec"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M}</small></h2>
+  return `<div class="view"><section class="sec"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M} · bajo el nombre, su arquetipo · la barra es la parte de sus kills con cada arma</small></h2>
     <div class="grid members">${L.map(({m, p}, i) => {
-      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/sub\s*-?\s*l[ií]der/i.test(m.role||'') ? ' sublider' : /fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}${isMe(m.name) ? '<span class="you">TÚ</span>' : ''}<i>${skL(p)}${psR(m.name)}</i></span><span class="nm">${av(m.name, 'lg')}${/\^[0-9]/.test(m.name) ? qlColor(m.name) : esc(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>
+      return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/sub\s*-?\s*l[ií]der/i.test(m.role||'') ? ' sublider' : /fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}${isMe(m.name) ? '<span class="you">TÚ</span>' : ''}<i>${skL(p)}${psR(m.name)}</i></span><span class="nm">${av(m.name, 'lg')}${/\^[0-9]/.test(m.name) ? qlColor(m.name) : esc(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>${memArq(p)}
         ${p ? `<div class="mem-hx">${memAv(p)}${p.rounds >= 10 ? hexChico(p) : `<p>Su hexágono aparece con 10 rondas de ${M}.</p>`}</div>` : ''}
-        <dl><div><dt>ELO QuakeClub</dt><dd>${nf(p?.elo ?? (modo === 'ca' ? m.elo : null))}</dd></div>
+        <div class="mem-d"><dl><div><dt>ELO QuakeClub</dt><dd>${nf(p?.elo ?? (modo === 'ca' ? m.elo : null))}</dd></div>
         <div><dt>Partidas QuakeClub</dt><dd>${nf(p?.ratings?.quakeclub?.games)}</dd></div>
         <div><dt>Partidas server Δ9</dt><dd>${p ? nf(p.matches) : '—'}</dd></div>
         ${modo !== 'ra3' ? `<div><dt>Ganadas – perdidas</dt><dd>${p ? p.wins + ' – ' + p.losses : '—'}</dd></div>` : `<div><dt>Campeón en RA3</dt><dd>${p ? p.wins : '—'}</dd></div>`}
         <div><dt>Daño por ronda</dt><dd>${nf(p ? (p.rounds > 0 ? p.dmgPerRound : null) : null)}</dd></div>
         ${modo === 'ca' ? `<div><dt>Rango vs. bot</dt><dd>${m.bot?.rango ? esc((BOTW().rankNames || {})[m.bot.rango] || m.bot.rango) : '—'}</dd></div>` : ''}
         <div><dt>En el clan desde</dt><dd>${m.joined ? new Date(m.joined).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'}) : '—'}</dd></div>
-        </dl></${p?'a':'div'}>`; }).join('')}</div></section>${clanStats()}</div>`;
+        </dl>${memArmas(p)}</div></${p?'a':'div'}>`; }).join('')}</div></section>${clanStats()}</div>`;
 }
 
 // ===== Buscador de jugadores: sugerencias mientras escribes, Enter o clic abre la ficha =====
