@@ -7,3 +7,4 @@
 /* celular: Discord, Reclutamiento y Chat quedan solo con su icono, para no tapar los datos */
 @media (max-width:760px){.side-tabs .dc-tab span,.dc9-tab>span:not([class]){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .mrow .when{white-space:nowrap;font-size:.75rem}
+@media (min-width:1000px){.tw table.rk{font-size:.8rem}.rk th{font-size:.66rem;letter-spacing:.04em}.rk .mejor-n{font-size:.72rem}.rk td,.rk th{padding-inline:.42rem}}
