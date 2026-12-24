@@ -288,17 +288,19 @@
     escudo: () => hacer(.35, t => [523, 1237, 1846, 2711].reduce((s, f, i) => s + Math.sin(TAU * f * t) * Math.exp(-t * (9 + i * 5)) / (i + 1), 0), 2, 50),
     hab() { let p = 0; return hacer(.24, t => { p += hz([76, 81, 88][Math.min(2, Math.floor(t * 18))]) / SR; return (p % 1 < .25 ? 1 : -1) * Math.exp(-t * 6); }, 2, 15); },
     medalla() { let p = 0, q = 0; return hacer(.5, t => { const n = hz([72, 79, 84, 91][Math.min(3, Math.floor(t * 22))]); p += n / SR; q += n * 1.5 / SR; return ((p % 1 < .25 ? 1 : -1) * .7 + Math.sin(q * TAU) * .5) * Math.exp(-t * 6); }, 2, 30); },
-    frag() {                                              // palitroque: la bola revienta los pinos casi a la vez (madera gruesa y hueca), un par queda rodando y la pista resuena
-      const r = azar(21), az = () => r() * .5 + .5, N = 15, pinos = Array.from({length: N}, (_, i) => { const tarde = i >= 12;
-        return {t0: i < 5 ? .004 + i * .007 : tarde ? .3 + (i - 12) * .13 + az() * .04 : .045 + (i - 5) * .021 + az() * .014, f: 390 + az() * 430, v: tarde ? .34 - (i - 12) * .09 : 1 - i * .035, c: 15 + az() * 9, fase: az() * 3}; });
-      const lp = bajo(), l2 = bajo(), l3 = bajo(), l4 = bajo(), eco = [[.031, .3], [.053, .24], [.089, .17]].map(([d, g]) => ({b: new Float32Array(Math.round(d * SR)), i: 0, g})); let p = 0;
-      return hacer(1.25, t => { p += rampa(t, 128, 44, 14) / SR; const x = r();
-        let s = Math.sin(p * TAU) * 1.7 * Math.exp(-t * 11) + lp(x, rampa(t, 3000, 380, 12)) * 2.4 * Math.exp(-t * 13) + l2(x, 130) * 1.6 * Math.exp(-t * 3.6);      // la bola, el estallido y la pista que retumba
-        for (const k of pinos) { const u = t - k.t0; if (u < 0 || u > .4) continue; const a = TAU * k.f * u;
-          s += k.v * (Math.sin(a + k.fase) * Math.exp(-u * k.c) + .55 * Math.sin(a * 1.83) * Math.exp(-u * k.c * 1.7) + .28 * Math.sin(a * 2.94) * Math.exp(-u * 60)) * .8 + l3(x, 2600) * 1.3 * k.v * Math.exp(-u * 210); }
-        let e = 0; for (const c of eco) e += c.b[c.i] * c.g;                                    // el eco del salón
-        const w = s + l4(e, 1900); for (const c of eco) { c.b[c.i] = w; c.i = (c.i + 1) % c.b.length; }
-        return Math.tanh(w * .8); }, 1, 60); },
+    frag() {                                              // caja registradora antigua: la palanca cruje, la campanilla da dos golpes (chin chin) y el cajón salta
+      const r = azar(21), az = () => r() * .5 + .5, lp = bajo(), l2 = bajo(), l3 = bajo(), l4 = bajo();
+      const dientes = Array.from({length: 6}, (_, i) => ({t0: .002 + i * .015 + az() * .004, f: 900 + az() * 1300, v: .5 + az() * .5}));      // el engranaje de la palanca
+      const PARC = [[1, 1, 3.6], [1.004, .5, 4.1], [2.01, .34, 7], [2.74, .5, 8.5], [4.07, .22, 15]];                                       // copa de bronce: dos tonos casi iguales que tiritan y parciales metálicos
+      const camp = u => { if (u < 0) return 0; let s = 0; for (const [m, v, c] of PARC) s += v * Math.sin(TAU * 2637 * m * u) * Math.exp(-u * c); return s * Math.min(1, u * 2500); };
+      return hacer(1.35, t => { const x = r(); let s = 0;
+        for (const k of dientes) { const u = t - k.t0; if (u < 0 || u > .06) continue; s += k.v * (Math.sin(TAU * k.f * u) * Math.exp(-u * 130) + x * .7 * Math.exp(-u * 320)); }
+        s += Math.sin(TAU * 170 * t) * .9 * Math.exp(-t * 34);                                                                               // el golpe de la tecla
+        const g1 = t - .1, g2 = t - .27; s += camp(g1) * .62 + camp(g2) * .8 + (g1 > 0 ? x * .35 * Math.exp(-g1 * 420) : 0) + (g2 > 0 ? x * .4 * Math.exp(-g2 * 420) : 0);
+        const c = t - .4; if (c > 0) s += (lp(x, 1900) - l2(x, 420)) * .8 * Math.min(1, c * 40) * Math.exp(-c * 17);                          // el cajón corre
+        const q = t - .53; if (q > 0) s += Math.sin(TAU * (92 + 60 * Math.exp(-q * 40)) * q) * 1.1 * Math.exp(-q * 20) + l3(x, 1500) * 1.1 * Math.exp(-q * 45)      // y topa
+          + (l4(x, 9000) * .3 + Math.sin(TAU * 5210 * q) * .16 + Math.sin(TAU * 6730 * q) * .12) * Math.exp(-q * 16) * (.5 + .5 * Math.sin(TAU * 31 * q));           // con las monedas adentro
+        return Math.tanh(s * .75) * Math.min(1, (1.35 - t) * 5); }, 1, 4000); },
     hit: () => hacer(.075, t => (Math.sin(TAU * 1720 * t) * .8 + Math.sin(TAU * 3440 * t) * .25 + Math.sin(TAU * 5160 * t) * .1) * Math.min(1, t * 900) * Math.exp(-t * 55), 1, 4000),      // tic limpio y corto
     kill() {                                              // dos golpes de campana: el segundo más agudo
       const camp = (u, f) => u < 0 ? 0 : (Math.sin(TAU * f * u) + .5 * Math.sin(TAU * f * 2.76 * u) * Math.exp(-u * 18) + .25 * Math.sin(TAU * f * 5.4 * u) * Math.exp(-u * 40)) * Math.min(1, u * 1500) * Math.exp(-u * 9);
@@ -315,7 +317,7 @@
   // ===================== reproducción =====================
   const FUENTE = document.currentScript && document.currentScript.src, CLAVE = 'd9-sonido', AC = window.AudioContext || window.webkitAudioContext;
   // volumen de cada efecto y segundos mínimos entre dos iguales (a x8 se juntarían demasiados)
-  const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .36, muerte: .5, salto: .18, paso: 1, caida: .42, pad: .3, escudo: .25, hab: .28, round: .55, medalla: .5, frag: 1.05, hit: .42, kill: .62};
+  const VOL = {rg: .75, rl: .6, boom: .85, lg: .34, sg: .6, gl: .55, pg: .34, mg: .36, dolor: .36, muerte: .5, salto: .18, paso: 1, caida: .42, pad: .3, escudo: .25, hab: .28, round: .55, medalla: .5, frag: .8, hit: .42, kill: .62};
   // volumen de cada grupo: mandan los efectos y el anunciador; la música y las voces de los personajes van atrás
   const GRUPO = {musica: .62, efectos: .95, voces: .5, anunciador: 1.5}, AGACHA = .3, NIVEL = {musica: 1, efectos: 1, voces: 1, anunciador: 1};      // NIVEL: cuánto sube o baja cada grupo (solo jugar.html lo cambia)
   // voces de los personajes (voces/*.d9v): 2 de dolor, 3 al celebrar, 2 de poder, 2 al caer y 2 al ganar
@@ -494,7 +496,7 @@
     // cuenta regresiva y ganador. ya: corta lo que esté diciendo; si no, espera a que termine la medalla. Devuelve cuánto falta para que termine de decirlo
     locutor(k, ya) {
       if (!puedeLocutor()) return 0;
-      if (ya) callarLocutor(.04); const falta = anuncia ? 1 : ya ? 0 : .65; cola = [k]; anunciar(ya ? 0 : .65);      // el ganador deja sonar antes el palitroque de la última kill
+      if (ya) callarLocutor(.04); const falta = anuncia ? 1 : ya ? 0 : .65; cola = [k]; anunciar(ya ? 0 : .65);      // el ganador deja sonar antes la caja registradora de la última kill
       return falta + habla.get('locutor').frases[LOCUTOR.indexOf(k)].duration / vozAnu()[2];
     },
     listo: () => !cx || !aj.anunciador || puedeLocutor(),      // para que la primera cuenta no parta sin voz

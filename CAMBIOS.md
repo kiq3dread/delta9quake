@@ -17,8 +17,8 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 **Jugar online: los servidores en una tabla verde, estilo servidor de Quake (`api/_beta/jugar.html`, `online.js?v=19`)**
 - La lista va en un cuadro verde de consola: luz de encendido, modo, mapa, estado, jugadores con barritas y ping. Arriba, cuántos servidores hay en línea y cuánta gente. En celular se ocultan modo y estado.
 
-**Simulador: el palitroque suena a pinos de madera (`sonido.js?v=21`)**
-- Sonaba a huesos porque los golpes eran agudos, secos y muy separados. Ahora los pinos caen casi todos juntos, son más graves y huecos, la bola pega más fuerte y hay un eco corto de salón.
+**Simulador: cada frag suena a caja registradora antigua (`sonido.js?v=22`)**
+- Reemplaza al palitroque, que sonaba a huesos raspados. Palanca, dos golpes de campanilla («chin chin») y el cajón que salta con monedas. Hecho por código, sin grabaciones de terceros.
 
 **Ranking: una sola lista (`stats.html`)**
 - Se quitan los botones «Jugaron en Delta 9» y «Todos». Quedan siempre todos los jugadores: arriba los que tienen puesto y abajo el resto.
