@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-23
 
+**Portada: arte nuevo del clan, completo a todo el ancho y todo el alto (`index.html`, `img/banner-thc7.webp`)**
+- Reemplaza a `banner-thc6.webp` (borrado). Es la versión de los soldados con habano, en 2560×1440 y con sus colores originales, sin oscurecer ni recortar.
+- En computador y tablet la cabecera mide 16:9 (`56.25vw`): ya no se recorta el cielo cuando la ventana es baja, así que en pantallas bajas los botones quedan un poco más abajo. Solo se funde el borde de abajo con la página.
+- En celular se ve todo el alto, centrado en el logo; los soldados quedan a los costados, cortados, para que el logo y el letrero se lean.
+
 **Chat: icono del clan en vez del cohete y menú oculto con quién se conectó hoy (`chat.js?v=6`, `api/_lib/chat.js`, `img/thc-icon-112.webp`)**
 - Arriba del chat va el icono del clan. Al tocarlo se abre el menú con todos los que abrieron la página hoy con sesión de Steam: foto, nombre, si están en línea o la hora de la última vez. Tocar a alguien abre un privado.
 - El día empieza a las 00:00 de Chile. Lo ve quien entró con Steam; quien apaga «Aparecer conectado» sale también de esta lista. A quien no entra con Steam no se le puede identificar.
