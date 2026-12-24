@@ -4,6 +4,20 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-24
 
+**Estadísticas: «Mejores por arma» y Partidas (`stats.html`)**
+- «Mejores por arma»: cada tarjeta con el color de su arma, el icono en su recuadro y una barra de precisión. El icono ya no tapa el nombre.
+- Partidas dibuja 20 y un botón trae las demás: abre más rápido, sobre todo en el celular.
+
+**Miembros: tarjetas horizontales con los datos en una tabla (`stats.html`)**
+- Cada integrante ocupa una fila: nombre y rol a la izquierda, avatar y hexágono al medio y los datos en una tabla con las mismas columnas para todos. En celular la tabla baja y va en filas.
+- **MikeDaniels** vuelve a **Miembro** (sale de `ROLES_CLAN`). yisus sigue como Sublíder.
+
+**Jugar online: los servidores en una tabla verde, estilo servidor de Quake (`api/_beta/jugar.html`, `online.js?v=19`)**
+- La lista va en un cuadro verde de consola: luz de encendido, modo, mapa, estado, jugadores con barritas y ping. Arriba, cuántos servidores hay en línea y cuánta gente. En celular se ocultan modo y estado.
+
+**Simulador: el palitroque suena a pinos de madera (`sonido.js?v=21`)**
+- Sonaba a huesos porque los golpes eran agudos, secos y muy separados. Ahora los pinos caen casi todos juntos, son más graves y huecos, la bola pega más fuerte y hay un eco corto de salón.
+
 **Ranking: una sola lista (`stats.html`)**
 - Se quitan los botones «Jugaron en Delta 9» y «Todos». Quedan siempre todos los jugadores: arriba los que tienen puesto y abajo el resto.
 
