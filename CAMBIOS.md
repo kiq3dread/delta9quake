@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-24
 
+**Jugar online: la sección de servidores va con los colores de la página (`api/_beta/jugar.html`, `online.js?v=20`)**
+- El verde queda solo en la tabla. Letras: verde el servidor, amarillo los títulos y el mapa. Estado, jugadores y ping van en verde, amarillo o rojo según haya lugar, se esté jugando o esté lleno (o el ping sea alto).
+
 **Miembros: el cargo de Sublíder va por cuenta y no por nick (`stats.html`)**
 - MikeDaniels jugó como «Mike» y la página lo dejó como Miembro. `ROLES_CLAN` ahora usa la huella (`sh`) en vez del nombre, así el cargo no se pierde si alguien se cambia el nick.
 
