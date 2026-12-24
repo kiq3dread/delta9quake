@@ -12,7 +12,8 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 **Miembros: tarjetas horizontales con los datos en una tabla (`stats.html`)**
 - Cada integrante ocupa una fila: nombre y rol a la izquierda, avatar y hexágono al medio y los datos en una tabla con las mismas columnas para todos. En celular la tabla baja y va en filas.
-- **MikeDaniels** vuelve a **Miembro** (sale de `ROLES_CLAN`). yisus sigue como Sublíder.
+- **Mike** y yisus son **Sublíder** (`ROLES_CLAN`).
+- Tarjetas compactas: de unos 150 a 95 px de alto en PC; en celular la tabla va en dos columnas.
 
 **Jugar online: los servidores en una tabla verde, estilo servidor de Quake (`api/_beta/jugar.html`, `online.js?v=19`)**
 - La lista va en un cuadro verde de consola: luz de encendido, modo, mapa, estado, jugadores con barritas y ping. Arriba, cuántos servidores hay en línea y cuánta gente. En celular se ocultan modo y estado.
