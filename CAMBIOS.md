@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-24
 
+**Ranking: los récords de un match solo cuentan a quien terminó la partida (`stats.html`)**
+- En Clan Arena, quien murió al menos 3 veces menos que las rondas que perdió su equipo no estuvo hasta el final, aunque el servidor no lo marque con `quit`. «Peor daño» mostraba a alguien que se desconectó (87 de daño, 1 muerte en 8 rondas perdidas).
+
 **Todo el sitio: más fácil de leer, sin cambiar el diseño ni el orden (`legible.css` nuevo, las cuatro páginas)**
 - La letra más chica sube de tamaño y los grises se aclaran. Los cuadros y el fondo son un poco más oscuros detrás del texto.
 - Se quedan quietos los rayos del menú y el nombre del sitio; la barra de servidores pasa más lento.

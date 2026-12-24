@@ -1173,7 +1173,10 @@ function botPromo() {      // Bot Training tiene su propia página (bot.html); a
 
 // Para los récords de un match no cuenta quien abandonó, se fue a spec, jugó menos de la mitad
 // (campos opcionales spec y time de DATOS.md) o no hizo nada (menos de 50 de daño y 0 kills).
-const jugoDeVerdad = (j, m) => !j.quit && !j.spec && !(j.time != null && m.duration && j.time < m.duration / 2) && !((j.dmg || 0) < 50 && !j.kills);
+// Clan Arena: en cada ronda perdida muere el equipo entero, así que quien murió bastante menos veces que las rondas que perdió
+// su equipo no estuvo hasta el final (se desconectó o entró tarde), aunque el servidor no lo haya marcado con quit.
+const jugoTodo = (j, m) => { if (m.mode !== 'ca') return true; const perdidas = Math.max(0, (m.red.includes(j) ? m.scoreBlue : m.scoreRed) || 0); return (j.deaths || 0) >= perdidas - 2; };
+const jugoDeVerdad = (j, m) => jugoTodo(j, m) && !j.quit && !j.spec && !(j.time != null && m.duration && j.time < m.duration / 2) && !((j.dmg || 0) < 50 && !j.kills);
 function vRanking() {
   const cols = [
     ['pos','#',''],['name','Jugador',''],['elo','ELO QC','n'],['skill','Skill','n'],['qcg','Partidas QC','n'],['wl','G – P','n'],['wr','% victoria','n'],
