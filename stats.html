@@ -266,6 +266,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .subnav{border-top:1px solid var(--line)}
 .subnav .gut{display:flex;align-items:center;min-height:38px}
 .modes{display:flex;gap:.2rem}
+.modes:empty::before{content:'\200b';font:700 .7rem var(--display);padding-block:.3rem}      /* guarda el alto de los botones hasta que llegan los datos (en el celular empujaban la página) */
 .modes button{font:700 .7rem var(--display);letter-spacing:.14em;padding:.3rem .8rem;border-radius:5px;color:var(--muted)}
 .modes button:hover{color:var(--fg);background:var(--card)}
 .modes button.on{background:var(--red);color:#fff}
@@ -835,7 +836,7 @@ h1 .sav.xl{vertical-align:-14px}
     <div>
       <div class="eyebrow" id="season">Temporada 1</div>
       <h1>Estadísticas Delta 9</h1>
-      <p class="sub" id="updated">Cargando datos de los servidores…</p>
+      <p class="sub" id="updated">Cargando los datos más recientes · partidas sin bots de nuestros servidores</p>
     </div>
   </div>
   <div class="kpis" id="kpis"></div>
