@@ -18,7 +18,8 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Ahora cuenta nuestras partidas más las últimas 100 de Clan Arena de cada jugador en QuakeClub (3.544 partidas, con permiso de Forest), ajustadas por el ELO del rival, el de los compañeros y el tamaño del equipo. 42 de los 87 jugadores con skill cambian de rango.
 - Prueba: apartando las últimas 20 partidas de 57 jugadores, la relación entre el skill y el daño que hicieron en ellas sube de 0,61 a 0,91.
 - Solo cambia el skill y su hexágono, en Clan Arena. ELO, victorias, daño, récords y las demás tablas siguen siendo de nuestros servidores. Agilidad sigue saliendo de nuestras grabaciones.
-- Por ahora los totales son fijos (`skill_qc.js`, del 25-12). Falta el script del PC del clan que los ponga al día en `modes.ca.sk`; cuando exista, manda ese.
+- Se actualiza solo desde el 25-12 a las 18:24: `skill_web.py` y `quakeclub_100.py` (PC del clan, no están en el repo; los llama `publicar_web.py` después de `agilidad_web.py`) escriben `modes.ca.sk` en `stats.json`. Lo nuevo de QuakeClub se baja una vez al día. `skill_qc.js` queda de reserva por si falta `sk`.
+- Respaldo en el PC del clan: `delta9-web\respaldo-2026-12-25-1818-skill`.
 
 **Coach Δ9: revisa también los 1 contra 1, sabe de armas por distancia y corrige errores (`coach.html`, `coach.js?v=4`, `stats.html`)**
 - **1 contra 1:** las 23 partidas de duelo grabadas ya se pueden revisar, con su propio diagnóstico (quién pega primero, vida a los 5 s, ventajas que soltó, arma usada) y su plan. El botón «Coach» sale también en esas partidas.
