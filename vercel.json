@@ -2,6 +2,18 @@
   "rewrites": [
     { "source": "/mapas/:path*", "destination": "https://delta9quake-recursos.vercel.app/mapas/:path*" },
     { "source": "/voces/:path*", "destination": "https://delta9quake-recursos.vercel.app/voces/:path*" },
+    { "source": "/simulador.html", "destination": "https://ultimo-round.vercel.app/simulador/simulador.html" },
+    { "source": "/mapas.js", "destination": "https://ultimo-round.vercel.app/simulador/mapas.js" },
+    { "source": "/fps.js", "destination": "https://ultimo-round.vercel.app/simulador/fps.js" },
+    { "source": "/pisos.js", "destination": "https://ultimo-round.vercel.app/simulador/pisos.js" },
+    { "source": "/escena.js", "destination": "https://ultimo-round.vercel.app/simulador/escena.js" },
+    { "source": "/sonido.js", "destination": "https://ultimo-round.vercel.app/simulador/sonido.js" },
+    { "source": "/mapas_lista.js", "destination": "https://ultimo-round.vercel.app/simulador/mapas_lista.js" },
+    { "source": "/buscador.js", "destination": "https://ultimo-round.vercel.app/simulador/buscador.js" },
+    { "source": "/fisica.js", "destination": "https://ultimo-round.vercel.app/simulador/fisica.js" },
+    { "source": "/choque.js", "destination": "https://ultimo-round.vercel.app/simulador/choque.js" },
+    { "source": "/online.js", "destination": "https://ultimo-round.vercel.app/simulador/online.js" },
+    { "source": "/fiesta.js", "destination": "https://ultimo-round.vercel.app/simulador/fiesta.js" },
     { "source": "/ultimo-round/", "destination": "https://ultimo-round.vercel.app/" },
     { "source": "/ultimo-round/mapas/:path*", "destination": "https://delta9quake-recursos.vercel.app/mapas/:path*" },
     { "source": "/ultimo-round/:path*", "destination": "https://ultimo-round.vercel.app/:path*" }
@@ -16,6 +28,5 @@
     { "source": "/ultimo-round/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/(img|voces|mapas)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=604800" }] },
     { "source": "/((?!api/).+\\.(?:js|css|webp|bin|d9v|json))", "has": [{ "type": "query", "key": "v" }], "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=604800" }] }
-  ],
-  "functions": { "api/jugar.js": { "includeFiles": "api/_beta/**" } }
+  ]
 }
