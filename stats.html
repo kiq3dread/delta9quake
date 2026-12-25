@@ -322,7 +322,10 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .jugw{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.7rem 1.2rem;padding:1.2rem 1.4rem;border-color:rgba(78,161,255,.45);background:linear-gradient(110deg,rgba(78,161,255,.16),rgba(140,80,255,.08) 45%,var(--card) 75%)}
 .jugw canvas,.jugw img{width:54px;height:66px;image-rendering:pixelated;flex:none}.jugw>div{flex:1;min-width:min(200px,100%);display:flex;flex-direction:column;gap:.2rem}.jugw>button{grid-column:2;justify-self:start}.jugw .eyebrow{color:#8cc4ff}.jugw strong{font:700 1.15rem var(--display);color:var(--gold)}
 .jugb{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .65rem;border:1px solid rgba(255,176,32,.55);border-radius:7px;background:rgba(255,176,32,.1);color:var(--gold);font:700 .77rem var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap}.jugb:hover,.jugb:focus-visible{background:rgba(255,176,32,.24)}
-.mrow .jugb{grid-column:2;grid-row:1/3;margin:0}.awards .jugb{margin-left:0}.awards .jq{display:flex;align-items:center;gap:.7rem}
+.mrow .jugb{grid-column:2;grid-row:1/3;margin:0}
+.jugb.coa{border-color:rgba(74,222,107,.55);background:rgba(74,222,107,.1);color:#7df09a}.jugb.coa:hover,.jugb.coa:focus-visible{background:rgba(74,222,107,.24)}
+.coab{display:flex;align-items:center;justify-content:space-between;gap:.7rem 1.2rem;flex-wrap:wrap;margin-bottom:1rem;padding:.9rem 1.1rem;border-color:rgba(74,222,107,.4)}.coab b{display:block;font:700 1.1rem var(--display)}.coab p{margin:.15rem 0 0;color:var(--muted);font-size:.88rem;text-wrap:pretty}.coab .jugb{padding:.65rem 1rem;font-size:.85rem}
+.awards .jugb{margin-left:0}.awards .jq{display:flex;align-items:center;gap:.7rem}
 .jugh{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.8rem;padding:.3rem .6rem;border-color:rgba(255,176,32,.35)}
 .mvps{display:flex;gap:1.4rem}
 .mvps small{display:block;font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -1159,6 +1162,10 @@ let JGS = {partidas: {}, jugadores: {}};
 const jugDe = m => { const j = JGS.partidas[m.id]; return j && j.date === m.date ? j : null; };
 const jugN = j => (D.players.find(p => p.sh === j.sh) || {}).name || 'Jugador';
 const jugB = (j, txt = 'Mejor jugada', cls = 'jugb') => `<button type="button" class="${cls}" data-sim="jugada=${j.c}" data-simt="Mejor jugada" title="${esc(`${jugN(j)}: ${D9J.titulo(j)} · ${D9J.detalle(j)}`)}">▶ ${txt}</button>`;
+// Coach (coach.html): solo para miembros, en las partidas por equipos que el servidor grabó
+const conCoach = m => ME.member && m.mode === 'ca' && m.red.length > 1 && m.blue.length > 1 && !!jugDe(m);
+const coachB = (m, txt = 'Coach') => conCoach(m) ? `<button type="button" class="jugb coa" data-coach="${m.id}" title="Qué falló en cada round y qué debieron hacer">📋 ${txt}</button>` : '';
+document.addEventListener('click', e => { const b = e.target.closest('[data-coach]'); if (b) { e.preventDefault(); location.href = 'coach.html#' + b.dataset.coach; } });
 const jugMini = p => { if (!window.D9P) return ''; const c = document.createElement('canvas'); c.width = 18; c.height = 22; const pj = (D9P.POR_ID[(AVSIM || {})[p.sh]] || {}).id || D9P.porDefecto(p); D9P.dibujar(c.getContext('2d'), pj, 'r', '#e6ebf2', 1, 1, 1, 0, 1); return `<span class="d9av"><img src="${c.toDataURL()}" width="54" height="66" alt="" title="${esc(D9P.POR_ID[pj].nombre)} · avatar en el simulador"><small class="d9pjn">${esc(D9P.POR_ID[pj].nombre)}</small></span>`; };
 function matchRow(m) {
   const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed;
@@ -1344,6 +1351,7 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
       ${acc?`<span><small>Mejor precisión</small>${av(acc.name)}${esc(acc.name)} · ${pct(acc.acc)}</span>`:''}
       <span><small>Menos daño</small>${avq(m.leastDmg)}${esc(m.leastDmg||'—')}</span>
       ${jugDe(m) ? `<span class="jq"><span><small>Mejor jugada</small>${avq(jugN(jugDe(m)))}${esc(jugN(jugDe(m)))} · ${esc(D9J.titulo(jugDe(m)))}</span>${jugB(jugDe(m), 'Verla')}</span>` : ''}
+      ${coachB(m, 'Revisar con el Coach')}
       <span class="go">Ver detalle →</span>
     </div></a>`;
 }
@@ -1396,7 +1404,7 @@ function simPartida(m) {
   const r = m.red.map(simId), b = m.blue.map(simId), faltan = [...m.red, ...m.blue].filter(j => !simId(j));
   const real = m.scoreRed >= 0 && m.scoreBlue >= 0 && m.scoreRed !== m.scoreBlue;      // terminó: se recrea con sus datos; abandonada: solo se puede simular de nuevo
   const dis = !real && faltan.length > 0;
-  return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="partida=${m.id}&amp;r=${r}&amp;b=${b}" data-simt="${real ? 'Partida real' : 'Simular partida'}"`}>▶ ${real ? 'Ver esta pelea animada' : 'Simular este match'}</button>
+  return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="partida=${m.id}&amp;r=${r}&amp;b=${b}" data-simt="${real ? 'Partida real' : 'Simular partida'}"`}>▶ ${real ? 'Ver esta pelea animada' : 'Simular este match'}</button>${coachB(m, 'Revisar con el Coach')}
     <small>${real ? 'Si el servidor la grabó, se repite con los movimientos, disparos y daño reales. Después puedes simular la revancha.' : dis ? 'No se puede: falta ' + esc(faltan.map(j => j.name).join(', ')) + ' en las estadísticas.' : 'Los mismos jugadores, con sus estadísticas de hoy. ¿Se repetiría el resultado?'}</small></div>`;
 }
 // Avatar del simulador: el que eligió el jugador (/api/personaje) o el que le toca, con su leyenda (personajes.js)
@@ -1984,7 +1992,8 @@ function vMiembros() {
   aplicarRoles();
   const L = D.members.map(m => ({m, p: byName[m.name]}))
     .sort((a,b) => rolOrden(a.m) - rolOrden(b.m) || (b.p?.elo ?? -1) - (a.p?.elo ?? -1));   // primero fundador y sublíderes; luego por ELO del modo elegido
-  return `<div class="view"><section class="sec"><h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M} · bajo el nombre, su arquetipo · la barra es la parte de sus kills con cada arma</small></h2>
+  const uc = D.matches.find(m => conCoach(m) && [m.red, m.blue].some(l => l.filter(j => D.members.some(x => x.sh === j.sh)).length > 1));      // la última del clan que se puede revisar
+  return `<div class="view"><section class="sec">${uc ? `<div class="box coab"><div><b>Coach Δ9</b><p>Revisa la última partida del clan round por round: <span style="text-transform:capitalize">${esc(uc.map)}</span>, ${fecha(uc.date)}</p></div>${coachB(uc, 'Abrir el Coach')}</div>` : ''}<h2>Miembros <small>lista oficial del clan en QuakeClub · datos de ${M} · bajo el nombre, su arquetipo · la barra es la parte de sus kills con cada arma</small></h2>
     <div class="grid members">${L.map(({m, p}, i) => {
       return `<${p?`a href="#p-${p.id}"`:'div'} class="box mem${/sub\s*-?\s*l[ií]der/i.test(m.role||'') ? ' sublider' : /fundador|l[ií]der/i.test(m.role||'') ? ' boss' : ''}" style="--d:${(i*1.37)%5}s"><span class="zap" aria-hidden="true"><svg viewBox="0 0 40 120"><path d="M24 0L8 52h13L6 120l28-72H21L32 0z"/></svg></span><span class="r">${esc(m.role)}${isMe(m.name) ? '<span class="you">TÚ</span>' : ''}<i>${skL(p)}${psR(m.name)}</i></span><span class="nm">${av(m.name, 'lg')}${/\^[0-9]/.test(m.name) ? qlColor(m.name) : esc(m.name)}${m.clan?` <span class="tag">${qlColor(m.clan)}</span>`:''}</span>${memArq(p)}
         ${p ? `<div class="mem-hx">${memAv(p)}${p.rounds >= 10 ? hexChico(p) : `<p>Su hexágono aparece con 10 rondas de ${M}.</p>`}</div>` : ''}

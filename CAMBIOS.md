@@ -9,6 +9,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Arma los dos dúos con lo que mejor les ha salido juntos en las últimas partidas, dice quién entra primero, da un plan con metas y una corrección por jugador.
 - Criterios medidos en las 27 partidas grabadas de 3 o más por lado: vengar la primera muerte sube los rounds ganados de 21 a 38 %. «Ventaja» solo cuenta si dura 2 segundos o más. Andar juntos por sí solo no decide (47 %), así que no se usa como falla.
 - Solo para miembros con sesión de Steam, como el Entrenador del clan. Lleva `noindex` y no está en el menú; se entra desde Simulador → Partidas reales → «Revisar con el Coach».
+- Botones en Estadísticas (`stats.html`, `coachB`): en cada partida por equipos grabada (lista de Partidas y ficha de la partida) y arriba de Miembros, con la última del clan. Solo se dibujan para miembros con sesión.
 
 **Página sin enlaces: el juego «Último Round» en `/ultimo-round/` (`vercel.json`)**
 - Es el juego de historia del mundial de Cueick. Vive en su propio repo y proyecto (`ultimo-round`); el sitio solo lo sirve en esta dirección, así que aquí no hay archivos suyos.
