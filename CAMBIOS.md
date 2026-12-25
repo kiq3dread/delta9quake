@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Simulador: las medallas se suman en una fila y ya no se pisan (`simulador.html`)**
+- Antes cada medalla se escribía en grande sobre el jugador y, si salían dos o más juntas, quedaba una encima de otra. Ahora se van sumando en una fila con su ícono, y debajo el nombre y quién la ganó, con el color de su equipo (`medalla` y `pintarMedallas`). Cada una dura 4 segundos; si el mismo jugador la repite, suma x2, x3.
+- La fila va abajo al centro, donde menos tapa la pelea. En primera persona sube bajo el nombre del mapa (en celular, justo sobre el tablero de vida).
+- Usa los íconos de Estadísticas (`img/medalla_*.png`), también en la lista de cada equipo. Holy shit, Multi kill, Dominating, Unstoppable y Godlike no tenían: se dibujaron para el sitio (`MED_DIBUJO`).
+
 **Skill en las partidas, una sola vez en el ranking y ranking ordenado por skill (`stats.html`)**
 - «Partidas»: cada jugador muestra su insignia de skill al lado del nombre, como ya pasaba en el detalle. En el celular ahí se oculta el ícono de tipo de jugador para que el nombre se lea.
 - «Ranking»: el skill salía junto al nombre y en su columna. Ahora sale una vez: en el computador, en la columna; en el celular, junto al nombre, porque la columna quedaba fuera de la pantalla.

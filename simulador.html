@@ -1134,11 +1134,11 @@ function empezar(solo) {
   const R = rng((Math.random() * 4294967296) >>> 0);
   const E = equipo(pr, pb, true);
   cerrarStats();
-  A = {E, R, sc: {r: 0, b: 0}, ronda: null, n: 0, acc: 0, efectos: [], parts: [], textos: [], feed: [], pausa: 0, msg: null, fin: false, tFin: 0, guion: REAL && (mov ? mov.r.map(x => x.w) : ordenRounds(REAL.m)), mov, vista: vista(), rayos: [], solo: mov ? solo : null};
+  A = {E, R, sc: {r: 0, b: 0}, ronda: null, n: 0, acc: 0, efectos: [], parts: [], textos: [], medallas: [], feed: [], pausa: 0, msg: null, fin: false, tFin: 0, guion: REAL && (mov ? mov.r.map(x => x.w) : ordenRounds(REAL.m)), mov, vista: vista(), rayos: [], solo: mov ? solo : null};
   E.todos.forEach(f => { f.cuerpo = {x: 0, y: 0, vx: 0, vy: 0, suelo: false, fx: 0, mira: 1, pasoT: 0, disp: 0, flash: 0, dash: 0, trail: [], escudo: 0, golpe: 0}; });
   if (REAL && REAL.jug) [A.sc.r, A.sc.b] = REAL.jug.a;
   if (A.solo != null) { A.n = A.solo; for (let i = 0; i < A.n; i++) if (A.guion[i] !== 'e') A.sc[A.guion[i]]++; }
-  D9S.empezar(otraCancion()); cargarVoces(); pintarMapas(); pintarVista();
+  D9S.empezar(otraCancion()); cargarVoces(); pintarMapas(); pintarVista(); Object.keys({...MED_IMG, ...MED_DIBUJO}).forEach(medIcono);
   nuevaRondaVisual();
   $('#saltar').disabled = $('#final').disabled = false; pausar(false); despierta();
   $('#jugar').textContent = REAL && REAL.jug ? '↻ Verla de nuevo' : A.solo != null ? '↻ Repetir round' : REAL ? '↻ Verla de nuevo' : '↻ Otra pelea';
@@ -1189,16 +1189,59 @@ const fumaDe = f => f.cuerpo.fuma || (f.cuerpo.fuma = {});
 let HUMO_T = 0;                                   // segundos reales de pelea (sin la pausa): a x2 el humo y la tos van igual que el sonido
 function fumada(f, pj, bl) { const fu = D9P.fuma(pj, fumaDe(f), HUMO_T, {muerto: !f.vivo, baile: bl ? bl.humo : undefined}); if (fu && fu.tose) decir(f, 'tos'); return fu; }
 const TRANQUILO = new Set([0, 1, 2, 8]);          // solo tose con el cuerpo si no está disparando, saltando ni recibiendo un golpe
-// medallas: el nombre sobre el jugador, su ícono en la lista de su equipo y la voz del anunciador
+// medallas: se van sumando en una fila (pintarMedallas), con su nombre y quién la ganó debajo del ícono, y la voz del anunciador
 const MED_ANUNCIO = {MIDAIR: 'ROCKET AIR', HOLYSHIT: 'HOLY SHIT!'};
 const MED_RACHA = {MULTIKILL: ['✦', 'Multi kill', 'mató solo a todo el equipo rival en un round'], DOMINATING: ['♛', 'Dominating', '5 rounds seguidos de su equipo'],
                    UNSTOPPABLE: ['☄', 'Unstoppable', '7 rounds seguidos de su equipo'], GODLIKE: ['✺', 'Godlike', 'ganaron la partida sin perder un round']};
+const MED_VIDA = 4;                               // segundos que queda cada una en la fila; si la misma se repite, suma (x2, x3) y vuelve a empezar
 function medalla(f, k) {
-  const b = f.cuerpo, m = MED_REAL[k] || MED_RACHA[k] || ['✪', 'Holy shit'];
-  const orilla = (MOVIL.matches ? 112 : 158) * U + 75 * U;      // que no quede debajo de las listas
-  A.textos.push({x: clamp(b.x, orilla, AW - orilla), y: Math.max(b.y - 66 * U, 110 * U), t: 0, txt: m[0] + ' ' + (MED_ANUNCIO[k] || m[1].toUpperCase()), col: k === 'HOLYSHIT' ? '#ff6b4a' : '#ffd23f', big: true, f});
-  f.medalla = {ic: m[0], t: performance.now()};
-  son('medalla', b); D9S.medalla(k);
+  const m = A.medallas.find(x => x.f === f && x.k === k && x.t < MED_VIDA - .4);
+  if (m) { m.n++; m.t = 0; m.pop = 0; } else A.medallas.push({f, k, n: 1, t: 0, pop: 0, x: null});
+  son('medalla', f.cuerpo); D9S.medalla(k);
+}
+// los íconos son los de Estadísticas (img/medalla_*.png); los de racha, que no son del juego, se dibujan aquí. Todos con un borde oscuro para que se lean sobre cualquier piso
+const MED_IMG = {IMPRESSIVE: 'impressive', EXCELLENT: 'excellent', HEADSHOT: 'headshot', MIDAIR: 'midair', COMBOKILL: 'combokill', ACCURACY: 'accuracy', REVENGE: 'revenge', FIRSTFRAG: 'firstfrag', PERFECT: 'perfect', PERFORATED: 'perforated', HUMILIATION: 'gauntlet', RAMPAGE: 'rampage', ASSISTS: 'assist'};
+const estrella = (n, a, b) => Array.from({length: n * 2}, (_, i) => { const g = i * Math.PI / n - Math.PI / 2, q = i % 2 ? b : a; return [32 + Math.cos(g) * q, 32 + Math.sin(g) * q]; });
+const MED_DIBUJO = {
+  HOLYSHIT: ['#ff4b3e', (l, o) => { l(estrella(12, 31, 23)); o.fillStyle = '#1a0503'; l([[28, 15], [36, 15], [34.4, 37], [29.6, 37]]); o.beginPath(); o.arc(32, 45, 4.2, 0, 7); o.fill(); }],
+  MULTIKILL: ['#ff8a1f', (l, o, aro) => { aro(); for (const [x, y] of [[32, 21], [22, 38], [42, 38]]) { o.beginPath(); o.arc(x, y, 7.4, 0, 7); o.fill(); o.fillRect(x - 4, y + 4, 8, 6.5); o.save(); o.fillStyle = '#1a0d03'; o.beginPath(); o.arc(x - 2.9, y, 2, 0, 7); o.arc(x + 2.9, y, 2, 0, 7); o.fill(); o.restore(); } }],
+  DOMINATING: ['#c26bff', (l, o, aro) => { aro(); l([[15, 23], [24, 32], [32, 17], [40, 32], [49, 23], [45, 45], [19, 45]]); }],
+  UNSTOPPABLE: ['#35b6ff', (l, o, aro) => { aro(); l([[36, 9], [18, 36], [30, 36], [26, 55], [46, 27], [34, 27]]); }],
+  GODLIKE: ['#ffd23f', (l, o) => { l(estrella(16, 31, 21)); o.fillStyle = '#2a1c00'; o.beginPath(); o.arc(32, 32, 16, 0, 7); o.fill(); o.fillStyle = '#ffd23f'; l(estrella(5, 13, 5.4)); }],
+};
+const medIconos = {};
+function medIcono(k) {                                     // el ícono listo para dibujar (con su borde), o null mientras carga
+  if (medIconos[k] !== undefined) return medIconos[k];
+  const hecho = pinta => { const c = document.createElement('canvas'); c.width = c.height = 144; const o = c.getContext('2d'); o.shadowColor = '#000'; o.shadowBlur = 9; o.setTransform(2, 0, 0, 2, 8, 8); pinta(o); o.shadowBlur = 0; pinta(o); return medIconos[k] = c; };
+  const d = MED_DIBUJO[k]; if (d) return hecho(o => { o.fillStyle = o.strokeStyle = d[0]; d[1](p => { o.beginPath(); p.forEach(([x, y]) => o.lineTo(x, y)); o.closePath(); o.fill(); }, o, () => { o.lineWidth = 4.5; o.beginPath(); o.arc(32, 32, 28, 0, 7); o.stroke(); }); });
+  medIconos[k] = null; if (MED_IMG[k]) { const i = new Image(); i.onload = () => hecho(o => o.drawImage(i, 0, 0, 64, 64)); i.src = `img/medalla_${MED_IMG[k]}.png`; }
+  return null;
+}
+// la fila: abajo al centro, donde menos tapa la pelea. En primera persona abajo va el tablero: en computador sube bajo el nombre del mapa, entre las dos listas, y en
+// celular queda justo sobre el tablero. Cada casilla mide lo que su texto, así no se pisan; si no caben más, se va la más antigua
+const medArriba = () => !A.vista || fpActiva() && !MOVIL.matches;
+function pintarMedallas() {
+  if (!A.medallas.length) return;
+  const arriba = medArriba(), li = 32 * U, y = arriba ? 8 + 46 * U + 26 * U : AH - (fpActiva() ? 138 * clamp(Math.min(AH / 600, AW / 800), .55, 1.25) : 10 * U) - li - 27 * U, corta = (t, w) => { if (ctx.measureText(t).width <= w) return t; while (t.length > 1 && ctx.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
+  ctx.save(); ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 3.2 * U; ctx.strokeStyle = 'rgba(0,0,0,.85)';
+  const f1 = `700 ${11.5 * U}px "Chakra Petch", sans-serif`, f2 = `600 ${10.5 * U}px Inter, sans-serif`, tope = AW - (arriba ? 2 * (MOVIL.matches ? 112 : 158) * U + 24 : 24 * U); let total = 0; const L = [];
+  for (const m of A.medallas.slice().reverse()) {
+    const d = MED_REAL[m.k] || MED_RACHA[m.k] || ['✪', 'Holy shit']; ctx.font = f1; m.a = corta(MED_ANUNCIO[m.k] || d[1].toUpperCase(), 100 * U); let w = ctx.measureText(m.a).width;
+    ctx.font = f2; m.b = corta(m.f.p.nombre, 88 * U); w = Math.max(w, ctx.measureText(m.b).width, li) + 14 * U;
+    if (total + w > tope && L.length) { m.t = Math.max(m.t, MED_VIDA); continue; }
+    total += w; m.w = w; m.g = d[0]; L.unshift(m);
+  }
+  let x = AW / 2 - total / 2, borde = -1e9;
+  for (const m of L) {
+    const cx = x + m.w / 2; x += m.w; m.x = QUIETO ? cx : Math.max(borde + m.w / 2, m.x === null ? cx : m.x + (cx - m.x) * .22); borde = m.x + m.w / 2;      // la fila entera se corre para hacerle lugar a la nueva, sin pisarse
+    const z = QUIETO ? 1 : 1 + .35 * Math.pow(1 - Math.min(1, m.pop / .22), 2), ic = medIcono(m.k), s = li * 1.125 * z, my = y + li / 2;
+    ctx.globalAlpha = clamp((MED_VIDA - m.t) / .4, 0, 1) * (QUIETO ? 1 : Math.min(1, .3 + m.pop / .12));
+    if (ic) ctx.drawImage(ic, m.x - s / 2, my - s / 2, s, s); else { ctx.font = `700 ${26 * U}px sans-serif`; ctx.fillStyle = '#ffd23f'; ctx.fillText(m.g, m.x, my + 9 * U); }
+    if (m.n > 1) { ctx.font = `700 ${13 * U}px "Chakra Petch", sans-serif`; ctx.fillStyle = '#fff'; ctx.strokeText('x' + m.n, m.x + li * .62, y + 11 * U); ctx.fillText('x' + m.n, m.x + li * .62, y + 11 * U); }
+    ctx.font = f1; ctx.fillStyle = m.k === 'HOLYSHIT' ? '#ff6b4a' : '#ffd23f'; ctx.strokeText(m.a, m.x, y + li + 12 * U); ctx.fillText(m.a, m.x, y + li + 12 * U);
+    ctx.font = f2; ctx.fillStyle = m.f.lado.id === 'r' ? '#ffb3aa' : '#b8d8ff'; ctx.strokeText(m.b, m.x, y + li + 24 * U); ctx.fillText(m.b, m.x, y + li + 24 * U);
+  }
+  ctx.restore();
 }
 // el tic de cuando alguien pega (más agudo si es poco daño), como el de Jugar. Mirando en primera persona suena solo el del que se mira;
 // si no, el de todos, más bajo y de a uno cada 0,09 s para que un 4 vs 4 no sea un solo zumbido
@@ -1414,6 +1457,7 @@ function efectos(dt, dtV) {
   A.efectos = A.efectos.filter(e => (e.t += dt) < e.vida);
   A.parts = A.parts.filter(p => { p.t -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g ? 900 : 300) * dt; const piso = A.vista ? p.piso ?? (p.piso = p.y + 30) : SUELO + 2; if (p.y > piso) { p.y = piso; p.vx *= .5; p.vy = 0; } return p.t > 0; });
   A.textos = A.textos.filter(x => (x.t += x.big ? dtV : dt) < (x.big ? 1.3 : .9));
+  A.medallas = A.medallas.filter(m => { m.pop += dtV; return (m.t += dtV) < MED_VIDA; });
   A.feed.forEach(f => f.t -= dtV); A.feed = A.feed.filter(f => f.t > 0);
   if (A.msg) { A.msg.t -= dtV; if (A.msg.t <= 0) A.msg = null; }
 }
@@ -1522,7 +1566,7 @@ function rotuloMapa() {                   // el mapa, bajo el marcador (o arriba
   ctx.fillStyle = '#ffb020'; ctx.fillText(txt, AW / 2, y + 14.5 * U); ctx.restore();
 }
 function listaEquipo(l) {                  // los jugadores de un equipo al costado, con la energía que les queda; devuelve dónde termina
-  const eq = A.E[l], rojo = l === 'r', an = (MOVIL.matches ? 112 : 158) * U, al = Math.min(30, 250 / eq.length) * U, x0 = rojo ? 6 : AW - 6 - an, y0 = 8 + 23 * U + 3, max = A.mov ? 300 : EHP, ahora = performance.now();
+  const eq = A.E[l], rojo = l === 'r', an = (MOVIL.matches ? 112 : 158) * U, al = Math.min(30, 250 / eq.length) * U, x0 = rojo ? 6 : AW - 6 - an, y0 = 8 + 23 * U + 3, max = A.mov ? 300 : EHP;
   ctx.save(); ctx.fillStyle = 'rgba(6,8,12,.62)'; ctx.fillRect(x0, y0, an, al * eq.length + 4 * U);
   ctx.fillStyle = rojo ? '#ff5a4a' : '#4ea1ff'; ctx.fillRect(rojo ? x0 : x0 + an - 3, y0, 3, al * eq.length + 4 * U);
   eq.forEach((f, i) => {
@@ -1532,11 +1576,11 @@ function listaEquipo(l) {                  // los jugadores de un equipo al cost
     ctx.globalAlpha = f.vivo ? 1 : .42;
     D9P.dibujar(ctx, personajeDe(f.p), l, colorTipo(f.p.tipo), xt, y + e, Math.min(e, U), 0, rojo ? 1 : -1);
     ctx.font = `600 ${11 * U}px Inter, sans-serif`; ctx.textAlign = 'left'; ctx.fillStyle = rojo ? '#ffc9c2' : '#cfe4ff';
-    const med = f.medalla && ahora - f.medalla.t < 2600, sitio = ab - (med ? 40 : 26) * U; let n = f.p.nombre;
+    const med = A.medallas.filter(m => m.f === f).pop(), sitio = ab - (med ? 40 : 26) * U; let n = f.p.nombre;
     if (ctx.measureText(n).width > sitio) { while (n.length > 1 && ctx.measureText(n + '…').width > sitio) n = n.slice(0, -1); n += '…'; }
     ctx.fillText(n, xb, y + 11 * U);
     ctx.textAlign = 'right'; ctx.font = `700 ${11 * U}px "JetBrains Mono", monospace`; ctx.fillStyle = f.vivo ? '#fff' : '#9aa0a8'; ctx.fillText(f.vivo ? Math.ceil(hp) : '✖', xb + ab, y + 11 * U);
-    if (med) { ctx.globalAlpha = 1; ctx.fillStyle = '#ffd23f'; ctx.font = `700 ${14 * U}px sans-serif`; ctx.fillText(f.medalla.ic, xb + ab - 24 * U, y + 12 * U); }
+    if (med && medIcono(med.k)) { ctx.globalAlpha = 1; ctx.drawImage(medIcono(med.k), xb + ab - 40 * U, y - .5 * U, 15 * U, 15 * U); }
     const yb = y + 15 * U, hb = Math.min(7 * U, al - 18 * U); ctx.fillStyle = '#1b1f27'; ctx.fillRect(xb, yb, ab, hb);
     ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.fillRect(xb, yb, ab * f.hpv, hb);
     ctx.fillStyle = v > .5 ? '#4ade6b' : v > .25 ? '#ffb020' : '#ff5d6c'; ctx.fillRect(xb, yb, ab * v, hb);
@@ -1705,6 +1749,7 @@ function pintarTablero() {
     ctx.fillStyle = k.lr === 'r' ? '#ffb3aa' : '#b8d8ff'; ctx.fillText(txt, AW - 20, y);
   });
   ctx.globalAlpha = 1;
+  pintarMedallas();
   if (A.msg) textoCentro(A.msg.txt, A.msg.col, A.msg.tam || (A.fin ? 44 : 34), A.msg.sub);
 }
 
@@ -1882,7 +1927,7 @@ function dibujarFP(t) {
   if (FP.dano > 0) { const g = ctx.createRadialGradient(AW / 2, AH / 2, AH * .25, AW / 2, AH / 2, AW * .62); g.addColorStop(0, 'rgba(190,20,10,0)'); g.addColorStop(1, `rgba(190,20,10,${Math.min(.75, FP.dano)})`); ctx.fillStyle = g; ctx.fillRect(0, 0, AW, AH); }
   if (!yo.vivo) { ctx.fillStyle = `rgba(90,5,5,${Math.min(.45, FP.muerto)})`; ctx.fillRect(0, 0, AW, AH); }
   tableroFP(yo);
-  if (FP.frag && !A.msg) { ctx.textAlign = 'center'; ctx.globalAlpha = Math.min(1, FP.frag.t * 2); ctx.font = `700 ${17 * U}px "Chakra Petch", sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(FP.frag.txt, AW / 2, AH * .3); ctx.fillStyle = '#ffd23f'; ctx.fillText(FP.frag.txt, AW / 2, AH * .3); }
+  if (FP.frag && !A.msg) { ctx.textAlign = 'center'; ctx.globalAlpha = Math.min(1, FP.frag.t * 2); ctx.font = `700 ${17 * U}px "Chakra Petch", sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.8)'; const y = Math.max(AH * .3, A.medallas.length && medArriba() ? 8 + 150 * U : 0); ctx.strokeText(FP.frag.txt, AW / 2, y); ctx.fillStyle = '#ffd23f'; ctx.fillText(FP.frag.txt, AW / 2, y); }      // si hay medallas, va debajo de la fila
   ctx.restore(); U = u0; return true;
 }
 const mira = () => D9E.mira(ctx, AW / 2, AH / 2, U, FP.pega > 0);      // la que eligió cada uno en las opciones de Jugar (escena.js)
