@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Skill en las partidas, una sola vez en el ranking y ranking ordenado por skill (`stats.html`)**
+- «Partidas»: cada jugador muestra su insignia de skill al lado del nombre, como ya pasaba en el detalle. En el celular ahí se oculta el ícono de tipo de jugador para que el nombre se lea.
+- «Ranking»: el skill salía junto al nombre y en su columna. Ahora sale una vez: en el computador, en la columna; en el celular, junto al nombre, porque la columna quedaba fuera de la pantalla.
+- El ranking parte ordenado por skill (antes, por ELO) y el título dice por qué está ordenado. En los modos donde nadie tiene skill (CTF y Duel) sigue partiendo por ELO.
+
 **Coach Δ9: «Lo que debieron hacer» es una jugada completa, y barras de vida a los costados (`coach.html`, `coach.js?v=5`)**
 - La jugada se cuenta por pasos, con un letrero abajo: uno espera, el otro parte, entran juntos y cae el rival. Antes el que ayudaba se quedaba congelado al llegar, el que moría igual se asomaba solo y al final la imagen saltaba hacia atrás (`guion` y `correr` en `coach.js`).
 - Los movimientos salen de los recorridos reales; las corridas nuevas doblan suave, parten de a poco y saltan. Cada uno dispara con el arma de esa distancia y los que no participan se ven tenues.

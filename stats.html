@@ -226,7 +226,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .sbt th+th,.sbt td+td{border-left:1px solid rgba(255,255,255,.055)}
 .sbt tr.pad td{color:transparent}
 .sbt th{letter-spacing:.04em}
-.sbt.t5 th:nth-child(1){width:40%}.sbt.t5 th:nth-child(2),.sbt.t5 th:nth-child(3){width:10%}.sbt.t5 th:nth-child(4),.sbt.t5 th:nth-child(5){width:20%}
+.sbt.t5 th:nth-child(1){width:48%}.sbt.t5 th:nth-child(2),.sbt.t5 th:nth-child(3){width:9%}.sbt.t5 th:nth-child(4),.sbt.t5 th:nth-child(5){width:17%}
 .sbt.t7 th:nth-child(1){width:6%}.sbt.t7 th:nth-child(2){width:26%}.sbt.t7 th:nth-child(3){width:17%}.sbt.t7 th:nth-child(4),.sbt.t7 th:nth-child(5){width:9%}.sbt.t7 th:nth-child(6){width:17%}.sbt.t7 th:nth-child(7){width:16%}
 .team table.tt{table-layout:fixed;min-width:1080px}
 .team table.tt th,.team table.tt td{overflow:hidden;text-overflow:ellipsis}
@@ -246,6 +246,8 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
   .tt th:nth-child(2){width:66px}.tt th:nth-child(3),.tt th:nth-child(4){width:34px}.tt th:nth-child(5){width:58px}.tt th:nth-child(6){width:66px}
   .tt th:nth-child(7){width:60px}.tt th:nth-child(8){width:66px}.tt th:nth-child(9){width:140px}.tt th:nth-child(10){width:110px}
   .sbt{font-size:.74rem}.sbt th{font-size:.54rem}.sbt th,.sbt td{padding:.3rem .28rem}
+  .sbt.t5 .psa{display:none}.sbt.t5 .sav{margin-right:.25rem}.sbt.t5 .skb{font-size:.68rem;margin-right:.25rem}.sbt.t5 .badge{margin-left:.2rem;padding:.05rem .22rem;font-size:.54rem}      /* con foto y skill, el ícono de tipo no deja leer el nombre */
+  .sbt.t5 th:nth-child(1){width:49%}.sbt.t5 th:nth-child(2),.sbt.t5 th:nth-child(3){width:8%}.sbt.t5 th:nth-child(4){width:19%}.sbt.t5 th:nth-child(5){width:16%}
   .sbt.t7{font-size:.7rem}.sbt.t7 th,.sbt.t7 td{padding:.3rem .2rem}}
 .awards{display:flex;gap:.6rem 1.6rem;flex-wrap:wrap;align-items:center;padding:.65rem 1.1rem;border-top:1px solid var(--line);background:var(--bg2);font-size:.82rem;font-weight:600}
 .awards small{display:block;font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
@@ -751,6 +753,8 @@ h1 .skb.big{font-size:.8rem;margin-left:.6rem}
 .sklegend .skb{margin:0 .3rem 0 0}
 .sklegend small{font-size:.77rem}
 .skb.l{margin:0 .4rem 0 0}
+.rk-cel{display:none}
+@media(max-width:760px){.rk-cel{display:inline}table.rk .rk-sk{display:none}}
 .skb.prov{opacity:.55}
 tr.sep td{padding:.55rem .7rem;font:600 .77rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03)}
 tr.nopos td{opacity:.62}
@@ -1049,7 +1053,7 @@ function setMode(m) {
   document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   kpis();
 }
-let D, byName = {}, byId = {}, sortKey = 'elo', sortDir = -1, query = '';
+let D, byName = {}, byId = {}, sortKey = 'skill', sortDir = -1, query = '';
 
 const W = () => D.weaponNames || {};
 // ===== Nivel de skill: suma de los 6 atributos del hexágono (máx. 594), con color por rango =====
@@ -1255,13 +1259,14 @@ const jugoTodo = (j, m) => { if (m.mode !== 'ca') return true; const perdidas = 
 const jugoDeVerdad = (j, m) => jugoTodo(j, m) && !j.quit && !j.spec && !(j.time != null && m.duration && j.time < m.duration / 2) && !((j.dmg || 0) < 50 && !j.kills);
 function vRanking() {
   const cols = [
-    ['pos','#',''],['name','Jugador',''],['elo','ELO QC','n'],['skill','Skill','n'],['qcg','Partidas QC','n'],['wl','G – P','n'],['wr','% victoria','n'],
+    ['pos','#',''],['name','Jugador',''],['elo','ELO QC','n'],['skill','Skill','n rk-sk'],['qcg','Partidas QC','n'],['wl','G – P','n'],['wr','% victoria','n'],
     ['dpr','Daño/ronda','n'],['kd','K/D','n'],['acc','Precisión','n'],['best','Mejor arma',''],['form','Forma','']];
   const val = {elo:p=>p.elo, skill:p=>skillOf(p), qcg:p=>p.ratings?.quakeclub?.games, wl:p=>p.wins, wr:p=>p.wins+p.losses ? p.wins/(p.wins+p.losses) : null,
     dpr, kd, acc:p=>p.acc, name:p=>p.name.toLowerCase()};
   let L = PLAYERS.filter(p => p.name.toLowerCase().includes(query));
-  const f = val[sortKey] || val.elo;
-  L.sort((a,b) => { const x=f(a), y=f(b); if (x==null) return 1; if (y==null) return -1; return (x>y?1:x<y?-1:0)*sortDir; });
+  const orden = sortKey === 'skill' && PLAYERS.every(p => skillOf(p) == null) ? 'elo' : sortKey;      // CTF, Duel y RA3 sin rondas: no hay skill
+  const f = val[orden] || val.elo;
+  L.sort((a,b) => { const x=f(a), y=f(b); if (x==null && y==null) return (b.elo ?? -1) - (a.elo ?? -1); if (x==null) return 1; if (y==null) return -1; return (x>y?1:x<y?-1:0)*sortDir; });
   // Con puesto solo quien tiene season.minRounds rondas en el modo; el resto va abajo, sin puesto
   const minR = D.season?.minRounds || 0, conPuesto = p => !minR || p.rounds >= minR;
   if (minR && L.some(conPuesto)) L = [...L.filter(conPuesto), ...L.filter(p => !conPuesto(p))];
@@ -1271,9 +1276,9 @@ function vRanking() {
     const sep = !ok && !corte ? (corte = true, `<tr class="sep"><td colspan="12">Con menos de ${minR} rondas en ${modo.toUpperCase()}: sin puesto en el ranking (todavía)</td></tr>`) : '';
     return `${sep}<tr class="click${ok ? '' : ' nopos'}" data-id="${p.id}">
       <td class="pos">${ok ? ++pos : '–'}</td>
-      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${av(p.name)}${skL(p)}<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
+      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${av(p.name)}<span class="rk-cel">${skL(p)}</span><a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
       <td class="n"><b>${nf(p.elo)}</b></td>
-      <td class="n">${skillOf(p) != null ? skBadge(p) : '<span class="dim">—</span>'}</td>
+      <td class="n rk-sk">${skillOf(p) != null ? skBadge(p) : '<span class="dim">—</span>'}</td>
       <td class="n muted">${nf(p.ratings?.quakeclub?.games)}</td>
       <td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
       <td class="n">${g ? Math.round(100*p.wins/g)+'%' : '—'}</td>
@@ -1292,7 +1297,7 @@ function vRanking() {
     ${rec('Mayor daño', j => j.dmg, 1, 'daño')}
     ${rec('Peor daño', j => j.dmg, -1, 'daño', 'neg')}
   </div>`;
-  return `<section class="sec view"><h2>Ranking <small>ordenado por el ELO de QuakeClub (nuestra comunidad) · el resto, de nuestras partidas · con puesto desde ${D.season?.minRounds || 0} rondas · toca una columna para ordenar</small></h2>
+  return `<section class="sec view"><h2>Ranking <small>ordenado por ${({skill: 'nivel de skill', elo: 'el ELO de QuakeClub (nuestra comunidad)'})[orden] || cols.find(c => c[0] === orden)?.[1].toLowerCase()} · con puesto desde ${D.season?.minRounds || 0} rondas · toca una columna para ordenar</small></h2>
     <p class="note" style="margin:-.4rem 0 .7rem">Récords en un solo match · toca uno para ver la partida</p>
     ${records}
     ${psLegend()}
@@ -1301,10 +1306,10 @@ function vRanking() {
     <div class="tools">
       <label class="search"><span class="dim">⌕</span><input id="q" type="search" placeholder="Buscar jugador" value="${esc(query)}" autocomplete="off"></label>
       <span class="sortby">Ordenar por:
-        <button class="chip ${sortKey==='elo'?'on':''}" data-sort="elo">ELO</button>
-        <button class="chip ${sortKey==='skill'?'on':''}" data-sort="skill">Skill</button></span>
+        <button class="chip ${orden==='skill'?'on':''}" data-sort="skill">Skill</button>
+        <button class="chip ${orden==='elo'?'on':''}" data-sort="elo">ELO</button></span>
     </div>
-    <div class="tw"><table class="rk"><thead><tr>${cols.map(([k,t,c]) => `<th class="${c} ${k===sortKey?'sorted':''}" ${['pos','form','best'].includes(k)?'':`data-k="${k}"`}>${t}${k===sortKey?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead>
+    <div class="tw"><table class="rk"><thead><tr>${cols.map(([k,t,c]) => `<th class="${c} ${k===orden?'sorted':''}" ${['pos','form','best'].includes(k)?'':`data-k="${k}"`}>${t}${k===orden?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead>
     <tbody>${rows || `<tr><td colspan="12" class="empty">${query ? `Nadie coincide con “${esc(query)}”.` : `Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores.`}</td></tr>`}</tbody></table></div>
     <p class="note">Precisión: disparos acertados sobre disparos hechos, todas las armas. Mejor arma: con la que más kills hizo. Daño/ronda y K/D: solo partidas sin bots.</p></section>`;
 }
@@ -1338,7 +1343,7 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
     return `<div class="sb ${cls} ${won?'won':''}">
       <div class="sbh"><span>${name}</span>${won?'<em>GANÓ</em>':''}<b>${sc(score)}</b></div>
       <table class="sbt t5"><thead><tr><th>Jugador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
-      ${L.map(j => `<tr><td>${av(j.name)}${psTag(j.name)}${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.quit?'<span class="badge low" title="Se fue antes de terminar">abandonó</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}${'<tr class="pad"><td>·</td><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0, filas - L.length))}
+      ${L.map(j => `<tr><td>${av(j.name)}${byName[j.name] ? skL(byName[j.name]) : ''}${psTag(j.name)}${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.quit?'<span class="badge low" title="Se fue antes de terminar">abandonó</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}${'<tr class="pad"><td>·</td><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0, filas - L.length))}
       </tbody><tfoot><tr><td>Total</td><td class="n">${t.k}</td><td class="n">${t.d}</td><td class="n">${nf(t.dmg)}</td><td></td></tr></tfoot></table></div>`;
   };
   return `<a class="mcard" href="#m-${m.id}">
