@@ -16,6 +16,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `medidas.css` | Medidas comunes de las cuatro páginas: ancho del contenido, tamaño de los títulos, esquinas y separaciones. Se carga al final del `<head>` y manda sobre los estilos de cada página. |
 | `live.js` | Estado en vivo de la portada (tarjetas de servidores y barra). |
 | `livebar.js` | La misma barra en vivo para `stats.html`, `bot.html` y `simulador.html` (se inserta sola). |
+| **Simulador y Jugar online** | `simulador.html`, el juego (`jugar.html`), `fps.js`, `pisos.js`, `escena.js`, `sonido.js`, `mapas.js`, `mapas_lista.js`, `buscador.js`, `fisica.js`, `choque.js`, `online.js` y `fiesta.js` **no están en este repo**: viven y se editan en `ultimo-round`, carpeta `simulador/`. Aquí se ven en las mismas direcciones de siempre (`rewrites` en `vercel.json`, y `api/jugar.js` para el juego). |
 | `sonido.js` | Música y efectos del simulador, generados por código al estilo de 8 bits (sin archivos de audio): una canción propia por mapa, los sonidos de las armas y, al estilo de Quake, el tic al pegar («hit»), la campana de la kill («kill») y el eco de arena del anunciador. Las melodías están en `CANCIONES`. |
 | `mapas_lista.js` | Ventana para elegir mapa, igual en Armar pelea y en «Jugar online»: en PC cuadrícula con la foto de cada mapa y buscador; en celular solo la lista, con las letras al costado. |
 | `revisa_bordes.js` | Herramienta (ninguna página la carga): revisa en los mapas 3D que no haya bordes invisibles que atrapen al jugador. Cómo usarla, en su primer comentario. |
@@ -38,6 +39,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 - **Letras:** Chakra Petch (títulos, menú), Inter (textos) y JetBrains Mono (números). Se probó una tipografía retro en todo el sitio y se descartó porque deformaba la página; mantener estas tres.
 - **Fondo de la portada:** gris oscuro liso (`--bg: #1b1d21`); la cabecera y la lava se difuminan hacia ese gris. Estadísticas y Bot Training usan su fondo de Quake III Arena.
 - **Si cambias un archivo que se carga con `?v=`** (`.js`, `.css`, mapas), súbele el número en todas las páginas que lo usan: el navegador lo guarda hasta 1 hora (`headers` en `vercel.json`). Las imágenes, las voces y los mapas también se guardan 1 hora. Las páginas, `stats.json` y `/api` se piden siempre de nuevo.
+- **El simulador se edita en el repo `ultimo-round`** (carpeta `simulador/`), con sus propias publicaciones. No lo vuelvas a crear aquí: un archivo con el mismo nombre en este repo tiene prioridad y taparía al bueno. Si un cambio toca los dos repos, publica primero el que agrega lo nuevo. Los respaldos ZIP deben incluir los tres repos.
 - **Celular:** probar siempre en 360–390 px de ancho; nada debe desbordar horizontalmente.
 - **Google:** cada página tiene `canonical`, descripción y Open Graph en el `<head>`. Si agregas una página nueva, ponle lo mismo y súmala a `sitemap.xml`.
 - Revisa `CAMBIOS.md` para ver qué cambió últimamente y por qué.

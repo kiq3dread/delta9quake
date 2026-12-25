@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**El simulador y «Jugar online» pasan al proyecto del juego RPG (`vercel.json`, `api/jugar.js`)**
+- `simulador.html`, el juego (antes `api/_beta/jugar.html`) y su motor viven ahora en el repo `ultimo-round`, carpeta `simulador/`. Las direcciones no cambian: el sitio los pide allá.
+- Siguen aquí la sesión de Steam, `stats.json`, `rounds/`, `img/`, todo `/api/` y lo que comparten varias páginas (`personajes.js`, `nivel.js`, `skill_qc.js`, `jugadas.js`, `torre.js`). Los mapas y las voces siguen en `delta9quake-recursos`.
+- Un cambio del simulador ya no hace una copia nueva de todo el sitio en Vercel. Si toca los dos repos, se publica primero el que agrega lo nuevo.
+- Las entradas anteriores que nombran esos archivos se refieren a cuando estaban aquí; su historia sigue en este repo.
+
 **Los mapas repetidos ya no se copian en cada despliegue (`.vercelignore`, `mapas/indice.json`)**
 - Al sacar `mapas/` de este repo, el dibujante automático del PC del clan creyó que faltaban los 54 mapas y los volvió a subir, tres por hora. Cada despliegue volvió a pesar 58 MB y el espacio de Vercel llegó a 9,82 de 10 GB.
 - `.vercelignore` nombra los 216 archivos que ya sirve `delta9quake-recursos`: siguen en GitHub, para que el dibujante no los rehaga, pero Vercel no los copia. Cada despliegue queda en unos 24,5 MB.

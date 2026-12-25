@@ -2,10 +2,9 @@
 // Ya no hay página /jugar suelta: /jugar (vercel.json) y esta dirección sin ?dentro=1 llevan a /simulador.html#jugar.
 // Para cualquiera que inicie sesión con Steam. Sin sesión se ve el candado con la lista de salas del servidor online
 // (nombre, modo, mapa, jugadores y ping, se refresca cada 8 s): mirar es libre, entrar pide Steam.
-// El juego está en api/_beta/jugar.html: dentro de /api no se publica como archivo suelto, solo pasa por aquí.
+// El juego (jugar.html) vive en el proyecto del juego RPG, repo ultimo-round, carpeta simulador/. Se pide allá y se guarda 1 minuto;
+// si ese proyecto no responde, se usa la última copia guardada.
 // Las partidas terminadas se guardan con api/jugadas.js.
-const fs = require('fs');
-const path = require('path');
 const { readSession } = require('./_lib/steam');
 
 const candado = (titulo, texto, boton, lista) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -50,7 +49,19 @@ async function salas() {
 salas(); setInterval(salas, 8000); document.addEventListener('visibilitychange', salas);
 })();</script>`;
 
-module.exports = (req, res) => {
+const JUEGO = 'https://ultimo-round.vercel.app/simulador/jugar.html';
+let copia = null;      // { t, html } mientras la función siga despierta
+async function juego() {
+  if (copia && Date.now() - copia.t < 60000) return copia.html;
+  try {
+    const r = await fetch(JUEGO, { signal: AbortSignal.timeout(6000) }); if (!r.ok) throw new Error('juego ' + r.status);
+    const html = await r.text(); if (!/<\/html>\s*$/.test(html)) throw new Error('juego incompleto');
+    copia = { t: Date.now(), html };
+  } catch (e) { if (!copia) throw e; }
+  return copia.html;
+}
+
+module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -62,6 +73,11 @@ module.exports = (req, res) => {
     return res.end(candado('Simulador Δ9™ · Jugar', 'Juega contra la simulación de un jugador del server o contra otros en las salas online. Mirar es libre; para entrar, inicia sesión con Steam.',
       '<a class="b" href="/api/steam/login?next=' + encodeURIComponent('/simulador.html#jugar') + '" target="_top">Iniciar sesión con Steam para jugar</a>', true));
   }
+  let html;
+  try { html = await juego(); } catch {
+    res.statusCode = 502;
+    return res.end(candado('No se pudo abrir el juego', 'Intenta de nuevo en un momento.', '<a class="b" href="/api/jugar?dentro=1">Reintentar</a>'));
+  }
   res.statusCode = 200;
-  res.end(fs.readFileSync(path.join(__dirname, '_beta', 'jugar.html'), 'utf8'));
+  res.end(html);
 };
