@@ -158,7 +158,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 
 .piz{padding:1rem}
 .piz-h{display:flex;justify-content:space-between;gap:.5rem 1rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.7rem}
-.piz h2,.jugadas h2,.duo h2,.jug h2,.plan h2,.nota h2{font-size:var(--t-seccion)}
+.piz h2,.jugadas h2,.pvp h2,.duo h2,.jug h2,.plan h2,.nota h2{font-size:var(--t-seccion)}
 .rr{display:flex;gap:.35rem;overflow-x:auto;padding:3px 3px 8px;margin:0 -3px .3rem;scrollbar-width:thin}
 .rr button{flex:none;min-width:50px;min-height:54px;padding:.25rem .35rem;border:1px solid var(--line2);border-top:3px solid var(--line2);border-radius:7px;background:#14171c;font:700 .95rem/1.15 var(--mono)}
 .rr button small{display:block;font:500 .72rem var(--mono);color:var(--muted)}
@@ -186,8 +186,8 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .txt .nav2{display:flex;gap:.5rem;flex-wrap:wrap}.txt .nav2 .btn{min-height:44px}
 .txt .muted{font-size:.84rem}
 
-.jugadas,.duo,.jug,.plan,.nota{padding:1rem}
-.jugadas>p,.duo>p,.plan>p{margin:.3rem 0 .9rem;max-width:76ch;color:#c9cdd3;font-size:.95rem}
+.jugadas,.pvp,.duo,.jug,.plan,.nota,.aviso{padding:1rem}.aviso{margin:0;border-color:rgba(255,176,32,.45)}
+.jugadas>p,.pvp>p,.duo>p,.plan>p{margin:.3rem 0 .9rem;max-width:76ch;color:#c9cdd3;font-size:.95rem}
 .dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:.8rem}
 .dd>div{background:#14171c;border:1px solid var(--line2);border-top:3px solid var(--c);border-radius:10px;padding:.9rem;display:grid;gap:.75rem;align-content:start}
 .dd h3{margin:0;font:700 1.05rem var(--display);color:var(--c)}
@@ -200,6 +200,15 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .jj header{display:flex;gap:.6rem;align-items:center}.jj header canvas{width:36px;height:44px;image-rendering:pixelated}.jj header b{font:700 1.02rem var(--body);overflow-wrap:anywhere}
 .jj dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .6rem;font-size:.84rem;color:var(--muted)}.jj dd{margin:0;font:700 .86rem var(--mono);color:var(--fg);text-align:right}
 .jj p{margin:0;font-size:.9rem;color:#d4d7dc}.jj p b{color:var(--fg)}
+.zz{display:grid;gap:.8rem}
+.zz .ref,.zz article>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.zz .ref div{border-left:3px solid var(--c);padding:.1rem .7rem}.zz .ref b{display:block;font:700 1.05rem var(--display)}.zz .ref span{font-size:.88rem;color:#c9cdd3}.zz .ref small{display:block;font-size:.8rem;color:var(--muted)}
+.zz article{background:#14171c;border:1px solid var(--line2);border-radius:10px;padding:.8rem .9rem;display:grid;gap:.6rem}
+.zz header{display:flex;align-items:center;gap:.6rem}.zz header canvas{width:27px;height:33px;image-rendering:pixelated}.zz header b{font:700 1.05rem var(--display)}
+.zz .bar{display:flex;gap:2px;height:12px;border-radius:3px;overflow:hidden;background:#20252c}.zz .bar i{flex:var(--p) 0 0;background:var(--c);min-width:0}
+.zz h4{margin:0 0 .3rem;font:600 .8rem var(--body);color:var(--muted)}.zz small.d{display:block;margin-top:.3rem;font-size:.8rem;color:#c9cdd3}.zz article>p{margin:0;font-size:.92rem;color:#d6d9de;max-width:80ch}
+@media (max-width:640px){.zz .ref,.zz article>div{grid-template-columns:minmax(0,1fr)}}
+.modo[hidden]{display:none}
 .tt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.8rem}
 .tt article{grid-template-columns:minmax(0,1fr);background:#14171c;border:1px solid var(--line2);border-radius:10px;padding:.9rem;display:grid;gap:.6rem;align-content:start}
 .tt h3{margin:0;font:700 1.08rem/1.25 var(--display)}.tt ol{margin:0;padding-left:1.2rem;font-size:.92rem;color:#d6d9de}.tt li{margin:.2rem 0}
@@ -248,7 +257,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 <section class="cover"><div class="gut">
   <div class="eyebrow">Técnico del clan · Clan Arena</div>
   <h1>Coach Δ9™</h1>
-  <p class="sub">Revisa la última partida grabada round por round, muestra en el mapa dónde se perdió y qué debieron hacer, y arma los dúos para la próxima.</p>
+  <p class="sub">Revisa la última partida grabada round por round, muestra en el mapa dónde se perdió y qué debieron hacer, y arma los dúos para la próxima. También revisa los 1 contra 1.</p>
 </div></section>
 
 <main><div class="gut" id="app">
@@ -258,6 +267,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
     <label for="cual">Partida</label><select id="cual"></select>
     <div class="tabs" id="lados" role="group" aria-label="Equipo que revisa el coach"></div>
   </section>
+  <p class="card aviso" id="aviso" role="status" hidden></p>
   <section class="card diag" id="diag" aria-label="Diagnóstico" hidden></section>
   <section class="card piz" id="piz" hidden>
     <div class="piz-h"><h2>La pizarra</h2><span class="muted" id="piz-m"></span></div>
@@ -272,6 +282,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
       <div class="txt" id="txt" aria-live="polite"></div>
     </div>
   </section>
+  <section class="card pvp" id="pvp" hidden></section>
   <section class="card jugadas" id="tac" hidden></section>
   <section class="card duo" id="duo" hidden></section>
   <section class="card plan" id="plan" hidden></section>
@@ -286,6 +297,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
       <li><b>Ventaja</b> es tener más gente viva por 2 segundos o más. Si les devuelven la kill antes, fue un intercambio.</li>
       <li>Andar juntos, por sí solo, no decide el round: antes de la primera kill, el equipo más junto ganó el 47% de las veces. El que más pega de a dos gana más seguido (73% en el round completo), en buena parte porque así se hace más daño: con el mismo daño no hubo diferencia. Lo que sí pesa es estar cerca cuando cae un compañero, porque ahí se venga el doble.</li>
       <li><b>Jugadas:</b> se comparan con 526 rounds, mirando solo lo que pasó antes de que se decidiera cada uno. Lo más claro es el empuje. Juntar el daño en un rival ayuda a hacer la primera kill, no a ganar el round por sí solo. El rearme es una pista. «Entra y remata», «Dos dúos», asomarse todos a la vez y dividir a dos rivales no mostraron diferencia. Los datos dicen qué acompaña a ganar, no lo aseguran.</li>
+      <li><b>Duelos:</b> el daño por segundo sale de 40.900 disparos de 59 partidas, con el rival a la vista y contando la recarga. No mide cuánto se expone uno: la LG obliga a quedarse mirando al rival. En 1 contra 1, el que más la usó a media distancia ganó el 56% de 153 rounds; apunta a favor, pero faltan rounds para asegurarlo.</li>
       <li><b>Lo que debieron hacer</b> busca en el piso del mapa un lugar al que el compañero sí alcanzaba a llegar, con el rival a la vista y desde otro ángulo. Es una sugerencia: no sabe qué se dijeron por voz ni qué escuchó cada uno.</li>
       <li>Los promedios del server salen de los equipos de 3 o más en las 27 partidas grabadas hasta el 25 de diciembre de 2026.</li>
     </ul>
@@ -304,7 +316,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 <script src="personajes.js?v=13"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=7"></script>
-<script src="coach.js?v=3"></script>
+<script src="coach.js?v=4"></script>
 <script src="livebar.js?v=4"></script>
 <script src="menu.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
@@ -325,7 +337,7 @@ const lista = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y '
 const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const trae = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
 let D, LISTA = [], NOMBRES = {}, INDICE = {}, MIEMBRO = new Set(), YO = null, POR_SH = {}, TIPOS = {};
-let G = null, T = null, RIV = null, TX = null, LD = 'b';               // partida leída, análisis del equipo elegido y del rival
+let G = null, T = null, RIV = null, TX = null, UNO = false, LD = 'b';               // partida leída, análisis del equipo elegido y del rival
 const nom = k => esc(corto(G.J[k].name)), nomC = k => corto(G.J[k].name);
 const mapaN = m => NOMBRES[idMapa(m)] || m;
 const pj = j => D9P.porDefecto(POR_SH[j.sh] || {sh: j.sh}), visor = j => { const p = POR_SH[j.sh], t = p && p.style && TIPOS[p.style.primary]; return t ? t.color : '#e6ebf2'; };
@@ -351,12 +363,15 @@ async function arrancar() {
   if (!D || !jug) { $('#cargando').textContent = 'No se pudieron cargar las partidas. Intenta de nuevo en un rato.'; return; }
   NOMBRES = real && real.nombres || {}; INDICE = INDICE || {};
   D.members.forEach(m => MIEMBRO.add(m.sh)); D.players.forEach(p => { if (p.sh) POR_SH[p.sh] = p; }); (D.playstyles && D.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
-  LISTA = [...D.matches.filter(m => jug.partidas[m.id]), ...(ext && ext.partidas || [])].filter(m => m.mode === 'ca' && m.red.length > 1 && m.blue.length > 1).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  LISTA = [...D.matches.filter(m => jug.partidas[m.id]), ...(ext && ext.partidas || [])].filter(m => m.mode === 'ca' && m.red.length && m.blue.length).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   if (!LISTA.length) { $('#cargando').textContent = 'Todavía no hay partidas por equipos grabadas.'; return; }
-  const del = m => Math.max(...[m.red, m.blue].map(l => l.filter(j => MIEMBRO.has(j.sh)).length));
-  $('#cual').innerHTML = LISTA.map((m, i) => `<option value="${m.id}">${i ? '' : 'Última: '}${new Date(m.date).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'})} · ${esc(mapaN(m.map))} · rojo ${m.scoreRed}–${m.scoreBlue} azul${del(m) > 1 ? '' : ' · sin equipo Δ9'}${m.externa ? ' · QuakeClub' : ''}</option>`).join('');
-  const [, id, rd] = location.hash.match(/^#(\d+)(?:-(\d+))?$/) || [], m = LISTA.find(x => x.id === +id) || LISTA.find(x => del(x) > 1) || LISTA[0];
-  $('#cual').value = m.id; abrir(m, null, +rd || 0);
+  const esDuelo = m => m.red.length === 1 && m.blue.length === 1, del = m => Math.max(...[m.red, m.blue].map(l => l.filter(j => MIEMBRO.has(j.sh)).length));
+  $('#cual').innerHTML = LISTA.map((m, i) => `<option value="${m.id}">${i ? '' : 'Última: '}${new Date(m.date).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'})} · ${esc(mapaN(m.map))} · ${esDuelo(m) ? `1 contra 1: ${esc(corto(m.red[0].name))} ${m.scoreRed}–${m.scoreBlue} ${esc(corto(m.blue[0].name))}` : `rojo ${m.scoreRed}–${m.scoreBlue} azul${del(m) > 1 ? '' : ' · sin equipo Δ9'}`}${m.externa ? ' · QuakeClub' : ''}</option>`).join('');
+  const deEnlace = () => { const [, id, rd] = location.hash.match(/^#(\d+)(?:-(\d+))?$/) || []; return {id: +id || 0, m: LISTA.find(x => x.id === +id), rd: +rd || 0}; };
+  const {id, m: pedida, rd} = deEnlace(), m = pedida || LISTA.find(x => del(x) > 1) || LISTA[0];
+  $('#cual').value = m.id; abrir(m, null, rd);
+  if (id && !pedida) { $('#aviso').hidden = false; $('#aviso').textContent = 'Esa partida no está grabada o ya se borró. Te mostramos la última del clan.'; }
+  addEventListener('hashchange', () => { const e = deEnlace(); if (!e.m) return; if (G && e.m.id === G.m.id) { const i = T.rounds.findIndex(x => x.R.n === e.rd); if (i >= 0 && i !== V.i) ronda(i); return; } $('#cual').value = e.m.id; abrir(e.m, null, e.rd); });
 }
 function ladoDe(m) {                                       // el equipo del que mira; si no jugó, el que tiene más miembros del clan
   for (const [l, e] of [['r', m.red], ['b', m.blue]]) if (YO && YO.sh && e.some(j => j.sh === YO.sh)) return l;
@@ -365,15 +380,15 @@ function ladoDe(m) {                                       // el equipo del que 
 let turno = 0;
 async function abrir(m, l, rd) {
   const t = ++turno; parar(); $('#cargando').hidden = false; $('#cargando').textContent = 'El coach está mirando la partida…';
-  ['#diag', '#piz', '#tac', '#duo', '#plan', '#jug', '#nota'].forEach(s => $(s).hidden = true); $('#elige').hidden = false;
+  ['#diag', '#piz', '#pvp', '#tac', '#duo', '#plan', '#jug', '#nota', '#aviso'].forEach(s => $(s).hidden = true); $('#elige').hidden = false;
   const g = await leer(m); if (t !== turno) return;
   LD = l || ladoDe(m);
-  $('#lados').innerHTML = ['r', 'b'].map(x => `<button type="button" class="${x}${x === LD ? ' on' : ''}" data-l="${x}" aria-pressed="${x === LD}">${x === 'r' ? 'Rojo' : 'Azul'}</button>`).join('');
+  $('#lados').innerHTML = ['r', 'b'].map(x => `<button type="button" class="${x}${x === LD ? ' on' : ''}" data-l="${x}" aria-pressed="${x === LD}">${m.red.length === 1 && m.blue.length === 1 ? esc(corto((x === 'r' ? m.red : m.blue)[0].name)) : x === 'r' ? 'Rojo' : 'Azul'}</button>`).join('');
   if (!g) { $('#cargando').textContent = 'Esta partida no tiene grabación, así que el coach no puede revisarla.'; return; }
-  G = g; T = C.equipo(G, LD); RIV = C.equipo(G, LD === 'r' ? 'b' : 'r'); TX = C.tactica(G, LD); MAPA3 = null; NAV = undefined; PISO = null;
-  $('#cargando').hidden = true; ['#diag', '#piz', '#tac', '#duo', '#plan', '#jug', '#nota'].forEach(s => $(s).hidden = false);
-  pintarDiag(); pintarRounds(); pintarTac(); pintarJug(); $('#duo').innerHTML = '<h2>Dúos para la próxima</h2><p>Revisando las partidas anteriores de este equipo…</p>'; $('#plan').innerHTML = '';
-  const ini = T.rounds.findIndex(x => x.R.n === rd); medidas(); cargarMapa(t); ronda(ini >= 0 ? ini : ejemplo(), true); pintarDuos(t);
+  G = g; UNO = m.red.length === 1 && m.blue.length === 1; T = UNO ? C.duelo(G, LD) : C.equipo(G, LD); RIV = UNO ? C.duelo(G, LD === 'r' ? 'b' : 'r') : C.equipo(G, LD === 'r' ? 'b' : 'r'); TX = UNO ? null : C.tactica(G, LD); MAPA3 = null; NAV = undefined; PISO = null;
+  $('#cargando').hidden = true; ['#diag', '#piz', '#pvp', '#plan', '#nota', ...(UNO ? [] : ['#tac', '#duo', '#jug'])].forEach(s => $(s).hidden = false);
+  pintarPvp(); if (UNO) { pintarDuelo(); pintarRounds(); } else { pintarDiag(); pintarRounds(); pintarTac(); pintarJug(); $('#duo').innerHTML = '<h2>Dúos para la próxima</h2><p>Revisando las partidas anteriores de este equipo…</p>'; $('#plan').innerHTML = ''; }
+  const ini = T.rounds.findIndex(x => x.R.n === rd); medidas(); cargarMapa(t); ronda(ini >= 0 ? ini : ejemplo(), true); if (!UNO) pintarDuos(t);
 }
 
 // ===================== diagnóstico =====================
@@ -381,7 +396,7 @@ const FALLA = {
   ventaja: {t: 'Perdieron con más gente viva', c: 'Ventaja numérica', q: `Con uno más, aprieten de a dos y al tiro. Si pasan más de ${C.TAC.empuje.s} segundos sin pegarle a nadie, el rival se rearma.`},
   venganza: {t: 'Cae el primero y nadie lo venga', c: 'Trade', q: 'El que mató a tu compañero suele quedar golpeado. Los que siguen vivos le disparan a él primero, no a otro.'},
   solo: {t: 'El primero cae lejos del equipo', c: 'Entrada y apoyo', q: 'El que abre la pelea avisa y parte cuando su dúo ya viene a menos de 2 segundos.'},
-  tiros: {t: 'Perdieron a puntería', c: 'Duelo', q: 'Aquí la posición no falló. Toca elegir peleas de a dos y a la distancia del arma que mejor manejan.'}};
+  tiros: {t: 'Perdieron a puntería', c: 'Duelo', q: 'Aquí la posición no falló. Miren abajo con qué arma pelea cada uno según la distancia.'}};
 const grupoDe = x => x.causa === 'mirando' || x.causa === 'sincobrar' ? 'venganza' : x.causa;
 const fallas = () => { const g = {}; T.rounds.forEach((x, i) => { if (!x.gano && x.causa !== 'empate') (g[grupoDe(x)] = g[grupoDe(x)] || []).push(i); }); return Object.entries(g).sort((a, b) => b[1].length - a[1].length || (a[0] === 'ventaja' ? -1 : 1)); };
 const ejemplo = () => { const f = fallas(); const v = f.find(x => x[0] === 'ventaja') || f[0]; return v ? v[1][v[1].length - 1] : 0; };
@@ -417,31 +432,62 @@ function pintarDiag() {
 
 // ===================== lo que dice el coach en cada round =====================
 const segs = d => `${num(Math.max(.1, C.seg(d)))} s`;
-function cayo(M) {                                         // la muerte clave, contada
+function cayo(M, x) {                                         // la muerte clave, contada
   const X = nom(M.a), Y = M.de >= 0 && M.rival ? nom(M.de) : null, l = [];
   l.push(Y ? `${X} cayó con ${ARMA[M.arma] || 'un disparo'} de ${Y}${M.atac.length > 1 ? `, después de recibir daño de ${M.atac.length} rivales` : ''}.` : `${X} se mató solo.`);
   if (M.cerca && M.solo) l.push(`El compañero más cercano, ${nom(M.cerca.k)}, estaba a ${segs(M.cerca.d)} corriendo.`);
+  else if (M.cerca && !M.ayuda.length && Y && x && !vio(x)) l.push(`${nom(M.cerca.k)} estaba a ${segs(M.cerca.d)}, pero tapado: no tenía a la vista ${M.atac.length > 1 ? 'a ninguno de esos rivales' : `a ${Y}`}.`);
   else if (M.cerca && !M.ayuda.length && Y) l.push(`${nom(M.cerca.k)} estaba a ${segs(M.cerca.d)}, pero nadie le pegó ${M.atac.length > 1 ? 'a ninguno de esos rivales' : `a ${Y}`}.`);
   else if (M.cerca && M.ayuda.length) l.push(`${lista(M.ayuda.map(nom))} ${M.ayuda.length > 1 ? 'estaban pegando' : 'estaba pegando'}${M.cobro ? '' : M.alQueMato ? `, pero ${Y} siguió vivo` : `, pero a otro rival: nadie le pegó a ${Y}`}.`);
   if (M.cobro) l.push(`${nom(M.cobro.k)} lo vengó en ${num(M.cobro.s)} s.`);
   return l.join(' ');
 }
 function relato(x) {
-  const M = x.clave, R = x.R, n = {ventaja: 'Tenían ventaja y la soltaron', solo: 'El primero cayó lejos', mirando: 'Nadie ayudó al primero', sincobrar: 'No vengaron al primero', tiros: 'Les ganaron a puntería', empate: 'Round empatado'}[x.causa];
+  if (UNO) return relatoDuelo(x);
+  const M = x.clave, R = x.R, n = {ventaja: 'Tenían ventaja y la soltaron', solo: 'El primero cayó lejos', mirando: vio(x) ? 'Nadie ayudó al primero' : 'El apoyo estaba tapado', sincobrar: 'No vengaron al primero', tiros: 'Les ganaron a puntería', empate: 'Round empatado'}[x.causa];
   if (x.gano) { const b = x.bueno; if (!b) return {t: 'Round ganado', q: ['Ganaron el round.'], c: null};
     const q = b.tipo === 'cobro' ? `${nom(b.a)} mató a ${nom(b.por)} y ${nom(b.de)} se lo cobró en ${num(b.s)} s.` : b.tipo === 'dedos' ? `${nom(b.por)} y ${nom(b.de)} le pegaron juntos a ${nom(b.a)} hasta botarlo.` : `${nom(b.de)} abrió el round matando a ${nom(b.a)}.`;
     return {t: b.tipo === 'cobro' ? 'Así se venga' : b.tipo === 'dedos' ? 'Así se pega de a dos' : 'Buena primera kill', q: [q, `Hicieron ${x.dano} de daño y recibieron ${x.rec}.`], c: {cobro: 'Trade', dedos: 'Fuego cruzado', kill: 'Entrada'}[b.tipo], bien: true}; }
   const q = []; if (x.causa === 'ventaja') q.push(`Quedaron ${x.vent.mios} contra ${x.vent.riv} y perdieron el round.`); 
   const fu = M && x.causa !== 'ventaja' && x.fugaces.find(f => f.q + f.dura === M.q); if (fu) q.push(`Habían quedado ${fu.mios} contra ${fu.riv}, pero les devolvieron la kill en ${num(fu.dura / S)} s.`);
   if (x.causa === 'ventaja') { const e = TX && TX.empuje.find(z => z.i === T.rounds.indexOf(x) && z.q === x.vent.q); if (e && e.s > C.TAC.empuje.s && e.s < 99) q.push(`Con la ventaja en la mano, tardaron ${num(e.s)} s en volver a pegarle a alguien.`); }
-  if (M) q.push(cayo(M)); q.push(`En el round hicieron ${x.dano} de daño y recibieron ${x.rec}.`);
+  if (M) q.push(cayo(M, x)); q.push(`En el round hicieron ${x.dano} de daño y recibieron ${x.rec}.`);
   return {t: n, q, c: {ventaja: 'Ventaja numérica', solo: 'Entrada y apoyo', mirando: 'Trade', sincobrar: 'Trade', tiros: 'Duelo'}[x.causa]};
 }
+// Con qué disparó a cada distancia en ese rato y qué rendía más (C.PVP)
+const NOMA = {rl: 'rocket', lg: 'LG', rg: 'rail'};
+const DONDE = {cerca: 'de cerca', media: 'a media distancia', lejos: 'de lejos'}, conArt = w => w === 'lg' ? 'la LG' : `el ${NOMA[w]}`;
+function consejoArma(k, R, q0, q1) {
+  const m = C.malArma(G, k, R, q0, q1), P = C.PVP, a = C.armas(G, k, q0, q1, R);
+  if (m) return `${nom(k)} disparó ${num(m.s)} s con ${NOMA[m.w]} ${DONDE[m.z]}. Ahí ${conArt(m.mejor)} hace ${P[m.z][m.mejor]} de daño por segundo y ${conArt(m.w)}, ${P[m.z][m.w]}.`;
+  return a.cerca.s + a.media.s + a.lejos.s >= 1 ? `${nom(k)} usó armas que rinden a esa distancia. Esta vez faltó puntería.` : `${nom(k)} casi no alcanzó a disparar.`;
+}
+function vio(x) {                                          // ¿el compañero más cercano tenía a la vista a alguno de los que lo mataron?
+  const M = x.clave; if (!MAPA3 || !MAPA3.seVe || !M || !M.cerca) return true; if (x.vio !== undefined) return x.vio;
+  for (let q = Math.max(0, M.t0 - 20); q <= M.q + 80; q += 10) for (const a of M.atac) { if (!x.R.vivo(a, q)) continue; const p = x.R.en(M.cerca.k, q), z = x.R.en(a, q); if (MAPA3.seVe([p[0], p[1], p[2] + 50], [z[0], z[1], z[2] + 28])) return x.vio = true; }
+  return x.vio = false;
+}
+function relatoDuelo(x) {
+  const yo = nom(T.yo), el = nom(T.el), M = x.clave, q = [], P = C.PVP;
+  if (x.gano) return {t: 'Round ganado', q: [`${yo} hizo ${x.dano} de daño y recibió ${x.rec}.`, ...(x.a5 ? [x.a5 > 0 ? `A los 5 segundos ya iba ${x.a5} de vida arriba.` : `Iba ${-x.a5} de vida abajo a los 5 segundos y lo dio vuelta.`] : [])], c: 'Duelo', bien: true};
+  if (x.causa === 'empate') return {t: 'Round empatado', q: ['Cayeron los dos.'], c: null};
+  if (x.causa === 'soltado') q.push(`${yo} llegó a tener ${x.mejor.v} de vida más que ${el} y perdió el round.`);
+  if (x.causa === 'partida') q.push(`A los 5 segundos ya iba ${-x.a5} de vida abajo. En el server, el que va arriba a los 5 s gana el ${P.v5.g}%.`);
+  if (x.causa === 'arma') q.push(`De los ${num(x.malo.de)} s que disparó ${DONDE[x.malo.z]}, ${num(x.malo.s)} fueron con ${NOMA[x.malo.w]}.`);
+  if (M) q.push(`Cayó con ${ARMA[M.arma] || 'un disparo'} de ${el}.`); q.push(`Hizo ${x.dano} de daño y recibió ${x.rec}.`);
+  return {t: {soltado: 'La tenía y la soltó', partida: 'Quedó abajo al tiro', arma: 'Arma equivocada para la distancia', tiros: 'Le ganaron a puntería'}[x.causa], q, c: {soltado: 'Ventaja', partida: 'Partida del round', arma: 'Arma y distancia', tiros: 'Duelo'}[x.causa]};
+}
+function consejoDuelo(x) {
+  const yo = nom(T.yo), l = []; if (x.causa === 'soltado') l.push(`Con más vida no hay que ir a buscar. ${yo} puede quedarse a media distancia con la LG, o de lejos con el rail, y que ${nom(T.el)} tenga que acercarse.`);
+  if (x.causa === 'partida') l.push('Los primeros 5 segundos pesan más que el resto del round. Conviene partir con el arma de la distancia en que aparece el rival, no siempre con rocket.');
+  l.push(consejoArma(T.yo, x.R, null, x.clave.q)); return l;
+}
 function consejo(x, I) {
-  const M = x.clave; if (x.gano || !M) return null; if (!I) return ['Buscando la mejor posición en el mapa…'];
+  const M = x.clave; if (x.gano || !M) return null; if (UNO) return consejoDuelo(x);
+  if (x.causa === 'tiros') return ['Aquí no falló la posición.', consejoArma(M.a, x.R, M.t0 - 80, M.q)]; if (!I) return ['Buscando la mejor posición en el mapa…'];
   const Y = M.de >= 0 && M.rival ? nom(M.de) : 'el rival', l = [], a = I.apoyo;
   if (I.usa === 'apoyo') {
-    l.push(`${nom(a.k)} alcanzaba a llegar aquí en ${num(Math.max(.3, a.s))} s. Desde ese lugar ve a ${Y} con ${a.ang}° de diferencia: ${Y} no puede cubrirse de los dos.`);
+    l.push(`${nom(a.k)} alcanzaba a llegar aquí en ${num(Math.max(.3, a.s))} s${a.ruta.some(t => t.t === 'portal') ? ', por el portal' : ''}. Desde ese lugar ve a ${Y} con ${a.ang}° de diferencia: ${Y} no puede cubrirse de los dos.`);
     l.push(x.causa === 'ventaja' ? `Con ${x.vent.mios} contra ${x.vent.riv}, ${nom(M.a)} no tenía por qué pelear antes de que ${nom(a.k)} estuviera en posición.` : `${nom(M.a)} abre recién cuando ${nom(a.k)} esté ahí. Si cae igual, ${nom(a.k)} lo venga al tiro.`);
   } else if (I.usa === 'atras') {
     l.push(`Nadie alcanzaba a llegar. ${nom(M.a)} debía salir de la vista de ${Y} hacia ${nom(I.atras.con)}, a ${num(Math.max(.3, I.atras.s))} s.`);
@@ -453,15 +499,59 @@ function pintarTexto() {
   const x = T.rounds[V.i], r = relato(x), I = V.I, c = consejo(x, I), n = T.rounds.length;
   $('#txt').innerHTML = `<div><h3>Round ${x.R.n}: ${r.t}</h3>${r.c ? `<span class="tag">${r.c}</span>` : ''}</div>
     <section><h4 class="${x.gano ? 'bien' : 'mal'}">Lo que pasó</h4>${r.q.map(p => `<p>${p}</p>`).join('')}</section>
-    ${c ? `<section><h4 class="bien">Lo que debieron hacer</h4>${c.map(p => `<p>${p}</p>`).join('')}</section>` : ''}
+    ${c ? `<section><h4 class="bien">${UNO ? 'Para la próxima' : 'Lo que debieron hacer'}</h4>${c.map(p => `<p>${p}</p>`).join('')}</section>` : ''}
     <div class="nav2"><button type="button" class="btn" data-ir="${(V.i - 1 + n) % n}">◀ Anterior</button><button type="button" class="btn" data-ir="${(V.i + 1) % n}">Siguiente ▶</button><button type="button" class="btn" id="todo">Ver el round completo</button></div>
     <a class="muted" href="simulador.html#partida=${G.m.id}">Ver la partida en el Simulador Δ9 →</a>`;
   const b = document.querySelector('.modo [data-v=debio]'); b.disabled = !(I && I.usa); b.title = b.disabled ? 'En este round no hay un movimiento que mostrar' : '';
 }
 function pintarRounds() {
-  const e = {ventaja: 'ventaja', solo: 'solo', mirando: 'sin vengar', sincobrar: 'sin vengar', tiros: 'tiros'};
-  $('#piz-m').textContent = `${mapaN(G.m.map)} · toca un round`;
+  const e = {ventaja: 'ventaja', solo: 'solo', mirando: 'sin vengar', sincobrar: 'sin vengar', tiros: 'tiros', soltado: 'la soltó', partida: 'partida', arma: 'arma'};
+  $('#piz-m').textContent = `${mapaN(G.m.map)} · toca un round`; document.querySelector('.modo').hidden = UNO;
   $('#rr').innerHTML = T.rounds.map((x, i) => `<button type="button" data-ir="${i}" class="${x.gano ? 'g' : x.causa === 'empate' ? '' : 'p'}" aria-label="Round ${x.R.n}, ${x.gano ? 'ganado' : 'perdido'}">${x.R.n}<small>${LD === 'r' ? `${x.R.sc.r}-${x.R.sc.b}` : `${x.R.sc.b}-${x.R.sc.r}`}</small><em>${x.gano ? '&nbsp;' : e[x.causa] || ''}</em></button>`).join('');
+}
+
+// ===================== duelos: el arma según la distancia =====================
+const ZN = {cerca: ['Cerca', 'menos de 1 segundo corriendo'], media: ['Media distancia', 'de 1 a 2,5 segundos corriendo'], lejos: ['Lejos', 'más de 2,5 segundos corriendo']};
+const reparto = a => ['rl', 'lg', 'rg'].map(w => a.s ? Math.round(a[w][0] / a.s * 100) : 0);
+function frasePvp(a) {                                     // qué corregir: las dos zonas donde más daño deja de hacer por usar otra arma
+  const P = C.PVP, m = [], v = z => reparto(a[z]), veces = (z, b, w) => num(P[z][b] / P[z][w]);
+  if (a.cerca.s + a.media.s + a.lejos.s < 6) return 'Disparó muy poco para sacar conclusiones.';
+  if (a.media.s >= 4 && a.media.bien < .4) { const [rl, , rg] = v('media'), w = rl >= rg ? 'rl' : 'rg'; m.push([a.media.s * (1 - a.media.bien) * 15, `a media distancia tira ${NOMA[w]} el ${Math.max(rl, rg)}% de su fuego. La LG rinde ahí ${veces('media', 'lg', w)} veces lo que ${conArt(w)}.`]); }
+  if (a.lejos.s >= 4 && v('lejos')[0] >= 30) m.push([a.lejos.rl[0] * 11, `de lejos tira rocket el ${v('lejos')[0]}%. El rail rinde ahí ${veces('lejos', 'rg', 'rl')} veces lo que el rocket.`]);
+  if (a.cerca.s >= 4 && v('cerca')[2] >= 25) m.push([a.cerca.rg[0] * 28, `de cerca usa rail el ${v('cerca')[2]}%. El rocket rinde ahí ${veces('cerca', 'rl', 'rg')} veces lo que el rail.`]);
+  const bien = a.media.s >= 4 && a.media.bien >= .4 ? `<b>Bien:</b> a media distancia usa la LG el ${v('media')[1]}% de su fuego; el server, el ${P.media.uso.lg}%. ` : !m.length ? '<b>Bien:</b> casi siempre pelea con el arma de cada distancia.' : '';
+  const t = m.sort((x, y) => y[0] - x[0]).slice(0, 2).map(x => x[1]); return bien + (t.length ? `<b>A corregir:</b> ${t[0]}${t[1] ? ` ${t[1][0].toUpperCase()}${t[1].slice(1)}` : ''}` : '');
+}
+function pintarPvp() {
+  const P = C.PVP, ks = G.J.map((j, k) => k).filter(k => G.J[k] && (UNO || G.J[k].lado === LD)).sort((a, b) => (G.J[b].lado === LD) - (G.J[a].lado === LD));
+  $('#pvp').innerHTML = `<h2>Duelos: el arma según la distancia</h2><p>Con qué dispara cada uno y qué rinde más en nuestros servers, medido en 40.900 disparos con el rival a la vista. A media distancia, la LG le gana al rocket en los 29 jugadores medidos.</p><div class="zz">
+    <div class="ref">${C.ZONAS.map(z => { const l = Object.keys(NOMA).sort((a, b) => P[z][b] - P[z][a]); return `<div style="--c:${COL[l[0]]}"><b>${ZN[z][0]}: ${NOMA[l[0]]}</b><span>${l.map(w => `${NOMA[w]} ${P[z][w]}`).join(' · ')} de daño por segundo</span><small>${ZN[z][1]}</small></div>`; }).join('')}</div>
+    ${ks.map(k => { const a = C.armas(G, k); return `<article><header><canvas data-k="${k}"></canvas><b>${nom(k)}</b></header><div>${C.ZONAS.map(z => { const v = reparto(a[z]); return `<section><h4>${ZN[z][0]}</h4>${a[z].s < 1 ? '<small class="d">Casi no disparó.</small>' : `<div class="bar" aria-hidden="true">${['rl', 'lg', 'rg'].map((w, i) => v[i] ? `<i style="--p:${v[i]};--c:${COL[w]}"></i>` : '').join('')}</div><small class="d">rocket ${v[0]}% · LG ${v[1]}% · rail ${v[2]}%</small>`}</section>`; }).join('')}</div><p>${frasePvp(a)}</p></article>`; }).join('')}</div>`;
+  document.querySelectorAll('#pvp canvas').forEach(c => { const j = G.J[c.dataset.k]; retrato(c, j, j.lado); });
+}
+const FALLAU = {
+  soltado: {t: 'La tenía y la soltó', c: 'Ventaja', q: 'Con más vida, el apuro es del otro. Conviene quedarse a la distancia del arma propia y no ir a buscarlo.'},
+  partida: {t: 'Quedó abajo en los primeros 5 segundos', c: 'Partida del round', q: `El que va arriba a los 5 segundos gana el ${C.PVP.v5.g}% de los rounds. Hay que partir atento y con el arma lista.`},
+  arma: {t: 'Arma equivocada para la distancia', c: 'Arma y distancia', q: 'Cerca, rocket; a media distancia, LG; de lejos, rail. Más abajo está cuánto rinde cada una.'},
+  tiros: {t: 'Le ganaron a puntería', c: 'Duelo', q: 'Usó un arma que servía. Lo que falta es práctica de puntería.'}};
+function pintarDuelo() {
+  const m = G.m, A = nom(T.yo), B = nom(T.el), a = LD === 'r' ? m.scoreRed : m.scoreBlue, b = LD === 'r' ? m.scoreBlue : m.scoreRed, fs = fallas(), f = fs[0], n = f ? f[1].length : 0;
+  const w = C.armas(G, T.yo), wr = C.armas(G, T.el), lg = x => x.media.s ? Math.round(x.media.bien * 100) : 0, v5 = x => pct(x.v5[0], x.v5[0] + x.v5[1]);
+  const fila = (n, v, c) => `<div class="f"><span>${n}</span><i style="--p:${v}%;--c:${c}"></i><b>${v}%</b></div>`, cmp = (t, x, y, d) => `<div><h3>${t}</h3><div>${fila(A, x, LADO[LD])}${fila(B, y, '#7d8590')}</div><p>${d}</p></div>`;
+  const h = !f ? 'Duelo perfecto: no perdió ningún round.' : a > b ? `${A} ganó. Lo que más le costó: ${FALLAU[f[0]].t.toLowerCase()}.` : {soltado: `${A} suelta duelos que iba ganando.`, partida: `${A} queda abajo al partir el round.`, arma: `${A} usa el arma equivocada para la distancia.`, tiros: `A ${A} le ganaron a puntería.`}[f[0]];
+  $('#diag').innerHTML = `<div class="res"><strong class="num"><span class="${a > b ? 'g' : 'p'}">${a}</span>–${b}</strong><span>1 contra 1 · ${esc(mapaN(m.map))} · ${new Date(m.date).toLocaleDateString('es-CL', {weekday: 'long', day: 'numeric', month: 'long'})} · ${A} contra ${B}</span></div>
+    <h2>${h}</h2><p class="lead">${f ? `Pasó en ${n} de los ${plural(T.perdidos, 'round perdido', 'rounds perdidos')}.` : ''}</p>
+    <div class="cmp">
+      ${cmp('Pegó primero', pct(T.primero, T.con), pct(RIV.primero, RIV.con), `${T.primero} de ${T.con} rounds. En el server, el que pega primero gana el 58%.`)}
+      ${cmp('Más vida a los 5 segundos', v5(T), v5(RIV), `${T.v5[0]} de ${T.v5[0] + T.v5[1]}. En el server, el que va arriba ahí gana el ${C.PVP.v5.g}%; con 100 o más de ventaja, el ${C.PVP.v5.g100}%.`)}
+      ${cmp('Fuego con LG a media distancia', lg(w), lg(wr), `Es el arma que más daño hace ahí. En el server se usa el ${C.PVP.media.uso.lg}% del tiempo.`)}
+      ${cmp('Ventajas que soltó', pct(T.soltados, T.conVentaja), pct(RIV.soltados, RIV.conVentaja), `${T.soltados} de ${T.conVentaja}. Rounds perdidos después de ir 80 o más de vida arriba.`)}
+    </div>
+    ${fs.length ? `<ul class="fix">${fs.slice(0, 3).map(([k, l]) => `<li><span class="tag">${FALLAU[k].c}</span><b>${FALLAU[k].t}: ${plural(l.length, 'round', 'rounds')}</b><p>${FALLAU[k].q}</p><button type="button" class="btn" data-ir="${l[l.length - 1]}">Ver el round ${T.rounds[l[l.length - 1]].R.n}</button></li>`).join('')}</ul>` : ''}`;
+  const so = pct(T.soltados, T.conVentaja), Q = [[lg(w) < 45 ? 0 : 3, 'A media distancia, LG', `De 1 a 2,5 segundos corriendo, saca la LG. El rocket guárdalo para cuando lo tengas encima y el rail para cuando esté lejos.`, 'Fuego con LG a media distancia', lg(w) + '%', Math.min(90, Math.max(45, lg(w) + 10)) + '% o más'],
+    [v5(T) < 50 ? 1 : 4, 'Gana los primeros 5 segundos', 'Es lo que más anuncia quién se lleva el round. Parte con el arma de la distancia en que aparece el rival y no te expongas gratis.', 'Más vida a los 5 segundos', v5(T) + '%', Math.min(90, Math.max(50, v5(T) + 10)) + '% o más'],
+    ...(T.soltados ? [[2, 'Con más vida, que venga él', 'Si vas 80 o más arriba, no lo persigas. Quédate a la distancia de tu arma y espera su error.', 'Ventajas que soltó', so + '%', Math.max(5, so - 10) + '% o menos']] : [])];
+  $('#plan').innerHTML = `<h2>Plan para el próximo duelo</h2><p>Para ${A}, en este orden.</p><ul class="pp">${Q.sort((x, y) => x[0] - y[0]).map(([, t, d, k, hoy, meta]) => `<li><div><b>${t}</b><p>${d}</p></div><div class="meta">${k}: hoy ${hoy}<strong>Meta: ${meta}</strong></div></li>`).join('')}</ul>`;
 }
 
 // ===================== jugadas en equipo =====================
@@ -516,6 +606,8 @@ function pintarPlan() {
   P.push([co < 25 ? 0 : 2, 'Disparen al que mató a su compañero', 'En Counter-Strike y Valorant es el «trade»: el segundo entra pegado al primero en el tiempo, no en el lugar. Si el primero cae, los vivos olvidan a los demás rivales por 4 segundos y botan al que lo mató.', 'Muertes vengadas', co + '%', mejora(co, 20) + '% o más']);
   P.push([db < 50 ? 1 : 3, 'Los dos al mismo rival, desde dos lados', 'Es el «crossfire». Uno le pega de frente y el otro desde el costado. El que ve primero dice el nombre o el lugar, y los dos disparan ahí.', 'Daño de a dos', db + '%', mejora(db, 50) + '% o más']);
   if (T.perdidas) P.push([T.perdidas > 1 ? -1 : 4, 'Con uno más, empujen de a dos y rápido', `Apenas cae un rival, los que estén más sanos aprietan juntos al siguiente, antes de ${C.TAC.empuje.s} segundos. Nadie sale solo a cazar, pero tampoco se quedan esperando.`, 'Ventajas perdidas', vp + '%', Math.max(5, Math.min(vp - 10, 20)) + '% o menos']);
+  const me = G.J.map((j, k) => j && j.lado === LD ? C.armas(G, k).media : null).filter(Boolean), sg = me.reduce((s, x) => s + x.s, 0), lg = sg ? Math.round(me.reduce((s, x) => s + x.lg[0], 0) / sg * 100) : 0;
+  if (sg >= 20 && lg < 45) P.push([lg < C.PVP.media.uso.lg ? .7 : 2.5, 'A media distancia, LG', `De 1 a 2,5 segundos corriendo, la LG hace ${C.PVP.media.lg} de daño por segundo; el rocket, ${C.PVP.media.rl}. El rocket es para cuando el rival está encima.`, 'Fuego con LG a media distancia', lg + '%', Math.max(40, lg + 10) + '% o más']);
   P.push([so > 35 ? .5 : 5, 'Nadie se asoma sin su dúo', 'Antes de asomarte, mira si tu dúo está a menos de 2 segundos. Si no está, espera tapado o devuélvete hacia él.', 'Cayeron solos', so + '%', Math.max(5, so - 10) + '% o menos']);
   $('#plan').innerHTML = `<h2>Plan para la próxima partida</h2><p>Tres cosas, en este orden. Al terminar, abran el Coach de nuevo y comparen los números.</p><ul class="pp">${P.sort((a, b) => a[0] - b[0]).slice(0, 3).map(([, t, d, k, hoy, meta]) => `<li><div><b>${t}</b><p>${d}</p></div><div class="meta">${k}: hoy ${hoy}<strong>Meta: ${meta}</strong></div></li>`).join('')}</ul>`;
 }
@@ -580,7 +672,7 @@ function encajar() {                                       // por dónde se jueg
 function ideales() {                                       // qué se debió hacer en este round (se guarda)
   const x = T.rounds[V.i], M = x.clave; if (x.gano || !M) { V.I = null; pintarTexto(); return; }
   if (NAV === undefined) { V.I = null; pintarTexto(); return; }
-  V.I = x.ideal = x.ideal || C.ideal(G, M, {nav: NAV, seVe: MAPA3 && MAPA3.seVe}); if (!V.todo) V.ini = Math.max(0, V.I.ini - 20); pintarTexto(); marcas();
+  V.I = x.ideal = x.ideal || (UNO || x.causa === 'tiros' ? {ini: Math.max(0, Math.min(M.t0 - 60, M.q - 120))} : C.ideal(G, M, {nav: NAV, seVe: MAPA3 && MAPA3.seVe})); if (!V.todo) V.ini = Math.max(0, V.I.ini - 20); pintarTexto(); marcas();
 }
 function ronda(i, primera) {
   parar(); const x = T.rounds[i], M = x.clave, b = x.bueno; V.i = i; V.modo = 'real'; V.todo = false; V.llego = false; V.pide = null; CAM = null; V.rastro = null;
@@ -600,7 +692,7 @@ let raf = 0, antes = 0;
 function parar() { V.anda = false; cancelAnimationFrame(raf); }
 function tocar(desde) { if (desde !== undefined) { V.q = desde; CAM = null; } V.anda = true; V.llego = false; antes = performance.now(); estado(); cancelAnimationFrame(raf); raf = requestAnimationFrame(bucle); }
 function bucle(t) {
-  const dt = Math.min(.05, (t - antes) / 1000); antes = t; if (!V.anda) return;
+  const dt = Math.min(.25, (t - antes) / 1000); antes = t; if (!V.anda) return;
   V.q += dt * 40 * V.vel; const tope = V.todo ? T.rounds[V.i].R.t : V.fin;
   if (V.q >= tope) { V.q = V.todo ? tope : V.clave; V.llego = true; parar(); estado(); return; }      // termina congelado en el momento clave
   $('#tt').value = V.q; dibujar(dt); raf = requestAnimationFrame(bucle);
@@ -611,7 +703,7 @@ const irModo = v => { V.modo = v; V.todo = false; tocar(v === 'debio' ? V.I.ini 
 const enRuta = (de, ruta, d) => { let a = de; for (const t of ruta) { const l = t.t === 'portal' ? 40 : C.dist(a, t.p); if (d < l) { const k = d / Math.max(1, l), s = t.t === 'pad' || t.t === 'salta' ? Math.sin(k * Math.PI) * Math.min(90, l * .25) : 0; return [a[0] + (t.p[0] - a[0]) * k, a[1] + (t.p[1] - a[1]) * k, a[2] + (t.p[2] - a[2]) * k + s]; } d -= l; a = t.p; } return a; };
 function etiqueta(txt, x, y, col, tam = 13, fondo = 'rgba(8,9,12,.82)') { ctx.font = `700 ${tam * U}px Inter, sans-serif`; ctx.textAlign = 'center'; const w = ctx.measureText(txt).width + 12 * U; x = clamp(x, w / 2 + 3, AW - w / 2 - 3); y = clamp(y, 27, AH - 8); ctx.fillStyle = fondo; ctx.beginPath(); ctx.roundRect(x - w / 2, y - tam * U, w, (tam + 7) * U, 5); ctx.fill(); ctx.fillStyle = col; ctx.fillText(txt, x, y + 1.5 * U); }
 function linea(a, b, col, an, pun) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = an; ctx.lineCap = 'round'; if (pun) ctx.setLineDash(pun); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); ctx.restore(); }
-function camino(de, ruta, col) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.setLineDash([10, 8]); ctx.lineDashOffset = -performance.now() / 40; ctx.beginPath(); ctx.moveTo(...enP(de)); let a = de; for (const t of ruta) { for (let i = 1; i <= 4; i++) ctx.lineTo(...enP([0, 1, 2].map(k => a[k] + (t.p[k] - a[k]) * i / 4))); a = t.p; } ctx.stroke(); ctx.restore(); }
+function camino(de, ruta, col) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.setLineDash([10, 8]); ctx.lineDashOffset = -performance.now() / 40; ctx.beginPath(); ctx.moveTo(...enP(de)); let a = de; for (const t of ruta) { if (t.t === 'portal') { ctx.moveTo(...enP(t.p)); a = t.p; continue; } for (let i = 1; i <= 4; i++) ctx.lineTo(...enP([0, 1, 2].map(k => a[k] + (t.p[k] - a[k]) * i / 4))); a = t.p; } ctx.stroke(); ctx.restore(); }
 function figura(k, p, o = {}) {                            // un jugador: disco del equipo en el piso, personaje, nombre y vida
   const j = G.J[k], l = j.lado, [x, y] = enP(p), e = 1.7 * U, w = 16 * e, h = 20 * e; ctx.save(); ctx.globalAlpha = o.a ?? 1;
   ctx.fillStyle = l === 'r' ? 'rgba(255,90,74,.32)' : 'rgba(78,161,255,.32)'; ctx.strokeStyle = o.aro || LADO[l]; ctx.lineWidth = o.aro ? 3.5 : 2; ctx.beginPath(); ctx.ellipse(x, y, 17 * U, 10 * U, 0, 0, 7); ctx.fill(); ctx.stroke();
@@ -629,7 +721,7 @@ function dibujar(dt = 0) {
   const en = vivos.map(k => F && F.k === k ? F.p : pos[k]); if (parado && M && !V.todo) { const ps = [pos[M.a], ...(M.de >= 0 && M.rival ? [pos[M.de]] : []), ...vivos.filter(k => G.J[k].lado === LD).map(k => pos[k]), ...(F ? [F.o.de, F.o.punto] : [])]; mueveCam(ps.concat(M.atac.map(k => pos[k])), 0); } else mueveCam(en.length ? en : Object.values(pos), dt);
   // el mapa
   ctx.fillStyle = '#0a0c10'; ctx.fillRect(0, 0, AW, AH); let hay = false;
-  if (MAPA3 && CAJA) { const e = ejes(), v = [...en, ...(F ? [F.o.punto] : [])], z = Math.max(...v.map(p => p[2])) + 190; V.techo = V.techo === undefined || !dt ? z : V.techo + (z - V.techo) * .08; const m = D9F.aerea(MAPA3, {...e, E: [0, 1, 2].map(i => CAM.p[i] - e.F[i] * CAM.d), S: foco(), baja: 0}, AW, AH, RES, [CAJA[0], [CAJA[1][0], CAJA[1][1], Math.min(CAJA[1][2], V.techo)]], v.slice(0, 10), t); if (m) { ctx.drawImage(m, 0, 0, AW, AH); hay = true; } }
+  if (MAPA3 && CAJA) { const e = ejes(), v = [...(M ? [pos[M.a]] : []), ...en, ...(F ? [F.o.punto] : [])], z = Math.max(...v.map(p => p[2])) + 190; V.techo = V.techo === undefined || !dt ? z : V.techo + (z - V.techo) * .08; const m = D9F.aerea(MAPA3, {...e, E: [0, 1, 2].map(i => CAM.p[i] - e.F[i] * CAM.d), S: foco(), baja: 0}, AW, AH, RES, [CAJA[0], [CAJA[1][0], CAJA[1][1], Math.min(CAJA[1][2], V.techo)]], v.slice(0, 10), t); if (m) { ctx.drawImage(m, 0, 0, AW, AH); hay = true; } }
   if (!hay && DIB && !CAM.p) ctx.drawImage(DIB.q, (DIB.x - CAM.x) * CAM.k + AW / 2, (DIB.y - CAM.y) * CAM.k + AH / 2, DIB.w * CAM.k, DIB.h * CAM.k);
   ctx.fillStyle = 'rgba(6,8,12,.22)'; ctx.fillRect(0, 0, AW, AH);      // un velo, para que se lean las marcas
   // distancia de cada uno a su compañero más cercano

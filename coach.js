@@ -2,6 +2,7 @@
    No dibuja nada: recibe los datos y devuelve números y textos. Las medidas salen de las partidas grabadas en los servers de Delta 9 (ver REF).
    D9COACH.lee(m, d) -> partida · .equipo(partida, lado) -> análisis del equipo · .ideal(partida, muerte, {nav, seVe}) -> dónde debió estar el apoyo
    D9COACH.duos(ids, [partidas]) -> parejas y quién entra primero · .tactica(partida, lado) -> cómo hicieron las jugadas de equipo (TAC: lo medido)
+   D9COACH.armas(partida, k) -> con qué disparó en cada distancia (PVP: lo que rinde cada arma) · .duelo(partida, lado) -> análisis de un 1 contra 1
    Tiempos en cuadros (40 por segundo); distancias en unidades del juego. */
 (function () {
   'use strict';
@@ -25,10 +26,17 @@
   const num = (n, d = 1) => n.toFixed(d).replace('.', ',');
   const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
+  // Al partir el round, dos jugadores pueden aparecer encima: la grabación anota un telefrag, pero el que «muere» sigue jugando. Esa muerte no cuenta.
+  function sinFalsas(e) {
+    const actua = (k, q) => e.some(x => x[0] > q + 4 && (x[2] === k && 'hsp'.includes(x[1]) || x[3] === k && (x[1] === 'k' || x[1] === 'h' && x[0] > q + 2 * S)));
+    const malas = e.filter(x => x[1] === 'k' && (x[4] === 'tf' && x[0] <= 80 || e.some(y => y[1] === 'k' && y[3] === x[3] && y[0] > x[0])) && actua(x[3], x[0]));
+    return malas.length ? e.filter(x => !malas.includes(x) && !(x[1] === 'h' && malas.some(k => k[3] === x[3] && Math.abs(k[0] - x[0]) <= 2 && x[4] === k[4]))) : e;
+  }
   function lee(m, d) {
     const orden = [...m.red.map(j => ({...j, lado: 'r'})), ...m.blue.map(j => ({...j, lado: 'b'}))];
     const J = d.p.map(sh => orden.find(j => j.sh === sh) || null);      // jugador por su lugar en la grabación
     const rounds = d.r.map((r, i) => {
+      const limpio = sinFalsas(r.e); if (limpio !== r.e) r = {...r, e: limpio};
       const P = r.j.map((s, k) => s && J[k] ? posiciones(s) : null), ids = P.map((p, k) => p ? k : -1).filter(k => k >= 0), rival = (a, b) => a >= 0 && J[a] && J[b] && J[a].lado !== J[b].lado;
       const H = r.e.filter(e => e[1] === 'h' && rival(e[2], e[3])).map(e => ({q: e[0], de: e[2], a: e[3], arma: e[4], d: e[5]}));
       const K = r.e.filter(e => e[1] === 'k' && P[e[3]]).map(e => ({q: e[0], de: e[2], a: e[3], arma: e[4], rival: rival(e[2], e[3])}));
@@ -102,7 +110,7 @@
     const R = M.R, q = M.q, ini = Math.max(0, q - 5 * S, Math.min(M.t0 - 2 * S, q - 3 * S)), T = (q - ini) / S, X = R.en(M.a, q), Y = M.de >= 0 && R.P[M.de] ? R.en(M.de, Math.min(q, M.t0 + (q - M.t0) / 2)) : null; if (!Y || !nav) return {ini};
     const lado = G.J[M.a].lado, ve = (a, b) => !seVe || seVe(sube(a, OJO), sube(b, CUERPO)), out = {ini, T};
     const ang = p => { const a = Math.atan2(p[1] - Y[1], p[0] - Y[0]), b = Math.atan2(X[1] - Y[1], X[0] - Y[0]); return Math.abs(((a - b) * 180 / Math.PI + 540) % 360 - 180); };
-    const mios = R.ids.filter(i => G.J[i].lado === lado && i !== M.a && R.vivo(i, q)).map(i => ({k: i, p: R.en(i, ini)})).sort((a, b) => dist(a.p, X) - dist(b.p, X)), alcance = T * VEL;
+    const mios = R.ids.filter(i => G.J[i].lado === lado && i !== M.a && R.vivo(i, q)).map(i => ({k: i, p: R.en(i, ini)})).sort((a, b) => dist(a.p, X) - dist(b.p, X)), alcance = Math.min(T, 3.5) * VEL;
     for (const A of mios.slice(0, 2)) {
       const cel = nav.buena.map(i => nav.P[i]).map(p => ({p, y: dist(p, Y), x: dist(p, X), a: dist(p, A.p)})).filter(c => c.a <= alcance && c.y > 220 && c.y < 950 && c.x > 140 && c.x < 700);
       cel.forEach(c => { const g = ang(c.p); c.g = g; c.v = Math.min(g, 75) / 75 * 1.2 - Math.abs(c.y - 520) / 900 - c.a / alcance * .45; }); cel.sort((a, b) => b.v - a.v);
@@ -161,12 +169,69 @@
     return {fijo, k, otro: k === a ? b : a, n: {[a]: na, [b]: nb}, gana: {[a]: ga, [b]: gb}, dps: {[a]: Math.round(dps(a)), [b]: Math.round(dps(b))}};
   }
 
+  // ---------- duelos: el arma según la distancia ----------
+  // Medido en 40.900 disparos de 59 partidas grabadas (16 al 24-12-2026) con el rival a la vista: daño por segundo disparando, contando la recarga. En media, la LG
+  // le gana al rocket en 29 de 29 jugadores y al rail en 22 de 22; de lejos, el rail en 15 de 16. No mide lo que uno se expone: la LG obliga a quedarse mirando al rival.
+  // v5: en 1 contra 1 (347 rounds), el que tiene más vida a los 5 s gana el 77 %; con 100 o más de ventaja, el 92 %. duelo: lo normal es que dure 10 s.
+  const RECARGA = {rl: .8, rg: 1.5}, ZONAS = ['cerca', 'media', 'lejos'], zona = d => d < 300 ? 'cerca' : d < 800 ? 'media' : 'lejos';
+  // uso: cómo se reparte el fuego en el server, en %.
+  const PVP = {cerca: {rl: 52, lg: 43, rg: 24, usa: ['rl', 'lg'], uso: {rl: 72, lg: 22, rg: 7}}, media: {lg: 39, rl: 23, rg: 22, usa: ['lg'], uso: {rl: 45, lg: 29, rg: 27}}, lejos: {rg: 20, lg: 10, rl: 9, usa: ['rg'], uso: {rl: 35, lg: 3, rg: 62}}, v5: {g: 77, n: 320, g100: 92}, dura: 10};
+  const giroA = (p, z) => Math.abs(((Math.atan2(z[1] - p[1], z[0] - p[0]) - p[3]) * 180 / Math.PI + 540) % 360 - 180);
+  function aQuien(G, R, k, q) {                              // el rival al que apunta: el más cercano que tiene al frente
+    const p = R.en(k, q); let b = null;
+    for (const j of R.ids) { if (G.J[j].lado === G.J[k].lado || !R.vivo(j, q)) continue; const z = R.en(j, q), d = dist(p, z); if (giroA(p, z) > 30 && d > 250) continue; if (!b || d < b.d) b = {j, d}; }
+    return b;
+  }
+  // Cada disparo de rocket, rail y LG con su distancia, los segundos de fuego que ocupa y el daño que hizo.
+  function tirosDe(G, R) {
+    if (R.fuego) return R.fuego; const o = [];
+    for (const e of R.crudo.e) {
+      const w = e[3]; if (!(e[1] === 'p' && w === 'rl' || e[1] === 's' && w === 'rg') || !R.P[e[2]] || !R.vivo(e[2], e[0])) continue;
+      const b = aQuien(G, R, e[2], e[0]); if (!b) continue; const fin = e[1] === 'p' ? e[4] : e[0];
+      o.push({q: e[0], k: e[2], a: b.j, w, d: b.d, s: RECARGA[w], dano: R.H.reduce((s, h) => s + (h.de === e[2] && h.arma === w && Math.abs(h.q - fin) <= 2 ? h.d : 0), 0)});
+    }
+    R.ids.forEach(k => { const a = (R.crudo.a || [])[k] || []; for (let i = 0; i < a.length; i += 3) {
+      if (a[i + 1] !== 'lg' || a[i + 2] !== 1) continue; const f = i + 3 < a.length ? a[i + 3] : R.t;
+      for (let q = a[i]; q < f; q += 20) { const z = Math.min(f, q + 20); if (z - q < 4 || !R.vivo(k, q)) break; const b = aQuien(G, R, k, q); if (b) o.push({q, k, a: b.j, w: 'lg', d: b.d, s: (z - q) / S, dano: R.H.reduce((s, h) => s + (h.de === k && h.arma === 'lg' && h.q > q && h.q <= z ? h.d : 0), 0)}); }
+    } });
+    return R.fuego = o.sort((x, y) => x.q - y.q);
+  }
+  // Lo que un jugador disparó por zona y arma: s segundos de fuego, d daño. bien: la parte del fuego con el arma que más rinde ahí.
+  function armas(G, k, desde = null, hasta = null, solo = null) {
+    const o = Object.fromEntries(ZONAS.map(z => [z, {s: 0, d: 0, rl: [0, 0], lg: [0, 0], rg: [0, 0]}]));
+    for (const R of solo ? [solo] : G.rounds) for (const t of tirosDe(G, R)) { if (t.k !== k || desde !== null && t.q < desde || hasta !== null && t.q > hasta) continue; const z = o[zona(t.d)]; z.s += t.s; z.d += t.dano; z[t.w][0] += t.s; z[t.w][1] += t.dano; }
+    ZONAS.forEach(z => { const x = o[z]; x.bien = x.s ? PVP[z].usa.reduce((s, w) => s + x[w][0], 0) / x.s : null; }); return o;
+  }
+  // ¿Peleó con el arma que no era? La zona donde más fuego perdió: 1,5 s o más y menos del 35 % con el arma que rinde ahí.
+  function malArma(G, k, R, desde = null, hasta = null) {
+    const a = armas(G, k, desde, hasta, R); let m = null;
+    for (const z of ZONAS) { const x = a[z]; if (x.s < 1.5 || x.bien >= .35) continue; const w = ['rl', 'lg', 'rg'].filter(w => !PVP[z].usa.includes(w)).sort((p, q) => x[q][0] - x[p][0])[0]; if (!m || x[w][0] > m.s) m = {z, w, s: x[w][0], de: x.s, mejor: PVP[z].usa[0]}; }
+    return m && {...m, fuego: a} || null;
+  }
+  // Un duelo (1 contra 1), round por round, desde el lado dado. La causa sale de lo que pasó antes de la muerte.
+  function duelo(G, lado) {
+    const yo = G.J.findIndex(j => j && j.lado === lado), el = G.J.findIndex(j => j && j.lado !== lado), T = {yo, el, rounds: [], ganados: 0, perdidos: 0, v5: [0, 0], g5: [0, 0], primero: 0, con: 0, soltados: 0, conVentaja: 0};
+    for (const R of G.rounds) {
+      if (!R.P[yo] || !R.P[el]) continue; const gano = R.w === lado, perdio = R.w && R.w !== lado && R.w !== 'e', K = R.K.filter(k => k.a === yo || k.a === el), fin = K.length ? K[K.length - 1] : null, q5 = R.q0 + 5 * S;
+      if (gano) T.ganados++; else if (perdio) T.perdidos++;
+      if (R.H.length) { T.con++; if (R.H[0].de === yo) T.primero++; }
+      const dif = q => R.hp(yo, q) - R.hp(el, q), a5 = q5 < R.t ? dif(q5) : null; if (a5) { const i = a5 > 0 ? 0 : 1; T.v5[i]++; if (gano) T.g5[i]++; }
+      let mejor = {v: 0, q: R.q0}; for (const h of R.H) { const v = dif(h.q); if (fin && h.q < fin.q && v > mejor.v) mejor = {v, q: h.q}; }
+      if (mejor.v >= 80) { T.conVentaja++; if (perdio) T.soltados++; }
+      const M = fin && fin.a === yo ? muerteDe(G, R, fin) : null, malo = malArma(G, yo, R, null, fin ? fin.q : null);
+      let causa = 'ganado'; if (!gano) causa = !perdio ? 'empate' : mejor.v >= 80 ? 'soltado' : a5 !== null && a5 <= -60 ? 'partida' : malo ? 'arma' : 'tiros';
+      const suma = k => R.H.reduce((s, h) => s + (h.de === k ? h.d : 0), 0);
+      T.rounds.push({R, gano, causa, clave: M, a5, mejor, malo, dano: suma(yo), rec: suma(el), fugaces: [], muertes: M ? [M] : [], bueno: gano && fin ? {tipo: 'kill', q: fin.q, de: yo, a: el, desde: fin.q - 3 * S} : null});
+    }
+    return T;
+  }
+
   // ---------- jugadas en equipo (2v2, 3v3, 4v4) ----------
   // Medido en 33 partidas y 526 rounds parejos de los servers (16 al 24-12-2026), siempre ANTES de que se decida: se mira una ventana fija y solo cuentan los rounds
   // en que nadie más murió dentro de ella. Si se mide hasta la kill, el resultado se cuela en la medida (así salió inflado el primer cálculo del foco: 74 % en 4v4).
   // foco: primeros 3 s, daño parecido (120 o menos de diferencia): cuántas veces el que lo juntó más en uno hizo la primera kill (kill) y ganó el round (gana, sin diferencia).
   // empuje: con 3-2 o 4-3, a los 4 s: ganados si ya le habían pegado a alguien (rapido) o no (lento). rearme: quedando 3 contra 4, si a los 2 s estaban más juntos o más separados.
-  const TAC = {foco: {s: 3, kill: 57, gana: 49, n: 257}, empuje: {s: 4, rapido: {g: 86, n: 172}, lento: {g: 52, n: 25}}, rearme: {junto: {g: 27, n: 60}, suelto: {g: 12, n: 66}}};
+  const TAC = {foco: {s: 3, kill: 58, gana: 49, n: 265}, empuje: {s: 4, rapido: {g: 86, n: 172}, lento: {g: 64, n: 22}}, rearme: {junto: {g: 23, n: 57}, suelto: {g: 12, n: 66}}};
   const cercania = (R, ks, q) => ks.reduce((s, i) => s + Math.min(...ks.filter(j => j !== i).map(j => dist(R.en(i, q), R.en(j, q)))), 0) / ks.length;
   function tactica(G, lado) {
     const otro = lado === 'r' ? 'b' : 'r', O = {foco: [], empuje: [], rearme: [], n: Math.min(G.m.red.length, G.m.blue.length)};
@@ -183,5 +248,5 @@
     return O;
   }
 
-  window.D9COACH = {TAC, tactica, lee, equipo, ideal, duos, dist, seg, num, pct, REF, S, VEL, CERCA, COBRO, DOBLE};
+  window.D9COACH = {TAC, tactica, PVP, ZONAS, zona, armas, malArma, duelo, lee, equipo, ideal, duos, dist, seg, num, pct, REF, S, VEL, CERCA, COBRO, DOBLE};
 })();

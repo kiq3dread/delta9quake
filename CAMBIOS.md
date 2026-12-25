@@ -4,6 +4,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Coach Δ9: revisa también los 1 contra 1, sabe de armas por distancia y corrige errores (`coach.html`, `coach.js?v=4`, `stats.html`)**
+- **1 contra 1:** las 23 partidas de duelo grabadas ya se pueden revisar, con su propio diagnóstico (quién pega primero, vida a los 5 s, ventajas que soltó, arma usada) y su plan. El botón «Coach» sale también en esas partidas.
+- **Duelos: el arma según la distancia** (sección nueva, en todas las partidas): medido en 40.900 disparos con el rival a la vista (`PVP` en `coach.js`). Daño por segundo: cerca, rocket 52, LG 43, rail 24; media, LG 39, rocket 23, rail 22; lejos, rail 20, LG 10, rocket 9. Muestra con qué dispara cada jugador y qué corregir.
+- **Telefrags falsos:** al partir el round dos jugadores pueden aparecer encima y uno «muere» pero sigue jugando. Se contaba como muerto: 19 rounds con cuentas malas. Ya no (`sinFalsas`).
+- Con los datos limpios, el empuje queda en 86 % (172) contra 64 % (22), no 52; el rearme, 23 contra 12 %, sigue siendo una pista.
+- Si el round se perdió a puntería, ya no recomienda moverse: dice qué arma convenía. Si el compañero cercano tenía una pared al medio, lo dice en vez de culparlo.
+- El mapa ya no recorta el piso del que cae cuando muere más arriba que los demás (quedaba sobre un vacío negro). El camino por un portal ya no cruza el mapa con una raya; el apoyo sugerido está a 3,5 s o menos; la repetición va a velocidad real en equipos lentos; y abrir el enlace de una partida que no está avisa en vez de mostrar otra.
+
 **Coach Δ9: números de las jugadas corregidos (`coach.html`, `coach.js?v=3`)**
 - «Blanco único» decía que juntar el daño en un rival ganaba el 74 % en 4v4 (62 en 3v3, 58 en 2v2). Estaba inflado: se medía hasta la primera kill, y el que la hace ya juntó su daño en el que murió. Midiendo solo los primeros 3 s, sin muertos y con el mismo daño, hace la primera kill el 57 % de las veces y gana el round el 49 % (257 rounds): ayuda a abrir, no a ganar por sí solo.
 - «Empuje» se volvió a medir igual y se mantiene: 86 % si a los 4 s ya le pegaron a alguien (172 veces) y 52 % si no (25).
