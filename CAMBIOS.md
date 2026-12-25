@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Coach Δ9: jugadas en equipo para 2v2, 3v3 y 4v4 (`coach.html`, `coach.js?v=2`)**
+- Sección nueva «Jugadas», según el formato de la partida: los pasos de cada jugada, cómo le salió al equipo y un botón a un round de ejemplo.
+- Medido en 33 partidas y 526 rounds parejos (`TAC` en `coach.js`). Blanco único: con un daño parecido, el que más lo junta en un rival gana el 65 % (4v4 74, 3v3 62, 2v2 58). Empuje: con 3-2 o 4-3, pegar antes de 4 s gana el 84 %; más tarde, el 54 % (26 casos; se mantiene descontando la vida de cada equipo).
+- Cambia un consejo: con uno más ya no dice «avancen lento», dice que empujen de a dos y rápido. Los datos mostraban lo contrario de lo que aconsejaba.
+- Rearme (3 contra 4) va como pista: 27 % si se juntan y 12 % si se separan, con pocos rounds. La formación (4, 3-1, 2-2) no mostró diferencia clara.
+
 **Coach Δ9: revisa las partidas grabadas como un técnico (`coach.html`, `coach.js`, `simulador.html`)**
 - Abre la última partida por equipos del clan y dice qué falló en cada round, con la jugada sobre el mapa 3D del simulador: «Lo que pasó» y «Lo que debieron hacer» (un lugar al que el compañero sí alcanzaba a llegar, con el rival a la vista).
 - Arma los dos dúos con lo que mejor les ha salido juntos en las últimas partidas, dice quién entra primero, da un plan con metas y una corrección por jugador.

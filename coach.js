@@ -1,7 +1,7 @@
 /* Coach Δ9 (coach.html): mira una partida grabada (rounds/<id>-mov.json) como un técnico y dice qué falló en cada round.
    No dibuja nada: recibe los datos y devuelve números y textos. Las medidas salen de las partidas grabadas en los servers de Delta 9 (ver REF).
    D9COACH.lee(m, d) -> partida · .equipo(partida, lado) -> análisis del equipo · .ideal(partida, muerte, {nav, seVe}) -> dónde debió estar el apoyo
-   D9COACH.duos(ids, [partidas]) -> parejas y quién entra primero
+   D9COACH.duos(ids, [partidas]) -> parejas y quién entra primero · .tactica(partida, lado) -> cómo hicieron las jugadas de equipo (TAC: lo medido)
    Tiempos en cuadros (40 por segundo); distancias en unidades del juego. */
 (function () {
   'use strict';
@@ -161,5 +161,26 @@
     return {fijo, k, otro: k === a ? b : a, n: {[a]: na, [b]: nb}, gana: {[a]: ga, [b]: gb}, dps: {[a]: Math.round(dps(a)), [b]: Math.round(dps(b))}};
   }
 
-  window.D9COACH = {lee, equipo, ideal, duos, dist, seg, num, pct, REF, S, VEL, CERCA, COBRO, DOBLE};
+  // ---------- jugadas en equipo (2v2, 3v3, 4v4) ----------
+  // Medido en 33 partidas y 526 rounds parejos de los servers (16 al 24-12-2026). foco: de los rounds en que los dos equipos hicieron un daño parecido (120 o menos
+  // de diferencia) hasta la primera kill, cuántos ganó el que lo juntó más en un solo rival. empuje: con uno más (3-2 o 4-3) por 2 s o más, según cuánto tardó el primer golpe.
+  // rearme: quedando 3 contra 4, según si a los 2 s estaban más juntos o más separados.
+  const TAC = {foco: {2: {g: 58, n: 66}, 3: {g: 62, n: 69}, 4: {g: 74, n: 91}}, empuje: {s: 4, rapido: {g: 84, n: 347}, lento: {g: 54, n: 26}}, rearme: {junto: {g: 27, n: 60}, suelto: {g: 12, n: 66}}};
+  const cercania = (R, ks, q) => ks.reduce((s, i) => s + Math.min(...ks.filter(j => j !== i).map(j => dist(R.en(i, q), R.en(j, q)))), 0) / ks.length;
+  function tactica(G, lado) {
+    const otro = lado === 'r' ? 'b' : 'r', O = {foco: [], empuje: [], rearme: [], n: Math.min(G.m.red.length, G.m.blue.length)};
+    G.rounds.forEach((R, i) => {
+      const k1 = R.K.find(k => k.rival), gano = R.w === lado; if (!k1) return;
+      const junta = l => { const por = {}; let t = 0; R.H.forEach(h => { if (G.J[h.de].lado === l && h.q <= k1.q) { por[h.a] = (por[h.a] || 0) + h.d; t += h.d; } }); const a = Object.keys(por).sort((x, y) => por[y] - por[x])[0]; return t ? {p: por[a] / t, a: +a, t} : null; };
+      const a = junta(lado), b = junta(otro); if (a && b) O.foco.push({i, p: a.p, a: a.a, riv: b.p, gano, q: k1.q});
+      R.K.forEach((k, x) => {
+        const fin = R.K[x + 1] ? R.K[x + 1].q : R.t, q = k.q + 1, vivos = l => R.ids.filter(j => G.J[j].lado === l && R.vivo(j, q)), mios = vivos(lado), v = {[lado]: mios.length, [otro]: vivos(otro).length}, dif = v[lado] - v[otro]; if (fin - q < VENTAJA || v[otro] < 1) return;
+        if (dif === 1 && v[otro] > 1) { const h = R.H.find(z => z.q >= q && mios.includes(z.de)); O.empuje.push({i, s: h ? (h.q - q) / S : 99, de: `${v[lado]} contra ${v[otro]}`, gano, q: k.q}); }
+        if (dif === -1 && mios.length > 2) { const d = cercania(R, mios, q) - cercania(R, mios, Math.min(fin - 1, q + 2 * S)); O.rearme.push({i, d, junto: d > 100, suelto: d < -100, de: `${v[lado]} contra ${v[otro]}`, gano, q: k.q}); }
+      });
+    });
+    return O;
+  }
+
+  window.D9COACH = {TAC, tactica, lee, equipo, ideal, duos, dist, seg, num, pct, REF, S, VEL, CERCA, COBRO, DOBLE};
 })();
