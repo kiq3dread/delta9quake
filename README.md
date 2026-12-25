@@ -11,6 +11,7 @@ Se publica en **Vercel** desde la rama `main`: cada push queda en línea en 1–
 | `index.html` | Portada: barra en vivo, cabecera, tarjetas, servidores en vivo, el clan (botón Historia), Quake Club / ioquakelive y cierre con la molécula. |
 | `stats.html` | Estadísticas por modo (CA, CTF, Duel, RA3): Resumen, Ranking, Partidas, Armas, Miembros y el perfil de cada jugador (`#p-<id>`). |
 | `bot.html` | Bot Training: partidas contra el bot Delta 9. |
+| `coach.html`, `coach.js` | Coach: revisa una partida grabada como un técnico (qué falló en cada round, qué debieron hacer sobre el mapa, dúos y plan). Solo lo ven los miembros, con su sesión de Steam. `coach.js` hace los cálculos y no dibuja; las reglas y los promedios del server están en su comienzo. |
 | `stats.json` | Todos los datos de estadísticas. Lo sube solo el PC del clan (commits "Estadisticas Delta 9 (automatico)"). Formato en **`DATOS.md`**. |
 | `medidas.css` | Medidas comunes de las cuatro páginas: ancho del contenido, tamaño de los títulos, esquinas y separaciones. Se carga al final del `<head>` y manda sobre los estilos de cada página. |
 | `live.js` | Estado en vivo de la portada (tarjetas de servidores y barra). |

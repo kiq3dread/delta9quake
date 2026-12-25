@@ -1,0 +1,165 @@
+/* Coach Δ9 (coach.html): mira una partida grabada (rounds/<id>-mov.json) como un técnico y dice qué falló en cada round.
+   No dibuja nada: recibe los datos y devuelve números y textos. Las medidas salen de las partidas grabadas en los servers de Delta 9 (ver REF).
+   D9COACH.lee(m, d) -> partida · .equipo(partida, lado) -> análisis del equipo · .ideal(partida, muerte, {nav, seVe}) -> dónde debió estar el apoyo
+   D9COACH.duos(ids, [partidas]) -> parejas y quién entra primero
+   Tiempos en cuadros (40 por segundo); distancias en unidades del juego. */
+(function () {
+  'use strict';
+  const S = 40, VEL = 320, CERCA = 750, COBRO = 4 * S, PELEA = 3 * S, DOBLE = 1.5 * S, VENTAJA = 2 * S;      // VEL: velocidad mediana al correr; CERCA: a más de eso (unos 2 s) casi no alcanzan a vengarte
+  // promedios de los equipos de 3 o más en las partidas grabadas del server (27 partidas, 425 rounds con ganador; calculado el 25-12-2026)
+  const REF = {rounds: 425, primera: 76, cobroGana: 38, sinCobroGana: 21, doble: 73, dobleAntes: 63, juntosAntes: 47, cerca: {cobra: 19, gana: 36}, lejos: {cobra: 10, gana: 26}, ventaja: {'2-1': 89, '3-2': 81, '4-3': 82, '5-4': 77}, venga: 7};
+
+  // ---------- leer la grabación (mismo formato que simulador.html) ----------
+  const L = (s, i) => { const c = s.charCodeAt(i); return (c > 92 ? c - 1 : c) - 35; };
+  function posiciones(s) {                                 // una cada 0,2 s: [x, y, z, mirada, pisa, salto]
+    const o = []; let a = [0, 0, 0], i = 0;
+    while (i < s.length) {
+      const salto = s[i] === '~';
+      if (salto) { a = [1, 3, 5].map(k => L(s, i + k) * 89 + L(s, i + k + 1) - 4000); i += 7; } else { a = [0, 1, 2].map(k => a[k] + L(s, i + k) - 44); i += 3; }
+      const m = L(s, i++); o.push([a[0] * 8, a[1] * 8, a[2] * 8, m % 40 * Math.PI / 20, m >= 40, salto]);
+    }
+    return o;
+  }
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const seg = d => d / VEL;
+  const num = (n, d = 1) => n.toFixed(d).replace('.', ',');
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+
+  function lee(m, d) {
+    const orden = [...m.red.map(j => ({...j, lado: 'r'})), ...m.blue.map(j => ({...j, lado: 'b'}))];
+    const J = d.p.map(sh => orden.find(j => j.sh === sh) || null);      // jugador por su lugar en la grabación
+    const rounds = d.r.map((r, i) => {
+      const P = r.j.map((s, k) => s && J[k] ? posiciones(s) : null), ids = P.map((p, k) => p ? k : -1).filter(k => k >= 0), rival = (a, b) => a >= 0 && J[a] && J[b] && J[a].lado !== J[b].lado;
+      const H = r.e.filter(e => e[1] === 'h' && rival(e[2], e[3])).map(e => ({q: e[0], de: e[2], a: e[3], arma: e[4], d: e[5]}));
+      const K = r.e.filter(e => e[1] === 'k' && P[e[3]]).map(e => ({q: e[0], de: e[2], a: e[3], arma: e[4], rival: rival(e[2], e[3])}));
+      const cae = {}; K.forEach(k => cae[k.a] = k.q);
+      const todos = r.e.filter(e => e[1] === 'h');
+      return {i, n: r.n, w: r.w, t: r.t, P, ids, H, K, cae, h: r.h, x: r.x || null, q0: H.length ? H[0].q : 0, crudo: r,
+        en: (k, q) => { const p = P[k], x = Math.max(0, Math.min(p.length - 1, q / 8)), a = Math.floor(x), u = p[a], v = p[Math.min(p.length - 1, a + 1)], t = x - a; return v[5] ? (t < .5 ? u : v) : [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t, u[2] + (v[2] - u[2]) * t, u[3], u[4]]; },
+        vivo: (k, q) => !!P[k] && !(cae[k] <= q),
+        hp: (k, q) => Math.max(0, (r.h[k] || 300) - todos.reduce((s, e) => s + (e[3] === k && e[0] <= q ? e[5] : 0), 0))};
+    });
+    let r = 0, b = 0; rounds.forEach(x => { if (x.w === 'r') r++; if (x.w === 'b') b++; x.sc = {r, b}; });
+    return {m, d, J, rounds};
+  }
+
+  // ---------- lo que pasó en cada muerte ----------
+  function muerteDe(G, R, k) {
+    const lado = G.J[k.a].lado, mios = R.ids.filter(i => G.J[i].lado === lado && i !== k.a), vivos = mios.filter(i => R.vivo(i, k.q)), yo = R.en(k.a, k.q);
+    const cerca = vivos.map(i => ({k: i, d: dist(R.en(i, k.q), yo)})).sort((a, b) => a.d - b.d)[0] || null;
+    const golpes = R.H.filter(h => h.a === k.a && h.q <= k.q).reverse(); let t0 = k.q;
+    for (const h of golpes) { if (t0 - h.q > PELEA) break; t0 = h.q; }      // desde cuándo lo venían golpeando sin descanso
+    const atac = [...new Set(golpes.filter(h => h.q >= t0 && h.q >= k.q - PELEA).map(h => h.de))]; if (k.rival && !atac.includes(k.de)) atac.push(k.de);
+    const ayuda = [...new Set(R.H.filter(h => vivos.includes(h.de) && atac.includes(h.a) && h.q >= t0 - 20 && h.q <= k.q + 20).map(h => h.de))];
+    const alQueMato = R.H.some(h => vivos.includes(h.de) && h.a === k.de && h.q >= t0 - 20 && h.q <= k.q + 20);
+    const cobro = k.rival ? R.K.find(x => x.a === k.de && x.q >= k.q && x.q - k.q <= COBRO && x.rival) : null;
+    const hizo = R.H.filter(h => h.de === k.a && h.q >= t0 - 40 && h.q <= k.q).reduce((s, h) => s + h.d, 0);
+    const riv = R.ids.filter(i => G.J[i].lado !== lado && R.vivo(i, k.q)).length;
+    return {R, q: k.q, a: k.a, de: k.de, arma: k.arma, rival: k.rival, t0, cerca, atac, ayuda, alQueMato, cobro: cobro ? {k: cobro.de, s: (cobro.q - k.q) / S} : null, hizo, mios: vivos.length + 1, riv, solo: !!cerca && cerca.d > CERCA, ultimo: !vivos.length};
+  }
+  const dobleDe = H => { let t = 0, d = 0; for (const h of H) { t += h.d; if (H.some(g => g.a === h.a && g.de !== h.de && Math.abs(g.q - h.q) <= DOBLE)) d += h.d; } return [d, t]; };
+
+  function equipo(G, lado) {
+    const otro = lado === 'r' ? 'b' : 'r', T = {lado, muertes: [], cobradas: 0, solas: 0, cobrables: 0, primera: 0, conPrimera: 0, dobles: 0, dano: 0, ventajas: 0, perdidas: 0, ganados: 0, perdidos: 0, rounds: []};
+    for (const R of G.rounds) {
+      const gano = R.w === lado, M = R.K.filter(k => G.J[k.a].lado === lado).map(k => muerteDe(G, R, k)), H = R.H.filter(h => G.J[h.de].lado === lado), HR = R.H.filter(h => G.J[h.de].lado === otro);
+      const [db, tot] = dobleDe(H), rec = HR.reduce((s, h) => s + h.d, 0); T.dobles += db; T.dano += tot;
+      if (R.w === lado) T.ganados++; else if (R.w === otro) T.perdidos++;
+      const k1 = R.K.find(k => k.rival); if (k1) { T.conPrimera++; if (G.J[k1.de].lado === lado) T.primera++; }
+      const cuenta = M.filter(x => x.rival && !x.ultimo); T.cobrables += cuenta.length; T.cobradas += cuenta.filter(x => x.cobro).length; T.solas += cuenta.filter(x => x.solo).length; T.muertes.push(...M);
+      // ventaja de número: solo cuenta si la tuvo 2 segundos o más; si se la devolvieron antes, fue un intercambio (fugaz)
+      const v = {[lado]: R.ids.filter(i => G.J[i].lado === lado).length, [otro]: R.ids.filter(i => G.J[i].lado === otro).length}; let vent = null, fugaz = null, fugaces = [];
+      R.K.forEach((k, i) => {
+        v[G.J[k.a].lado]--; if (!v[otro] || v[lado] <= v[otro]) return;
+        const x = {q: k.q, dura: (R.K[i + 1] ? R.K[i + 1].q : R.t) - k.q, de: `${v[lado]}-${v[otro]}`, mios: v[lado], riv: v[otro]}; if (x.dura < VENTAJA) fugaces.push(fugaz = x); else if (!vent || x.mios - x.riv > vent.mios - vent.riv) vent = x;
+      });
+      if (vent) { T.ventajas++; if (R.w === otro) T.perdidas++; }
+      const uno = M.find(x => x.rival), tras = vent && M.find(x => x.rival && x.q > vent.q);
+      let causa, clave;
+      if (gano) { causa = 'ganado'; clave = null; }
+      else if (R.w !== otro) { causa = 'empate'; clave = uno || null; }
+      else if (vent && tras) { causa = 'ventaja'; clave = tras; }
+      else if (uno && !uno.ultimo && uno.solo && !uno.cobro) { causa = 'solo'; clave = uno; }
+      else if (uno && !uno.ultimo && !uno.cobro && !uno.ayuda.length) { causa = 'mirando'; clave = uno; }
+      else if (uno && !uno.ultimo && !uno.cobro) { causa = 'sincobrar'; clave = uno; }
+      else { causa = 'tiros'; clave = uno || null; }
+      T.rounds.push({R, gano, causa, clave, vent, fugaz, fugaces, dano: tot, rec, muertes: M, bueno: gano ? loBueno(G, R, lado) : null});
+    }
+    return T;
+  }
+  function loBueno(G, R, lado) {                             // lo mejor de un round ganado: una muerte cobrada, una kill de a dos o la primera kill
+    const K = R.K.filter(k => k.rival && G.J[k.de].lado === lado);
+    for (const k of K) { const c = R.K.find(x => x.rival && x.de === k.a && x.q <= k.q && k.q - x.q <= COBRO && G.J[x.a].lado === lado); if (c) return {tipo: 'cobro', q: k.q, de: k.de, a: k.a, por: c.a, s: (k.q - c.q) / S, desde: c.q}; }
+    for (const k of K) { const o = R.H.filter(h => h.a === k.a && h.de !== k.de && G.J[h.de].lado === lado && h.q <= k.q && k.q - h.q <= 2 * S); if (o.length) return {tipo: 'dedos', q: k.q, de: k.de, a: k.a, por: o[o.length - 1].de, desde: k.q - 2 * S}; }
+    return K.length ? {tipo: 'kill', q: K[0].q, de: K[0].de, a: K[0].a, desde: K[0].q - 2 * S} : null;
+  }
+
+  // ---------- qué se debió hacer ----------
+  const OJO = 50, CUERPO = 28, sube = (p, h) => [p[0], p[1], p[2] + h];
+  const largo = (de, ruta) => { let s = 0, a = de; for (const t of ruta) { s += t.t === 'portal' ? 40 : dist(a, t.p); a = t.p; } return s; };
+  // El compañero que podía llegar a un lugar con el rival a la vista y desde otro ángulo; si nadie alcanzaba, dónde debió esconderse el que cayó.
+  function ideal(G, M, {nav, seVe}) {
+    const R = M.R, q = M.q, ini = Math.max(0, q - 5 * S, Math.min(M.t0 - 2 * S, q - 3 * S)), T = (q - ini) / S, X = R.en(M.a, q), Y = M.de >= 0 && R.P[M.de] ? R.en(M.de, Math.min(q, M.t0 + (q - M.t0) / 2)) : null; if (!Y || !nav) return {ini};
+    const lado = G.J[M.a].lado, ve = (a, b) => !seVe || seVe(sube(a, OJO), sube(b, CUERPO)), out = {ini, T};
+    const ang = p => { const a = Math.atan2(p[1] - Y[1], p[0] - Y[0]), b = Math.atan2(X[1] - Y[1], X[0] - Y[0]); return Math.abs(((a - b) * 180 / Math.PI + 540) % 360 - 180); };
+    const mios = R.ids.filter(i => G.J[i].lado === lado && i !== M.a && R.vivo(i, q)).map(i => ({k: i, p: R.en(i, ini)})).sort((a, b) => dist(a.p, X) - dist(b.p, X)), alcance = T * VEL;
+    for (const A of mios.slice(0, 2)) {
+      const cel = nav.buena.map(i => nav.P[i]).map(p => ({p, y: dist(p, Y), x: dist(p, X), a: dist(p, A.p)})).filter(c => c.a <= alcance && c.y > 220 && c.y < 950 && c.x > 140 && c.x < 700);
+      cel.forEach(c => { const g = ang(c.p); c.g = g; c.v = Math.min(g, 75) / 75 * 1.2 - Math.abs(c.y - 520) / 900 - c.a / alcance * .45; }); cel.sort((a, b) => b.v - a.v);
+      let n = 0; for (const c of cel) { if (n++ > 90) break; if (c.g < 14 || !ve(c.p, Y)) continue; const ruta = nav.ruta(nav.cerca(...A.p), nav.cerca(...c.p)), l = largo(A.p, ruta); if (!ruta.length || l > alcance * 1.12) continue;
+        out.apoyo = {k: A.k, de: A.p, ruta: ruta.map(t => ({p: t.p, t: t.t})), punto: c.p, s: l / VEL, ang: Math.round(c.g), dist: c.y, ya: dist(R.en(A.k, q), X)}; break; }
+      if (out.apoyo) break;
+    }
+    // retroceder: el lugar tapado del rival más cercano a los compañeros
+    const Xi = R.en(M.a, ini), A = mios[0]; if (A) {
+      const At = R.en(A.k, q), base = dist(Xi, At), cel = nav.buena.map(i => nav.P[i]).map(p => ({p, x: dist(p, Xi), a: dist(p, At)})).filter(c => c.x <= alcance && c.x > 120 && c.a < base - 80); cel.sort((a, b) => a.x * .8 + a.a - b.x * .8 - b.a);
+      let n = 0; for (const c of cel) { if (n++ > 120) break; if (ve(Y, c.p)) continue; const ruta = nav.ruta(nav.cerca(...Xi), nav.cerca(...c.p)), l = largo(Xi, ruta); if (!ruta.length || l > alcance * 1.12) continue; out.atras = {k: M.a, con: A.k, de: Xi, ruta: ruta.map(t => ({p: t.p, t: t.t})), punto: c.p, s: l / VEL, queda: c.a}; break; }
+    }
+    out.usa = out.apoyo ? 'apoyo' : out.atras ? 'atras' : null; return out;
+  }
+
+  // ---------- los dúos ----------
+  // Junta todas las partidas dadas en que dos o más de los nuestros jugaron del mismo lado.
+  function duos(shs, partidas) {
+    const par = {}, clave = (a, b) => a < b ? a + b : b + a, U = Object.fromEntries(shs.map(s => [s, {sh: s, rounds: 0, dano: 0, muertes: 0, primero: 0, solas: 0, cobro: 0, cobrables: 0, doble: 0}])); let nP = 0, nR = 0;
+    shs.forEach((a, i) => shs.slice(i + 1).forEach(b => par[clave(a, b)] = {a: a < b ? a : b, b: a < b ? b : a, rounds: 0, cobros: 0, cobrables: 0, dobles: 0, juntos: 0, muestras: 0, entra: {}, gana: {}}));
+    for (const G of partidas) {
+      const id = Object.fromEntries(shs.map(s => [s, G.J.findIndex(j => j && j.sh === s)]).filter(x => x[1] >= 0)), ls = [...new Set(Object.values(id).map(k => G.J[k].lado))]; let uso = false;
+      for (const l of ls) {
+        const mios = shs.filter(s => s in id && G.J[id[s]].lado === l); if (mios.length < 2) continue; uso = true;
+        for (const R of G.rounds) {
+          nR++; const est = mios.filter(s => R.P[id[s]]), M = R.K.filter(k => k.rival && G.J[k.a].lado === l).map(k => muerteDe(G, R, k)), H = R.H.filter(h => G.J[h.de].lado === l), pr = {};
+          R.H.forEach(h => { for (const k of [h.de, h.a]) if (!(k in pr)) pr[k] = h.q; });
+          est.forEach(s => { const k = id[s], u = U[s]; u.rounds++; u.dano += H.reduce((x, h) => x + (h.de === k ? h.d : 0), 0); });
+          M.forEach((x, i) => { const s = est.find(z => id[z] === x.a); if (s) { U[s].muertes++; if (!i) U[s].primero++; if (x.solo) U[s].solas++; } if (!x.ultimo) est.forEach(z => { if (z !== s && R.vivo(id[z], x.q)) { U[z].cobrables++; if (x.cobro && x.cobro.k === id[z]) U[z].cobro++; } }); });
+          est.forEach((a, i) => est.slice(i + 1).forEach(b => {
+            const p = par[clave(a, b)], ka = id[a], kb = id[b]; p.rounds++;
+            for (const x of M) if ((x.a === ka && R.vivo(kb, x.q)) || (x.a === kb && R.vivo(ka, x.q))) { p.cobrables++; if (x.cobro && (x.cobro.k === ka || x.cobro.k === kb)) p.cobros++; }
+            const hb = H.filter(h => h.de === kb); for (const h of H) if (h.de === ka && hb.some(g => g.a === h.a && Math.abs(g.q - h.q) <= DOBLE)) p.dobles += h.d;
+            for (const h of hb) if (H.some(g => g.de === ka && g.a === h.a && Math.abs(g.q - h.q) <= DOBLE)) p.dobles += h.d;
+            for (let q = R.q0; q < R.t; q += 20) { if (!R.vivo(ka, q) || !R.vivo(kb, q)) break; p.muestras++; if (dist(R.en(ka, q), R.en(kb, q)) <= CERCA) p.juntos++; }
+            const qa = pr[ka], qb = pr[kb]; if (qa !== undefined || qb !== undefined) { const e = qb === undefined || qa <= qb ? a : b; p.entra[e] = (p.entra[e] || 0) + 1; if (R.w === l) p.gana[e] = (p.gana[e] || 0) + 1; }
+          }));
+        }
+      }
+      if (uso) nP++;
+    }
+    const L2 = Object.values(par).filter(p => p.rounds); const mx = f => Math.max(1e-6, ...L2.map(f));
+    const fc = p => p.cobros / Math.max(6, p.cobrables), fd = p => p.dobles / Math.max(1, p.rounds), fj = p => p.juntos / Math.max(1, p.muestras), mc = mx(fc), md = mx(fd), mj = mx(fj);
+    L2.forEach(p => { p.nota = fd(p) / md * .45 + fc(p) / mc * .35 + fj(p) / mj * .2; });      // pesa más lo que hace ganar: pegar de a dos y cobrar
+    const de = (a, b) => par[clave(a, b)] || {nota: 0, rounds: 0}, n = shs.length; let mejor = null;
+    const prueba = g => { const v = g.filter(x => x.length === 2).reduce((s, [a, b]) => s + de(a, b).nota, 0); if (!mejor || v > mejor.v) mejor = {v, g}; };
+    if (n === 2) prueba([shs]);
+    else if (n === 4) for (const b of shs.slice(1)) prueba([[shs[0], b], shs.slice(1).filter(x => x !== b)]);
+    else for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) prueba([[shs[i], shs[j]], shs.filter((_, k) => k !== i && k !== j)]);
+    const grupos = mejor ? mejor.g.map(g => g.length === 2 ? {tipo: 'duo', js: g, par: de(...g), lider: lider(de(...g), U)} : {tipo: g.length > 2 ? 'trio' : 'libre', js: g}) : [];
+    return {U, par, grupos, partidas: nP, rounds: nR};
+  }
+  function lider(p, U) {                                     // quién entra primero: fijo si la diferencia es clara, si no, rota
+    if (!p.rounds) return null; const {a, b} = p, na = p.entra[a] || 0, nb = p.entra[b] || 0, ga = pct(p.gana[a] || 0, na), gb = pct(p.gana[b] || 0, nb), dif = ga - gb;
+    const dps = s => U[s].dano / Math.max(1, U[s].rounds), fijo = na >= 8 && nb >= 8 && Math.abs(dif) >= 15, k = fijo ? (dif > 0 ? a : b) : (dps(a) >= dps(b) ? a : b);
+    return {fijo, k, otro: k === a ? b : a, n: {[a]: na, [b]: nb}, gana: {[a]: ga, [b]: gb}, dps: {[a]: Math.round(dps(a)), [b]: Math.round(dps(b))}};
+  }
+
+  window.D9COACH = {lee, equipo, ideal, duos, dist, seg, num, pct, REF, S, VEL, CERCA, COBRO, DOBLE};
+})();

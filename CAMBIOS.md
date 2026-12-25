@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Coach Δ9: revisa las partidas grabadas como un técnico (`coach.html`, `coach.js`, `simulador.html`)**
+- Abre la última partida por equipos del clan y dice qué falló en cada round, con la jugada sobre el mapa 3D del simulador: «Lo que pasó» y «Lo que debieron hacer» (un lugar al que el compañero sí alcanzaba a llegar, con el rival a la vista).
+- Arma los dos dúos con lo que mejor les ha salido juntos en las últimas partidas, dice quién entra primero, da un plan con metas y una corrección por jugador.
+- Criterios medidos en las 27 partidas grabadas de 3 o más por lado: vengar la primera muerte sube los rounds ganados de 21 a 38 %. «Ventaja» solo cuenta si dura 2 segundos o más. Andar juntos por sí solo no decide (47 %), así que no se usa como falla.
+- Solo para miembros con sesión de Steam, como el Entrenador del clan. Lleva `noindex` y no está en el menú; se entra desde Simulador → Partidas reales → «Revisar con el Coach».
+
 **Página sin enlaces: el juego «Último Round» en `/ultimo-round/` (`vercel.json`)**
 - Es el juego de historia del mundial de Cueick. Vive en su propio repo y proyecto (`ultimo-round`); el sitio solo lo sirve en esta dirección, así que aquí no hay archivos suyos.
 - A propósito no tiene enlaces, no va en `sitemap.xml` y lleva `noindex`: no agregarla al menú hasta que Enrique lo pida.
