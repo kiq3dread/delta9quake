@@ -162,17 +162,18 @@
   }
 
   // ---------- jugadas en equipo (2v2, 3v3, 4v4) ----------
-  // Medido en 33 partidas y 526 rounds parejos de los servers (16 al 24-12-2026). foco: de los rounds en que los dos equipos hicieron un daño parecido (120 o menos
-  // de diferencia) hasta la primera kill, cuántos ganó el que lo juntó más en un solo rival. empuje: con uno más (3-2 o 4-3) por 2 s o más, según cuánto tardó el primer golpe.
-  // rearme: quedando 3 contra 4, según si a los 2 s estaban más juntos o más separados.
-  const TAC = {foco: {2: {g: 58, n: 66}, 3: {g: 62, n: 69}, 4: {g: 74, n: 91}}, empuje: {s: 4, rapido: {g: 84, n: 347}, lento: {g: 54, n: 26}}, rearme: {junto: {g: 27, n: 60}, suelto: {g: 12, n: 66}}};
+  // Medido en 33 partidas y 526 rounds parejos de los servers (16 al 24-12-2026), siempre ANTES de que se decida: se mira una ventana fija y solo cuentan los rounds
+  // en que nadie más murió dentro de ella. Si se mide hasta la kill, el resultado se cuela en la medida (así salió inflado el primer cálculo del foco: 74 % en 4v4).
+  // foco: primeros 3 s, daño parecido (120 o menos de diferencia): cuántas veces el que lo juntó más en uno hizo la primera kill (kill) y ganó el round (gana, sin diferencia).
+  // empuje: con 3-2 o 4-3, a los 4 s: ganados si ya le habían pegado a alguien (rapido) o no (lento). rearme: quedando 3 contra 4, si a los 2 s estaban más juntos o más separados.
+  const TAC = {foco: {s: 3, kill: 57, gana: 49, n: 257}, empuje: {s: 4, rapido: {g: 86, n: 172}, lento: {g: 52, n: 25}}, rearme: {junto: {g: 27, n: 60}, suelto: {g: 12, n: 66}}};
   const cercania = (R, ks, q) => ks.reduce((s, i) => s + Math.min(...ks.filter(j => j !== i).map(j => dist(R.en(i, q), R.en(j, q)))), 0) / ks.length;
   function tactica(G, lado) {
     const otro = lado === 'r' ? 'b' : 'r', O = {foco: [], empuje: [], rearme: [], n: Math.min(G.m.red.length, G.m.blue.length)};
     G.rounds.forEach((R, i) => {
-      const k1 = R.K.find(k => k.rival), gano = R.w === lado; if (!k1) return;
-      const junta = l => { const por = {}; let t = 0; R.H.forEach(h => { if (G.J[h.de].lado === l && h.q <= k1.q) { por[h.a] = (por[h.a] || 0) + h.d; t += h.d; } }); const a = Object.keys(por).sort((x, y) => por[y] - por[x])[0]; return t ? {p: por[a] / t, a: +a, t} : null; };
-      const a = junta(lado), b = junta(otro); if (a && b) O.foco.push({i, p: a.p, a: a.a, riv: b.p, gano, q: k1.q});
+      const k1 = R.K.find(k => k.rival), gano = R.w === lado; if (!k1) return; const hasta = Math.min(k1.q, R.q0 + TAC.foco.s * S);
+      const junta = l => { const por = {}; let t = 0; R.H.forEach(h => { if (G.J[h.de].lado === l && h.q <= hasta) { por[h.a] = (por[h.a] || 0) + h.d; t += h.d; } }); const a = Object.keys(por).sort((x, y) => por[y] - por[x])[0]; return t ? {p: por[a] / t, a: +a, t} : null; };
+      const a = junta(lado), b = junta(otro); if (a && b) O.foco.push({i, p: a.p, a: a.a, riv: b.p, gano, q: hasta});
       R.K.forEach((k, x) => {
         const fin = R.K[x + 1] ? R.K[x + 1].q : R.t, q = k.q + 1, vivos = l => R.ids.filter(j => G.J[j].lado === l && R.vivo(j, q)), mios = vivos(lado), v = {[lado]: mios.length, [otro]: vivos(otro).length}, dif = v[lado] - v[otro]; if (fin - q < VENTAJA || v[otro] < 1) return;
         if (dif === 1 && v[otro] > 1) { const h = R.H.find(z => z.q >= q && mios.includes(z.de)); O.empuje.push({i, s: h ? (h.q - q) / S : 99, de: `${v[lado]} contra ${v[otro]}`, gano, q: k.q}); }

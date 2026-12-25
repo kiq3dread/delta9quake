@@ -284,8 +284,8 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
       <li><b>De a dos</b> es que dos compañeros le peguen al mismo rival con 1,5 segundos o menos de diferencia.</li>
       <li><b>Solo</b> es caer con el compañero más cercano a más de 2 segundos corriendo. Es la distancia desde la que en el server casi nadie alcanza a vengarte.</li>
       <li><b>Ventaja</b> es tener más gente viva por 2 segundos o más. Si les devuelven la kill antes, fue un intercambio.</li>
-      <li>Andar juntos, por sí solo, no decide el round: antes de la primera kill, el equipo más junto ganó el 47% de las veces. Lo que sí pesa es pegarle de a dos al mismo rival (63% antes de la primera kill, 73% en el round completo) y estar cerca cuando cae un compañero, porque ahí se venga el doble.</li>
-      <li><b>Jugadas:</b> lo que más pesa, con el mismo daño, es juntarlo en un solo rival. La forma de pararse (4 juntos, 3 y 1, 2 y 2) no mostró diferencia clara al primer golpe. Son datos de nuestras partidas: dicen qué acompaña a ganar, no lo aseguran.</li>
+      <li>Andar juntos, por sí solo, no decide el round: antes de la primera kill, el equipo más junto ganó el 47% de las veces. El que más pega de a dos gana más seguido (73% en el round completo), en buena parte porque así se hace más daño: con el mismo daño no hubo diferencia. Lo que sí pesa es estar cerca cuando cae un compañero, porque ahí se venga el doble.</li>
+      <li><b>Jugadas:</b> se comparan con 526 rounds, mirando solo lo que pasó antes de que se decidiera cada uno. Lo más claro es el empuje. Juntar el daño en un rival ayuda a hacer la primera kill, no a ganar el round por sí solo. El rearme es una pista. «Entra y remata», «Dos dúos», asomarse todos a la vez y dividir a dos rivales no mostraron diferencia. Los datos dicen qué acompaña a ganar, no lo aseguran.</li>
       <li><b>Lo que debieron hacer</b> busca en el piso del mapa un lugar al que el compañero sí alcanzaba a llegar, con el rival a la vista y desde otro ángulo. Es una sugerencia: no sabe qué se dijeron por voz ni qué escuchó cada uno.</li>
       <li>Los promedios del server salen de los equipos de 3 o más en las 27 partidas grabadas hasta el 25 de diciembre de 2026.</li>
     </ul>
@@ -304,7 +304,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 <script src="personajes.js?v=13"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=7"></script>
-<script src="coach.js?v=2"></script>
+<script src="coach.js?v=3"></script>
 <script src="livebar.js?v=4"></script>
 <script src="menu.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
@@ -409,7 +409,7 @@ function pintarDiag() {
     <div class="cmp">
       ${cmp('Hicieron la primera kill del round', pct(T.primera, T.conPrimera), pct(RIV.primera, RIV.conPrimera), `${T.primera} de ${T.conPrimera}. En el server, quien la hace gana el ${REF.primera}% de los rounds.`)}
       ${cmp('Vengaron al compañero caído', eq(T), eq(RIV), `${T.cobradas} de ${T.cobrables}. Si vengan la primera muerte ganan el ${REF.cobroGana}%; si no, el ${REF.sinCobroGana}%.`)}
-      ${cmp('Daño hecho de a dos', pct(T.dobles, T.dano), pct(RIV.dobles, RIV.dano), `En el server, el equipo que más pega de a dos gana el ${REF.doble}% de los rounds.`)}
+      ${cmp('Daño hecho de a dos', pct(T.dobles, T.dano), pct(RIV.dobles, RIV.dano), `En el server, el equipo que más pega de a dos gana el ${REF.doble}% de los rounds, en buena parte porque hace más daño.`)}
       ${cmp('Rounds con ventaja que se perdieron', pct(T.perdidas, T.ventajas), pct(RIV.perdidas, RIV.ventajas), `${T.perdidas} de ${T.ventajas}. Cuenta si tuvieron más gente viva 2 segundos o más. Con 4 contra 3, en el server se gana el ${REF.ventaja['4-3']}%.`)}
     </div>
     ${fs.length ? `<ul class="fix">${fs.map(([k, l]) => `<li><span class="tag">${FALLA[k].c}</span><b>${FALLA[k].t}: ${plural(l.length, 'round', 'rounds')}</b><p>${FALLA[k].q}</p><button type="button" class="btn" data-ir="${l[l.length - 1]}">Ver el round ${T.rounds[l[l.length - 1]].R.n}</button></li>`).join('')}</ul>` : ''}`;
@@ -469,27 +469,27 @@ function pintarRounds() {
 const JUGADAS = {
   2: [
     {t: 'Blanco único', m: 'foco', p: ['El que ve primero dice un nombre.', 'Los dos le pegan a ese hasta botarlo.', 'Recién ahí miran al otro.']},
-    {t: 'Entra y remata', d: 'La usaban rapha y DaHanG, campeones de 2v2 en QuakeCon 2018.', p: ['Uno entra primero y deja golpeado al rival.', 'El otro llega desde otro lado y lo remata.', 'Se turnan: entra el que tenga más vida.']},
-    {t: 'Carnada', d: 'Viene del 2v2 de Counter-Strike.', p: ['Uno se asoma apenas y se devuelve.', 'El rival sale a buscarlo.', 'El otro lo espera de costado.']}],
+    {t: 'Entra y remata', d: 'La usaban rapha y DaHanG, campeones de 2v2 en QuakeCon 2018. En nuestros rounds todavía no muestra diferencia.', p: ['Uno entra primero y deja golpeado al rival.', 'El otro llega desde otro lado y lo remata.', 'Se turnan: entra el que tenga más vida.']},
+    {t: 'Carnada', d: 'Viene del 2v2 de Counter-Strike. Sin medir en nuestros rounds.', p: ['Uno se asoma apenas y se devuelve.', 'El rival sale a buscarlo.', 'El otro lo espera de costado.']}],
   3: [
     {t: 'Blanco único', m: 'foco', p: ['Uno solo dice el nombre.', 'Los tres le pegan a ese primero.', 'Si se esconde, cambian todos juntos al siguiente.']},
-    {t: 'Dos de frente, uno cruza', d: 'Es la formación base de Halo: el que aguanta, el que apoya y el que rodea.', p: ['Dos sostienen la pelea de frente.', 'El tercero rodea y pega de costado.', 'Entra cuando los otros dos ya están pegando, no antes.']},
+    {t: 'Dos de frente, uno cruza', d: 'Es la formación base de Halo: el que aguanta, el que apoya y el que rodea. Sin medir en nuestros rounds.', p: ['Dos sostienen la pelea de frente.', 'El tercero rodea y pega de costado.', 'Entra cuando los otros dos ya están pegando, no antes.']},
     {t: 'Empuje', m: 'empuje', p: ['Cae uno: quedan 3 contra 2.', 'Los dos más sanos aprietan al rival más cercano.', 'El tercero los cubre con rail.']}],
   4: [
     {t: 'Blanco único', m: 'foco', p: ['El capitán dice el nombre antes de partir.', 'Los cuatro le pegan a ese: con 4 rails cae en una descarga.', 'Dicen el siguiente apenas muere.']},
-    {t: 'Dos dúos, un blanco', d: 'Así le ganó un mapa Unforgiven a Death Row en Quake.', p: ['Un dúo pega de frente.', 'El otro llega por otra entrada, al mismo rival.', 'Pararse 2 y 2 no basta: lo que gana es el blanco común.']},
+    {t: 'Dos dúos, un blanco', d: 'Así le ganó un mapa Unforgiven a Death Row en Quake. En nuestros rounds todavía no muestra diferencia.', p: ['Un dúo pega de frente.', 'El otro llega por otra entrada, al mismo rival.', 'Se avisan para llegar al mismo tiempo.']},
     {t: 'Empuje', m: 'empuje', p: ['Cae uno: quedan 4 contra 3.', 'El dúo más sano aprieta de inmediato.', 'El otro dúo tapa la salida.']},
     {t: 'Rearme', m: 'rearme', p: ['Quedan 3 contra 4: nadie sigue peleando solo.', 'Los tres se juntan en menos de 2 segundos.', 'Buscan al rival que quedó más lejos de los suyos.']}]};
 function pintarTac() {
   const n = clamp(TX.n, 2, 4), K = C.TAC, veces = a => plural(a, 'vez', 'veces'), prom = l => Math.round(l.reduce((s, x) => s + x, 0) / Math.max(1, l.length) * 100);
   const dato = {
-    foco() { const f = TX.foco, r = K.foco[n], mas = f.filter(x => x.p > x.riv).length, malo = f.filter(x => !x.gano && x.p < x.riv).sort((a, b) => a.p - a.riv - b.p + b.riv)[0], bueno = f.filter(x => x.gano && x.p > x.riv).sort((a, b) => b.p - b.riv - a.p + a.riv)[0];
-      return {v: `${mas} de ${f.length}`, s: `rounds en que juntaron el daño en un solo rival más que el otro equipo. Promedio hasta la primera kill: ${prom(f.map(x => x.p))}% ustedes, ${prom(f.map(x => x.riv))}% ellos.`, r: `En el server, con el mismo daño, el que más lo junta en uno gana el ${r.g}% (${r.n} rounds).`, ok: f.length ? mas * 2 >= f.length : null, i: malo || bueno, b: malo ? 'Ver uno repartido' : 'Ver uno bien hecho'}; },
-    empuje() { const e = TX.empuje, l = e.filter(x => x.s > K.empuje.s); if (!e.length) return {v: '–', s: 'No tuvieron uno más por 2 segundos o más.', r: `En el server, el que aprieta antes de ${K.empuje.s} s gana el ${K.empuje.rapido.g}%; el que espera más, el ${K.empuje.lento.g}% (${K.empuje.lento.n} veces).`, ok: null};
-      return {v: `${e.length - l.length} de ${e.length}`, s: `veces apretaron antes de ${K.empuje.s} segundos.`, r: `En el server, así se gana el ${K.empuje.rapido.g}%; esperando más, el ${K.empuje.lento.g}% (${K.empuje.lento.n} veces).`, ok: l.length * 5 <= e.length, i: l.find(x => !x.gano) || l[0] || e.find(x => x.gano), b: l.length ? 'Ver uno lento' : 'Ver uno bien hecho'}; },
+    foco() { const f = TX.foco, r = K.foco, mas = f.filter(x => x.p > x.riv).length, malo = f.filter(x => !x.gano && x.p < x.riv).sort((a, b) => a.p - a.riv - b.p + b.riv)[0], bueno = f.filter(x => x.gano && x.p > x.riv).sort((a, b) => b.p - b.riv - a.p + a.riv)[0];
+      return {v: `${mas} de ${f.length}`, s: `rounds en que juntaron el daño en un solo rival más que el otro equipo, en los primeros ${r.s} segundos de pelea.`, r: `En el server, con el mismo daño, el que lo junta hace la primera kill el ${r.kill}% de las veces (${r.n} rounds). Ayuda a abrir, pero solo no gana el round.`, ok: f.length ? mas * 2 >= f.length : null, i: malo || bueno, b: malo ? 'Ver uno repartido' : 'Ver uno bien hecho'}; },
+    empuje() { const e = TX.empuje, l = e.filter(x => x.s > K.empuje.s); if (!e.length) return {v: '–', s: 'No tuvieron uno más por 2 segundos o más.', r: `En el server, si aprietan antes de ${K.empuje.s} s ganan el ${K.empuje.rapido.g}% (${K.empuje.rapido.n} veces); si no, el ${K.empuje.lento.g}% (${K.empuje.lento.n}).`, ok: null};
+      return {v: `${e.length - l.length} de ${e.length}`, s: `veces apretaron antes de ${K.empuje.s} segundos.`, r: `En el server, así se gana el ${K.empuje.rapido.g}% (${K.empuje.rapido.n} veces); esperando más, el ${K.empuje.lento.g}% (${K.empuje.lento.n}).`, ok: l.length * 5 <= e.length, i: l.find(x => !x.gano) || l[0] || e.find(x => x.gano), b: l.length ? 'Ver uno lento' : 'Ver uno bien hecho'}; },
     rearme() { const e = TX.rearme, j = e.filter(x => x.junto).length, m = e.find(x => x.suelto && !x.gano) || e.find(x => x.junto && x.gano); const r = `En el server, los que se juntan ganan el ${K.rearme.junto.g}%; los que se separan, el ${K.rearme.suelto.g}%. Es una pista, faltan rounds.`;
       return e.length ? {v: `${j} de ${e.length}`, s: 'veces se juntaron al quedar con uno menos.', r, ok: j * 2 >= e.length, i: m, b: m && m.suelto ? 'Ver uno suelto' : 'Ver uno bien hecho'} : {v: '–', s: 'No quedaron 3 contra 4.', r, ok: null}; }};
-  $('#tac').innerHTML = `<h2>Jugadas para ${n} contra ${n}</h2><p>Las que llevan número se midieron en esta partida y en 526 rounds de nuestros servers. Las otras son para practicar.</p><div class="tt">${JUGADAS[n].map(j => { const d = j.m && dato[j.m]();
+  $('#tac').innerHTML = `<h2>Jugadas para ${n} contra ${n}</h2><p>Las que llevan número se miden en cada partida y se comparan con los rounds grabados en nuestros servers. Las otras son ideas de equipos campeones para practicar.</p><div class="tt">${JUGADAS[n].map(j => { const d = j.m && dato[j.m]();
     return `<article class="${d ? d.ok === null ? '' : d.ok ? 'ok' : 'no' : ''}"><h3>${j.t}</h3><ol>${j.p.map(x => `<li>${x}</li>`).join('')}</ol>${d ? `<div class="v"><strong>${d.v}</strong><span>${d.s}</span></div><p>${d.r}</p>${d.i ? `<button type="button" class="btn" data-ir="${d.i.i}">${d.b}: round ${T.rounds[d.i.i].R.n}</button>` : ''}` : `<p>${j.d}</p>`}</article>`; }).join('')}</div>`;
 }
 

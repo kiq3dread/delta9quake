@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Coach Δ9: números de las jugadas corregidos (`coach.html`, `coach.js?v=3`)**
+- «Blanco único» decía que juntar el daño en un rival ganaba el 74 % en 4v4 (62 en 3v3, 58 en 2v2). Estaba inflado: se medía hasta la primera kill, y el que la hace ya juntó su daño en el que murió. Midiendo solo los primeros 3 s, sin muertos y con el mismo daño, hace la primera kill el 57 % de las veces y gana el round el 49 % (257 rounds): ayuda a abrir, no a ganar por sí solo.
+- «Empuje» se volvió a medir igual y se mantiene: 86 % si a los 4 s ya le pegaron a alguien (172 veces) y 52 % si no (25).
+- Se midieron cuatro jugadas más: entra y remata, dos dúos a un blanco, todos a la vez y dividir (1 contra 2). Ninguna mostró diferencia, así que no se agregan como medidas; las dos primeras quedan para practicar, con el aviso.
+- «Daño de a dos»: se aclara que gana más seguido en buena parte porque hace más daño.
+
 **Coach Δ9: jugadas en equipo para 2v2, 3v3 y 4v4 (`coach.html`, `coach.js?v=2`)**
 - Sección nueva «Jugadas», según el formato de la partida: los pasos de cada jugada, cómo le salió al equipo y un botón a un round de ejemplo.
 - Medido en 33 partidas y 526 rounds parejos (`TAC` en `coach.js`). Blanco único: con un daño parecido, el que más lo junta en un rival gana el 65 % (4v4 74, 3v3 62, 2v2 58). Empuje: con 3-2 o 4-3, pegar antes de 4 s gana el 84 %; más tarde, el 54 % (26 casos; se mantiene descontando la vida de cada equipo).
