@@ -12,6 +12,7 @@ const SERVERS = [
   { port: 27962, label: 'Multi-Mod', main: true },
   { port: 27960, label: 'Rocket Arena 3 · Público' },
   { port: 27961, label: 'Bot Training' },
+  { port: 27963, label: 'Privado', locked: true }, // se entra con clave: la clave nunca va aquí (la web es pública)
 ];
 
 const NAME_TAG = /delta9quake\.com/i;
@@ -67,6 +68,7 @@ module.exports = async (req, res) => {
       host: HOST + ':' + cfg.port, // lo que se muestra y se copia para /connect
       label: cfg.label,
       main: !!cfg.main,
+      locked: !!cfg.locked,
       online: !!s,
       name: clean(info.serverName) || cfg.label,
       map: info.map || null,

@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-24
 
+**Servidores: se suma el server Privado, 27963 (`api/servers.js`, `live.js?v=12`, `livebar.js?v=4`, `index.html`)**
+- Cuarta tarjeta, con candado y el aviso de que se entra con clave. La clave no se publica. Con 4 servidores la portada los muestra de a dos.
+- Sus partidas salen como «Privado». Mientras el server esté apagado figura «Sin respuesta».
+
 **Perfil de juego resumido (`stats.html`)**
 - Los 6 atributos muestran nombre, puntaje y barra; el detalle aparece al pasar el mouse o tocar.
 - Precisión por arma y medallas van dentro del perfil, comparadas con el servidor (30+ rondas).

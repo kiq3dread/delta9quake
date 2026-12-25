@@ -60,7 +60,7 @@
       if (!r.ok) throw new Error(r.status);
       render(await r.json());
     } catch (e) {
-      render({ servers: [{ label: 'Multi-Mod', unknown: true }, { label: 'Rocket Arena 3 · Público', unknown: true }, { label: 'Bot Training', unknown: true }] });
+      render({ servers: [{ label: 'Multi-Mod', unknown: true }, { label: 'Rocket Arena 3 · Público', unknown: true }, { label: 'Bot Training', unknown: true }, { label: 'Privado', unknown: true }] });
     }
   }
   load(); setInterval(load, 60000);
