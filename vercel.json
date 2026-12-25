@@ -1,4 +1,8 @@
 {
+  "rewrites": [
+    { "source": "/mapas/:path*", "destination": "https://delta9quake-recursos.vercel.app/mapas/:path*" },
+    { "source": "/voces/:path*", "destination": "https://delta9quake-recursos.vercel.app/voces/:path*" }
+  ],
   "redirects": [
     { "source": "/", "has": [{ "type": "host", "value": "delta9quake.vercel.app" }], "destination": "https://www.delta9quake.com/", "permanent": false },
     { "source": "/:path*", "has": [{ "type": "host", "value": "delta9quake.vercel.app" }], "destination": "https://www.delta9quake.com/:path*", "permanent": false },

@@ -2,6 +2,13 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-25
+
+**Mapas y voces en un proyecto aparte (`vercel.json`)**
+- `mapas/` y `voces/` pasan al repo `delta9quake-recursos`; el sitio los sirve en las mismas direcciones. `mapas/indice.json` se queda aquí.
+- Cada despliegue baja de unos 63 a 23 MB. Los cambios de mapas y voces se suben a ese repo; un archivo que se suba aquí tiene prioridad.
+- Los respaldos ZIP deben incluir los dos repos.
+
 ## 2026-12-24
 
 **Servidores: se suma el server Privado, 27963 (`api/servers.js`, `live.js?v=12`, `livebar.js?v=4`, `index.html`)**
