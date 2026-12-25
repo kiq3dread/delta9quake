@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Página sin enlaces: el juego «Último Round» en `/ultimo-round/` (`vercel.json`)**
+- Es el juego de historia del mundial de Cueick. Vive en su propio repo y proyecto (`ultimo-round`); el sitio solo lo sirve en esta dirección, así que aquí no hay archivos suyos.
+- A propósito no tiene enlaces, no va en `sitemap.xml` y lleva `noindex`: no agregarla al menú hasta que Enrique lo pida.
+
 **Mapas y voces en un proyecto aparte (`vercel.json`)**
 - `mapas/` y `voces/` pasan al repo `delta9quake-recursos`; el sitio los sirve en las mismas direcciones. `mapas/indice.json` se queda aquí.
 - Cada despliegue baja de unos 63 a 23 MB. Los cambios de mapas y voces se suben a ese repo; un archivo que se suba aquí tiene prioridad.

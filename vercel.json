@@ -1,14 +1,19 @@
 {
   "rewrites": [
     { "source": "/mapas/:path*", "destination": "https://delta9quake-recursos.vercel.app/mapas/:path*" },
-    { "source": "/voces/:path*", "destination": "https://delta9quake-recursos.vercel.app/voces/:path*" }
+    { "source": "/voces/:path*", "destination": "https://delta9quake-recursos.vercel.app/voces/:path*" },
+    { "source": "/ultimo-round/", "destination": "https://ultimo-round.vercel.app/" },
+    { "source": "/ultimo-round/mapas/:path*", "destination": "https://delta9quake-recursos.vercel.app/mapas/:path*" },
+    { "source": "/ultimo-round/:path*", "destination": "https://ultimo-round.vercel.app/:path*" }
   ],
   "redirects": [
     { "source": "/", "has": [{ "type": "host", "value": "delta9quake.vercel.app" }], "destination": "https://www.delta9quake.com/", "permanent": false },
     { "source": "/:path*", "has": [{ "type": "host", "value": "delta9quake.vercel.app" }], "destination": "https://www.delta9quake.com/:path*", "permanent": false },
-    { "source": "/jugar", "destination": "/simulador.html#jugar", "permanent": false }
+    { "source": "/jugar", "destination": "/simulador.html#jugar", "permanent": false },
+    { "source": "/ultimo-round", "destination": "/ultimo-round/", "permanent": false }
   ],
   "headers": [
+    { "source": "/ultimo-round/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/(img|voces|mapas)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=604800" }] },
     { "source": "/((?!api/).+\\.(?:js|css|webp|bin|d9v|json))", "has": [{ "type": "query", "key": "v" }], "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=604800" }] }
   ],
