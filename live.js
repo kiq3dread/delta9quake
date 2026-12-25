@@ -50,7 +50,7 @@
       const names = s.list.slice(0, 6).map(p => `<li class="${p.member ? 'mem' : ''}">${foto(p.name)}${p.member ? '<img src="img/thc-icon-160.png" alt="THC" title="Miembro Δ9">' : ''}${esc(p.name)}<span>${p.score}</span></li>`).join('');
       const nd = s.unknown;   // no se pudo consultar (vista previa sin internet): ni verde ni rojo
       return `<div class="srv ${s.online ? '' : nd ? 'nodata' : 'off'} ${s.main ? 'main' : ''}">
-        <div class="srv-top"><span class="srv-dot"></span><b>${s.locked ? '🔒 ' : ''}${esc(s.label)}</b>${s.mode ? `<span class="srv-mode">${esc(s.mode)}</span>` : ''}<a class="srv-btn" href="${esc(s.connect)}">▶ Entrar</a></div>
+        <div class="srv-top"><span class="srv-dot"></span><b>${s.locked ? '🔒 ' : ''}${esc(s.label.replace(' · Público', ''))}</b>${s.mode ? `<span class="srv-mode">${esc(s.mode)}</span>` : ''}<a class="srv-btn" href="${esc(s.connect)}">▶ Entrar</a></div>
         <p class="srv-name">${esc(s.name)}</p>
         <div class="srv-meta"><span>${s.online ? `Mapa <b>${esc(s.map || '—')}</b>` : nd ? 'Estado en vivo no disponible aquí' : 'Sin respuesta'}</span><span>${s.online ? `<b>${s.players}</b>/${s.maxPlayers ?? '?'} jugando` : ''}</span></div>
         <div class="srv-bar"><i style="width:${pct}%"></i></div>

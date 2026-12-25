@@ -91,7 +91,26 @@
 
   .live-up{font-size:.82rem;color:var(--green);margin-left:.3rem}
   .servers{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1180px;margin:2rem auto 0;text-align:left}
-@media (min-width:901px){#liveServers{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:861px){#liveServers{grid-template-columns:repeat(2,1fr)}}
+  /* PC: los 4 servidores en una sola fila, con tarjetas mas compactas */
+  @media (min-width:1280px){
+    #liveServers{grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;width:calc(100% - 64px);max-width:1440px}  /* 64px: no quedar bajo las pestañas de Discord y Chat */
+    #liveServers .srv{padding:.9rem .8rem;min-width:0}
+    #liveServers .srv-top{gap:.4rem}
+    #liveServers .srv-top b{font-size:.84rem;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    #liveServers .srv-dot{flex:none}
+    #liveServers .srv-top .srv-btn{font-size:.66rem;letter-spacing:.06em;padding:.38rem .5rem;margin-left:.2rem;white-space:nowrap}
+    #liveServers .srv-top b+.srv-btn{margin-left:auto}
+    #liveServers .srv-mode{font-size:.68rem;padding:.08rem .3rem;flex:none}
+    #liveServers .srv-name,#liveServers .srv-last .x{font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    #liveServers .srv-meta{font-size:.8rem;gap:.4rem;white-space:nowrap}
+    #liveServers .srv-empty{font-size:.78rem}
+    #liveServers .srv-ip{padding:.35rem .5rem;gap:.35rem;max-width:100%}
+    #liveServers .srv-ip svg{display:none}
+    #liveServers .srv-ip code{font-size:.7rem}
+    #liveServers .srv-ok{font-size:.62rem;letter-spacing:.06em;padding-left:.35rem}
+  }
+  @media (min-width:1500px){#liveServers .srv-top b{font-size:.95rem;letter-spacing:.04em}#liveServers .srv-top .srv-btn{font-size:.74rem}}
   .srv{position:relative;background:rgba(15,17,21,.86);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:1.2rem;display:flex;flex-direction:column;gap:.6rem}
   .srv.main{border-color:rgba(74,222,107,.45);box-shadow:0 0 0 1px rgba(74,222,107,.15),0 18px 40px -20px rgba(74,222,107,.4)}
   .srv-top{display:flex;align-items:center;gap:.5rem;font:700 1rem var(--display);letter-spacing:.06em;text-transform:uppercase}
@@ -780,7 +799,7 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
   if (document.readyState === 'complete') escena(); else addEventListener('load', escena);
 })();
 </script>
-<script src="live.js?v=12"></script>
+<script src="live.js?v=13"></script>
 <script src="sesion.js?v=4"></script>
 <script src="menu.js?v=1"></script>
 <script src="discord.js?v=5"></script>

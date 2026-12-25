@@ -4,8 +4,8 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-24
 
-**Servidores: se suma el server Privado, 27963 (`api/servers.js`, `live.js?v=12`, `livebar.js?v=4`, `index.html`)**
-- Cuarta tarjeta, con candado y el aviso de que se entra con clave. La clave no se publica. Con 4 servidores la portada los muestra de a dos.
+**Servidores: se suma el server Privado, 27963 (`api/servers.js`, `live.js?v=13`, `livebar.js?v=4`, `index.html`)**
+- Cuarta tarjeta, con candado y el aviso de que se entra con clave. La clave no se publica. En PC (desde 1280 px) la portada muestra los 4 servidores en una sola fila, con tarjetas más compactas; en pantallas medianas, de a dos.
 - Sus partidas salen como «Privado». Mientras el server esté apagado figura «Sin respuesta».
 
 **Perfil de juego resumido (`stats.html`)**
