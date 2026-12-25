@@ -64,20 +64,23 @@ const RX = [
     {w:.2, n:'Responde al golpe', nota:'cuando le pegan primero, lo devuelve en menos de 1,5 segundos', f:p => mov(p, 'q'), t:v => nu(v, 0, '%')},
     {w:.2, n:'Velocidad en la pelea', nota:'cuánto de la pelea se mueve más rápido que corriendo', f:p => mov(p, 'f'), t:v => nu(v, 1, '%')}]},
   {k:'aur', n:'Aura', ic:'✦', col:'#ffd23f', sub:'gana partidas y deja momentos épicos', mide:['Cuánto pesas en la partida: victorias y momentos épicos.', 'Cuánto pesa en la partida: victorias y momentos épicos.'], c:[
-    {w:.6, n:'Victorias', nota:'con pocas partidas pesa menos', f:p => p.rounds ? (p.wins + 3) / (p.wins + p.losses + 6) : null, real:p => p.wins + p.losses ? p.wins / (p.wins + p.losses) : null, t:v => nu(100 * v, 0, '%')},
+    {w:.6, n:'Victorias', nota:'según lo fuerte que era el rival: 50% es lo esperado', f:p => p.rounds ? (p.wins + 3) / (p.wins + p.losses + 6) : null, real:p => p.wins + p.losses ? p.wins / (p.wins + p.losses) : null, t:v => nu(100 * v, 0, '%')},
     {w:.4, n:'Momentos épicos', nota:'cada 10 rondas: Excellent, Perfect, First Frag, Humiliation', f:p => med10(p, ['EXCELLENT', 'PERFECT', 'FIRSTFRAG', 'HUMILIATION']), t:v => nu(v, 1)}]}
 ];
 // Los rasgos del arquetipo: el atributo más alto le da el apellido al tipo de jugador
 const EPI = {atk:['Devastador','pega más fuerte que casi todos'], def:['Blindado','cuesta un mundo botarlo'], des:['Certero','no regala disparos'],
   int:['Estratega','elige bien cada pelea'], agi:['Veloz','reacciona antes que casi todos'], aur:['Imponente','pesa en cada partida']};
+// sk: totales solo para el skill (nuestras partidas + sus últimas 100 de QuakeClub, ajustadas por el ELO del rival). Sin sk se usan los de siempre
+const con = p => p && p.sk ? {...p, ...p.sk} : p;
+const skDe = (p, ca) => (ca && ca.sk) || (window.D9SK || {})[p.sh] || null;      // el de stats.json; si no viene, el de skill_qc.js
 const media = v => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 const mitad = v => v.length ? v.slice().sort((a, b) => a - b)[Math.floor(v.length / 2)] : null;
 // medir(jugadores de un modo, con sus datos de ese modo) → de(p) = {sc: {atk, def, des, int, agi, aur}, v: nivel de skill, est: true si Agilidad no está medida}
 function medir(L) {
-  const pares = L.filter(p => p.rounds >= MINR), X = {armas: {}, acc: pares.map(p => p.acc).filter(x => x != null)};
+  const pares = L.map(con).filter(p => p.rounds >= MINR), X = {armas: {}, acc: pares.map(p => p.acc).filter(x => x != null)};
   for (const k of ['rg', 'lg', 'rl', 'sg']) X.armas[k] = pares.map(p => (p.weapons || {})[k]).filter(w => w && w.kills >= 5).map(w => w.acc);
   const V = RX.map(a => a.c.map(c => pares.map(p => c.f(p, X)).filter(x => x != null)));
-  const parte = (i, j, p) => pctl(V[i][j], RX[i].c[j].f(p, X));
+  const parte = (i, j, p) => pctl(V[i][j], RX[i].c[j].f(con(p), X));
   const crudo = (i, p) => { let t = 0, s = 0; RX[i].c.forEach((c, j) => { const q = parte(i, j, p); if (q != null) { t += c.w; s += c.w * q; } }); return t ? Math.round(1e6 * s / t) / 1e6 : null; };      // redondeado: dos iguales quedan empatados
   const B = RX.map((a, i) => pares.map(p => crudo(i, p)).filter(x => x != null)), I = k => RX.findIndex(a => a.k === k);
   const cierra = f => { const sc = {}; let v = 0, est = false; RX.forEach((a, i) => { let s = pctl(B[i], f(i)); if (s == null && a.k === 'agi') { s = NEUTRO; est = true; } sc[a.k] = s; v += s || 0; }); return {sc, v, est}; };
@@ -86,8 +89,8 @@ function medir(L) {
     promedio: () => cierra(i => media(B[i])).sc,
     crudo: (k, p) => crudo(I(k), p),
     // el mismo detalle para un grupo: el promedio de los suyos
-    detalleDe: (k, P) => RX[I(k)].c.map((c, j) => { const f = media(P.map(p => (c.real || (q => c.f(q, X)))(p)).filter(x => x != null)), m = mitad(V[I(k)][j]); return {n: c.n, w: c.w, nota: c.nota || '', t: f == null ? '—' : c.t(f), med: m == null ? '—' : c.t(m)}; }),
-    detalle: (k, p) => RX[I(k)].c.map((c, j) => { const f = c.f(p, X), m = mitad(V[I(k)][j]); return {n: c.n, w: c.w, nota: c.nota || '', s: pctl(V[I(k)][j], f), t: f == null ? '—' : c.t(c.real ? c.real(p) : f), med: m == null ? '—' : c.t(m)}; })};
+    detalleDe: (k, P) => (P = P.map(con), RX[I(k)].c.map((c, j) => { const f = media(P.map(p => (c.real || (q => c.f(q, X)))(p)).filter(x => x != null)), m = mitad(V[I(k)][j]); return {n: c.n, w: c.w, nota: c.nota || '', t: f == null ? '—' : c.t(f), med: m == null ? '—' : c.t(m)}; })),
+    detalle: (k, p) => (p = con(p), RX[I(k)].c.map((c, j) => { const f = c.f(p, X), m = mitad(V[I(k)][j]); return {n: c.n, w: c.w, nota: c.nota || '', s: pctl(V[I(k)][j], f), t: f == null ? '—' : c.t(c.real ? c.real(p) : f), med: m == null ? '—' : c.t(m)}; }))};
 }
 // los ejes medidos, del más alto al más bajo (Agilidad sin medir no compite)
 const ejes = d => RX.filter(a => d.sc[a.k] != null && !(d.est && a.k === 'agi')).sort((a, b) => d.sc[b.k] - d.sc[a.k]);
@@ -96,10 +99,10 @@ const CORTO = {atk: 'ATA', def: 'DEF', des: 'DES', int: 'INT', agi: 'AGI', aur: 
 let DET = () => [];
 const M = new Map(), N = new Map(), limpio = s => String(s || '').replace(/\^[0-9]/g, '').trim().toLowerCase();
 function preparar(d) {
-  M.clear(); N.clear(); const P = d.playstyles || {types: []}, L = (d.players || []).map(p => ({...VACIO, ...(p.modes || {}).ca, id: p.id, name: p.name, style: p.style}));
+  M.clear(); N.clear(); const P = d.playstyles || {types: []}, L = (d.players || []).map(p => ({...VACIO, ...(p.modes || {}).ca, sk: skDe(p, (p.modes || {}).ca), id: p.id, name: p.name, style: p.style}));
   const X = medir(L); PROM = X.promedio(); DET = (k, id) => { const p = L.find(x => x.id === id); return p ? X.detalle(k, p) : []; };
   for (const p of L) {
-    const o = {id: p.id, n: p.name, v: null, t: null, sc: {}, est: false, prov: p.rounds < MINR, tipo: null, arq: null, rar: ''}, st = p.style;
+    const o = {id: p.id, n: p.name, v: null, t: null, sc: {}, est: false, prov: con(p).rounds < MINR, tipo: null, arq: null, rar: ''}, st = p.style;
     if (st && (st.matches || 0) >= (P.minMatches || 3)) o.tipo = P.types.find(t => t.id === st.primary) || null;
     if (p.rounds >= 10) {
       Object.assign(o, X.de(p)); o.t = skTier(o.v);
@@ -166,5 +169,5 @@ if (typeof document !== 'undefined') {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && V.ver) nada(); });
   document.addEventListener('scroll', e => { if (V.ver && e.target !== document && e.target.contains && e.target.contains(V.ver)) nada(); }, true);
 }
-return {preparar, de: id => M.get(id) || NADA, deNombre: n => N.get(limpio(n)) || null, placa, icono, hex, prom: () => PROM, zona, valor, soy: f => { SOY = f; }, fuente: f => { FUENTE = f; }, medir, ejes, RX, SK_TIERS, skTier, pctl, EPI, MINR, AGI_NOTA};
+return {preparar, de: id => M.get(id) || NADA, deNombre: n => N.get(limpio(n)) || null, placa, icono, hex, prom: () => PROM, zona, valor, skDe, soy: f => { SOY = f; }, fuente: f => { FUENTE = f; }, medir, ejes, RX, SK_TIERS, skTier, pctl, EPI, MINR, AGI_NOTA};
 })();

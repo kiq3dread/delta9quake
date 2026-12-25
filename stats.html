@@ -864,7 +864,8 @@ h1 .sav.xl{vertical-align:-14px}
 @media (max-width:760px){.rdg{grid-template-columns:1fr}.rdg .sb+.sb{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <script src="ids.js?v=1"></script>
-<script src="nivel.js?v=6"></script>
+<script src="skill_qc.js?v=1"></script>
+<script src="nivel.js?v=7"></script>
 <script src="personajes.js?v=13"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
@@ -1041,7 +1042,7 @@ function setMode(m) {
   PLAYERS = D.players.map(p => { const x = (p.modes || {})[m] || {};
     // ELO de QuakeClub solo con 3+ partidas allá: con menos, QuakeClub muestra 1500 por defecto y no dice nada
     const elo = (x.qcGames ?? 0) >= QC_MIN ? x.elo ?? null : null;
-    return {...p, ...EMPTY, ...x, elo, eloQC: x.elo ?? null, ratings: {...p.ratings, quakeclub: {ca: elo, games: x.qcGames ?? null}}}; });
+    return {...p, ...EMPTY, ...x, sk: m === 'ca' ? D9NV.skDe(p, x) : null, elo, eloQC: x.elo ?? null, ratings: {...p.ratings, quakeclub: {ca: elo, games: x.qcGames ?? null}}}; });
   MATCHES = D.matches.filter(x => x.mode === m);
   byName = {}; byId = {};
   PLAYERS.forEach(p => { byName[p.name] = p; byId[p.id] = p; });
@@ -1067,7 +1068,7 @@ D9NV.fuente(q => {
 const delClan = () => nv().m.pares.filter(isMemberP);      // los que cuentan para el hexágono del clan
 const skillOf = p => p && p.rounds >= 10 ? nivelDe(p).v : null;            // null si tiene menos de 10 rondas en el modo
 // Con 10–29 rondas el skill es provisional (se muestra más tenue y con aviso)
-const skProv = p => (p?.rounds || 0) < 30;
+const skProv = p => (p?.sk?.rounds ?? p?.rounds ?? 0) < 30;
 const skTitle = (p, v, t) => `${t.n} · ${v} de skill${skProv(p) ? ' · provisional (menos de 30 rondas)' : ''}`;
 const skBadge = (p, big) => { const v = skillOf(p); if (v == null) return '';
   const t = skTier(v), pr = skProv(p);
@@ -1296,6 +1297,7 @@ function vRanking() {
     ${records}
     ${psLegend()}
     ${skLegend()}
+    ${modo === 'ca' ? '<p class="note" style="margin:.2rem 0 .7rem"><b>Skill:</b> cuenta nuestras partidas más las últimas 100 de Clan Arena de cada jugador en QuakeClub, y ajusta por el ELO de sus rivales. Las demás columnas son solo de nuestros servidores.</p>' : ''}
     <div class="tools">
       <label class="search"><span class="dim">⌕</span><input id="q" type="search" placeholder="Buscar jugador" value="${esc(query)}" autocomplete="off"></label>
       <span class="sortby">Ordenar por:
@@ -1667,7 +1669,7 @@ function botMatches(p) {
     <p class="note">Marcador: <span style="color:#ff6b5b">bot</span> – <span style="color:var(--blue)">humanos</span>.${conNivel < H.length ? ' El nivel del bot queda guardado solo en los match de 1 contra 1 que llegan al final (los que cuentan para el rango); en el resto sale "nivel sin dato".' : ''}</p></section>`;
 }
 
-// Precisión por arma y medallas dentro del perfil, comparadas con los jugadores del servidor con 30+ rondas
+// Precisión por arma y medallas dentro del perfil, comparadas con los jugadores con 30+ rondas
 function armasMedallas(p) {
   const P = PLAYERS.filter(x => x.rounds >= 30), ws = W(), r = Math.max(1, p.rounds || 0);
   const filasA = Object.entries(p.weapons || {}).sort((a,b) => b[1].kills - a[1].kills).map(([k,w]) => {
@@ -1720,7 +1722,7 @@ function playStyle(p) {
     def: row('Daño recibido por ronda', nf(p.dmgTaken / r), '') + row('K/D', f2(kd(p)), ''),
     des: row('Precisión total', pct(p.acc), ''),
     aur: row('Revenge / Perfect', `${nf(med.REVENGE||0)} / ${nf(med.PERFECT||0)}`, 'se vengó · ronda sin daño')};
-  return `<section class="sec pj" style="--pc:${arq?.t ? arq.t.color : '#ff6a3d'}"><h2>Perfil de juego <small>${modo.toUpperCase()} · comparado con ${n} jugadores del servidor con 30+ rondas</small><button type="button" class="ckbtn" data-ckopen>? Ayuda skills</button></h2>
+  return `<section class="sec pj" style="--pc:${arq?.t ? arq.t.color : '#ff6a3d'}"><h2>Perfil de juego <small>${modo.toUpperCase()} · comparado con ${n} jugadores con 30+ rondas</small><button type="button" class="ckbtn" data-ckopen>? Ayuda skills</button></h2>
     <div class="box pstyle${few ? ' few' : ''}">
       <div class="pst-radar">
         ${radarSVG(sc, avg, est, p.id)}
@@ -1845,7 +1847,7 @@ function vPlayer(id, yo) {
       ${dato('pt', 'Precisión', pct(p.acc), 'en total')}
       ${dato('arma', 'Mejor arma', ...armaD(p))}
     </div>
-    <p class="origin"><b>ELO y partidas QC</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás es solo de lo que jugó en los servidores Delta 9, sin bots.</p>
+    <p class="origin"><b>ELO y partidas QC</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás es solo de lo que jugó en los servidores Delta 9, sin bots.${modo === 'ca' ? ' El skill suma además sus últimas 100 partidas de QuakeClub y ajusta por el ELO de sus rivales.' : ''}</p>
     ${playStyle(p)}
     ${coachSection(p)}
     ${PS().types.length && !(conPerfil && archetype(p, radarScores(p).d)) ? `<section class="sec"><button type="button" class="plegar" data-plegar="tipo" aria-expanded="${!!ABIERTO.tipo}">Tipo de jugador</button></section>` : ''}

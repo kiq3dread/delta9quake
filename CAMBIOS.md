@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Nivel de skill: suma las últimas 100 partidas de QuakeClub y mira contra quién jugaste (`skill_qc.js`, `nivel.js?v=7`, `stats.html`, `simulador.html`, `index.html`, `jugar.html`)**
+- El skill salía solo de nuestros servidores y no miraba al rival: quien había jugado cuatro partidas contra un equipo de 2.500 de ELO quedaba con 150 (v0dkax, diebaso, shelao).
+- Ahora cuenta nuestras partidas más las últimas 100 de Clan Arena de cada jugador en QuakeClub (3.544 partidas, con permiso de Forest), ajustadas por el ELO del rival, el de los compañeros y el tamaño del equipo. 42 de los 87 jugadores con skill cambian de rango.
+- Prueba: apartando las últimas 20 partidas de 57 jugadores, la relación entre el skill y el daño que hicieron en ellas sube de 0,61 a 0,91.
+- Solo cambia el skill y su hexágono, en Clan Arena. ELO, victorias, daño, récords y las demás tablas siguen siendo de nuestros servidores. Agilidad sigue saliendo de nuestras grabaciones.
+- Por ahora los totales son fijos (`skill_qc.js`, del 25-12). Falta el script del PC del clan que los ponga al día en `modes.ca.sk`; cuando exista, manda ese.
+
 **Coach Δ9: revisa también los 1 contra 1, sabe de armas por distancia y corrige errores (`coach.html`, `coach.js?v=4`, `stats.html`)**
 - **1 contra 1:** las 23 partidas de duelo grabadas ya se pueden revisar, con su propio diagnóstico (quién pega primero, vida a los 5 s, ventajas que soltó, arma usada) y su plan. El botón «Coach» sale también en esas partidas.
 - **Duelos: el arma según la distancia** (sección nueva, en todas las partidas): medido en 40.900 disparos con el rival a la vista (`PVP` en `coach.js`). Daño por segundo: cerca, rocket 52, LG 43, rail 24; media, LG 39, rocket 23, rail 22; lejos, rail 20, LG 10, rocket 9. Muestra con qué dispara cada jugador y qué corregir.
