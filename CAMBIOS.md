@@ -4,6 +4,15 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Coach Δ9: «Lo que debieron hacer» es una jugada completa, y barras de vida a los costados (`coach.html`, `coach.js?v=5`)**
+- La jugada se cuenta por pasos, con un letrero abajo: uno espera, el otro parte, entran juntos y cae el rival. Antes el que ayudaba se quedaba congelado al llegar, el que moría igual se asomaba solo y al final la imagen saltaba hacia atrás (`guion` y `correr` en `coach.js`).
+- Los movimientos salen de los recorridos reales; las corridas nuevas doblan suave, parten de a poco y saltan. Cada uno dispara con el arma de esa distancia y los que no participan se ven tenues.
+- Si un compañero ya tenía al rival a la vista, no lo manda a moverse: le pide dispararle (1 de cada 5 jugadas). Evita portales y pasar por encima del rival.
+- Las peleas largas se miran desde el tramo final (2,5 s), no desde el primer golpe suelto.
+- Barras a los costados con la vida de cada jugador, como en el simulador; el que muere queda en gris. En celular van debajo del mapa.
+- «Lo que pasó» también termina donde corresponde, sin volver atrás.
+- Solo dice «de dos lados» si en la jugada hay 30° o más entre los dos compañeros; si no, dice que apoya. No propone apoyos de más de 3,8 s corriendo.
+
 **Nivel de skill: suma las últimas 100 partidas de QuakeClub y mira contra quién jugaste (`skill_qc.js`, `nivel.js?v=7`, `stats.html`, `simulador.html`, `index.html`, `jugar.html`)**
 - El skill salía solo de nuestros servidores y no miraba al rival: quien había jugado cuatro partidas contra un equipo de 2.500 de ELO quedaba con 150 (v0dkax, diebaso, shelao).
 - Ahora cuenta nuestras partidas más las últimas 100 de Clan Arena de cada jugador en QuakeClub (3.544 partidas, con permiso de Forest), ajustadas por el ELO del rival, el de los compañeros y el tamaño del equipo. 42 de los 87 jugadores con skill cambian de rango.
