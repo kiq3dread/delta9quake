@@ -174,6 +174,8 @@ jugadores/<players[].id>.json
 
 `mapas_auto.py` (PC del clan, lo llama `publicar_web.py` al final) dibuja la imagen y el 3D de los mapas que ya tienen piso aprendido (`rounds/mapas/<mapa>.json`, 350 lugares o más) y los suma a `mapas/indice.json` y `mapas-reales.json`. Para no molestar a los servidores: un mapa a la vez, con prioridad mínima y solo si no hay ninguna persona conectada. Si alguien entra, se corta y queda para después. Un mapa se vuelve a dibujar si su piso conocido creció un 40 % o más.
 
+Los mapas que ya sirve `delta9quake-recursos` están nombrados en `.vercelignore`: siguen en `mapas/` para que `mapas_auto.py` no los rehaga, pero Vercel no los copia. Si uno de ellos se vuelve a dibujar, súbelo a recursos o quita sus 4 líneas de `.vercelignore`; si no, el sitio sigue mostrando la imagen anterior.
+
 ## Round por round (`rounds/`)
 
 Los escribe `rounds_web.py` (PC del clan, lo llama `publicar_web.py`) desde las grabaciones de los servidores, para las partidas de Clan Arena terminadas que están en `stats.json`. Los jugadores van por su huella `sh`. Cada archivo trae `date`: si no coincide con la partida, la página no lo usa. Los de partidas que ya no están en `stats.json` se borran.

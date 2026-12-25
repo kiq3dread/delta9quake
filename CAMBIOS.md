@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Los mapas repetidos ya no se copian en cada despliegue (`.vercelignore`, `mapas/indice.json`)**
+- Al sacar `mapas/` de este repo, el dibujante automático del PC del clan creyó que faltaban los 54 mapas y los volvió a subir, tres por hora. Cada despliegue volvió a pesar 58 MB y el espacio de Vercel llegó a 9,82 de 10 GB.
+- `.vercelignore` nombra los 216 archivos que ya sirve `delta9quake-recursos`: siguen en GitHub, para que el dibujante no los rehaga, pero Vercel no los copia. Cada despliegue queda en unos 24,5 MB.
+- 19 de esas imágenes habían quedado distintas a las de recursos, y en Servitude y Repent el piso salía gris, sin textura. Vuelven las buenas, y `mapas/indice.json` vuelve a las medidas de esas imágenes (asylum, campgrounds, overkill y trinity).
+- **No borrar `mapas/` ni `.vercelignore`.** Un mapa nuevo se publica solo desde aquí. Si se rehace uno que está en la lista, hay que subirlo a `delta9quake-recursos` o quitar sus 4 líneas de `.vercelignore`.
+- En Vercel, las versiones antiguas de este proyecto se guardan 1 día (antes 1 semana). Siempre quedan las 3 últimas.
+
 **Simulador: las medallas se suman en una fila y ya no se pisan (`simulador.html`)**
 - Antes cada medalla se escribía en grande sobre el jugador y, si salían dos o más juntas, quedaba una encima de otra. Ahora se van sumando en una fila con su ícono, y debajo el nombre y quién la ganó, con el color de su equipo (`medalla` y `pintarMedallas`). Cada una dura 4 segundos; si el mismo jugador la repite, suma x2, x3.
 - La fila va abajo al centro, donde menos tapa la pelea. En primera persona sube bajo el nombre del mapa (en celular, justo sobre el tablero de vida).
