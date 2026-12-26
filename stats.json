@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:00:19Z",
+ "updated": "2026-12-26T03:19:39Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -4457,7 +4457,8 @@
      "imp": 1.75,
      "tipos": 5
     }
-   }
+   },
+   "avatar": "https://avatars.fastly.steamstatic.com/3afeaf953809f9d0333d24a1d0d8a0718e2b3766_full.jpg"
   },
   {
    "matches": 12,
@@ -4741,7 +4742,8 @@
      "imp": 0.833,
      "tipos": 2
     }
-   }
+   },
+   "avatar": "https://avatars.fastly.steamstatic.com/a0b613592b7491544653f70d09b26173f5f1256c_full.jpg"
   },
   {
    "matches": 9,
@@ -8176,7 +8178,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-26T02:00:16Z",
+   "lastPlayed": "2026-12-26T03:19:35Z",
    "favMode": "ca",
    "aliases": [
     "Mikrov",
@@ -10307,7 +10309,8 @@
      "imp": 0.75,
      "tipos": 4
     }
-   }
+   },
+   "avatar": "https://avatars.fastly.steamstatic.com/e14e66c19ea30313dbb60b59a949f3d1dba25bb1_full.jpg"
   },
   {
    "matches": 2,
@@ -15503,7 +15506,8 @@
      "imp": 0.5,
      "tipos": 4
     }
-   }
+   },
+   "avatar": "https://avatars.fastly.steamstatic.com/1a3c363021dd2b9be68e3d71ce629edf2924fc24_full.jpg"
   },
   {
    "matches": 4,
@@ -17450,7 +17454,8 @@
      "imp": 2.778,
      "tipos": 2
     }
-   }
+   },
+   "avatar": "https://avatars.fastly.steamstatic.com/c53f99b49ec4e3523cebe20d1faa60085ab96784_full.jpg"
   },
   {
    "matches": 1,
@@ -18174,7 +18179,8 @@
      "imp": 0.5,
      "tipos": 4
     }
-   }
+   },
+   "avatar": "https://avatars.fastly.steamstatic.com/33cfb4e6d638f63fc5d8e51a8ba364dfd1c81b69_full.jpg"
   },
   {
    "matches": 4,
@@ -18417,7 +18423,8 @@
      "imp": 2.0,
      "tipos": 5
     }
-   }
+   },
+   "avatar": "https://avatars.fastly.steamstatic.com/621b070e79ace8491685fe6ad1cabcbcb29254ea_full.jpg"
   },
   {
    "matches": 23,
@@ -21726,7 +21733,8 @@
      "imp": 4.667,
      "tipos": 5
     }
-   }
+   },
+   "avatar": "https://avatars.fastly.steamstatic.com/46c8268fed05f1a661e14574328f0569789c5f81_full.jpg"
   }
  ],
  "matches": [
@@ -35270,19 +35278,19 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 15,
+  "matches": 16,
   "players": [
    {
     "id": 33,
     "name": "kikedread",
     "sh": "8fc3b30c653723c0fa39",
-    "matches": 5,
-    "wins": 4,
+    "matches": 6,
+    "wins": 5,
     "losses": 1,
-    "kills": 50,
-    "deaths": 26,
-    "dmgPerRound": 279,
-    "acc": 36.5,
+    "kills": 60,
+    "deaths": 28,
+    "dmgPerRound": 285,
+    "acc": 36.9,
     "nivelMax": 5,
     "rank": 4,
     "rankName": "Aprendiz II",
@@ -35354,6 +35362,30 @@
    }
   ],
   "recent": [
+   {
+    "date": "2026-12-26T03:19:35Z",
+    "map": "thunderstruck",
+    "scoreRed": 2,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 279,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 33,
+      "name": "kikedread",
+      "sh": "8fc3b30c653723c0fa39",
+      "kills": 10,
+      "deaths": 2,
+      "dmg": 3809,
+      "dmgTaken": 2594,
+      "acc": 38.7,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
    {
     "date": "2026-12-25T04:44:07Z",
     "map": "thunderstruck",
@@ -35571,33 +35603,79 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-18T06:20:23Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 6,
-    "bots": 1,
-    "duration": 462,
-    "level": 12,
-    "quit": null,
-    "players": [
-     {
-      "id": 75,
-      "name": "yisus",
-      "sh": "c60af8ef96792f35035e",
-      "kills": 6,
-      "deaths": 10,
-      "dmg": 3759,
-      "dmgTaken": 4087,
-      "acc": 32.5,
-      "quit": null,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 16,
+    "date": "2026-12-26T03:19:35Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 2,
+    "scoreHum": 10,
+    "scoreRed": 2,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 279,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 33,
+      "name": "kikedread",
+      "sh": "8fc3b30c653723c0fa39",
+      "kills": 10,
+      "deaths": 2,
+      "dmg": 3809,
+      "dmgTaken": 2594,
+      "acc": 38.7,
+      "pts": 44,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 5,
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 1
+      },
+      "w": {
+       "gl": [
+        4.5,
+        0,
+        44
+       ],
+       "lg": [
+        37.4,
+        2,
+        966
+       ],
+       "rg": [
+        66.7,
+        1,
+        160
+       ],
+       "rl": [
+        69.1,
+        6,
+        2609
+       ],
+       "sg": [
+        17.5,
+        1,
+        30
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 15,
     "date": "2026-12-25T04:44:07Z",
