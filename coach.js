@@ -166,19 +166,56 @@
       const s = alto[i - 1] + ((alto[i] || 0) - alto[i - 1]) * k, salta = L[i][3] && L[i - 1][3] && dur - t > 14 && total > 200 ? 24 * Math.abs(Math.sin(s / 224 * Math.PI)) : 0; return [p[0], p[1], p[2] + salta]; };
     return {en, dur, puntos: P};
   }
-  // El guion de «Lo que debieron hacer»: quién espera, quién parte, cuándo entran juntos y cómo termina. t en cuadros desde el comienzo de la jugada.
-  function guion(G, M, I, {nav, seVe}) {
-    if (!I || !I.usa) return null; const R = M.R, X = M.a, Y = M.de, t0 = pelea0(M), ve = (a, b) => !seVe || seVe(sube(a, OJO), sube(b, CUERPO)), tope = k => Math.min(R.t - 1, (R.cae[k] ?? 1e9) - 1), en = (k, q) => R.en(k, Math.max(0, Math.min(tope(k), q)));
-    // En la pelea se mueven por donde se movieron de verdad, de ida y vuelta, sin cruzar un portal ni meterse donde dejan de verse (ok).
-    const tramo = (k, c, ok = () => true) => { const lim = d => { let n = 0; for (; n < 18; n += 2) { const a = en(k, c + d * n), b = en(k, c + d * (n + 2)); if (dist(a, b) > 60 || n >= 4 && !ok(b)) break; } return n; }; return [lim(-1), lim(1)]; };
-    const vaiven = (k, c, t, [a, b] = tramo(k, c)) => { const w = Math.max(7, (a + b) / 2), x = Math.sin(t / w); return en(k, c + x * (x < 0 ? a : b)); };
-    const mira = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]), O = {X, Y, t0, usa: I.usa, fases: [], L: {}};
-    const pelea = d => { const hp = Math.max(60, Y >= 0 ? R.hp(Y, t0) : 300); O.hp = hp; O.dPelea = Math.max(1.5, Math.min(2.8, hp / 86)) * S; O.tCae = O.tF + O.dPelea; O.fin = Math.round(O.tCae + 1.6 * S); O.vidaY = t => t < O.tF ? hp : Math.max(0, hp * (1 - (t - O.tF) / O.dPelea)); O.arma = (a, b) => PVP[zona(dist(a, b))].usa[0]; };
-    const rumbo = (f, t) => { const a = f(t - 2), b = f(t + 2); return Math.hypot(b[0] - a[0], b[1] - a[1]) > 3 ? mira(a, b) : null; };
+  // El guion de «Lo que debieron hacer»: quién espera, quién parte, cuándo entran juntos, y cómo siguen después. t en cuadros desde el comienzo de la jugada.
+  // Cada jugador tiene su recorrido completo, cuadro por cuadro (PI): lo que hizo de verdad hasta que la jugada cambia y, desde ahí, siempre en movimiento.
+  function guion(G, M, I, o) {
+    const g = armaGuion(G, M, I, o); if (!g || I.usa !== 'apoyo' || !I.atras || g.vis >= .5 && g.encima <= 24) return g;
+    I.usa = 'atras'; const h = armaGuion(G, M, I, o); if (h && h.tF !== null && h.vis >= Math.min(.6, g.vis)) return h; I.usa = 'apoyo'; return g;      // si desde ahí no se ven con el rival, o ya lo tiene encima, mejor devolverse y pelear de a dos
+  }
+  function armaGuion(G, M, I, {nav, seVe}) {
+    if (!I || !I.usa || !nav) return null; const R = M.R, X = M.a, Y = M.de, t0 = pelea0(M), ve = (a, b) => !seVe || seVe(sube(a, OJO), sube(b, CUERPO)), tope = k => Math.min(R.t - 1, (R.cae[k] ?? 1e9) - 1), en = (k, q) => R.en(k, Math.max(0, Math.min(tope(k), q)));
+    const mira = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]), O = {X, Y, t0, usa: I.usa, fases: [], sigue: [], Z: -1, tZ: null, tCaeZ: null}, xyz = p => [p[0], p[1], p[2]], PI = {}, L = k => PI[k] = PI[k] || [], ult = k => L(k)[L(k).length - 1];
+    const real = (k, a, b) => { for (let q = a; q < b; q++) { const p = en(k, q); L(k).push([p[0], p[1], p[2], p[3]]); } };
+    const mete = (k, f, n) => { for (let i = 1; i <= n; i++) { const p = f(i), u = ult(k), d = Math.hypot(p[0] - u[0], p[1] - u[1]); L(k).push([p[0], p[1], p[2], d > .8 && d < 60 ? mira(u, p) : u[3]]); } };
+    const vuelta = Math.asin(.96), zigzag = f => Math.asin(.96 * Math.sin(f)) / vuelta;      // de un lado a otro a velocidad pareja, con la vuelta redondeada
+    // moverse mientras pelea o espera: de lado a lado frente al rival, por el eje con más piso libre. ok: dónde puede estar. cierra: cuadros en que tiene que volver a donde partió
+    let radio = 144;
+    const baile = (c, blanco, ok = () => true, cierra = 0) => {
+      const va = (x, y, m) => { let z = c[2], d = 0; for (let r = 16; r <= m; r += 16) { const h = nav.piso(c[0] + x * r, c[1] + y * r, z); if (h === null || Math.abs(h - z) > 20 || !ok([c[0] + x * r, c[1] + y * r, h])) break; z = h; d = r; } return d; }; let m = null;
+      for (let a = 0; a < 8; a++) { const g = a * Math.PI / 8, x = Math.cos(g), y = Math.sin(g), p = va(x, y, radio), n = va(-x, -y, radio), v = (p + n) * (.55 + .45 * (blanco ? Math.abs(Math.sin(g - mira(c, blanco))) : 1)); if (!m || v > m.v) m = {v, x, y, p, n}; }
+      const l = m.p + m.n; if (l < 80) return null; const medio = (m.p - m.n) / 2, aw = Math.min(28, va(-m.y, m.x, 32), va(m.y, -m.x, 32)); let T = 2 * l / (VEL * .82 / S); if (cierra) { if (cierra < T * .6) return null; T = cierra / Math.max(1, Math.round(cierra / T)); }
+      const f0 = Math.asin(Math.sin(vuelta * -medio / (l / 2)) / .96), a0 = m.p >= m.n ? f0 : Math.PI - f0; let z = c[2];
+      return i => { const f = 2 * Math.PI * i / T, s = medio + l / 2 * zigzag(a0 + f), w = aw * Math.sin(2 * f), x = c[0] + m.x * s - m.y * w, y = c[1] + m.y * s + m.x * w, h = nav.piso(x, y, z); if (h !== null && Math.abs(h - z) < 40) z += (h - z) * .35; return [x, y, z + 14 * Math.abs(Math.sin(i * Math.PI / 28))]; };
+    };
+    // si no hay espacio: vuelve por donde vino y regresa, a la velocidad en que venía
+    const rebobina = (k, atras, n, ok, cierra) => { let d = 0; const m = Math.min(56, atras.length - 1); while (d < m && dist(atras[d], atras[d + 1]) < 45 && (d < 8 || !ok || ok(atras[d + 1]))) d++; if (d < 6) return i => atras[0]; const T = cierra ? n / Math.max(1, Math.round(n / (2 * d))) : 2 * d, amp = cierra ? Math.min(d, T / 2) : d; return i => { const s = amp * (1 - zigzag(Math.PI / 2 + 2 * Math.PI * i / T)) / 2, a = Math.floor(s), q = s - a, u = atras[a], v = atras[Math.min(d, a + 1)]; return [0, 1, 2].map(j => u[j] + (v[j] - u[j]) * q); }; };
+    const muevete = (k, hasta, blanco, ok) => { const n = Math.ceil(hasta) - L(k).length + 1; if (n <= 0) return; const c = xyz(ult(k)); mete(k, baile(c, blanco, ok) || rebobina(k, L(k).slice(-60).reverse(), n, ok), n); };
+    // la pelea: todos se mueven a la vez; si así dejan de verse, se mueven menos. quien: [jugador, hacia dónde mira, dónde puede estar]; contra: al que le disparan los otros
+    const combate = (hasta, quien, contra) => {
+      const ini = quien.map(q => L(q[0]).length); let m = null;
+      for (radio of [144, 96, 64, 48]) {
+        quien.forEach((q, i) => { L(q[0]).length = ini[i]; muevete(q[0], hasta, q[1], q[2]); }); const t0 = Math.max(...ini) - 1; let v = 1;
+        for (const [k] of quien) if (k !== contra) { let n = 0, s = 0; for (let t = t0; t < hasta; t += 4) { n++; if (ve(pos(k, t), pos(contra, t))) s++; } if (n) v = Math.min(v, s / n); }
+        if (!m || v > m.v + .04) m = {v, l: quien.map(q => L(q[0]).slice())}; if (v >= .9) break;
+      }
+      quien.forEach((q, i) => { PI[q[0]] = m.l[i]; }); radio = 144; if (O.vis === undefined) O.vis = m.v;
+    };
+    const corta = k => (t => { L(k).length = Math.max(1, Math.min(L(k).length, Math.ceil(t) + 1)); });
+    // correr a un lugar desde donde está
+    const anda = (k, p, max = 9 * S) => { const a = xyz(ult(k)), r = nav.ruta(nav.cerca(...a), nav.cerca(...p)); if (!r.length) return null; const c = correr(a, r, nav), t = L(k).length - 1; mete(k, c.en, Math.min(max, Math.ceil(c.dur))); return {k, c, t0: t, t1: t + c.dur}; };
+    const lugares = nav.buena.map(i => nav.P[i]);
+    const busca = (vale, puntos, ok, n = 70) => { const l = []; for (const p of lugares) if (vale(p)) l.push([puntos(p), p]); l.sort((a, b) => a[0] - b[0]); for (let i = 0; i < l.length && i < n; i++) if (ok(l[i][1])) return l[i][1]; return null; };
+    const pos = (k, t) => { const l = L(k), x = Math.max(0, Math.min(l.length - 1, t)), a = Math.floor(x), u = l[a], v = l[Math.min(l.length - 1, a + 1)], q = x - a; return Math.abs(u[0] - v[0]) + Math.abs(u[1] - v[1]) > 90 ? u : [u[0] + (v[0] - u[0]) * q, u[1] + (v[1] - u[1]) * q, u[2] + (v[2] - u[2]) * q, u[3]]; };
+    O.pos = O.resto = pos; O.vida = (k, t) => R.hp(k, Math.min(O.q0 + t, M.q - 1));
+    const pelea = (menos = 0) => { const hp = Math.max(40, Math.max(60, Y >= 0 ? R.hp(Y, t0) : 300) - menos); O.hp = hp; O.dPelea = Math.max(1.5, Math.min(2.8, hp / 86)) * S; O.tCae = O.tF + O.dPelea; O.vidaY = t => t < O.tF ? hp : Math.max(0, hp * (1 - (t - O.tF) / O.dPelea)); O.arma = (a, b) => PVP[zona(dist(a, b))].usa[0]; };
+    const golpea = v0 => { const v = O.vida; O.vida = (k, t) => k === X && t > O.tF ? Math.max(Math.min(v0, 25), v0 - 38 * (Math.min(t, O.tCae) - O.tF) / S) : v(k, Math.min(t, O.tF)); };      // el rival también pega: 38 de daño por segundo, lo normal a media distancia (PVP)
+    let Xp, Ap;                                            // dónde pelean los dos
+
     if (I.usa === 'gira') {
       const A = I.gira.k; let c = t0, m = -1; for (let z = t0; z < M.q; z += 3) { let n = 0; for (const w of [-6, 0, 6]) { const y = en(Y, z + w); n += (ve(en(A, z + w), y) ? 1 : 0) + (ve(en(X, z + w), y) ? 1 : 0); } if (n > m) { m = n; c = z; } }
-      const q0 = Math.max(0, c - 2.5 * S), yc = en(Y, c), L = {[Y]: tramo(Y, c, p => ve(en(A, c), p) && ve(en(X, c), p)), [X]: tramo(X, c, p => ve(p, yc)), [A]: tramo(A, c, p => ve(p, yc))}; O.A = A; O.q0 = q0; O.tF = c - q0; O.vida = (k, t) => R.hp(k, Math.min(q0 + t, t0 - 1)); pelea();
-      O.pos = (k, t) => t < O.tF ? en(k, q0 + t) : vaiven(k, c, t - O.tF, L[k]);
+      const q0 = Math.max(0, c - 2.5 * S), yc = en(Y, c); O.A = A; O.q0 = q0; O.tF = c - q0; O.vida = (k, t) => R.hp(k, Math.min(q0 + t, t0 - 1)); pelea(); golpea(O.vida(X, O.tF));
+      for (const k of [X, A, Y]) real(k, q0, c + 1); Xp = xyz(en(X, c)); Ap = xyz(en(A, c));
+      combate(O.tCae, [[X, yc, p => ve(p, yc)], [A, yc, p => ve(p, yc)], [Y, Xp, p => ve(Ap, p) && ve(Xp, p)]], Y);
       O.fases = [{t: 0, f: 'ya'}, {t: O.tF, f: 'fuego'}, {t: O.tCae, f: 'fin'}];
     } else if (I.usa === 'apoyo') {
       const A = I.apoyo.k, medio = Math.round(t0 + (M.q - t0) / 2); O.A = A;
@@ -186,7 +223,7 @@
       let tm = medio, cX = t0, listo = false; const zs = []; for (let z = t0; z < M.q; z += 3) zs.push(z); zs.sort((a, b) => Math.abs(a - medio) - Math.abs(b - medio));
       for (const z of [medio, ...zs]) { const y = en(Y, z); if (!ve(I.apoyo.punto, y)) continue; const x = zs.filter(w => [-4, 0, 4].every(v => ve(en(X, w + v), y))).sort((a, b) => a - b)[0]; if (x === undefined) continue; tm = z; cX = x; listo = true; break; }
       if (!listo) cX = zs.find(w => ve(en(X, w), en(Y, medio))) ?? t0;
- let td = I.ini, c = correr(I.apoyo.de, I.apoyo.ruta, nav), de = I.apoyo.de;
+      let td = I.ini, c = correr(I.apoyo.de, I.apoyo.ruta, nav), de = I.apoyo.de;
       for (let v = 0; v < 3; v++) {                        // parte lo más tarde que se puede, para llegar justo a la pelea
         const q = Math.round(Math.max(I.ini, tm - c.dur - 6)); if (q <= td + 3) break; const p = R.en(A, q).slice(0, 3), ruta = nav.ruta(nav.cerca(...p), nav.cerca(...I.apoyo.punto)); if (!ruta.length || ruta.some(t => t.t === 'portal') && !I.apoyo.ruta.some(t => t.t === 'portal')) break;
         const n = correr(p, ruta, nav); if (q + n.dur > tm + .5 * S) break; td = q; c = n; de = p;
@@ -194,33 +231,63 @@
       I.apoyo.s = c.dur / S; const q0 = Math.max(0, td - 1.2 * S), tP = td - q0, tL = tP + c.dur; O.q0 = q0; O.camino = c; O.tP = tP; O.tL = tL; O.de = de;
       // el que cayó espera en el último lugar donde el rival no lo veía y todavía no le habían pegado; si siempre estuvo a la vista, se queda antes del primer golpe
       const sano = R.hp(X, q0) - 25; let th = null, tope0 = q0; for (let q = q0; q < t0 - 3; q += 2) { const a = R.en(X, q), b = R.en(Y, q), v = ve(b, a); if (R.hp(X, q) < sano || v && dist(a, b) < 500) break; tope0 = q; if (!v) th = q; }
-      O.tapado = th !== null; th = Math.max(q0, (th ?? tope0) - 4);
-      const Yp = en(Y, tm);
-      const LX = tramo(X, cX, p => ve(p, Yp)), LY = tramo(Y, tm, p => ve(I.apoyo.punto, p) && ve(en(X, cX), p));
+      O.tapado = th !== null; th = Math.max(q0, (th ?? tope0) - 4); const Xh = xyz(en(X, th)); Xp = xyz(en(X, cX)); Ap = I.apoyo.punto;
+      // cuándo el rival queda a la vista del que espera: la pelea parte ahí, y mientras no llega el apoyo, el rival sigue en lo suyo un poco antes
+      let q1 = tm; for (let q = q0; q < tm; q += 2) { const y = en(Y, q); if (dist(y, Xh) < 800 && ve(y, Xh)) { q1 = q; break; } }
+      for (let z = q1; z < tm; z += 3) { const y = en(Y, z); if (ve(Ap, y) && ve(Xp, y) && dist(y, Xp) < 900 && dist(y, Xp) > 120) { tm = z; break; } } const qy = Math.max(q0, Math.min(tm, q1 - 6)), Yp = xyz(en(Y, tm));
       // de ahí entra derecho a la pelea; si lo que hizo de verdad era igual de corto, repite su propio recorrido
-      const Xh = en(X, th).slice(0, 3), Xp = en(X, cX).slice(0, 3), rX = nav.ruta(nav.cerca(...Xh), nav.cerca(...Xp)), dX = dist(Xh, Xp) < 40 ? null : rX.length && !rX.some(z => z.t === 'portal') ? correr(Xh, [...rX.slice(0, -1), {p: Xp, t: rX[rX.length - 1].t === 'anda' ? 'anda' : 'salta'}], nav) : null, recto = dX && dX.dur < (cX - th) * .85 ? dX : null;
-      const lead = recto ? recto.dur : cX - th, tS = Math.max(th - q0, Math.max(tL, tm - q0) - lead); O.tF = tS + lead; O.espera = tS - (th - q0) > 12; pelea();
-      const n = [-(Yp[1] - I.apoyo.punto[1]), Yp[0] - I.apoyo.punto[0]], ln = Math.hypot(...n) || 1, lado = [1, -1].map(z => { for (const w of [46, 26]) { const p = [I.apoyo.punto[0] + n[0] / ln * w * z, I.apoyo.punto[1] + n[1] / ln * w * z, I.apoyo.punto[2]], h = nav.piso(...p); if (h !== null && Math.abs(h - p[2]) < 24 && ve(p, Yp)) return w; } return 0; });
-      const corre = t => c.en(t - tP), quieto = t => {                // esquiva de lado a lado; si hay una pared, solo hacia el lado libre; si no cabe, un poco adelante y atrás por donde vino
-        const z = t - tL, [u, v] = lado; if (!u && !v) return c.en(c.dur - 5 * (1 - Math.cos(z / 11))); const s = u && v ? Math.sin(z / 13) : (1 - Math.cos(z / 13)) / 2 * (u ? 1 : -1), w = s >= 0 ? u : v; return [I.apoyo.punto[0] + n[0] / ln * w * s, I.apoyo.punto[1] + n[1] / ln * w * s, I.apoyo.punto[2]]; };
-      const aY = mira(Xh, Yp), paso = dist(en(X, th), en(X, th - 7)) > 18 ? 0 : [18, 9].find(w => [-1, 1].every(z => { const h = nav.piso(Xh[0] - Math.sin(aY) * w * z, Xh[1] + Math.cos(aY) * w * z, Xh[2]); return h !== null && Math.abs(h - Xh[2]) < 40; })) || 0;
-      O.vida = (k, t) => R.hp(k, k === X ? Math.min(q0 + t, th) : Math.min(q0 + t, td));
-      O.pos = (k, t) => {
-        if (k === A) return t < tP ? en(A, q0 + t) : t < tL ? [...corre(t), rumbo(corre, t) ?? mira(corre(t), Yp)] : [...quieto(t), mira(quieto(t), Yp)];
-        if (k === Y) return q0 + t < tm ? en(Y, q0 + t) : vaiven(Y, tm, t - (tm - q0), LY);
-        // mientras espera no se queda de piedra: pasitos de lado, mirando hacia el rival
-        const h = th - q0; if (t < h) return en(X, q0 + t); if (t < tS) { const w = Math.min(1, (t - h) / 10) * Math.min(1, (tS - t) / 10), p = en(X, th - 7 * w * (1 - Math.cos((t - h) / 9)) / 2), z = paso * w * Math.sin((t - h) / 8); return [p[0] - Math.sin(aY) * z, p[1] + Math.cos(aY) * z, p[2], aY]; } if (t < O.tF) return recto ? (f => [...f(t), rumbo(f, t) ?? mira(Xh, Xp)])(z => recto.en(z - tS)) : en(X, th + (t - tS)); return vaiven(X, cX, t - O.tF, LX);
-      };
-      O.fases = [{t: 0, f: 'espera'}, {t: tP, f: 'parte'}, {t: O.tF, f: 'fuego'}, {t: O.tCae, f: 'fin'}].filter((x, i, l) => !i || x.t > l[i - 1].t + 4);
+      const rX = nav.ruta(nav.cerca(...Xh), nav.cerca(...Xp)), dX = dist(Xh, Xp) < 40 ? null : rX.length && !rX.some(z => z.t === 'portal') ? correr(Xh, [...rX.slice(0, -1), {p: Xp, t: rX[rX.length - 1].t === 'anda' ? 'anda' : 'salta'}], nav) : null, recto = dX && dX.dur < (cX - th) * .85 ? dX : null;
+      const lead = recto ? Math.ceil(recto.dur) : cX - th, tS = Math.ceil(Math.max(th - q0, Math.max(tL, tm - q0) - lead)), espera = tS - (th - q0); O.tF = tS + lead; O.espera = espera > 12; pelea(); O.vida = (k, t) => R.hp(k, k === X ? Math.min(q0 + t, th) : Math.min(q0 + t, td)); golpea(O.vida(X, 1e9));
+      real(A, q0, td + 1); mete(A, i => c.en(i), Math.ceil(c.dur));
+      real(X, q0, th + 1);
+      if (espera > 0) {                                    // mientras espera se devuelve a cubrirse y regresa, justo a tiempo para entrar
+        const atras = []; for (let j = 0; j <= 56 && th - j >= 0; j++) atras.push(xyz(en(X, th - j))); let l = 0; for (let j = 1; j < atras.length && dist(atras[j], atras[j - 1]) < 45; j++) l += dist(atras[j], atras[j - 1]); const yh = xyz(en(Y, Math.min(tm, q0 + tS - espera / 2)));
+        mete(X, espera > 24 && l < 130 && baile(Xh, Yp, p => O.tapado ? !ve(yh, p) : true, espera) || rebobina(X, atras, espera, null, true), espera);
+      }
+      if (recto) mete(X, recto.en, lead); else real(X, th + 1, cX + 1);
+      real(Y, q0, qy + 1); const pausa = Math.round(O.tF - (tm - q0));
+      if (pausa > 0) { const y = xyz(ult(Y)), atras = []; for (let j = 0; j <= 56 && qy - j >= 0; j++) atras.push(xyz(en(Y, qy - j))); mete(Y, pausa > 24 && baile(y, Xh, p => !ve(p, Xh), pausa) || rebobina(Y, atras, pausa, null, true), pausa); }
+      real(Y, qy + 1, tm + 1);
+      // si el rival ya lo tenía encima, no puede esperar tapado: se defiende hasta que llega el compañero, y los dos pierden vida (roce: segundos que llevan disparándose)
+      const roce = [0]; for (let t = 1; t <= O.tF; t++) { const x = pos(X, t), y = pos(Y, t); roce.push(roce[t - 1] + (dist(x, y) < 420 && ve(y, x) ? 1 / S : 0)); } O.encima = roce[roce.length - 1] * S; O.aguanta = O.encima > 24;
+      if (O.aguanta) { const en1 = t => roce[Math.max(0, Math.min(roce.length - 1, Math.floor(t)))], v0 = Math.max(60, R.hp(Y, t0)), x0 = O.vida(X, 1e9), va = O.vida, tot = en1(1e9); pelea(25 * tot); const vy = O.vidaY; O.vidaY = t => t < O.tF ? Math.max(40, v0 - 25 * en1(t)) : vy(t); O.roza = t => t < O.tF && en1(t + 1) > en1(t - 1); O.vida = (k, t) => k !== X ? va(k, t) : t < O.tF ? Math.max(Math.min(x0, 40), va(X, t) - 25 * en1(t)) : Math.max(Math.min(x0, 25), Math.max(Math.min(x0, 40), x0 - 25 * tot) - 38 * (Math.min(t, O.tCae) - O.tF) / S); }
+      combate(O.tCae, [[A, Yp, p => ve(p, Yp)], [X, Yp, p => ve(p, Yp)], [Y, Xp, p => ve(Ap, p) && ve(Xp, p)]], Y);
+      O.fases = [{t: 0, f: 'espera'}, {t: tP, f: 'parte'}, {t: O.tF, f: 'fuego'}, {t: O.tCae, f: 'fin'}];
     } else {
-      const A = I.atras.con, c = correr(I.atras.de, I.atras.ruta, nav), q0 = Math.max(0, I.ini - .8 * S), tP = I.ini - q0, tL = tP + c.dur; Object.assign(O, {A, q0, camino: c, tP, tL, de: I.atras.de, tF: null, tCae: null, fin: Math.round(tL + 2.4 * S), hp: null, vida: (k, t) => R.hp(k, Math.min(q0 + t, k === X ? I.ini : M.q - 1))});
-      const corre = t => c.en(t - tP), qL = q0 + tL, B = en(A, qL), L = {[A]: tramo(A, qL), [Y]: tramo(Y, qL)};
-      O.pos = (k, t) => { if (k === X) return t < tP ? en(X, q0 + t) : t < tL ? [...corre(t), rumbo(corre, t) ?? 0] : [...c.en(c.dur - 4 * (1 - Math.cos((t - tL) / 12))).slice(0, 3), mira(I.atras.punto, en(Y, qL))]; const p = q0 + t < qL ? en(k, q0 + t) : vaiven(k, qL, t - tL, L[k]); return k === A && t >= tL ? [p[0], p[1], p[2], mira(B, en(Y, qL))] : p; };
-      O.fases = [{t: 0, f: 'nosolo'}, {t: tP, f: 'vuelve'}, {t: tL, f: 'juntos'}].filter((x, i, l) => !i || x.t > l[i - 1].t + 4);
+      const A = I.atras.con, c = correr(I.atras.de, I.atras.ruta, nav), q0 = Math.max(0, I.ini - .8 * S), tP = I.ini - q0, tL = tP + c.dur, qL = Math.min(M.q - 1, Math.round(q0 + tL)); Object.assign(O, {A, q0, camino: c, tP, tL, de: I.atras.de, tF: null, tCae: null, hp: null}); O.vida = (k, t) => R.hp(k, Math.min(q0 + t, k === X ? I.ini : M.q - 1));
+      real(X, q0, I.ini + 1); mete(X, c.en, Math.ceil(c.dur)); real(A, q0, qL + 1); real(Y, q0, qL + 1); Xp = xyz(ult(X)); Ap = xyz(ult(A));
+      if (dist(Ap, Xp) > 420) { const p = busca(p => dist(p, Xp) > 130 && dist(p, Xp) < 330, p => dist(p, Ap), () => true); if (p && anda(A, p, 4 * S)) Ap = xyz(ult(A)); }      // el compañero también se acerca
+      const lim = tL + 6 * S; muevete(X, lim, null, p => dist(p, Xp) < 150); muevete(A, lim, null, p => dist(p, Ap) < 150);
+      anda(Y, Xp, 7 * S);                                  // el rival viene a buscarlo y se encuentra con los dos
+      let n = 0; for (let t = Math.ceil(tL) + 10; t < Math.min(lim, L(Y).length - 1); t += 2) { const y = pos(Y, t), a = ve(pos(A, t), y), x = ve(pos(X, t), y); n = a && x ? n + 1 : 0; if (n >= 3 || (a || x) && dist(y, Xp) < 260) { O.tF = t; break; } }
+      if (O.tF !== null) { pelea(); golpea(O.vida(X, 1e9)); const y = xyz(pos(Y, O.tF)); Xp = xyz(pos(X, O.tF)); Ap = xyz(pos(A, O.tF)); [X, A, Y].forEach(k => corta(k)(O.tF)); combate(O.tCae, [[X, y, p => ve(p, y)], [A, y, p => ve(p, y)], [Y, Xp, p => ve(Ap, p) && ve(Xp, p)]], Y); }
+      O.fases = [{t: 0, f: 'nosolo'}, {t: tP, f: 'vuelve'}, {t: tL, f: 'juntos'}, ...(O.tF !== null ? [{t: O.tF, f: 'fuego'}, {t: O.tCae, f: 'fin'}] : [])];
     }
-    O.resto = (k, t) => O.q0 + t < M.q - 1 ? en(k, O.q0 + t) : vaiven(k, M.q - 1, O.q0 + t - M.q + 1, O.L[k] = O.L[k] || tramo(k, M.q - 1));      // los demás: su recorrido real, y después se quedan por ahí
+
+    // los demás: su recorrido real hasta que la jugada cambia; después, los compañeros van a apoyar y los rivales se cubren
+    const A = O.A, mio = G.J[X].lado, act = [X, A, Y], tM = Math.max(0, M.q - 1 - O.q0), otros = R.ids.filter(k => !act.includes(k) && R.vivo(k, O.q0)), vivos = otros.filter(k => R.vivo(k, M.q - 1)), tomado = [Xp, Ap], libre = (p, d = 140) => tomado.every(o => dist(o, p) > d), base = O.tCae ?? O.tL + 3 * S;
+    for (const k of otros) {
+      real(k, O.q0, O.q0 + tM + 1); if (!vivos.includes(k)) continue; const a = xyz(ult(k)); let p = null;
+      if (G.J[k].lado === mio) { if (dist(a, Xp) > 520) p = busca(p => { const d = dist(p, Xp); return d > 170 && d < 520 && libre(p); }, p => dist(p, a), () => true); }
+      else p = busca(p => { const d = dist(p, a); return d > 140 && d < 900 && libre(p); }, p => Math.abs(dist(p, a) - 380), p => !ve(Xp, p) && !ve(Ap, p));
+      if (p) { anda(k, p, 7 * S); tomado.push(p); } const c = xyz(ult(k)); muevete(k, base + .4 * S, null, p => dist(p, c) < 150);
+    }
+    // cae el rival y no se quedan mirando: van juntos por el siguiente
+    const riv = vivos.filter(k => G.J[k].lado !== mio); let fin = Math.ceil(base + 1.6 * S);
+    if (O.tCae !== null && riv.length) {
+      const t1 = O.tCae + 8, xa = xyz(pos(X, t1)), Z = riv.map(k => ({k, d: dist(pos(k, t1), xa)})).sort((a, b) => a.d - b.d)[0].k, zc = xyz(pos(Z, t1)), puesto = []; O.Z = Z;
+      const cerco = (k, d0, d1, sep) => { const a = xyz(pos(k, t1)); return busca(p => { const d = dist(p, zc); return d > d0 && d < d1 && puesto.every(o => dist(o, p) > sep); }, p => dist(p, a) + .3 * Math.abs(dist(p, zc) - 430), p => ve(p, zc)) || zc; };
+      for (const k of [X, A, ...vivos.filter(k => G.J[k].lado === mio)]) { const yo = k === X || k === A, t = yo ? t1 : t1 + 10; muevete(k, t, zc); corta(k)(t); const p = cerco(k, yo ? 240 : 330, yo ? 720 : 950, yo ? 150 : 130); puesto.push(p); const s = anda(k, p, 8 * S); if (s && yo) O.sigue.push(s); muevete(k, O.tCae + 9 * S, zc, p => ve(p, zc)); }
+      muevete(Z, O.tCae + 9 * S, null, p => dist(p, zc) < 170);
+      let n = 0; for (let t = Math.ceil(O.tCae + 2.1 * S); t < O.tCae + 7 * S; t += 2) { const z = pos(Z, t); n = ve(pos(X, t), z) && ve(pos(A, t), z) ? n + 1 : 0; if (n >= 3) { O.tZ = t; break; } }
+      if (O.tZ !== null) { const z = xyz(pos(Z, O.tZ)), x = xyz(pos(X, O.tZ)), a = xyz(pos(A, O.tZ)); const v = Math.max(1, R.hp(Z, M.q - 1)), dz = Math.max(.5, Math.min(2.8, v / 86)) * S; O.tCaeZ = O.tZ + dz; O.vidaZ = t => t < O.tZ ? v : Math.max(0, v * (1 - (t - O.tZ) / dz)); fin = Math.ceil(O.tCaeZ + 1.7 * S); [X, A, Z].forEach(k => corta(k)(O.tZ)); combate(O.tCaeZ, [[X, z, p => ve(p, z)], [A, z, p => ve(p, z)], [Z, x, p => ve(x, p) && ve(a, p)]], Z); }
+      else fin = Math.ceil(O.tCae + 4.5 * S);
+      O.fases.push({t: O.tCae + .9 * S, f: 'aprietan'}); if (O.tZ !== null) O.fases.push({t: O.tZ, f: 'otra'}, {t: O.tCaeZ, f: 'fin2'});
+    }
+    O.fin = fin; for (const k of [X, A, ...vivos, ...(O.tCae === null ? [Y] : [])]) { const c = xyz(ult(k)); muevete(k, fin + 2, null, p => dist(p, c) < 150); }
+    O.vivos = vivos; O.fases = O.fases.filter((x, i, l) => !i || x.t > l[i - 1].t + 4);
     // el ángulo que de verdad se ve en la jugada, para no prometer «dos lados» cuando le pegan desde el mismo
-    if (I.usa === 'apoyo') { const zs = []; for (let t = Math.ceil(O.tF); t < O.tCae; t += 4) { const y = O.pos(Y, t), g = [O.A, X].map(k => { const p = O.pos(k, t); return Math.atan2(p[1] - y[1], p[0] - y[0]); }), d = Math.abs(g[0] - g[1]) * 180 / Math.PI; zs.push(d > 180 ? 360 - d : d); } zs.sort((a, b) => a - b); O.ang = Math.round(zs[zs.length >> 1] || 0); O.lados = O.ang >= 30; }
+    if (O.tF !== null) { const zs = []; for (let t = Math.ceil(O.tF); t < O.tCae; t += 4) { const y = pos(Y, t), g = [A, X].map(k => mira(y, pos(k, t))), d = Math.abs(g[0] - g[1]) * 180 / Math.PI; zs.push(d > 180 ? 360 - d : d); } zs.sort((a, b) => a - b); O.ang = Math.round(zs[zs.length >> 1] || 0); O.lados = O.ang >= 30; }
     O.reloj = t => Math.min(R.t - 1, O.q0 + t); O.fase = t => { let i = 0; O.fases.forEach((f, k) => { if (t >= f.t) i = k; }); return i; }; return O;
   }
 

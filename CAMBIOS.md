@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Coach Δ9: el round ya no se corta en la primera muerte y nadie se queda parado (`coach.html`, `coach.js?v=6`)**
+- «Lo que pasó» corre hasta que termina el round (antes paraba 1,75 s después de la muerte clave). Al pausar y seguir, continúa donde quedó.
+- «Lo que debieron hacer»: cada jugador tiene su recorrido completo (`armaGuion`). El que espera se cubre y vuelve, en la pelea se mueven de lado a lado, los demás compañeros van a apoyar y los otros rivales se cubren. Antes el que esperaba y el que ayudaba pasaban quietos el 35 y el 41 % del tiempo; ahora el 5 %, y en las partidas reales es el 7 %.
+- Al caer el rival la jugada sigue: van juntos por el próximo. Si el rival ya estaba encima, se muestra que se defiende mientras llega el apoyo, o que se devuelve con su compañero.
+- Los dos lados pierden vida en la simulación.
+
 **El simulador y «Jugar online» pasan al proyecto del juego RPG (`vercel.json`, `api/jugar.js`)**
 - `simulador.html`, el juego (antes `api/_beta/jugar.html`) y su motor viven ahora en el repo `ultimo-round`, carpeta `simulador/`. Las direcciones no cambian: el sitio los pide allá.
 - Siguen aquí la sesión de Steam, `stats.json`, `rounds/`, `img/`, todo `/api/` y lo que comparten varias páginas (`personajes.js`, `nivel.js`, `skill_qc.js`, `jugadas.js`, `torre.js`). Los mapas y las voces siguen en `delta9quake-recursos`.
