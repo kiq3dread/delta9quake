@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**Coach Δ9: el compañero se para donde también ve al rival (`coach.js?v=7`)**
+- En «Lo que debieron hacer», si el compañero que espera o el que llega a apoyar no veía al rival, se corre a un lugar cercano desde donde sí. Las jugadas en que uno casi no lo veía bajaron de 37 a 31, de 481.
+
 **Partidas de QuakeClub en el perfil (`simulador.html`, `stats.html`, `externas/partidas.json`, `coach.html`)**
 - Entran las 5 partidas de CA que kikedread jugó esta noche en QuakeClub (CA #2): quarantine, campgrounds, ts_ca1, overkill y trinity. Llevan la etiqueta verde «QuakeClub» y enlace a la partida original.
 - Salen solo en el perfil del jugador. No van en «Partidas», «Últimas partidas» ni en la lista de partidas reales del simulador (ahí siguen solo las externas con grabación).

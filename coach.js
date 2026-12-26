@@ -238,7 +238,7 @@
       // de ahí entra derecho a la pelea; si lo que hizo de verdad era igual de corto, repite su propio recorrido
       const rX = nav.ruta(nav.cerca(...Xh), nav.cerca(...Xp)), dX = dist(Xh, Xp) < 40 ? null : rX.length && !rX.some(z => z.t === 'portal') ? correr(Xh, [...rX.slice(0, -1), {p: Xp, t: rX[rX.length - 1].t === 'anda' ? 'anda' : 'salta'}], nav) : null, recto = dX && dX.dur < (cX - th) * .85 ? dX : null;
       const lead = recto ? Math.ceil(recto.dur) : cX - th, tS = Math.ceil(Math.max(th - q0, Math.max(tL, tm - q0) - lead)), espera = tS - (th - q0); O.tF = tS + lead; O.espera = espera > 12; pelea(); O.vida = (k, t) => R.hp(k, k === X ? Math.min(q0 + t, th) : Math.min(q0 + t, td)); golpea(O.vida(X, 1e9));
-      real(A, q0, td + 1); mete(A, i => c.en(i), Math.ceil(c.dur));
+      real(A, q0, td + 1); mete(A, i => c.en(i), Math.ceil(c.dur)); if (!ve(Ap, Yp)) { const p = busca(p => dist(p, Ap) < 360 && dist(p, Yp) > 130, p => dist(p, Ap), p => ve(p, Yp), 120); if (p) anda(A, p, 1.5 * S); }      // si justo ahí no lo ve, se corre un poco
       real(X, q0, th + 1);
       if (espera > 0) {                                    // mientras espera se devuelve a cubrirse y regresa, justo a tiempo para entrar
         const atras = []; for (let j = 0; j <= 56 && th - j >= 0; j++) atras.push(xyz(en(X, th - j))); let l = 0; for (let j = 1; j < atras.length && dist(atras[j], atras[j - 1]) < 45; j++) l += dist(atras[j], atras[j - 1]); const yh = xyz(en(Y, Math.min(tm, q0 + tS - espera / 2)));
@@ -256,9 +256,12 @@
     } else {
       const A = I.atras.con, c = correr(I.atras.de, I.atras.ruta, nav), q0 = Math.max(0, I.ini - .8 * S), tP = I.ini - q0, tL = tP + c.dur, qL = Math.min(M.q - 1, Math.round(q0 + tL)); Object.assign(O, {A, q0, camino: c, tP, tL, de: I.atras.de, tF: null, tCae: null, hp: null}); O.vida = (k, t) => R.hp(k, Math.min(q0 + t, k === X ? I.ini : M.q - 1));
       real(X, q0, I.ini + 1); mete(X, c.en, Math.ceil(c.dur)); real(A, q0, qL + 1); real(Y, q0, qL + 1); Xp = xyz(ult(X)); Ap = xyz(ult(A));
-      if (dist(Ap, Xp) > 420) { const p = busca(p => dist(p, Xp) > 130 && dist(p, Xp) < 330, p => dist(p, Ap), () => true); if (p && anda(A, p, 4 * S)) Ap = xyz(ult(A)); }      // el compañero también se acerca
-      const lim = tL + 6 * S; muevete(X, lim, null, p => dist(p, Xp) < 150); muevete(A, lim, null, p => dist(p, Ap) < 150);
+      const lim = tL + 6 * S; muevete(X, lim, null, p => dist(p, Xp) < 150);
       anda(Y, Xp, 7 * S);                                  // el rival viene a buscarlo y se encuentra con los dos
+      let yv = null; for (let t = Math.ceil(tL) + 10; t < Math.min(lim, L(Y).length - 1); t += 2) if (ve(Xp, pos(Y, t))) { yv = xyz(pos(Y, t)); break; }
+      // el compañero se para cerca y donde también vea por dónde aparece el rival
+      if (dist(Ap, Xp) > 420 || yv && !ve(Ap, yv)) { const cerca = p => dist(p, Xp) > 110 && dist(p, Xp) < 420, p = yv && busca(p => cerca(p) && dist(p, yv) > 150, p => dist(p, Ap), p => ve(p, yv), 160) || (dist(Ap, Xp) > 420 ? busca(cerca, p => dist(p, Ap), () => true) : null); if (p && anda(A, p, 4 * S)) Ap = xyz(ult(A)); }
+      muevete(A, lim, null, p => dist(p, Ap) < 150 && (!yv || ve(p, yv)));
       let n = 0; for (let t = Math.ceil(tL) + 10; t < Math.min(lim, L(Y).length - 1); t += 2) { const y = pos(Y, t), a = ve(pos(A, t), y), x = ve(pos(X, t), y); n = a && x ? n + 1 : 0; if (n >= 3 || (a || x) && dist(y, Xp) < 260) { O.tF = t; break; } }
       if (O.tF !== null) { pelea(); golpea(O.vida(X, 1e9)); const y = xyz(pos(Y, O.tF)); Xp = xyz(pos(X, O.tF)); Ap = xyz(pos(A, O.tF)); [X, A, Y].forEach(k => corta(k)(O.tF)); combate(O.tCae, [[X, y, p => ve(p, y)], [A, y, p => ve(p, y)], [Y, Xp, p => ve(Ap, p) && ve(Xp, p)]], Y); }
       O.fases = [{t: 0, f: 'nosolo'}, {t: tP, f: 'vuelve'}, {t: tL, f: 'juntos'}, ...(O.tF !== null ? [{t: O.tF, f: 'fuego'}, {t: O.tCae, f: 'fin'}] : [])];
