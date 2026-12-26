@@ -4,8 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
-**Partidas de QuakeClub en «Partidas» y en el perfil (`stats.html`, `externas/partidas.json`, `coach.html`)**
+**Partidas de QuakeClub en el perfil (`simulador.html`, `stats.html`, `externas/partidas.json`, `coach.html`)**
 - Entran las 5 partidas de CA que kikedread jugó esta noche en QuakeClub (CA #2): quarantine, campgrounds, ts_ca1, overkill y trinity. Llevan la etiqueta verde «QuakeClub» y enlace a la partida original.
+- Salen solo en el perfil del jugador. No van en «Partidas», «Últimas partidas» ni en la lista de partidas reales del simulador (ahí siguen solo las externas con grabación).
 - Campo nuevo `suma`: las huellas de los jugadores a quienes esa partida les cuenta en el perfil (ganadas y perdidas, kills, muertes, daño, precisión, armas, medallas y últimas 5). Lo suma el navegador (`sumarExternas`), así que `stats.json` no se toca.
 - No entran a récords, líderes por partida, MVP de la semana ni kpis. Tampoco cambian el skill: ese ya usa las últimas 100 de QuakeClub y contarlas aquí las duplicaría.
 - Todavía sin grabación: «Ver esta pelea animada» las recrea con los números reales y movimientos simulados. El Coach solo lista las externas que tienen grabación (`visto`).

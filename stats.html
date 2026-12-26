@@ -1038,11 +1038,10 @@ const topWeapon = (k, min = 10) => PLAYERS.filter(p => p.weapons?.[k]?.kills >= 
 // Modos del servidor Multi-Mod: cada pestaña muestra solo lo de ese modo (ELO de QuakeClub de ese modo)
 const MODES = [['ca','CA'],['ctf','CTF'],['duel','DUEL'],['ra3','RA3']];
 let modo = 'ca', PLAYERS = [], MATCHES = [];
-// Partidas de QuakeClub (externas/partidas.json con `suma`; ver DATOS.md): salen en Partidas y suman en el perfil de las cuentas de `suma`.
+// Partidas de QuakeClub (externas/partidas.json con `suma`; ver DATOS.md): salen y suman solo en el perfil de las cuentas de `suma`, no en Partidas.
 // No entran a MATCHES: los récords, el MVP de la semana y los kpis siguen siendo de nuestros servidores.
 let EXT = [];
 const porFecha = (a, b) => Date.parse(b.date) - Date.parse(a.date);
-const listaPartidas = () => [...MATCHES, ...EXT.filter(m => m.mode === modo)].sort(porFecha);
 const extDe = p => p.sh ? EXT.filter(m => m.suma.includes(p.sh)) : [];
 function sumarExternas(l) {
   EXT = (l || []).filter(m => Array.isArray(m.suma) && m.suma.length); D9IDS.partidas(EXT, D.__sh2name || {});
@@ -1243,7 +1242,7 @@ function vInicio() {
       return `<a class="box warma" href="#p-${p.id}" style="--wc:${WCOL[k]}"><span class="wa-t"><i>${wicon(k,34)}</i><b>${esc(W()[k])}</b></span><span class="wa-j">${av(p.name)}<b>${esc(p.name)}</b></span><span class="wa-k">${skL(p)}${psR(p.name)}</span><span class="wa-v">${pct(a)}<small>${nf(p.weapons[k].kills)} kills</small></span><span class="wa-b"><i style="width:${Math.min(100, a)}%"></i></span></a>`; }).join('')}</div></section>
   ${modo === 'ca' ? botPromo() : ''}
   <section class="sec"><h2>Últimas partidas <small><a href="#partidas" class="muted">ver todas →</a></small></h2>
-    <div class="matches">${listaPartidas().slice(0,5).map(m => m.mode==='ra3' ? ra3Card(m) : matchRow(m)).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()}.</div>`}</div></section>
+    <div class="matches">${MATCHES.slice(0,5).map(m => m.mode==='ra3' ? ra3Card(m) : matchRow(m)).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()}.</div>`}</div></section>
   ${styleTable()}`;
 }
 
@@ -1392,9 +1391,8 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
 let NPART = 20;                      // partidas a la vista; el botón trae 20 más (dibujarlas todas de una vez ponía lento el celular)
 document.addEventListener('click', e => { if (e.target.closest('.vmas')) { NPART += 20; const y = scrollY; render(); scrollTo(0, y); } });
 function vPartidas() {
-  const L = listaPartidas();
-  return `<section class="sec view"><h2>Partidas <small>últimas ${L.length} · toca una para ver el detalle</small></h2>
-    <div class="mcards">${L.slice(0, NPART).map(matchCard).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores.</div>`}</div>${L.length > NPART ? `<button type="button" class="vmas">Ver más partidas <small>quedan ${L.length - NPART}</small></button>` : ''}</section>`;
+  return `<section class="sec view"><h2>Partidas <small>últimas ${MATCHES.length} · toca una para ver el detalle</small></h2>
+    <div class="mcards">${MATCHES.slice(0, NPART).map(matchCard).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores.</div>`}</div>${MATCHES.length > NPART ? `<button type="button" class="vmas">Ver más partidas <small>quedan ${MATCHES.length - NPART}</small></button>` : ''}</section>`;
 }
 
 // Con equipos, el resultado va una sola vez, junto al nombre del equipo; la columna «Resultado» queda para RA3 y todos contra todos.
@@ -1559,7 +1557,7 @@ function vMatch(id) {
   all.forEach(j => Object.entries(j.weapons||{}).forEach(([k,w]) => { (wt[k] ||= []).push({name:j.name, ...w}); }));
   const bestW = Object.entries(wt).map(([k,l]) => [k, l.filter(x=>x.dmg>0).sort((a,b)=>b.acc-a.acc)[0]]).filter(x=>x[1]);
   return `<section class="view">
-    <a class="back" href="#partidas">← Partidas</a>
+    ${m.externa && m.suma ? `<a class="back" href="#p-${(D.players.find(p => p.sh === m.suma[0]) || {}).id}">← Perfil</a>` : '<a class="back" href="#partidas">← Partidas</a>'}
     <div class="head"><div>
         <div class="eyebrow">${fecha(m.date)} · ${esc(m.server)} · ${esc((m.mode||'').toUpperCase())} · ${dur(m.duration)}</div>
         <h1 style="text-transform:capitalize">${esc(m.map)}</h1></div>
