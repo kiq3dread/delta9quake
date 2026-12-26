@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**Servidor Privado: Ver partida, Coach, mejor jugada y round por round (`rounds/`)**
+- Las partidas de Clan Arena del Privado ya tienen lo mismo que las de los otros servidores, y también cuentan para Agilidad. Entran las 5 del 25-12 (deadandgone, thunderstruck, campgrounds, overkill y hiddenfortress).
+- Salen de las demos que graba el propio servidor, una por jugador. Las lee `demos_web.py` (PC del clan, junto a `rounds_web.py`). No cambia nada en el servidor ni en las páginas.
+- Comparado con 2 partidas de Amistosos que tenían grabación y demos: los 36 rounds dan el mismo ganador, las mismas kills y las mismas armas. En las 5 del Privado, kills, muertes y daño hecho calzan con el total oficial (el telefrag se suma aparte).
+- La medalla Accuracy no va en el detalle por round de estas partidas: la demo y las estadísticas del juego se la dan a jugadores distintos.
+
 **Coach Δ9: la pizarra marca lo bueno y lo malo sobre la grabación real (`coach.html`, `coach.js?v=9`)**
 - Lo pidió Enrique, en vez de la jugada simulada. Cada round muestra hasta 5 momentos, en verde (bien) o rojo (mal): vengar, pegar de a dos, primera kill, apretar con ventaja, arma justa, caer solo, nadie ayuda, apoyo tapado, el rival se va vivo, esperar con ventaja, arma equivocada. En 1 contra 1: quién pega primero, la vida a los 5 s, el arma y cómo termina.
 - En cada momento el video baja a cámara lenta (no se detiene) y dibuja trazos a mano sobre el mapa: círculos, flechas, segundos de distancia. Nadie se mueve distinto de como se movió. La letra es Kalam (licencia OFL, `fonts/kalam-700.woff2`).
