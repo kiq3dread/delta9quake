@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**Mapa ts_ca1 («Fly on Rocket») en la partida de QuakeClub, y la lista de mapas siempre al día (`simulador.html`, en `ultimo-round`)**
+- El PC del clan ya dibujó ts_ca1: la partida 900004 se ve con el mapa real y en primera persona, y el mapa queda en la lista del simulador.
+- El navegador guardaba `mapas/indice.json` hasta 1 hora, así que un mapa recién publicado seguía saliendo como piso simple. Ahora el simulador pregunta cada vez si la lista cambió; si no cambió, no la vuelve a bajar.
+
 **Servidor Privado: Ver partida, Coach, mejor jugada y round por round (`rounds/`)**
 - Las partidas de Clan Arena del Privado ya tienen lo mismo que las de los otros servidores, y también cuentan para Agilidad. Entran las 5 del 25-12 (deadandgone, thunderstruck, campgrounds, overkill y hiddenfortress).
 - Salen de las demos que graba el propio servidor, una por jugador. Las lee `demos_web.py` (PC del clan, junto a `rounds_web.py`). No cambia nada en el servidor ni en las páginas.
