@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**Coach Δ9: la pizarra marca lo bueno y lo malo sobre la grabación real (`coach.html`, `coach.js?v=9`)**
+- Lo pidió Enrique, en vez de la jugada simulada. Cada round muestra hasta 5 momentos, en verde (bien) o rojo (mal): vengar, pegar de a dos, primera kill, apretar con ventaja, arma justa, caer solo, nadie ayuda, apoyo tapado, el rival se va vivo, esperar con ventaja, arma equivocada. En 1 contra 1: quién pega primero, la vida a los 5 s, el arma y cómo termina.
+- En cada momento el video baja a cámara lenta (no se detiene) y dibuja trazos a mano sobre el mapa: círculos, flechas, segundos de distancia. Nadie se mueve distinto de como se movió. La letra es Kalam (licencia OFL, `fonts/kalam-700.woff2`).
+- Los momentos salen en la lista del round y en la barra de tiempo; al tocarlos, el video va ahí. «Ver sin pizarra» lo pasa de corrido.
+- El cálculo está en `D9COACH.momentos` (`coach.js`); los textos y el dibujo, en `coach.html`.
+
 **Coach Δ9: se quita «Lo que debieron hacer» (`coach.html`, `coach.js?v=9`)**
 - Lo pidió Enrique. Salen el botón, la jugada simulada y el texto de cada round. Queda solo lo que pasó de verdad: la grabación, el diagnóstico, los duelos, los dúos y el plan. Los 1 contra 1 mantienen «Para la próxima» (consejos de arma y distancia).
 - Se borró el código que solo servía para eso (`ideal`, `guion`, `correr` en `coach.js`), y el Coach ya no carga `pisos.js`. Si algún día se quiere revisar, está en el commit 26f1706.

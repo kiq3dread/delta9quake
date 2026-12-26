@@ -2,6 +2,7 @@
    No dibuja nada: recibe los datos y devuelve números y textos. Las medidas salen de las partidas grabadas en los servers de Delta 9 (ver REF).
    D9COACH.lee(m, d) -> partida · .equipo(partida, lado) -> análisis del equipo
    D9COACH.duos(ids, [partidas]) -> parejas y quién entra primero · .tactica(partida, lado) -> cómo hicieron las jugadas de equipo (TAC: lo medido)
+   D9COACH.momentos(partida, análisis, round, lado, {ve, tac}) -> lo bueno y lo malo de ese round, para marcarlo sobre la grabación
    D9COACH.armas(partida, k) -> con qué disparó en cada distancia (PVP: lo que rinde cada arma) · .duelo(partida, lado) -> análisis de un 1 contra 1
    Tiempos en cuadros (40 por segundo); distancias en unidades del juego. */
 (function () {
@@ -224,5 +225,57 @@
     return O;
   }
 
-  window.D9COACH = {TAC, tactica, PVP, ZONAS, zona, armas, malArma, duelo, lee, equipo, duos, dist, seg, num, pct, REF, S, VEL, CERCA, COBRO, DOBLE};
+  // ---------- lo bueno y lo malo de un round, para marcarlo en la pizarra ----------
+  const OJO = 50, CUERPO = 28, sube = (p, h) => [p[0], p[1], p[2] + h];
+  // Solo sale de lo que pasó de verdad. Cada momento: {tipo, bien, q: cuadro en que pasa, ks: los que importan, y lo suyo}. ve(a, b): si hay algo tapando entre dos lugares (el mapa en 3D).
+  // pr: qué tan importante es; se muestran los más importantes, sin que queden amontonados.
+  const MAXMO = 5, LARGO = 34;                             // momentos por round; cuadros que dura cada uno en pantalla (va en cámara lenta)
+  const ANTES = 6;                                         // parte un poco antes, para ver cómo pasa; el dibujo empieza cuando ya pasó
+  const mala = (G, k, R, q0, q1) => { const m = malArma(G, k, R, q0, q1); if (!m) return null; const t = tirosDe(G, R).filter(x => x.k === k && x.w === m.w && zona(x.d) === m.z && x.q >= q0 && x.q <= q1), u = t[t.length - 1]; return u ? {z: m.z, w: m.w, mejor: m.mejor, s: m.s, q: u.q, riv: u.a} : null; };
+  function buenaArma(G, k) {                               // la kill salió con el arma que más daño hace a esa distancia
+    const R = k.R, d = dist(R.en(k.de, k.q), R.en(k.a, k.q)), z = zona(d); return PVP[z].usa[0] === k.arma ? {z, w: k.arma} : null;
+  }
+  function momentos(G, T, x, lado, {ve, tac} = {}) {
+    const R = x.R, O = [], i = T.rounds.indexOf(x), vivos = (l, q) => R.ids.filter(k => G.J[k].lado === l && R.vivo(k, q)).length, otro = lado === 'r' ? 'b' : 'r', van = q => ({mios: vivos(lado, q + 1), riv: vivos(otro, q + 1)});
+    const pon = (tipo, bien, pr, q, ks, mas = {}) => O.push({tipo, bien, pr, q: Math.round(q), ks: ks.filter(k => k >= 0), ...mas});
+    if (T.yo !== undefined) {                              // 1 contra 1
+      const {yo, el} = T, fin = R.K.length ? R.K[R.K.length - 1] : null, q5 = R.q0 + 5 * S, hp = q => ({yo: Math.ceil(R.hp(yo, q)), el: Math.ceil(R.hp(el, q))});
+      if (R.H.length && (!fin || R.H[0].q < fin.q)) pon('golpe', R.H[0].de === yo, 3, R.H[0].q, [R.H[0].de, R.H[0].a], {de: R.H[0].de, a: R.H[0].a, arma: R.H[0].arma});
+      if (x.a5 && Math.abs(x.a5) >= 40 && (!fin || fin.q > q5 + S)) pon('cinco', x.a5 > 0, x.causa === 'partida' ? 9 : 5, q5, [yo, el], {dif: Math.abs(x.a5), hp: hp(q5)});
+      if (x.mejor.v >= 80 && !x.gano) pon('arriba', true, 5, x.mejor.q, [yo, el], {dif: x.mejor.v, hp: hp(x.mejor.q)});
+      const m = mala(G, yo, R, 0, fin ? fin.q : R.t); if (m) pon('arma', false, x.causa === 'arma' ? 9 : 6, m.q, [yo, el], {...m, k: yo, riv: el});
+      if (fin && fin.rival) { const g = fin.de === yo; pon(g ? 'bota' : 'cae', g, 8, fin.q, [yo, el], {de: fin.de, a: fin.a, arma: fin.arma, solto: !g && x.causa === 'soltado' ? x.mejor.v : 0, buena: g && buenaArma(G, {...fin, R})}); }
+    } else {
+      const k1 = R.K.find(k => k.rival), usadas = new Set();
+      x.muertes.forEach(M => {
+        const clave = x.clave === M ? 4 : 0, primera = !!k1 && k1.q === M.q && k1.a === M.a; if (!M.rival || M.ultimo) return;
+        if (M.cobro) { const q = M.q + Math.round(M.cobro.s * S); usadas.add(q + '-' + M.de); pon('venga', true, primera ? 8 : 6, q, [M.cobro.k, M.de, M.a], {de: M.cobro.k, a: M.de, por: M.a, s: M.cobro.s, primera, ...van(q)}); return; }
+        const c = M.cerca, base = {a: M.a, de: M.de, c: c.k, s: seg(c.d), atac: M.atac};
+        if (M.solo) pon('solo', false, 6 + clave, M.q, [M.a, M.de, c.k], base);
+        else if (!M.ayuda.length) {
+          const g = {}; R.H.forEach(h => { if (h.de === c.k && h.q >= M.t0 - 20 && h.q <= M.q + 20) g[h.a] = (g[h.a] || 0) + h.d; }); const otro = +(Object.keys(g).sort((a, b) => g[b] - g[a])[0] ?? -1);      // a quién le estaba pegando mientras tanto
+          let n = 0, v = 0; if (ve) for (let q = Math.max(0, M.t0 - 20); q <= M.q; q += 4) { n++; if (ve(sube(R.en(c.k, q), OJO), sube(R.en(M.de, q), CUERPO))) v++; }
+          pon(ve && !v ? 'tapado' : 'mirando', false, (ve && !v ? 4 : 6) + clave, M.q, [M.a, M.de, c.k], {...base, visto: ve ? v / n >= .25 : null, otro});
+        } else pon('vivo', false, 4 + clave, M.q, [M.a, M.de, ...M.ayuda], {...base, ayuda: M.ayuda, alQueMato: M.alQueMato});
+        const m = mala(G, M.a, R, Math.max(0, M.t0 - 80), M.q); if (m && x.causa === 'tiros') pon('arma', false, 5, Math.min(m.q, M.q - LARGO), [M.a, m.riv], {...m, k: M.a});
+      });
+      const ult = x.muertes.find(M => M.ultimo && M.rival); if (ult && x.causa === 'tiros') { const m = mala(G, ult.a, R, Math.max(0, ult.t0 - 80), ult.q); if (m) pon('arma', false, 5, m.q, [ult.a, m.riv], {...m, k: ult.a}); }
+      R.K.forEach(k => {
+        if (!k.rival || G.J[k.de].lado !== lado || usadas.has(k.q + '-' + k.a)) return; const v = van(k.q), o = R.H.filter(h => h.a === k.a && h.de !== k.de && G.J[h.de].lado === lado && h.q <= k.q && k.q - h.q <= DOBLE).pop();
+        const an = R.K.filter(z => z.q < k.q).pop(), con = an ? van(an.q) : null, mejor = x.bueno && x.bueno.q === k.q ? 3 : 0;
+        if (o) pon('dedos', true, 6 + mejor, k.q, [k.de, o.de, k.a], {de: k.de, por: o.de, a: k.a, primera: k === k1, ...v});
+        else if (k === k1) pon('primera', true, 5 + mejor, k.q, [k.de, k.a], {de: k.de, a: k.a, arma: k.arma, ...v});
+        else if (con && con.mios > con.riv && k.q - an.q <= TAC.empuje.s * S) pon('aprietan', true, 5, k.q, [k.de, k.a], {de: k.de, a: k.a, s: (k.q - an.q) / S, con, ...v});
+        else { const b = buenaArma(G, {...k, R}); if (b) pon('justa', true, 1 + mejor, k.q, [k.de, k.a], {de: k.de, a: k.a, ...b, ...v}); else if (!v.riv) pon('cierra', true, 1 + mejor, k.q, [k.de, k.a], {de: k.de, a: k.a, arma: k.arma, ...v}); }
+      });
+      const lim = TAC.empuje.s * S; (tac ? tac.empuje : []).filter(e => e.i === i && e.s > TAC.empuje.s).forEach(e => { const q = e.q + lim, sig = R.K.find(k => k.q > e.q); if (q < R.t - 20 && (!sig || sig.q > q)) pon('espera', false, x.causa === 'ventaja' ? 9 : 5, q, R.ids.filter(k => R.vivo(k, q) && G.J[k].lado === lado), {...van(e.q), s: e.s}); });
+    }
+    // los más importantes, con lugar para al menos uno bueno y uno malo; y en orden, cada uno cuando termina el anterior
+    const orden = [...O].sort((a, b) => b.pr - a.pr || a.q - b.q), va = [], cabe = m => va.every(z => Math.abs(z.q - m.q) >= LARGO + 4 || z.bien !== m.bien && Math.abs(z.q - m.q) >= 12);
+    for (const m of [orden.find(z => z.bien), orden.find(z => !z.bien), ...orden]) if (m && va.length < MAXMO && !va.includes(m) && cabe(m)) va.push(m);
+    va.sort((a, b) => a.q - b.q); let libre = 0; va.forEach(m => { m.ini = Math.max(libre, m.q - ANTES, 0); m.fin = Math.min(R.t - 1, m.ini + LARGO); libre = m.fin + 3; });
+    return va.filter(m => m.fin - m.ini >= 16);
+  }
+
+  window.D9COACH = {momentos, TAC, tactica, PVP, ZONAS, zona, armas, malArma, duelo, lee, equipo, duos, dist, seg, num, pct, REF, S, VEL, CERCA, COBRO, DOBLE};
 })();

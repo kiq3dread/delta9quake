@@ -26,6 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Coach Δ9: revisa una partida grabada como un técnico. El análisis está en coach.js; aquí van los textos y la pizarra sobre el mapa del simulador. */
+@font-face{font-family:Kalam;src:url(fonts/kalam-700.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{
   color-scheme:dark;
   --bg:#0b0c0f; --bg2:rgba(16,18,23,.62); --card:rgba(20,23,28,.66); --card2:rgba(25,29,35,.7); --line:#242931; --line2:#30363f;
@@ -170,16 +171,26 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .lz .big{position:absolute;right:12px;bottom:12px;width:56px;height:56px;border-radius:50%;background:rgba(11,12,15,.72);border:2px solid #fff;color:#fff;font-size:1.25rem;display:grid;place-items:center;padding-left:.25rem;pointer-events:none}
 .man{margin-top:.8rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:center}
 .man .btn{min-height:44px}
-.tl{position:relative;height:44px;display:flex;align-items:center}
+.tl{position:relative;height:56px;padding-top:12px;display:flex;align-items:center}
 .tl input{width:100%;margin:0;accent-color:var(--gold);height:44px;background:none}
-.tl span{position:absolute;top:1px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;pointer-events:none}
+.tl .mb{position:absolute;top:0;width:24px;height:24px;margin-left:-12px;padding:0;border-radius:50%;border:2px solid #0b0c0f;font:700 .8rem/1 var(--body);color:#07130b;background:var(--win);cursor:pointer;z-index:1}.tl .mb.m{background:var(--loss);color:#1c0507}.tl .mb.on{outline:2px solid #fff;outline-offset:1px;z-index:2}
+/* la pizarra: qué está bien o mal en este momento, escrito a mano sobre el video */
+.gis{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1rem .8rem;align-items:center;padding:.55rem .9rem .5rem;border-radius:8px;background:rgba(15,34,25,.93);border:2px solid #7df09a;color:#f3f1e8;opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s;pointer-events:none}
+.gis.on{opacity:1;transform:none}.gis.m{background:rgba(42,16,18,.93);border-color:#ff7d86}.lz.quieto .gis{right:84px}
+.gis i{grid-row:1/3;font:700 1.05rem/1 Kalam,var(--body);font-style:normal;color:#7df09a;letter-spacing:.02em;display:grid;justify-items:center;gap:.1rem}.gis i svg{width:30px;height:30px}.gis.m i{color:#ff8b95}
+.gis b{font:700 1.3rem/1.15 Kalam,var(--body)}.gis span{font:500 .92rem/1.35 var(--body);color:#dfe3dc}
+@media (max-width:640px){.gis{left:8px;right:8px;bottom:8px;padding:.45rem .6rem .4rem;gap:.05rem .55rem}.gis i{font-size:.85rem}.gis i svg{width:24px;height:24px}.gis b{font-size:1.08rem}.gis span{font-size:.82rem;line-height:1.3}}
+.mos{display:grid;gap:.4rem}
+.mo{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 .55rem;align-items:start;width:100%;text-align:left;padding:.5rem .55rem;border-radius:8px;border:1px solid var(--line2);background:#14171c;color:inherit;font:inherit;cursor:pointer}
+.mo:hover{border-color:#59616c}.mo.on{border-color:var(--win);background:#12241a}.mo.m.on{border-color:var(--loss);background:#2a1416}
+.mo i{font:700 1rem/1.45 var(--body);font-style:normal;color:var(--win)}.mo.m i{color:var(--loss)}.mo b{display:block;font:600 .95rem/1.35 var(--body);color:var(--fg)}.mo small{display:block;font-size:.85rem;line-height:1.4;color:#b3b9c2}.mo em{font:500 .8rem/1.6 var(--mono);font-style:normal;color:var(--muted)}
 .vel{display:flex;gap:.2rem}.vel button{min-width:40px;min-height:44px;border-radius:7px;font:700 .85rem var(--mono);color:var(--muted)}.vel button.on{background:var(--card2);color:var(--fg);box-shadow:inset 0 -2px 0 var(--gold)}
 .txt{display:grid;gap:.75rem;align-content:start}
 .txt h3{margin:0;font:700 1.25rem/1.2 var(--display)}
 .txt section{border-top:1px solid var(--line2);padding-top:.7rem}
 .txt h4{margin:0 0 .25rem;font:700 .92rem var(--body)}.txt h4.mal{color:#ff8b95}.txt h4.bien{color:var(--win)}
 .txt p{margin:0;font-size:.95rem;line-height:1.5;color:#d4d7dc}.txt p+p{margin-top:.45rem}
-.txt .nav2{display:flex;gap:.5rem;flex-wrap:wrap}.txt .nav2 .btn{min-height:44px}
+.nav2{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}.nav2 .btn{min-height:44px}.nav2 a{font-size:.84rem;margin-left:.3rem}
 .txt .muted{font-size:.84rem}
 
 .jugadas,.pvp,.duo,.jug,.plan,.nota,.aviso{padding:1rem}.aviso{margin:0;border-color:rgba(255,176,32,.45)}
@@ -204,7 +215,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 .zz .bar{display:flex;gap:2px;height:12px;border-radius:3px;overflow:hidden;background:#20252c}.zz .bar i{flex:var(--p) 0 0;background:var(--c);min-width:0}
 .zz h4{margin:0 0 .3rem;font:600 .8rem var(--body);color:var(--muted)}.zz small.d{display:block;margin-top:.3rem;font-size:.8rem;color:#c9cdd3}.zz article>p{margin:0;font-size:.92rem;color:#d6d9de;max-width:80ch}
 @media (max-width:640px){.zz .ref,.zz article>div{grid-template-columns:minmax(0,1fr)}}
-.ls{display:none;width:100%;margin-top:.5rem}@media (max-width:640px){.ls{display:block}.lz .big{bottom:5.6rem}}
+.ls{display:none;width:100%;margin-top:.5rem}@media (max-width:640px){.ls{display:block}.lz .big{bottom:auto;top:8px;right:8px;width:46px;height:46px;font-size:1.05rem}.lz.quieto .gis{right:8px}}
 .tt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.8rem}
 .tt article{grid-template-columns:minmax(0,1fr);background:#14171c;border:1px solid var(--line2);border-radius:10px;padding:.9rem;display:grid;gap:.6rem;align-content:start}
 .tt h3{margin:0;font:700 1.08rem/1.25 var(--display)}.tt ol{margin:0;padding-left:1.2rem;font-size:.92rem;color:#d6d9de}.tt li{margin:.2rem 0}
@@ -270,10 +281,11 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
     <div class="rr" id="rr" role="group" aria-label="Rounds"></div>
     <div class="mesa">
       <div>
-        <div class="lz"><canvas id="cv" width="960" height="560" role="img" aria-label="El mapa visto desde arriba con los jugadores"></canvas><div class="big" id="big" aria-hidden="true">▶</div></div>
+        <div class="lz"><canvas id="cv" width="960" height="560" role="img" aria-label="El mapa visto desde arriba con los jugadores"></canvas><div class="gis" id="gis" aria-hidden="true"></div><div class="big" id="big" aria-hidden="true">▶</div></div>
         <canvas id="ls" class="ls" role="img" aria-label="La vida de cada jugador"></canvas>
         <div class="man"><button type="button" class="btn main" id="play">▶ Ver</button><div class="tl" id="tl"><input type="range" id="tt" min="0" max="100" value="0" aria-label="Momento del round"></div>
           <div class="vel" id="vel" role="group" aria-label="Velocidad"><button type="button" data-x=".5">½</button><button type="button" data-x="1" class="on">x1</button><button type="button" data-x="2">x2</button></div></div>
+        <div class="nav2" id="nav2"></div>
       </div>
       <div class="txt" id="txt" aria-live="polite"></div>
     </div>
@@ -286,6 +298,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
   <section class="card nota" id="nota" hidden>
     <h2>Cómo analiza el coach</h2>
     <ul>
+      <li><b>Lo bueno y lo malo</b> se marca sobre la grabación real: nadie se mueve distinto de como se movió. En cada momento el video baja a cámara lenta y dibuja quién mató a quién, quién estaba cerca y a cuántos segundos. Muestra hasta 5 por round, los que más pesan. No sabe qué se dijeron por voz ni qué escuchó cada uno.</li>
       <li>Usa la grabación real de la partida: posición de cada uno 5 veces por segundo, cada golpe, cada disparo y cada muerte.</li>
       <li><b>Vengar</b> (en Counter-Strike y Valorant, «trade») es matar en 4 segundos o menos al que mató a tu compañero.</li>
       <li><b>De a dos</b> es que dos compañeros le peguen al mismo rival con 1,5 segundos o menos de diferencia.</li>
@@ -478,13 +491,45 @@ function consejoDuelo(x) {
   if (x.causa === 'partida') l.push('Los primeros 5 segundos pesan más que el resto del round. Conviene partir con el arma de la distancia en que aparece el rival, no siempre con rocket.');
   l.push(consejoArma(T.yo, x.R, null, x.clave.q)); return l;
 }
+// Lo bueno y lo malo del round, con lo que pasó de verdad (C.momentos). Con el mapa en 3D ya cargado se sabe además quién tenía a la vista al rival.
+function momentos(x) {
+  if (x.mo && x.moCon === LISTO) return x.mo; x.moCon = LISTO;
+  return x.mo = C.momentos(G, T, x, LD, {ve: MAPA3 && MAPA3.seVe, tac: TX});
+}
+const principal = x => [...momentos(x)].sort((a, b) => b.pr - a.pr || (x.gano ? b.bien - a.bien : a.bien - b.bien))[0] || null;
+const quedan = m => m.riv ? `${m.mios > 1 ? 'Quedan' : 'Queda'} ${m.mios} contra ${m.riv}.` : 'Era el último.';
+function dice(m) {                                         // el título y la razón de cada momento
+  const n = k => nom(k), P = C.PVP, arma = ARMA[m.arma] || 'un disparo', cerca = m.c !== undefined ? `${n(m.c)}` : '', s = m.s !== undefined ? num(Math.max(.1, m.s)) : '';
+  const D = {
+    venga: () => [`${n(m.de)} venga a ${n(m.por)} en ${s} s`, m.primera ? `Si vengan la primera muerte ganan el ${REF.cobroGana}% de los rounds; si no, el ${REF.sinCobroGana}%.` : `Devuelve la kill al tiro. ${quedan(m)}`],
+    dedos: () => [`${m.primera ? 'Primera kill, de a dos' : 'De a dos'}: cae ${n(m.a)}`, `${n(m.de)} y ${n(m.por)} le pegan al mismo tiempo. ${quedan(m)}`],
+    primera: () => [`${n(m.de)} hace la primera kill`, `${quedan(m)} El que mata primero gana el ${REF.primera}% de los rounds.`],
+    aprietan: () => ['Con uno más, siguen apretando', `A los ${s} s de la kill anterior ya cae ${n(m.a)}. ${quedan(m)}`],
+    justa: () => [`${n(m.de)} usa el arma justa`, `${mayus(conArt(m.w))} ${DONDE[m.z]} es lo que más daño hace. ${quedan(m)}`],
+    cierra: () => [`${n(m.de)} cierra el round`, `Bota a ${n(m.a)}, el último que quedaba.`],
+    solo: () => [`${n(m.a)} cae solo`, `${cerca}, el más cercano, estaba a ${s} s corriendo. Tan lejos, se venga 1 de cada ${Math.round(100 / REF.lejos.cobra)}.`],
+    mirando: () => m.atac.length > 1 ? [`Nadie ayuda a ${n(m.a)}`, `Le pegan ${m.atac.length} rivales y ${cerca}, a ${s} s, no le pega a ninguno${m.otro >= 0 ? `: le pegaba a ${n(m.otro)}` : ''}.`] : [`Nadie le pega a ${n(m.de)}`, `${cerca} estaba a ${s} s de ${n(m.a)}${m.visto ? ' y lo tenía a la vista' : ''}, pero ${m.otro >= 0 ? `le pegaba a ${n(m.otro)}` : 'no le pegó'}.`],
+    tapado: () => [`${n(m.a)} pelea sin apoyo`, `${cerca} estaba a ${s} s, pero desde ahí el mapa le tapaba a ${n(m.de)}.`],
+    vivo: () => [`${n(m.de)} mata a ${n(m.a)} y se va vivo`, m.alQueMato ? `${lista(m.ayuda.map(n))} ${m.ayuda.length > 1 ? 'le pegaron' : 'le pegó'}, pero nadie lo botó en los 4 s siguientes.` : `${lista(m.ayuda.map(n))} ${m.ayuda.length > 1 ? 'le pegaban' : 'le pegaba'} a otro rival. Al que mató no le pegó nadie.`],
+    espera: () => [`Con ${m.mios} contra ${m.riv}, se quedan esperando`, `Pasan ${m.s < 99 ? num(m.s, 0) : `más de ${C.TAC.empuje.s}`} s sin pegarle a nadie, y el rival se rearma.`],
+    arma: () => [`${n(m.k)} pelea con el arma equivocada`, `${s} s de ${NOMA[m.w]} ${DONDE[m.z]}. Ahí ${conArt(m.mejor)} hace ${P[m.z][m.mejor]} de daño por segundo; ${conArt(m.w)}, ${P[m.z][m.w]}.`],
+    golpe: () => [`${n(m.de)} pega primero`, `Parte con ${arma}.`],
+    cinco: () => [`${n(T.yo)} va ${m.dif} de vida ${m.bien ? 'arriba' : 'abajo'}`, `Van 5 segundos. En el server, el que va arriba a esa altura gana el ${P.v5.g}% de los rounds.`],
+    arriba: () => [`${n(T.yo)} le saca ${m.dif} de vida`, `Es su mejor momento del round: ${m.hp.yo} contra ${m.hp.el}.`],
+    bota: () => [`${n(m.de)} bota a ${n(m.a)}`, `Con ${arma}${m.buena ? ', el arma que más rinde a esa distancia' : ''}.`],
+    cae: () => m.solto ? [`${n(m.a)} suelta la ventaja`, `Llegó a tener ${m.solto} de vida más, y cae con ${arma} de ${n(m.de)}.`] : [`${n(m.a)} cae`, `Con ${arma} de ${n(m.de)}.`],
+  };
+  const [t, d] = D[m.tipo]().map(z => z.replace(/(\d) s\b/g, '$1\u00a0s')); return {t, d};
+}
+const mayus = t => t[0].toUpperCase() + t.slice(1);
 function pintarTexto() {
-  const x = T.rounds[V.i], r = relato(x), c = UNO && !x.gano && x.clave ? consejoDuelo(x) : null, n = T.rounds.length;
+  const x = T.rounds[V.i], r = relato(x), c = UNO && !x.gano && x.clave ? consejoDuelo(x) : null, n = T.rounds.length, mos = momentos(x);
+  const grupo = b => { const l = mos.map((m, i) => ({m, i})).filter(z => z.m.bien === b); return l.length ? `<section><h4 class="${b ? 'bien' : 'mal'}">${b ? 'Lo bueno' : 'Lo malo'}</h4><div class="mos">${l.map(({m, i}) => { const {t, d} = dice(m); return `<button type="button" class="mo${b ? '' : ' m'}" data-mo="${i}"><i aria-hidden="true">${b ? '✔' : '✖'}</i><span><b>${t}</b><small>${d}</small></span><em>${Math.max(0, (m.q - x.R.q0) / S).toFixed(0)} s</em></button>`; }).join('')}</div></section>` : ''; };
   $('#txt').innerHTML = `<div><h3>Round ${x.R.n}: ${r.t}</h3>${r.c ? `<span class="tag">${r.c}</span>` : ''}</div>
-    <section><h4 class="${x.gano ? 'bien' : 'mal'}">Lo que pasó</h4>${r.q.map(p => `<p>${p}</p>`).join('')}</section>
-    ${c ? `<section><h4 class="bien">Para la próxima</h4>${c.map(p => `<p>${p}</p>`).join('')}</section>` : ''}
-    <div class="nav2"><button type="button" class="btn" data-ir="${(V.i - 1 + n) % n}">◀ Anterior</button><button type="button" class="btn" data-ir="${(V.i + 1) % n}">Siguiente ▶</button><button type="button" class="btn" id="todo">Ver el round completo</button></div>
-    <a class="muted" href="simulador.html#partida=${G.m.id}">Ver la partida en el Simulador Δ9 →</a>`;
+    ${mos.length ? (x.gano ? grupo(true) + grupo(false) : grupo(false) + grupo(true)) + `<p class="muted">${r.q[r.q.length - 1]}</p>` : `<section><h4 class="${x.gano ? 'bien' : 'mal'}">Lo que pasó</h4>${r.q.map(p => `<p>${p}</p>`).join('')}</section>`}
+    ${c ? `<section><h4 class="bien">Para la próxima</h4>${c.map(p => `<p>${p}</p>`).join('')}</section>` : ''}`;
+  $('#nav2').innerHTML = `<button type="button" class="btn" data-ir="${(V.i - 1 + n) % n}">◀ Anterior</button><button type="button" class="btn" data-ir="${(V.i + 1) % n}">Siguiente ▶</button><button type="button" class="btn" id="todo">Ver sin pizarra</button> <a class="muted" href="simulador.html#partida=${G.m.id}">Ver la partida en el Simulador Δ9 →</a>`;
+  V.mo = null;
 }
 function pintarRounds() {
   const e = {ventaja: 'ventaja', solo: 'solo', mirando: 'sin vengar', sincobrar: 'sin vengar', tiros: 'tiros', soltado: 'la soltó', partida: 'partida', arma: 'arma'};
@@ -610,7 +655,7 @@ function pintarJug() {
 // ===================== la pizarra: el mapa del simulador visto desde arriba =====================
 const cv = $('#cv'), ctx = cv.getContext('2d'), MOVIL = matchMedia('(max-width:640px)'), QUIETO = matchMedia('(prefers-reduced-motion:reduce)');
 let AW = 960, AH = 560, RES = 1, U = 1, GIRO = false, CAM = null, MAPA3 = null, LISTO = false, PISO = null, DIB = null;
-const V = {i: 0, q: 0, ini: 0, fin: 0, modo: 'real', anda: false, vel: 1, I: null, todo: false, duos: null, clave: null, llego: false};
+const V = {i: 0, q: 0, ini: 0, fin: 0, anda: false, vel: 1, rit: 1, todo: false, duos: null, clave: null, mo: null};
 function medidas() { AW = MOVIL.matches ? 600 : 960; AH = MOVIL.matches ? 640 : 560; RES = clamp(Math.ceil(cv.clientWidth * (devicePixelRatio || 1) / AW - .1), 1, 2); cv.width = AW * RES; cv.height = AH * RES; ctx.setTransform(RES, 0, 0, RES, 0, 0); CAM = null; }
 // la cámara es la aérea del simulador, un poco más vertical para que se lean las distancias
 const PICA = 60 * Math.PI / 180, foco = () => AH / 2 / Math.tan(20 * Math.PI / 180), por = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -620,11 +665,11 @@ const enP = p => { if (CAM.p) { const {R, U, F} = ejes(), o = [p[0] - CAM.p[0], 
 function encuadre(P, m) {                                  // que entren todos los puntos
   if (!MAPA3) { const l = P.map(p => plana(...p)), xs = l.map(a => a[0]), ys = l.map(a => a[1]), x0 = Math.min(...xs) - m, x1 = Math.max(...xs) + m, y0 = Math.min(...ys) - m, y1 = Math.max(...ys) + m * .6; return {k: clamp(Math.min(AW / (x1 - x0), (AH - 60) / (y1 - y0)), .05, .8), x: (x0 + x1) / 2, y: (y0 + y1) / 2}; }
   const {R, U, F} = ejes(), f = foco(), [cr, cu, cf] = [R, U, F].map(e => { let a = 1e9, b = -1e9; for (const p of P) { const v = por(p, e); a = Math.min(a, v); b = Math.max(b, v); } return (a + b) / 2; }), c = [0, 1, 2].map(i => R[i] * cr + U[i] * cu + F[i] * cf); let d = f / .78;
-  for (const p of P) { const o = [0, 1, 2].map(i => p[i] - c[i]), r = por(o, R), u = por(o, U), w = por(o, F); d = Math.max(d, (Math.abs(r) + m) * f / (AW / 2 - (MOVIL.matches ? 0 : 70)) - w, (u + m * 1.15) * f / (AH / 2 - 34) - w, (m * .7 - u) * f / (AH / 2) - w); }
+  for (const p of P) { const o = [0, 1, 2].map(i => p[i] - c[i]), r = por(o, R), u = por(o, U), w = por(o, F); d = Math.max(d, (Math.abs(r) + m) * f / (AW / 2 - (MOVIL.matches ? 0 : 70)) - w, (u + m * 1.15) * f / (AH / 2 - 34) - w, (m * .7 - u) * f / (AH / 2 - (m > 170 ? (MOVIL.matches ? 165 : 95) : 0)) - w); }
   return {p: c, d};
 }
-function mueveCam(P, dt) {
-  const c = encuadre(P, 170); if (!CAM || !!CAM.p !== !!c.p || !dt) { CAM = c; return; } const s = 1 - Math.exp(-dt * 1.8);
+function mueveCam(P, dt, m = 170) {
+  const c = encuadre(P, m); if (!CAM || !!CAM.p !== !!c.p || !dt) { CAM = c; return; } const s = 1 - Math.exp(-dt * (m > 170 ? 2.6 : 1.8));
   if (c.p) { CAM.d += (c.d - CAM.d) * s; CAM.p = CAM.p.map((q, i) => q + (c.p[i] - q) * s); } else for (const k of ['k', 'x', 'y']) CAM[k] += (c[k] - CAM[k]) * s;
 }
 async function cargarMapa(t) {
@@ -632,7 +677,7 @@ async function cargarMapa(t) {
   if (ix) { const q = new Image(); q.onload = () => { if (t === turno) { DIB = {...ix, q}; if (!V.anda) dibujar(); } }; q.src = `mapas/${id}.webp?v=1`; }
   const [piso, m3] = await Promise.all([trae(`rounds/mapas/${id}.json`), D9F.cargar(id).catch(() => null)]); if (t !== turno) return;
   PISO = piso && piso.p && piso.p.length ? piso : null; MAPA3 = m3 && D9F.sirve() ? m3 : null; CAM = null; encajar();
-  LISTO = true; pintarTexto(); if (!V.anda) { if (V.nuevo) V.q = V.clave ?? V.q; estado(); }
+  LISTO = true; const era = V.nuevo; preparar(); if (era) V.q = V.clave; pintarTexto(); marcas(); if (!V.anda) estado();
 }
 let CAJA = null;
 function encajar() {                                       // por dónde se juega: lo demás del mapa (otras arenas, cielo) no se dibuja
@@ -641,26 +686,29 @@ function encajar() {                                       // por dónde se jueg
   CAJA = [[a[0] - 190, a[1] - 190, a[2] - 260], [b[0] + 190, b[1] + 190, b[2] + 230]];
 }
 
+function preparar() {                                      // en qué cuadro abre el round (el momento que más pesa) y desde dónde se ve
+  const x = T.rounds[V.i], m = principal(x), l = momentos(x); V.clave = m ? m.q + 1 : x.clave ? x.clave.q : Math.round(x.R.t / 2); V.ini = l.length ? Math.max(0, l[0].ini - 60) : 0;
+}
 function ronda(i, primera) {
-  parar(); const x = T.rounds[i], M = x.clave, b = x.bueno; V.i = i; V.todo = false; V.nuevo = true; CAM = null;
-  V.clave = M ? M.q : b ? b.q : Math.round(x.R.t / 2); V.ini = Math.max(0, M ? Math.min(Math.max(M.t0, M.q - 100) - 100, M.q - 140) : b ? b.desde - 60 : 0); V.fin = x.R.t; V.q = V.clave; V.hpv = {};
+  parar(); const x = T.rounds[i]; V.i = i; V.todo = false; V.nuevo = true; CAM = null;
+  preparar(); V.fin = x.R.t; V.q = V.clave; V.hpv = {};
   document.querySelectorAll('#rr button').forEach((q, k) => { q.classList.toggle('on', k === i); q.setAttribute('aria-pressed', k === i); if (k === i) { const c = $('#rr'); c.scrollLeft = q.offsetLeft - c.clientWidth / 2 + 25; } });
   pintarTexto(); marcas(); estado(); if (!primera) { try { history.replaceState(null, '', `#${G.m.id}-${x.R.n}`); } catch { /* sin historial */ } }
 }
 function marcas() {
-  const x = T.rounds[V.i], t = x.R.t; document.querySelectorAll('#tl span').forEach(s => s.remove());
-  $('#tt').max = t;
-  x.R.K.forEach(k => { const s = document.createElement('span'); s.style.left = `calc(8px + (100% - 16px) * ${k.q / t})`; s.style.background = G.J[k.a].lado === LD ? '#ff5d6c' : '#4ade6b'; if (k.q === V.clave) s.style.boxShadow = '0 0 0 2px #ffb020'; $('#tl').append(s); });
+  const x = T.rounds[V.i], t = x.R.t; document.querySelectorAll('#tl .mb').forEach(s => s.remove()); $('#tt').max = t;
+  momentos(x).forEach((m, i) => { const s = document.createElement('button'); s.type = 'button'; s.className = 'mb' + (m.bien ? '' : ' m'); s.dataset.mo = i; s.textContent = m.bien ? '✔' : '✖'; s.style.left = `calc(8px + (100% - 16px) * ${m.q / t})`; s.setAttribute('aria-label', (m.bien ? 'Bien: ' : 'Mal: ') + dice(m).t.replace(/&\w+;/g, '')); $('#tl').append(s); });
 }
 function estado() {
-  $('#play').textContent = V.anda ? '⏸ Pausa' : '▶ Ver'; $('#big').hidden = V.anda; $('#tt').value = V.q; if (!V.anda) dibujar();
+  $('#play').textContent = V.anda ? '⏸ Pausa' : '▶ Ver'; $('#big').hidden = V.anda; $('.lz').classList.toggle('quieto', !V.anda); $('#tt').value = V.q; if (!V.anda) dibujar();
 }
-let raf = 0, antes = 0;
+let raf = 0, antes = 0; const LENTO = .19, QUEDA = 26;      // velocidad en los momentos; cuadros que se queda el dibujo después
 function parar() { V.anda = false; cancelAnimationFrame(raf); }
-function tocar(desde) { if (desde !== undefined) { V.q = desde; CAM = null; } V.anda = true; V.nuevo = false; antes = performance.now(); estado(); cancelAnimationFrame(raf); raf = requestAnimationFrame(bucle); }
+function tocar(desde) { if (desde !== undefined) { V.q = desde; CAM = null; } V.anda = true; V.nuevo = false; V.rit = 1; antes = performance.now(); estado(); cancelAnimationFrame(raf); raf = requestAnimationFrame(bucle); }
 function bucle(t) {
   const dt = Math.min(.25, (t - antes) / 1000); antes = t; if (!V.anda) return;
-  V.q += dt * 40 * V.vel;
+  const m = !V.todo && momentos(T.rounds[V.i]).find(m => V.q >= m.ini && V.q < m.fin); V.rit += ((m ? LENTO : 1) - V.rit) * (1 - Math.exp(-dt * 10));      // en cada momento baja a cámara lenta, sin detenerse
+  V.q += dt * 40 * V.vel * V.rit;
   if (V.q >= V.fin) { V.q = V.fin; parar(); estado(); return; }      // termina en el último cuadro, sin volver atrás
   $('#tt').value = V.q; dibujar(dt); raf = requestAnimationFrame(bucle);
 }
@@ -668,12 +716,15 @@ function bucle(t) {
 // ---------- dibujo ----------
 function etiqueta(txt, x, y, col, tam = 13, fondo = 'rgba(8,9,12,.82)') { ctx.font = `700 ${tam * U}px Inter, sans-serif`; ctx.textAlign = 'center'; const w = ctx.measureText(txt).width + 12 * U; x = clamp(x, w / 2 + 3, AW - w / 2 - 3); y = clamp(y, 27, AH - 8); ctx.fillStyle = fondo; ctx.beginPath(); ctx.roundRect(x - w / 2, y - tam * U, w, (tam + 7) * U, 5); ctx.fill(); ctx.fillStyle = col; ctx.fillText(txt, x, y + 1.5 * U); }
 function linea(a, b, col, an, pun) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = an; ctx.lineCap = 'round'; if (pun) ctx.setLineDash(pun); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); ctx.restore(); }
+function rotulo(k, x, y) {                                  // el nombre, arriba del jugador
+  const h = 20 * 1.7 * U, n = nomC(k); ctx.font = `700 ${12.5 * U}px Inter, sans-serif`; ctx.textAlign = 'center'; const tw = ctx.measureText(n).width + 10 * U, nx = clamp(x, tw / 2 + 2, AW - tw / 2 - 2); ctx.fillStyle = 'rgba(8,9,12,.78)'; ctx.fillRect(nx - tw / 2, y - h - 19 * U, tw, 15 * U); ctx.fillStyle = SUAVE[G.J[k].lado]; ctx.fillText(n, nx, y - h - 7.5 * U);
+}
 function figura(k, p, o = {}) {                            // un jugador: disco del equipo en el piso, personaje, nombre y vida
   const j = G.J[k], l = j.lado, [x, y] = enP(p), e = 1.7 * U, w = 16 * e, h = 20 * e; ctx.save(); ctx.globalAlpha = o.a ?? 1;
   ctx.fillStyle = l === 'r' ? 'rgba(255,90,74,.32)' : 'rgba(78,161,255,.32)'; ctx.strokeStyle = o.aro || LADO[l]; ctx.lineWidth = o.aro ? 3.5 : 2; ctx.beginPath(); ctx.ellipse(x, y, 17 * U, 10 * U, 0, 0, 7); ctx.fill(); ctx.stroke();
   if (o.giro !== undefined) { const u = enP([p[0] + Math.cos(o.giro) * 60, p[1] + Math.sin(o.giro) * 60, p[2]]), d = Math.hypot(u[0] - x, u[1] - y) || 1; linea([x + (u[0] - x) / d * 15 * U, y + (u[1] - y) / d * 9 * U], [x + (u[0] - x) / d * 27 * U, y + (u[1] - y) / d * 20 * U], LADO[l], 3.5); }
   const mira = o.giro === undefined ? 1 : (GIRO ? Math.sin(o.giro) : Math.cos(o.giro)) >= 0 ? 1 : -1; ctx.imageSmoothingEnabled = false; D9P.dibujar(ctx, pj(j), l, visor(j), x - w / 2, y - h, e, o.cuadro || 0, mira); ctx.imageSmoothingEnabled = true;
-  ctx.font = `700 ${12.5 * U}px Inter, sans-serif`; ctx.textAlign = 'center'; const n = o.nombre || nomC(k), tw = ctx.measureText(n).width + 10 * U, nx = clamp(x, tw / 2 + 2, AW - tw / 2 - 2); ctx.fillStyle = 'rgba(8,9,12,.78)'; ctx.fillRect(nx - tw / 2, y - h - 19 * U, tw, 15 * U); ctx.fillStyle = o.col || SUAVE[l]; ctx.fillText(n, nx, y - h - 7.5 * U);
+  rotulo(k, x, y);
   if (o.hp !== undefined) { const v = clamp(o.hp / 300, 0, 1); ctx.fillStyle = '#111'; ctx.fillRect(x - 18 * U, y - h - 4 * U, 36 * U, 4.5 * U); ctx.fillStyle = v > .5 ? '#4ade6b' : v > .25 ? '#ffb020' : '#ff5d6c'; ctx.fillRect(x - 18 * U, y - h - 4 * U, 36 * U * v, 4.5 * U); }
   ctx.restore();
 }
@@ -707,18 +758,65 @@ function listas(ids, hpDe, cayo, dt, tenue = () => false) {
     ctx.restore();
   }
 }
+// ---------- la pizarra: trazos a mano sobre la partida ----------
+const VERDE = '#8df5a6', ROJO = '#ff7d86', TIZA = '#f6f3e6', AMAR = '#ffd76a', azar = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v) - .5; }, tramo = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+function tiza(l, col, an, p, sem = 1, pun = 0) {            // un trazo que se va dibujando (p de 0 a 1), con el pulso de una mano
+  if (p <= 0 || l.length < 2) return; const n = l.length - 1, f = n * Math.min(1, p), Q = l.map(([x, y], i) => [x + azar(sem * 31 + i) * 2.4 * U, y + azar(sem * 57 + i) * 2.4 * U]), h = Math.floor(f), fin = h < n ? [Q[h][0] + (Q[h + 1][0] - Q[h][0]) * (f - h), Q[h][1] + (Q[h + 1][1] - Q[h][1]) * (f - h)] : null;
+  const traza = (dx, dy) => { ctx.beginPath(); ctx.moveTo(Q[0][0] + dx, Q[0][1] + dy); for (let i = 1; i <= h; i++) { const a = Q[i - 1], b = Q[i]; ctx.quadraticCurveTo(a[0] + dx, a[1] + dy, (a[0] + b[0]) / 2 + dx, (a[1] + b[1]) / 2 + dy); if (i === h && !fin) ctx.lineTo(b[0] + dx, b[1] + dy); } if (fin) ctx.lineTo(fin[0] + dx, fin[1] + dy); ctx.stroke(); };
+  ctx.save(); ctx.lineCap = ctx.lineJoin = 'round'; if (pun) ctx.setLineDash([pun * U, pun * 1.1 * U]); ctx.strokeStyle = 'rgba(5,9,7,.6)'; ctx.lineWidth = (an + 4) * U; traza(0, 1.5 * U); ctx.strokeStyle = col; ctx.lineWidth = an * U; traza(0, 0); ctx.globalAlpha *= .55; ctx.strokeStyle = '#fff'; ctx.lineWidth = an * .3 * U; traza(-.8 * U, -.8 * U); ctx.restore();
+}
+const curva = (a, b, comba = .12) => { const mx = (a[0] + b[0]) / 2 - (b[1] - a[1]) * comba, my = (a[1] + b[1]) / 2 + (b[0] - a[0]) * comba; return Array.from({length: 15}, (_, i) => { const t = i / 14, u = 1 - t; return [u * u * a[0] + 2 * u * t * mx + t * t * b[0], u * u * a[1] + 2 * u * t * my + t * t * b[1]]; }); };
+const acorta = (l, a, b) => { const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), A = l[0], B = l[l.length - 1], c = l.filter(p => d(p, A) >= a && d(p, B) >= b); return c.length > 2 ? c : l; };      // que el trazo no tape a los jugadores
+const ronda1 = ([x, y], rx, ry, sem = 1) => Array.from({length: 27}, (_, i) => { const g = -2.1 + i / 26 * Math.PI * 2.16, k = 1 + azar(sem + 3) * .1 + (i / 26 - .5) * .09; return [x + Math.cos(g) * rx * k, y + Math.sin(g) * ry * k]; });
+function flecha(a, b, col, an, p, o = {}) {                 // de un jugador a otro, con su punta
+  const l = acorta(curva(a, b, o.comba), (o.a ?? 26) * U, (o.b ?? 30) * U), f = l[l.length - 1], v = l[Math.max(0, l.length - 4)], g = Math.atan2(f[1] - v[1], f[0] - v[0]), r = (11 + an) * U; tiza(l, col, an, tramo(p, 0, .75), o.sem, o.pun);
+  if (p > .75) [2.55, -2.55].forEach((d, i) => tiza([f, [f[0] + Math.cos(g + d) * r / 2, f[1] + Math.sin(g + d) * r / 2], [f[0] + Math.cos(g + d) * r, f[1] + Math.sin(g + d) * r]], col, an, tramo(p, .75 + i * .12, .87 + i * .12), 5 + i));
+  return l[l.length >> 1];
+}
+const equis = ([x, y], r, col, p, an = 6) => { tiza([[x - r, y - r], [x, y], [x + r, y + r]], col, an, tramo(p, 0, .5), 7); tiza([[x + r, y - r], [x, y], [x - r, y + r]], col, an, tramo(p, .5, 1), 9); };
+const visto = ([x, y], r, col, p) => tiza([[x - r, y], [x - r * .65, y + r * .45], [x - r * .3, y + r * .85], [x + r * .35, y - r * .1], [x + r, y - r]], col, 6, p, 4);
+function letra(txt, x, y, col, tam, p) {                    // escrito a mano, un poco inclinado
+  if (p <= 0) return; ctx.save(); ctx.font = `700 ${tam * U}px Kalam, Inter, sans-serif`; const w = ctx.measureText(txt).width / 2 + 6 * U; ctx.translate(clamp(x, w, AW - w), clamp(y, 74 * U, AH - 20)); ctx.rotate(-.035); ctx.textAlign = 'center'; ctx.globalAlpha *= p; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(5,9,7,.88)'; ctx.lineWidth = 6 * U; ctx.strokeText(txt, 0, 0); ctx.fillStyle = col; ctx.fillText(txt, 0, 0); ctx.restore();
+}
+function dibujaPizarra(m, p, pos) {
+  const c = k => { const [x, y] = enP(pos[k]); return [x, y - 17 * U]; }, a1 = tramo(p, .2, .3), a2 = tramo(p, .3, .48), a3 = tramo(p, .48, .64), a4 = tramo(p, .62, .72), R2 = 30 * U, T_ = m.tipo, lejosDe = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const cerco = (k, col, pp, sem = 2) => tiza(ronda1(c(k), R2, R2 * 1.05, sem), col, 4.5, pp, sem), tacha = k => equis(c(k), 17 * U, ROJO, a1), arriba = (k, txt, col, tam, pp, alza = 26) => letra(txt, c(k)[0], c(k)[1] - R2 - alza * U, col, tam, pp);
+  const chulo = k => { const [x, y] = c(k); visto([x + R2 * 1.3, y - R2 * .5], 13 * U, VERDE, a3); };
+  // el letrero de una flecha: al lado del trazo, o encima de los dos si están muy cerca
+  const entre = (txt, a, b, l, col, tam, pp, lado = -1) => { const A = c(a), B = c(b), d = lejosDe(A, B) || 1; if (d < 210 * U) return letra(txt, (A[0] + B[0]) / 2, Math.min(A[1], B[1]) - R2 - 26 * U, col, tam, pp); const nx = -(B[1] - A[1]) / d, ny = (B[0] - A[0]) / d, g = ny * lado > 0 ? -1 : 1; letra(txt, l[0] + nx * lado * g * 24 * U, l[1] + ny * lado * g * 24 * U + 6 * U, col, tam, pp); };
+  if (T_ === 'venga') { tacha(m.por); const l = flecha(c(m.a), c(m.por), ROJO, 3.5, a2, {comba: -.16, pun: 5, sem: 3}), g = flecha(c(m.de), c(m.a), VERDE, 6, a3, {comba: .12, sem: 5}); cerco(m.de, VERDE, a3, 6); equis(c(m.a), 15 * U, AMAR, a4); const pasos = lejosDe(c(m.a), c(m.por)) > 90 * U; if (pasos) letra('1', l[0], l[1] + 4 * U, ROJO, 26, a2); entre(`${pasos ? '2 · ' : ''}en ${num(m.s)} s`, m.de, m.a, g, VERDE, 26, a4); }
+  else if (T_ === 'dedos') { cerco(m.a, AMAR, a1); flecha(c(m.de), c(m.a), VERDE, 6, a2, {comba: .12}); flecha(c(m.por), c(m.a), VERDE, 6, a2, {comba: -.12, sem: 6}); equis(c(m.a), 15 * U, AMAR, a4); arriba(m.a, '2 contra 1', VERDE, 27, a3); }
+  else if (['primera', 'aprietan', 'justa', 'cierra', 'bota'].includes(T_)) { cerco(m.de, VERDE, a1); const l = flecha(c(m.de), c(m.a), VERDE, 6, a2); equis(c(m.a), 17 * U, AMAR, a3); chulo(m.de); const b = m.buena || m, t = T_ === 'primera' ? `${m.mios} contra ${m.riv}` : T_ === 'aprietan' ? `a los ${num(m.s)} s` : T_ === 'justa' || m.buena ? `${NOMA[b.w]} ${DONDE[b.z]}` : T_ === 'cierra' ? '¡round!' : ''; if (t) entre(t, m.de, m.a, l, VERDE, 26, a4); }
+  else if (T_ === 'solo') {
+    // lo que se alcanza a correr en unos 2 segundos desde el que cayó: el compañero está afuera
+    const o = pos[m.a], z = Array.from({length: 41}, (_, i) => enP([o[0] + Math.cos(i / 40 * 6.4) * C.CERCA, o[1] + Math.sin(i / 40 * 6.4) * C.CERCA, o[2]])); tacha(m.a); tiza(z, TIZA, 2.5, a2, 8, 7); const l = curva(c(m.a), c(m.c), .08); tiza(acorta(l, 26 * U, 34 * U), ROJO, 4, a3, 3, 8); cerco(m.c, TIZA, a3, 4); entre(`${num(m.s)} s`, m.a, m.c, l[8], ROJO, 31, a4);
+    const libre = z.filter(([x, y]) => x > 175 * U && x < AW - 175 * U && y > 100 * U && y < AH - 125 * U || MOVIL.matches && x > 40 && x < AW - 40 && y > 130 && y < AH - 150).sort((a, b) => lejosDe(b, l[8]) - lejosDe(a, l[8]))[0]; if (libre) letra('a 2 s', ...libre, TIZA, 19, a2);
+  } else if (T_ === 'mirando' || T_ === 'tapado') { tacha(m.a); cerco(m.de, AMAR, a2, 3); cerco(m.c, TIZA, a2, 4); const g = acorta(curva(c(m.c), c(m.de), .16), 34 * U, 36 * U), x = [.5, .3, .7, .2].map(f => g[Math.round((g.length - 1) * f)]).find(z => lejosDe(z, c(m.a)) > 46 * U) || g[g.length >> 1]; tiza(g, TIZA, 4, a3, 5, 8); equis(x, 11 * U, ROJO, a4, 5); letra(T_ === 'tapado' ? 'tapado' : 'no le pega', x[0] + (x[0] < c(m.otro >= 0 ? m.otro : m.a)[0] ? -1 : 1) * (T_ === 'tapado' ? 56 : 70) * U, x[1] + 8 * U, ROJO, 25, a4); if (m.otro >= 0) flecha(c(m.c), c(m.otro), TIZA, 2.5, a4, {comba: -.1, sem: 8}); }
+  else if (T_ === 'vivo') { tacha(m.a); flecha(c(m.de), c(m.a), ROJO, 4, a2, {comba: .14}); cerco(m.de, AMAR, a3, 3); arriba(m.de, 'sigue vivo', AMAR, 27, a4); }
+  else if (T_ === 'espera') { m.ks.forEach((k, i) => cerco(k, ROJO, a1, 2 + i)); const l = m.ks.map(c), x = l.reduce((s, z) => s + z[0], 0) / l.length, y = Math.min(...l.map(z => z[1])); letra(`${C.TAC.empuje.s} s sin pegar`, x, y - R2 - 28 * U, ROJO, 29, a3); }
+  else if (T_ === 'arma') { const l = curva(c(m.k), c(m.riv), .08); cerco(m.k, ROJO, a1); tiza(acorta(l, 34 * U, 30 * U), TIZA, 3, a2, 3, 7); arriba(m.k, `${NOMA[m.w]} no`, ROJO, 27, a3, 52); arriba(m.k, `${NOMA[m.mejor]} sí`, VERDE, 27, a4, 24); if (lejosDe(c(m.k), c(m.riv)) > 150 * U) letra(DONDE[m.z], l[7][0], l[7][1] + 34 * U, TIZA, 20, a3); }
+  else if (T_ === 'golpe') { const col = m.bien ? VERDE : ROJO; cerco(m.de, col, a1); entre('primero', m.de, m.a, flecha(c(m.de), c(m.a), col, 6, a2), col, 26, a3); }
+  else if (T_ === 'cinco' || T_ === 'arriba') { const col = m.bien ? VERDE : ROJO; cerco(T.yo, col, a1); cerco(T.el, TIZA, a2, 4); const y = c(T.yo), e = c(T.el), g = y[0] <= e[0] ? -1 : 1; letra(String(m.hp.yo), y[0] + g * (R2 + 34 * U), y[1] + 12 * U, col, 36, a3); letra(String(m.hp.el), e[0] - g * (R2 + 34 * U), e[1] + 12 * U, m.bien ? ROJO : VERDE, 36, a3); }
+  else if (T_ === 'cae') { tacha(m.a); const l = flecha(c(m.de), c(m.a), ROJO, 5, a2); if (m.solto) entre(`tenía +${m.solto}`, m.de, m.a, l, ROJO, 26, a4); }
+  m.ks.forEach(k => rotulo(k, ...enP(pos[k])));             // los nombres, encima de los trazos
+}
+const ICO = {true: '<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5c2.6 2.2 4.6 5 6.6 8.2C14 16.6 18.6 9.8 26 4.6"/></svg>', false: '<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><path d="M5.5 5C12 10.5 18 17 25 25.5M25 5.5C18.500 11 12 17.500 5 25"/></svg>'};
+function cartel(m, i) {                                     // la explicación, abajo del video; y cuál está sonando en la lista y en la barra
+  const id = m ? V.i + '-' + i : null; if (V.mo === id) return; V.mo = id; const g = $('#gis'); g.classList.toggle('on', !!m); if (m) { const {t, d} = dice(m); g.classList.toggle('m', !m.bien); g.innerHTML = `<i>${ICO[m.bien]}${m.bien ? 'Bien' : 'Mal'}</i><b>${t}</b><span>${d}</span>`; }
+  document.querySelectorAll('[data-mo]').forEach(b => b.classList.toggle('on', !!m && +b.dataset.mo === i));
+}
+
 function dibujar(dt = 0) {
   if (!G || !T) return;
-  const x = T.rounds[V.i], R = x.R, q = V.q, M = x.clave, t = performance.now() / 1000, parado = !V.anda && Math.abs(q - V.clave) < 2, marca = M && !V.todo && q >= V.clave - 2 && q < V.clave + 100, final = q >= R.t - 1;      // la marca del coach dura 2,5 s y el round sigue
+  const x = T.rounds[V.i], R = x.R, q = V.q, t = performance.now() / 1000, final = q >= R.t - 1, mos = V.todo ? [] : momentos(x); let iM = -1; mos.forEach((m, i) => { if (q >= m.ini && q < m.fin + QUEDA) iM = i; });
+  const m = iM >= 0 ? mos[iM] : null, pm = !m ? 0 : V.nuevo || QUIETO.matches ? 1 : tramo(q, m.ini, m.fin), va = !m ? 0 : q > m.fin ? 1 - (q - m.fin) / QUEDA : V.nuevo ? 1 : tramo(pm, 0, .1); cartel(m, iM);      // pm: cuánto lleva dibujado; va: aparece y se borra
   U = MOVIL.matches ? 1.5 : 1.12; const vivos = R.ids.filter(k => R.vivo(k, q)), pos = Object.fromEntries(R.ids.map(k => [k, R.en(k, Math.min(q, R.cae[k] ?? 1e9))]));
-  const en = vivos.map(k => pos[k]); if (parado && M && !V.todo) { const ps = [pos[M.a], ...(M.de >= 0 && M.rival ? [pos[M.de]] : []), ...vivos.filter(k => G.J[k].lado === LD).map(k => pos[k])]; mueveCam(ps.concat(M.atac.map(k => pos[k])), 0); } else mueveCam(en.length ? en : Object.values(pos), dt);
-  fondo([...(M ? [pos[M.a]] : []), ...en], dt, t);
-  // distancia de cada uno a su compañero más cercano
+  const en = vivos.map(k => pos[k]); if (m && q < m.fin) mueveCam(m.ks.map(k => pos[k]), V.nuevo ? 0 : dt, 235); else mueveCam(en.length ? en : Object.values(pos), dt);
+  fondo([...(m ? m.ks.map(k => pos[k]) : []), ...en], dt, t); if (m) { ctx.fillStyle = `rgba(9,26,18,${.34 * va})`; ctx.fillRect(0, 0, AW, AH); }
+  // distancia de cada uno a su compañero más cercano (se borra mientras está la pizarra)
   const mios = vivos.filter(k => G.J[k].lado === LD), pf = k => pos[k];
-  const pares = new Set(); mios.forEach(a => { const b = mios.filter(k => k !== a).sort((m, n) => C.dist(pf(m), pf(a)) - C.dist(pf(n), pf(a)))[0]; if (b === undefined) return; const kl = Math.min(a, b) + '-' + Math.max(a, b); if (pares.has(kl)) return; pares.add(kl);
-    const d = C.dist(pf(a), pf(b)), A = enP(pf(a)), B = enP(pf(b)), lej = d > C.CERCA, col = lej ? '#ff8b3d' : '#7df09a'; linea(A, B, col, lej ? 2.5 : 2, lej ? [7, 6] : null); if (!parado || (M && (a === M.a || b === M.a))) etiqueta(`${num(C.seg(d))} s`, (A[0] + B[0]) / 2, (A[1] + B[1]) / 2, col, 12); });
-  // los que le pegan al que cae
-  if (M && M.rival && q >= M.t0 - 10 && q <= M.q + 20) M.atac.filter(k => R.vivo(k, q)).forEach(k => linea(enP([...pos[k].slice(0, 2), pos[k][2] + 34]), enP([...pos[M.a].slice(0, 2), pos[M.a][2] + 28]), 'rgba(255,93,108,.55)', 2, [3, 6]));
+  const pares = new Set(); if (!m) mios.forEach(a => { const b = mios.filter(k => k !== a).sort((m, n) => C.dist(pf(m), pf(a)) - C.dist(pf(n), pf(a)))[0]; if (b === undefined) return; const kl = Math.min(a, b) + '-' + Math.max(a, b); if (pares.has(kl)) return; pares.add(kl);
+    const d = C.dist(pf(a), pf(b)), A = enP(pf(a)), B = enP(pf(b)), lej = d > C.CERCA, col = lej ? '#ff8b3d' : '#7df09a'; linea(A, B, col, lej ? 2.5 : 2, lej ? [7, 6] : null); etiqueta(`${num(C.seg(d))} s`, (A[0] + B[0]) / 2, (A[1] + B[1]) / 2, col, 12); });
   // disparos
   for (const e of R.crudo.e) { if (e[0] > q) break;
     if (e[1] === 's' && q - e[0] < 12 && pos[e[2]] && (e[3] === 'rg' || e[3] === 'sg')) { ctx.globalAlpha = 1 - (q - e[0]) / 12; const b = pos[e[4]] ? [...pos[e[4]].slice(0, 2), pos[e[4]][2] + 28] : [e[5] * 8, e[6] * 8, e[7] * 8]; linea(enP([...pos[e[2]].slice(0, 2), pos[e[2]][2] + 34]), enP(b), COL[e[3]], e[3] === 'rg' ? 3.5 : 2); ctx.globalAlpha = 1; }
@@ -726,16 +824,15 @@ function dibujar(dt = 0) {
     if (e[1] === 'p' && e[4] <= q && q - e[4] < 9 && (e[3] === 'rl' || e[3] === 'gl')) { const k = (q - e[4]) / 9, [a, b] = enP([e[8] * 8, e[9] * 8, e[10] * 8]); ctx.fillStyle = `rgba(255,170,60,${.8 * (1 - k)})`; ctx.beginPath(); ctx.arc(a, b, 8 + k * 24, 0, 7); ctx.fill(); }
     if (e[1] === 'h' && e[4] === 'lg' && q - e[0] < 5 && pos[e[2]] && pos[e[3]]) linea(enP([...pos[e[2]].slice(0, 2), pos[e[2]][2] + 34]), enP([...pos[e[3]].slice(0, 2), pos[e[3]][2] + 28]), COL.lg, 2.5); }
   // caídos: una cruz donde murieron
-  for (const k of R.K) if (k.q <= q) { const [a, b] = enP(pos[k.a]), c = LADO[G.J[k.a].lado], s = 8 * U; ctx.globalAlpha = k.q === V.clave ? 1 : .6; linea([a - s, b - s * .7], [a + s, b + s * .7], c, 4); linea([a + s, b - s * .7], [a - s, b + s * .7], c, 4); if (!marca || k.q !== V.clave) { ctx.font = `600 ${11 * U}px Inter, sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = SUAVE[G.J[k.a].lado]; ctx.fillText(nomC(k.a), a, b + 20 * U); } ctx.globalAlpha = 1; }
+  for (const k of R.K) if (k.q <= q) { const [a, b] = enP(pos[k.a]), c = LADO[G.J[k.a].lado], s = 8 * U; ctx.globalAlpha = m ? (m.ks.includes(k.a) ? 0 : .35) : .6; linea([a - s, b - s * .7], [a + s, b + s * .7], c, 4); linea([a + s, b - s * .7], [a - s, b + s * .7], c, 4); { ctx.font = `600 ${11 * U}px Inter, sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = SUAVE[G.J[k.a].lado]; ctx.fillText(nomC(k.a), a, b + 20 * U); } ctx.globalAlpha = 1; }
   // jugadores, de atrás hacia adelante
   const mov = k => { const a = R.en(k, Math.max(0, q - 4)), b = pos[k]; return Math.hypot(a[0] - b[0], a[1] - b[1]) > 6 && V.anda ? 1 + Math.floor(q / 6) % 2 : 0; };
-  vivos.map(k => ({k, p: pf(k)})).sort((a, b) => enP(a.p)[1] - enP(b.p)[1]).forEach(({k, p}) => { figura(k, p, {hp: R.hp(k, q), giro: p[3], cuadro: mov(k), a: (R.x && R.x[k] || []).some(g => q > g[0] && q < g[1]) ? .5 : 1, aro: M && k === M.a ? '#ffb020' : undefined}); });
-  // el dibujo del coach en el momento clave
-  if (marca) { const [a, b] = enP(pos[M.a]); ctx.save(); ctx.strokeStyle = '#ffb020'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(a, b - 6 * U, 34 * U, 27 * U, 0, 0, 7); ctx.stroke(); ctx.restore(); etiqueta(`Aquí cae ${nomC(M.a)}`, a, b + 40 * U, '#ffd27a', 14); }
+  vivos.map(k => ({k, p: pf(k)})).sort((a, b) => enP(a.p)[1] - enP(b.p)[1]).forEach(({k, p}) => { figura(k, p, {hp: R.hp(k, q), giro: p[3], cuadro: mov(k), a: m && !m.ks.includes(k) ? 1 - .6 * va : (R.x && R.x[k] || []).some(g => q > g[0] && q < g[1]) ? .5 : 1}); });
+  if (m) { const caidos = m.ks.filter(k => !vivos.includes(k)); caidos.forEach(k => figura(k, pos[k], {a: .55 * va, giro: pos[k][3]})); ctx.save(); ctx.globalAlpha = va; dibujaPizarra(m, pm, pos); ctx.restore(); }
   listas(R.ids, k => R.vivo(k, q) ? R.hp(k, q) : 0, k => !R.vivo(k, q), dt);
   // marcador
-  const nr = l => R.ids.filter(k => G.J[k].lado === l && R.vivo(k, q)).length; marcador(nr('r'), nr('b'), `Round ${R.n} · ${Math.max(0, (q - R.q0) / 40).toFixed(0)} s`);
-  if (final) etiqueta(R.w === 'r' || R.w === 'b' ? `Fin del round: gana ${R.w === 'r' ? 'Rojo' : 'Azul'}` : 'Fin del round: empate', AW / 2, AH - 22 * U, R.w === LD ? '#7df09a' : '#ffd27a', 16);
+  const nr = l => R.ids.filter(k => G.J[k].lado === l && R.vivo(k, q)).length; marcador(nr('r'), nr('b'), `Round ${R.n} · ${Math.max(0, (q - R.q0) / 40).toFixed(0)} s`); if (m && q < m.fin && V.anda) etiqueta('Cámara lenta', AW / 2, (MOVIL.matches ? 92 : 74), '#f6f3e6', 11);
+  if (final && !m) etiqueta(R.w === 'r' || R.w === 'b' ? `Fin del round: gana ${R.w === 'r' ? 'Rojo' : 'Azul'}` : 'Fin del round: empate', AW / 2, AH - 22 * U, R.w === LD ? '#7df09a' : '#ffd27a', 16);
   if (!MAPA3 && !LISTO) etiqueta('Cargando el mapa en 3D…', AW / 2, AH - 16, '#ecebe7', 13);
 }
 
@@ -743,6 +840,7 @@ function dibujar(dt = 0) {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-ir]'); if (b) { ronda(+b.dataset.ir); if (b.closest('#diag')) $('#piz').scrollIntoView({behavior: QUIETO.matches ? 'auto' : 'smooth', block: 'start'}); return; }
   const l = e.target.closest('#lados [data-l]'); if (l && l.dataset.l !== LD) return abrir(LISTA.find(m => m.id === +$('#cual').value), l.dataset.l, 0);
+  const mo = e.target.closest('[data-mo]'); if (mo) { const m = momentos(T.rounds[V.i])[+mo.dataset.mo]; V.todo = false; V.hpv = {}; tocar(Math.max(0, m.ini - 36)); if (mo.closest('#txt') && MOVIL.matches) $('.lz').scrollIntoView({behavior: QUIETO.matches ? 'auto' : 'smooth', block: 'center'}); return; }
   if (e.target.closest('#todo')) { V.todo = true; V.hpv = {}; marcas(); tocar(0); $('.lz').scrollIntoView({behavior: QUIETO.matches ? 'auto' : 'smooth', block: 'nearest'}); }
 });
 const alternar = () => { if (V.anda) { parar(); estado(); } else tocar(V.nuevo || V.q >= V.fin - 2 ? (V.todo ? 0 : V.ini) : undefined); };      // sigue donde quedó; solo parte de nuevo si terminó
@@ -751,7 +849,7 @@ $('#tt').oninput = e => { parar(); V.nuevo = false; V.q = +e.target.value; V.hpv
 $('#vel').onclick = e => { const b = e.target.closest('button'); if (b) { V.vel = +b.dataset.x; document.querySelectorAll('#vel button').forEach(x => x.classList.toggle('on', x === b)); } };
 $('#cual').onchange = e => abrir(LISTA.find(m => m.id === +e.target.value), null, 0);
 MOVIL.addEventListener('change', () => { medidas(); dibujar(); }); addEventListener('resize', () => { const r = RES; medidas(); if (!V.anda) dibujar(); });
-if (document.fonts) document.fonts.ready.then(() => { if (!V.anda) dibujar(); });
+if (document.fonts) Promise.all([document.fonts.load('700 20px Kalam').catch(() => 0), document.fonts.ready]).then(() => { if (!V.anda) dibujar(); });
 arrancar();
 </script>
 </body>
