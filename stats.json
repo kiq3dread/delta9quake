@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T03:31:55Z",
+ "updated": "2026-12-26T04:24:36Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -246,8 +246,7 @@
      "imp": 1.625,
      "tipos": 4
     }
-   },
-   "avatar": "https://avatars.fastly.steamstatic.com/190e631fb3216440fcf4740224c48361e0c220f4_full.jpg"
+   }
   },
   {
    "matches": 1,
@@ -7891,11 +7890,11 @@
      "games": 339
     },
     "bot": {
-     "elo": 885.5312159409056,
-     "rango": 5,
-     "partidas": 5,
-     "ganadas": 5,
-     "nivelMax": 5
+     "elo": 897.91935901183,
+     "rango": 6,
+     "partidas": 6,
+     "ganadas": 6,
+     "nivelMax": 6
     }
    },
    "modes": {
@@ -35187,11 +35186,11 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1533,
    "bot": {
-    "elo": 885.5312159409056,
-    "rango": 5,
-    "partidas": 5,
-    "ganadas": 5,
-    "nivelMax": 5
+    "elo": 897.91935901183,
+    "rango": 6,
+    "partidas": 6,
+    "ganadas": 6,
+    "nivelMax": 6
    }
   },
   {
@@ -35292,18 +35291,20 @@
     "deaths": 34,
     "dmgPerRound": 287,
     "acc": 38.8,
-    "nivelMax": 5,
-    "rank": 5,
-    "rankName": "Soldado I",
-    "elo": 886,
+    "nivelMax": 6,
+    "rank": 6,
+    "rankName": "Soldado II",
+    "elo": 898,
     "legend": false,
     "badges": [
-     "electricista"
+     "electricista",
+     "francotirador"
     ],
     "badgeData": {
-     "electricista": "55% de tu DMG con LG, 42% de punteria"
+     "electricista": "55% de tu DMG con LG, 42% de punteria",
+     "francotirador": "35% de tu DMG con rail, 40% de punteria"
     },
-    "badgeLast": "electricista"
+    "badgeLast": "francotirador"
    },
    {
     "id": 75,
@@ -35374,7 +35375,7 @@
     "scoreBlue": 10,
     "bots": 1,
     "duration": 363,
-    "level": 10,
+    "level": 6,
     "quit": null,
     "players": [
      {
@@ -35618,12 +35619,12 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 10,
-    "levelSrc": "servidor",
+    "level": 6,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
-    "badge": null,
-    "badgeData": null,
+    "badge": "francotirador",
+    "badgeData": "35% de tu DMG con rail, 40% de punteria",
     "scoreBot": 5,
     "scoreHum": 10,
     "scoreRed": 5,
