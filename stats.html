@@ -191,6 +191,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .res.W{background:rgba(74,222,107,.15);color:var(--win)} .res.L{background:rgba(255,93,108,.13);color:var(--loss)}
 .team{margin-bottom:1.2rem}
 .team h3{font:700 .85rem var(--display);letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5rem;display:flex;gap:.6rem;align-items:center}
+.team h3 .tsc{font:700 1.5rem/1 var(--mono);letter-spacing:0}
 .team.red h3{color:#ff6b5b} .team.blue h3{color:var(--blue)}
 .wins{font:600 .72rem var(--mono);padding:.12rem .4rem;border-radius:3px;background:rgba(74,222,107,.15);color:var(--win);letter-spacing:.08em}
 .wins.loss{background:rgba(255,93,108,.13);color:var(--loss)}
@@ -1395,8 +1396,8 @@ function vPartidas() {
     <div class="mcards">${MATCHES.slice(0, NPART).map(matchCard).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores.</div>`}</div>${MATCHES.length > NPART ? `<button type="button" class="vmas">Ver más partidas <small>quedan ${MATCHES.length - NPART}</small></button>` : ''}</section>`;
 }
 
-// Con equipos, el resultado va una sola vez, junto al nombre del equipo; la columna «Resultado» queda para RA3 y todos contra todos.
-function teamTable(list, m, name, cls, won, lost) {
+// Con equipos, el score y el resultado van una sola vez, junto al nombre del equipo; la columna «Resultado» queda para RA3 y todos contra todos.
+function teamTable(list, m, name, cls, won, lost, score) {
   const eq = m.mode !== 'ra3' && m.blue.length > 0;
   const ws = W();
   const rows = list.map(j => {
@@ -1411,7 +1412,7 @@ function teamTable(list, m, name, cls, won, lost) {
       <td class="n">${pct(j.acc)}</td>
       <td>${best?`${esc(ws[best[0]]||best[0])} <span class="muted num">${pct(best[1].acc)}</span>`:'—'}</td>
       <td class="muted" style="white-space:normal;min-width:12rem;font-size:.78rem">${meds||'—'}</td></tr>`; }).join('');
-  return `<div class="team ${cls}"><h3>${name}${won?'<span class="wins">GANÓ</span>':lost?'<span class="wins loss">PERDIÓ</span>':''}</h3>
+  return `<div class="team ${cls}"><h3>${name}${eq && score >= 0 ? `<b class="tsc">${score}</b>` : ''}${won?'<span class="wins">GANÓ</span>':lost?`<span class="wins loss">${score < 0 ? 'ABANDONÓ' : 'PERDIÓ'}</span>`:''}</h3>
     <div class="tw"><table class="tt${eq?' eq':''}"><thead><tr><th>Jugador</th>${eq?'<th hidden></th>':'<th>Resultado</th>'}<th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Neto</th><th class="n">Precisión</th><th>Mejor arma</th><th>Medallas</th></tr></thead>
     <tbody>${rows}</tbody></table></div></div>`;
 }
@@ -1567,8 +1568,8 @@ function vMatch(id) {
     ${simPartida(m)}
     ${m.externa && m.fuente ? `<p class="origin">Jugada en QuakeClub: no cuenta para los récords de nuestros servidores. <a href="${esc(m.fuente)}" target="_blank" rel="noopener"><b>Ver la partida original</b></a> · <a href="https://quakeclub.com/demos" target="_blank" rel="noopener"><b>Demos en QuakeClub</b></a></p>` : ''}
     ${jugDe(m) ? `<div class="box jugh" style="margin:0 0 1.2rem"><div class="avsim-t"><small>Mejor jugada de la partida</small><b>${avq(jugN(jugDe(m)))}${esc(jugN(jugDe(m)))}</b><em>${esc(D9J.titulo(jugDe(m)))}</em></div>${jugB(jugDe(m), 'Verla')}</div>` : ''}
-    ${teamTable(m.red, m, m.mode==='ra3' ? 'Arena · el que gana la ronda se queda, el que pierde vuelve a la cola' : m.blue.length ? 'Equipo rojo' : 'Jugadores', m.mode==='ra3'?'ra3':'red', m.mode==='ra3'?false:rw, m.blue.length > 0 && bw)}
-    ${m.blue.length ? teamTable(m.blue, m, 'Equipo azul', 'blue', bw, rw) : ''}
+    ${teamTable(m.red, m, m.mode==='ra3' ? 'Arena · el que gana la ronda se queda, el que pierde vuelve a la cola' : m.blue.length ? 'Equipo rojo' : 'Jugadores', m.mode==='ra3'?'ra3':'red', m.mode==='ra3'?false:rw, m.blue.length > 0 && bw, m.scoreRed)}
+    ${m.blue.length ? teamTable(m.blue, m, 'Equipo azul', 'blue', bw, rw, m.scoreBlue) : ''}
     <section class="sec" id="rds" data-m="${m.id}">${roundsHTML(m)}</section>
     <section class="sec"><h2>Mejor precisión por arma <small>en esta partida</small></h2>
       <div class="grid cards">${bestW.map(([k,b]) => `<div class="box stat"><small>${esc(ws[k]||k)}</small><strong>${pct(b.acc)}</strong><div class="muted" style="font-size:.8rem">${av(b.name)}${esc(b.name)}</div></div>`).join('')}</div></section>

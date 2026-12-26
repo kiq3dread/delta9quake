@@ -27,7 +27,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 ## 2026-12-25
 
 **Detalle de la partida: el resultado sale una vez por equipo (`stats.html`)**
-- Se quita la columna «Resultado», que repetía GANÓ o PERDIÓ en cada jugador. Ahora va junto al nombre del equipo, también en el que perdió.
+- Se quita la columna «Resultado», que repetía GANÓ o PERDIÓ en cada jugador. Ahora va junto al nombre del equipo, con su score, también en el que perdió.
 - En RA3 y todos contra todos la columna se mantiene, porque ahí el resultado es de cada jugador.
 
 **Coach Δ9: el round ya no se corta en la primera muerte y nadie se queda parado (`coach.html`, `coach.js?v=6`)**
