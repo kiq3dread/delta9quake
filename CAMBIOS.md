@@ -8,6 +8,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - «Ver más jugadores» trae 50 más (`NRANK`). El orden, los puestos y los récords se calculan igual, con todos.
 - El buscador sigue buscando entre todos, también los que no están a la vista.
 
+**El ranking de CA suma a los jugadores de QuakeClub que todavía no juegan aquí (`stats.html`, `comunidad.json`, y `comunidad_web.py` en el PC del clan)**
+- Son los del ranking de Clan Arena de QuakeClub, con permiso de Forest. Llevan la etiqueta verde «QuakeClub» y no tienen perfil: cuando juegan en nuestros servidores pasan solos a la lista normal.
+- Su skill, daño, K/D, precisión, armas y forma salen de sus últimas 50 partidas allá (o las que tengan); ELO, G–P y partidas, del ranking de QuakeClub.
+- Se miden contra los jugadores de `stats.json`, sin entrar a la comparación: el skill de los demás no cambia. Tampoco entran a kpis, récords, armas ni miembros.
+- El puesto en CA cuenta también las rondas de QuakeClub que ya usa el skill (con 10 o más aquí). Si no, alguien que nunca vino tendría puesto y uno que recién llega no.
+
 **Mapa ts_ca1 («Fly on Rocket») en la partida de QuakeClub, y la lista de mapas siempre al día (`simulador.html`, en `ultimo-round`)**
 - El PC del clan ya dibujó ts_ca1: la partida 900004 se ve con el mapa real y en primera persona, y el mapa queda en la lista del simulador.
 - El navegador guardaba `mapas/indice.json` hasta 1 hora, así que un mapa recién publicado seguía saliendo como piso simple. Ahora el simulador pregunta cada vez si la lista cambió; si no cambió, no la vuelve a bajar.

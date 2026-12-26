@@ -128,6 +128,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 /* ranking: entra completo en el ancho de la página (el arma en dos líneas, títulos largos en dos) */
 .rk th,.rk td{padding:.42rem .5rem}.rk th{white-space:normal;line-height:1.25;vertical-align:bottom}.rk .mejor-n{display:block}.rk .bar{width:44px}
 .pname{font-weight:600}
+.com .pname{display:inline-block;max-width:8.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 .cc{display:inline-block;font:600 .72rem var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:3px;padding:0 .25rem;margin-right:.4rem;text-transform:uppercase;vertical-align:1px}
 .tag{font-family:var(--mono);font-size:.8rem;margin-left:.35rem}
 .form{display:inline-flex;gap:3px}
@@ -1065,6 +1066,14 @@ function sumarExternas(l) {
       t.dmgPerRound = Math.round(t.dmg / t.rounds); }
     if (!p.lastPlayed || Date.parse(suyas[0].date) > Date.parse(p.lastPlayed)) p.lastPlayed = suyas[0].date; });
 }
+// Jugadores del ranking de Clan Arena de QuakeClub que todavía no han jugado aquí (comunidad.json; ver DATOS.md). Salen solo en la tabla del ranking de CA:
+// no entran a PLAYERS, así que no cambian el skill de nadie, los kpis, los récords ni las armas. Sus números son los de sus últimas 50 partidas allá.
+let COM = [];
+function cargarComunidad(c) {
+  const propios = new Set(D.players.map(p => p.sh));
+  COM = (c?.players || []).filter(p => !propios.has(p.sh)).map(p => ({...EMPTY, ...p.ca, com: true, id: 'q' + p.sh, sh: p.sh, name: p.name, country: p.country, clan: p.clan, avatar: p.avatar,
+    elo: p.elo, ratings: {quakeclub: {ca: p.elo, games: p.games}}, wins: p.wins, losses: p.losses, matches: p.used, dmgPerRound: Math.round(p.ca.dmg / p.ca.rounds), sk: p.sk}));
+}
 const QC_MIN = 3;            // partidas mínimas en QuakeClub para mostrar su ELO
 try { const g = localStorage.getItem('d9modo'); if (MODES.some(x => x[0] === g)) modo = g; } catch {}
 const EMPTY = {matches:0, wins:0, losses:0, last5:[], dmgPerRound:null, kills:0, deaths:0, rounds:0, dmg:0, dmgTaken:0, acc:null, medals:{}, weapons:{}};
@@ -1112,7 +1121,8 @@ let ME = {logged: false}, AV = {}, SES = 'espera';      // SES: 'espera' mientra
 const STEAM = '<svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><circle cx="21.2" cy="11.4" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="21.2" cy="11.4" r="2.3" fill="currentColor"/><path d="M17.4 14.6l-6.4 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="10.2" cy="20.4" r="3.6" fill="currentColor"/><path d="M2 17.2l6.6 2.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const avUrl = name => AV[psClean(name)] || byName[name]?.avatar || null;
 const avNone = cls => `<span class="sav none ${cls}" title="Sin avatar de Steam todavía">${STEAM}</span>`;
-const av = (name, cls = '') => { const u = avUrl(name);
+const av = (name, cls = '') => avImg(avUrl(name), cls), avCom = p => avImg(p.avatar, '');
+const avImg = (u, cls) => {
   return u ? `<img class="sav ${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sav none ${cls}',innerHTML:window.D9STEAM}))">` : avNone(cls); };
 window.D9STEAM = STEAM;
 const avq = (name, cls) => name ? av(name, cls) : '';      // la foto de Steam va al lado de cada nick en toda la página (si no hay nick, nada)
@@ -1292,21 +1302,23 @@ function vRanking() {
     ['dpr','Daño/ronda','n'],['kd','K/D','n'],['acc','Precisión','n'],['best','Mejor arma',''],['form','Forma','']];
   const val = {elo:p=>p.elo, skill:p=>skillOf(p), qcg:p=>p.ratings?.quakeclub?.games, wl:p=>p.wins, wr:p=>p.wins+p.losses ? p.wins/(p.wins+p.losses) : null,
     dpr, kd, acc:p=>p.acc, name:p=>p.name.toLowerCase()};
-  let L = PLAYERS.filter(p => p.name.toLowerCase().includes(query));
+  const nCom = modo === 'ca' ? COM.length : 0;
+  let L = [...PLAYERS, ...(nCom ? COM : [])].filter(p => p.name.toLowerCase().includes(query));
   const orden = sortKey === 'skill' && PLAYERS.every(p => skillOf(p) == null) ? 'elo' : sortKey;      // CTF, Duel y RA3 sin rondas: no hay skill
   const f = val[orden] || val.elo;
   L.sort((a,b) => { const x=f(a), y=f(b); if (x==null && y==null) return (b.elo ?? -1) - (a.elo ?? -1); if (x==null) return 1; if (y==null) return -1; return (x>y?1:x<y?-1:0)*sortDir; });
-  // Con puesto solo quien tiene season.minRounds rondas en el modo; el resto va abajo, sin puesto
-  const minR = D.season?.minRounds || 0, conPuesto = p => !minR || p.rounds >= minR;
+  // Con puesto solo quien tiene season.minRounds rondas en el modo; el resto va abajo, sin puesto.
+  // Con la comunidad en la tabla, en CA se cuentan también las de QuakeClub (las del skill): si no, alguien que nunca vino tendría puesto y uno que recién llega no
+  const minR = D.season?.minRounds || 0, conPuesto = p => !minR || p.rounds >= minR || (nCom > 0 && p.rounds >= 10 && (p.sk?.rounds || 0) >= minR);
   if (minR && L.some(conPuesto)) L = [...L.filter(conPuesto), ...L.filter(p => !conPuesto(p))];
   let pos = 0, corte = false;
   const tope = query ? L.length : NRANK;
   const rows = L.slice(0, tope).map((p,i) => {
     const g = p.wins + p.losses, ok = conPuesto(p) || !L.some(conPuesto);
-    const sep = !ok && !corte ? (corte = true, `<tr class="sep"><td colspan="12">Con menos de ${minR} rondas en ${modo.toUpperCase()}: sin puesto en el ranking (todavía)</td></tr>`) : '';
-    return `${sep}<tr class="click${ok ? '' : ' nopos'}" data-id="${p.id}">
+    const sep = !ok && !corte ? (corte = true, `<tr class="sep"><td colspan="12">Con menos de ${minR} rondas en ${modo.toUpperCase()}${nCom ? ' (o menos de 10 aquí)' : ''}: sin puesto en el ranking (todavía)</td></tr>`) : '';
+    return `${sep}<tr class="${p.com ? 'com' : 'click'}${ok ? '' : ' nopos'}" ${p.com ? 'title="Todavía no juega en nuestros servidores. Sus números son de sus últimas partidas en QuakeClub"' : `data-id="${p.id}"`}>
       <td class="pos">${ok ? ++pos : '–'}</td>
-      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${av(p.name)}<span class="rk-cel">${skL(p)}</span><a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
+      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${p.com ? avCom(p) : av(p.name)}<span class="rk-cel">${skL(p)}</span>${p.com ? `<span class="pname" title="${esc(p.name)}">${esc(p.name)}</span><span class="srv qc">QuakeClub</span>` : `<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}`}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
       <td class="n"><b>${nf(p.elo)}</b></td>
       <td class="n rk-sk">${skillOf(p) != null ? skBadge(p) : '<span class="dim">—</span>'}</td>
       <td class="n muted">${nf(p.ratings?.quakeclub?.games)}</td>
@@ -1332,7 +1344,7 @@ function vRanking() {
     ${records}
     ${psLegend()}
     ${skLegend()}
-    ${modo === 'ca' ? '<p class="note" style="margin:.2rem 0 .7rem"><b>Skill:</b> cuenta nuestras partidas más las últimas 100 de Clan Arena de cada jugador en QuakeClub, y ajusta por el ELO de sus rivales. Las demás columnas son solo de nuestros servidores.</p>' : ''}
+    ${modo === 'ca' ? '<p class="note" style="margin:.2rem 0 .7rem"><b>Skill:</b> cuenta nuestras partidas más las últimas 100 de Clan Arena de cada jugador en QuakeClub, y ajusta por el ELO de sus rivales. Las demás columnas son solo de nuestros servidores.' + (nCom ? ` <span class="srv qc" style="margin-left:0">QuakeClub</span> marca a los ${nCom} que todavía no juegan aquí: su skill y sus números salen de sus últimas 50 partidas allá (o las que tengan).` : '') + '</p>' : ''}
     <div class="tools">
       <label class="search"><span class="dim">⌕</span><input id="q" type="search" placeholder="Buscar jugador" value="${esc(query)}" autocomplete="off"></label>
       <span class="sortby">Ordenar por:
@@ -2137,11 +2149,12 @@ function sumarPlantillaQC(clan) {
   }
   return n;
 }
-Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json').then(r => r.json()).catch(() => null), fetch('externas/partidas.json?v=3').then(r => r.json()).catch(() => null)]).then(([d, jg, ext]) => {
+Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json').then(r => r.json()).catch(() => null), fetch('externas/partidas.json?v=3').then(r => r.json()).catch(() => null), fetch('comunidad.json').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, jg, ext, com]) => {
   if (jg && jg.v === 1) JGS = jg;
   D9IDS.normalizar(d);   // une por Steam ID (huella sh) si los datos la traen, ver ids.js
   D = d;
   sumarExternas(ext?.partidas);
+  cargarComunidad(com);
   setMode(modo);
   document.getElementById('modes').innerHTML = MODES.map(([k,t]) => `<button type="button" data-m="${k}" class="${k===modo?'on':''}">${t}</button>`).join('');
   const alinear = () => { const r = document.querySelector('#nav a[data-v="inicio"]'), m = document.getElementById('modes');
