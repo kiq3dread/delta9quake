@@ -1285,6 +1285,7 @@ function botPromo() {      // Bot Training tiene su propia página (bot.html); a
 // su equipo no estuvo hasta el final (se desconectó o entró tarde), aunque el servidor no lo haya marcado con quit.
 const jugoTodo = (j, m) => { if (m.mode !== 'ca') return true; const perdidas = Math.max(0, (m.red.includes(j) ? m.scoreBlue : m.scoreRed) || 0); return (j.deaths || 0) >= perdidas - 2; };
 const jugoDeVerdad = (j, m) => jugoTodo(j, m) && !j.quit && !j.spec && !(j.time != null && m.duration && j.time < m.duration / 2) && !((j.dmg || 0) < 50 && !j.kills);
+let NRANK = 50;                      // jugadores a la vista en el ranking; el botón trae 50 más. Al buscar se muestran todos los que coinciden
 function vRanking() {
   const cols = [
     ['pos','#',''],['name','Jugador',''],['elo','ELO QC','n'],['skill','Skill','n rk-sk'],['qcg','Partidas QC','n'],['wl','G – P','n'],['wr','% victoria','n'],
@@ -1299,7 +1300,8 @@ function vRanking() {
   const minR = D.season?.minRounds || 0, conPuesto = p => !minR || p.rounds >= minR;
   if (minR && L.some(conPuesto)) L = [...L.filter(conPuesto), ...L.filter(p => !conPuesto(p))];
   let pos = 0, corte = false;
-  const rows = L.map((p,i) => {
+  const tope = query ? L.length : NRANK;
+  const rows = L.slice(0, tope).map((p,i) => {
     const g = p.wins + p.losses, ok = conPuesto(p) || !L.some(conPuesto);
     const sep = !ok && !corte ? (corte = true, `<tr class="sep"><td colspan="12">Con menos de ${minR} rondas en ${modo.toUpperCase()}: sin puesto en el ranking (todavía)</td></tr>`) : '';
     return `${sep}<tr class="click${ok ? '' : ' nopos'}" data-id="${p.id}">
@@ -1339,6 +1341,7 @@ function vRanking() {
     </div>
     <div class="tw"><table class="rk"><thead><tr>${cols.map(([k,t,c]) => `<th class="${c} ${k===orden?'sorted':''}" ${['pos','form','best'].includes(k)?'':`data-k="${k}"`}>${t}${k===orden?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead>
     <tbody>${rows || `<tr><td colspan="12" class="empty">${query ? `Nadie coincide con “${esc(query)}”.` : `Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores.`}</td></tr>`}</tbody></table></div>
+    ${L.length > tope ? `<button type="button" class="vmas" data-rk>Ver más jugadores <small>quedan ${L.length - tope}</small></button>` : ''}
     <p class="note">Precisión: disparos acertados sobre disparos hechos, todas las armas. Mejor arma: con la que más kills hizo. Daño/ronda y K/D: solo partidas sin bots.</p></section>`;
 }
 
@@ -1393,7 +1396,7 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
 }
 
 let NPART = 20;                      // partidas a la vista; el botón trae 20 más (dibujarlas todas de una vez ponía lento el celular)
-document.addEventListener('click', e => { if (e.target.closest('.vmas')) { NPART += 20; const y = scrollY; render(); scrollTo(0, y); } });
+document.addEventListener('click', e => { const b = e.target.closest('.vmas'); if (b) { if ('rk' in b.dataset) NRANK += 50; else NPART += 20; const y = scrollY; render(); scrollTo(0, y); } });
 function vPartidas() {
   return `<section class="sec view"><h2>Partidas <small>últimas ${MATCHES.length} · toca una para ver el detalle</small></h2>
     <div class="mcards">${MATCHES.slice(0, NPART).map(matchCard).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores.</div>`}</div>${MATCHES.length > NPART ? `<button type="button" class="vmas">Ver más partidas <small>quedan ${MATCHES.length - NPART}</small></button>` : ''}</section>`;
