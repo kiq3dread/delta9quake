@@ -229,6 +229,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .sbt tr.pad td{color:transparent}
 .sbt th{letter-spacing:.04em}
 .sbt.t5 th:nth-child(1){width:48%}.sbt.t5 th:nth-child(2),.sbt.t5 th:nth-child(3){width:9%}.sbt.t5 th:nth-child(4),.sbt.t5 th:nth-child(5){width:17%}
+.sbt.t6 th:nth-child(1){width:42%}.sbt.t6 th:nth-child(2){width:12%}.sbt.t6 th:nth-child(3),.sbt.t6 th:nth-child(4){width:8%}.sbt.t6 th:nth-child(5),.sbt.t6 th:nth-child(6){width:15%}
 .sbt.t7 th:nth-child(1){width:6%}.sbt.t7 th:nth-child(2){width:26%}.sbt.t7 th:nth-child(3){width:17%}.sbt.t7 th:nth-child(4),.sbt.t7 th:nth-child(5){width:9%}.sbt.t7 th:nth-child(6){width:17%}.sbt.t7 th:nth-child(7){width:16%}
 .team table.tt{table-layout:fixed;min-width:1080px} .team table.tt.eq{min-width:992px}
 .team table.tt th,.team table.tt td{overflow:hidden;text-overflow:ellipsis}
@@ -248,7 +249,8 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
   .tt th:nth-child(2){width:66px}.tt th:nth-child(3),.tt th:nth-child(4){width:34px}.tt th:nth-child(5){width:58px}.tt th:nth-child(6){width:66px}
   .tt th:nth-child(7){width:60px}.tt th:nth-child(8){width:66px}.tt th:nth-child(9){width:140px}.tt th:nth-child(10){width:110px}
   .sbt{font-size:.74rem}.sbt th{font-size:.54rem}.sbt th,.sbt td{padding:.3rem .28rem}
-  .sbt.t5 .psa{display:none}.sbt.t5 .sav{margin-right:.25rem}.sbt.t5 .skb{font-size:.68rem;margin-right:.25rem}.sbt.t5 .badge{margin-left:.2rem;padding:.05rem .22rem;font-size:.54rem}      /* con foto y skill, el ícono de tipo no deja leer el nombre */
+  :is(.sbt.t5,.sbt.t6) .psa{display:none}:is(.sbt.t5,.sbt.t6) .sav{margin-right:.25rem}:is(.sbt.t5,.sbt.t6) .skb{font-size:.68rem;margin-right:.25rem}:is(.sbt.t5,.sbt.t6) .badge{margin-left:.2rem;padding:.05rem .22rem;font-size:.54rem}      /* con foto y skill, el ícono de tipo no deja leer el nombre */
+  .sbt.t6 th:nth-child(6),.sbt.t6 td:nth-child(6){display:none}.sbt.t6 th:nth-child(1){width:49%}.sbt.t6 th:nth-child(2){width:14%}.sbt.t6 th:nth-child(3),.sbt.t6 th:nth-child(4){width:9%}.sbt.t6 th:nth-child(5){width:19%}      /* la precisión sigue en el detalle */
   .sbt.t5 th:nth-child(1){width:49%}.sbt.t5 th:nth-child(2),.sbt.t5 th:nth-child(3){width:8%}.sbt.t5 th:nth-child(4){width:19%}.sbt.t5 th:nth-child(5){width:16%}
   .sbt.t7{font-size:.7rem}.sbt.t7 th,.sbt.t7 td{padding:.3rem .2rem}}
 .awards{display:flex;gap:.6rem 1.6rem;flex-wrap:wrap;align-items:center;padding:.65rem 1.1rem;border-top:1px solid var(--line);background:var(--bg2);font-size:.82rem;font-weight:600}
@@ -1363,14 +1365,15 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
   const s = m.externa ? 'qc' : m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
   const all = [...m.red, ...m.blue];
   const acc = [...all].filter(j => j.acc != null).sort((a,b) => b.acc - a.acc)[0];
+  const sco = !ffa && conScore(m);
   const filas = ffa ? 0 : Math.max(m.red.length, m.blue.length);   // rellena el equipo más corto: filas y totales a la misma altura
   const side = (L, cls, name, won, score) => {
     const t = L.reduce((a,j) => ({k:a.k+j.kills, d:a.d+j.deaths, dmg:a.dmg+j.dmg}), {k:0,d:0,dmg:0});
     return `<div class="sb ${cls} ${won?'won':''}">
       <div class="sbh"><span>${name}</span>${won?'<em>GANÓ</em>':''}<b>${sc(score)}</b></div>
-      <table class="sbt t5"><thead><tr><th>Jugador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
-      ${L.map(j => `<tr><td>${av(j.name)}${byName[j.name] ? skL(byName[j.name]) : ''}${psTag(j.name)}${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.quit?'<span class="badge low" title="Se fue antes de terminar">abandonó</span>':''}</td><td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}${'<tr class="pad"><td>·</td><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0, filas - L.length))}
-      </tbody><tfoot><tr><td>Total</td><td class="n">${t.k}</td><td class="n">${t.d}</td><td class="n">${nf(t.dmg)}</td><td></td></tr></tfoot></table></div>`;
+      <table class="sbt ${sco ? 't6' : 't5'}"><thead><tr><th>Jugador</th>${sco ? '<th class="n">Score</th>' : ''}<th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Prec.</th></tr></thead><tbody>
+      ${L.map(j => `<tr><td>${av(j.name)}${byName[j.name] ? skL(byName[j.name]) : ''}${psTag(j.name)}${esc(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.quit?'<span class="badge low" title="Se fue antes de terminar">abandonó</span>':''}</td>${sco ? `<td class="n"><b>${j.score ?? '—'}</b></td>` : ''}<td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n">${pct(j.acc)}</td></tr>`).join('')}${`<tr class="pad"><td>·</td>${'<td></td>'.repeat(sco ? 5 : 4)}</tr>`.repeat(Math.max(0, filas - L.length))}
+      </tbody><tfoot><tr><td>Total</td>${sco ? `<td class="n">${nf(L.reduce((a,j) => a + (j.score || 0), 0))}</td>` : ''}<td class="n">${t.k}</td><td class="n">${t.d}</td><td class="n">${nf(t.dmg)}</td><td></td></tr></tfoot></table></div>`;
   };
   return `<a class="mcard" href="#m-${m.id}">
     <div class="mch">
@@ -1396,16 +1399,18 @@ function vPartidas() {
     <div class="mcards">${MATCHES.slice(0, NPART).map(matchCard).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores.</div>`}</div>${MATCHES.length > NPART ? `<button type="button" class="vmas">Ver más partidas <small>quedan ${MATCHES.length - NPART}</small></button>` : ''}</section>`;
 }
 
+// Puntaje de cada jugador como en el marcador del juego (lo manda armar_web.py; las partidas antiguas pueden no traerlo).
+const conScore = m => [...m.red, ...m.blue].some(j => j.score != null);
 // Con equipos, el score y el resultado van una sola vez, junto al nombre del equipo; la columna «Resultado» queda para RA3 y todos contra todos.
 function teamTable(list, m, name, cls, won, lost, score) {
-  const eq = m.mode !== 'ra3' && m.blue.length > 0;
+  const eq = m.mode !== 'ra3' && m.blue.length > 0, sco = eq && conScore(m);
   const ws = W();
   const rows = list.map(j => {
     const best = Object.entries(j.weapons||{}).sort((a,b) => b[1].dmg - a[1].dmg)[0];
     const meds = Object.entries(j.medals||{}).map(([k,v]) => `<span class="mm">${micon(k,20)||esc(MEDAL[k]||k)}${v>1?'<i>'+v+'</i>':''}</span>`).join('');
     return `<tr>
       <td>${plink(j.name)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}${j.name===m.leastDmg?'<span class="badge low">Menos daño</span>':''}</td>
-      ${eq ? '<td hidden></td>' : `<td>${m.mode==='ra3' ? (j.won?`<span class="res W">${CROWN} CAMPEÓN</span>`:`<span class="num">${j.rounds ?? 0} rondas</span>`) : j.won==null?'—':`<span class="res ${j.won?'W':'L'}">${j.won?'GANÓ':'PERDIÓ'}</span>`}</td>`}
+      ${eq ? `<td class="n"${sco ? '' : ' hidden'}><b>${sco && j.score != null ? nf(j.score) : '—'}</b></td>` : `<td>${m.mode==='ra3' ? (j.won?`<span class="res W">${CROWN} CAMPEÓN</span>`:`<span class="num">${j.rounds ?? 0} rondas</span>`) : j.won==null?'—':`<span class="res ${j.won?'W':'L'}">${j.won?'GANÓ':'PERDIÓ'}</span>`}</td>`}
       <td class="n">${j.kills}</td><td class="n">${j.deaths}</td>
       <td class="n"><b>${nf(j.dmg)}</b></td><td class="n muted">${nf(j.dmgTaken)}</td>
       <td class="n ${(j.dmg-(j.dmgTaken||0))>=0?'good':'bad'}">${j.dmgTaken==null?'—':((j.dmg-j.dmgTaken)>0?'+':'')+nf(j.dmg-j.dmgTaken)}</td>
@@ -1413,7 +1418,7 @@ function teamTable(list, m, name, cls, won, lost, score) {
       <td>${best?`${esc(ws[best[0]]||best[0])} <span class="muted num">${pct(best[1].acc)}</span>`:'—'}</td>
       <td class="muted" style="white-space:normal;min-width:12rem;font-size:.78rem">${meds||'—'}</td></tr>`; }).join('');
   return `<div class="team ${cls}"><h3>${name}${eq && score >= 0 ? `<b class="tsc">${score}</b>` : ''}${won?'<span class="wins">GANÓ</span>':lost?`<span class="wins loss">${score < 0 ? 'ABANDONÓ' : 'PERDIÓ'}</span>`:''}</h3>
-    <div class="tw"><table class="tt${eq?' eq':''}"><thead><tr><th>Jugador</th>${eq?'<th hidden></th>':'<th>Resultado</th>'}<th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Neto</th><th class="n">Precisión</th><th>Mejor arma</th><th>Medallas</th></tr></thead>
+    <div class="tw"><table class="tt${eq && !sco?' eq':''}"><thead><tr><th>Jugador</th>${eq?`<th class="n"${sco?'':' hidden'}>Score</th>`:'<th>Resultado</th>'}<th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Neto</th><th class="n">Precisión</th><th>Mejor arma</th><th>Medallas</th></tr></thead>
     <tbody>${rows}</tbody></table></div></div>`;
 }
 
