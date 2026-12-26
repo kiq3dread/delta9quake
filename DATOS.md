@@ -54,6 +54,8 @@ Para actualizar la web basta con **reemplazar `stats.json`** y hacer commit. Ver
 
 **Avatares de Steam (`players[].avatar`, opcional):** `armar_web.py` puede pedirlos con `ISteamUser/GetPlayerSummaries` (campo `avatarfull`) usando los Steam ID de `partidas.jsonl` y guardar solo la URL. Si falta, la página muestra el logo de Steam. Los agrega `avatares.py` (PC del clan, después de `armar_web.py`): junta los Steam ID de `partidas.jsonl` y los de los rankings públicos de QuakeClub en la base privada `steam_ids.json` y escribe solo la URL del avatar. Los de los miembros también llegan solos desde `/api/steam/avatars` (variable `DELTA9_MIEMBROS` en Vercel, ver `README.md`).
 
+**Score de cada jugador (`matches[].red/blue[].score`, opcional):** el puntaje del marcador del juego (`pts` en `partidas.jsonl`). Va también en `jugadores/`. En Clan Arena se parece a daño ÷ 100 + kills, pero no es igual: no lo calcules, usa el que viene.
+
 Los nombres pueden traer colores de Quake (`^1`, `^7`…): la página los limpia sola.
 
 **Quién jugó de verdad en un match (`matches[].red/blue[]`):** `quit: true` = abandonó antes del final. Hay dos campos **opcionales** que la página ya entiende, para excluir de los récords de un match a quien se fue a espectador:

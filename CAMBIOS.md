@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**Score de cada jugador en las partidas (`stats.html`, y `armar_web.py` en el PC del clan)**
+- La lista de Partidas y el detalle muestran el «Score» de cada jugador: el puntaje del marcador del juego, no uno calculado. El server ya lo guardaba en todas las partidas; `armar_web.py` ahora lo manda en `score`.
+- Junto al nombre de cada equipo sale su marcador con GANÓ, PERDIÓ o ABANDONÓ.
+- En celular, la lista esconde la precisión para que quepa el score; sigue en el detalle.
+- Si una partida no trae `score`, la columna no aparece.
+
 **Coach Δ9: el avatar que eligió cada jugador (`coach.html`, `coach.js?v=8`)**
 - El Coach dibujaba siempre el avatar por defecto. Ahora pide los elegidos a `/api/personaje`, igual que el simulador; si demora más de 2,5 s, abre con los de siempre.
 - En «Lo que debieron hacer», el que no ve al rival cuando empieza la pelea primero se corre a un lugar cercano desde donde sí. Las jugadas en que uno de los dos casi no lo veía bajan de 31 a 21, de 481.
