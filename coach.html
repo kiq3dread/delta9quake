@@ -346,7 +346,7 @@ const pj = j => D9P.porDefecto(POR_SH[j.sh] || {sh: j.sh}), visor = j => { const
 function retrato(c, j, l) { c.width = 18; c.height = 22; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; D9P.dibujar(x, pj(j), l, visor(j), 1, 1, 1, 0, 1); }
 
 const leidas = {};
-const leer = m => leidas[m.id] = leidas[m.id] || trae(m.externa ? `externas/${m.id}-mov.json?v=1` : `rounds/${m.id}-mov.json?v=3`).then(d => d && d.date === m.date && [...m.red, ...m.blue].every(j => d.p.includes(j.sh)) ? C.lee(m, d) : null);
+const leer = m => leidas[m.id] = leidas[m.id] || trae(m.externa ? `externas/${m.id}-mov.json` : `rounds/${m.id}-mov.json?v=3`).then(d => d && d.date === m.date && [...m.red, ...m.blue].every(j => d.p.includes(j.sh)) ? C.lee(m, d) : null);
 
 // ===================== inicio =====================
 const LIBRE = !/(^|\.)delta9quake\.com$/.test(location.hostname);      // fuera del dominio (pruebas y vistas previas) no hay sesión de Steam

@@ -17,6 +17,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
   - quarantine parte en el round 4 (`ini`: marcador al empezar; `desde`: primer round grabado), porque entró con la partida empezada.
   - ts_ca1 no está en el server: su piso va dentro del mismo archivo (`piso`). Solo tiene cámara aérea.
 - El Coach y la lista del simulador no muestran las externas con `suma`.
+- Las grabaciones de `externas/` se piden **sin `?v=`**: con él, un 404 queda guardado 1 hora en el navegador, y a quien abrió la partida antes de que se subiera la grabación le seguía saliendo la recreación.
 - De las medallas de QuakeClub solo van Impressive y Excellent: las demás vienen repetidas igual para todo el equipo.
 
 ## 2026-12-25
