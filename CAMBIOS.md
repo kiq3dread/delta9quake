@@ -35,7 +35,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - **Repetición real de las 5** (`externas/900002-mov.json` a `900006-mov.json`), hechas con las demos de kikedread: movimientos, disparos, daño, kills y medallas. Se abren con «▶ Ver» en su historial o «Ver la repetición real» en el detalle. La demo vio entre el 95 y el 98 % de lo que hicieron los 20 jugadores; el resto es estimado y sale medio transparente.
   - Dentro de los rounds, marcador, kills y muertes calzan con QuakeClub. El daño sale de la vida y el escudo de cada uno; a quién se le anota cada golpe es estimado cuando pegan varios a la vez.
   - quarantine parte en el round 4 (`ini`: marcador al empezar; `desde`: primer round grabado), porque entró con la partida empezada.
-  - ts_ca1 no está en el server: su piso va dentro del mismo archivo (`piso`). Solo tiene cámara aérea.
+  - ts_ca1 («Fly on Rocket») no está en los servidores: el PC del clan lo bajó aparte de Steam Workshop (597920398) solo para dibujarlo en la web. Con `rounds/mapas/ts_ca1.json`, `mapas_auto.py` hace su imagen y su 3D cuando no hay nadie jugando; desde ahí se ve con el mapa real y en primera persona, y entra a la lista de mapas del simulador. Hasta entonces se ve el piso simple que viene en la grabación.
 - El Coach y la lista del simulador no muestran las externas con `suma`.
 - Las grabaciones de `externas/` se piden **sin `?v=`**: con él, un 404 queda guardado 1 hora en el navegador, y a quien abrió la partida antes de que se subiera la grabación le seguía saliendo la recreación.
 - De las medallas de QuakeClub solo van Impressive y Excellent: las demás vienen repetidas igual para todo el equipo.
