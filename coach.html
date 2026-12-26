@@ -361,11 +361,11 @@ async function arrancar() {
       return;
     }
   }
-  let jug, ext, real; [D, jug, ext, real, INDICE] = await Promise.all([trae('stats.json'), trae('rounds/jugadas.json'), trae('externas/partidas.json?v=1'), trae('mapas-reales.json'), trae('mapas/indice.json?v=2')]);
+  let jug, ext, real; [D, jug, ext, real, INDICE] = await Promise.all([trae('stats.json'), trae('rounds/jugadas.json'), trae('externas/partidas.json?v=2'), trae('mapas-reales.json'), trae('mapas/indice.json?v=2')]);
   if (!D || !jug) { $('#cargando').textContent = 'No se pudieron cargar las partidas. Intenta de nuevo en un rato.'; return; }
   NOMBRES = real && real.nombres || {}; INDICE = INDICE || {};
   D.members.forEach(m => MIEMBRO.add(m.sh)); D.players.forEach(p => { if (p.sh) POR_SH[p.sh] = p; }); (D.playstyles && D.playstyles.types || []).forEach(t => TIPOS[t.id] = t);
-  LISTA = [...D.matches.filter(m => jug.partidas[m.id]), ...(ext && ext.partidas || [])].filter(m => m.mode === 'ca' && m.red.length && m.blue.length).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  LISTA = [...D.matches.filter(m => jug.partidas[m.id]), ...(ext && ext.partidas || []).filter(m => m.visto)].filter(m => m.mode === 'ca' && m.red.length && m.blue.length).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   if (!LISTA.length) { $('#cargando').textContent = 'Todavía no hay partidas por equipos grabadas.'; return; }
   const esDuelo = m => m.red.length === 1 && m.blue.length === 1, del = m => Math.max(...[m.red, m.blue].map(l => l.filter(j => MIEMBRO.has(j.sh)).length));
   $('#cual').innerHTML = LISTA.map((m, i) => `<option value="${m.id}">${i ? '' : 'Última: '}${new Date(m.date).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'})} · ${esc(mapaN(m.map))} · ${esDuelo(m) ? `1 contra 1: ${esc(corto(m.red[0].name))} ${m.scoreRed}–${m.scoreBlue} ${esc(corto(m.blue[0].name))}` : `rojo ${m.scoreRed}–${m.scoreBlue} azul${del(m) > 1 ? '' : ' · sin equipo Δ9'}`}${m.externa ? ' · QuakeClub' : ''}</option>`).join('');

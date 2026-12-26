@@ -151,7 +151,7 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .mrow .when{font:500 .82rem var(--mono);color:var(--muted)}
 .mrow .map{font:600 .95rem var(--display);letter-spacing:.04em;text-transform:capitalize}
 .srv{display:inline-block;font:600 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.1rem .4rem;border-radius:3px;margin-left:.5rem;vertical-align:2px}
-.srv.ent{color:var(--blue);background:rgba(78,161,255,.12)} .srv.ra3{color:#ff7a4d;background:rgba(255,122,77,.12)} .srv.ami{color:var(--gold);background:rgba(255,176,32,.12)}
+.srv.ent{color:var(--blue);background:rgba(78,161,255,.12)} .srv.ra3{color:#ff7a4d;background:rgba(255,122,77,.12)} .srv.ami{color:var(--gold);background:rgba(255,176,32,.12)} .srv.qc{color:var(--green);background:rgba(74,222,107,.12)}
 .score{font:700 1.15rem var(--mono);display:flex;gap:.45rem;align-items:center}
 .score .r{color:#ff6b5b} .score .b{color:var(--blue)} .score .lose{opacity:.45}
 .mrow .who{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;align-items:center;font-size:.82rem;color:var(--muted);line-height:1.35}
@@ -1038,6 +1038,31 @@ const topWeapon = (k, min = 10) => PLAYERS.filter(p => p.weapons?.[k]?.kills >= 
 // Modos del servidor Multi-Mod: cada pestaña muestra solo lo de ese modo (ELO de QuakeClub de ese modo)
 const MODES = [['ca','CA'],['ctf','CTF'],['duel','DUEL'],['ra3','RA3']];
 let modo = 'ca', PLAYERS = [], MATCHES = [];
+// Partidas de QuakeClub (externas/partidas.json con `suma`; ver DATOS.md): salen en Partidas y suman en el perfil de las cuentas de `suma`.
+// No entran a MATCHES: los récords, el MVP de la semana y los kpis siguen siendo de nuestros servidores.
+let EXT = [];
+const porFecha = (a, b) => Date.parse(b.date) - Date.parse(a.date);
+const listaPartidas = () => [...MATCHES, ...EXT.filter(m => m.mode === modo)].sort(porFecha);
+const extDe = p => p.sh ? EXT.filter(m => m.suma.includes(p.sh)) : [];
+function sumarExternas(l) {
+  EXT = (l || []).filter(m => Array.isArray(m.suma) && m.suma.length); D9IDS.partidas(EXT, D.__sh2name || {});
+  EXT.forEach(m => { XM[m.id] = m; });
+  D.players.forEach(p => { const suyas = extDe(p).sort(porFecha); if (!suyas.length) return;
+    for (const md of [null, ...new Set(suyas.map(m => m.mode))]) {      // null = el total de la cuenta
+      const t = md ? ((p.modes ||= {})[md] ||= {}) : p, ms = suyas.filter(m => !md || m.mode === md);
+      // últimas 5: las de aquí que todavía están en stats.json traen fecha; las de QuakeClub se intercalan
+      const fechas = D.matches.filter(m => (!md || m.mode === md) && [...m.red, ...m.blue].some(j => j.sh === p.sh && j.won != null)).sort(porFecha).map(m => m.date);
+      t.last5 = [...(t.last5 || []).map((r, i) => ({r, date: fechas[i] || '2000-01-01'})), ...ms.map(m => ({r: [...m.red, ...m.blue].find(j => j.sh === p.sh).won ? 'W' : 'L', date: m.date}))].sort(porFecha).slice(0, 5).map(x => x.r);
+      ms.forEach(m => { const j = [...m.red, ...m.blue].find(x => x.sh === p.sh), R = t.rounds || 0;
+        if (t.acc != null && j.acc != null) t.acc = (t.acc * R + j.acc * j.rounds) / (R + j.rounds); else t.acc ??= j.acc;
+        t.weapons = {...t.weapons}; Object.entries(j.weapons).forEach(([k, w]) => { const a = t.weapons[k], n = a ? a.kills + w.kills : 0;      // sin los disparos de cada arma, la precisión se pondera por kills
+          t.weapons[k] = a ? {...a, kills: n, acc: n ? (a.acc * a.kills + w.acc * w.kills) / n : a.acc} : {acc: w.acc, kills: w.kills}; });
+        t.medals = {...t.medals}; Object.entries(j.medals).forEach(([k, v]) => { t.medals[k] = (t.medals[k] || 0) + v; });
+        t.matches = (t.matches || 0) + 1; t[j.won ? 'wins' : 'losses'] = (t[j.won ? 'wins' : 'losses'] || 0) + 1;
+        ['kills', 'deaths', 'dmg', 'dmgTaken', 'rounds'].forEach(k => { t[k] = (t[k] || 0) + j[k]; }); });
+      t.dmgPerRound = Math.round(t.dmg / t.rounds); }
+    if (!p.lastPlayed || Date.parse(suyas[0].date) > Date.parse(p.lastPlayed)) p.lastPlayed = suyas[0].date; });
+}
 const QC_MIN = 3;            // partidas mínimas en QuakeClub para mostrar su ELO
 try { const g = localStorage.getItem('d9modo'); if (MODES.some(x => x[0] === g)) modo = g; } catch {}
 const EMPTY = {matches:0, wins:0, losses:0, last5:[], dmgPerRound:null, kills:0, deaths:0, rounds:0, dmg:0, dmgTaken:0, acc:null, medals:{}, weapons:{}};
@@ -1175,7 +1200,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-coac
 const jugMini = p => { if (!window.D9P) return ''; const c = document.createElement('canvas'); c.width = 18; c.height = 22; const pj = (D9P.POR_ID[(AVSIM || {})[p.sh]] || {}).id || D9P.porDefecto(p); D9P.dibujar(c.getContext('2d'), pj, 'r', '#e6ebf2', 1, 1, 1, 0, 1); return `<span class="d9av"><img src="${c.toDataURL()}" width="54" height="66" alt="" title="${esc(D9P.POR_ID[pj].nombre)} · avatar en el simulador"><small class="d9pjn">${esc(D9P.POR_ID[pj].nombre)}</small></span>`; };
 function matchRow(m) {
   const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed;
-  const s = m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
+  const s = m.externa ? 'qc' : m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
   return `<a class="mrow" href="#m-${m.id}">
     <span class="when">${fecha(m.date)}</span>
     <span><span class="map">${esc(m.map)}</span><span class="srv ${s}">${esc(m.server)}</span><br><span class="muted" style="font-size:.75rem">${esc((m.mode||'').toUpperCase())} · ${dur(m.duration)} · ${m.red.length} vs ${m.blue.length}</span></span>
@@ -1218,7 +1243,7 @@ function vInicio() {
       return `<a class="box warma" href="#p-${p.id}" style="--wc:${WCOL[k]}"><span class="wa-t"><i>${wicon(k,34)}</i><b>${esc(W()[k])}</b></span><span class="wa-j">${av(p.name)}<b>${esc(p.name)}</b></span><span class="wa-k">${skL(p)}${psR(p.name)}</span><span class="wa-v">${pct(a)}<small>${nf(p.weapons[k].kills)} kills</small></span><span class="wa-b"><i style="width:${Math.min(100, a)}%"></i></span></a>`; }).join('')}</div></section>
   ${modo === 'ca' ? botPromo() : ''}
   <section class="sec"><h2>Últimas partidas <small><a href="#partidas" class="muted">ver todas →</a></small></h2>
-    <div class="matches">${MATCHES.slice(0,5).map(m => m.mode==='ra3' ? ra3Card(m) : matchRow(m)).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()}.</div>`}</div></section>
+    <div class="matches">${listaPartidas().slice(0,5).map(m => m.mode==='ra3' ? ra3Card(m) : matchRow(m)).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()}.</div>`}</div></section>
   ${styleTable()}`;
 }
 
@@ -1335,7 +1360,7 @@ function ra3Card(m) {          // RA3: arena con cola, el que gana la ronda se q
 function matchCard(m) {        // como el marcador del juego al terminar el match
   if (m.mode === 'ra3') return ra3Card(m);
   const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed, ffa = !m.blue.length;
-  const s = m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
+  const s = m.externa ? 'qc' : m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
   const all = [...m.red, ...m.blue];
   const acc = [...all].filter(j => j.acc != null).sort((a,b) => b.acc - a.acc)[0];
   const filas = ffa ? 0 : Math.max(m.red.length, m.blue.length);   // rellena el equipo más corto: filas y totales a la misma altura
@@ -1367,8 +1392,9 @@ function matchCard(m) {        // como el marcador del juego al terminar el matc
 let NPART = 20;                      // partidas a la vista; el botón trae 20 más (dibujarlas todas de una vez ponía lento el celular)
 document.addEventListener('click', e => { if (e.target.closest('.vmas')) { NPART += 20; const y = scrollY; render(); scrollTo(0, y); } });
 function vPartidas() {
-  return `<section class="sec view"><h2>Partidas <small>últimas ${MATCHES.length} · toca una para ver el detalle</small></h2>
-    <div class="mcards">${MATCHES.slice(0, NPART).map(matchCard).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores.</div>`}</div>${MATCHES.length > NPART ? `<button type="button" class="vmas">Ver más partidas <small>quedan ${MATCHES.length - NPART}</small></button>` : ''}</section>`;
+  const L = listaPartidas();
+  return `<section class="sec view"><h2>Partidas <small>últimas ${L.length} · toca una para ver el detalle</small></h2>
+    <div class="mcards">${L.slice(0, NPART).map(matchCard).join('') || `<div class="box empty">Todavía no hay partidas de ${modo.toUpperCase()} en nuestros servidores.</div>`}</div>${L.length > NPART ? `<button type="button" class="vmas">Ver más partidas <small>quedan ${L.length - NPART}</small></button>` : ''}</section>`;
 }
 
 // Con equipos, el resultado va una sola vez, junto al nombre del equipo; la columna «Resultado» queda para RA3 y todos contra todos.
@@ -1415,7 +1441,7 @@ function simPartida(m) {
   const real = m.scoreRed >= 0 && m.scoreBlue >= 0 && m.scoreRed !== m.scoreBlue;      // terminó: se recrea con sus datos; abandonada: solo se puede simular de nuevo
   const dis = !real && faltan.length > 0;
   return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="partida=${m.id}&amp;r=${r}&amp;b=${b}" data-simt="${real ? 'Partida real' : 'Simular partida'}"`}>▶ ${real ? 'Ver esta pelea animada' : 'Simular este match'}</button>${coachB(m, 'Revisar con el Coach')}
-    <small>${real ? 'Si el servidor la grabó, se repite con los movimientos, disparos y daño reales. Después puedes simular la revancha.' : dis ? 'No se puede: falta ' + esc(faltan.map(j => j.name).join(', ')) + ' en las estadísticas.' : 'Los mismos jugadores, con sus estadísticas de hoy. ¿Se repetiría el resultado?'}</small></div>`;
+    <small>${real && m.externa && !m.visto ? 'Recreada con los números reales de cada jugador; los movimientos son simulados.' : real ? 'Si el servidor la grabó, se repite con los movimientos, disparos y daño reales. Después puedes simular la revancha.' : dis ? 'No se puede: falta ' + esc(faltan.map(j => j.name).join(', ')) + ' en las estadísticas.' : 'Los mismos jugadores, con sus estadísticas de hoy. ¿Se repetiría el resultado?'}</small></div>`;
 }
 // Avatar del simulador: el que eligió el jugador (/api/personaje) o el que le toca, con su leyenda (personajes.js)
 let AVSIM = null, VOZSIM = {};      // VOZSIM: huella sh -> idioma de la voz de su Rastaman; solo viene quien lo puede cambiar
@@ -1526,7 +1552,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-rd]'
 function vMatch(id) {
   const m = D.matches.find(x => x.id === id) || XM[id];
   if (!m) return `<div class="empty">Esa partida ya no está en las últimas ${D.matches.length}.</div>`;
-  loadRounds(m);
+  if (!m.externa) loadRounds(m);
   const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed;
   const all = [...m.red, ...m.blue];
   const ws = W(), wt = {};
@@ -1541,6 +1567,7 @@ function vMatch(id) {
         : `<div class="bigscore"><span style="color:#ff6b5b;opacity:${bw?.45:1}">${sc(m.scoreRed)}</span><span class="dim">–</span><span style="color:var(--blue);opacity:${rw?.45:1}">${sc(m.scoreBlue)}</span></div>`}
     </div>
     ${simPartida(m)}
+    ${m.externa && m.fuente ? `<p class="origin">Jugada en QuakeClub: no cuenta para los récords de nuestros servidores. <a href="${esc(m.fuente)}" target="_blank" rel="noopener"><b>Ver la partida original</b></a> · <a href="https://quakeclub.com/demos" target="_blank" rel="noopener"><b>Demos en QuakeClub</b></a></p>` : ''}
     ${jugDe(m) ? `<div class="box jugh" style="margin:0 0 1.2rem"><div class="avsim-t"><small>Mejor jugada de la partida</small><b>${avq(jugN(jugDe(m)))}${esc(jugN(jugDe(m)))}</b><em>${esc(D9J.titulo(jugDe(m)))}</em></div>${jugB(jugDe(m), 'Verla')}</div>` : ''}
     ${teamTable(m.red, m, m.mode==='ra3' ? 'Arena · el que gana la ronda se queda, el que pierde vuelve a la cola' : m.blue.length ? 'Equipo rojo' : 'Jugadores', m.mode==='ra3'?'ra3':'red', m.mode==='ra3'?false:rw, m.blue.length > 0 && bw)}
     ${m.blue.length ? teamTable(m.blue, m, 'Equipo azul', 'blue', bw, rw) : ''}
@@ -1834,7 +1861,7 @@ function vPlayer(id, yo) {
   const meds = Object.entries(p.medals||{}).sort((a,b) => b[1]-a[1]);
   loadHist(p.id);
   const hist = Array.isArray(HIST[p.id]) ? HIST[p.id] : null;
-  const pool = hist ? hist.filter(m => m.mode === modo) : MATCHES;
+  const pool = [...(hist ? hist.filter(m => m.mode === modo) : MATCHES), ...extDe(p).filter(m => m.mode === modo)];
   const mine = pool.map(m => ({m, j:[...m.red,...m.blue].find(j => j.name === p.name)})).filter(x => x.j)
     .sort((a, b) => String(b.m.date).localeCompare(String(a.m.date))).slice(0, HMAX);
   const mineT = hist ? `Sus últimas ${mine.length === HMAX ? HMAX : mine.length} partidas <small>${mine.length < HMAX ? 'todas las que ha jugado en ' + modo.toUpperCase() : 'en ' + modo.toUpperCase()}</small>`
@@ -1855,7 +1882,7 @@ function vPlayer(id, yo) {
       ${dato('pt', 'Precisión', pct(p.acc), 'en total')}
       ${dato('arma', 'Mejor arma', ...armaD(p))}
     </div>
-    <p class="origin"><b>ELO y partidas QC</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás es solo de lo que jugó en los servidores Delta 9, sin bots.${modo === 'ca' ? ' El skill suma además sus últimas 100 partidas de QuakeClub y ajusta por el ELO de sus rivales.' : ''}</p>
+    <p class="origin"><b>ELO y partidas QC</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás es de lo que jugó en los servidores Delta 9, sin bots${extDe(p).length ? `, más ${extDe(p).length} partidas de QuakeClub agregadas aquí` : ''}.${modo === 'ca' ? ' El skill suma además sus últimas 100 partidas de QuakeClub y ajusta por el ELO de sus rivales.' : ''}</p>
     ${playStyle(p)}
     ${coachSection(p)}
     ${PS().types.length && !(conPerfil && archetype(p, radarScores(p).d)) ? `<section class="sec"><button type="button" class="plegar" data-plegar="tipo" aria-expanded="${!!ABIERTO.tipo}">Tipo de jugador</button></section>` : ''}
@@ -1871,7 +1898,7 @@ function vPlayer(id, yo) {
     </div>`}
     <section class="sec"><h2>${mineT}</h2>
       ${mine.length ? `<div class="tw"><table><thead><tr><th>Fecha</th><th>Mapa</th><th>Resultado</th><th class="n">Marcador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Precisión</th></tr></thead><tbody>
-      ${mine.map(({m,j}) => `<tr class="click" data-m="${m.id}"><td class="muted num">${fecha(m.date)}</td><td style="text-transform:capitalize">${esc(m.map)}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}</td>
+      ${mine.map(({m,j}) => `<tr class="click" data-m="${m.id}"><td class="muted num">${fecha(m.date)}</td><td style="text-transform:capitalize">${esc(m.map)}${m.externa?'<span class="srv qc">QuakeClub</span>':''}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}</td>
         <td>${j.won==null?'—':`<span class="res ${j.won?'W':'L'}">${m.mode==='ra3'?(j.won?'CAMPEÓN':(j.rounds??0)+' RONDAS'):(j.won?'GANÓ':'PERDIÓ')}</span>`}</td><td class="n">${m.mode==='ra3'?'Arena':sc(m.scoreRed)+' – '+sc(m.scoreBlue)}</td>
         <td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n muted">${nf(j.dmgTaken)}</td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
       </tbody></table></div>` : `<p class="muted">${hist ? 'Todavía no tiene partidas en ' + modo.toUpperCase() + '.' : 'No aparece en las últimas partidas.'}</p>`}</section>
@@ -2103,10 +2130,11 @@ function sumarPlantillaQC(clan) {
   }
   return n;
 }
-Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json').then(r => r.json()).catch(() => null)]).then(([d, jg]) => {
+Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json').then(r => r.json()).catch(() => null), fetch('externas/partidas.json?v=2').then(r => r.json()).catch(() => null)]).then(([d, jg, ext]) => {
   if (jg && jg.v === 1) JGS = jg;
   D9IDS.normalizar(d);   // une por Steam ID (huella sh) si los datos la traen, ver ids.js
   D = d;
+  sumarExternas(ext?.partidas);
   setMode(modo);
   document.getElementById('modes').innerHTML = MODES.map(([k,t]) => `<button type="button" data-m="${k}" class="${k===modo?'on':''}">${t}</button>`).join('');
   const alinear = () => { const r = document.querySelector('#nav a[data-v="inicio"]'), m = document.getElementById('modes');
