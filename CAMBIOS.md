@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**Coach Δ9: se quita «Lo que debieron hacer» (`coach.html`, `coach.js?v=9`)**
+- Lo pidió Enrique. Salen el botón, la jugada simulada y el texto de cada round. Queda solo lo que pasó de verdad: la grabación, el diagnóstico, los duelos, los dúos y el plan. Los 1 contra 1 mantienen «Para la próxima» (consejos de arma y distancia).
+- Se borró el código que solo servía para eso (`ideal`, `guion`, `correr` en `coach.js`), y el Coach ya no carga `pisos.js`. Si algún día se quiere revisar, está en el commit 26f1706.
+
 **Score de cada jugador en las partidas (`stats.html`, y `armar_web.py` en el PC del clan)**
 - La lista de Partidas y el detalle muestran el «Score» de cada jugador: el puntaje del marcador del juego, no uno calculado. El server ya lo guardaba en todas las partidas; `armar_web.py` ahora lo manda en `score`.
 - Junto al nombre de cada equipo sale su marcador con GANÓ, PERDIÓ o ABANDONÓ.

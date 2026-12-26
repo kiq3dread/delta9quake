@@ -1197,7 +1197,7 @@ const jugN = j => (D.players.find(p => p.sh === j.sh) || {}).name || 'Jugador';
 const jugB = (j, txt = 'Mejor jugada', cls = 'jugb') => `<button type="button" class="${cls}" data-sim="jugada=${j.c}" data-simt="Mejor jugada" title="${esc(`${jugN(j)}: ${D9J.titulo(j)} · ${D9J.detalle(j)}`)}">▶ ${txt}</button>`;
 // Coach (coach.html): solo para miembros, en las partidas de Clan Arena que el servidor grabó (también 1 contra 1)
 const conCoach = m => ME.member && m.mode === 'ca' && m.red.length > 0 && m.blue.length > 0 && !!jugDe(m);
-const coachB = (m, txt = 'Coach') => conCoach(m) ? `<button type="button" class="jugb coa" data-coach="${m.id}" title="Qué falló en cada round y qué debieron hacer">📋 ${txt}</button>` : '';
+const coachB = (m, txt = 'Coach') => conCoach(m) ? `<button type="button" class="jugb coa" data-coach="${m.id}" title="Qué falló en cada round">📋 ${txt}</button>` : '';
 document.addEventListener('click', e => { const b = e.target.closest('[data-coach]'); if (b) { e.preventDefault(); location.href = 'coach.html#' + b.dataset.coach; } });
 const jugMini = p => { if (!window.D9P) return ''; const c = document.createElement('canvas'); c.width = 18; c.height = 22; const pj = (D9P.POR_ID[(AVSIM || {})[p.sh]] || {}).id || D9P.porDefecto(p); D9P.dibujar(c.getContext('2d'), pj, 'r', '#e6ebf2', 1, 1, 1, 0, 1); return `<span class="d9av"><img src="${c.toDataURL()}" width="54" height="66" alt="" title="${esc(D9P.POR_ID[pj].nombre)} · avatar en el simulador"><small class="d9pjn">${esc(D9P.POR_ID[pj].nombre)}</small></span>`; };
 function matchRow(m) {
