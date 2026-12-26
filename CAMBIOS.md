@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-25
 
+**Detalle de la partida: el resultado sale una vez por equipo (`stats.html`)**
+- Se quita la columna «Resultado», que repetía GANÓ o PERDIÓ en cada jugador. Ahora va junto al nombre del equipo, también en el que perdió.
+- En RA3 y todos contra todos la columna se mantiene, porque ahí el resultado es de cada jugador.
+
 **Coach Δ9: el round ya no se corta en la primera muerte y nadie se queda parado (`coach.html`, `coach.js?v=6`)**
 - «Lo que pasó» corre hasta que termina el round (antes paraba 1,75 s después de la muerte clave). Al pausar y seguir, continúa donde quedó.
 - «Lo que debieron hacer»: cada jugador tiene su recorrido completo (`armaGuion`). El que espera se cubre y vuelve, en la pelea se mueven de lado a lado, los demás compañeros van a apoyar y los otros rivales se cubren. Antes el que esperaba y el que ayudaba pasaban quietos el 35 y el 41 % del tiempo; ahora el 5 %, y en las partidas reales es el 7 %.
