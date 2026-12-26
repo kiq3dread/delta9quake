@@ -12,7 +12,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Salen solo en el perfil del jugador. No van en «Partidas», «Últimas partidas» ni en la lista de partidas reales del simulador (ahí siguen solo las externas con grabación).
 - Campo nuevo `suma`: las huellas de los jugadores a quienes esa partida les cuenta en el perfil (ganadas y perdidas, kills, muertes, daño, precisión, armas, medallas y últimas 5). Lo suma el navegador (`sumarExternas`), así que `stats.json` no se toca.
 - No entran a récords, líderes por partida, MVP de la semana ni kpis. Tampoco cambian el skill: ese ya usa las últimas 100 de QuakeClub y contarlas aquí las duplicaría.
-- Todavía sin grabación: «Ver esta pelea animada» las recrea con los números reales y movimientos simulados. El Coach solo lista las externas que tienen grabación (`visto`).
+- **Repetición real de las 5** (`externas/900002-mov.json` a `900006-mov.json`), hechas con las demos de kikedread: movimientos, disparos, daño, kills y medallas. Se abren con «▶ Ver» en su historial o «Ver la repetición real» en el detalle. La demo vio entre el 95 y el 98 % de lo que hicieron los 20 jugadores; el resto es estimado y sale medio transparente.
+  - Dentro de los rounds, marcador, kills y muertes calzan con QuakeClub. El daño sale de la vida y el escudo de cada uno; a quién se le anota cada golpe es estimado cuando pegan varios a la vez.
+  - quarantine parte en el round 4 (`ini`: marcador al empezar; `desde`: primer round grabado), porque entró con la partida empezada.
+  - ts_ca1 no está en el server: su piso va dentro del mismo archivo (`piso`). Solo tiene cámara aérea.
+- El Coach y la lista del simulador no muestran las externas con `suma`.
 - De las medallas de QuakeClub solo van Impressive y Excellent: las demás vienen repetidas igual para todo el equipo.
 
 ## 2026-12-25

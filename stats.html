@@ -1438,8 +1438,8 @@ function simPartida(m) {
   const r = m.red.map(simId), b = m.blue.map(simId), faltan = [...m.red, ...m.blue].filter(j => !simId(j));
   const real = m.scoreRed >= 0 && m.scoreBlue >= 0 && m.scoreRed !== m.scoreBlue;      // terminó: se recrea con sus datos; abandonada: solo se puede simular de nuevo
   const dis = !real && faltan.length > 0;
-  return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="partida=${m.id}&amp;r=${r}&amp;b=${b}" data-simt="${real ? 'Partida real' : 'Simular partida'}"`}>▶ ${real ? 'Ver esta pelea animada' : 'Simular este match'}</button>${coachB(m, 'Revisar con el Coach')}
-    <small>${real && m.externa && !m.visto ? 'Recreada con los números reales de cada jugador; los movimientos son simulados.' : real ? 'Si el servidor la grabó, se repite con los movimientos, disparos y daño reales. Después puedes simular la revancha.' : dis ? 'No se puede: falta ' + esc(faltan.map(j => j.name).join(', ')) + ' en las estadísticas.' : 'Los mismos jugadores, con sus estadísticas de hoy. ¿Se repetiría el resultado?'}</small></div>`;
+  return `<div class="simrow"><button type="button" class="simb" ${dis ? 'disabled' : `data-sim="partida=${m.id}&amp;r=${r}&amp;b=${b}" data-simt="${real ? 'Partida real' : 'Simular partida'}"`}>▶ ${m.externa && m.visto ? 'Ver la repetición real' : real ? 'Ver esta pelea animada' : 'Simular este match'}</button>${coachB(m, 'Revisar con el Coach')}
+    <small>${m.externa && m.visto ? 'Hecha con la demo: movimientos, disparos, daño y kills de verdad, round por round.' : real && m.externa ? 'Recreada con los números reales de cada jugador; los movimientos son simulados.' : real ? 'Si el servidor la grabó, se repite con los movimientos, disparos y daño reales. Después puedes simular la revancha.' : dis ? 'No se puede: falta ' + esc(faltan.map(j => j.name).join(', ')) + ' en las estadísticas.' : 'Los mismos jugadores, con sus estadísticas de hoy. ¿Se repetiría el resultado?'}</small></div>`;
 }
 // Avatar del simulador: el que eligió el jugador (/api/personaje) o el que le toca, con su leyenda (personajes.js)
 let AVSIM = null, VOZSIM = {};      // VOZSIM: huella sh -> idioma de la voz de su Rastaman; solo viene quien lo puede cambiar
@@ -1896,7 +1896,7 @@ function vPlayer(id, yo) {
     </div>`}
     <section class="sec"><h2>${mineT}</h2>
       ${mine.length ? `<div class="tw"><table><thead><tr><th>Fecha</th><th>Mapa</th><th>Resultado</th><th class="n">Marcador</th><th class="n">K</th><th class="n">M</th><th class="n">Daño</th><th class="n">Recibido</th><th class="n">Precisión</th></tr></thead><tbody>
-      ${mine.map(({m,j}) => `<tr class="click" data-m="${m.id}"><td class="muted num">${fecha(m.date)}</td><td style="text-transform:capitalize">${esc(m.map)}${m.externa?'<span class="srv qc">QuakeClub</span>':''}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}</td>
+      ${mine.map(({m,j}) => `<tr class="click" data-m="${m.id}"><td class="muted num">${fecha(m.date)}</td><td style="text-transform:capitalize">${esc(m.map)}${m.externa?`<span class="srv qc">QuakeClub</span>${m.visto?` <button type="button" class="jugb" data-sim="partida=${m.id}" data-simt="Partida real" title="Ver la repetición real">▶ Ver</button>`:''}`:''}${j.name===m.mvp?'<span class="badge mvp">MVP</span>':''}</td>
         <td>${j.won==null?'—':`<span class="res ${j.won?'W':'L'}">${m.mode==='ra3'?(j.won?'CAMPEÓN':(j.rounds??0)+' RONDAS'):(j.won?'GANÓ':'PERDIÓ')}</span>`}</td><td class="n">${m.mode==='ra3'?'Arena':sc(m.scoreRed)+' – '+sc(m.scoreBlue)}</td>
         <td class="n">${j.kills}</td><td class="n">${j.deaths}</td><td class="n"><b>${nf(j.dmg)}</b></td><td class="n muted">${nf(j.dmgTaken)}</td><td class="n">${pct(j.acc)}</td></tr>`).join('')}
       </tbody></table></div>` : `<p class="muted">${hist ? 'Todavía no tiene partidas en ' + modo.toUpperCase() + '.' : 'No aparece en las últimas partidas.'}</p>`}</section>
@@ -2108,7 +2108,7 @@ function bind() {
     app.querySelector('[data-ckopen]').onclick = () => { ckm.hidden = false; document.addEventListener('keydown', esc1); ckm.querySelector('.ckx').focus(); };
     ckm.onclick = e => { if (e.target === ckm || e.target.closest('[data-ckclose]')) close(); }; }
   app.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.hash = 'p-' + tr.dataset.id; });
-  app.querySelectorAll('tr[data-m]').forEach(tr => tr.onclick = () => location.hash = 'm-' + tr.dataset.m);
+  app.querySelectorAll('tr[data-m]').forEach(tr => tr.onclick = e => { if (!e.target.closest('[data-sim]')) location.hash = 'm-' + tr.dataset.m; });
 }
 
 // Plantilla oficial de QuakeClub (api/clan): agrega a Miembros a quien ya está en el clan en QuakeClub
@@ -2128,7 +2128,7 @@ function sumarPlantillaQC(clan) {
   }
   return n;
 }
-Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json').then(r => r.json()).catch(() => null), fetch('externas/partidas.json?v=2').then(r => r.json()).catch(() => null)]).then(([d, jg, ext]) => {
+Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json').then(r => r.json()).catch(() => null), fetch('externas/partidas.json?v=3').then(r => r.json()).catch(() => null)]).then(([d, jg, ext]) => {
   if (jg && jg.v === 1) JGS = jg;
   D9IDS.normalizar(d);   // une por Steam ID (huella sh) si los datos la traen, ver ids.js
   D = d;
