@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**Coach Δ9: el avatar que eligió cada jugador (`coach.html`, `coach.js?v=8`)**
+- El Coach dibujaba siempre el avatar por defecto. Ahora pide los elegidos a `/api/personaje`, igual que el simulador; si demora más de 2,5 s, abre con los de siempre.
+- En «Lo que debieron hacer», el que no ve al rival cuando empieza la pelea primero se corre a un lugar cercano desde donde sí. Las jugadas en que uno de los dos casi no lo veía bajan de 31 a 21, de 481.
+
 **Coach Δ9: el compañero se para donde también ve al rival (`coach.js?v=7`)**
 - En «Lo que debieron hacer», si el compañero que espera o el que llega a apoyar no veía al rival, se corre a un lugar cercano desde donde sí. Las jugadas en que uno casi no lo veía bajaron de 37 a 31, de 481.
 

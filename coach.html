@@ -318,7 +318,7 @@ h2{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;
 <script src="personajes.js?v=13"></script>
 <script src="pisos.js?v=4"></script>
 <script src="fps.js?v=7"></script>
-<script src="coach.js?v=7"></script>
+<script src="coach.js?v=8"></script>
 <script src="livebar.js?v=4"></script>
 <script src="menu.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
@@ -342,7 +342,8 @@ let D, LISTA = [], NOMBRES = {}, INDICE = {}, MIEMBRO = new Set(), YO = null, PO
 let G = null, T = null, RIV = null, TX = null, UNO = false, LD = 'b';               // partida leída, análisis del equipo elegido y del rival
 const nom = k => esc(corto(G.J[k].name)), nomC = k => corto(G.J[k].name);
 const mapaN = m => NOMBRES[idMapa(m)] || m;
-const pj = j => D9P.porDefecto(POR_SH[j.sh] || {sh: j.sh}), visor = j => { const p = POR_SH[j.sh], t = p && p.style && TIPOS[p.style.primary]; return t ? t.color : '#e6ebf2'; };
+let ELEGIDOS = {};                                                                  // huella sh -> avatar que eligió en el simulador (/api/personaje)
+const pj = j => D9P.POR_ID[ELEGIDOS[j.sh]] ? ELEGIDOS[j.sh] : D9P.porDefecto(POR_SH[j.sh] || {sh: j.sh}), visor = j => { const p = POR_SH[j.sh], t = p && p.style && TIPOS[p.style.primary]; return t ? t.color : '#e6ebf2'; };
 function retrato(c, j, l) { c.width = 18; c.height = 22; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; D9P.dibujar(x, pj(j), l, visor(j), 1, 1, 1, 0, 1); }
 
 const leidas = {};
@@ -361,7 +362,8 @@ async function arrancar() {
       return;
     }
   }
-  let jug, ext, real; [D, jug, ext, real, INDICE] = await Promise.all([trae('stats.json'), trae('rounds/jugadas.json'), trae('externas/partidas.json?v=3'), trae('mapas-reales.json'), trae('mapas/indice.json?v=2')]);
+  const avatares = trae('/api/personaje').then(r => { ELEGIDOS = r && r.elegidos || {}; });
+  let jug, ext, real; [D, jug, ext, real, INDICE] = await Promise.all([trae('stats.json'), trae('rounds/jugadas.json'), trae('externas/partidas.json?v=3'), trae('mapas-reales.json'), trae('mapas/indice.json?v=2')]); await Promise.race([avatares, new Promise(r => setTimeout(r, 2500))]);      // si los avatares demoran, el Coach abre igual con los de siempre
   if (!D || !jug) { $('#cargando').textContent = 'No se pudieron cargar las partidas. Intenta de nuevo en un rato.'; return; }
   NOMBRES = real && real.nombres || {}; INDICE = INDICE || {};
   D.members.forEach(m => MIEMBRO.add(m.sh)); D.players.forEach(p => { if (p.sh) POR_SH[p.sh] = p; }); (D.playstyles && D.playstyles.types || []).forEach(t => TIPOS[t.id] = t);

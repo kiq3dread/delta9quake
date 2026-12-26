@@ -192,6 +192,8 @@
     const muevete = (k, hasta, blanco, ok) => { const n = Math.ceil(hasta) - L(k).length + 1; if (n <= 0) return; const c = xyz(ult(k)); mete(k, baile(c, blanco, ok) || rebobina(k, L(k).slice(-60).reverse(), n, ok), n); };
     // la pelea: todos se mueven a la vez; si así dejan de verse, se mueven menos. quien: [jugador, hacia dónde mira, dónde puede estar]; contra: al que le disparan los otros
     const combate = (hasta, quien, contra) => {
+      const c0 = xyz(ult(contra));                          // el que desde ahí no lo ve, primero se corre a un lugar cercano desde donde sí
+      for (const [k] of quien) if (k !== contra && !ve(ult(k), c0)) { const a = xyz(ult(k)), p = busca(p => dist(p, a) < 440 && dist(p, c0) > 130, p => dist(p, a), p => ve(p, c0), 140); if (p && anda(k, p, 1.4 * S)) { if (k === X) Xp = xyz(ult(k)); else if (k === O.A) Ap = xyz(ult(k)); } }
       const ini = quien.map(q => L(q[0]).length); let m = null;
       for (radio of [144, 96, 64, 48]) {
         quien.forEach((q, i) => { L(q[0]).length = ini[i]; muevete(q[0], hasta, q[1], q[2]); }); const t0 = Math.max(...ini) - 1; let v = 1;
