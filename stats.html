@@ -927,7 +927,7 @@ h1 .sav.xl{vertical-align:-14px}
 
 <footer><div class="gut">
   <img src="img/thc-emblem-sm.png" alt="">
-  <span><b>Clan THC Δ9</b> · Datos de los servidores Delta 9 (Amistosos, Entrenamiento y Rocket Arena 3). El ELO es el de QuakeClub, nuestra comunidad.</span>
+  <span><b>Clan THC Δ9</b> · Datos de los servidores Delta 9 (Amistosos, Multi-Mod 2, Entrenamiento y Rocket Arena 3). El ELO es el de QuakeClub, nuestra comunidad.</span>
 </div></footer>
 
 <nav class="scrollnav" aria-label="Moverse por la página">
@@ -1197,7 +1197,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-coac
 const jugMini = p => { if (!window.D9P) return ''; const c = document.createElement('canvas'); c.width = 18; c.height = 22; const pj = (D9P.POR_ID[(AVSIM || {})[p.sh]] || {}).id || D9P.porDefecto(p); D9P.dibujar(c.getContext('2d'), pj, 'r', '#e6ebf2', 1, 1, 1, 0, 1); return `<span class="d9av"><img src="${c.toDataURL()}" width="54" height="66" alt="" title="${esc(D9P.POR_ID[pj].nombre)} · avatar en el simulador"><small class="d9pjn">${esc(D9P.POR_ID[pj].nombre)}</small></span>`; };
 function matchRow(m) {
   const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed;
-  const s = m.externa ? 'qc' : m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
+  const s = m.externa ? 'qc' : /^(Amistosos|Multi-Mod 2)$/.test(m.server) ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
   return `<a class="mrow" href="#m-${m.id}">
     <span class="when">${fecha(m.date)}</span>
     <span><span class="map">${esc(m.map)}</span><span class="srv ${s}">${esc(m.server)}</span><br><span class="muted" style="font-size:.75rem">${esc((m.mode||'').toUpperCase())} · ${dur(m.duration)} · ${m.red.length} vs ${m.blue.length}</span></span>
@@ -1363,7 +1363,7 @@ function ra3Card(m) {          // RA3: arena con cola, el que gana la ronda se q
 function matchCard(m) {        // como el marcador del juego al terminar el match
   if (m.mode === 'ra3') return ra3Card(m);
   const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed, ffa = !m.blue.length;
-  const s = m.externa ? 'qc' : m.server === 'Amistosos' ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
+  const s = m.externa ? 'qc' : /^(Amistosos|Multi-Mod 2)$/.test(m.server) ? 'ami' : m.server === 'Rocket Arena 3' ? 'ra3' : 'ent';
   const all = [...m.red, ...m.blue];
   const acc = [...all].filter(j => j.acc != null).sort((a,b) => b.acc - a.acc)[0];
   const sco = !ffa && conScore(m);
@@ -2176,7 +2176,7 @@ Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json
 }).catch(() => { app.innerHTML = '<div class="empty">No se pudo leer stats.json. Abre la página desde un servidor web, no como archivo suelto.</div>'; });
 })();
 </script>
-<script src="livebar.js?v=4"></script>
+<script src="livebar.js?v=5"></script>
 <script src="menu.js?v=1"></script>
 <script src="discord.js?v=5"></script>
 <script src="chat.js?v=7"></script>
