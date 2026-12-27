@@ -6,8 +6,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 **Ranking: solo récords positivos (`stats.html`)**
 - Lo pidió Enrique. Salen «Récord de muertes» y «Peor daño». Quedan 8: más kills, mayor daño, más medallas, mejor MVP (el MVP con más score), mejor precisión (con 1.000 de daño o más), más daño por ronda (partidas de CA de 8 rondas o más), más Impressive y más veces MVP.
-- Cada uno lleva a su partida; «Más veces MVP» lleva al perfil. En un modo sin partidas no se muestra la sección.
-- El texto dice de cuántas partidas salen: son las últimas de `stats.json` (60), no todo el historial.
+- Cada uno lleva a su partida; «Más veces MVP» lleva al perfil. En un modo con menos de 10 partidas no se muestra la sección.
+- Cuentan todas las partidas guardadas de los servidores Delta 9 sin bots (hoy 213 de CA), no solo las 60 de `stats.json`: un récord ya no se pierde cuando su partida sale de la lista. Nada es de QuakeClub. Si empatan, queda quien lo logró primero.
+- Los calcula `armar_web.py` (PC del clan) y van en `stats.json` → `records`; las partidas de esos récords, en `records.json`, que se pide solo al abrir una que ya no está en `stats.json`. Ver `DATOS.md`.
+- «Récord de daño en un match», del Resumen, usa el mismo dato.
 
 **Menos descargas repetidas (`bot.html`, y `jugar.html` y `simulador.html` en `ultimo-round`)**
 - Bot Training bajaba `stats.json` completo en cada visita (77 KB). Ahora el navegador pregunta si cambió y, si no, usa el que ya tiene. Los datos siguen saliendo al día.

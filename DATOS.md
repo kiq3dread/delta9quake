@@ -64,11 +64,11 @@ Se baja una vez al día, después de publicar y de a una consulta. El respaldo d
 
 Los nombres pueden traer colores de Quake (`^1`, `^7`…): la página los limpia sola.
 
-**Quién jugó de verdad en un match (`matches[].red/blue[]`):** `quit: true` = abandonó antes del final. Hay dos campos **opcionales** que la página ya entiende, para excluir de los récords de un match a quien se fue a espectador:
-- `"spec": true` → pasó a espectador durante la partida.
-- `"time": 312` → segundos que jugó de verdad (sin contar el tiempo en spec).
+**Quién jugó de verdad en un match (`matches[].red/blue[]`):** `quit: true` = abandonó antes del final. Los récords no cuentan a quien tiene `quit`, a quien hizo menos de 50 de daño y 0 kills ni, en Clan Arena, a quien murió bastante menos veces que las rondas que perdió su equipo (no estuvo hasta el final).
 
-Los récords ("Peor daño", "Récord de kills", etc.) no cuentan a quien tiene `quit`, `spec`, `time` menor que la mitad de `duration`, o menos de 50 de daño y 0 kills. Para tener `spec` y `time` hay que agregarlos en el módulo de estadísticas del servidor (minqlx avisa los cambios de equipo con el evento `team_switch`) o en `armar_web.py`.
+**Récords (`records`):** `{"<modo>": {"matches": 213, "kills": {...}, "dmg", "medals", "mvp", "acc", "dpr", "impressive", "mvps"}}`. Los calcula `records()` de `armar_web.py` con **todas** las partidas sin bots de los servidores Delta 9, no solo las de `matches`; nunca con las de QuakeClub. Son solo positivos: no agregar «más muertes» ni «menos daño». Cada uno trae `v` (el valor), `name`, `sh`, `id`, `date` y `map` de la partida; `mvps` (más veces MVP) no lleva partida. `mvp` = el MVP con más `score`; `acc` pide 1.000 de daño; `dpr` (daño por ronda), una partida de CA de 8 rondas o más. Si empatan, queda quien lo logró primero. Un modo con menos de 10 partidas no va.
+
+**`records.json`:** `{"matches": [...]}`, las partidas de esos récords con el formato de `matches[]`, para abrir su detalle aunque ya no estén en `stats.json`. Lo escribe `armar_web.py`; no editarlo a mano.
 
 **ELO de QuakeClub:** la página muestra "sin ELO" cuando `modes[modo].qcGames` es menor que 3, porque QuakeClub parte a todos en 1500. Con `season.minRounds` se reparte el puesto del ranking; quien tiene menos rondas en el modo aparece abajo, sin puesto.
 

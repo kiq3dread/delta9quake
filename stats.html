@@ -1166,15 +1166,14 @@ const armaD = p => {                // lo mismo, para la tira de la ficha: [arma
 function kpis() {
   const P = PLAYERS.filter(played);
   const rondas = MATCHES.reduce((a,m) => a + Math.max(0,m.scoreRed||0) + Math.max(0,m.scoreBlue||0), 0);
-  let top = null;                    // el que más daño hizo en un solo match
-  MATCHES.forEach(m => [...m.red, ...m.blue].forEach(j => { if (!top || j.dmg > top.j.dmg) top = {j, m}; }));
+  const top = REC().dmg;             // el que más daño hizo en un solo match (el mismo récord del ranking)
   // Las partidas de stats.json son solo las más recientes; los perfiles usan todo el historial
   const ds = MATCHES.map(m => +new Date(m.date)).filter(Boolean), dd = t => new Date(t).toLocaleDateString('es-CL', {day:'numeric', month:'short'});
   const rango = ds.length ? `${dd(Math.min(...ds))} – ${dd(Math.max(...ds))}` : '';
   document.getElementById('kpis').innerHTML = [
     ['Partidas recientes', MATCHES.length, rango], ['Jugadores', P.length, 'con partidas en este modo'], ['Rondas recientes', rondas, rango]
   ].map(([k,v,t]) => `<div class="kpi"><small>${k}</small><strong>${nf(v)}</strong>${t ? `<span>${t}</span>` : ''}</div>`).join('') +
-  (top ? `<a class="kpi rec" href="#m-${top.m.id}" title="Ver la partida"><small>Récord de daño en un match</small><strong>${nf(top.j.dmg)}</strong><span>${av(top.j.name)}${esc(top.j.name)} · ${esc(top.m.map)}</span></a>` : '');
+  (top ? `<a class="kpi rec" href="#m-${top.id}" title="Ver la partida"><small>Récord de daño en un match</small><strong>${nf(top.v)}</strong><span>${av(top.name)}${esc(top.name)} · ${esc(top.map)}</span></a>` : '');
   document.getElementById('updated').textContent = 'Actualizado ' + fecha(D.updated) + ' · partidas sin bots de nuestros servidores';
   if (D.season?.name) document.getElementById('season').textContent = D.season.name;
 }
@@ -1273,12 +1272,8 @@ function botPromo() {      // Bot Training tiene su propia página (bot.html); a
     <span class="go">Ver →</span></a></section>`;
 }
 
-// Para los récords de un match no cuenta quien abandonó, se fue a spec, jugó menos de la mitad
-// (campos opcionales spec y time de DATOS.md) o no hizo nada (menos de 50 de daño y 0 kills).
-// Clan Arena: en cada ronda perdida muere el equipo entero, así que quien murió bastante menos veces que las rondas que perdió
-// su equipo no estuvo hasta el final (se desconectó o entró tarde), aunque el servidor no lo haya marcado con quit.
-const jugoTodo = (j, m) => { if (m.mode !== 'ca') return true; const perdidas = Math.max(0, (m.red.includes(j) ? m.scoreBlue : m.scoreRed) || 0); return (j.deaths || 0) >= perdidas - 2; };
-const jugoDeVerdad = (j, m) => jugoTodo(j, m) && !j.quit && !j.spec && !(j.time != null && m.duration && j.time < m.duration / 2) && !((j.dmg || 0) < 50 && !j.kills);
+// Récords positivos de cada modo con todas las partidas guardadas de los servidores Delta 9 (stats.json → records; los calcula armar_web.py, ver DATOS.md)
+const REC = () => (D.records || {})[modo] || {};
 let NRANK = 50;                      // jugadores a la vista en el ranking; el botón trae 50 más. Al buscar se muestran todos los que coinciden
 function vRanking() {
   const cols = [
@@ -1314,26 +1309,21 @@ function vRanking() {
       <td class="n">${pct(p.acc)}${p.acc!=null?`<span class="bar"><i style="width:${Math.min(100,p.acc*2)}%"></i></span>`:''}</td>
       <td>${bestW(p)}</td>
       <td>${form(p.last5)}</td></tr>`; }).join('');
-  // récords en una sola partida, de las que trae stats.json (las últimas)
-  const filas = MATCHES.flatMap(m => [...m.red, ...m.blue].filter(j => jugoDeVerdad(j, m)).map(j => ({j, m})));
-  // Solo récords positivos (lo pidió Enrique): nada de más muertes ni menos daño. Si nadie tiene el dato en este modo, esa caja no sale
-  const caja = (title, href, name, val, unit, pie) => `<a class="box leader rec" href="${href}"><small>${title}</small><span class="who">${av(name)}${psTag(name)}${esc(name)}</span><span class="val">${val}<span>${unit}</span></span><span class="muted" style="font-size:.72rem">${pie}</span></a>`;
-  const rec = (title, f, unit, fmt = nf) => { const r = filas.map(x => ({...x, v: f(x.j, x.m)})).filter(x => x.v > 0).sort((a,b) => b.v - a.v)[0];
-    return r ? caja(title, `#m-${r.m.id}`, r.j.name, fmt(r.v), unit, `<span style="text-transform:capitalize">${esc(r.m.map)}</span> · ${new Date(r.m.date).toLocaleDateString('es-CL', {day:'numeric', month:'short'})}`) : ''; };
-  const rondasDe = m => Math.max(0, m.scoreRed || 0) + Math.max(0, m.scoreBlue || 0);
-  const mvps = {}; MATCHES.forEach(m => { if (m.mvp) mvps[m.mvp] = (mvps[m.mvp] || 0) + 1; });
-  const mvpT = Object.entries(mvps).sort((a,b) => b[1] - a[1])[0];
-  const cajas = [
-    rec('Más kills', j => j.kills, 'kills'),
-    rec('Mayor daño', j => j.dmg, 'daño'),
-    rec('Más medallas', j => Object.values(j.medals || {}).reduce((a,b) => a + b, 0), 'medallas'),
-    rec('Mejor MVP', (j, m) => j.name === m.mvp ? j.score : null, 'de score'),
-    rec('Mejor precisión', j => j.dmg >= 1000 ? j.acc : null, '', pct),                                  // con 1.000 de daño o más: que no gane quien disparó dos veces
-    rec('Más daño por ronda', (j, m) => m.mode === 'ca' && rondasDe(m) >= 8 ? j.dmg / rondasDe(m) : null, 'daño'),
-    rec(`Más ${MEDAL.IMPRESSIVE}`, j => j.medals?.IMPRESSIVE, 'medallas'),
-    mvpT ? caja('Más veces MVP', byName[mvpT[0]] ? `#p-${byName[mvpT[0]].id}` : '#partidas', mvpT[0], nf(mvpT[1]), mvpT[1] === 1 ? 'vez' : 'veces', `de ${MATCHES.length} partidas`) : ''].join('');
-  const records = cajas ? `<p class="note" style="margin:-.4rem 0 .7rem">Récords de las últimas ${MATCHES.length} partidas · toca uno para verlo</p>
-    <div class="grid recs sec">${cajas}</div>` : '';
+  // Solo récords positivos (lo pidió Enrique): nada de más muertes ni menos daño. Un modo con menos de 10 partidas no trae récords
+  const R = REC();
+  const rec = (title, r, unit, fmt = nf) => r ? `<a class="box leader rec" href="${r.id ? '#m-' + r.id : byName[r.name] ? '#p-' + byName[r.name].id : '#partidas'}"><small>${title}</small><span class="who">${av(r.name)}${psTag(r.name)}${esc(r.name)}</span><span class="val">${fmt(r.v)}<span>${unit}</span></span><span class="muted" style="font-size:.72rem">${
+    r.id ? `<span style="text-transform:capitalize">${esc(r.map)}</span> · ${new Date(r.date).toLocaleDateString('es-CL', {day:'numeric', month:'short'})}` : `de ${nf(R.matches)} partidas`}</span></a>` : '';
+  const records = R.matches ? `<p class="note" style="margin:-.4rem 0 .7rem">Récords de las ${nf(R.matches)} partidas de ${modo.toUpperCase()} jugadas en los servidores Delta 9 · toca uno para verlo</p>
+    <div class="grid recs sec">
+      ${rec('Más kills', R.kills, 'kills')}
+      ${rec('Mayor daño', R.dmg, 'daño')}
+      ${rec('Más medallas', R.medals, 'medallas')}
+      ${rec('Mejor MVP', R.mvp, 'de score')}
+      ${rec('Mejor precisión', R.acc, '', pct)}
+      ${rec('Más daño por ronda', R.dpr, 'daño')}
+      ${rec(`Más ${MEDAL.IMPRESSIVE}`, R.impressive, 'medallas')}
+      ${rec('Más veces MVP', R.mvps, R.mvps?.v === 1 ? 'vez' : 'veces')}
+    </div>` : '';
   return `<section class="sec view"><h2>Ranking <small>ordenado por ${({skill: 'nivel de skill', elo: 'el ELO de QuakeClub (nuestra comunidad)', d9: 'partidas en los servidores Delta 9', qcg: 'partidas en QuakeClub'})[orden] || cols.find(c => c[0] === orden)?.[1].toLowerCase()} · con puesto desde ${D.season?.minRounds || 0} rondas · toca una columna para ordenar</small></h2>
     ${records}
     ${psLegend()}
@@ -1562,8 +1552,16 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-rd]'
   const id = +s.dataset.m, m = D.matches.find(x => x.id === id) || XM[id], flecha = !b.classList.contains('rdb') && b.getAttribute('aria-label');
   RDSEL[id] = +b.dataset.rd; pintarRounds(m);
   const n = flecha && s.querySelector(`[aria-label="${flecha}"]:not(:disabled)`) || s.querySelector(`.rdb[data-rd="${RDSEL[id]}"]`); n?.focus({preventScroll: true}); });
+let RECM = false;      // records.json: las partidas de los récords, con todo su detalle. Se pide solo al abrir una que ya no viene en stats.json
+function cargarRecords(id) {
+  fetch('records.json').then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+    RECM = true; D9IDS.partidas(j?.matches, D.__sh2name || {}); (j?.matches || []).forEach(m => { XM[m.id] ||= m; });
+    if (location.hash === '#m-' + id) render();
+  });
+}
 function vMatch(id) {
   const m = D.matches.find(x => x.id === id) || XM[id];
+  if (!m && !RECM) { cargarRecords(id); return '<div class="empty">Cargando la partida…</div>'; }
   if (!m) return `<div class="empty">Esa partida ya no está en las últimas ${D.matches.length}.</div>`;
   if (!m.externa) loadRounds(m);
   const rw = m.scoreRed > m.scoreBlue, bw = m.scoreBlue > m.scoreRed;
