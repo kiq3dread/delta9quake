@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-27
 
+**Ranking: solo récords positivos (`stats.html`)**
+- Lo pidió Enrique. Salen «Récord de muertes» y «Peor daño». Quedan 8: más kills, mayor daño, más medallas, mejor MVP (el MVP con más score), mejor precisión (con 1.000 de daño o más), más daño por ronda (partidas de CA de 8 rondas o más), más Impressive y más veces MVP.
+- Cada uno lleva a su partida; «Más veces MVP» lleva al perfil. En un modo sin partidas no se muestra la sección.
+- El texto dice de cuántas partidas salen: son las últimas de `stats.json` (60), no todo el historial.
+
 **Menos descargas repetidas (`bot.html`, y `jugar.html` y `simulador.html` en `ultimo-round`)**
 - Bot Training bajaba `stats.json` completo en cada visita (77 KB). Ahora el navegador pregunta si cambió y, si no, usa el que ya tiene. Los datos siguen saliendo al día.
 - «Jugar online» y el simulador piden la misma versión de `sonido.js`, `chat.js` y `livebar.js` que el resto de la página, así que no se bajan dos veces.

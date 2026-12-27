@@ -313,7 +313,6 @@ tr:nth-child(1) td.pos{color:var(--gold)} tr:nth-child(2) td.pos{color:#cfd3d8} 
 .botpromo .go{font:700 .82rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
 .wi{flex:none;display:block}
 .recs{grid-template-columns:repeat(4,minmax(0,1fr))}
-.rec.neg .val{color:var(--loss)}
 @media (max-width:900px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .top5{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:1000px){.top5{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -1315,18 +1314,27 @@ function vRanking() {
       <td class="n">${pct(p.acc)}${p.acc!=null?`<span class="bar"><i style="width:${Math.min(100,p.acc*2)}%"></i></span>`:''}</td>
       <td>${bestW(p)}</td>
       <td>${form(p.last5)}</td></tr>`; }).join('');
-  // récords en un solo match
+  // récords en una sola partida, de las que trae stats.json (las últimas)
   const filas = MATCHES.flatMap(m => [...m.red, ...m.blue].filter(j => jugoDeVerdad(j, m)).map(j => ({j, m})));
-  const rec = (title, f, best, unit, cls='') => { const r = [...filas].sort((a,b) => best*(f(b.j)-f(a.j)))[0]; if (!r) return '';
-    return `<a class="box leader rec ${cls}" href="#m-${r.m.id}"><small>${title}</small><span class="who">${av(r.j.name)}${psTag(r.j.name)}${esc(r.j.name)}</span><span class="val">${nf(f(r.j))}<span>${unit}</span></span><span class="muted" style="font-size:.72rem;text-transform:capitalize">${esc(r.m.map)} · ${fecha(r.m.date)}</span></a>`; };
-  const records = `<div class="grid recs sec">
-    ${rec('Récord de kills', j => j.kills, 1, 'kills')}
-    ${rec('Récord de muertes', j => j.deaths, 1, 'muertes', 'neg')}
-    ${rec('Mayor daño', j => j.dmg, 1, 'daño')}
-    ${rec('Peor daño', j => j.dmg, -1, 'daño', 'neg')}
-  </div>`;
+  // Solo récords positivos (lo pidió Enrique): nada de más muertes ni menos daño. Si nadie tiene el dato en este modo, esa caja no sale
+  const caja = (title, href, name, val, unit, pie) => `<a class="box leader rec" href="${href}"><small>${title}</small><span class="who">${av(name)}${psTag(name)}${esc(name)}</span><span class="val">${val}<span>${unit}</span></span><span class="muted" style="font-size:.72rem">${pie}</span></a>`;
+  const rec = (title, f, unit, fmt = nf) => { const r = filas.map(x => ({...x, v: f(x.j, x.m)})).filter(x => x.v > 0).sort((a,b) => b.v - a.v)[0];
+    return r ? caja(title, `#m-${r.m.id}`, r.j.name, fmt(r.v), unit, `<span style="text-transform:capitalize">${esc(r.m.map)}</span> · ${new Date(r.m.date).toLocaleDateString('es-CL', {day:'numeric', month:'short'})}`) : ''; };
+  const rondasDe = m => Math.max(0, m.scoreRed || 0) + Math.max(0, m.scoreBlue || 0);
+  const mvps = {}; MATCHES.forEach(m => { if (m.mvp) mvps[m.mvp] = (mvps[m.mvp] || 0) + 1; });
+  const mvpT = Object.entries(mvps).sort((a,b) => b[1] - a[1])[0];
+  const cajas = [
+    rec('Más kills', j => j.kills, 'kills'),
+    rec('Mayor daño', j => j.dmg, 'daño'),
+    rec('Más medallas', j => Object.values(j.medals || {}).reduce((a,b) => a + b, 0), 'medallas'),
+    rec('Mejor MVP', (j, m) => j.name === m.mvp ? j.score : null, 'de score'),
+    rec('Mejor precisión', j => j.dmg >= 1000 ? j.acc : null, '', pct),                                  // con 1.000 de daño o más: que no gane quien disparó dos veces
+    rec('Más daño por ronda', (j, m) => m.mode === 'ca' && rondasDe(m) >= 8 ? j.dmg / rondasDe(m) : null, 'daño'),
+    rec(`Más ${MEDAL.IMPRESSIVE}`, j => j.medals?.IMPRESSIVE, 'medallas'),
+    mvpT ? caja('Más veces MVP', byName[mvpT[0]] ? `#p-${byName[mvpT[0]].id}` : '#partidas', mvpT[0], nf(mvpT[1]), mvpT[1] === 1 ? 'vez' : 'veces', `de ${MATCHES.length} partidas`) : ''].join('');
+  const records = cajas ? `<p class="note" style="margin:-.4rem 0 .7rem">Récords de las últimas ${MATCHES.length} partidas · toca uno para verlo</p>
+    <div class="grid recs sec">${cajas}</div>` : '';
   return `<section class="sec view"><h2>Ranking <small>ordenado por ${({skill: 'nivel de skill', elo: 'el ELO de QuakeClub (nuestra comunidad)', d9: 'partidas en los servidores Delta 9', qcg: 'partidas en QuakeClub'})[orden] || cols.find(c => c[0] === orden)?.[1].toLowerCase()} · con puesto desde ${D.season?.minRounds || 0} rondas · toca una columna para ordenar</small></h2>
-    <p class="note" style="margin:-.4rem 0 .7rem">Récords en un solo match · toca uno para ver la partida</p>
     ${records}
     ${psLegend()}
     ${skLegend()}
