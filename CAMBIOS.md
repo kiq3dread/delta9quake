@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**Partidas en Delta 9 y en QuakeClub, las dos juntas (`stats.html`)**
+- Lo pidió Enrique. Vuelve al ranking la columna «Partidas QC», al lado de «Partidas Δ9»; en celular van las dos bajo el nombre. En el perfil, las de QuakeClub salen bajo el ELO. Miembros ya mostraba las dos.
+- Es solo la cantidad de partidas: los demás números siguen siendo únicamente de los servidores Delta 9.
+
 **En el ranking y los perfiles, de QuakeClub quedan solo el ELO y el skill (`stats.html`)**
 - Lo pidió Enrique. Ganadas y perdidas, % de victoria, daño, K/D, precisión, armas, medallas y forma salen únicamente de los servidores Delta 9 (`stats.json`).
 - Los jugadores del ranking que todavía no juegan aquí muestran ELO y skill, 0 partidas y «—» en el resto. Se les quita la etiqueta verde «QuakeClub», y sale la columna «Partidas QC».
