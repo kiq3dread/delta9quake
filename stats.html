@@ -1515,7 +1515,7 @@ const ARMA2 = {hmg:'HMG', gt:'Gauntlet', tf:'Telefrag', cg:'Chaingun', ng:'Nailg
 function loadRounds(m) {
   if (RDS[m.id] !== undefined || m.mode !== 'ca') return;
   RDS[m.id] = 'cargando';
-  fetch(`rounds/${m.id}.json?v=2`).then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+  fetch(`rounds/${m.id}.json`).then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
     RDS[m.id] = j?.date === m.date && j.rounds?.length ? j : null;
     pintarRounds(m);
   });

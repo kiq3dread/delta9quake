@@ -14,6 +14,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Sale de `matches` de `stats.json`, que cuenta todas y no solo las que se ven en el historial. No cuenta las de bots.
 - En celular, las casillas del perfil cambian de orden para que quepa la nueva.
 
+**Una partida cuyo detalle llega después ya no se ve incompleta (`stats.html`, `coach.html` y `simulador.html` en `ultimo-round`)**
+- Si alguien abría una partida antes de que se publicara su `rounds/<id>.json`, el navegador guardaba el «no existe» 1 hora, y hasta 1 semana lo mostraba una vez más: sin round por round ni repetición real. Podía pasar con las 5 del Privado del 25-12.
+- Los archivos de `rounds/` se piden sin `?v=`: el navegador pregunta cada vez y, si no cambiaron, no los vuelve a bajar.
+
 **El ranking muestra 50 jugadores y se alarga con un botón (`stats.html`)**
 - «Ver más jugadores» trae 50 más (`NRANK`). El orden, los puestos y los récords se calculan igual, con todos.
 - El buscador sigue buscando entre todos, también los que no están a la vista.
