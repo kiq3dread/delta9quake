@@ -14,6 +14,8 @@
     { "source": "/choque.js", "destination": "https://ultimo-round.vercel.app/simulador/choque.js" },
     { "source": "/online.js", "destination": "https://ultimo-round.vercel.app/simulador/online.js" },
     { "source": "/fiesta.js", "destination": "https://ultimo-round.vercel.app/simulador/fiesta.js" },
+    { "source": "/torneos", "destination": "https://ultimo-round.vercel.app/torneos.html" },
+    { "source": "/torneo/administracion", "destination": "/api/jugar?torneo=1" },
     { "source": "/ultimo-round/", "destination": "https://ultimo-round.vercel.app/" },
     { "source": "/ultimo-round/mapas/:path*", "destination": "https://delta9quake-recursos.vercel.app/mapas/:path*" },
     { "source": "/ultimo-round/:path*", "destination": "https://ultimo-round.vercel.app/:path*" }
@@ -22,6 +24,7 @@
     { "source": "/", "has": [{ "type": "host", "value": "delta9quake.vercel.app" }], "destination": "https://www.delta9quake.com/", "permanent": false },
     { "source": "/:path*", "has": [{ "type": "host", "value": "delta9quake.vercel.app" }], "destination": "https://www.delta9quake.com/:path*", "permanent": false },
     { "source": "/jugar", "destination": "/simulador.html#jugar", "permanent": false },
+    { "source": "/torneo", "destination": "/torneos", "permanent": false },
     { "source": "/ultimo-round", "destination": "/ultimo-round/", "permanent": false }
   ],
   "headers": [

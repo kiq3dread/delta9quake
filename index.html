@@ -582,8 +582,8 @@
 </section>
 
 <main class="wrap">
-  <!-- Torneo 2v2. data-abre: día y hora en que abren las inscripciones (hora de Chile). data-enlace: página de inscripción; vacío = sin botón. -->
-  <section class="tcr" id="torneo" aria-labelledby="tcr-t" data-abre="2027-01-04T00:00:00-03:00" data-enlace="">
+  <!-- Torneo 2v2. data-abre: día y hora en que abren las inscripciones (hora de Chile). El botón lleva a /torneos. -->
+  <section class="tcr" id="torneo" aria-labelledby="tcr-t" data-abre="2027-01-04T00:00:00-03:00">
     <div class="tcr-x">
       <h2 id="tcr-t">Torneo 2v2 Δ9</h2>
       <p data-tcr="txt">Las inscripciones se abren el <b>lunes 4 de enero</b></p>
@@ -592,7 +592,7 @@
     <div class="tcr-r" role="timer" aria-label="Tiempo que falta para que abran las inscripciones">
       <div><b data-tcr="d">--</b><span>días</span></div><div><b data-tcr="h">--</b><span>horas</span></div><div><b data-tcr="m">--</b><span>min</span></div><div><b data-tcr="s">--</b><span>seg</span></div>
     </div>
-    <a class="btn primary" data-tcr="ir" hidden>Inscribirme</a>
+    <a class="btn primary" data-tcr="ir" href="/torneos">Ver el torneo</a>
   </section>
   <a class="temp1" href="bot.html">
     <span class="t1-tag">Bot Training</span>
@@ -847,8 +847,8 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
     var f=Math.max(0,Math.ceil((abre-Date.now())/1000)),listo=f===0;
     c.classList.toggle('abierto',listo);
     c.querySelector('.tcr-r').hidden=listo;
-    q('ir').hidden=!(listo&&c.dataset.enlace);
-    if(listo){clearTimeout(reloj);q('txt').innerHTML='<b>¡Inscripciones abiertas!</b>';if(c.dataset.enlace)q('ir').href=c.dataset.enlace;return}
+    q('ir').textContent=listo?'Inscribirme':'Ver el torneo';
+    if(listo){clearTimeout(reloj);q('txt').innerHTML='<b>¡Inscripciones abiertas!</b>';return}
     pon('d',Math.floor(f/86400));pon('h',Math.floor(f/3600)%24);pon('m',Math.floor(f/60)%60);pon('s',f%60);
     reloj=setTimeout(pinta,1000-(Date.now()%1000)+5);
   }

@@ -5,7 +5,14 @@
 // El juego (jugar.html) vive en el proyecto del juego RPG, repo ultimo-round, carpeta simulador/. Se pide allá y se guarda 1 minuto;
 // si ese proyecto no responde, se usa la última copia guardada.
 // Las partidas terminadas se guardan con api/jugadas.js.
+// GET /torneo/administracion (vercel.json → ?torneo=1) → administración del torneo 2v2, con las simulaciones y los ajustes. Solo para los admins de ADMINS_TORNEO.
+// Va en este archivo y no en uno propio para no sumar otra función al proyecto (son 12).
+const crypto = require('crypto');
 const { readSession } = require('./_lib/steam');
+
+// Admins del torneo: la misma huella `sh` de stats.json (sha256 de 'delta9:' + Steam ID, 20 caracteres). Nunca el Steam ID.
+const ADMINS_TORNEO = new Set(['8fc3b30c653723c0fa39']);      // kikedread
+const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
 
 const candado = (titulo, texto, boton, lista) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Simulador Δ9™ · Jugar</title>
@@ -61,10 +68,33 @@ async function juego() {
   return copia.html;
 }
 
+const ADMIN = 'https://ultimo-round.vercel.app/torneo/administracion.html';
+async function torneo(req, res) {
+  const s = readSession(req);
+  if (!s) {
+    res.statusCode = 401;
+    return res.end(candado('Página privada', 'Es solo para los administradores del torneo.', '<a class="b" href="/api/steam/login?next=' + encodeURIComponent('/torneo/administracion') + '">Iniciar sesión con Steam</a>'));
+  }
+  if (!ADMINS_TORNEO.has(huella(s.sid))) {
+    res.statusCode = 403;
+    return res.end(candado('Página privada', 'Tu cuenta no es administradora del torneo.', '<a class="b" href="/torneos">Ir al torneo</a>'));
+  }
+  try {
+    const r = await fetch(ADMIN, { signal: AbortSignal.timeout(6000) }); if (!r.ok) throw new Error('torneo ' + r.status);
+    const html = await r.text(); if (!/<\/html>\s*$/.test(html)) throw new Error('torneo incompleto');
+    res.statusCode = 200;
+    return res.end(html.replace('<base ', '<script>window.D9ADMIN = 1;</script>\n<base '));
+  } catch {
+    res.statusCode = 502;
+    return res.end(candado('No se pudo abrir la administración', 'Intenta de nuevo en un momento.', '<a class="b" href="/torneo/administracion">Reintentar</a>'));
+  }
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  if (/^\/torneo\/administracion(\/?$|\/?\?)|[?&]torneo=1(&|$)/.test(req.url || '')) return torneo(req, res);
   const dentro = /[?&]dentro=1(&|$)/.test(req.url || '');
   if (!dentro) { res.statusCode = 302; res.setHeader('Location', '/simulador.html#jugar'); return res.end(); }
   const s = readSession(req);

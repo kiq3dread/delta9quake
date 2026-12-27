@@ -4,9 +4,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-27
 
+**Torneo 2v2: página pública y administración (`vercel.json`, `api/jugar.js`, `sitemap.xml`; `torneos.html`, `torneo.js` y `torneo/administracion.html` en `ultimo-round`)**
+- Lo pidió Enrique. `/torneos` es pública: cuenta regresiva, reglas, cómo se sortean las parejas y una clase corta del skill. Sin simulaciones ni ajustes. `/torneo` lleva ahí.
+- `/torneo/administracion` tiene las simulaciones y los ajustes. No está enlazada y se abre solo con la sesión de Steam de los admins de `ADMINS_TORNEO` (`api/jugar.js`). Va en ese archivo para no sumar otra función.
+- La inscripción real con Steam todavía no existe: la página no inscribe a nadie.
+
 **Portada: cuenta regresiva del torneo 2v2 (`index.html`)**
 - Lo pidió Enrique. Va arriba de «Temporada 1» y cuenta hasta que abren las inscripciones: lunes 4 de enero, 00:00 hora de Chile.
-- Al llegar a cero cambia sola a «¡Inscripciones abiertas!». La hora se cambia en `data-abre` y la página de inscripción va en `data-enlace` (vacío = sin botón).
+- Al llegar a cero cambia sola a «¡Inscripciones abiertas!». La hora se cambia en `data-abre` (aquí y en `torneos.html`) y en `ABRE` de `torneo.js`. El botón lleva a `/torneos`.
 - El arte es del afiche del torneo (`img/torneo-2v2.webp`): equipo azul a la izquierda y rojo a la derecha; en celular va arriba.
 
 **Ranking: solo récords positivos (`stats.html`)**
