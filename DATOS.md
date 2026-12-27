@@ -83,7 +83,7 @@ Los récords ("Peor daño", "Récord de kills", etc.) no cuentan a quien tiene `
   {"n": 179, "date": "ISO", "map": "thunderstruck", "mode": "ca", "bots": 1,
    "level": 5,                       // nivel del bot (1-6) o null si no quedó guardado
    "levelSrc": "registro",           // "registro" (rango_bot.db), "servidor" (nivel forzado 5) o null
-   "server": "Entrenamiento",        // Entrenamiento, Amistosos o Rocket Arena 3 (por el puerto)
+   "server": "Entrenamiento",        // Entrenamiento, Amistosos, Multi-Mod 2, Privado o Rocket Arena 3 (por el puerto)
    "exam": false,                    // true = fue un !examen o un !ingreso (tabla examenes)
    "rankUp": null,                   // rango al que subió (solo un !examen ganado), ej. "Aprendiz"
    "scoreBot": 6, "scoreHum": 10,    // -999 = ese equipo se quedó vacío

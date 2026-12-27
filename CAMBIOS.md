@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**Servidor nuevo: Multi-Mod 2, 27964 (`api/servers.js`, `live.js?v=16`, `livebar.js`, `stats.html`)**
+- Lo pidió Enrique. Es una copia del Multi-Mod (27962) y va segundo en la lista de servidores.
+- Sus partidas salen como «Multi-Mod 2» y cuentan igual que las de Amistosos para el ranking y los tipos de jugador. «Ver partida», el Coach y la mejor jugada salen de sus demos, como en el Privado.
+
 **Lista de servidores en horizontal (`index.html`, `live.js`)**
 - Una fila por servidor: nombre y dirección, mapa y cupos, quién está jugando, últimas 3 partidas y «Entrar». En computador pasa de unos 980 a 330 px de alto; en celular, de 1.750 a 810.
 - Tocar la dirección la copia, como antes. La hora y el MVP de cada partida, y el nombre completo del servidor, salen al pasar el mouse.
