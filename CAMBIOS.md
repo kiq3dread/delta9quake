@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**«Entrar al servidor» de la portada lleva a la lista de servidores (`index.html`, `live.js`)**
+- Antes abría Steam directo en el Multi-Mod. Ahora baja a «Únete a la arena» y cada uno elige a cuál entrar. Los botones de cada servidor siguen abriendo Steam.
+
 **Partidas en Delta 9 y en QuakeClub, las dos juntas (`stats.html`)**
 - Lo pidió Enrique. Vuelve al ranking la columna «Partidas QC», al lado de «Partidas Δ9»; en celular van las dos bajo el nombre. En el perfil, las de QuakeClub salen bajo el ELO. Miembros ya mostraba las dos.
 - Es solo la cantidad de partidas: los demás números siguen siendo únicamente de los servidores Delta 9.

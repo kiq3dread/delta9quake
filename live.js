@@ -122,9 +122,6 @@
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
       renderCards(data); renderPill(data); renderMembers(data); renderSum(data); renderBar(data);
-      // botón "Entrar al servidor" de la portada: dirección real del Multi-Mod (por si cambió la IP)
-      const main = (data.servers || []).find(s => s.main && s.online), btn = document.getElementById('connectMain');
-      if (main && btn) btn.href = main.connect;
       const up = document.getElementById('liveUpdated');
       if (up) up.textContent = 'Actualizado ' + new Date(data.updated).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
