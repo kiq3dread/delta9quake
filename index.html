@@ -532,6 +532,22 @@
 </style>
 <link rel="stylesheet" href="medidas.css?v=2">
 <link rel="stylesheet" href="legible.css?v=1">
+<style id="css-torneo">
+  /* Cuenta regresiva de las inscripciones del torneo 2v2 */
+  .tcr{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem 2rem;margin:0 0 1rem;padding:1.3rem 1.5rem;border:1px solid rgba(208,57,42,.6);border-radius:12px;background:linear-gradient(120deg,rgba(208,57,42,.2),rgba(20,21,24,.95) 60%);text-align:left}
+  .tcr-x{min-width:0}
+  .tcr h2{margin:0;font:700 clamp(1.5rem,3.2vw,2.1rem)/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase;color:#fff;text-align:left}
+  .tcr p{margin:.45rem 0 0;color:#dddbd6}
+  .tcr p b{color:var(--accent2);font-weight:600}
+  .tcr .tcr-d{color:var(--muted);font-size:.9rem;margin-top:.2rem}
+  .tcr-r{display:grid;grid-template-columns:repeat(4,minmax(4.6rem,1fr));gap:.5rem}
+  .tcr-r div{padding:.6rem .3rem .5rem;text-align:center;border:1px solid var(--line);border-radius:8px;background:rgba(12,14,17,.8)}
+  .tcr-r b{display:block;font:700 2.3rem/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
+  .tcr-r span{display:block;margin-top:.35rem;font-size:.8rem;line-height:1.2;color:var(--muted)}
+  .tcr [hidden]{display:none}
+  .tcr.abierto{border-color:var(--green);background:linear-gradient(120deg,rgba(92,203,124,.18),rgba(20,21,24,.95) 60%)}
+  @media(max-width:860px){.tcr{grid-template-columns:minmax(0,1fr);padding:1.1rem 1rem}.tcr-r{grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}.tcr-r b{font-size:clamp(1.6rem,8vw,2.3rem)}}
+</style>
 </head>
 <body>
 <div class="livebar" id="liveBar" aria-label="Estado de los servidores en vivo">
@@ -558,6 +574,18 @@
 </section>
 
 <main class="wrap">
+  <!-- Torneo 2v2. data-abre: día y hora en que abren las inscripciones (hora de Chile). data-enlace: página de inscripción; vacío = sin botón. -->
+  <section class="tcr" id="torneo" aria-labelledby="tcr-t" data-abre="2027-01-04T00:00:00-03:00" data-enlace="">
+    <div class="tcr-x">
+      <h2 id="tcr-t">Torneo 2v2 Δ9</h2>
+      <p data-tcr="txt">Las inscripciones se abren el <b>lunes 4 de enero</b></p>
+      <p class="tcr-d">Clan Arena · 60 cupos · parejas por sorteo según skill</p>
+    </div>
+    <div class="tcr-r" role="timer" aria-label="Tiempo que falta para que abran las inscripciones">
+      <div><b data-tcr="d">--</b><span>días</span></div><div><b data-tcr="h">--</b><span>horas</span></div><div><b data-tcr="m">--</b><span>min</span></div><div><b data-tcr="s">--</b><span>seg</span></div>
+    </div>
+    <a class="btn primary" data-tcr="ir" hidden>Inscribirme</a>
+  </section>
   <a class="temp1" href="bot.html">
     <span class="t1-tag">Bot Training</span>
     <span class="t1-tit">Temporada 1</span>
@@ -800,6 +828,24 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
 (() => {   // Temporada 1 del Bot Training: 30 dias, del 17-12-2026 al 16-01-2027 (hora de Chile)
   const fin = new Date('2027-01-16T00:00:00-03:00'), n = Math.ceil((fin - Date.now()) / 864e5);
   document.querySelectorAll('[data-temp1]').forEach(e => e.textContent = n > 1 ? `Quedan ${n} días` : n === 1 ? 'Queda 1 día' : n > -1 ? 'Último día' : 'Temporada terminada');
+})();
+</script>
+<script id="js-torneo">
+(function(){
+  var c=document.getElementById('torneo');if(!c)return;
+  var q=function(k){return c.querySelector('[data-tcr="'+k+'"]')},abre=Date.parse(c.dataset.abre),reloj=0;
+  function pon(k,v){var t=(v<10?'0':'')+v,e=q(k);if(e.textContent!==t)e.textContent=t}
+  function pinta(){
+    var f=Math.max(0,Math.ceil((abre-Date.now())/1000)),listo=f===0;
+    c.classList.toggle('abierto',listo);
+    c.querySelector('.tcr-r').hidden=listo;
+    q('ir').hidden=!(listo&&c.dataset.enlace);
+    if(listo){clearTimeout(reloj);q('txt').innerHTML='<b>¡Inscripciones abiertas!</b>';if(c.dataset.enlace)q('ir').href=c.dataset.enlace;return}
+    pon('d',Math.floor(f/86400));pon('h',Math.floor(f/3600)%24);pon('m',Math.floor(f/60)%60);pon('s',f%60);
+    reloj=setTimeout(pinta,1000-(Date.now()%1000)+5);
+  }
+  pinta();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){clearTimeout(reloj);pinta()}});
 })();
 </script>
 </body>

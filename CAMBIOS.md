@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-27
 
+**Portada: cuenta regresiva del torneo 2v2 (`index.html`)**
+- Lo pidió Enrique. Va arriba de «Temporada 1» y cuenta hasta que abren las inscripciones: lunes 4 de enero, 00:00 hora de Chile.
+- Al llegar a cero cambia sola a «¡Inscripciones abiertas!». La hora se cambia en `data-abre` y la página de inscripción va en `data-enlace` (vacío = sin botón).
+
 **Ranking: solo récords positivos (`stats.html`)**
 - Lo pidió Enrique. Salen «Récord de muertes» y «Peor daño». Quedan 8: más kills, mayor daño, más medallas, mejor MVP (el MVP con más score), mejor precisión (con 1.000 de daño o más), más daño por ronda (partidas de CA de 8 rondas o más), más Impressive y más veces MVP.
 - Cada uno lleva a su partida; «Más veces MVP» lleva al perfil. En un modo con menos de 10 partidas no se muestra la sección.
