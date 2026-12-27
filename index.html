@@ -91,7 +91,18 @@
 
   .live-up{font-size:.82rem;color:var(--green);margin-left:.3rem}
   .servers{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1180px;margin:2rem auto 0;text-align:left}
-@media (min-width:901px){#liveServers{grid-template-columns:repeat(2,1fr)}}
+  /* lista de servidores: una fila por servidor, para que quepan los cuatro de una mirada */
+  #liveServers{grid-template-columns:1fr;gap:.5rem;margin-top:1.4rem}
+  #liveServers .srv{display:grid;grid-template-columns:252px 140px minmax(0,1fr) 366px auto;align-items:center;gap:.45rem 1.1rem;padding:.6rem .9rem;border-radius:10px}
+  #liveServers .srv-dot{flex:none}#liveServers .srv-top{font-size:.95rem;letter-spacing:.04em}#liveServers .srv-top .srv-mode{margin-left:.1rem}
+  #liveServers .srv-ip{border:0;background:none;padding:.15rem 0 0;gap:.4rem}#liveServers .srv-ip code{font-weight:500;font-size:.77rem;letter-spacing:0;color:var(--muted)}#liveServers .srv-ip:hover code{color:var(--fg)}#liveServers .srv-ip svg{flex:none}#liveServers .srv-ok{display:none}#liveServers .done .srv-ok{display:inline;border:0;padding:0}#liveServers .done svg{display:none}
+  #liveServers .srv-meta{margin-bottom:.3rem}#liveServers .mp{text-transform:capitalize}#liveServers .srv-bar{height:4px}
+  #liveServers .srv-list{display:flex;flex-wrap:wrap;gap:.1rem .7rem}#liveServers .srv-list li span:last-child{margin-left:.1rem}
+  #liveServers .srv-last{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+  #liveServers .srv-last a{display:block;padding:.3rem .5rem;font-size:.77rem}#liveServers .srv-last a>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #liveServers .sf-c{grid-column:1/-1;font-size:.77rem;color:var(--muted);margin:0}
+  @media(max-width:1120px){#liveServers .srv{grid-template-columns:252px 150px minmax(0,1fr) auto}#liveServers .srv-btn{grid-area:1/4}#liveServers .sf-u{grid-column:1/-1}}
+  @media(max-width:700px){#liveServers .srv{grid-template-columns:minmax(0,1fr) auto;gap:.4rem .8rem;padding:.65rem .75rem}#liveServers .srv-btn{grid-area:1/2}#liveServers .sf-m,#liveServers .sf-j{grid-column:1/-1}}
   .srv{position:relative;background:rgba(15,17,21,.86);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:1.2rem;display:flex;flex-direction:column;gap:.6rem}
   .srv.main{border-color:rgba(74,222,107,.45);box-shadow:0 0 0 1px rgba(74,222,107,.15),0 18px 40px -20px rgba(74,222,107,.4)}
   .srv-top{display:flex;align-items:center;gap:.5rem;font:700 1rem var(--display);letter-spacing:.06em;text-transform:uppercase}
@@ -780,7 +791,7 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
   if (document.readyState === 'complete') escena(); else addEventListener('load', escena);
 })();
 </script>
-<script src="live.js?v=13"></script>
+<script src="live.js?v=14"></script>
 <script src="sesion.js?v=4"></script>
 <script src="menu.js?v=1"></script>
 <script src="discord.js?v=5"></script>

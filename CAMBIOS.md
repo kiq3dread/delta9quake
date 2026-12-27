@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**Lista de servidores en horizontal (`index.html`, `live.js`)**
+- Una fila por servidor: nombre y dirección, mapa y cupos, quién está jugando, últimas 3 partidas y «Entrar». En computador pasa de unos 980 a 330 px de alto; en celular, de 1.750 a 810.
+- Tocar la dirección la copia, como antes. La hora y el MVP de cada partida, y el nombre completo del servidor, salen al pasar el mouse.
+
 **«Entrar al servidor» de la portada lleva a la lista de servidores (`index.html`, `live.js`)**
 - Antes abría Steam directo en el Multi-Mod. Ahora baja a «Únete a la arena» y cada uno elige a cuál entrar. Los botones de cada servidor siguen abriendo Steam.
 

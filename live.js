@@ -28,7 +28,10 @@
     if (!stats) return '<p class="srv-empty">Cargando…</p>';
     const ms = stats.matches.filter(m => m.server === nombre).slice(0, 3);
     if (!ms.length) return '<p class="srv-empty">Todavía sin partidas.</p>';
-    return `<div class="srv-last">${ms.map(m => `<a href="stats.html#m-${m.id}"><span class="mp">${esc(m.map)}</span>${m.mode === 'ra3' ? `<span class="sc">${(m.red.find(j => j.won) || {}).rounds ?? 0} rondas</span><span class="x">${hora(m.date)} · Campeón ${m.mvp ? foto(m.mvp) : ''}${esc(m.mvp || '—')}</span>` : `<span class="sc"><span class="r">${sc(m.scoreRed)}</span> – <span class="b">${sc(m.scoreBlue)}</span></span><span class="x">${hora(m.date)} · MVP ${m.mvp ? foto(m.mvp) : ''}${esc(m.mvp || '—')}</span>`}</a>`).join('')}</div>`;
+    // dos líneas cortas; la hora y el MVP van en el aviso al pasar el mouse
+    const dia = iso => new Date(iso).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', timeZone: 'America/Santiago' });
+    return `<div class="srv-last">${ms.map(m => { const ra3 = m.mode === 'ra3';
+      return `<a href="stats.html#m-${m.id}" title="${esc(`${hora(m.date)} · ${ra3 ? 'Campeón' : 'MVP'} ${m.mvp || '—'}`)}"><span class="mp">${esc(m.map)}</span><span class="x">${ra3 ? `${(m.red.find(j => j.won) || {}).rounds ?? 0} rondas` : `<b class="sc"><span class="r">${sc(m.scoreRed)}</span> – <span class="b">${sc(m.scoreBlue)}</span></b>`} · ${dia(m.date)}</span></a>`; }).join('')}</div>`;
   }
 
   // tocar la IP la copia al portapapeles (para pegarla en la consola: connect <ip>)
@@ -49,17 +52,17 @@
       const pct = s.maxPlayers ? Math.round(s.players / s.maxPlayers * 100) : 0;
       const names = s.list.slice(0, 6).map(p => `<li class="${p.member ? 'mem' : ''}">${foto(p.name)}${p.member ? '<img src="img/thc-icon-160.png" alt="THC" title="Miembro Δ9">' : ''}${esc(p.name)}<span>${p.score}</span></li>`).join('');
       const nd = s.unknown;   // no se pudo consultar (vista previa sin internet): ni verde ni rojo
+      // una fila por servidor: quién es · mapa y cupos · en curso · últimas partidas · entrar
+      const vacio = s.online ? (s.bots ? `Solo bots (${s.bots}) · ¡entra a jugar!` : 'Vacío · ¡sé el primero!') : (nd ? 'El estado en vivo se ve en delta9quake.com' : 'No aparece en el listado ahora');
       return `<div class="srv ${s.online ? '' : nd ? 'nodata' : 'off'} ${s.main ? 'main' : ''}">
-        <div class="srv-top"><span class="srv-dot"></span><b>${s.locked ? '🔒 ' : ''}${esc(s.label)}</b>${s.mode ? `<span class="srv-mode">${esc(s.mode)}</span>` : ''}<a class="srv-btn" href="${esc(s.connect)}">▶ Entrar</a></div>
-        <p class="srv-name">${esc(s.name)}</p>
-        <div class="srv-meta"><span>${s.online ? `Mapa <b>${esc(s.map || '—')}</b>` : nd ? 'Estado en vivo no disponible aquí' : 'Sin respuesta'}</span><span>${s.online ? `<b>${s.players}</b>/${s.maxPlayers ?? '?'} jugando` : ''}</span></div>
-        <div class="srv-bar"><i style="width:${pct}%"></i></div>
-        <span class="srv-lbl live">En curso</span>
-        ${names ? `<ul class="srv-list">${names}</ul>` : `<p class="srv-empty">${s.online ? (s.bots ? `Solo bots (${s.bots}) · ¡entra a jugar!` : 'Vacío · ¡sé el primero!') : (nd ? 'El estado en vivo se ve en la web publicada (delta9quake.com).' : 'El servidor no aparece en el listado ahora.')}</p>`}
-        ${s.locked ? '<p class="srv-empty">Se entra con clave: pídela a un admin. Antes de conectarte escribe <b>/password</b> y la clave en la consola.</p>' : ''}
-        <span class="srv-lbl">Últimas partidas</span>
-        ${ultimas(s)}
-        <div class="srv-foot"><button type="button" class="srv-ip" data-ip="${esc(s.host || s.address)}" title="Copiar la dirección"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0zM12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><code>${esc(s.host || s.address)}</code><span class="srv-ok">Copiar</span></button></div>
+        <div class="sf-n"><div class="srv-top" title="${esc(s.name)}"><span class="srv-dot"></span><b>${s.locked ? '🔒 ' : ''}${esc(s.label)}</b>${s.mode ? `<span class="srv-mode">${esc(s.mode)}</span>` : ''}</div>
+          <button type="button" class="srv-ip" data-ip="${esc(s.host || s.address)}" title="Copiar la dirección"><code>${esc(s.host || s.address)}</code><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="srv-ok">Copiar</span></button></div>
+        <div class="sf-m"><div class="srv-meta"><span>${s.online ? `<b class="mp">${esc(s.map || '—')}</b>` : nd ? 'Sin datos' : 'Sin respuesta'}</span><span>${s.online ? `<b>${s.players}</b>/${s.maxPlayers ?? '?'}` : ''}</span></div>
+          <div class="srv-bar"><i style="width:${pct}%"></i></div></div>
+        <div class="sf-j">${names ? `<ul class="srv-list" aria-label="En curso">${names}</ul>` : `<p class="srv-empty">${vacio}</p>`}</div>
+        <div class="sf-u" aria-label="Últimas partidas">${ultimas(s)}</div>
+        <a class="srv-btn" href="${esc(s.connect)}">▶ Entrar</a>
+        ${s.locked ? '<p class="sf-c">Se entra con clave: pídela a un admin. Antes de conectarte escribe <b>/password</b> y la clave en la consola.</p>' : ''}
       </div>`;
     }).join('');
   }
