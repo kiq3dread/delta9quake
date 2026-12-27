@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T14:58:14Z",
+ "updated": "2026-12-27T15:00:40Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -5054,11 +5054,11 @@
      "games": 461
     },
     "bot": {
-     "elo": 813.8630683038065,
+     "elo": 837.6992356106477,
      "rango": 0,
-     "partidas": 1,
-     "ganadas": 0,
-     "nivelMax": null
+     "partidas": 2,
+     "ganadas": 1,
+     "nivelMax": 5
     }
    },
    "modes": {
@@ -5206,7 +5206,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-27T14:58:11Z",
+   "lastPlayed": "2026-12-27T15:00:37Z",
    "favMode": null,
    "avatar": "https://avatars.fastly.steamstatic.com/2b5c01c3fb2216412c12006a7195ae134ffed892_full.jpg"
   },
@@ -35409,7 +35409,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 21,
+  "matches": 22,
   "players": [
    {
     "id": 33,
@@ -35481,17 +35481,17 @@
     "id": 96,
     "name": "Fenomenal1ty",
     "sh": "ac683218bc7222d06364",
-    "matches": 2,
+    "matches": 3,
     "wins": 1,
-    "losses": 1,
-    "kills": 19,
-    "deaths": 10,
-    "dmgPerRound": 284,
-    "acc": 44.0,
-    "nivelMax": null,
+    "losses": 2,
+    "kills": 21,
+    "deaths": 13,
+    "dmgPerRound": 303,
+    "acc": 40.8,
+    "nivelMax": 5,
     "rank": 0,
     "rankName": "Sin rango",
-    "elo": 814,
+    "elo": 838,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -35540,13 +35540,39 @@
   ],
   "recent": [
    {
+    "date": "2026-12-27T15:00:37Z",
+    "map": "thunderstruck",
+    "scoreRed": 3,
+    "scoreBlue": -999,
+    "bots": 1,
+    "duration": 108,
+    "level": 5,
+    "quit": [
+     "Fenomenal1ty"
+    ],
+    "players": [
+     {
+      "id": 96,
+      "name": "Fenomenal1ty",
+      "sh": "ac683218bc7222d06364",
+      "kills": 2,
+      "deaths": 3,
+      "dmg": 1453,
+      "dmgTaken": 1284,
+      "acc": 29.7,
+      "quit": true,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2026-12-27T14:58:11Z",
     "map": "thunderstruck",
     "scoreRed": 0,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 251,
-    "level": 10,
+    "level": 5,
     "quit": null,
     "players": [
      {
@@ -35754,33 +35780,72 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-23T01:33:47Z",
-    "map": "thunderstruck",
-    "scoreRed": 1,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 242,
-    "level": 5,
-    "quit": null,
-    "players": [
-     {
-      "id": 75,
-      "name": "yisus",
-      "sh": "c60af8ef96792f35035e",
-      "kills": 10,
-      "deaths": 1,
-      "dmg": 3412,
-      "dmgTaken": 2200,
-      "acc": 42.7,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 22,
+    "date": "2026-12-27T15:00:37Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 5,
+    "levelSrc": "registro",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 3,
+    "scoreHum": -999,
+    "scoreRed": 3,
+    "scoreBlue": -999,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 108,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 96,
+      "name": "Fenomenal1ty",
+      "sh": "ac683218bc7222d06364",
+      "kills": 2,
+      "deaths": 3,
+      "dmg": 1453,
+      "dmgTaken": 1284,
+      "acc": 29.7,
+      "pts": 16,
+      "quit": true,
+      "team": 2,
+      "won": false,
+      "medals": {
+       "ACCURACY": 1
+      },
+      "w": {
+       "lg": [
+        32.2,
+        0,
+        780
+       ],
+       "pg": [
+        19.0,
+        0,
+        285
+       ],
+       "rl": [
+        72.7,
+        2,
+        388
+       ],
+       "sg": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 21,
     "date": "2026-12-27T14:58:11Z",
@@ -35788,8 +35853,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 10,
-    "levelSrc": "servidor",
+    "level": 5,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
