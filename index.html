@@ -533,20 +533,28 @@
 <link rel="stylesheet" href="medidas.css?v=2">
 <link rel="stylesheet" href="legible.css?v=1">
 <style id="css-torneo">
-  /* Cuenta regresiva de las inscripciones del torneo 2v2 */
-  .tcr{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem 2rem;margin:0 0 1rem;padding:1.3rem 1.5rem;border:1px solid rgba(208,57,42,.6);border-radius:12px;background:linear-gradient(120deg,rgba(208,57,42,.2),rgba(20,21,24,.95) 60%);text-align:left}
+  /* Cuenta regresiva de las inscripciones del torneo 2v2. El arte (img/torneo-2v2.webp) sale del afiche: azules a la izquierda, rojos a la derecha */
+  .tcr{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;min-height:264px;margin:0 0 1rem;padding:1.2rem 1rem;border:1px solid rgba(208,57,42,.6);border-radius:12px;background:#0d0f13;text-align:center}
+  .tcr::before,.tcr::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:min(476px,50%);background:url(img/torneo-2v2.webp) left center/auto 100% no-repeat}
+  .tcr::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000 58%,transparent 98%);mask-image:linear-gradient(90deg,#000 58%,transparent 98%)}
+  .tcr::after{right:0;background-position:right center;-webkit-mask-image:linear-gradient(270deg,#000 58%,transparent 98%);mask-image:linear-gradient(270deg,#000 58%,transparent 98%)}
   .tcr-x{min-width:0}
-  .tcr h2{margin:0;font:700 clamp(1.5rem,3.2vw,2.1rem)/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase;color:#fff;text-align:left}
-  .tcr p{margin:.45rem 0 0;color:#dddbd6}
+  .tcr h2{margin:0;font:700 clamp(1.6rem,3.2vw,2.2rem)/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px #000}
+  .tcr p{margin:.4rem 0 0;color:#ecebe7;text-shadow:0 1px 8px #000,0 0 3px #000}
   .tcr p b{color:var(--accent2);font-weight:600}
-  .tcr .tcr-d{color:var(--muted);font-size:.9rem;margin-top:.2rem}
-  .tcr-r{display:grid;grid-template-columns:repeat(4,minmax(4.6rem,1fr));gap:.5rem}
-  .tcr-r div{padding:.6rem .3rem .5rem;text-align:center;border:1px solid var(--line);border-radius:8px;background:rgba(12,14,17,.8)}
+  .tcr .tcr-d{color:#c9ced6;font-size:.9rem;margin-top:.15rem}
+  .tcr-r{display:grid;grid-template-columns:repeat(4,4.7rem);gap:.5rem}
+  .tcr-r div{padding:.6rem .3rem .5rem;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(9,11,14,.86)}
   .tcr-r b{display:block;font:700 2.3rem/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
-  .tcr-r span{display:block;margin-top:.35rem;font-size:.8rem;line-height:1.2;color:var(--muted)}
+  .tcr-r span{display:block;margin-top:.35rem;font-size:.8rem;line-height:1.2;color:#b6bcc6}
   .tcr [hidden]{display:none}
-  .tcr.abierto{border-color:var(--green);background:linear-gradient(120deg,rgba(92,203,124,.18),rgba(20,21,24,.95) 60%)}
-  @media(max-width:860px){.tcr{grid-template-columns:minmax(0,1fr);padding:1.1rem 1rem}.tcr-r{grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}.tcr-r b{font-size:clamp(1.6rem,8vw,2.3rem)}}
+  .tcr.abierto{border-color:var(--green)}
+  @media(max-width:1000px){
+    .tcr{min-height:0;padding:min(27vw,250px) 1rem 1.1rem}
+    .tcr::before{width:100%;bottom:auto;height:min(33vw,300px);background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+    .tcr::after{display:none}
+  }
+  @media(max-width:480px){.tcr{padding-top:36vw}.tcr::before{height:42vw}.tcr-r{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}.tcr-r b{font-size:clamp(1.6rem,8vw,2.3rem)}}
 </style>
 </head>
 <body>
