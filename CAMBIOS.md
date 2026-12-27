@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-27
+
+**Menos descargas repetidas (`bot.html`, y `jugar.html` y `simulador.html` en `ultimo-round`)**
+- Bot Training bajaba `stats.json` completo en cada visita (77 KB). Ahora el navegador pregunta si cambió y, si no, usa el que ya tiene. Los datos siguen saliendo al día.
+- «Jugar online» y el simulador piden la misma versión de `sonido.js`, `chat.js` y `livebar.js` que el resto de la página, así que no se bajan dos veces.
+
 ## 2026-12-26
 
 **Servidor nuevo: Multi-Mod 2, 27964 (`api/servers.js`, `live.js?v=16`, `livebar.js`, `stats.html`)**

@@ -929,7 +929,7 @@ function poner(pre) {
   if (location.hash === '#pretemporada' && !pre && !PRE) document.querySelector('#temps [data-t="0"]').click();
 }
 
-fetch('stats.json', {cache:'no-store'}).then(r => r.json()).then(d => {
+fetch('stats.json').then(r => r.json()).then(d => {
   D9IDS.normalizar(d);   // une por Steam ID (huella sh) si los datos la traen, ver ids.js
   B = d.botTraining;
   document.getElementById('updated').textContent = 'Actualizado ' + fecha(d.updated) + ' · partidas contra el bot Delta 9, aparte del ranking';
