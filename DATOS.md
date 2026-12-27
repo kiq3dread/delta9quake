@@ -56,7 +56,7 @@ Para actualizar la web basta con **reemplazar `stats.json`** y hacer commit. Ver
 
 ## Jugadores de QuakeClub en el ranking (`comunidad.json`)
 
-Lo escribe `comunidad_web.py` en el PC del clan y lo sube `publicar_web.py`; no editarlo a mano. `players[]`: `sh`, `name`, `country`, `clan`, `avatar`, `elo`, `games`, `wins`, `losses` (del ranking de Clan Arena de QuakeClub, de la temporada), `used` (partidas usadas, hasta 50), `ca` (sus números tal cual en esas partidas) y `sk` (los totales ajustados, con las fórmulas de `skill_web.py`). Nunca lleva Steam ID. Quien ya está en `stats.json` no va aquí.
+Lo escribe `comunidad_web.py` en el PC del clan y lo sube `publicar_web.py`; no editarlo a mano. `players[]`: `sh`, `name`, `country`, `clan`, `avatar`, `elo`, `games`, `wins`, `losses` (del ranking de Clan Arena de QuakeClub, de la temporada), `used` (partidas usadas, hasta 50), `ca` (sus números tal cual en esas partidas) y `sk` (los totales ajustados, con las fórmulas de `skill_web.py`). Nunca lleva Steam ID. Quien ya está en `stats.json` no va aquí. La página muestra solo `elo` y el skill (`sk`); de `ca` usa `rounds`, para saber si llega a las 10 rondas.
 
 Se baja una vez al día, después de publicar y de a una consulta. El respaldo de lo bajado es `quakeclub_50.json`, privado, en el PC del clan.
 
@@ -206,7 +206,7 @@ Las partidas del Servidor Privado no tienen grabación: `rounds_web.py` las saca
 ## Partidas de otros servidores (`externas/`)
 
 - **`externas/partidas.json`**: `{v, partidas: [...]}`, cada una con el formato de `matches[]` más `externa: true`, `fuente` (enlace original) y `visto` (% del recorrido grabado por jugador, rojos y después azules). Los `id` parten en 900001 para no chocar con los de `stats.json`. Las leen `simulador.html`, `coach.html` (solo las que traen `visto`) y `stats.html` (solo las que traen `suma`). `visto` va únicamente si la partida tiene su `-mov.json`; sin él, el simulador la recrea con los números.
-- **`suma`** (opcional): huellas `sh` de los jugadores a quienes la partida les sale y les cuenta en su perfil de `stats.html`. No va en «Partidas». Con `suma`, la partida no sale en el Coach ni en la lista del simulador, solo desde el perfil. `desde`: primer round grabado, si la demo partió tarde. En el `-mov.json`: `ini` = marcador `[rojo, azul]` antes del primer round grabado y `piso` = el piso del mapa (`{c, p}`, igual que `rounds/mapas/`) si el server no lo tiene. El skill no la usa: `skill_web.py` ya trae las de QuakeClub por su lado.
+- **`suma`** (opcional): huellas `sh` de los jugadores a quienes la partida les sale en la lista de su perfil de `stats.html`. No va en «Partidas» ni suma a ninguna estadística (hasta el 2026-12-26 sí sumaba a las del perfil). Con `suma`, la partida no sale en el Coach ni en la lista del simulador, solo desde el perfil. `desde`: primer round grabado, si la demo partió tarde. En el `-mov.json`: `ini` = marcador `[rojo, azul]` antes del primer round grabado y `piso` = el piso del mapa (`{c, p}`, igual que `rounds/mapas/`) si el server no lo tiene. El skill no la usa: `skill_web.py` ya trae las de QuakeClub por su lado.
 - **`externas/<id>-mov.json`**: igual que `rounds/<id>-mov.json`, más `x` en cada round: por jugador, los tramos `[desde, hasta]` en cuadros en que la grabación no lo vio y su recorrido es estimado. Van en su propia carpeta porque `rounds_web.py` borra de `rounds/` lo que no está en `stats.json`.
 - Valen las mismas reglas: nunca Steam ID ni IP.
 

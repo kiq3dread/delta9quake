@@ -4,12 +4,22 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-26
 
+**En el ranking y los perfiles, de QuakeClub quedan solo el ELO y el skill (`stats.html`)**
+- Lo pidió Enrique. Ganadas y perdidas, % de victoria, daño, K/D, precisión, armas, medallas y forma salen únicamente de los servidores Delta 9 (`stats.json`).
+- Los jugadores del ranking que todavía no juegan aquí muestran ELO y skill, 0 partidas y «—» en el resto. Se les quita la etiqueta verde «QuakeClub», y sale la columna «Partidas QC».
+- Las partidas de QuakeClub del perfil (`externas/partidas.json` con `suma`) siguen en su lista, con la etiqueta, pero ya no suman a sus números. El skill y los puestos no cambian.
+
+**Partidas jugadas en Delta 9, en el ranking y en el perfil (`stats.html`)**
+- Lo pidió Enrique. El ranking tiene la columna «Partidas Δ9» (se puede ordenar por ella) y, en celular, el número va también bajo el nombre. En el perfil es una casilla nueva: las del modo elegido y, abajo, el total de todos los modos.
+- Sale de `matches` de `stats.json`, que cuenta todas y no solo las que se ven en el historial. No cuenta las de bots.
+- En celular, las casillas del perfil cambian de orden para que quepa la nueva.
+
 **El ranking muestra 50 jugadores y se alarga con un botón (`stats.html`)**
 - «Ver más jugadores» trae 50 más (`NRANK`). El orden, los puestos y los récords se calculan igual, con todos.
 - El buscador sigue buscando entre todos, también los que no están a la vista.
 
 **El ranking de CA suma a los jugadores de QuakeClub que todavía no juegan aquí (`stats.html`, `comunidad.json`, y `comunidad_web.py` en el PC del clan)**
-- Son los del ranking de Clan Arena de QuakeClub, con permiso de Forest. Llevan la etiqueta verde «QuakeClub» y no tienen perfil: cuando juegan en nuestros servidores pasan solos a la lista normal.
+- Son los del ranking de Clan Arena de QuakeClub, con permiso de Forest. No tienen perfil: cuando juegan en nuestros servidores pasan solos a la lista normal.
 - Su skill, daño, K/D, precisión, armas y forma salen de sus últimas 50 partidas allá (o las que tengan); ELO, G–P y partidas, del ranking de QuakeClub.
 - Se miden contra los jugadores de `stats.json`, sin entrar a la comparación: el skill de los demás no cambia. Tampoco entran a kpis, récords, armas ni miembros.
 - El puesto en CA cuenta también las rondas de QuakeClub que ya usa el skill (con 10 o más aquí). Si no, alguien que nunca vino tendría puesto y uno que recién llega no.

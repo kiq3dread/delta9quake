@@ -536,12 +536,12 @@ footer img{height:26px;width:auto;opacity:.8}
 .fich-top,.fich-l{display:flex;flex-wrap:wrap;gap:.3rem .9rem;align-items:center}.fich-l{margin-top:.45rem;gap:.4rem .7rem}.fich-top .back{margin:0}.fich .tw-l{margin:0}
 .fich .jugh{padding:.2rem .25rem .2rem .6rem;gap:.6rem}.fich .jugh .avsim-t{font-size:.82rem}.fich .jugh .avsim-t b{font-size:.8rem}.fich .jugh .jugb{margin:0}
 #avsim{display:grid;grid-template-columns:auto minmax(0,auto);gap:.25rem .8rem;margin:0;padding:.45rem .8rem .45rem .6rem}#avsim canvas{grid-row:1/4;height:92px;max-width:104px;object-fit:contain}#avsim .avsim-t{align-self:end}#avsim .voz-r{justify-content:flex-start}#avsim .avsim-b{align-self:start}#avsim .simrow{margin:0}#avsim .simb{padding:.38rem .75rem;font-size:.77rem}
-.tira{display:grid;grid-template-columns:.95fr 1.5fr 1fr 1.25fr 1fr 1fr .75fr 1.35fr;gap:1px;margin:0 0 .4rem;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line)}
+.tira{display:grid;grid-template-columns:98fr 107fr 205fr 159fr 136fr 108fr 121fr 92fr 136fr;gap:1px;margin:0 0 .4rem;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line)}
 .tira>*{display:block;min-width:0;padding:.42rem .7rem .45rem;background:rgba(16,18,23,.94);color:inherit;line-height:1.3}.tira>*>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tira small{font:600 .72rem/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.tira strong{font:700 1rem/1.35 var(--mono)}.tira span.s{font-size:.77rem;color:var(--muted)}.tira .hl strong{color:var(--gold)}
+.tira small{font:600 .72rem/1.5 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}.tira strong{font:700 1rem/1.35 var(--mono)}.tira span.s{font-size:.77rem;color:var(--muted)}.tira .hl strong{color:var(--gold)}
 .tira .arma strong{font:600 .84rem/1.6 var(--body)}.tira .arma strong>*{display:inline-block;vertical-align:-3px;margin-right:.35rem}.tira .lvl{margin-left:.45rem;vertical-align:1px}.tira .lvl i{width:8px;height:7px}.tira a:hover{background:var(--card2)}
-@media (max-width:1100px){.tira{grid-template-columns:1fr 1.4fr 1fr 1.2fr}}
-@media (max-width:640px){.tira{grid-template-columns:repeat(12,minmax(0,1fr))}.tira>*{grid-column:span 6;order:3}.tira>.hl{grid-column:span 5;order:0}.tira>.bot{grid-column:span 7;order:0}.tira>.pt{grid-column:span 5;order:1}.tira>.arma{grid-column:span 7;order:1}.tira>.gp,.tira>.km{order:2}.tira>*{padding:.28rem .65rem .32rem}
+@media (max-width:1100px){.tira{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.tira{grid-template-columns:repeat(24,minmax(0,1fr))}.tira>*{grid-column:span 12;order:5}.tira>.hl{grid-column:span 9;order:0}.tira>.d9{grid-column:span 8;order:0}.tira>.pt{grid-column:span 7;order:0}.tira>.bot{grid-column:span 14;order:1}.tira>.km{grid-column:span 10;order:1}.tira>.gp{order:3}.tira>.arma{order:4}.tira>*{padding:.28rem .65rem .32rem}
   .fich{gap:.6rem;margin-bottom:.6rem}.fich-id{flex-basis:100%}.fich h1{font-size:1.3rem}.fich h1 .sav.xl{width:42px;height:42px;margin-right:.45rem;vertical-align:-11px}.fich h1 .psa{margin-right:.3rem}.fich h1 .tag{font-size:.8rem!important;margin-left:.2rem}.fich h1 .skb.big{font-size:.72rem;margin-left:.3rem}.fich .eyebrow{font-size:.72rem;letter-spacing:0}.fich .jugh{max-width:calc(100% - 1.4rem)}.fich-l{margin-top:.3rem}
   #avsim{width:100%;grid-template-columns:auto minmax(0,1fr);gap:.2rem .7rem;padding:.4rem .6rem}#avsim canvas{height:74px;max-width:82px}#avsim .avsim-t{font-size:.77rem;line-height:1.25}#avsim .voz-r{gap:.25rem}#avsim .voz-r button{padding:.22rem .42rem;font-size:.77rem}.origin{margin-bottom:1rem}}
 .jugh .avsim-t em{text-transform:capitalize}
@@ -759,7 +759,7 @@ h1 .skb.big{font-size:.8rem;margin-left:.6rem}
 .sklegend small{font-size:.77rem}
 .skb.l{margin:0 .4rem 0 0}
 .rk-cel{display:none}
-@media(max-width:760px){.rk-cel{display:inline}table.rk .rk-sk{display:none}}
+@media(max-width:760px){.rk-cel{display:inline}.rk-cel.rk-d9{display:block;margin-top:.2rem;font-size:.75rem;line-height:1.2;color:var(--muted)}table.rk .rk-sk{display:none}}
 .skb.prov{opacity:.55}
 tr.sep td{padding:.55rem .7rem;font:600 .77rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03)}
 tr.nopos td{opacity:.62}
@@ -1042,37 +1042,22 @@ const topWeapon = (k, min = 10) => PLAYERS.filter(p => p.weapons?.[k]?.kills >= 
 // Modos del servidor Multi-Mod: cada pestaña muestra solo lo de ese modo (ELO de QuakeClub de ese modo)
 const MODES = [['ca','CA'],['ctf','CTF'],['duel','DUEL'],['ra3','RA3']];
 let modo = 'ca', PLAYERS = [], MATCHES = [];
-// Partidas de QuakeClub (externas/partidas.json con `suma`; ver DATOS.md): salen y suman solo en el perfil de las cuentas de `suma`, no en Partidas.
-// No entran a MATCHES: los récords, el MVP de la semana y los kpis siguen siendo de nuestros servidores.
+// Partidas de QuakeClub (externas/partidas.json con `suma`; ver DATOS.md): salen solo en la lista de partidas del perfil de las cuentas de `suma`.
+// No suman a ninguna estadística: en el ranking y el perfil, de QuakeClub salen solo el ELO y el skill.
 let EXT = [];
-const porFecha = (a, b) => Date.parse(b.date) - Date.parse(a.date);
 const extDe = p => p.sh ? EXT.filter(m => m.suma.includes(p.sh)) : [];
-function sumarExternas(l) {
+function cargarExternas(l) {
   EXT = (l || []).filter(m => Array.isArray(m.suma) && m.suma.length); D9IDS.partidas(EXT, D.__sh2name || {});
   EXT.forEach(m => { XM[m.id] = m; });
-  D.players.forEach(p => { const suyas = extDe(p).sort(porFecha); if (!suyas.length) return;
-    for (const md of [null, ...new Set(suyas.map(m => m.mode))]) {      // null = el total de la cuenta
-      const t = md ? ((p.modes ||= {})[md] ||= {}) : p, ms = suyas.filter(m => !md || m.mode === md);
-      // últimas 5: las de aquí que todavía están en stats.json traen fecha; las de QuakeClub se intercalan
-      const fechas = D.matches.filter(m => (!md || m.mode === md) && [...m.red, ...m.blue].some(j => j.sh === p.sh && j.won != null)).sort(porFecha).map(m => m.date);
-      t.last5 = [...(t.last5 || []).map((r, i) => ({r, date: fechas[i] || '2000-01-01'})), ...ms.map(m => ({r: [...m.red, ...m.blue].find(j => j.sh === p.sh).won ? 'W' : 'L', date: m.date}))].sort(porFecha).slice(0, 5).map(x => x.r);
-      ms.forEach(m => { const j = [...m.red, ...m.blue].find(x => x.sh === p.sh), R = t.rounds || 0;
-        if (t.acc != null && j.acc != null) t.acc = (t.acc * R + j.acc * j.rounds) / (R + j.rounds); else t.acc ??= j.acc;
-        t.weapons = {...t.weapons}; Object.entries(j.weapons).forEach(([k, w]) => { const a = t.weapons[k], n = a ? a.kills + w.kills : 0;      // sin los disparos de cada arma, la precisión se pondera por kills
-          t.weapons[k] = a ? {...a, kills: n, acc: n ? (a.acc * a.kills + w.acc * w.kills) / n : a.acc} : {acc: w.acc, kills: w.kills}; });
-        t.medals = {...t.medals}; Object.entries(j.medals).forEach(([k, v]) => { t.medals[k] = (t.medals[k] || 0) + v; });
-        t.matches = (t.matches || 0) + 1; t[j.won ? 'wins' : 'losses'] = (t[j.won ? 'wins' : 'losses'] || 0) + 1;
-        ['kills', 'deaths', 'dmg', 'dmgTaken', 'rounds'].forEach(k => { t[k] = (t[k] || 0) + j[k]; }); });
-      t.dmgPerRound = Math.round(t.dmg / t.rounds); }
-    if (!p.lastPlayed || Date.parse(suyas[0].date) > Date.parse(p.lastPlayed)) p.lastPlayed = suyas[0].date; });
 }
 // Jugadores del ranking de Clan Arena de QuakeClub que todavía no han jugado aquí (comunidad.json; ver DATOS.md). Salen solo en la tabla del ranking de CA:
-// no entran a PLAYERS, así que no cambian el skill de nadie, los kpis, los récords ni las armas. Sus números son los de sus últimas 50 partidas allá.
+// no entran a PLAYERS, así que no cambian el skill de nadie, los kpis, los récords ni las armas. Muestran solo ELO y skill (de sus últimas 50 partidas allá);
+// `rounds` va únicamente porque el skill se calcula desde 10 rondas.
 let COM = [];
 function cargarComunidad(c) {
   const propios = new Set(D.players.map(p => p.sh));
-  COM = (c?.players || []).filter(p => !propios.has(p.sh)).map(p => ({...EMPTY, ...p.ca, com: true, id: 'q' + p.sh, sh: p.sh, name: p.name, country: p.country, clan: p.clan, avatar: p.avatar,
-    elo: p.elo, ratings: {quakeclub: {ca: p.elo, games: p.games}}, wins: p.wins, losses: p.losses, matches: p.used, dmgPerRound: Math.round(p.ca.dmg / p.ca.rounds), sk: p.sk}));
+  COM = (c?.players || []).filter(p => !propios.has(p.sh)).map(p => ({...EMPTY, com: true, id: 'q' + p.sh, sh: p.sh, name: p.name, country: p.country, clan: p.clan, avatar: p.avatar,
+    elo: p.elo, ratings: {}, rounds: p.ca.rounds, sk: p.sk, tot: 0}));
 }
 const QC_MIN = 3;            // partidas mínimas en QuakeClub para mostrar su ELO
 try { const g = localStorage.getItem('d9modo'); if (MODES.some(x => x[0] === g)) modo = g; } catch {}
@@ -1083,7 +1068,7 @@ function setMode(m) {
   PLAYERS = D.players.map(p => { const x = (p.modes || {})[m] || {};
     // ELO de QuakeClub solo con 3+ partidas allá: con menos, QuakeClub muestra 1500 por defecto y no dice nada
     const elo = (x.qcGames ?? 0) >= QC_MIN ? x.elo ?? null : null;
-    return {...p, ...EMPTY, ...x, sk: m === 'ca' ? D9NV.skDe(p, x) : null, elo, eloQC: x.elo ?? null, ratings: {...p.ratings, quakeclub: {ca: elo, games: x.qcGames ?? null}}}; });
+    return {...p, ...EMPTY, ...x, tot: p.matches || 0, sk: m === 'ca' ? D9NV.skDe(p, x) : null, elo, eloQC: x.elo ?? null, ratings: {...p.ratings, quakeclub: {ca: elo, games: x.qcGames ?? null}}}; });
   MATCHES = D.matches.filter(x => x.mode === m);
   byName = {}; byId = {};
   PLAYERS.forEach(p => { byName[p.name] = p; byId[p.id] = p; });
@@ -1298,10 +1283,10 @@ const jugoDeVerdad = (j, m) => jugoTodo(j, m) && !j.quit && !j.spec && !(j.time 
 let NRANK = 50;                      // jugadores a la vista en el ranking; el botón trae 50 más. Al buscar se muestran todos los que coinciden
 function vRanking() {
   const cols = [
-    ['pos','#',''],['name','Jugador',''],['elo','ELO QC','n'],['skill','Skill','n rk-sk'],['qcg','Partidas QC','n'],['wl','G – P','n'],['wr','% victoria','n'],
+    ['pos','#',''],['name','Jugador',''],['elo','ELO QC','n'],['skill','Skill','n rk-sk'],['d9','Partidas Δ9','n'],['wl','G – P','n'],['wr','% victoria','n'],
     ['dpr','Daño/ronda','n'],['kd','K/D','n'],['acc','Precisión','n'],['best','Mejor arma',''],['form','Forma','']];
-  const val = {elo:p=>p.elo, skill:p=>skillOf(p), qcg:p=>p.ratings?.quakeclub?.games, wl:p=>p.wins, wr:p=>p.wins+p.losses ? p.wins/(p.wins+p.losses) : null,
-    dpr, kd, acc:p=>p.acc, name:p=>p.name.toLowerCase()};
+  const val = {elo:p=>p.elo, skill:p=>skillOf(p), d9:p=>p.matches, wl:p=>p.matches ? p.wins : null, wr:p=>p.wins+p.losses ? p.wins/(p.wins+p.losses) : null,
+    dpr, kd:p=>played(p) ? kd(p) : null, acc:p=>p.acc, name:p=>p.name.toLowerCase()};
   const nCom = modo === 'ca' ? COM.length : 0;
   let L = [...PLAYERS, ...(nCom ? COM : [])].filter(p => p.name.toLowerCase().includes(query));
   const orden = sortKey === 'skill' && PLAYERS.every(p => skillOf(p) == null) ? 'elo' : sortKey;      // CTF, Duel y RA3 sin rondas: no hay skill
@@ -1316,13 +1301,13 @@ function vRanking() {
   const rows = L.slice(0, tope).map((p,i) => {
     const g = p.wins + p.losses, ok = conPuesto(p) || !L.some(conPuesto);
     const sep = !ok && !corte ? (corte = true, `<tr class="sep"><td colspan="12">Con menos de ${minR} rondas en ${modo.toUpperCase()}${nCom ? ' (o menos de 10 aquí)' : ''}: sin puesto en el ranking (todavía)</td></tr>`) : '';
-    return `${sep}<tr class="${p.com ? 'com' : 'click'}${ok ? '' : ' nopos'}" ${p.com ? 'title="Todavía no juega en nuestros servidores. Sus números son de sus últimas partidas en QuakeClub"' : `data-id="${p.id}"`}>
+    return `${sep}<tr class="${p.com ? 'com' : 'click'}${ok ? '' : ' nopos'}" ${p.com ? 'title="Todavía no juega en nuestros servidores. Su ELO y su skill son de QuakeClub"' : `data-id="${p.id}"`}>
       <td class="pos">${ok ? ++pos : '–'}</td>
-      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${p.com ? avCom(p) : av(p.name)}<span class="rk-cel">${skL(p)}</span>${p.com ? `<span class="pname" title="${esc(p.name)}">${esc(p.name)}</span><span class="srv qc">QuakeClub</span>` : `<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}`}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}</td>
+      <td>${p.country?`<span class="cc">${esc(p.country)}</span>`:''}${p.com ? avCom(p) : av(p.name)}<span class="rk-cel">${skL(p)}</span>${p.com ? `<span class="pname" title="${esc(p.name)}">${esc(p.name)}</span>` : `<a href="#p-${p.id}" class="pname">${esc(p.name)}</a>${psR(p.name)}`}${p.clan?`<span class="tag">${qlColor(p.clan)}</span>`:''}<small class="rk-cel rk-d9">${nf(p.matches)} partida${p.matches === 1 ? '' : 's'} en Δ9</small></td>
       <td class="n"><b>${nf(p.elo)}</b></td>
       <td class="n rk-sk">${skillOf(p) != null ? skBadge(p) : '<span class="dim">—</span>'}</td>
-      <td class="n muted">${nf(p.ratings?.quakeclub?.games)}</td>
-      <td class="n"><span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span></td>
+      <td class="n${p.matches ? '' : ' dim'}">${nf(p.matches)}</td>
+      <td class="n">${p.matches ? `<span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span>` : '—'}</td>
       <td class="n">${g ? Math.round(100*p.wins/g)+'%' : '—'}</td>
       <td class="n">${nf(dpr(p))}</td>
       <td class="n">${played(p) ? kd(p).toFixed(2) : '—'}</td>
@@ -1339,12 +1324,12 @@ function vRanking() {
     ${rec('Mayor daño', j => j.dmg, 1, 'daño')}
     ${rec('Peor daño', j => j.dmg, -1, 'daño', 'neg')}
   </div>`;
-  return `<section class="sec view"><h2>Ranking <small>ordenado por ${({skill: 'nivel de skill', elo: 'el ELO de QuakeClub (nuestra comunidad)'})[orden] || cols.find(c => c[0] === orden)?.[1].toLowerCase()} · con puesto desde ${D.season?.minRounds || 0} rondas · toca una columna para ordenar</small></h2>
+  return `<section class="sec view"><h2>Ranking <small>ordenado por ${({skill: 'nivel de skill', elo: 'el ELO de QuakeClub (nuestra comunidad)', d9: 'partidas en los servidores Delta 9'})[orden] || cols.find(c => c[0] === orden)?.[1].toLowerCase()} · con puesto desde ${D.season?.minRounds || 0} rondas · toca una columna para ordenar</small></h2>
     <p class="note" style="margin:-.4rem 0 .7rem">Récords en un solo match · toca uno para ver la partida</p>
     ${records}
     ${psLegend()}
     ${skLegend()}
-    ${modo === 'ca' ? '<p class="note" style="margin:.2rem 0 .7rem"><b>Skill:</b> cuenta nuestras partidas más las últimas 100 de Clan Arena de cada jugador en QuakeClub, y ajusta por el ELO de sus rivales. Las demás columnas son solo de nuestros servidores.' + (nCom ? ` <span class="srv qc" style="margin-left:0">QuakeClub</span> marca a los ${nCom} que todavía no juegan aquí: su skill y sus números salen de sus últimas 50 partidas allá (o las que tengan).` : '') + '</p>' : ''}
+    ${modo === 'ca' ? '<p class="note" style="margin:.2rem 0 .7rem"><b>Skill:</b> cuenta nuestras partidas más las últimas 100 de Clan Arena de cada jugador en QuakeClub, y ajusta por el ELO de sus rivales. <b>Fuera del ELO y el skill, todo es solo de los servidores Delta 9.</b>' + (nCom ? ` Los ${nCom} que todavía no juegan aquí salen con 0 partidas: su skill es de sus últimas 50 en QuakeClub (o las que tengan).` : '') + '</p>' : ''}
     <div class="tools">
       <label class="search"><span class="dim">⌕</span><input id="q" type="search" placeholder="Buscar jugador" value="${esc(query)}" autocomplete="off"></label>
       <span class="sortby">Ordenar por:
@@ -1586,7 +1571,7 @@ function vMatch(id) {
         : `<div class="bigscore"><span style="color:#ff6b5b;opacity:${bw?.45:1}">${sc(m.scoreRed)}</span><span class="dim">–</span><span style="color:var(--blue);opacity:${rw?.45:1}">${sc(m.scoreBlue)}</span></div>`}
     </div>
     ${simPartida(m)}
-    ${m.externa && m.fuente ? `<p class="origin">Jugada en QuakeClub: no cuenta para los récords de nuestros servidores. <a href="${esc(m.fuente)}" target="_blank" rel="noopener"><b>Ver la partida original</b></a> · <a href="https://quakeclub.com/demos" target="_blank" rel="noopener"><b>Demos en QuakeClub</b></a></p>` : ''}
+    ${m.externa && m.fuente ? `<p class="origin">Jugada en QuakeClub: no cuenta para las estadísticas ni los récords de nuestros servidores. <a href="${esc(m.fuente)}" target="_blank" rel="noopener"><b>Ver la partida original</b></a> · <a href="https://quakeclub.com/demos" target="_blank" rel="noopener"><b>Demos en QuakeClub</b></a></p>` : ''}
     ${jugDe(m) ? `<div class="box jugh" style="margin:0 0 1.2rem"><div class="avsim-t"><small>Mejor jugada de la partida</small><b>${avq(jugN(jugDe(m)))}${esc(jugN(jugDe(m)))}</b><em>${esc(D9J.titulo(jugDe(m)))}</em></div>${jugB(jugDe(m), 'Verla')}</div>` : ''}
     ${teamTable(m.red, m, m.mode==='ra3' ? 'Arena · el que gana la ronda se queda, el que pierde vuelve a la cola' : m.blue.length ? 'Equipo rojo' : 'Jugadores', m.mode==='ra3'?'ra3':'red', m.mode==='ra3'?false:rw, m.blue.length > 0 && bw, m.scoreRed)}
     ${m.blue.length ? teamTable(m.blue, m, 'Equipo azul', 'blue', bw, rw, m.scoreBlue) : ''}
@@ -1892,7 +1877,8 @@ function vPlayer(id, yo) {
         <div class="fich-l">${form(p.last5)}${window.D9TW ? D9TW.perfil(p.sh, isMe(p.name)) : ''}${modo === 'ca' && JGS.jugadores[p.sh] ? (j => `<div class="box jugh" title="${esc(D9J.detalle(j))}"><div class="avsim-t"><small>Su mejor jugada histórica</small><b>${esc(D9J.titulo(j))}</b><em>${esc(j.map)} · ${fecha(j.date)}</em></div>${jugB(j, 'Verla')}</div>`)(JGS.jugadores[p.sh]) : ''}</div></div>
       ${avatarSim(p)}</div>
     <div class="tira">
-      ${dato('hl', 'ELO QuakeClub', p.elo != null ? nf(p.elo) : '<span class="muted">sin ELO</span>', `${nf(p.ratings?.quakeclub?.games ?? 0)} partidas QC`, `${nf(p.ratings?.quakeclub?.games ?? 0)} partidas de ${modo.toUpperCase()} en QuakeClub${p.elo == null ? ` · el ELO se muestra con ${QC_MIN} o más` : ''}`)}
+      ${dato('hl', 'ELO', p.elo != null ? nf(p.elo) : '<span class="muted">sin ELO</span>', 'QuakeClub', `ELO de ${modo.toUpperCase()} en QuakeClub${p.elo == null ? ` · se muestra con ${QC_MIN} o más partidas allá` : ''}`)}
+      ${dato('d9', 'Partidas Δ9', nf(p.matches), `${nf(p.tot)} en total`, `${nf(p.matches)} de ${modo.toUpperCase()} en los servidores Delta 9 · ${nf(p.tot)} sumando todos los modos`)}
       ${botCard(p)}
       ${dato('gp', 'Ganadas – perdidas', `<span class="good">${p.wins}</span> – <span class="bad">${p.losses}</span>`, g ? Math.round(100*p.wins/g)+'% de victorias' : 'sin partidas', g ? '' : 'Sin partidas por equipos')}
       ${dato('km', 'Kills / muertes', `${nf(p.kills)} / ${nf(p.deaths)}`, `K/D ${kd(p).toFixed(2)}`)}
@@ -1901,7 +1887,7 @@ function vPlayer(id, yo) {
       ${dato('pt', 'Precisión', pct(p.acc), 'en total')}
       ${dato('arma', 'Mejor arma', ...armaD(p))}
     </div>
-    <p class="origin"><b>ELO y partidas QC</b> vienen de quakeclub.com (todas sus partidas en la comunidad). Todo lo demás es de lo que jugó en los servidores Delta 9, sin bots${extDe(p).length ? `, más ${extDe(p).length} partidas de QuakeClub agregadas aquí` : ''}.${modo === 'ca' ? ' El skill suma además sus últimas 100 partidas de QuakeClub y ajusta por el ELO de sus rivales.' : ''}</p>
+    <p class="origin">El <b>ELO</b> es el de quakeclub.com.${modo === 'ca' ? ' El <b>skill</b> suma además sus últimas 100 partidas de QuakeClub y ajusta por el ELO de sus rivales.' : ''} Todo lo demás es solo de lo que jugó en los servidores Delta 9, sin bots.${extDe(p).some(m => m.mode === modo) ? ' Las partidas con la etiqueta QuakeClub de su lista no suman a estos números.' : ''}</p>
     ${playStyle(p)}
     ${coachSection(p)}
     ${PS().types.length && !(conPerfil && archetype(p, radarScores(p).d)) ? `<section class="sec"><button type="button" class="plegar" data-plegar="tipo" aria-expanded="${!!ABIERTO.tipo}">Tipo de jugador</button></section>` : ''}
@@ -2153,7 +2139,7 @@ Promise.all([fetch('stats.json').then(r => r.json()), fetch('rounds/jugadas.json
   if (jg && jg.v === 1) JGS = jg;
   D9IDS.normalizar(d);   // une por Steam ID (huella sh) si los datos la traen, ver ids.js
   D = d;
-  sumarExternas(ext?.partidas);
+  cargarExternas(ext?.partidas);
   cargarComunidad(com);
   setMode(modo);
   document.getElementById('modes').innerHTML = MODES.map(([k,t]) => `<button type="button" data-m="${k}" class="${k===modo?'on':''}">${t}</button>`).join('');
