@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-28
 
+**Torneo: herramienta de parejas nuevas (`api/_lib/torneo.js`; `torneo.js`, `inscripcion.js` y `torneo.css` en `ultimo-round`)**
+- Lo pidió Enrique. En «Resultados» de la administración se marca quién no llegó: queda fuera, su partido se pierde por W.O. y su compañero espera en «Jugadores solos».
+- La página propone parejas entre los que quedaron solos, o con un suplente si no hay otra que respete el tope. Al confirmar cambian las parejas, el calendario y la tabla de `/torneos`.
+- El sorteo publicado no se modifica, así que se puede seguir comprobando con su semilla. Los cambios se muestran aparte y el último se puede deshacer.
+- Con una pareja nueva hay que descargar de nuevo el calendario para el server y mandar las claves otra vez.
+
 **Torneo: «Cómo se juega» por etapas en Calendario, y ningún partido de grupos después de las 23:00 (`torneo.js` y `torneos.html` en `ultimo-round`)**
 - Lo pidió Enrique. `/torneos#calendario` explica las 6 etapas con sus fechas (inscripción, sorteo, grupos, recuperación, octavos y cuartos, semifinales y final), cuántas parejas siguen en cada una, un grupo de ejemplo, los cruces, un partido paso a paso y qué pasa si alguien no llega.
 - Marca sola la etapa en curso. Con el sorteo hecho queda plegado arriba del calendario.
@@ -11,7 +17,6 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 **Torneo: reglas de «Si alguien no llega a jugar» (`torneo.js` en `ultimo-round`)**
 - Lo pidió Enrique: el que no llega queda W.O. y su compañero forma pareja nueva con otro que también quedó solo. Ya no es borrador.
-- La página todavía no cambia parejas de un sorteo publicado: falta esa herramienta en la administración.
 
 **Torneo: el arte de Estadísticas en todas sus páginas (`torneo.css`, `torneo.js`, `inscripcion.js`, `torneo/perfil.js` y `torneo/perfil.css` en `ultimo-round`)**
 - Lo pidió Enrique. `/torneos` y `/torneo/administracion` usan las mismas pestañas, tablas, tarjetas, letras y hexágonos de skill que `stats.html`.
