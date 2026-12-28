@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-28
 
+**Torneo: «Cómo se juega» por etapas en Calendario, y ningún partido de grupos después de las 23:00 (`torneo.js` y `torneos.html` en `ultimo-round`)**
+- Lo pidió Enrique. `/torneos#calendario` explica las 6 etapas con sus fechas (inscripción, sorteo, grupos, recuperación, octavos y cuartos, semifinales y final), cuántas parejas siguen en cada una, un grupo de ejemplo, los cruces, un partido paso a paso y qué pasa si alguien no llega.
+- Marca sola la etapa en curso. Con el sorteo hecho queda plegado arriba del calendario.
+- Horario: en cada sorteo quedaban 2 partidos de grupos a las 23:05, y la regla dice que lo que no empieza antes de las 23:00 pasa al viernes. Ahora se reordenan y, con 60 jugadores y 3 servers, el último parte a las 22:40. Si con los servers elegidos no se puede, la administración avisa cuántos hacen falta.
+
 **Torneo: reglas de «Si alguien no llega a jugar» (`torneo.js` en `ultimo-round`)**
 - Lo pidió Enrique: el que no llega queda W.O. y su compañero forma pareja nueva con otro que también quedó solo. Ya no es borrador.
 - La página todavía no cambia parejas de un sorteo publicado: falta esa herramienta en la administración.
