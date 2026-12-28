@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-28
 
+**Torneo: el arte de Estadísticas en todas sus páginas (`torneo.css`, `torneo.js`, `inscripcion.js`, `torneo/perfil.js` y `torneo/perfil.css` en `ultimo-round`)**
+- Lo pidió Enrique. `/torneos` y `/torneo/administracion` usan las mismas pestañas, tablas, tarjetas, letras y hexágonos de skill que `stats.html`.
+- Al tocar un jugador se abre su perfil sin salir del torneo: sus números, su hexágono, sus armas y medallas, su pareja, su grupo y sus partidos. «← Volver» deja la página en la misma pestaña y a la misma altura. También lo tienen quienes solo están en QuakeClub.
+- Los partidos se ven como en Partidas: rojo a la izquierda y azul a la derecha.
+- El dibujo del perfil es una copia del de `stats.html`: si cambia aquí, hay que copiarlo allá.
+
 **Torneo: las inscripciones cierran solas el domingo 10 de enero a las 21:00 (`api/_lib/torneo.js`, `index.html`; `torneos.html`, `inscripcion.js` y `torneo.js` en `ultimo-round`)**
 - Lo pidió Enrique. La hora está en `CIERRA` de `api/_lib/torneo.js` y se muestra en `/torneos`, en las reglas y en la portada.
 - La portada pasa sola de «¡Inscripciones abiertas!» a «Inscripciones cerradas» y, desde el lunes 11 a las 21:00, a «El torneo ya partió».
@@ -15,13 +21,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 **Torneo 2v2: parte el lunes 11 de enero de 2027 (`torneos.html` y `torneo.js` en `ultimo-round`)**
 - Lo pidió Enrique. La fecha sale en la portada, arriba en `/torneos`, en las reglas y en el calendario. Se cambia en `INICIO` de `torneo.js` y en los textos de `torneos.html` e `index.html` (portada).
-- El calendario usa los tres servers que están andando: Multi-Mod, Privado y Multi-Mod 2. Con 60 jugadores alcanzan. El Servidor 4 se suma cuando Enrique lo suba, en Reglas › Ajustes.
+- El calendario usa los tres servers que están andando: Multi-Mod, Privado y Multi-Mod 2. Con 60 jugadores alcanzan. El Multi-Mod 3 se suma cuando Enrique lo suba, en Reglas › Ajustes.
 - Las fechas se muestran siempre en hora de Chile, también para quien mira desde otro país.
 
-**Servidor 4 del torneo (27965): preparado y apagado (PC del clan, `C:\Delta9_prueba\servidor_4`)**
+**Multi-Mod 3 (27965), server de reserva del torneo: preparado y apagado (PC del clan, `C:\Delta9_prueba\servidor_4`)**
 - Lo pidió Enrique: listo para subirse, pero solo cuando él diga. Es una copia del Multi-Mod con el modo torneo. Se abre con `SUBIR.bat` y se cierra con `BAJAR.bat` (ver su `LEEME.txt`).
-- `SUBIR.bat` cambia `iniciar_delta9.bat`, `estado.ps1` y el firewall: con el autorizo de yisus. Mientras esté apagado, nada de eso cambia.
-- El publicador ya lo conoce como «Servidor 4» (`armar_web.py`, `bot_web.py`, `demos_web.py`, `jugadas_web.py`, `mapas_auto.py`; respaldo en `delta9-web\respaldo-2026-12-28-servidor4`).
+- `SUBIR.bat` cambia `iniciar_delta9.bat`, `estado.ps1` y el firewall. Mientras esté apagado, nada de eso cambia.
+- El nombre lo puso Enrique; la carpeta sigue llamándose `servidor_4`. En el calendario del torneo y en `qlx_torneoServer` va igual: «Multi-Mod 3».
+- El publicador ya lo conoce como «Multi-Mod 3» (`armar_web.py`, `bot_web.py`, `demos_web.py`, `jugadas_web.py`, `mapas_auto.py`; respaldo en `delta9-web\respaldo-2026-12-28-servidor4`).
 - Al subirlo falta en el sitio: `api/servers.js`, `live.js`, `livebar.js`, el color en `stats.html` (donde dice `Amistosos|Multi-Mod 2`) y sumarlo en `HORARIO.servers` de `torneo.js` (`ultimo-round`).
 
 ## 2026-12-27
