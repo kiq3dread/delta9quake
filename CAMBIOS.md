@@ -8,6 +8,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Lo pidió Enrique. `/torneos` y `/torneo/administracion` usan las mismas pestañas, tablas, tarjetas, letras y hexágonos de skill que `stats.html`.
 - Al tocar un jugador se abre su perfil sin salir del torneo: sus números, su hexágono, sus armas y medallas, su pareja, su grupo y sus partidos. «← Volver» deja la página en la misma pestaña y a la misma altura. También lo tienen quienes solo están en QuakeClub.
 - Los partidos se ven como en Partidas: rojo a la izquierda y azul a la derecha.
+- Las fotos de Steam salen de `stats.json` y, para los miembros, de `/api/steam/avatars`, igual que en `stats.html`.
 - El dibujo del perfil es una copia del de `stats.html`: si cambia aquí, hay que copiarlo allá.
 
 **Torneo: las inscripciones cierran solas el domingo 10 de enero a las 21:00 (`api/_lib/torneo.js`, `index.html`; `torneos.html`, `inscripcion.js` y `torneo.js` en `ultimo-round`)**
