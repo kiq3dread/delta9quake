@@ -3,6 +3,8 @@
 //   POST { accion: 'inscribir', acepta: true } · { accion: 'retirar' }                    con la sesión de Steam
 //   GET  ?admin=1               → lo mismo, con id (Steam ID) de cada inscrito. Solo admins.
 //   POST { accion: 'quitar', id } · { accion: 'skill', id, s } · { accion: 'cerrar' } · { accion: 'abrir' } · { accion: 'vaciar' } (solo la prueba)     solo admins
+//   POST { accion: 'partidos', partidos: [{fecha, hora, server, puerto, fase, clave, rojo: [{n, sh}×2], azul: […]}] }          solo admins: los partidos sorteados
+//   Con sesión, el GET trae partidos: solo los de quien pregunta. La clave del server va desde las 08:00 del día del partido, y no la ve nadie más.
 //   ?prueba=1 → una lista aparte, siempre abierta, para que los admins prueben sin tocar la real.
 // Se guarda en el Redis de siempre (KV_*), en un hash por Steam ID. El Steam ID sale solo para los admins; sh solo si el jugador ya está en el ranking.
 const crypto = require('crypto');
@@ -24,12 +26,31 @@ async function redis(cmd) {
 }
 const nombre = (s) => String(s || '').replace(/\^[0-9]/g, '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 32) || 'Jugador de Steam';
 
+// Partidos sorteados. El día de juego termina a las 08:00 del día siguiente (hora de Chile): un partido de las 00:30 es de la noche anterior.
+const noche = () => new Date(Date.now() - 8 * 3600e3).toLocaleDateString('en-CA', { timeZone: 'America/Santiago' });
+const texto = (x, n) => nombre(x).slice(0, n);
+function limpiaPartidos(L) {
+  if (!Array.isArray(L) || !L.length || L.length > 200) return null;
+  const par = (P) => Array.isArray(P) && P.length === 2 && P.every((j) => j && /^[0-9a-f]{20}$/.test(j.sh)) ? P.map((j) => ({ n: nombre(j.n), sh: j.sh })) : null;
+  const R = L.map((m) => { const rojo = par(m && m.rojo), azul = par(m && m.azul);
+    if (!rojo || !azul || !/^\d{4}-\d{2}-\d{2}$/.test(m.fecha) || !/^\d{2}:\d{2}$/.test(m.hora) || !/^[a-z0-9]{4,20}$/.test(m.clave)) return null;
+    return { fecha: m.fecha, hora: m.hora, server: texto(m.server, 30), puerto: Number.isInteger(m.puerto) && m.puerto > 1023 && m.puerto < 65536 ? m.puerto : null, fase: texto(m.fase, 30), clave: m.clave, rojo, azul }; });
+  return R.includes(null) ? null : R;
+}
+function misPartidos(guardado, sh) {
+  let g; try { g = JSON.parse(guardado); } catch { g = null; } if (!g) return [];
+  const hoy = noche(), dentro = (P) => P.some((j) => j.sh === sh), nom = (P) => P.map((j) => j.n);
+  return g.p.filter((m) => m.fecha >= hoy && (dentro(m.rojo) || dentro(m.azul)))
+    .sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.hora < '08' ? 1 : 0) - (b.hora < '08' ? 1 : 0) || a.hora.localeCompare(b.hora))
+    .map((m) => ({ fecha: m.fecha, hora: m.hora, server: m.server, puerto: m.puerto, fase: m.fase, rojo: nom(m.rojo), azul: nom(m.azul), ...(m.fecha === hoy ? { clave: m.clave } : {}) }));
+}
+
 async function api(req, res) {
   const fin = (code, obj) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'private, no-store'); res.end(JSON.stringify(obj)); };
   const q = new URL(req.url, 'http://x').searchParams, s = readSession(req), admin = esAdmin(s);
   const prueba = q.get('prueba') === '1', verAdmin = q.get('admin') === '1';
   if ((prueba || verAdmin) && !admin) return fin(403, { error: 'Esto es solo para los administradores del torneo.' });
-  const LISTA = prueba ? 'd9:torneo:prueba' : 'd9:torneo:1', CERRADA = LISTA + ':cerrada';
+  const LISTA = prueba ? 'd9:torneo:prueba' : 'd9:torneo:1', CERRADA = LISTA + ':cerrada', PARTIDOS = LISTA + ':partidos';
   const leer = async () => {
     const [plano, cerrada] = await Promise.all([redis(['HGETALL', LISTA]), redis(['GET', CERRADA])]), L = [];
     for (let i = 0; i < (plano || []).length; i += 2) { try { L.push({ id: plano[i], ...JSON.parse(plano[i + 1]) }); } catch { /* fila dañada: no se muestra */ } }
@@ -37,8 +58,9 @@ async function api(req, res) {
     return { L, estado: cerrada ? 'cerrada' : prueba || Date.now() >= ABRE ? 'abierta' : 'antes' };
   };
   const fila = (x) => { const sh = huella(x.id); return { n: x.n, t: x.t, ...(conocidos.has(sh) ? { sh } : {}), ...(x.s != null ? { s: x.s } : {}), ...(verAdmin ? { id: x.id, huella: sh } : {}) }; };
-  const responde = async () => { const { L, estado } = await leer(), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
-    return fin(200, { ahora: Date.now(), abre: ABRE, estado, cupos: CUPOS, prueba, sesion: s ? { n: nombre(s.n), sh: huella(s.sid), admin } : null, yo: k < 0 ? null : k, inscritos: L.map(fila) }); };
+  const responde = async () => { const [{ L, estado }, guardado] = await Promise.all([leer(), s ? redis(['GET', PARTIDOS]) : null]), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
+    return fin(200, { ahora: Date.now(), abre: ABRE, estado, cupos: CUPOS, prueba, sesion: s ? { n: nombre(s.n), sh: huella(s.sid), admin } : null, yo: k < 0 ? null : k, inscritos: L.map(fila),
+      ...(guardado ? { partidos: misPartidos(guardado, huella(s.sid)), ...(verAdmin ? { mandados: JSON.parse(guardado).t } : {}) } : {}) }); };
   try {
     if (req.method === 'GET') return await responde();
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return fin(405, { error: 'Método no permitido.' }); }
@@ -61,7 +83,11 @@ async function api(req, res) {
     if (!admin) return fin(403, { error: 'Acción solo para administradores.' });
     if (accion === 'cerrar') { await redis(['SET', CERRADA, '1']); return await responde(); }
     if (accion === 'abrir') { await redis(['DEL', CERRADA]); return await responde(); }
-    if (accion === 'vaciar' && prueba) { await redis(['DEL', LISTA, CERRADA]); return await responde(); }
+    if (accion === 'vaciar' && prueba) { await redis(['DEL', LISTA, CERRADA, PARTIDOS]); return await responde(); }
+    if (accion === 'partidos') {
+      const p = limpiaPartidos(c.partidos); if (!p) return fin(400, { error: 'Los partidos no vienen completos. Sortea de nuevo o recarga la página.' });
+      await redis(['SET', PARTIDOS, JSON.stringify({ t: Date.now(), p })]); return await responde();
+    }
     if ((accion === 'quitar' || accion === 'skill') && /^\d{17}$/.test(String(c.id))) {
       if (accion === 'quitar') { await redis(['HDEL', LISTA, c.id]); return await responde(); }
       const v = await redis(['HGET', LISTA, c.id]); if (!v) return fin(404, { error: 'Ese jugador no está inscrito.' });

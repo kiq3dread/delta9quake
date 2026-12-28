@@ -8,7 +8,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Lo pidió Enrique. `/torneos` es pública: cuenta regresiva, reglas, cómo se sortean las parejas y una clase corta del skill. Sin simulaciones ni ajustes. `/torneo` lleva ahí.
 - `/torneo/administracion` tiene las simulaciones y los ajustes. No está enlazada y se abre solo con la sesión de Steam de los `ADMINS` de `api/_lib/torneo.js`. Va en ese archivo para no sumar otra función.
 - Inscripción real con Steam (`api/_lib/torneo.js`, `inscripcion.js` en `ultimo-round`): abre sola el 4 de enero a las 00:00. Cada uno se inscribe con su sesión; los admins ven la lista en «Inscritos reales», ponen skill, quitan y cierran. `/torneos?prueba=1` es para probar, solo admins.
-- Regla nueva: a los servers se entra con clave, solo admins e inscritos, y la clave cambia en cada partido. Falta el sistema que la cambia y la manda.
+- Regla nueva: a los servers se entra con clave, solo admins e inscritos, y la clave cambia en cada partido.
+- La clave la cambia el plugin `torneo.py` (modo torneo, en `ultimo-round/torneo/server`; instalado en Multi-Mod, Multi-Mod 2 y Privado). Lo enciende un admin con `!torneo on`.
+- Se manda desde la administración, pestaña Torneo, «Mandar a los jugadores» (`api/_lib/torneo.js`, `accion: 'partidos'`). Cada uno ve sus partidos en `/torneos` con su sesión de Steam, y la clave solo el día del partido. No la ve nadie más.
+- Pestaña nueva «Ayuda admins» en `/torneo/administracion`: la noche paso a paso, los comandos y qué hacer en cada problema.
 
 **Portada: cuenta regresiva del torneo 2v2 (`index.html`)**
 - Lo pidió Enrique. Va arriba de «Temporada 1» y cuenta hasta que abren las inscripciones: lunes 4 de enero, 00:00 hora de Chile.
