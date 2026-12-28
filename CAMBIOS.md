@@ -8,6 +8,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Lo pidió Enrique. `/torneos` es pública: cuenta regresiva, reglas, cómo se sortean las parejas y una clase corta del skill. Sin simulaciones ni ajustes. `/torneo` lleva ahí.
 - `/torneo/administracion` tiene las simulaciones y los ajustes. No está enlazada y se abre solo con la sesión de Steam de los admins de `ADMINS_TORNEO` (`api/jugar.js`). Va en ese archivo para no sumar otra función.
 - La inscripción real con Steam todavía no existe: la página no inscribe a nadie.
+- Regla nueva: a los servers se entra con clave, solo admins e inscritos, y la clave cambia en cada partido. Falta el sistema que la cambia y la manda.
 
 **Portada: cuenta regresiva del torneo 2v2 (`index.html`)**
 - Lo pidió Enrique. Va arriba de «Temporada 1» y cuenta hasta que abren las inscripciones: lunes 4 de enero, 00:00 hora de Chile.
