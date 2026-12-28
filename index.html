@@ -576,8 +576,8 @@
 </section>
 
 <main class="wrap">
-  <!-- Torneo 2v2. data-abre: día y hora en que abren las inscripciones (hora de Chile). El botón lleva a /torneos. -->
-  <section class="tcr" id="torneo" aria-labelledby="tcr-t" data-abre="2027-01-04T00:00:00-03:00">
+  <!-- Torneo 2v2. data-abre y data-cierra: cuándo abren y cierran las inscripciones; data-parte: cuándo empieza el torneo (hora de Chile). El botón lleva a /torneos. -->
+  <section class="tcr" id="torneo" aria-labelledby="tcr-t" data-abre="2027-01-04T00:00:00-03:00" data-cierra="2027-01-10T21:00:00-03:00" data-parte="2027-01-11T21:00:00-03:00">
     <div class="tcr-x">
       <h2 id="tcr-t">Torneo 2v2 Δ9</h2>
       <p data-tcr="txt">Las inscripciones se abren el <b>lunes 4 de enero</b></p>
@@ -835,14 +835,22 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
 <script id="js-torneo">
 (function(){
   var c=document.getElementById('torneo');if(!c)return;
-  var q=function(k){return c.querySelector('[data-tcr="'+k+'"]')},abre=Date.parse(c.dataset.abre),reloj=0;
+  var q=function(k){return c.querySelector('[data-tcr="'+k+'"]')},abre=Date.parse(c.dataset.abre),cierra=Date.parse(c.dataset.cierra),parte=Date.parse(c.dataset.parte),reloj=0,real='',visto=0;
   function pon(k,v){var t=(v<10?'0':'')+v,e=q(k);if(e.textContent!==t)e.textContent=t}
   function pinta(){
     var f=Math.max(0,Math.ceil((abre-Date.now())/1000)),listo=f===0;
-    c.classList.toggle('abierto',listo);
+    var ya=Date.now(),abierta=listo&&(real?real==='abierta':ya<cierra);
+    c.classList.toggle('abierto',abierta);
     c.querySelector('.tcr-r').hidden=listo;
-    q('ir').textContent=listo?'Inscribirme':'Ver el torneo';
-    if(listo){clearTimeout(reloj);q('txt').innerHTML='<b>¡Inscripciones abiertas!</b>';return}
+    q('ir').textContent=abierta?'Inscribirme':'Ver el torneo';
+    if(listo){
+      clearTimeout(reloj);
+      q('txt').innerHTML=abierta?'<b>¡Inscripciones abiertas!</b>'+(ya<cierra?' Cierran el domingo 10 de enero a las 21:00':''):ya<parte?'Inscripciones cerradas. El torneo parte el <b>lunes 11 de enero</b>':'<b>El torneo ya partió.</b> Mira los partidos y resultados';
+      if(ya<parte)reloj=setTimeout(function(){real='';visto=0;pinta()},(ya<cierra?cierra:parte)-ya+1500);
+      // por si un admin las cerró antes o las reabrió: se pregunta una vez
+      if(!visto&&ya<parte){visto=1;fetch('/api/torneo').then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){if(j.estado&&j.estado!=='antes'&&j.estado!==real){real=j.estado;pinta()}}).catch(function(){})}
+      return
+    }
     pon('d',Math.floor(f/86400));pon('h',Math.floor(f/3600)%24);pon('m',Math.floor(f/60)%60);pon('s',f%60);
     reloj=setTimeout(pinta,1000-(Date.now()%1000)+5);
   }

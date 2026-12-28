@@ -1,5 +1,5 @@
 // Inscripción real del torneo 2v2. Ruta: /api/torneo (vercel.json → api/jugar.js, para no sumar otra función: el plan tiene tope de 12).
-//   GET  /api/torneo            → { ahora, abre, estado: 'antes'|'abierta'|'cerrada', cupos, sesion: {n, admin}|null, yo: inscrito|null, inscritos: [{n, sh?, t, s?, f?}] }
+//   GET  /api/torneo            → { ahora, abre, cierra (null si un admin la reabrió después de esa hora), estado: 'antes'|'abierta'|'cerrada', cupos, sesion: {n, admin}|null, yo: inscrito|null, inscritos: [{n, sh?, t, s?, f?}] }
 //   POST { accion: 'inscribir', acepta: true } · { accion: 'retirar' }                    con la sesión de Steam
 //   GET  ?admin=1               → lo mismo, con id (Steam ID) de cada inscrito. Solo admins.
 //   POST { accion: 'quitar', id } · { accion: 'skill', id, s } · { accion: 'cerrar' } · { accion: 'abrir' } · { accion: 'vaciar' } (solo la prueba)     solo admins
@@ -14,7 +14,8 @@ const { readSession, origin } = require('./steam');
 const PARTIDAS = (require('../../stats.json').matches || []).filter((m) => m.mode === 'ca' && (m.red || []).length === 2 && (m.blue || []).length === 2 && m.scoreRed !== m.scoreBlue && Math.max(m.scoreRed, m.scoreBlue) >= 10);
 const conocidos = new Set([...(require('../../stats.json').players || []), ...(require('../../comunidad.json').players || [])].map((p) => p.sh).filter(Boolean));
 
-const ABRE = Date.parse('2027-01-04T00:00:00-03:00'), CUPOS = 60, MAXIMO = 200;
+// La inscripción abre y cierra sola. También están escritas en index.html (data-abre, data-cierra) y, en ultimo-round, en torneos.html, torneo.js e inscripcion.js
+const ABRE = Date.parse('2027-01-04T00:00:00-03:00'), CIERRA = Date.parse('2027-01-10T21:00:00-03:00'), CUPOS = 60, MAXIMO = 200;
 const { huella, esAdmin } = require('./admins');
 
 async function redis(cmd) {
@@ -79,7 +80,9 @@ async function api(req, res) {
     const [plano, cerrada] = await Promise.all([redis(['HGETALL', LISTA]), redis(['GET', CERRADA])]), L = [];
     for (let i = 0; i < (plano || []).length; i += 2) { try { L.push({ id: plano[i], ...JSON.parse(plano[i + 1]) }); } catch { /* fila dañada: no se muestra */ } }
     L.sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
-    return { L, estado: cerrada ? 'cerrada' : prueba || Date.now() >= ABRE ? 'abierta' : 'antes' };
+    // CERRADA: '1' la cerró un admin · '0' un admin la reabrió después de CIERRA, y queda abierta hasta que la cierre a mano · nada: manda el reloj
+    const t = Date.now(), cierra = prueba || cerrada === '0' ? null : CIERRA;
+    return { L, cierra, estado: cerrada === '1' || (cierra && t >= cierra) ? 'cerrada' : prueba || t >= ABRE ? 'abierta' : 'antes' };
   };
   const fila = (x) => { const sh = huella(x.id); return { n: x.n, t: x.t, ...(conocidos.has(sh) ? { sh } : {}), ...(x.s != null ? { s: x.s } : {}), ...(verAdmin ? { id: x.id, huella: sh } : {}) }; };
   // el sorteo publicado y sus resultados. sh de cada jugador: solo si ya está en el ranking
@@ -89,8 +92,8 @@ async function api(req, res) {
     const pm = (await redis(['HGETALL', MANO])) || [], mano = {}; for (let i = 0; i < pm.length; i += 2) { const { por, ...x } = JSON.parse(pm[i + 1]); mano[pm[i]] = verAdmin ? { ...x, por } : x; }
     const mio = s ? S.parejas.findIndex((p) => p.some((k) => S.jugadores[k].sh === huella(s.sid))) : -1;
     return { sorteo: { ...S, jugadores: S.jugadores.map((j) => conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f }) }, resultados: [...R.values()].sort((x, y) => Date.parse(x.f) - Date.parse(y.f)), mano, miPareja: mio < 0 ? null : mio }; };
-  const responde = async () => { const [{ L, estado }, guardado, sorteo] = await Promise.all([leer(), s ? redis(['GET', PARTIDOS]) : null, publico()]), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
-    return fin(200, { ahora: Date.now(), abre: ABRE, estado, cupos: CUPOS, prueba, sesion: s ? { n: nombre(s.n), sh: huella(s.sid), admin } : null, yo: k < 0 ? null : k, inscritos: L.map(fila), ...sorteo,
+  const responde = async () => { const [{ L, estado, cierra }, guardado, sorteo] = await Promise.all([leer(), s ? redis(['GET', PARTIDOS]) : null, publico()]), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
+    return fin(200, { ahora: Date.now(), abre: ABRE, cierra, estado, cupos: CUPOS, prueba, sesion: s ? { n: nombre(s.n), sh: huella(s.sid), admin } : null, yo: k < 0 ? null : k, inscritos: L.map(fila), ...sorteo,
       ...(guardado ? { partidos: misPartidos(guardado, huella(s.sid)), ...(verAdmin ? { mandados: JSON.parse(guardado).t } : {}) } : {}) }); };
   try {
     if (req.method === 'GET') return await responde();
@@ -113,7 +116,7 @@ async function api(req, res) {
     }
     if (!admin) return fin(403, { error: 'Acción solo para administradores.' });
     if (accion === 'cerrar') { await redis(['SET', CERRADA, '1']); return await responde(); }
-    if (accion === 'abrir') { if (await leeSorteo()) return fin(409, { error: 'El sorteo ya está publicado. Quítalo antes de reabrir las inscripciones.' }); await redis(['DEL', CERRADA]); return await responde(); }
+    if (accion === 'abrir') { if (await leeSorteo()) return fin(409, { error: 'El sorteo ya está publicado. Quítalo antes de reabrir las inscripciones.' }); await redis(!prueba && Date.now() >= CIERRA ? ['SET', CERRADA, '0'] : ['DEL', CERRADA]); return await responde(); }
     if (accion === 'vaciar' && prueba) { await redis(['DEL', LISTA, CERRADA, PARTIDOS, SORTEO, RESULT, MANO]); return await responde(); }
     if (accion === 'sorteo') {
       const S = limpiaSorteo(c.sorteo); if (!S) return fin(400, { error: 'El sorteo no viene completo. Sortea de nuevo o recarga la página.' });

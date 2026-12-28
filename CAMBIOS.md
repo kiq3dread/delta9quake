@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-28
 
+**Torneo: las inscripciones cierran solas el domingo 10 de enero a las 21:00 (`api/_lib/torneo.js`, `index.html`; `torneos.html`, `inscripcion.js` y `torneo.js` en `ultimo-round`)**
+- Lo pidió Enrique. La hora está en `CIERRA` de `api/_lib/torneo.js` y se muestra en `/torneos`, en las reglas y en la portada.
+- La portada pasa sola de «¡Inscripciones abiertas!» a «Inscripciones cerradas» y, desde el lunes 11 a las 21:00, a «El torneo ya partió».
+- Un admin puede cerrar antes o reabrir después de esa hora. Si reabre, queda abierta hasta que la cierre a mano.
+
 **Torneo: mismo fondo, encabezado y login que Estadísticas (`sesion.js` v5, `stats.html`, `api/steam/me.js`, `api/_lib/admins.js`; `torneos.html`, `torneo.css` y `torneo/administracion.html` en `ultimo-round`)**
 - Lo pidió Enrique. En las páginas del torneo el menú de arriba solo lleva a la portada y el logo va al inicio del torneo.
 - A los admins del torneo, el menú de su perfil de Steam les muestra Configuración del torneo, Simulación y Ayuda admins, en todas las páginas. La lista de admins está ahora en `api/_lib/admins.js`.
