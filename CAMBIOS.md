@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-28
 
+**Torneo: reglas de «Si alguien no llega a jugar» (`torneo.js` en `ultimo-round`)**
+- Lo pidió Enrique: el que no llega queda W.O. y su compañero forma pareja nueva con otro que también quedó solo. Ya no es borrador.
+- La página todavía no cambia parejas de un sorteo publicado: falta esa herramienta en la administración.
+
 **Torneo: el arte de Estadísticas en todas sus páginas (`torneo.css`, `torneo.js`, `inscripcion.js`, `torneo/perfil.js` y `torneo/perfil.css` en `ultimo-round`)**
 - Lo pidió Enrique. `/torneos` y `/torneo/administracion` usan las mismas pestañas, tablas, tarjetas, letras y hexágonos de skill que `stats.html`.
 - Al tocar un jugador se abre su perfil sin salir del torneo: sus números, su hexágono, sus armas y medallas, su pareja, su grupo y sus partidos. «← Volver» deja la página en la misma pestaña y a la misma altura. También lo tienen quienes solo están en QuakeClub.
