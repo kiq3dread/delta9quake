@@ -8,6 +8,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Lo pidió Enrique. `/torneos` es pública: cuenta regresiva, reglas, cómo se sortean las parejas y una clase corta del skill. Sin simulaciones ni ajustes. `/torneo` lleva ahí.
 - `/torneo/administracion` tiene las simulaciones y los ajustes. No está enlazada y se abre solo con la sesión de Steam de los `ADMINS` de `api/_lib/torneo.js`. Va en ese archivo para no sumar otra función.
 - La administración tiene la pestaña «Simulaciones», con todas las pruebas del torneo juntas.
+- Resultados: en la administración se marca un W.O., un W.O. doble o se corrige un marcador. Manda sobre lo de Estadísticas y rehace las llaves si cambia quién pasa.
 - Sorteo público: un admin lo publica desde Parejas y todos ven las parejas, el calendario, las tablas y las llaves en `/torneos`. Los resultados salen de `stats.json` y quedan guardados en la base. Las claves nunca van ahí.
 - Inscripción real con Steam (`api/_lib/torneo.js`, `inscripcion.js` en `ultimo-round`): abre sola el 4 de enero a las 00:00. Cada uno se inscribe con su sesión; los admins ven la lista en «Inscritos reales», ponen skill, quitan y cierran. `/torneos?prueba=1` es para probar, solo admins.
 - Regla nueva: a los servers se entra con clave, solo admins e inscritos, y la clave cambia en cada partido.

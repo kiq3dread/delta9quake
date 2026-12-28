@@ -6,6 +6,7 @@
 //   POST { accion: 'partidos', partidos: [{fecha, hora, server, puerto, fase, clave, mapa, rojo: [{n, sh}×2], azul: […]}] }          solo admins: los partidos sorteados
 //   POST { accion: 'sorteo', sorteo } → publica el sorteo en /torneos · { accion: 'borrarsorteo' }          solo admins, con la inscripción cerrada
 //   El GET trae sorteo (parejas, grupos y calendario, sin claves) y resultados: las partidas 2v2 de stats.json entre dos parejas del torneo, guardadas aparte porque stats.json solo tiene las últimas.
+//   POST { accion: 'resultado', id, a, b, ra, rb, wo } · { accion: 'quitarresultado', id } → resultado a mano o W.O. de un partido del sorteo publicado. Manda sobre el de Estadísticas. Solo admins.
 //   Con sesión, el GET trae partidos: solo los de quien pregunta. La clave del server va desde las 08:00 del día del partido, y no la ve nadie más.
 //   ?prueba=1 → una lista aparte, siempre abierta, para que los admins prueben sin tocar la real.
 // Se guarda en el Redis de siempre (KV_*), en un hash por Steam ID. El Steam ID sale solo para los admins; sh solo si el jugador ya está en el ranking.
@@ -76,7 +77,7 @@ async function api(req, res) {
   const q = new URL(req.url, 'http://x').searchParams, s = readSession(req), admin = esAdmin(s);
   const prueba = q.get('prueba') === '1', verAdmin = q.get('admin') === '1';
   if ((prueba || verAdmin) && !admin) return fin(403, { error: 'Esto es solo para los administradores del torneo.' });
-  const LISTA = prueba ? 'd9:torneo:prueba' : 'd9:torneo:1', CERRADA = LISTA + ':cerrada', PARTIDOS = LISTA + ':partidos', SORTEO = LISTA + ':sorteo', RESULT = LISTA + ':resultados';
+  const LISTA = prueba ? 'd9:torneo:prueba' : 'd9:torneo:1', CERRADA = LISTA + ':cerrada', PARTIDOS = LISTA + ':partidos', SORTEO = LISTA + ':sorteo', RESULT = LISTA + ':resultados', MANO = LISTA + ':mano';
   const leeSorteo = async () => { const v = await redis(['GET', SORTEO]); return v ? JSON.parse(v) : null; };
   const leer = async () => {
     const [plano, cerrada] = await Promise.all([redis(['HGETALL', LISTA]), redis(['GET', CERRADA])]), L = [];
@@ -89,8 +90,9 @@ async function api(req, res) {
   const publico = async () => { const S = await leeSorteo(); if (!S) return {};
     const plano = (await redis(['HGETALL', RESULT])) || [], R = new Map(); for (let i = 0; i < plano.length; i += 2) R.set(plano[i], JSON.parse(plano[i + 1]));
     const nuevos = buscaResultados(S).filter((r) => !R.has(String(r.id))); if (nuevos.length) { await redis(['HSET', RESULT, ...nuevos.flatMap((r) => [String(r.id), JSON.stringify(r)])]); nuevos.forEach((r) => R.set(String(r.id), r)); }
+    const pm = (await redis(['HGETALL', MANO])) || [], mano = {}; for (let i = 0; i < pm.length; i += 2) { const { por, ...x } = JSON.parse(pm[i + 1]); mano[pm[i]] = verAdmin ? { ...x, por } : x; }
     const mio = s ? S.parejas.findIndex((p) => p.some((k) => S.jugadores[k].sh === huella(s.sid))) : -1;
-    return { sorteo: { ...S, jugadores: S.jugadores.map((j) => conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f }) }, resultados: [...R.values()].sort((x, y) => Date.parse(x.f) - Date.parse(y.f)), miPareja: mio < 0 ? null : mio }; };
+    return { sorteo: { ...S, jugadores: S.jugadores.map((j) => conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f }) }, resultados: [...R.values()].sort((x, y) => Date.parse(x.f) - Date.parse(y.f)), mano, miPareja: mio < 0 ? null : mio }; };
   const responde = async () => { const [{ L, estado }, guardado, sorteo] = await Promise.all([leer(), s ? redis(['GET', PARTIDOS]) : null, publico()]), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
     return fin(200, { ahora: Date.now(), abre: ABRE, estado, cupos: CUPOS, prueba, sesion: s ? { n: nombre(s.n), sh: huella(s.sid), admin } : null, yo: k < 0 ? null : k, inscritos: L.map(fila), ...sorteo,
       ...(guardado ? { partidos: misPartidos(guardado, huella(s.sid)), ...(verAdmin ? { mandados: JSON.parse(guardado).t } : {}) } : {}) }); };
@@ -116,15 +118,23 @@ async function api(req, res) {
     if (!admin) return fin(403, { error: 'Acción solo para administradores.' });
     if (accion === 'cerrar') { await redis(['SET', CERRADA, '1']); return await responde(); }
     if (accion === 'abrir') { if (await leeSorteo()) return fin(409, { error: 'El sorteo ya está publicado. Quítalo antes de reabrir las inscripciones.' }); await redis(['DEL', CERRADA]); return await responde(); }
-    if (accion === 'vaciar' && prueba) { await redis(['DEL', LISTA, CERRADA, PARTIDOS, SORTEO, RESULT]); return await responde(); }
+    if (accion === 'vaciar' && prueba) { await redis(['DEL', LISTA, CERRADA, PARTIDOS, SORTEO, RESULT, MANO]); return await responde(); }
     if (accion === 'sorteo') {
       const S = limpiaSorteo(c.sorteo); if (!S) return fin(400, { error: 'El sorteo no viene completo. Sortea de nuevo o recarga la página.' });
       const { L, estado } = await leer(); if (estado !== 'cerrada') return fin(409, { error: 'Cierra las inscripciones antes de publicar el sorteo.' });
       const ins = new Set(L.map((x) => huella(x.id))); if (new Set(S.jugadores.map((j) => j.sh)).size !== S.jugadores.length || !S.jugadores.every((j) => ins.has(j.sh))) return fin(409, { error: 'El sorteo tiene jugadores que no están en esta lista. Lleva la lista al sorteo otra vez.' });
-      const antes = await leeSorteo(); if (antes && antes.semilla === S.semilla) S.t = antes.t; else if (Date.parse(S.inicio) < Date.now()) return fin(409, { error: 'La fecha de inicio ya pasó. Cámbiala en Ajustes y sortea otra vez.' }); else await redis(['DEL', RESULT]);
+      const antes = await leeSorteo(); if (antes && antes.semilla === S.semilla) S.t = antes.t; else if (Date.parse(S.inicio) < Date.now()) return fin(409, { error: 'La fecha de inicio ya pasó. Cámbiala en Ajustes y sortea otra vez.' }); else await redis(['DEL', RESULT, MANO]);
       await redis(['SET', SORTEO, JSON.stringify(S)]); return await responde();
     }
-    if (accion === 'borrarsorteo') { await redis(['DEL', SORTEO, RESULT]); return await responde(); }
+    if (accion === 'borrarsorteo') { await redis(['DEL', SORTEO, RESULT, MANO]); return await responde(); }
+    if (accion === 'resultado' || accion === 'quitarresultado') {
+      const S = await leeSorteo(), m = S && Number.isInteger(c.id) ? S.partidos[c.id] : null; if (!m) return fin(404, { error: 'Ese partido no está en el sorteo publicado.' });
+      if (accion === 'quitarresultado') { await redis(['HDEL', MANO, String(c.id)]); return await responde(); }
+      const par = (x) => Number.isInteger(x) && x >= 0 && x < S.parejas.length, r = (x) => Number.isInteger(x) && x >= 0 && x <= 30;
+      if (!par(c.a) || !par(c.b) || c.a === c.b || (m.fase === 'G' && (m.A !== c.a || m.B !== c.b))) return fin(400, { error: 'Las parejas no son las de ese partido. Actualiza la página.' });
+      if (!r(c.ra) || !r(c.rb) || (c.ra === c.rb && !(c.wo === true && c.ra === 0 && m.fase === 'G'))) return fin(400, { error: 'El marcador no sirve: tiene que ganar una pareja.' });
+      await redis(['HSET', MANO, String(c.id), JSON.stringify({ a: c.a, b: c.b, ra: c.ra, rb: c.rb, wo: c.wo === true, t: Date.now(), por: nombre(s.n) })]); return await responde();
+    }
     if (accion === 'partidos') {
       const p = limpiaPartidos(c.partidos); if (!p) return fin(400, { error: 'Los partidos no vienen completos. Sortea de nuevo o recarga la página.' });
       await redis(['SET', PARTIDOS, JSON.stringify({ t: Date.now(), p })]); return await responde();
