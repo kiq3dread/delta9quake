@@ -4,11 +4,14 @@
 //   GET  ?admin=1               → lo mismo, con id (Steam ID) de cada inscrito. Solo admins.
 //   POST { accion: 'quitar', id } · { accion: 'skill', id, s } · { accion: 'cerrar' } · { accion: 'abrir' } · { accion: 'vaciar' } (solo la prueba)     solo admins
 //   POST { accion: 'partidos', partidos: [{fecha, hora, server, puerto, fase, clave, mapa, rojo: [{n, sh}×2], azul: […]}] }          solo admins: los partidos sorteados
+//   POST { accion: 'sorteo', sorteo } → publica el sorteo en /torneos · { accion: 'borrarsorteo' }          solo admins, con la inscripción cerrada
+//   El GET trae sorteo (parejas, grupos y calendario, sin claves) y resultados: las partidas 2v2 de stats.json entre dos parejas del torneo, guardadas aparte porque stats.json solo tiene las últimas.
 //   Con sesión, el GET trae partidos: solo los de quien pregunta. La clave del server va desde las 08:00 del día del partido, y no la ve nadie más.
 //   ?prueba=1 → una lista aparte, siempre abierta, para que los admins prueben sin tocar la real.
 // Se guarda en el Redis de siempre (KV_*), en un hash por Steam ID. El Steam ID sale solo para los admins; sh solo si el jugador ya está en el ranking.
 const crypto = require('crypto');
 const { readSession, origin } = require('./steam');
+const PARTIDAS = (require('../../stats.json').matches || []).filter((m) => m.mode === 'ca' && (m.red || []).length === 2 && (m.blue || []).length === 2 && m.scoreRed !== m.scoreBlue && Math.max(m.scoreRed, m.scoreBlue) >= 10);
 const conocidos = new Set([...(require('../../stats.json').players || []), ...(require('../../comunidad.json').players || [])].map((p) => p.sh).filter(Boolean));
 
 const ABRE = Date.parse('2027-01-04T00:00:00-03:00'), CUPOS = 60, MAXIMO = 200;
@@ -28,7 +31,7 @@ const nombre = (s) => String(s || '').replace(/\^[0-9]/g, '').replace(/[\u0000-\
 
 // Partidos sorteados. El día de juego termina a las 08:00 del día siguiente (hora de Chile): un partido de las 00:30 es de la noche anterior.
 const noche = () => new Date(Date.now() - 8 * 3600e3).toLocaleDateString('en-CA', { timeZone: 'America/Santiago' });
-const texto = (x, n) => nombre(x).slice(0, n);
+const texto = (x, n) => String(x || '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, n);
 function limpiaPartidos(L) {
   if (!Array.isArray(L) || !L.length || L.length > 200) return null;
   const par = (P) => Array.isArray(P) && P.length === 2 && P.every((j) => j && /^[0-9a-f]{20}$/.test(j.sh)) ? P.map((j) => ({ n: nombre(j.n), sh: j.sh })) : null;
@@ -45,12 +48,36 @@ function misPartidos(guardado, sh) {
     .map((m) => ({ fecha: m.fecha, hora: m.hora, server: m.server, puerto: m.puerto, fase: m.fase, mapa: m.mapa || null, rojo: nom(m.rojo), azul: nom(m.azul), ...(m.fecha === hoy ? { clave: m.clave } : {}) }));
 }
 
+// El sorteo que se publica. Los jugadores van en el orden en que entraron al sorteo, con su skill (s) y su fuerza (f): con eso y la semilla cualquiera lo puede repetir.
+function limpiaSorteo(S) {
+  const ent = (x, a, b) => Number.isInteger(x) && x >= a && x <= b, hora = (x) => /^\d{2}:\d{2}$/.test(x);
+  if (!S || !ent(S.semilla, 1, 4294967295) || !Number.isFinite(Date.parse(S.inicio)) || !S.cfg) return null;
+  const J = S.jugadores, P = S.parejas, G = S.grupos, M = S.partidos, c = S.cfg;
+  if (![J, P, G, M, c.servers].every(Array.isArray) || J.length < 8 || J.length > 200 || P.length !== Math.floor(J.length / 2) || M.length > 400 || !c.servers.length || c.servers.length > 12) return null;
+  if (!J.every((j) => j && /^[0-9a-f]{20}$/.test(j.sh) && Number.isFinite(j.s) && Number.isFinite(j.f))) return null;
+  const ids = P.flat(); if (!P.every((p) => Array.isArray(p) && p.length === 2) || !ids.every((i) => ent(i, 0, J.length - 1)) || new Set(ids).size !== ids.length) return null;
+  if (!G.every(Array.isArray) || G.flat().length !== P.length || new Set(G.flat()).size !== P.length || !G.flat().every((i) => ent(i, 0, P.length - 1))) return null;
+  if (![4, 8, 16].includes(S.llave) || !hora(c.desde) || !hora(c.hasta) || !ent(c.minutos, 10, 90) || !ent(c.topePareja, 100, 1188)) return null;
+  if (!M.every((m) => m && ['G', '8', '4', '2', 'F'].includes(m.fase) && Number.isFinite(Date.parse(m.dia)) && hora(m.hora) && (m.fase !== 'G' || (ent(m.g, 0, G.length - 1) && ent(m.j, 0, 20) && ent(m.A, 0, P.length - 1) && ent(m.B, 0, P.length - 1))))) return null;
+  return { t: Date.now(), semilla: S.semilla, inicio: new Date(S.inicio).toISOString(), llave: S.llave,
+    cfg: { topePareja: c.topePareja, base: c.base === 'motor' ? 'motor' : 'skill', desde: c.desde, hasta: c.hasta, minutos: c.minutos, formato: texto(c.formato, 120), servers: c.servers.map((x) => texto(x, 30)), mapas: (Array.isArray(c.mapas) ? c.mapas : []).filter((x) => /^[a-z0-9_-]{2,40}$/.test(x)).slice(0, 40) },
+    jugadores: J.map((j) => ({ n: nombre(j.n), sh: j.sh, s: j.s, f: j.f })), parejas: P, grupos: G,
+    partidos: M.map((m, id) => ({ id, fase: m.fase, dia: new Date(m.dia).toISOString(), hora: m.hora, srv: texto(m.srv, 30), tarde: !!m.tarde, ...(m.fase === 'G' ? { g: m.g, j: m.j, A: m.A, B: m.B } : { k: m.k | 0 }) })) };
+}
+// Partidas de Estadísticas entre dos parejas del torneo: { id, f: fecha, a, b: número de pareja, ra, rb }
+function buscaResultados(S) {
+  const de = new Map(); S.parejas.forEach((p, i) => de.set(p.map((k) => S.jugadores[k].sh).sort().join(), i));
+  const par = (E) => de.get(E.map((j) => j.sh).sort().join());
+  return PARTIDAS.filter((m) => Date.parse(m.date) >= S.t && Date.parse(m.date) >= Date.parse(S.inicio) - 12 * 3600e3).map((m) => ({ id: m.id, f: m.date, a: par(m.red), b: par(m.blue), ra: m.scoreRed, rb: m.scoreBlue })).filter((r) => r.a != null && r.b != null);
+}
+
 async function api(req, res) {
   const fin = (code, obj) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'private, no-store'); res.end(JSON.stringify(obj)); };
   const q = new URL(req.url, 'http://x').searchParams, s = readSession(req), admin = esAdmin(s);
   const prueba = q.get('prueba') === '1', verAdmin = q.get('admin') === '1';
   if ((prueba || verAdmin) && !admin) return fin(403, { error: 'Esto es solo para los administradores del torneo.' });
-  const LISTA = prueba ? 'd9:torneo:prueba' : 'd9:torneo:1', CERRADA = LISTA + ':cerrada', PARTIDOS = LISTA + ':partidos';
+  const LISTA = prueba ? 'd9:torneo:prueba' : 'd9:torneo:1', CERRADA = LISTA + ':cerrada', PARTIDOS = LISTA + ':partidos', SORTEO = LISTA + ':sorteo', RESULT = LISTA + ':resultados';
+  const leeSorteo = async () => { const v = await redis(['GET', SORTEO]); return v ? JSON.parse(v) : null; };
   const leer = async () => {
     const [plano, cerrada] = await Promise.all([redis(['HGETALL', LISTA]), redis(['GET', CERRADA])]), L = [];
     for (let i = 0; i < (plano || []).length; i += 2) { try { L.push({ id: plano[i], ...JSON.parse(plano[i + 1]) }); } catch { /* fila dañada: no se muestra */ } }
@@ -58,8 +85,14 @@ async function api(req, res) {
     return { L, estado: cerrada ? 'cerrada' : prueba || Date.now() >= ABRE ? 'abierta' : 'antes' };
   };
   const fila = (x) => { const sh = huella(x.id); return { n: x.n, t: x.t, ...(conocidos.has(sh) ? { sh } : {}), ...(x.s != null ? { s: x.s } : {}), ...(verAdmin ? { id: x.id, huella: sh } : {}) }; };
-  const responde = async () => { const [{ L, estado }, guardado] = await Promise.all([leer(), s ? redis(['GET', PARTIDOS]) : null]), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
-    return fin(200, { ahora: Date.now(), abre: ABRE, estado, cupos: CUPOS, prueba, sesion: s ? { n: nombre(s.n), sh: huella(s.sid), admin } : null, yo: k < 0 ? null : k, inscritos: L.map(fila),
+  // el sorteo publicado y sus resultados. sh de cada jugador: solo si ya está en el ranking
+  const publico = async () => { const S = await leeSorteo(); if (!S) return {};
+    const plano = (await redis(['HGETALL', RESULT])) || [], R = new Map(); for (let i = 0; i < plano.length; i += 2) R.set(plano[i], JSON.parse(plano[i + 1]));
+    const nuevos = buscaResultados(S).filter((r) => !R.has(String(r.id))); if (nuevos.length) { await redis(['HSET', RESULT, ...nuevos.flatMap((r) => [String(r.id), JSON.stringify(r)])]); nuevos.forEach((r) => R.set(String(r.id), r)); }
+    const mio = s ? S.parejas.findIndex((p) => p.some((k) => S.jugadores[k].sh === huella(s.sid))) : -1;
+    return { sorteo: { ...S, jugadores: S.jugadores.map((j) => conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f }) }, resultados: [...R.values()].sort((x, y) => Date.parse(x.f) - Date.parse(y.f)), miPareja: mio < 0 ? null : mio }; };
+  const responde = async () => { const [{ L, estado }, guardado, sorteo] = await Promise.all([leer(), s ? redis(['GET', PARTIDOS]) : null, publico()]), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
+    return fin(200, { ahora: Date.now(), abre: ABRE, estado, cupos: CUPOS, prueba, sesion: s ? { n: nombre(s.n), sh: huella(s.sid), admin } : null, yo: k < 0 ? null : k, inscritos: L.map(fila), ...sorteo,
       ...(guardado ? { partidos: misPartidos(guardado, huella(s.sid)), ...(verAdmin ? { mandados: JSON.parse(guardado).t } : {}) } : {}) }); };
   try {
     if (req.method === 'GET') return await responde();
@@ -82,8 +115,16 @@ async function api(req, res) {
     }
     if (!admin) return fin(403, { error: 'Acción solo para administradores.' });
     if (accion === 'cerrar') { await redis(['SET', CERRADA, '1']); return await responde(); }
-    if (accion === 'abrir') { await redis(['DEL', CERRADA]); return await responde(); }
-    if (accion === 'vaciar' && prueba) { await redis(['DEL', LISTA, CERRADA, PARTIDOS]); return await responde(); }
+    if (accion === 'abrir') { if (await leeSorteo()) return fin(409, { error: 'El sorteo ya está publicado. Quítalo antes de reabrir las inscripciones.' }); await redis(['DEL', CERRADA]); return await responde(); }
+    if (accion === 'vaciar' && prueba) { await redis(['DEL', LISTA, CERRADA, PARTIDOS, SORTEO, RESULT]); return await responde(); }
+    if (accion === 'sorteo') {
+      const S = limpiaSorteo(c.sorteo); if (!S) return fin(400, { error: 'El sorteo no viene completo. Sortea de nuevo o recarga la página.' });
+      const { L, estado } = await leer(); if (estado !== 'cerrada') return fin(409, { error: 'Cierra las inscripciones antes de publicar el sorteo.' });
+      const ins = new Set(L.map((x) => huella(x.id))); if (new Set(S.jugadores.map((j) => j.sh)).size !== S.jugadores.length || !S.jugadores.every((j) => ins.has(j.sh))) return fin(409, { error: 'El sorteo tiene jugadores que no están en esta lista. Lleva la lista al sorteo otra vez.' });
+      const antes = await leeSorteo(); if (antes && antes.semilla === S.semilla) S.t = antes.t; else if (Date.parse(S.inicio) < Date.now()) return fin(409, { error: 'La fecha de inicio ya pasó. Cámbiala en Ajustes y sortea otra vez.' }); else await redis(['DEL', RESULT]);
+      await redis(['SET', SORTEO, JSON.stringify(S)]); return await responde();
+    }
+    if (accion === 'borrarsorteo') { await redis(['DEL', SORTEO, RESULT]); return await responde(); }
     if (accion === 'partidos') {
       const p = limpiaPartidos(c.partidos); if (!p) return fin(400, { error: 'Los partidos no vienen completos. Sortea de nuevo o recarga la página.' });
       await redis(['SET', PARTIDOS, JSON.stringify({ t: Date.now(), p })]); return await responde();

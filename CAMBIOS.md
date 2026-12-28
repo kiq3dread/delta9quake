@@ -7,6 +7,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 **Torneo 2v2: página pública y administración (`vercel.json`, `api/jugar.js`, `sitemap.xml`; `torneos.html`, `torneo.js` y `torneo/administracion.html` en `ultimo-round`)**
 - Lo pidió Enrique. `/torneos` es pública: cuenta regresiva, reglas, cómo se sortean las parejas y una clase corta del skill. Sin simulaciones ni ajustes. `/torneo` lleva ahí.
 - `/torneo/administracion` tiene las simulaciones y los ajustes. No está enlazada y se abre solo con la sesión de Steam de los `ADMINS` de `api/_lib/torneo.js`. Va en ese archivo para no sumar otra función.
+- Sorteo público: un admin lo publica desde Parejas y todos ven las parejas, el calendario, las tablas y las llaves en `/torneos`. Los resultados salen de `stats.json` y quedan guardados en la base. Las claves nunca van ahí.
 - Inscripción real con Steam (`api/_lib/torneo.js`, `inscripcion.js` en `ultimo-round`): abre sola el 4 de enero a las 00:00. Cada uno se inscribe con su sesión; los admins ven la lista en «Inscritos reales», ponen skill, quitan y cierran. `/torneos?prueba=1` es para probar, solo admins.
 - Regla nueva: a los servers se entra con clave, solo admins e inscritos, y la clave cambia en cada partido.
 - La clave la cambia el plugin `torneo.py` (modo torneo, en `ultimo-round/torneo/server`; instalado en Multi-Mod, Multi-Mod 2 y Privado). Lo enciende un admin con `!torneo on`.
