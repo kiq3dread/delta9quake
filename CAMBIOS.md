@@ -11,6 +11,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Regla nueva: a los servers se entra con clave, solo admins e inscritos, y la clave cambia en cada partido.
 - La clave la cambia el plugin `torneo.py` (modo torneo, en `ultimo-round/torneo/server`; instalado en Multi-Mod, Multi-Mod 2 y Privado). Lo enciende un admin con `!torneo on`.
 - Se manda desde la administración, pestaña Torneo, «Mandar a los jugadores» (`api/_lib/torneo.js`, `accion: 'partidos'`). Cada uno ve sus partidos en `/torneos` con su sesión de Steam, y la clave solo el día del partido. No la ve nadie más.
+- Admins de la administración: Enrique y Mike (`ADMINS` en `api/_lib/torneo.js`, por huella `sh`).
 - Pestaña nueva «Ayuda admins» en `/torneo/administracion`: la noche paso a paso, los comandos y qué hacer en cada problema.
 
 **Portada: cuenta regresiva del torneo 2v2 (`index.html`)**
