@@ -16,7 +16,12 @@
     return null;
   }
   let p = null;
-  window.D9SES = {recuerda, yo: otra => p = otra || !p ? pregunta() : p};
+  // Opciones del menú para los admins del torneo (me.torneo, de /api/steam/me). La página se abre solo con su sesión: esto es nada más el acceso.
+  const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const torneo = me => !me || !me.torneo ? '' : [['configuracion', 'Configuración del torneo', '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'],
+    ['simulaciones', 'Simulación', '<path d="M7 4l13 8-13 8z"/>'], ['ayuda', 'Ayuda admins', '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.7M12 16.8v.2"/>']]
+    .map(([h, t, d]) => `<a href="/torneo/administracion#${h}" role="menuitem">${ico(d)}${t}</a>`).join('');
+  window.D9SES = {torneo, recuerda, yo: otra => p = otra || !p ? pregunta() : p};
   document.addEventListener('click', e => {
     if (!e.target.closest) return;
     if (e.target.closest('a[href*="/api/steam/logout"]')) guarda(null);
@@ -89,8 +94,8 @@ header.top>.nav{margin-left:auto}header.top>.stm{margin-left:1.1rem}
       ? `<div class="stm-user"><button type="button" class="stm-av" aria-haspopup="true" aria-expanded="false" title="${esc(me.name)} · ${rol}">
           ${me.avatar ? `<img class="sav" src="${esc(me.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="sav none">${STEAM}</span>`}<span class="who2">${quien}</span><svg class="stm-car" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
         <div class="stm-menu" role="menu" hidden><div class="stm-who">${quien}</div>
-          <a href="stats.html#yo" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mi perfil</a>
-          ${window.D9TW ? D9TW.item() : ''}
+          <a href="/stats.html#yo" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mi perfil</a>
+          ${window.D9TW ? D9TW.item() : ''}${D9SES.torneo(me)}
           <a data-ruta="logout" href="${aca('logout')}" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>Cerrar sesión</a>
         </div></div>`
       : `<a class="stm-btn" data-ruta="login" href="${aca('login')}" title="Iniciar sesión con Steam" aria-label="Iniciar sesión con Steam">${STEAM}<span>Entrar con Steam</span></a>`;

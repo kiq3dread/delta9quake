@@ -2,10 +2,9 @@
 // GET ?online=1 y POST { ficha }: la entrada al juego online (api/_lib/online.js).
 // { configured, logged, name, avatar, member, player, sh }   player = nombre en stats.json (si está en DELTA9_MIEMBROS)
 // sh = sha256("delta9:" + Steam ID) recortado: la página busca el jugador con el mismo players[].sh (lo agrega avatares.py).
-const crypto = require('crypto');
 const { readSession, miembros, summaries } = require('../_lib/steam');
 const { ficha } = require('../_lib/online');
-const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
+const { huella, esAdmin } = require('../_lib/admins');
 
 module.exports = async (req, res) => {
   const online = new URL(req.url, 'http://x').searchParams.has('online');      // jugar online: ficha de entrada (ver api/_lib/online.js)
@@ -23,5 +22,6 @@ module.exports = async (req, res) => {
     member: lista.has(s.sid),               // se revisa en cada visita: sacar a alguien de la lista le quita el acceso
     player: lista.get(s.sid) || null,
     sh: huella(s.sid),
+    ...(esAdmin(s) ? { torneo: true } : {}),      // admin del torneo: el menú le muestra la administración
   }));
 };

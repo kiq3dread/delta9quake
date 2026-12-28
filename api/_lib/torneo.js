@@ -10,16 +10,12 @@
 //   Con sesión, el GET trae partidos: solo los de quien pregunta. La clave del server va desde las 08:00 del día del partido, y no la ve nadie más.
 //   ?prueba=1 → una lista aparte, siempre abierta, para que los admins prueben sin tocar la real.
 // Se guarda en el Redis de siempre (KV_*), en un hash por Steam ID. El Steam ID sale solo para los admins; sh solo si el jugador ya está en el ranking.
-const crypto = require('crypto');
 const { readSession, origin } = require('./steam');
 const PARTIDAS = (require('../../stats.json').matches || []).filter((m) => m.mode === 'ca' && (m.red || []).length === 2 && (m.blue || []).length === 2 && m.scoreRed !== m.scoreBlue && Math.max(m.scoreRed, m.scoreBlue) >= 10);
 const conocidos = new Set([...(require('../../stats.json').players || []), ...(require('../../comunidad.json').players || [])].map((p) => p.sh).filter(Boolean));
 
 const ABRE = Date.parse('2027-01-04T00:00:00-03:00'), CUPOS = 60, MAXIMO = 200;
-// Admins del torneo: la misma huella `sh` de stats.json. Nunca el Steam ID, porque el repo es público.
-const ADMINS = new Set(['8fc3b30c653723c0fa39', '3ffb2edbb4a76b6a7635']);      // kikedread, Mike
-const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
-const esAdmin = (s) => !!s && ADMINS.has(huella(s.sid));
+const { huella, esAdmin } = require('./admins');
 
 async function redis(cmd) {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL, token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;

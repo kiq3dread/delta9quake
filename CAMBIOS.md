@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-28
 
+**Torneo: mismo fondo, encabezado y login que Estadísticas (`sesion.js` v5, `stats.html`, `api/steam/me.js`, `api/_lib/admins.js`; `torneos.html`, `torneo.css` y `torneo/administracion.html` en `ultimo-round`)**
+- Lo pidió Enrique. En las páginas del torneo el menú de arriba solo lleva a la portada y el logo va al inicio del torneo.
+- A los admins del torneo, el menú de su perfil de Steam les muestra Configuración del torneo, Simulación y Ayuda admins, en todas las páginas. La lista de admins está ahora en `api/_lib/admins.js`.
+
 **Torneo 2v2: parte el lunes 11 de enero de 2027 (`torneos.html` y `torneo.js` en `ultimo-round`)**
 - Lo pidió Enrique. La fecha sale arriba en `/torneos`, en las reglas y en el calendario. Se cambia en `INICIO` de `torneo.js` y en el texto de `torneos.html`.
 - El calendario usa los tres servers que están andando: Multi-Mod, Privado y Multi-Mod 2. Con 60 jugadores alcanzan. El Servidor 4 se suma cuando Enrique lo suba, en Reglas › Ajustes.

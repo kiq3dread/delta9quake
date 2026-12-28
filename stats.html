@@ -877,7 +877,7 @@ h1 .sav.xl{vertical-align:-14px}
 <script src="personajes.js?v=13"></script>
 <script src="jugadas.js?v=1"></script>
 <script src="twitch.js?v=2"></script>
-<script src="sesion.js?v=4"></script>
+<script src="sesion.js?v=5"></script>
 <style>/* menú con 9 enlaces: que quepa entero en todos los anchos */
 @media (min-width:861px){.nav{gap:.1rem}.nav a{padding:.5rem .43rem;letter-spacing:.03em;font-size:.82rem}}
 @media (min-width:861px) and (max-width:1240px){.top .gut{gap:1rem}}
@@ -1132,7 +1132,7 @@ function renderLogin() {
         <div class="stm-menu" role="menu" hidden>
           <div class="stm-who"><b>${esc(M.name)}</b><small class="${M.member ? 'mb' : ''}">${rol}</small></div>
           <a href="#yo" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mi perfil</a>
-          ${window.D9TW ? D9TW.item() : ''}
+          ${window.D9TW ? D9TW.item() : ''}${D9SES.torneo(ME)}
           <a href="/api/steam/logout?next=${encodeURIComponent('/stats.html' + location.hash)}" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>Cerrar sesión</a>
         </div></div>`
     : `<a class="stm-btn" href="${loginUrl()}" title="Iniciar sesión con Steam">${STEAM}<span>Entrar con Steam</span></a>`;
