@@ -13,6 +13,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - El calendario usa los tres servers que están andando: Multi-Mod, Privado y Multi-Mod 2. Con 60 jugadores alcanzan. El Servidor 4 se suma cuando Enrique lo suba, en Reglas › Ajustes.
 - Las fechas se muestran siempre en hora de Chile, también para quien mira desde otro país.
 
+**Servidor 4 del torneo (27965): preparado y apagado (PC del clan, `C:\Delta9_prueba\servidor_4`)**
+- Lo pidió Enrique: listo para subirse, pero solo cuando él diga. Es una copia del Multi-Mod con el modo torneo. Se abre con `SUBIR.bat` y se cierra con `BAJAR.bat` (ver su `LEEME.txt`).
+- `SUBIR.bat` cambia `iniciar_delta9.bat`, `estado.ps1` y el firewall: con el autorizo de yisus. Mientras esté apagado, nada de eso cambia.
+- El publicador ya lo conoce como «Servidor 4» (`armar_web.py`, `bot_web.py`, `demos_web.py`, `jugadas_web.py`, `mapas_auto.py`; respaldo en `delta9-web\respaldo-2026-12-28-servidor4`).
+- Al subirlo falta en el sitio: `api/servers.js`, `live.js`, `livebar.js`, el color en `stats.html` (donde dice `Amistosos|Multi-Mod 2`) y sumarlo en `HORARIO.servers` de `torneo.js` (`ultimo-round`).
+
 ## 2026-12-27
 
 **Torneo 2v2: página pública y administración (`vercel.json`, `api/jugar.js`, `sitemap.xml`; `torneos.html`, `torneo.js` y `torneo/administracion.html` en `ultimo-round`)**
