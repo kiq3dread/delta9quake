@@ -845,7 +845,7 @@ fetch('https://api.github.com/repos/foressssst/ioquakezero/releases?per_page=5')
     q('ir').textContent=abierta?'Inscribirme':'Ver el torneo';
     if(listo){
       clearTimeout(reloj);
-      q('txt').innerHTML=abierta?'<b>¡Inscripciones abiertas!</b>'+(ya<cierra?' Cierran el domingo 10 de enero a las 21:00':''):ya<parte?'Inscripciones cerradas. El torneo parte el <b>lunes 11 de enero</b>':'<b>El torneo ya partió.</b> Mira los partidos y resultados';
+      q('txt').innerHTML=abierta?'<b>¡Inscripciones abiertas!</b>'+(ya<cierra?' Cierran el domingo 10 de enero a las 21:00':''):ya<parte?'<b>Inscripciones cerradas</b>':'<b>El torneo ya partió.</b> Mira los partidos y resultados';
       if(ya<parte)reloj=setTimeout(function(){real='';visto=0;pinta()},(ya<cierra?cierra:parte)-ya+1500);
       // por si un admin las cerró antes o las reabrió: se pregunta una vez
       if(!visto&&ya<parte){visto=1;fetch('/api/torneo').then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){if(j.estado&&j.estado!=='antes'&&j.estado!==real){real=j.estado;pinta()}}).catch(function(){})}
