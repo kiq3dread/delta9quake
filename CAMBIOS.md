@@ -9,7 +9,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - A los admins del torneo, el menú de su perfil de Steam les muestra Configuración del torneo, Simulación y Ayuda admins, en todas las páginas. La lista de admins está ahora en `api/_lib/admins.js`.
 
 **Torneo 2v2: parte el lunes 11 de enero de 2027 (`torneos.html` y `torneo.js` en `ultimo-round`)**
-- Lo pidió Enrique. La fecha sale arriba en `/torneos`, en las reglas y en el calendario. Se cambia en `INICIO` de `torneo.js` y en el texto de `torneos.html`.
+- Lo pidió Enrique. La fecha sale en la portada, arriba en `/torneos`, en las reglas y en el calendario. Se cambia en `INICIO` de `torneo.js` y en los textos de `torneos.html` e `index.html` (portada).
 - El calendario usa los tres servers que están andando: Multi-Mod, Privado y Multi-Mod 2. Con 60 jugadores alcanzan. El Servidor 4 se suma cuando Enrique lo suba, en Reglas › Ajustes.
 - Las fechas se muestran siempre en hora de Chile, también para quien mira desde otro país.
 
