@@ -5,14 +5,12 @@
 // El juego (jugar.html) vive en el proyecto del juego RPG, repo ultimo-round, carpeta simulador/. Se pide allá y se guarda 1 minuto;
 // si ese proyecto no responde, se usa la última copia guardada.
 // Las partidas terminadas se guardan con api/jugadas.js.
-// GET /torneo/administracion (vercel.json → ?torneo=1) → administración del torneo 2v2, con las simulaciones y los ajustes. Solo para los admins de ADMINS_TORNEO.
+// GET /torneo/administracion (vercel.json → ?torneo=1) → administración del torneo 2v2, con las simulaciones y los ajustes. Solo para los ADMINS de _lib/torneo.js.
+// /api/torneo (vercel.json → ?torneo=api) → la inscripción (_lib/torneo.js).
 // Va en este archivo y no en uno propio para no sumar otra función al proyecto (son 12).
-const crypto = require('crypto');
 const { readSession } = require('./_lib/steam');
 
-// Admins del torneo: la misma huella `sh` de stats.json (sha256 de 'delta9:' + Steam ID, 20 caracteres). Nunca el Steam ID.
-const ADMINS_TORNEO = new Set(['8fc3b30c653723c0fa39']);      // kikedread
-const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
+const { api: apiTorneo, esAdmin } = require('./_lib/torneo');      // los admins están ahí
 
 const candado = (titulo, texto, boton, lista) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Simulador Δ9™ · Jugar</title>
@@ -75,7 +73,7 @@ async function torneo(req, res) {
     res.statusCode = 401;
     return res.end(candado('Página privada', 'Es solo para los administradores del torneo.', '<a class="b" href="/api/steam/login?next=' + encodeURIComponent('/torneo/administracion') + '">Iniciar sesión con Steam</a>'));
   }
-  if (!ADMINS_TORNEO.has(huella(s.sid))) {
+  if (!esAdmin(s)) {
     res.statusCode = 403;
     return res.end(candado('Página privada', 'Tu cuenta no es administradora del torneo.', '<a class="b" href="/torneos">Ir al torneo</a>'));
   }
@@ -91,6 +89,7 @@ async function torneo(req, res) {
 }
 
 module.exports = async (req, res) => {
+  if (/^\/api\/torneo\/?(\?|$)|[?&]torneo=api(&|$)/.test(req.url || '')) return apiTorneo(req, res);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
