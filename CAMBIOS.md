@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: las reglas de la calibración calzan con `!calibracion` (`torneo.js` en `ultimo-round`)**
+- Decían que había que ganarle al bot en los niveles 3, 6 y 9. El comando baja un nivel si pierdes y se pasa al ganar en 3 niveles distintos, con un solo intento. Enrique aprobó el texto nuevo.
+
 **Torneo: emparejar por skill o por ELO (`torneo.js?v=41`, `torneo/configurar.js?v=2` en `ultimo-round`; `api/_lib/torneo.js`)**
 - Lo pidió Enrique. En la administración, «Emparejar por» ya no tiene «Fuerza en el Simulador»: quedan Skill (por defecto) y ELO. Con ELO, quien no tiene ELO cuenta con su skill. El tope por pareja sigue siendo de skill.
 - Lo que quedó guardado con la fuerza pasa a skill. Las reglas públicas dicen con qué se comparan las parejas.
