@@ -3,7 +3,7 @@
 //   POST { accion: 'inscribir', acepta: true } · { accion: 'retirar' }                    con la sesión de Steam
 //   GET  ?admin=1               → lo mismo, con id (Steam ID) de cada inscrito. Solo admins.
 //   POST { accion: 'quitar', id } · { accion: 'skill', id, s } · { accion: 'cerrar' } · { accion: 'abrir' } · { accion: 'vaciar' } (solo la prueba)     solo admins
-//   POST { accion: 'partidos', partidos: [{fecha, hora, server, puerto, fase, clave, mapa, rojo: [{n, sh}×2], azul: […]}] }          solo admins: los partidos sorteados
+//   POST { accion: 'partidos', partidos: [{fecha, hora, server, puerto, fase, clave, mapa, mapas?: los 3 de una serie al mejor de 3, rojo: [{n, sh}×2], azul: […]}] }          solo admins: los partidos sorteados
 //   POST { accion: 'sorteo', sorteo } → publica el sorteo en /torneos · { accion: 'borrarsorteo' }          solo admins, con la inscripción cerrada
 //   El GET trae sorteo (parejas, grupos y calendario, sin claves) y resultados: las partidas 2v2 de stats.json entre dos parejas del torneo, guardadas aparte porque stats.json solo tiene las últimas.
 //   POST { accion: 'resultado', id, a, b, ra, rb, wo } · { accion: 'quitarresultado', id } → resultado a mano o W.O. de un partido del sorteo publicado. Manda sobre el de Estadísticas. Solo admins.
@@ -43,9 +43,9 @@ const texto = (x, n) => String(x || '').replace(/[\u0000-\u001f\u007f\u200b-\u20
 function limpiaPartidos(L) {
   if (!Array.isArray(L) || !L.length || L.length > 200) return null;
   const par = (P) => Array.isArray(P) && P.length === 2 && P.every((j) => j && /^[0-9a-f]{20}$/.test(j.sh)) ? P.map((j) => ({ n: nombre(j.n), sh: j.sh })) : null;
-  const R = L.map((m) => { const rojo = par(m && m.rojo), azul = par(m && m.azul);
-    if (!rojo || !azul || !/^\d{4}-\d{2}-\d{2}$/.test(m.fecha) || !/^\d{2}:\d{2}$/.test(m.hora) || !/^[a-z0-9]{4,20}$/.test(m.clave) || !(m.mapa == null || /^[a-z0-9_-]{2,40}$/.test(m.mapa))) return null;
-    return { fecha: m.fecha, hora: m.hora, server: texto(m.server, 30), puerto: Number.isInteger(m.puerto) && m.puerto > 1023 && m.puerto < 65536 ? m.puerto : null, fase: texto(m.fase, 30), clave: m.clave, mapa: m.mapa || null, rojo, azul }; });
+  const R = L.map((m) => { const mapas = m && m.mapas == null ? null : m && Array.isArray(m.mapas) && m.mapas.length === 3 && m.mapas.every((x) => /^[a-z0-9_-]{2,40}$/.test(x)) ? m.mapas : NaN, rojo = par(m && m.rojo), azul = par(m && m.azul);
+    if (!rojo || !azul || Number.isNaN(mapas) || !/^\d{4}-\d{2}-\d{2}$/.test(m.fecha) || !/^\d{2}:\d{2}$/.test(m.hora) || !/^[a-z0-9]{4,20}$/.test(m.clave) || !(m.mapa == null || /^[a-z0-9_-]{2,40}$/.test(m.mapa))) return null;
+    return { fecha: m.fecha, hora: m.hora, server: texto(m.server, 30), puerto: Number.isInteger(m.puerto) && m.puerto > 1023 && m.puerto < 65536 ? m.puerto : null, fase: texto(m.fase, 30), clave: m.clave, mapa: m.mapa || null, ...(mapas ? { mapas } : {}), rojo, azul }; });
   return R.includes(null) ? null : R;
 }
 function misPartidos(guardado, sh, sirven = (p) => p) {
@@ -53,7 +53,7 @@ function misPartidos(guardado, sh, sirven = (p) => p) {
   const hoy = noche(), dentro = (P) => P.some((j) => j.sh === sh), nom = (P) => P.map((j) => j.n);
   return sirven(g.p).filter((m) => m.fecha >= hoy && (dentro(m.rojo) || dentro(m.azul)))
     .sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.hora < '08' ? 1 : 0) - (b.hora < '08' ? 1 : 0) || a.hora.localeCompare(b.hora))
-    .map((m) => ({ fecha: m.fecha, hora: m.hora, server: m.server, puerto: m.puerto, fase: m.fase, mapa: m.mapa || null, rojo: nom(m.rojo), azul: nom(m.azul), ...(m.fecha === hoy ? { clave: m.clave } : {}) }));
+    .map((m) => ({ fecha: m.fecha, hora: m.hora, server: m.server, puerto: m.puerto, fase: m.fase, mapa: m.mapa || null, ...(m.mapas ? { mapas: m.mapas } : {}), rojo: nom(m.rojo), azul: nom(m.azul), ...(m.fecha === hoy ? { clave: m.clave } : {}) }));
 }
 
 // El sorteo que se publica. Los jugadores van en el orden en que entraron al sorteo, con su skill (s) y su fuerza (f): con eso y la semilla cualquiera lo puede repetir.
@@ -213,7 +213,7 @@ async function api(req, res) {
       const par = (x) => Number.isInteger(x) && x >= 0 && x < C.P.length, grupo = m.fase === 'G' || m.fase === 'R', r = (x) => Number.isInteger(x) && x >= 0 && x <= 30;
       if (!par(c.a) || !par(c.b) || c.a === c.b || (grupo && (m.A !== c.a || (m.B != null && m.B !== c.b)))) return fin(400, { error: 'Las parejas no son las de ese partido. Actualiza la página.' });
       if (!r(c.ra) || !r(c.rb) || (c.ra === c.rb && !(c.wo === true && c.ra === 0 && grupo))) return fin(400, { error: 'El marcador no sirve: tiene que ganar una pareja.' });
-      if (m.fase === 'F' && (Math.max(c.ra, c.rb) !== 2 || Math.min(c.ra, c.rb) > 1)) return fin(400, { error: 'La final es al mejor de 3: el marcador es 2-0 o 2-1.' });
+      if (['2', 'F'].includes(m.fase) && (Math.max(c.ra, c.rb) !== 2 || Math.min(c.ra, c.rb) > 1)) return fin(400, { error: 'Es una serie al mejor de 3: el marcador es 2-0 o 2-1.' });
       await redis(['HSET', MANO, String(c.id), JSON.stringify({ a: c.a, b: c.b, ra: c.ra, rb: c.rb, wo: c.wo === true, t: Date.now(), por: nombre(s.n) })]); return await responde();
     }
     if (accion === FALTA || accion === NUEVA || accion === 'deshacer') {

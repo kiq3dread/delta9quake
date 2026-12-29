@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: las semifinales también son al mejor de 3 (`torneo.js?v=45`, `inscripcion.js?v=13`, `torneo.css?v=28` y `torneo/server/torneo.py` en `ultimo-round`; `api/_lib/torneo.js`, `api/_lib/avisos.js`; video en `delta9quake-recursos`)**
+- Lo pidió Enrique. Igual que la final: hasta 3 partidos a 10 rounds, cada uno en un mapa distinto, y pasa la pareja que gana 2. Semifinales y final no repiten mapas entre ellas.
+- Cada serie tiene 60 minutos, con los 10 de espera: los 2v2 a 10 rounds de los servers duran entre 6 y 11. Las semifinales parten a las 21:00 y la final, a las 22:00 (antes 21:35).
+- El calendario y las llaves muestran cómo va la serie mientras se juega y el marcador de cada partido, con enlace a Estadísticas. El mensaje con la clave trae los 3 mapas.
+- Modo torneo: `!torneo repetir` borra solo el último partido mientras la serie sigue, y `!torneo prueba serie` y `!torneo lunes serie` juegan una serie con bots.
+- El video «Así se juega el torneo» muestra la semifinal y la final al mejor de 3.
+
 **Torneo: repechaje del viernes para los que quedan sin pareja (`api/_lib/torneo.js`; `torneo.js?v=44`, `inscripcion.js?v=12` y `torneo.css` en `ultimo-round`)**
 - Lo pidió Enrique: en vez de pasar siempre a los mejores terceros, se guardan 1 o 2 cupos para las parejas nuevas, según cuántas sean.
 - Si alguien no llega, su pareja sale del grupo y pierde por W.O. lo que le queda. Su compañero espera otro hasta el viernes a las 18:00. La pareja nueva parte de cero; antes seguía con los puntos y partidos de una de las dos.

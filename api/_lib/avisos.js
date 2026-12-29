@@ -24,7 +24,7 @@ function horaMs(fecha, hora) {
 const partido = (m) => [m.fecha, m.hora, m.server, m.clave].join('|');
 function texto(m) {
   const dia = new Date(horaMs(m.fecha, m.hora)).toLocaleDateString('es-CL', { timeZone: 'America/Santiago', weekday: 'long', day: 'numeric', month: 'long' }), par = (P) => P.map((j) => j.n).join(' + ');
-  return `Tu partido del torneo: ${dia}, ${m.hora}\n${m.server} · ${m.fase}${m.mapa ? ' · mapa ' + m.mapa : ''}\n${par(m.rojo)} contra ${par(m.azul)}\n\nPara entrar, en la consola del juego:\n/password ${m.clave}${m.puerto ? `\n/connect ${HOST}:${m.puerto}` : ''}\n\nLa clave es solo para ustedes cuatro. Funciona cuando termina el partido anterior de ese server.`;
+  return `Tu partido del torneo: ${dia}, ${m.hora}\n${m.server} · ${m.fase}${m.mapas ? ' al mejor de 3 · mapas ' + m.mapas.join(', ') : m.mapa ? ' · mapa ' + m.mapa : ''}\n${par(m.rojo)} contra ${par(m.azul)}\n\nPara entrar, en la consola del juego:\n/password ${m.clave}${m.puerto ? `\n/connect ${HOST}:${m.puerto}` : ''}\n\nLa clave es solo para ustedes cuatro. Funciona cuando termina el partido anterior de ese server.`;
 }
 // Lo que le toca a cada jugador, listo para guardar con HSET
 function agenda(partidos) {
