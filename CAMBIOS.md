@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: los dos videos en la página (`torneo.js?v=40`, `torneo.css?v=26`, `torneos.html` y `torneo/administracion.html` en `ultimo-round`; `videos/` en `delta9quake-recursos`)**
+- Lo pidió Enrique. «Así se juega el torneo» (3:15) sale en la pestaña El torneo de `/torneos`, debajo de la inscripción. «Los servers en modo torneo» (3:00) sale en Ayuda admins, que solo ven los administradores.
+- Cada uno tiene botones para saltar a una parte. El video se baja recién cuando alguien lo pone.
+
 **Torneo: reglas del server al día y arreglo del modo torneo (`torneo.js?v=39` y `torneo/server/torneo.py` en `ultimo-round`)**
 - Lo pidió Enrique: las reglas de `/torneos` estaban desactualizadas. Las del server van ahora juntas en la caja «Reglas en el server», con ready, mano a mano, sin votaciones y salida al terminar. «Sin datos» habla de la calibración (niveles 3, 6 y 9) en vez de la prueba de 4 partidas.
 - Modo torneo: en el ensayo del lunes, un partido del Privado terminó 10-8 y no se registró. A minqlx le llegó un dato dañado, se reconectó y perdió el aviso del final. Ahora el resultado se toma también del mensaje original del juego, sin contarlo dos veces.
