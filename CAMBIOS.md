@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: repechaje del viernes para los que quedan sin pareja (`api/_lib/torneo.js`; `torneo.js?v=44`, `inscripcion.js?v=12` y `torneo.css` en `ultimo-round`)**
+- Lo pidió Enrique: en vez de pasar siempre a los mejores terceros, se guardan 1 o 2 cupos para las parejas nuevas, según cuántas sean.
+- Si alguien no llega, su pareja sale del grupo y pierde por W.O. lo que le queda. Su compañero espera otro hasta el viernes a las 18:00. La pareja nueva parte de cero; antes seguía con los puntos y partidos de una de las dos.
+- El viernes: 1 pareja nueva juega contra el mejor tercero que quedó fuera; 2 o 3, todas contra todas y pasa 1; 4 o más, dos grupos y pasan 2.
+- Cambian las reglas, «Cómo se juega», el calendario, las llaves, «Resultados», el calendario para el server, las claves y la simulación de los servers, donde se elige qué tan seguido falta la gente.
+- Al que quedó solo y a sus rivales ya no les llegan las claves de los partidos que no se van a jugar.
+
 **Torneo: la final es al mejor de 3 (`torneo.js`, `torneo/configurar.js` y `torneo/server/torneo.py` en `ultimo-round`; `api/_lib/torneo.js`)**
 - Lo decidió Enrique. Son hasta 3 partidos a 10 rounds, cada uno en un mapa distinto. Gana la pareja que gana 2.
 - Cambian las reglas, «Cómo se juega», el calendario (la final parte a las 21:35 y tiene reservado hasta las 23:00), las simulaciones, los resultados y el marcador a mano (2-0 o 2-1).

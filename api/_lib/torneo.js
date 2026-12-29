@@ -8,6 +8,7 @@
 //   El GET trae sorteo (parejas, grupos y calendario, sin claves) y resultados: las partidas 2v2 de stats.json entre dos parejas del torneo, guardadas aparte porque stats.json solo tiene las últimas.
 //   POST { accion: 'resultado', id, a, b, ra, rb, wo } · { accion: 'quitarresultado', id } → resultado a mano o W.O. de un partido del sorteo publicado. Manda sobre el de Estadísticas. Solo admins.
 //   POST { accion: 'falta', j, m } → el jugador j del sorteo no llegó al partido m · { accion: 'nueva', p, q } o { accion: 'nueva', p, x } → pareja nueva con dos que quedaron solos o con un suplente · { accion: 'deshacer' } → borra el último de esos cambios. Solo admins.
+//   Las parejas nuevas no toman el lugar de nadie: juegan el repechaje del viernes (se forman hasta las 18:00 de ese día) y de ahí salen 1 o 2 a las llaves.
 //   POST { accion: 'clave', partido } → manda en el momento la clave de un partido por el chat a los 4 que juegan (avisos.js) y les avisa al celular (push.js) → { enviados, faltan, sinAviso: los que no tienen avisos activados }. Las demás salen solas 10 minutos antes. Solo admins.
 //   El sorteo publicado no se toca (así cualquiera lo puede repetir): los cambios van aparte y el GET los trae ya aplicados en cambios.
 //   Con sesión, el GET trae equipos: en cuántos navegadores tiene los avisos activados (push.js). A un admin (?admin=1), av: 1 en cada inscrito que los tiene.
@@ -47,10 +48,10 @@ function limpiaPartidos(L) {
     return { fecha: m.fecha, hora: m.hora, server: texto(m.server, 30), puerto: Number.isInteger(m.puerto) && m.puerto > 1023 && m.puerto < 65536 ? m.puerto : null, fase: texto(m.fase, 30), clave: m.clave, mapa: m.mapa || null, rojo, azul }; });
   return R.includes(null) ? null : R;
 }
-function misPartidos(guardado, sh) {
+function misPartidos(guardado, sh, sirven = (p) => p) {
   let g; try { g = JSON.parse(guardado); } catch { g = null; } if (!g) return [];
   const hoy = noche(), dentro = (P) => P.some((j) => j.sh === sh), nom = (P) => P.map((j) => j.n);
-  return g.p.filter((m) => m.fecha >= hoy && (dentro(m.rojo) || dentro(m.azul)))
+  return sirven(g.p).filter((m) => m.fecha >= hoy && (dentro(m.rojo) || dentro(m.azul)))
     .sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.hora < '08' ? 1 : 0) - (b.hora < '08' ? 1 : 0) || a.hora.localeCompare(b.hora))
     .map((m) => ({ fecha: m.fecha, hora: m.hora, server: m.server, puerto: m.puerto, fase: m.fase, mapa: m.mapa || null, rojo: nom(m.rojo), azul: nom(m.azul), ...(m.fecha === hoy ? { clave: m.clave } : {}) }));
 }
@@ -73,30 +74,55 @@ function limpiaSorteo(S) {
 }
 // Partidas de Estadísticas entre dos parejas del torneo: { id, f: fecha, a, b: número de pareja, ra, rb }
 function buscaResultados(S, C) {
-  const de = new Map(), pon = (p, i) => de.set(p.map((k) => C.jugadores[k].sh).sort().join(), i); C.P.forEach((x, i) => { x.antes.forEach((a) => pon(a.p, i)); pon(x.p, i); });
+  const de = new Map(), pon = (p, i) => de.set(p.map((k) => C.jugadores[k].sh).sort().join(), i); C.P.forEach((x, i) => pon(x.p, i));
   const par = (E) => de.get(E.map((j) => j.sh).sort().join());
   return PARTIDAS.filter((m) => Date.parse(m.date) >= S.t && Date.parse(m.date) >= Date.parse(S.inicio) - 12 * 3600e3).map((m) => ({ id: m.id, f: m.date, a: par(m.red), b: par(m.blue), ra: m.scoreRed, rb: m.scoreBlue })).filter((r) => r.a != null && r.b != null);
 }
 
 // ===== Cambios de parejas: quién no llegó y qué parejas nuevas se armaron =====
-const ESPERA = 10 * 60e3, FALTA = 'falta', NUEVA = 'nueva';
+const FALTA = 'falta', NUEVA = 'nueva';
 // Hora real de un partido. Uno de las 00:30 es de la noche anterior, como en el plugin del server
 function horaDe(m) {
   const f = new Date(m.dia).toLocaleDateString('en-CA', { timeZone: 'America/Santiago' }), h = Date.parse(`${f}T${m.hora}:00Z`) + (m.hora < '08' ? 864e5 : 0);
   const local = new Date(h).toLocaleString('sv-SE', { timeZone: 'America/Santiago' }).replace(' ', 'T') + 'Z'; return h + (h - Date.parse(local));
 }
-// Cada pareja: p = [jugador, jugador] de hoy · antes: las que tuvo, hasta cuándo · solo / sale: quién quedó solo y quién no llegó · huecos: desde y hasta cuándo estuvo incompleta · fuera: desde cuándo ya no existe
+// El repechaje del viernes: juegan entre ellas las parejas que se armaron con jugadores que quedaron solos. Con 1, contra el mejor tercero que quedó fuera (B sale de las tablas);
+// con 2 o 3, todas contra todas y pasa 1; con 4 o más, dos grupos y pasa la primera de cada uno. ids: de la pareja más fuerte a la más débil. Va igual en torneo.js (ultimo-round).
+// Usa primero los últimos servers: los primeros quedan para los partidos de grupos atrasados.
+function repechaje(ids, c) {
+  const n = ids.length, [h, x] = c.desde.split(':').map(Number), srv = c.servers.map((y) => y.split(':')[0].trim()), M = [], ocup = [];
+  const pone = (g, A, B, desde) => { let k = desde; for (;; k++) { const o = ocup[k] = ocup[k] || []; if (o.filter((m) => m).length < srv.length && !o.some((m) => m.A === A || (B != null && m.B === A) || m.A === B || m.B === B)) break; }
+    const t = h * 60 + x + k * c.minutos, m = { fase: 'R', g, A, B, hora: String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'), srv: srv[srv.length - 1 - ocup[k].length] }; ocup[k].push(m); M.push(m); };
+  if (n === 1) pone(0, ids[0], null, 2);      // deja dos turnos para los atrasados: de ellos puede depender quién es el tercero
+  if (n < 2) return M;
+  const G = n < 4 ? [ids.slice()] : [ids.filter((y, k) => k % 4 === 0 || k % 4 === 3), ids.filter((y, k) => k % 4 === 1 || k % 4 === 2)], J = [];
+  G.forEach((L, g) => { if (L.length % 2) L.push(null); for (let j = 0; j < L.length - 1; j++) { for (let k = 0; k < L.length / 2; k++) { const A = L[k], B = L[L.length - 1 - k]; if (A != null && B != null) J.push([j, g, A, B]); } L.splice(1, 0, L.pop()); } });
+  J.sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([, g, A, B]) => pone(g, A, B, 0));
+  return M;
+}
+// Cuándo es el repechaje: el viernes del torneo. null si no hay (un ensayo de una noche, o unas llaves que se llenan solo con los dos primeros de cada grupo)
+function viernes(S, ini) {
+  const dia = new Date(Date.parse(S.inicio) + 4 * 864e5).toISOString(), corte = horaDe({ dia, hora: '18:00' });
+  return S.llave > 2 * S.grupos.length && Math.min(...S.partidos.map((m, k) => (m.fase === 'G' ? Infinity : ini[k]))) > horaDe({ dia, hora: S.cfg.desde }) ? { dia, corte } : null;
+}
+// Cada pareja: p = [jugador, jugador], no cambia nunca · fuera: desde qué hora ya no juega · sale / m: quién no llegó y a qué partido · solo: quién quedó esperando compañero · paso: la pareja nueva donde sigue · nueva: cuándo se formó
+// Las parejas nuevas van después de las del sorteo, y sus partidos después de los del sorteo.
 function aplica(S, E) {
-  const ini = S.partidos.map(horaDe), jugadores = S.jugadores.slice(), P = S.parejas.map((p) => ({ p: p.slice(), antes: [], solo: null, sale: null, huecos: [], fuera: null })), quienes = new Set();
-  const ult = (x) => x.huecos[x.huecos.length - 1];
-  E.forEach((e, k) => {
-    if (e.k === FALTA) { const x = P.find((y) => y.fuera == null && y.p.includes(e.j)); quienes.add(e.j);
-      if (x.solo == null) { x.sale = e.j; x.solo = x.p.find((j) => j !== e.j); x.huecos.push([ini[e.m], null]); x.orden = k; } else { x.fuera = ult(x)[0]; x.solo = null; } }
-    else { const x = P[e.p], q = e.q == null ? null : P[e.q]; if (e.x) jugadores.push(e.x);
-      x.antes.push({ p: x.p, hasta: e.t }); x.p = [x.solo, e.e]; x.solo = null; x.sale = null; ult(x)[1] = e.t;
-      if (q) { q.fuera = ult(q)[0]; q.solo = null; } }
+  const ini = S.partidos.map(horaDe), jugadores = S.jugadores.slice(), P = S.parejas.map((p) => ({ p: p.slice(), solo: null, sale: null, m: null, fuera: null, paso: null, nueva: null })), quienes = new Set(), V = viernes(S, ini);
+  const rep = () => { if (!V) return []; const sum = (i) => P[i].p.reduce((a, j) => a + jugadores[j].s, 0); return repechaje(P.map((x, i) => i).filter((i) => P[i].nueva).sort((a, b) => sum(b) - sum(a) || a - b), S.cfg).map((m, k) => ({ id: S.partidos.length + k, dia: V.dia, tarde: false, ...m })); };
+  const hora = (id) => (id < ini.length ? ini[id] : horaDe(rep()[id - ini.length] || { dia: V.dia, hora: S.cfg.desde }));
+  E.forEach((e) => {
+    if (e.k === FALTA) { const x = P.find((y) => (y.fuera == null || (y.solo === e.j && y.m === e.m)) && y.p.includes(e.j)); quienes.add(e.j); if (!x) return;
+      if (x.fuera == null) { x.fuera = hora(e.m); x.sale = e.j; x.m = e.m; x.solo = x.p.find((j) => j !== e.j); } else x.solo = null; }
+    else { if (e.x) jugadores.push(e.x); [e.p, e.q].forEach((i) => { if (i != null) { P[i].solo = null; P[i].paso = P.length; } });
+      P.push({ p: [e.s, e.e], solo: null, sale: null, m: null, fuera: null, paso: null, nueva: e.t }); }
   });
-  return { ini, jugadores, P, quienes };
+  const R = rep(); return { ini: [...ini, ...R.map(horaDe)], jugadores, P, quienes, rep: R, corte: V && V.corte };
+}
+// De los partidos mandados a los jugadores, los que siguen en pie: los de dos parejas que todavía juegan
+function vigentes(p, C) {
+  const par = (sh) => sh.sort().join(), V = new Set(C.P.filter((x) => x.fuera == null).map((x) => par(x.p.map((k) => C.jugadores[k].sh))));
+  return p.filter((m) => V.has(par(m.rojo.map((j) => j.sh))) && V.has(par(m.azul.map((j) => j.sh))));
 }
 
 async function api(req, res) {
@@ -129,12 +155,12 @@ async function api(req, res) {
     const nuevos = buscaResultados(S, C).filter((r) => !R.has(String(r.id))); if (nuevos.length) { await redis(['HSET', RESULT, ...nuevos.flatMap((r) => [String(r.id), JSON.stringify(r)])]); nuevos.forEach((r) => R.set(String(r.id), r)); }
     const pm = (await redis(['HGETALL', MANO])) || [], mano = {}; for (let i = 0; i < pm.length; i += 2) { const { por, ...x } = JSON.parse(pm[i + 1]); mano[pm[i]] = verAdmin ? { ...x, por } : x; }
     const yo = s ? C.jugadores.findIndex((j) => j.sh === huella(s.sid)) : -1, mio = yo < 0 || C.quienes.has(yo) ? -1 : C.P.findIndex((x) => x.fuera == null && x.p.includes(yo)), ver = (j) => verAdmin || conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f };
-    const cambios = E.length ? { ini: C.ini, extra: C.jugadores.slice(S.jugadores.length).map(ver), parejas: C.P.map(({ orden, ...x }) => x), lista: E.map((e) => ({ k: e.k, t: e.t, ...(e.k === FALTA ? { j: e.j, m: e.m } : { p: e.p, q: e.q, s: e.s, e: e.e }), ...(verAdmin ? { por: e.por } : {}) })) } : null;
-    return { sorteo: { ...S, jugadores: S.jugadores.map((j) => conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f }) }, resultados: [...R.values()].sort((x, y) => Date.parse(x.f) - Date.parse(y.f)), mano, cambios, afuera: yo >= 0 && C.quienes.has(yo), miPareja: mio < 0 ? null : mio }; };
-  const responde = async () => { const [{ L, estado, cierra }, guardado, sorteo, enlace, equipos] = await Promise.all([leer(), s ? redis(['GET', PARTIDOS]) : null, publico(), prueba && verAdmin ? leeEnlace() : null, s && !verAdmin ? redis(['HLEN', push.PUSH(avisos.codigo(s.sid))]) : 0]), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
+    const cambios = E.length ? { ini: C.ini, extra: C.jugadores.slice(S.jugadores.length).map(ver), parejas: C.P, rep: C.rep, corte: C.corte, lista: E.map((e) => ({ k: e.k, t: e.t, ...(e.k === FALTA ? { j: e.j, m: e.m } : { p: e.p, q: e.q, s: e.s, e: e.e }), ...(verAdmin ? { por: e.por } : {}) })) } : null;
+    return { sorteo: { ...S, jugadores: S.jugadores.map((j) => conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f }) }, resultados: [...R.values()].sort((x, y) => Date.parse(x.f) - Date.parse(y.f)), mano, cambios, afuera: yo >= 0 && C.quienes.has(yo), solo: yo >= 0 && !!C.corte && Date.now() < C.corte && C.P.some((x) => x.solo === yo), miPareja: mio < 0 ? null : mio, sirven: (p) => (E.length ? vigentes(p, C) : p) }; };
+  const responde = async () => { const [{ L, estado, cierra }, guardado, { sirven, ...sorteo }, enlace, equipos] = await Promise.all([leer(), s ? redis(['GET', PARTIDOS]) : null, publico(), prueba && verAdmin ? leeEnlace() : null, s && !verAdmin ? redis(['HLEN', push.PUSH(avisos.codigo(s.sid))]) : 0]), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
     const conAviso = verAdmin && L.length ? await tubo(L.map((x) => ['EXISTS', push.PUSH(avisos.codigo(x.id))])) : [];      // los admins ven quién tiene los avisos activados
     return fin(200, { ahora: Date.now(), abre: ABRE, cierra, estado, cupos: CUPOS, prueba, sesion: s ? { n: nombre(s.n), sh: huella(s.sid), admin } : null, yo: k < 0 ? null : k, inscritos: L.map((x, i) => (conAviso[i] ? { ...fila(x), av: 1 } : fila(x))), equipos: equipos || 0, ...(prueba && verAdmin ? { enlace } : {}), ...sorteo,
-      ...(guardado ? { partidos: sorteo.afuera ? [] : misPartidos(guardado, huella(s.sid)), ...(verAdmin ? { mandados: JSON.parse(guardado).t } : {}) } : {}) }); };
+      ...(guardado ? { partidos: sorteo.afuera ? [] : misPartidos(guardado, huella(s.sid), sirven), ...(verAdmin ? { mandados: JSON.parse(guardado).t } : {}) } : {}) }); };
   try {
     if (req.method === 'GET') return await responde();
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return fin(405, { error: 'Método no permitido.' }); }
@@ -182,38 +208,43 @@ async function api(req, res) {
     }
     if (accion === 'borrarsorteo') { await redis(['DEL', SORTEO, RESULT, MANO, CAMBIOS, PARTIDOS, AVISOS, RELOJ]); return await responde(); }
     if (accion === 'resultado' || accion === 'quitarresultado') {
-      const S = await leeSorteo(), m = S && Number.isInteger(c.id) ? S.partidos[c.id] : null; if (!m) return fin(404, { error: 'Ese partido no está en el sorteo publicado.' });
+      const S = await leeSorteo(), C = S && aplica(S, await leeCambios()), m = S && Number.isInteger(c.id) ? [...S.partidos, ...C.rep][c.id] : null; if (!m) return fin(404, { error: 'Ese partido no está en el sorteo publicado.' });
       if (accion === 'quitarresultado') { await redis(['HDEL', MANO, String(c.id)]); return await responde(); }
-      const par = (x) => Number.isInteger(x) && x >= 0 && x < S.parejas.length, r = (x) => Number.isInteger(x) && x >= 0 && x <= 30;
-      if (!par(c.a) || !par(c.b) || c.a === c.b || (m.fase === 'G' && (m.A !== c.a || m.B !== c.b))) return fin(400, { error: 'Las parejas no son las de ese partido. Actualiza la página.' });
-      if (!r(c.ra) || !r(c.rb) || (c.ra === c.rb && !(c.wo === true && c.ra === 0 && m.fase === 'G'))) return fin(400, { error: 'El marcador no sirve: tiene que ganar una pareja.' });
+      const par = (x) => Number.isInteger(x) && x >= 0 && x < C.P.length, grupo = m.fase === 'G' || m.fase === 'R', r = (x) => Number.isInteger(x) && x >= 0 && x <= 30;
+      if (!par(c.a) || !par(c.b) || c.a === c.b || (grupo && (m.A !== c.a || (m.B != null && m.B !== c.b)))) return fin(400, { error: 'Las parejas no son las de ese partido. Actualiza la página.' });
+      if (!r(c.ra) || !r(c.rb) || (c.ra === c.rb && !(c.wo === true && c.ra === 0 && grupo))) return fin(400, { error: 'El marcador no sirve: tiene que ganar una pareja.' });
       if (m.fase === 'F' && (Math.max(c.ra, c.rb) !== 2 || Math.min(c.ra, c.rb) > 1)) return fin(400, { error: 'La final es al mejor de 3: el marcador es 2-0 o 2-1.' });
       await redis(['HSET', MANO, String(c.id), JSON.stringify({ a: c.a, b: c.b, ra: c.ra, rb: c.rb, wo: c.wo === true, t: Date.now(), por: nombre(s.n) })]); return await responde();
     }
     if (accion === FALTA || accion === NUEVA || accion === 'deshacer') {
       const S = await leeSorteo(); if (!S) return fin(409, { error: 'Todavía no hay un sorteo publicado.' });
-      const E = await leeCambios(), { ini, jugadores, P } = aplica(S, E), t = Date.now(), ent = (x, n) => Number.isInteger(x) && x >= 0 && x < n; let e;
+      const E = await leeCambios(), { jugadores, P, rep, corte } = aplica(S, E), t = Date.now(), ent = (x, n) => Number.isInteger(x) && x >= 0 && x < n, cerrado = corte && t >= corte; let e;
       if (c.van !== E.length) return fin(409, { error: 'Otro admin hizo un cambio recién. Actualiza y revisa de nuevo.' });
-      if (accion === 'deshacer') { if (E.length) await redis(['RPOP', CAMBIOS]); const g = E.length && E[E.length - 1].k === FALTA ? await redis(['GET', PARTIDOS]) : null; if (g) { const J = aplica(S, E.slice(0, -1)), no = new Set([...J.quienes].map((j) => J.jugadores[j].sh)); await agenda(JSON.parse(g).p); if (no.size) await redis(['HDEL', AVISOS, ...no]); } return await responde(); }
+      const claves = async (L) => { const g = await redis(['GET', PARTIDOS]); if (g) await agenda(vigentes(JSON.parse(g).p, aplica(S, L))); };      // a los que ya no juegan un partido no les llega su clave
+      if (accion === 'deshacer') {
+        const u = E[E.length - 1]; if (!u) return await responde();
+        if (u.k === NUEVA && cerrado) return fin(409, { error: 'El repechaje quedó fijo el viernes a las 18:00: esa pareja ya no se puede deshacer.' });
+        await redis(['RPOP', CAMBIOS]); await claves(E.slice(0, -1)); return await responde();
+      }
       if (accion === FALTA) {
-        const i = ent(c.j, jugadores.length) ? P.findIndex((x) => x.fuera == null && x.sale !== c.j && x.p.includes(c.j)) : -1, m = ent(c.m, ini.length) ? S.partidos[c.m] : null;
-        if (i < 0 || !m || (m.fase === 'G' && m.A !== i && m.B !== i)) return fin(400, { error: 'Ese jugador no juega ese partido. Actualiza la página.' });
-        const a = P[i].antes[P[i].antes.length - 1]; if (a && ini[c.m] + ESPERA <= a.hasta) return fin(409, { error: 'Ese partido es de antes de que se armara la pareja nueva.' });
+        const i = ent(c.j, jugadores.length) ? P.findIndex((x) => (x.fuera == null || (x.solo === c.j && x.m === c.m)) && x.p.includes(c.j)) : -1, M = [...S.partidos, ...rep], m = ent(c.m, M.length) ? M[c.m] : null;
+        if (i < 0 || !m || ((m.fase === 'G' || (m.fase === 'R' && m.B != null)) && m.A !== i && m.B !== i)) return fin(400, { error: 'Ese jugador no juega ese partido. Actualiza la página.' });
+        if (m.fase === 'R' && !cerrado) return fin(409, { error: 'El repechaje queda fijo el viernes a las 18:00. Marca quién no llegó después de esa hora.' });
         e = { k: FALTA, j: c.j, m: c.m };
       } else {
-        if (t >= Math.min(...S.partidos.map((m, k) => m.fase === 'G' ? Infinity : ini[k]))) return fin(409, { error: 'Ya empezaron las llaves: no se arman parejas nuevas.' });
+        if (!corte) return fin(409, { error: 'Este torneo no tiene repechaje: no se arman parejas nuevas.' });
+        if (cerrado) return fin(409, { error: 'Las parejas nuevas se arman hasta el viernes a las 18:00.' });
         const solo = (i) => ent(i, P.length) && P[i].solo != null; if (!solo(c.p)) return fin(400, { error: 'Ese jugador ya no está solo. Actualiza la página.' });
         if (c.q != null) { if (!solo(c.q) || c.q === c.p) return fin(400, { error: 'Ese jugador ya no está solo. Actualiza la página.' });
-          // sigue la pareja del que quedó solo primero
-          const [p, q] = [c.p, c.q].sort((a, b) => P[a].huecos[P[a].huecos.length - 1][0] - P[b].huecos[P[b].huecos.length - 1][0] || P[a].orden - P[b].orden); e = { k: NUEVA, p, q, s: P[p].solo, e: P[q].solo };
+          e = { k: NUEVA, p: c.p, q: c.q, s: P[c.p].solo, e: P[c.q].solo };
         } else {
           const x = c.x || {}, usado = jugadores.findIndex((j) => j.sh === x.sh), { L } = await leer();
-          if (!L.some((y) => huella(y.id) === x.sh) || (usado >= 0 && P.some((y) => y.p.includes(usado) || y.antes.some((a) => a.p.includes(usado))))) return fin(400, { error: 'Ese suplente no está inscrito o ya jugó en una pareja.' });
+          if (!L.some((y) => huella(y.id) === x.sh) || (usado >= 0 && P.some((y) => y.p.includes(usado)))) return fin(400, { error: 'Ese suplente no está inscrito o ya jugó en una pareja.' });
           if (![x.s, x.f].every((v) => Number.isFinite(v) && v >= 0 && v <= 2000)) return fin(400, { error: 'Ese suplente todavía no tiene skill. Pónselo en «Inscritos reales».' });
           e = { k: NUEVA, p: c.p, q: null, s: P[c.p].solo, e: usado >= 0 ? usado : jugadores.length, ...(usado >= 0 ? {} : { x: { n: nombre(x.n), sh: x.sh, s: x.s, f: x.f } }) };
         }
       }
-      await redis(['RPUSH', CAMBIOS, JSON.stringify({ ...e, t, por: nombre(s.n) })]); if (e.k === FALTA) await redis(['HDEL', AVISOS, jugadores[e.j].sh]);      // al que quedó fuera no le llegan más claves
+      e = { ...e, t, por: nombre(s.n) }; await redis(['RPUSH', CAMBIOS, JSON.stringify(e)]); if (e.k === FALTA) await claves([...E, e]);
       return await responde();
     }
     if (accion === 'partidos') {
@@ -239,4 +270,4 @@ async function api(req, res) {
     return fin(400, { error: 'Acción desconocida.' });
   } catch { return fin(502, { error: 'No se pudo guardar o leer. Intenta de nuevo.' }); }
 }
-module.exports = { api, esAdmin };
+module.exports = { api, esAdmin, repechaje, aplica };
