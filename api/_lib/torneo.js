@@ -187,6 +187,7 @@ async function api(req, res) {
       const par = (x) => Number.isInteger(x) && x >= 0 && x < S.parejas.length, r = (x) => Number.isInteger(x) && x >= 0 && x <= 30;
       if (!par(c.a) || !par(c.b) || c.a === c.b || (m.fase === 'G' && (m.A !== c.a || m.B !== c.b))) return fin(400, { error: 'Las parejas no son las de ese partido. Actualiza la página.' });
       if (!r(c.ra) || !r(c.rb) || (c.ra === c.rb && !(c.wo === true && c.ra === 0 && m.fase === 'G'))) return fin(400, { error: 'El marcador no sirve: tiene que ganar una pareja.' });
+      if (m.fase === 'F' && (Math.max(c.ra, c.rb) !== 2 || Math.min(c.ra, c.rb) > 1)) return fin(400, { error: 'La final es al mejor de 3: el marcador es 2-0 o 2-1.' });
       await redis(['HSET', MANO, String(c.id), JSON.stringify({ a: c.a, b: c.b, ra: c.ra, rb: c.rb, wo: c.wo === true, t: Date.now(), por: nombre(s.n) })]); return await responde();
     }
     if (accion === FALTA || accion === NUEVA || accion === 'deshacer') {

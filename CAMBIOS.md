@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: la final es al mejor de 3 (`torneo.js`, `torneo/configurar.js` y `torneo/server/torneo.py` en `ultimo-round`; `api/_lib/torneo.js`)**
+- Lo decidió Enrique. Son hasta 3 partidos a 10 rounds, cada uno en un mapa distinto. Gana la pareja que gana 2.
+- Cambian las reglas, «Cómo se juega», el calendario (la final parte a las 21:35 y tiene reservado hasta las 23:00), las simulaciones, los resultados y el marcador a mano (2-0 o 2-1).
+- Modo torneo: entre un partido y otro cambia el mapa, no sale nadie y la clave es la misma. Falta instalar esta versión en los 4 servers.
+- Falta rehacer la escena de la final en el video.
+
 **Torneo: las reglas de la calibración calzan con `!calibracion` (`torneo.js` en `ultimo-round`)**
 - Decían que había que ganarle al bot en los niveles 3, 6 y 9. El comando baja un nivel si pierdes y se pasa al ganar en 3 niveles distintos, con un solo intento. Enrique aprobó el texto nuevo.
 
