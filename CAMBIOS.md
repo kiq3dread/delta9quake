@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: fechas y horarios de las simulaciones (`torneo.js?v=35`, `torneo/administracion.html` en `ultimo-round`)**
+- Lo pidió Enrique. En «Simulaciones › Fechas y horarios» se cambia la fecha de cada uno de los 7 días, la hora del primer partido, el último inicio en grupos, el final de la noche y los minutos por partido.
+- Vale solo para las simulaciones de ese navegador. El torneo real, sus reglas y Ajustes no cambian: al llevar la lista real al sorteo vuelven sus fechas.
+- «Inscribir 60 jugadores» ahora dice «Inscribir jugadores».
+
 **Torneo: la clave de cada partido llega por el chat, y Chat, Discord y Reclutamiento en todas las páginas (`api/_lib/avisos.js` nuevo, `api/_lib/chat.js`, `api/_lib/torneo.js`, `chat.js` v8, `discord.js` v6, `coach.html`; `torneos.html`, `torneo/administracion.html`, `simulador/simulador.html`, `torneo.js` e `inscripcion.js` en `ultimo-round`)**
 - Lo pidió Enrique. «Torneo Δ9» le manda un privado con la clave a cada uno de los 4 que juegan, 10 minutos antes. Un admin la puede mandar en el momento con «Enviar clave».
 - No hay tarea cada minuto en Vercel gratis: la entrega sale cuando la página del jugador avisa que está abierta (cada 1 o 2 minutos). Si no tiene ninguna página del sitio abierta, le llega al volver, hasta 25 minutos después de la hora.
