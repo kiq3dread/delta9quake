@@ -4,6 +4,17 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Avisos de mensajes privados con la página cerrada, y dentro de Quake (`api/_lib/push.js` y `sw.js` nuevos, `manifest.webmanifest`, `chat.js` v9, `api/_lib/chat.js`, `api/_lib/online.js`; `torneo/server/avisos_chat.py` en `ultimo-round`)**
+- Lo pidió Enrique. En «Privados» se activa «Avisarme si me escriben»: llega «kikedread quiere comunicarse contigo» al PC o al celular, con el botón Responder que abre esa conversación (`/?privado=<código>`).
+- No se hizo por Steam: Valve no permite manejar cuentas con bots, y el bot tendría que ser amigo de cada jugador.
+- En los servers sale en el chat del juego, solo a esa persona: `<SERVER> kikedread quiere comunicarse contigo desde el chat de delta9quake.com`. Va en Multi-Mod, Multi-Mod 2, Multi-Mod 3 y Privado. En Bot Training no. Los bots y los mensajes automáticos del torneo no cuentan.
+- Dice quién escribe, nunca qué. Máximo uno cada 10 minutos por conversación, ninguno si la persona tiene la página a la vista o bloqueó a quien escribe.
+- No hay que configurar nada en Vercel: la llave que firma los avisos sale de `SESSION_SECRET`. Quake usa la clave del servidor online (`X-D9-Clave`).
+- En iPhone funciona solo con la página agregada a la pantalla de inicio (por eso el manifiesto).
+
+**Chat: el logo de Delta 9 de arriba, casi al doble (`chat.js` v9, `img/thc-icon-224.webp`)**
+- Lo pidió Enrique: se veía muy chico.
+
 **Portada: el cartel de la Temporada 1 del Bot Training, más alto y animado (`temporada.js` nuevo, `index.html`)**
 - Lo pidió Enrique. A la derecha, un jugador sube los 12 escalones y enciende la insignia de cada uno mientras D-AI-bot9 lo estudia desde arriba; al llegar lo vence y parte otro personaje.
 - A la izquierda, una barra muestra cuánto va de la temporada y «Entrar al desafío» pasa a ser un botón.

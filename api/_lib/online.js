@@ -28,12 +28,14 @@ async function redis(cmd) {
 const cuerpo = (req) => { try { return typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}; } catch { return {}; } };
 const fin = (res, code, obj) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'private, no-store'); res.end(JSON.stringify(obj)); };
 
+// ¿Lo pide el PC de los servers? También lo usa el aviso dentro de Quake (push.js)
+const esDelPc = (req) => crypto.timingSafeEqual(crypto.createHash('sha256').update(String(req.headers['x-d9-clave'] || '')).digest(), Buffer.from(HUELLA_CLAVE, 'hex'));
+
 async function direccion(req, res) {
   try {
     if (req.method === 'GET') return fin(res, 200, { url: (await redis(['GET', URL_K])) || null });
     if (req.method !== 'POST') return fin(res, 405, { error: 'método no permitido' });
-    const got = crypto.createHash('sha256').update(String(req.headers['x-d9-clave'] || '')).digest(), good = Buffer.from(HUELLA_CLAVE, 'hex');
-    if (!crypto.timingSafeEqual(got, good)) return fin(res, 403, { error: 'clave incorrecta' });
+    if (!esDelPc(req)) return fin(res, 403, { error: 'clave incorrecta' });
     const url = String(cuerpo(req).url || '');
     if (!TUNEL.test(url)) return fin(res, 400, { error: 'dirección no válida' });
     await redis(['SET', URL_K, url, 'EX', 600]);
@@ -57,4 +59,4 @@ async function ficha(req, res, s, sh) {          // s: la sesión (readSession) 
   } catch { return fin(res, 502, { error: 'no se pudo guardar o leer' }); }
 }
 
-module.exports = { direccion, ficha };
+module.exports = { direccion, ficha, esDelPc };

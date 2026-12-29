@@ -4,6 +4,8 @@
    El icono del clan, arriba, abre un menú oculto con quién se conectó hoy (los mismos que aceptan aparecer en Conectados).
    Tiene globos de mensaje, «Conectados» (quién tiene alguna página del sitio abierta
    con sesión de Steam; cada uno puede ocultarse), mensajes privados con bloqueo y un panel de emojis por categorías.
+   En «Privados» cada uno puede activar los avisos: le llega «X quiere comunicarse contigo» con el botón Responder aunque tenga la página
+   cerrada (los muestra sw.js, los manda api/_lib/push.js). El botón abre la página con ?privado=<código> y entra directo a esa conversación.
    Todo sale de /api/peleas?chat=… (ver api/_lib/chat.js). Los iconos son dibujos propios: en el mensaje viajan como :rl: y aquí
    se cambian por el dibujo; para agregar uno, suma una línea a ICONOS. Los emojis viajan tal cual (lista en EMOJIS).
    No aparece en la ventana pequeña del simulador (?mini=1) ni mientras se juega en /jugar. */
@@ -92,12 +94,12 @@
 .dc9{position:fixed;left:12px;bottom:12px;z-index:9000;display:flex;flex-direction:column;width:350px;height:min(540px,calc(100dvh - 90px));overflow:hidden;border:1px solid var(--line2);border-radius:12px;background:var(--fondo);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 44px -14px rgba(0,0,0,.85)}
 .dc9[hidden],#d9chat.abierto .dc9-tab{display:none}
 .dc9-h{flex:none;background:var(--barra);border-bottom:1px solid var(--line)}
-.dc9-top{display:flex;align-items:center;gap:.55rem;min-height:50px;padding:.3rem .3rem .3rem .75rem}
+.dc9-top{display:flex;align-items:center;gap:.55rem;min-height:50px;padding:.3rem .3rem .3rem .6rem}
 .d9k-cara{flex:none;display:grid;place-items:center}.d9k-cara>.dci{width:26px;height:26px}
-.d9k-cara .d9k-clan{display:grid;place-items:center;width:48px;height:40px;margin-left:-.3rem;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
-.d9k-clan img{display:block;width:44px;height:auto;transition:transform .15s,filter .15s}
-.d9k-clan:hover img,.d9k-clan[aria-expanded="true"] img{transform:scale(1.07);filter:drop-shadow(0 0 5px rgba(74,222,107,.75))}
-.dc9-hoy{position:absolute;left:8px;right:8px;top:54px;z-index:3;max-height:min(330px,calc(100% - 64px));overflow-y:auto;overscroll-behavior:contain;padding:.15rem .35rem .4rem;border:1px solid var(--line2);border-radius:10px;background:#12151a;box-shadow:0 14px 30px -8px rgba(0,0,0,.9);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.d9k-cara .d9k-clan{display:grid;place-items:center;width:88px;height:70px;margin-left:-.2rem;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
+.d9k-clan img{display:block;width:84px;height:auto;transition:transform .15s,filter .15s}
+.d9k-clan:hover img,.d9k-clan[aria-expanded="true"] img{transform:scale(1.04);filter:drop-shadow(0 0 5px rgba(74,222,107,.75))}
+.dc9-hoy{position:absolute;left:8px;right:8px;top:80px;z-index:3;max-height:min(330px,calc(100% - 90px));overflow-y:auto;overscroll-behavior:contain;padding:.15rem .35rem .4rem;border:1px solid var(--line2);border-radius:10px;background:#12151a;box-shadow:0 14px 30px -8px rgba(0,0,0,.9);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
 .dc9-hoy[hidden]{display:none}
 .dc9-hoy .dc9-u{padding:.35rem .4rem}.dc9-hoy .dc9-u .d9k-av{width:34px;height:34px;font-size:14px}
 .dc9-hoy .dc9-u.d9k-yo{cursor:default}.dc9-hoy .dc9-u.d9k-yo:hover{background:none}
@@ -182,6 +184,12 @@
 .dc9-yo input{width:34px;height:20px;margin:0;appearance:none;-webkit-appearance:none;border-radius:10px;background:var(--line2);position:relative;cursor:pointer;transition:background .15s}
 .dc9-yo input::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
 .dc9-yo input:checked{background:var(--v)}.dc9-yo input:checked::after{transform:translateX(14px)}
+.dc9-yo.d9k-avi>svg{flex:none;width:24px;height:24px;color:var(--oro)}.dc9-yo.d9k-avi>div{flex:1;min-width:0}.dc9-yo.d9k-avi b{display:block;font:600 13.5px Inter,system-ui,sans-serif;color:#fff}.dc9-yo.d9k-avi small{display:block;font-size:12.5px;line-height:1.35;color:var(--gris)}
+.dc9-yo input:disabled{opacity:.5;cursor:default}
+.dc9-q{display:flex;align-items:center;gap:.5rem;margin:0 0 .4rem;padding:.35rem .3rem .35rem .6rem;border:1px solid rgba(255,176,32,.4);border-radius:9px;background:rgba(255,176,32,.09);font-size:13px;color:#ecebe7}.dc9-q[hidden]{display:none}
+.dc9-q>svg{flex:none;width:19px;height:19px;color:var(--oro)}.dc9-q span{flex:1;min-width:0;line-height:1.3}
+.dc9-q button{flex:none;min-height:32px;padding:.3rem .75rem;border:0;border-radius:7px;background:var(--oro);color:#14171c;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer}.dc9-q button:disabled{opacity:.6}
+.dc9-q .d9k-no{display:grid;place-items:center;width:32px;padding:0;background:none;color:var(--gris)}.dc9-q .d9k-no svg{width:12px;height:12px}
 .dc9-sub{margin:.6rem .5rem .25rem;font:600 12px var(--disp);color:var(--gris);text-transform:uppercase;letter-spacing:.06em}
 .dc9-n{position:absolute;right:12px;bottom:100%;transform:translateY(-10px);display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line2);border-radius:9px;background:rgba(25,29,35,.94);color:#ecebe7;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer}
 .dc9-n:hover{border-color:var(--oro)}
@@ -246,7 +254,8 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   const RELOJ = svg('<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>');
   const VISTO = '<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5.5 4.5 8.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ABAJO = svg('<path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>');
-  const CLAN = '<button type="button" class="d9k-clan" aria-label="Quién se conectó" title="Quién se conectó" aria-expanded="false" aria-controls="dc9-hoy"><img src="/img/thc-icon-112.webp" width="44" height="35" alt=""></button>';
+  const CAMPANA = svg('<path d="M12 3a6 6 0 0 0-6 6v4.2L4.2 17h15.6L18 13.2V9a6 6 0 0 0-6-6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.8 20a2.4 2.4 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>');
+  const CLAN = '<button type="button" class="d9k-clan" aria-label="Quién se conectó" title="Quién se conectó" aria-expanded="false" aria-controls="dc9-hoy"><img src="/img/thc-icon-224.webp" width="84" height="67" alt=""></button>';
   const raiz = document.createElement('div'); raiz.id = 'd9chat';
   raiz.innerHTML = `<button type="button" class="dc9-tab" aria-label="Abrir el chat" title="Chat de la página">${GLOBO}<span>Chat</span><b hidden></b></button>
 <section class="dc9" role="dialog" aria-label="Chat de Delta 9" data-v="general" hidden>
@@ -272,6 +281,51 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   const leidos = json('d9chat-leidos', {}), fuera = new Set();                    // leidos: hasta cuándo leí cada privado · fuera: borrados que la caché todavía puede traer
   const oculto = () => memo('d9chat-oculto') === '1';
   const logueado = () => !!(YO && YO.logged);
+
+  // ===== Avisos con la página cerrada =====
+  const PIDE = /^[0-9a-f]{12}$/.exec(new URLSearchParams(location.search).get('privado') || '');      // se llega así desde el botón Responder de un aviso
+  const PUEDE = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const IPHONE = !PUEDE && /iPhone|iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;      // Safari los da solo con la página agregada a la pantalla de inicio
+  let AVI = false, aviVa = false, aviFalla = '';                                  // activados aquí · activándose · qué salió mal
+  const suscripcion = async () => { const r = await navigator.serviceWorker.getRegistration('/'); return r ? r.pushManager.getSubscription() : null; };
+  const bytes = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const mismaLlave = s => { const k = s.options && s.options.applicationServerKey; return !k || String(new Uint8Array(k)) === String(bytes(YO.llave)); };
+  async function suscribir() {                                                    // anota este navegador; se repite cada semana por si el navegador cambió su dirección
+    const r = await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready;
+    let s = await r.pushManager.getSubscription(); if (s && !mismaLlave(s)) { await s.unsubscribe(); s = null; }
+    s = s || await r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: bytes(YO.llave)});
+    const k = s.toJSON().keys, x = await manda({avisos: {e: s.endpoint, p: k.p256dh, a: k.auth}}); if (x.error) throw new Error(x.error);
+    memo('d9chat-avisos', JSON.stringify({u: YO.u, t: Date.now()})); AVI = true;
+  }
+  async function activarAvisos(si) {
+    if (aviVa) return; aviVa = true; aviFalla = ''; pintar(true); avisoDm();
+    try {
+      if (!si) { const s = await suscripcion(); AVI = false; memo('d9chat-avisos', null); if (s) { await manda({sinavisos: s.endpoint}); await s.unsubscribe(); } }
+      else if (await Notification.requestPermission() === 'granted') await suscribir();
+      else if (Notification.permission !== 'denied') aviFalla = 'Falta que aceptes el permiso que muestra el navegador.';
+    } catch { aviFalla = navigator.brave ? 'Brave los trae apagados: Configuración › Privacidad › «Usar los servicios de Google para mensajes push».' : 'Este navegador no dejó activarlos. Intenta de nuevo.'; }
+    aviVa = false; pintar(true); avisoDm();
+  }
+  async function revisarAvisos() {                                                // al saber quién entró
+    const g = json('d9chat-avisos', null); if (!PUEDE || !g || !logueado()) return;
+    try {
+      const s = await suscripcion();
+      if (g.u !== YO.u) { memo('d9chat-avisos', null); if (s) await s.unsubscribe(); }      // entró otra persona en este navegador: no le tocan los avisos de la anterior
+      else if (Notification.permission === 'granted') { if (!s || !mismaLlave(s) || Date.now() - g.t > 7 * 864e5) await suscribir(); AVI = true; }
+      pintar(true); avisoDm();
+    } catch { /* se intenta la próxima vez */ }
+  }
+  function filaAvisos() {                                                         // arriba de «Privados»
+    if (!PUEDE && !IPHONE || !YO.llave) return '';
+    const no = PUEDE && Notification.permission === 'denied';
+    const t = IPHONE ? 'En iPhone: toca Compartir, «Agregar a inicio», y abre la página desde ahí.' : no ? 'Los bloqueaste en este navegador. Se permiten en el candado, junto a la dirección.' : aviFalla || (AVI ? 'Activados en este navegador.' : 'Aunque tengas la página cerrada.');
+    return `<div class="dc9-yo d9k-avi">${CAMPANA}<div><b>Avisarme si me escriben</b><small>${t}</small></div>${IPHONE || no ? '' : `<label><input type="checkbox" class="d9k-avis"${AVI ? ' checked' : ''}${aviVa ? ' disabled' : ''} aria-label="Avisarme si me escriben"></label>`}</div>`;
+  }
+  function avisoDm() {                                                            // en una conversación, a quien no los ha activado
+    const c = pie.querySelector('.dc9-q'); if (!c) return;
+    c.hidden = !(PUEDE && YO.llave && !AVI && Notification.permission !== 'denied' && memo('d9chat-avisos-no') !== '1');
+    c.querySelector('span').textContent = aviFalla || '¿Te avisamos cuando te responda?'; c.querySelector('button').disabled = aviVa;
+  }
 
   // ===== Pintar =====
   const dia = t => { const d = new Date(t).toDateString(), a = new Date(); if (d === a.toDateString()) return 'Hoy'; a.setDate(a.getDate() - 1); return d === a.toDateString() ? 'Ayer' : new Date(t).toLocaleDateString('es-CL', {day: 'numeric', month: 'long'}); };
@@ -382,8 +436,8 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
     if (!menuHoy.hidden) pintarHoy(falla);
   }
   function privadosHtml() {
-    if (!CONV.length) return `<div class="dc9-v">${SOBRE.replace('width="15" height="15"', 'width="38" height="38"')}<br><br>No tienes mensajes privados.<br>Abre <b>Conectados</b> o toca ✉ junto a un nombre del general.</div>`;
-    return CONV.map(c => {
+    if (!CONV.length) return filaAvisos() + `<div class="dc9-v">${SOBRE.replace('width="15" height="15"', 'width="38" height="38"')}<br><br>No tienes mensajes privados.<br>Abre <b>Conectados</b> o toca ✉ junto a un nombre del general.</div>`;
+    return filaAvisos() + CONV.map(c => {
       const nuevo = c.de !== YO.u && c.t > (leidos[c.u] || 0);
       return `<button type="button" class="dc9-u" data-u="${esc(c.u)}">${foto(c, enLinea(c.u))}<span class="d9k-tx"><span><b>${esc(c.n || 'Jugador de Steam')}</b>${insignia(c)}</span><small>${c.de === YO.u ? 'Tú: ' : ''}${conIconos(c.m)}</small></span><aside>${cuando(c.t)}${nuevo ? '<span class="d9k-b">1</span>' : ''}</aside></button>`;
     }).join('');
@@ -406,7 +460,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
       return;
     }
     if (!logueado()) {
-      const vuelve = encodeURIComponent((location.pathname + (/[?&]prueba=/.test(location.search) ? location.search : '') + location.hash).replace(/,/g, '%2C'));      // el login no acepta comas sueltas
+      const vuelve = encodeURIComponent((location.pathname + (/[?&](?:prueba|privado)=/.test(location.search) ? location.search : '') + location.hash).replace(/,/g, '%2C'));      // el login no acepta comas sueltas
       pie.innerHTML = `<a class="dc9-s" href="/api/steam/login?next=${vuelve}">${STEAM}Entrar con Steam para escribir</a><p class="dc9-a">Todos ven tu nombre y tu foto de Steam.</p>`;
       $('.dc9-s').onclick = () => { try { sessionStorage.setItem('d9chat', '1'); } catch { /* al volver no se abre solo */ } };
       return;
@@ -416,9 +470,10 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
       pie.innerHTML = `<div class="dc9-bl">La bloqueaste: no puede escribirte. <button type="button" class="d9k-desb">Desbloquear</button></div><p class="dc9-e" role="alert" hidden></p>`;
       $('.d9k-desb').onclick = () => bloquear(false); return;
     }
-    pie.innerHTML = `<p class="dc9-e" role="alert" hidden></p><div class="dc9-i" id="dc9-i" hidden></div>
+    pie.innerHTML = `${VISTA === 'dm' ? `<div class="dc9-q" hidden>${CAMPANA}<span></span><button type="button">Activar</button><button type="button" class="d9k-no" aria-label="Ahora no" title="Ahora no">${CERRAR}</button></div>` : ''}<p class="dc9-e" role="alert" hidden></p><div class="dc9-i" id="dc9-i" hidden></div>
 <form class="dc9-f"><div class="d9k-cj"><button type="button" class="d9k-ic" aria-label="Emojis e iconos" title="Emojis e iconos" aria-expanded="false" aria-controls="dc9-i">${CARITA}</button><input type="text" maxlength="${LARGO}" autocomplete="off" enterkeyhint="send" placeholder="${VISTA === 'dm' ? 'Mensaje privado…' : 'Mensaje…'}" aria-label="Escribe un mensaje"></div><button type="submit" class="d9k-env" aria-label="Enviar" title="Enviar" disabled>${AVION}</button></form>`;
     const f = $('.dc9-f'), inp = f.querySelector('input'), env = $('.d9k-env'), ic = $('.d9k-ic'), panel = $('.dc9-i');
+    if (VISTA === 'dm') { const [si, no] = pie.querySelectorAll('.dc9-q button'); si.onclick = () => activarAvisos(true); no.onclick = () => { memo('d9chat-avisos-no', '1'); avisoDm(); }; avisoDm(); }
     let va = false;
     const listo = () => { env.disabled = va || !inp.value.trim(); };
     const emojis = si => {
@@ -525,7 +580,11 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
     if (abierto && logueado()) rVivos = setTimeout(async () => { await traerVivos(); programar(); }, VISTA === 'vivos' ? 20000 : 60000);
   }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { clearTimeout(reloj); clearTimeout(rVivos); clearTimeout(rLatido); return; }
+    if (document.hidden) {
+      clearTimeout(reloj); clearTimeout(rVivos); clearTimeout(rLatido);
+      if (logueado()) try { navigator.sendBeacon(URL_CHAT, new Blob(['{"chao":1}'], {type: 'application/json'})); } catch { /* el servidor lo nota solo a los 2 minutos */ }      // dejé de mirar: desde ahora me pueden avisar
+      return;
+    }
     (abierto && VISTA === 'dm' ? traerDm() : traer()).then(programar); if (memo('d9chat-yo') === '1') latido();
   });
 
@@ -567,7 +626,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
       try { const r = await fetch('/api/peleas?chat=yo', {credentials: 'same-origin'}); if (r.ok) j = await r.json(); } catch { /* otra vez */ }
       if (j) break;
     }
-    DUDA = !j; YO = j || {logged: false}; if (j) memo('d9chat-yo', YO.logged ? '1' : null);      // si no respondió, lo que se sabía queda como estaba
+    DUDA = !j; YO = j || {logged: false}; if (YO.logged) revisarAvisos(); if (j) memo('d9chat-yo', YO.logged ? '1' : null);      // si no respondió, lo que se sabía queda como estaba
     return YO;
   }
   async function abrir() {
@@ -586,7 +645,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   caja.addEventListener('click', e => { if (!menuHoy.hidden && !e.target.closest('.dc9-hoy, .d9k-clan')) verHoy(false); });
   menuHoy.addEventListener('click', e => { const r = e.target.closest('[data-rango]'); if (r) { RANGO = r.dataset.rango; pintarHoy(); $(`[data-rango="${RANGO}"]`)?.focus(); return; } const b = e.target.closest('button.dc9-u'); if (b) { const x = persona(b.dataset.u); if (x) abrirDm({...x, u: b.dataset.u}); } });
   lista.addEventListener('scroll', () => { if (alFinal()) nuevos.hidden = true; }, {passive: true});
-  lista.addEventListener('change', e => { if (e.target.classList.contains('d9k-vis')) { memo('d9chat-oculto', e.target.checked ? null : '1'); latido(); setTimeout(traerVivos, 600); } });
+  lista.addEventListener('change', e => { if (e.target.classList.contains('d9k-avis')) return activarAvisos(e.target.checked); if (e.target.classList.contains('d9k-vis')) { memo('d9chat-oculto', e.target.checked ? null : '1'); latido(); setTimeout(traerVivos, 600); } });
   lista.addEventListener('click', async e => {
     const pm = e.target.closest('.d9k-pm, .dc9-u'); if (pm) { const x = persona(pm.dataset.u); return abrirDm(x ? {...x, u: pm.dataset.u} : null); }
     const b = e.target.closest('.d9k-del'); if (!b) return;
@@ -604,10 +663,17 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   try { if (!sessionStorage.getItem('d9visita')) { sessionStorage.setItem('d9visita', '1'); fetch('/api/peleas?chat=1', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: '{"visita":1}'}).catch(() => {}); } } catch { /* nada */ }
 
   let volvio = false; try { volvio = sessionStorage.getItem('d9chat') === '1'; sessionStorage.removeItem('d9chat'); } catch { /* nada */ }
-  if (volvio) abrir(); else setTimeout(() => traer().then(programar), 2500);
+  const irA = async u => { await abrir(); if (logueado()) abrirDm({...persona(u), u}); };      // directo a la conversación con alguien
+  if (PUEDE) navigator.serviceWorker.addEventListener('message', e => {
+    const d = e.data || {}; if (d.d9 === 'privado') { if (logueado()) latido(); } else if (d.d9 === 'abrir') { if (/^[0-9a-f]{12}$/.test(d.u)) irA(d.u); else abrir(); }
+  });
+  if (PIDE) irA(PIDE[0]).then(() => { if (logueado()) { const q = new URLSearchParams(location.search); q.delete('privado'); history.replaceState(history.state, '', location.pathname + (q.size ? '?' + q : '') + location.hash); } });      // sin sesión queda en la dirección, para seguir después de entrar con Steam
+  else if (volvio) abrir(); else setTimeout(() => traer().then(programar), 2500);
   // con sesión de Steam aparece en Conectados y le llegan los avisos de privados aunque no abra el chat. Se pregunta si hay sesión
   // siempre que la vez anterior la había, y si no, una vez por pestaña (y de nuevo al tocar cualquier botón de entrar con Steam)
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href*="/api/steam/login"]')) try { sessionStorage.removeItem('d9chat-revisado'); } catch { /* nada */ } }, true);
+  // al cerrar la sesión, este navegador deja de recibir avisos
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href*="/api/steam/logout"]') && memo('d9chat-avisos')) { memo('d9chat-avisos', null); if (PUEDE) suscripcion().then(s => { if (s) { manda({sinavisos: s.endpoint}); s.unsubscribe(); } }).catch(() => {}); } }, true);
   let revisar = memo('d9chat-yo') === '1';
   try { if (!sessionStorage.getItem('d9chat-revisado')) { revisar = true; sessionStorage.setItem('d9chat-revisado', '1'); } } catch { /* nada */ }
   if (revisar) setTimeout(async () => { if (!logueado()) await quienSoy(); if (logueado()) latido(); }, 3000);

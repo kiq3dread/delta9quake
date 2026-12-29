@@ -1,7 +1,7 @@
 // Chat del sitio (chat.js). Lo atiende api/peleas.js cuando la dirección trae ?chat=…: el plan gratis de Vercel admite
 // 12 funciones por publicación y ya hay 12, por eso no tiene un archivo propio en /api.
 //   GET  /api/peleas?chat=1   → { configured, mensajes: [{ i, t, n, u, a, p, c, m }] }   los últimos 60, del más viejo al más nuevo
-//   GET  /api/peleas?chat=yo  → { logged, u, clan }                                     quién está mirando
+//   GET  /api/peleas?chat=yo  → { logged, u, clan, llave }                              quién está mirando. llave: la pública de los avisos (push.js)
 //   POST /api/peleas?chat=1 { m: "texto" }     → { mensaje }     escribe (con sesión de Steam)
 //   POST /api/peleas?chat=1 { borrar: "<i>" }  → { borrado }     cada uno borra lo suyo; los del clan, cualquiera
 // Conectados y privados (2026-12-22), todo con sesión de Steam:
@@ -17,6 +17,10 @@
 //   POST /api/peleas?chat=1 { para: "<u>", m }  → { mensaje }     mensaje privado
 //   POST /api/peleas?chat=1 { bloquear: "<u>", si } → { bloqueado }   la persona bloqueada no puede escribirte
 // «Torneo Δ9» (avisos.js) manda por privado la clave de cada partido a los 4 que juegan, 10 minutos antes: sale en la respuesta de { hola }. No se le puede escribir.
+// Avisos de privados con la página cerrada, y dentro de Quake (push.js):
+//   POST /api/peleas?chat=1 { avisos: { e, p, a } } → { avisos: true }       este navegador quiere recibirlos · { sinavisos: "<e>" } → { avisos: false }
+//   POST /api/peleas?chat=1 { chao: 1 }        → { ok }           dejé de ver la página: desde ahora me pueden avisar
+//   POST /api/peleas?chat=juego { ids: [Steam ID] } con el encabezado X-D9-Clave → { avisos: [{ id, n }] }   lo pide el PC de los servers (online.js)
 // Los privados guardan los últimos 100 de cada conversación, se borran solos tras 30 días sin mensajes y solo los pueden pedir sus dos participantes.
 // Leer el general es público, para que la respuesta quede en la caché de Vercel y no gaste la base; lo demás pide sesión.
 // Quién escribe sale de la cookie firmada, nunca de lo que manda la página. El Steam ID no se guarda ni se devuelve:
@@ -24,6 +28,8 @@
 const crypto = require('crypto');
 const { readSession, origin, miembros } = require('./steam');
 const avisos = require('./avisos');
+const push = require('./push');
+const { esDelPc } = require('./online');
 const stats = require('../../stats.json');
 
 const CLAVE = 'd9:chat', GUARDA = 100, MUESTRA = 60, LARGO = 240, ESPERA = 3;
@@ -76,7 +82,7 @@ module.exports = async (req, res) => {
       const q = new URL(req.url, 'http://x').searchParams, que = q.get('chat');
       if (que === 'yo') {
         const s = readSession(req);
-        return fin(200, s ? { logged: true, u: codigo(s.sid), clan: miembros().has(s.sid) } : { logged: false });
+        return fin(200, s ? { logged: true, u: codigo(s.sid), clan: miembros().has(s.sid), llave: configured ? push.llave().publica : null } : { logged: false });
       }
       if (que === 'resumen') {
         if (!configured) return fin(200, { configured });
@@ -109,6 +115,11 @@ module.exports = async (req, res) => {
     }
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return fin(405, { error: 'método no permitido' }); }
 
+    if (new URL(req.url, 'http://x').searchParams.get('chat') === 'juego') {      // el PC de los servers: ¿a alguno de los que juegan le escribieron?
+      if (!esDelPc(req)) return fin(403, { error: 'clave incorrecta' });
+      let b; try { b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { b = null; }
+      return fin(200, { avisos: configured ? await push.delJuego(redis, b && b.ids) : [] });
+    }
     if (req.headers.origin !== origin(req)) return fin(403, { error: 'origen no permitido' });   // solo desde nuestra página
     let c; try { c = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { c = null; }
     if (c && c.visita) {                             // una visita: también cuenta a quien no entra con Steam
@@ -126,11 +137,15 @@ module.exports = async (req, res) => {
 
     if (c && c.hola) {                               // estoy en la página: aparezco en Conectados (salvo oculto) y veo mis privados
       const yo = perfil(s, u, clan);
-      let [, , h, ...lotes] = await redis([['HSET', PERFIL, u, JSON.stringify(yo)], c.oculto ? ['ZREM', VIVOS, u] : ['ZADD', VIVOS, Date.now(), u], ['HGETALL', ULT(u)], ...avisos.pide(huella(s.sid))]);
+      let [, , h, , ...lotes] = await redis([['HSET', PERFIL, u, JSON.stringify(yo)], c.oculto ? ['ZREM', VIVOS, u] : ['ZADD', VIVOS, Date.now(), u], ['HGETALL', ULT(u)], push.aqui(u), ...avisos.pide(huella(s.sid))]);
       if (await avisos.entrega(redis, huella(s.sid), u, lotes)) [h] = await redis([['HGETALL', ULT(u)]]);      // le tocaba la clave de su partido
       const conv = pares(h).map(([k, v]) => ({ ...lee(v), u: k })).filter((x) => esCodigo(x.u) && x.t).sort((a, b) => b.t - a.t).slice(0, 30);
       return fin(200, { yo, conv });
     }
+
+    if (c && c.chao) { await push.seFue(redis, u); return fin(200, { ok: true }); }
+    if (c && c.avisos) return (await push.anota(redis, u, c.avisos)) ? fin(200, { avisos: true }) : fin(400, { error: 'Este navegador no entregó una dirección de avisos válida' });
+    if (c && c.sinavisos) { await push.borra(redis, u, c.sinavisos); return fin(200, { avisos: false }); }
 
     if (c && c.bloquear !== undefined) {
       if (!esCodigo(c.bloquear) || c.bloquear === u || c.bloquear === avisos.SISTEMA) return fin(400, { error: 'No se encontró a esa persona' });
@@ -170,6 +185,7 @@ module.exports = async (req, res) => {
       await redis([['LPUSH', k, JSON.stringify(mensaje)], ['LTRIM', k, 0, GUARDA_DM - 1], ['EXPIRE', k, DIAS30],
         ['HSET', ULT(u), el, resumen(otro)], ['HSET', ULT(el), u, resumen(yo)], ['EXPIRE', ULT(u), DIAS30], ['EXPIRE', ULT(el), DIAS30],
         ['HSET', PERFIL, u, JSON.stringify(yo)]]);
+      await push.avisa(redis, yo, el);
       return fin(200, { mensaje });
     }
     const mensaje = { i, t, n: yo.n, u, a: yo.a, p: yo.p, c: yo.c, m };
