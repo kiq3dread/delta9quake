@@ -2,7 +2,7 @@
 //   GET  /api/torneo            → { ahora, abre, cierra (null si un admin la reabrió después de esa hora), estado: 'antes'|'abierta'|'cerrada', cupos, sesion: {n, admin}|null, yo: inscrito|null, inscritos: [{n, sh?, t, s?, f?}] }
 //   POST { accion: 'inscribir', acepta: true } · { accion: 'retirar' }                    con la sesión de Steam
 //   GET  ?admin=1               → lo mismo, con id (Steam ID) de cada inscrito. Solo admins.
-//   POST { accion: 'quitar', id } · { accion: 'skill', id, s } · { accion: 'cerrar' } · { accion: 'abrir' } · { accion: 'vaciar' } (solo la prueba)     solo admins
+//   POST { accion: 'quitar', id } · { accion: 'skill', id, s, cal } (cal: true = sale de !calibracion; en el sorteo cuenta como 10% sobre el promedio si le dio menos) · { accion: 'cerrar' } · { accion: 'abrir' } · { accion: 'vaciar' } (solo la prueba)     solo admins
 //   POST { accion: 'partidos', partidos: [{fecha, hora, server, puerto, fase, clave, mapa, rojo: [{n, sh}×2], azul: […]}] }          solo admins: los partidos sorteados
 //   POST { accion: 'sorteo', sorteo } → publica el sorteo en /torneos · { accion: 'borrarsorteo' }          solo admins, con la inscripción cerrada
 //   El GET trae sorteo (parejas, grupos y calendario, sin claves) y resultados: las partidas 2v2 de stats.json entre dos parejas del torneo, guardadas aparte porque stats.json solo tiene las últimas.
@@ -119,7 +119,7 @@ async function api(req, res) {
     const t = Date.now(), cierra = prueba || cerrada === '0' ? null : CIERRA;
     return { L, cierra, estado: cerrada === '1' || (cierra && t >= cierra) ? 'cerrada' : prueba || t >= ABRE ? 'abierta' : 'antes' };
   };
-  const fila = (x) => { const sh = huella(x.id); return { n: x.n, t: x.t, ...(conocidos.has(sh) ? { sh } : {}), ...(x.s != null ? { s: x.s } : {}), ...(verAdmin ? { id: x.id, huella: sh } : {}) }; };
+  const fila = (x) => { const sh = huella(x.id); return { n: x.n, t: x.t, ...(conocidos.has(sh) ? { sh } : {}), ...(x.s != null ? { s: x.s } : {}), ...(verAdmin ? { id: x.id, huella: sh, ...(x.cal && x.s != null ? { cal: 1 } : {}) } : {}) }; };
   // el sorteo publicado y sus resultados. sh de cada jugador: solo si ya está en el ranking
   const publico = async () => { const [S, E] = await Promise.all([leeSorteo(), leeCambios()]); if (!S) return {}; const C = aplica(S, E);
     const plano = (await redis(['HGETALL', RESULT])) || [], R = new Map(); for (let i = 0; i < plano.length; i += 2) R.set(plano[i], JSON.parse(plano[i + 1]));
@@ -214,7 +214,7 @@ async function api(req, res) {
     if ((accion === 'quitar' || accion === 'skill') && /^\d{17}$/.test(String(c.id))) {
       if (accion === 'quitar') { await redis(['HDEL', LISTA, c.id]); return await responde(); }
       const v = await redis(['HGET', LISTA, c.id]); if (!v) return fin(404, { error: 'Ese jugador no está inscrito.' });
-      const o = JSON.parse(v); if (c.s === null) delete o.s; else { if (!Number.isInteger(c.s) || c.s < 0 || c.s > 594) return fin(400, { error: 'El skill va de 0 a 594.' }); o.s = c.s; }
+      const o = JSON.parse(v); delete o.cal; if (c.s === null) delete o.s; else { if (!Number.isInteger(c.s) || c.s < 0 || c.s > 594) return fin(400, { error: 'El skill va de 0 a 594.' }); o.s = c.s; if (c.cal === true) o.cal = 1; }
       await redis(['HSET', LISTA, c.id, JSON.stringify(o)]); return await responde();
     }
     return fin(400, { error: 'Acción desconocida.' });

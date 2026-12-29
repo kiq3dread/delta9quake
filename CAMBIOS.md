@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: calibración de los jugadores sin datos (`api/_lib/torneo.js`; `torneo.js`, `inscripcion.js`, `torneo.css`, `torneos.html`, `torneo/administracion.html` y `torneo/server/calibracion.py` en `ultimo-round`)**
+- Lo pidió Enrique. Quien se inscribe sin partidas en Delta 9 ni en QuakeClub tiene que ganarle al bot en 3 niveles con `!calibracion`, en Bot Training. Es excluyente y no es `!reto`. Guía en `/torneos#calibracion`.
+- «Tu skill»: al entrar con Steam sale solo el resumen del jugador, sin buscar. Sin datos, sale el aviso de la calibración.
+- Administración, «Inscritos reales»: botón «Skill de calibración» para quien no está en el ranking. Con ese, la regla del 10% sobre el promedio ya vale en el sorteo real (antes solo en la simulación).
+
 **Avisos de mensajes privados con la página cerrada, y dentro de Quake (`api/_lib/push.js` y `sw.js` nuevos, `manifest.webmanifest`, `chat.js` v9, `api/_lib/chat.js`, `api/_lib/online.js`; `torneo/server/avisos_chat.py` en `ultimo-round`)**
 - Lo pidió Enrique. En «Privados» se activa «Avisarme si me escriben»: llega «kikedread quiere comunicarse contigo» al PC o al celular, con el botón Responder que abre esa conversación (`/?privado=<código>`).
 - No se hizo por Steam: Valve no permite manejar cuentas con bots, y el bot tendría que ser amigo de cada jugador.
