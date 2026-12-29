@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Portada: el cartel de la Temporada 1 del Bot Training, más alto y animado (`temporada.js` nuevo, `index.html`)**
+- Lo pidió Enrique. A la derecha, un jugador sube los 12 escalones y enciende la insignia de cada uno mientras D-AI-bot9 lo estudia desde arriba; al llegar lo vence y parte otro personaje.
+- A la izquierda, una barra muestra cuánto va de la temporada y «Entrar al desafío» pasa a ser un botón.
+- La escena se detiene fuera de pantalla y queda quieta con «reducir movimiento» o ahorro de datos. `personajes.js` se baja una sola vez para este cartel y la Torre (`window.D9PJ`).
+
 **Torneo: fechas y horarios de las simulaciones (`torneo.js?v=35`, `torneo/administracion.html` en `ultimo-round`)**
 - Lo pidió Enrique. En «Simulaciones › Fechas y horarios» se cambia la fecha de cada uno de los 7 días, la hora del primer partido, el último inicio en grupos, el final de la noche y los minutos por partido.
 - Vale solo para las simulaciones de ese navegador. El torneo real, sus reglas y Ajustes no cambian: al llevar la lista real al sorteo vuelven sus fechas.
