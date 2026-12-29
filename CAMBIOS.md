@@ -2,6 +2,13 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
+## 2026-12-29
+
+**Multi-Mod 3, 27965, en la lista de servers (`api/servers.js`, `live.js?v=17`, `index.html`, `stats.html`)**
+- Lo pidió Enrique. Es el server de reserva del torneo, que se prende y se apaga. Con `soloArriba: true` sale en la portada y en la barra solo mientras responde; apagado no aparece, en vez de salir como OFFLINE.
+- No hay que tocar nada al subirlo o bajarlo. Por eso no va en las listas de respaldo de `live.js` y `livebar.js` (las que se usan cuando no hay datos en vivo).
+- Sigue pendiente sumarlo en `HORARIO.servers` de `torneo.js` (`ultimo-round`) si se va a usar en el torneo.
+
 ## 2026-12-28
 
 **Torneo: herramienta de parejas nuevas (`api/_lib/torneo.js`; `torneo.js`, `inscripcion.js` y `torneo.css` en `ultimo-round`)**

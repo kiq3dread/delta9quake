@@ -5,7 +5,7 @@
   const pill = document.getElementById('server');
 
   // últimas partidas de cada servidor (stats.json; las del RA3 las junta oyente_ra3.py)
-  const STATS_DE = { '27962': 'Amistosos', '27964': 'Multi-Mod 2', '27961': 'Entrenamiento', '27960': 'Rocket Arena 3', '27963': 'Privado' };
+  const STATS_DE = { '27962': 'Amistosos', '27964': 'Multi-Mod 2', '27965': 'Multi-Mod 3', '27961': 'Entrenamiento', '27960': 'Rocket Arena 3', '27963': 'Privado' };
   let stats = null, lastData = null;
   // foto de Steam al lado de cada nick: la de stats.json (players[].avatar) y, para los miembros que falten, /api/steam/avatars
   const FOTO = {}, clave = n => String(n || '').replace(/\^[0-9]/g, '').trim().toLowerCase(), esUrl = u => /^https:\/\//.test(u || '');
@@ -46,7 +46,7 @@
   function renderCards(data) {
     if (!cards) return;
     lastData = data;
-    const ORDEN = ['27962', '27964', '27961', '27960', '27963'];   // Multi-Mod, Multi-Mod 2, Bot Training, RA3, Privado
+    const ORDEN = ['27962', '27964', '27965', '27961', '27960', '27963'];   // Multi-Mod, Multi-Mod 2, Multi-Mod 3 (solo si está arriba), Bot Training, RA3, Privado
     const pos = s => { const i = ORDEN.indexOf(String(s.address).split(':')[1]); return i < 0 ? 99 : i; };
     cards.innerHTML = [...data.servers].sort((a, b) => pos(a) - pos(b)).map(s => {
       const pct = s.maxPlayers ? Math.round(s.players / s.maxPlayers * 100) : 0;
