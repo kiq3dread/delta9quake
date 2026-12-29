@@ -226,6 +226,9 @@
 }
 @media (pointer:coarse){.dc9-f input{font-size:16px}}
 body:has(#juego:not([hidden])) #d9chat{display:none}
+.dc9-av{position:fixed;left:46px;top:50%;transform:translateY(-50%);z-index:61;display:block;max-width:min(260px,calc(100vw - 110px));padding:.7rem .9rem;border:1px solid var(--oro);border-radius:10px;background:#14171c;color:#ecebe7;text-align:left;font:400 13px/1.35 Inter,system-ui,sans-serif;box-shadow:0 10px 28px -8px rgba(0,0,0,.9);cursor:pointer}
+.dc9-av b{display:block;font:700 14px/1.3 var(--disp);color:var(--oro)}.dc9-av:hover{background:#1b1f26}
+#d9chat img.d9k-sis{object-fit:contain;background:#0b0c0f}
 @media print{#d9chat{display:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -263,6 +266,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   const memo = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* sin guardar */ } return null; };
   const json = (k, d) => { try { return JSON.parse(memo(k)) || d; } catch { return d; } };
 
+  const SIS = 'd9d9d9d9d9d9';                                                     // «Torneo Δ9»: manda la clave de cada partido (api/_lib/avisos.js) y no recibe mensajes
   let YO = null, DUDA = false, abierto = false, VISTA = 'general', CON = null, MSJ = [], mios = [], DMS = [], misDm = [], VIVOS = null, HOY = null, CONV = [], BLOQ = false;
   let pintado = '', visto = +memo('d9chat-visto') || 0, reloj = 0, rLatido = 0, rVivos = 0, ultimo = Date.now(), pidiendo = false, configurado = true, cargado = false, vuelta = 'privados';
   const leidos = json('d9chat-leidos', {}), fuera = new Set();                    // leidos: hasta cuándo leí cada privado · fuera: borrados que la caché todavía puede traer
@@ -279,7 +283,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   const colorDe = x => x.c ? '#4ade6b' : COLORES[[...String(x.u || x.n || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORES.length];
   const enLinea = u => !!(VIVOS && VIVOS.some(x => x.u === u));
   const foto = (x, on) => {
-    const a = /^https:\/\/[a-z0-9.-]+\.steamstatic\.com\//i.test(x.a || '') ? `<img class="d9k-av" src="${esc(x.a)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="d9k-av" aria-hidden="true" style="background:${colorDe(x)}">${esc([...String(x.n || '?')][0].toUpperCase())}</span>`;
+    const a = x.u === SIS ? '<img class="d9k-av d9k-sis" src="/img/thc-icon-112.webp" alt="">' : /^https:\/\/[a-z0-9.-]+\.steamstatic\.com\//i.test(x.a || '') ? `<img class="d9k-av" src="${esc(x.a)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="d9k-av" aria-hidden="true" style="background:${colorDe(x)}">${esc([...String(x.n || '?')][0].toUpperCase())}</span>`;
     return `<span class="d9k-ava${on ? ' d9k-on' : ''}">${a}</span>`;
   };
   const insignia = x => x.c ? '<i title="Miembro del clan">Δ9</i>' : '';
@@ -302,10 +306,10 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
 
   function cabecera() {                                                           // arriba: el chat y sus pestañas, o la persona del privado
     caja.dataset.v = VISTA; const dm = VISTA === 'dm';
-    atras.hidden = !dm; pestanas.hidden = dm; bloq.hidden = !dm || !logueado();
+    atras.hidden = !dm; pestanas.hidden = dm; bloq.hidden = !dm || !logueado() || CON.u === SIS;
     if (dm) {
       cara.innerHTML = foto(CON, enLinea(CON.u)); titulo.textContent = CON.n || 'Jugador de Steam';
-      const on = enLinea(CON.u); sub.textContent = BLOQ ? 'Bloqueado' : on ? 'en línea' : 'privado · solo lo ven ustedes dos'; sub.className = on && !BLOQ ? 'd9k-on' : '';
+      const on = enLinea(CON.u); sub.textContent = CON.u === SIS ? 'avisos del torneo · solo los ves tú' : BLOQ ? 'Bloqueado' : on ? 'en línea' : 'privado · solo lo ven ustedes dos'; sub.className = on && !BLOQ ? 'd9k-on' : '';
       if (!bloq.classList.contains('d9k-ok')) { bloq.innerHTML = BLOQUEO; bloq.setAttribute('aria-label', BLOQ ? 'Desbloquear' : 'Bloquear'); bloq.title = BLOQ ? 'Desbloquear' : 'Bloquear'; }
     } else {
       if (!cara.querySelector('.d9k-clan')) cara.innerHTML = CLAN; titulo.textContent = 'Chat Δ9';
@@ -402,11 +406,12 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
       return;
     }
     if (!logueado()) {
-      const vuelve = encodeURIComponent((location.pathname + location.hash).replace(/,/g, '%2C'));      // el login no acepta comas sueltas
+      const vuelve = encodeURIComponent((location.pathname + (/[?&]prueba=/.test(location.search) ? location.search : '') + location.hash).replace(/,/g, '%2C'));      // el login no acepta comas sueltas
       pie.innerHTML = `<a class="dc9-s" href="/api/steam/login?next=${vuelve}">${STEAM}Entrar con Steam para escribir</a><p class="dc9-a">Todos ven tu nombre y tu foto de Steam.</p>`;
       $('.dc9-s').onclick = () => { try { sessionStorage.setItem('d9chat', '1'); } catch { /* al volver no se abre solo */ } };
       return;
     }
+    if (VISTA === 'dm' && CON.u === SIS) { pie.innerHTML = '<div class="dc9-bl">Aviso automático: aquí no se responde.</div>'; return; }
     if (VISTA === 'dm' && BLOQ) {
       pie.innerHTML = `<div class="dc9-bl">La bloqueaste: no puede escribirte. <button type="button" class="d9k-desb">Desbloquear</button></div><p class="dc9-e" role="alert" hidden></p>`;
       $('.d9k-desb').onclick = () => bloquear(false); return;
@@ -491,6 +496,12 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
       if (j && Array.isArray(j.vivos)) { VIVOS = j.vivos; pintar(); }
     } catch { /* la lista queda como estaba */ }
   }
+  function avisoClave() {                                                         // llegó la clave de un partido: un cartel junto a la pestaña, que abre el mensaje
+    const c = CONV.find(x => x.u === SIS), hay = !!(c && c.t > (leidos[SIS] || 0) && !abierto && Date.now() - c.t < 3 * 36e5); let b = raiz.querySelector('.dc9-av');
+    if (!hay) { if (b) b.remove(); return; }
+    if (b) return; b = document.createElement('button'); b.type = 'button'; b.className = 'dc9-av'; b.innerHTML = '<b>Te llegó la clave de tu partido</b><span>Toca para verla</span>';
+    b.onclick = async () => { const x = CONV.find(y => y.u === SIS); b.remove(); await abrir(); if (x) abrirDm(x); }; raiz.appendChild(b);
+  }
   async function latido() {                                                       // "tengo la página abierta" y mis privados
     clearTimeout(rLatido); if (document.hidden) return;
     try {
@@ -501,7 +512,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
         if (YO && YO.logged && j.yo) YO.perfil = j.yo;
         const antes = sinLeer(); CONV = j.conv.filter(c => c && c.u && c.t);
         if (CON) { const c = CONV.find(x => x.u === CON.u); if (VISTA === 'dm' && c && c.de !== YO.u && !DMS.some(m => m.t === c.t)) traerDm(); }
-        pintar(); if (sinLeer() > antes && !abierto) tab.animate?.([{transform: 'translateY(-50%) scale(1)'}, {transform: 'translateY(-50%) scale(1.12)'}, {transform: 'translateY(-50%) scale(1)'}], {duration: 450});
+        pintar(); avisoClave(); if (sinLeer() > antes && !abierto) tab.animate?.([{transform: 'translateY(-50%) scale(1)'}, {transform: 'translateY(-50%) scale(1.12)'}, {transform: 'translateY(-50%) scale(1)'}], {duration: 450});
       }
     } catch { /* la próxima vuelta */ }
     rLatido = setTimeout(latido, !abierto ? 120000 : VISTA === 'privados' ? 15000 : 60000);
@@ -560,7 +571,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
     return YO;
   }
   async function abrir() {
-    abierto = true; caja.hidden = false; raiz.classList.add('abierto'); ultimo = Date.now(); pintado = ''; medir();
+    raiz.querySelector('.dc9-av')?.remove(); abierto = true; caja.hidden = false; raiz.classList.add('abierto'); ultimo = Date.now(); pintado = ''; medir();
     pintar(true); (VISTA === 'dm' ? traerDm() : traer()).then(programar);
     if (!logueado()) { if (!YO) pintarPie(); await quienSoy(); pintarPie(); pintar(true); if (logueado()) { latido(); traerVivos(); programar(); } }
     else { if (!pie.firstChild) pintarPie(); traerVivos(); }                      // la sesión ya se sabía (se revisa a los 3 s): falta dibujar dónde escribir

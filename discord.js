@@ -1,6 +1,7 @@
 // Pestañas fijas en el borde derecho de todas las páginas: Discord y Reclutamiento (QuakeClub).
 // Para cambiar los enlaces, edita solo DISCORD_URL o RECLUTA_URL.
 (() => {
+  if (new URLSearchParams(location.search).get('mini') === '1') return;      // en la ventana pequeña del simulador no caben
   const DISCORD_URL = 'https://discord.gg/mSwPbGa';
   const RECLUTA_URL = 'https://quakeclub.com/clanes/delta_9_tetrahidrocannabinol_2t3h1c_9#ca';
   const ICON_RECLUTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-3.7 0-7 1.9-7 4.6V21h14v-2.4C16 15.9 12.7 14 9 14Zm10-6h-2v2.5h-2.5v2H17V15h2v-2.5h2.5v-2H19V8Z"/></svg>';
@@ -20,6 +21,7 @@
   .rc-tab{background:#de3424;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 26px -6px rgba(222,52,36,.75)}
   .rc-tab:hover{background:#b8261a;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 28px rgba(222,52,36,.9)}
   @media(max-width:560px){.side-tabs{gap:.35rem}.dc-tab{padding:.65rem .35rem;gap:.4rem;font-size:.62rem}.dc-tab svg{width:18px;height:18px}}
+  body:has(#juego:not([hidden])) .side-tabs{display:none}
   @media print{.side-tabs{display:none}}`;
 
   const style = document.createElement('style');

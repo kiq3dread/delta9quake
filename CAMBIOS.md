@@ -4,6 +4,15 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: la clave de cada partido llega por el chat, y Chat, Discord y Reclutamiento en todas las páginas (`api/_lib/avisos.js` nuevo, `api/_lib/chat.js`, `api/_lib/torneo.js`, `chat.js` v8, `discord.js` v6, `coach.html`; `torneos.html`, `torneo/administracion.html`, `simulador/simulador.html`, `torneo.js` e `inscripcion.js` en `ultimo-round`)**
+- Lo pidió Enrique. «Torneo Δ9» le manda un privado con la clave a cada uno de los 4 que juegan, 10 minutos antes. Un admin la puede mandar en el momento con «Enviar clave».
+- No hay tarea cada minuto en Vercel gratis: la entrega sale cuando la página del jugador avisa que está abierta (cada 1 o 2 minutos). Si no tiene ninguna página del sitio abierta, le llega al volver, hasta 25 minutos después de la hora.
+- Al que quedó fuera por no llegar no le llegan más claves. Quitar el sorteo borra las claves mandadas.
+- Los botones faltaban en el torneo, su administración, el Coach y el Simulador (en estos dos, solo Discord y Reclutamiento). No salen mientras se juega.
+
+**Servers en modo torneo: al terminar un partido salen los que jugaron (`torneo/server/torneo.py` en `ultimo-round`, falta instalarlo en el PC de los servers)**
+- Lo pidió Enrique. La clave cambia al terminar el partido y, a los 15 segundos, quedan solo los admins y los 4 que vienen. Si el partido anterior se alarga, no se corta.
+
 **Torneo: enlace de ensayo para invitados (`api/_lib/torneo.js` y `sesion.js`; `torneos.html`, `torneo.js`, `inscripcion.js` y `torneo.css` en `ultimo-round`)**
 - Lo pidió Enrique. Un admin crea el enlace en «Inscritos reales › Lista de prueba» y sus invitados se inscriben sin ser admins. Usa la lista de prueba: no se mezcla con la inscripción real ni se ve en `/torneos`.
 - El enlace deja de servir a los 10 días o cuando un admin lo apaga. No da permisos de admin.

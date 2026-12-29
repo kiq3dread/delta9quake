@@ -16,12 +16,14 @@
 //   GET  /api/peleas?chat=dm&con=<u>            → { mensajes: [{ i, t, u, m }], el, bloqueado }   una conversación privada (la mía con u)
 //   POST /api/peleas?chat=1 { para: "<u>", m }  → { mensaje }     mensaje privado
 //   POST /api/peleas?chat=1 { bloquear: "<u>", si } → { bloqueado }   la persona bloqueada no puede escribirte
+// «Torneo Δ9» (avisos.js) manda por privado la clave de cada partido a los 4 que juegan, 10 minutos antes: sale en la respuesta de { hola }. No se le puede escribir.
 // Los privados guardan los últimos 100 de cada conversación, se borran solos tras 30 días sin mensajes y solo los pueden pedir sus dos participantes.
 // Leer el general es público, para que la respuesta quede en la caché de Vercel y no gaste la base; lo demás pide sesión.
 // Quién escribe sale de la cookie firmada, nunca de lo que manda la página. El Steam ID no se guarda ni se devuelve:
 // u es un código propio del chat (no es la huella sh ni sirve para sacar el Steam ID) y p es el perfil en stats.json.
 const crypto = require('crypto');
 const { readSession, origin, miembros } = require('./steam');
+const avisos = require('./avisos');
 const stats = require('../../stats.json');
 
 const CLAVE = 'd9:chat', GUARDA = 100, MUESTRA = 60, LARGO = 240, ESPERA = 3;
@@ -31,7 +33,7 @@ const VISITAS = 'd9:visitas:total', DIAS7 = 7 * 86400000;
 const diaChile = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(Date.now());      // 2026-12-24
 const esCodigo = (x) => typeof x === 'string' && /^[0-9a-f]{12}$/.test(x);
 const huella = (sid) => crypto.createHash('sha256').update('delta9:' + sid).digest('hex').slice(0, 20);
-const codigo = (sid) => crypto.createHmac('sha256', process.env.SESSION_SECRET).update('chat:' + sid).digest('hex').slice(0, 12);
+const { codigo } = avisos;
 const limpio = (s) => String(s || '').replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/[\u200b\u200c\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '')
   .replace(/(\p{M}{2})\p{M}+/gu, '$1').replace(/\s+/g, ' ').trim();
 const base = () => ({
@@ -124,13 +126,14 @@ module.exports = async (req, res) => {
 
     if (c && c.hola) {                               // estoy en la página: aparezco en Conectados (salvo oculto) y veo mis privados
       const yo = perfil(s, u, clan);
-      const [, , h] = await redis([['HSET', PERFIL, u, JSON.stringify(yo)], c.oculto ? ['ZREM', VIVOS, u] : ['ZADD', VIVOS, Date.now(), u], ['HGETALL', ULT(u)]]);
+      let [, , h, ...lotes] = await redis([['HSET', PERFIL, u, JSON.stringify(yo)], c.oculto ? ['ZREM', VIVOS, u] : ['ZADD', VIVOS, Date.now(), u], ['HGETALL', ULT(u)], ...avisos.pide(huella(s.sid))]);
+      if (await avisos.entrega(redis, huella(s.sid), u, lotes)) [h] = await redis([['HGETALL', ULT(u)]]);      // le tocaba la clave de su partido
       const conv = pares(h).map(([k, v]) => ({ ...lee(v), u: k })).filter((x) => esCodigo(x.u) && x.t).sort((a, b) => b.t - a.t).slice(0, 30);
       return fin(200, { yo, conv });
     }
 
     if (c && c.bloquear !== undefined) {
-      if (!esCodigo(c.bloquear) || c.bloquear === u) return fin(400, { error: 'No se encontró a esa persona' });
+      if (!esCodigo(c.bloquear) || c.bloquear === u || c.bloquear === avisos.SISTEMA) return fin(400, { error: 'No se encontró a esa persona' });
       await redis([[c.si === false ? 'SREM' : 'SADD', BLOQ(u), c.bloquear]]);
       return fin(200, { bloqueado: c.si !== false });
     }
@@ -151,6 +154,7 @@ module.exports = async (req, res) => {
     let otro = null;
     if (privado) {                                   // a quién: tiene que haber usado el chat y no tenerte bloqueado
       if (!esCodigo(el) || el === u) return fin(400, { error: 'No se encontró a esa persona' });
+      if (el === avisos.SISTEMA) return fin(403, { error: 'Estos avisos son automáticos. Si tienes un problema, escríbele a un admin.' });
       const [p, meBloqueo, laBloquee] = await redis([['HGET', PERFIL, el], ['SISMEMBER', BLOQ(el), u], ['SISMEMBER', BLOQ(u), el]]);
       if (!p) return fin(404, { error: 'Todavía no puede recibir privados: tiene que entrar al chat con Steam' });
       if (meBloqueo) return fin(403, { error: 'Esta persona no recibe tus mensajes' });
