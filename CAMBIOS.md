@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: enlace de ensayo para invitados (`api/_lib/torneo.js` y `sesion.js`; `torneos.html`, `torneo.js`, `inscripcion.js` y `torneo.css` en `ultimo-round`)**
+- Lo pidió Enrique. Un admin crea el enlace en «Inscritos reales › Lista de prueba» y sus invitados se inscriben sin ser admins. Usa la lista de prueba: no se mezcla con la inscripción real ni se ve en `/torneos`.
+- El enlace deja de servir a los 10 días o cuando un admin lo apaga. No da permisos de admin.
+- En el ensayo todo el torneo se juega en una noche, desde la hora que se elija. Al llevar la lista real vuelven los ajustes del torneo.
+- `sesion.js`: al entrar o salir de Steam desde el menú de arriba, la página del ensayo no pierde su código.
+
 **Torneo: 4 servers, se suma el Multi-Mod 3 (`torneo.js?v=33` en `ultimo-round`)**
 - Lo pidió Enrique. El calendario, la simulación, los ajustes y las reglas usan Multi-Mod, Privado, Multi-Mod 2 y Multi-Mod 3. Con 60 jugadores son 15 partidos por noche de grupos (4, 4, 4 y 3) y el último parte a las 22:15.
 - A los admins que ya tenían guardados los 3 servers de antes se les suma el cuarto una sola vez. Si alguien lo saca en Ajustes, se respeta.

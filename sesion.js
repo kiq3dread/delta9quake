@@ -86,7 +86,7 @@ header.top>.nav{margin-left:auto}header.top>.stm{margin-left:1.1rem}
   const el = document.createElement('div'); el.className = 'stm'; el.id = 'stm'; gut.appendChild(el);
   const STEAM = '<svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><circle cx="21.2" cy="11.4" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="21.2" cy="11.4" r="2.3" fill="currentColor"/><path d="M17.4 14.6l-6.4 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="10.2" cy="20.4" r="3.6" fill="currentColor"/><path d="M2 17.2l6.6 2.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const aca = ruta => `/api/steam/${ruta}?next=` + encodeURIComponent((location.pathname + location.hash).replace(/,/g, '%2C'));      // el login no acepta comas sueltas en la dirección
+  const aca = ruta => `/api/steam/${ruta}?next=` + encodeURIComponent((location.pathname + (/[?&]prueba=/.test(location.search) ? location.search : '') + location.hash).replace(/,/g, '%2C'));      // el login no acepta comas sueltas en la dirección
   function pintar(me) {                                        // null: todavía no se sabe
     if (!me) { el.innerHTML = `<span class="stm-btn stm-esp" aria-hidden="true">${STEAM}<span>Entrar con Steam</span></span>`; return; }
     const rol = me.member ? 'Miembro Δ9' : 'Steam', quien = `<b>${esc(me.name)}</b><small class="${me.member ? 'mb' : ''}">${rol}</small>`;
