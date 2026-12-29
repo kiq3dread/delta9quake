@@ -4,6 +4,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: el calendario se veía roto (`torneo.js?v=47`, `inscripcion.js?v=15`, `torneo.css?v=30`, en `ultimo-round`)**
+- Lo vio Enrique en el ensayo: sin nombres y con las filas fuera del cuadro. La guía de calibración usaba la misma clase que el calendario (`.cal`) y le cambiaba el diseño. Ahora la guía usa `.nivcal`.
+
 **Los servers se abren solos si se caen (`api/_lib/caidas.js`, `api/_lib/chat.js`; `torneo/server/revivir.py` nuevo y `torneo/server/avisos_chat.py` en `ultimo-round`; `reinicio.bat` de cada server en el PC)**
 - Lo pidió Enrique. Si Multi-Mod, Multi-Mod 2, Multi-Mod 3 o Privado se cierra por una falla, se abre de nuevo a los 5 segundos. Si se cae seguido espera cada vez más, hasta 5 minutos.
 - Si lo cierran a propósito (Apagar del escritorio, `BAJAR.bat` o `quit`) queda cerrado, como siempre. Lo distingue por la última línea del registro.
