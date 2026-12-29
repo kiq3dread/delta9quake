@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: reglas del server al día y arreglo del modo torneo (`torneo.js?v=39` y `torneo/server/torneo.py` en `ultimo-round`)**
+- Lo pidió Enrique: las reglas de `/torneos` estaban desactualizadas. Las del server van ahora juntas en la caja «Reglas en el server», con ready, mano a mano, sin votaciones y salida al terminar. «Sin datos» habla de la calibración (niveles 3, 6 y 9) en vez de la prueba de 4 partidas.
+- Modo torneo: en el ensayo del lunes, un partido del Privado terminó 10-8 y no se registró. A minqlx le llegó un dato dañado, se reconectó y perdió el aviso del final. Ahora el resultado se toma también del mensaje original del juego, sin contarlo dos veces.
+- `!torneo lunes` se apaga solo si el mapa no acepta bots, en vez de pedirlos sin parar.
+
 **Torneo: 35 minutos por partido (`torneo.js?v=38` en `ultimo-round`)**
 - Lo pidió Enrique, para contar los 10 minutos de espera por si alguien se atrasa. Antes eran 25. Cambia en las reglas, el calendario y los ajustes; a los admins que tenían 25 guardado se les pasa a 35 una sola vez.
 - Con 60 jugadores y los 4 servers, los grupos parten a las 21:00, 21:35, 22:10 y 22:45. Son 15 partidos en 16 lugares: si falta un server, 3 por noche pasan al viernes de recuperación.
