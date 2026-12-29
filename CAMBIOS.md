@@ -4,10 +4,72 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
-**Torneo: calibración de los jugadores sin datos (`api/_lib/torneo.js`; `torneo.js`, `inscripcion.js`, `torneo.css`, `torneos.html`, `torneo/administracion.html` y `torneo/server/calibracion.py` en `ultimo-round`)**
+**Torneo: calibración de los jugadores sin datos (`api/_lib/torneo.js`; `torneo.js?v=46`, `inscripcion.js?v=14`, `torneo.css?v=29`, `torneos.html`, `torneo/administracion.html` y `torneo/server/calibracion.py` en `ultimo-round`)**
 - Lo pidió Enrique. Quien se inscribe sin partidas en Delta 9 ni en QuakeClub tiene que ganarle al bot en 3 niveles con `!calibracion`, en Bot Training. Es excluyente y no es `!reto`. Guía en `/torneos#calibracion`.
+- Probado en vivo por Enrique el 29-12: pasó ganando en los niveles 3, 6 y 7 (perdió 9 y 8). El cálculo sin sus datos da 226 y su skill real es 228; la fórmula del server le dio 204. Es la prueba de una sola persona. No tocó las estadísticas del bot ni `!reto`.
 - «Tu skill»: al entrar con Steam sale solo el resumen del jugador, sin buscar. Sin datos, sale el aviso de la calibración.
 - Administración, «Inscritos reales»: botón «Skill de calibración» para quien no está en el ranking. Con ese, la regla del 10% sobre el promedio ya vale en el sorteo real (antes solo en la simulación).
+
+**Aviso al celular de los admins si se cae un server, y el Multi-Mod 3 fijo en la lista (`api/_lib/caidas.js` nuevo, `api/_lib/push.js`, `api/_lib/chat.js`, `api/servers.js`, `sw.js`, `chat.js` v11, `live.js` v18, `livebar.js` v6; `torneo/server/avisos_chat.py` en `ultimo-round`)**
+- Lo pidió Enrique: el torneo necesita los 4 servers. Se cuidan entre ellos dentro del PC; si uno lleva 3 minutos sin contestar, les llega a los admins «Se cayó el Multi-Mod 2» y, cuando vuelve, «Volvió». Un reinicio normal demora menos y no avisa.
+- Si se caen todos (corte de luz o de internet), nadie queda para avisar: lo nota la página si alguien la tiene abierta, a los 4 minutos.
+- Queda también en el chat del admin. Hay que tener los avisos activados en «Privados». No incluye Bot Training ni Rocket Arena 3.
+- El Multi-Mod 3 queda siempre encendido (Enrique). Si se cae sale OFFLINE, en vez de desaparecer de la lista. Cerrarlo con `BAJAR.bat` no cuenta como caída.
+
+**Torneo: las semifinales también son al mejor de 3 (`torneo.js?v=45`, `inscripcion.js?v=13`, `torneo.css?v=28` y `torneo/server/torneo.py` en `ultimo-round`; `api/_lib/torneo.js`, `api/_lib/avisos.js`; video en `delta9quake-recursos`)**
+- Lo pidió Enrique. Igual que la final: hasta 3 partidos a 10 rounds, cada uno en un mapa distinto, y pasa la pareja que gana 2. Semifinales y final no repiten mapas entre ellas.
+- Cada serie tiene 60 minutos, con los 10 de espera: los 2v2 a 10 rounds de los servers duran entre 6 y 11. Las semifinales parten a las 21:00 y la final, a las 22:00 (antes 21:35).
+- El calendario y las llaves muestran cómo va la serie mientras se juega y el marcador de cada partido, con enlace a Estadísticas. El mensaje con la clave trae los 3 mapas.
+- Modo torneo: `!torneo repetir` borra solo el último partido mientras la serie sigue, y `!torneo prueba serie` y `!torneo lunes serie` juegan una serie con bots.
+- El video «Así se juega el torneo» muestra la semifinal y la final al mejor de 3.
+- `torneo.py` quedó instalado en los 4 servers (Multi-Mod, Privado, Multi-Mod 2 y Multi-Mod 3) a las 13:18; empieza a funcionar con el reinicio de las 03:50. El anterior está en `respaldos/2026-12-29_semis`. Todavía no se ha probado en Quake Live con jugadores.
+
+**Torneo: repechaje del viernes para los que quedan sin pareja (`api/_lib/torneo.js`; `torneo.js?v=44`, `inscripcion.js?v=12` y `torneo.css` en `ultimo-round`)**
+- Lo pidió Enrique: en vez de pasar siempre a los mejores terceros, se guardan 1 o 2 cupos para las parejas nuevas, según cuántas sean.
+- Si alguien no llega, su pareja sale del grupo y pierde por W.O. lo que le queda. Su compañero espera otro hasta el viernes a las 18:00. La pareja nueva parte de cero; antes seguía con los puntos y partidos de una de las dos.
+- El viernes: 1 pareja nueva juega contra el mejor tercero que quedó fuera; 2 o 3, todas contra todas y pasa 1; 4 o más, dos grupos y pasan 2.
+- Cambian las reglas, «Cómo se juega», el calendario, las llaves, «Resultados», el calendario para el server, las claves y la simulación de los servers, donde se elige qué tan seguido falta la gente.
+- Al que quedó solo y a sus rivales ya no les llegan las claves de los partidos que no se van a jugar.
+
+**Torneo: la final es al mejor de 3 (`torneo.js`, `torneo/configurar.js` y `torneo/server/torneo.py` en `ultimo-round`; `api/_lib/torneo.js`)**
+- Lo decidió Enrique. Son hasta 3 partidos a 10 rounds, cada uno en un mapa distinto. Gana la pareja que gana 2.
+- Cambian las reglas, «Cómo se juega», el calendario (la final parte a las 21:35 y tiene reservado hasta las 23:00), las simulaciones, los resultados y el marcador a mano (2-0 o 2-1).
+- Modo torneo: entre un partido y otro cambia el mapa, no sale nadie y la clave es la misma. Instalado en los 4 servers el 29-12 a las 13:00; parte con el reinicio de las 03:50.
+- Falta rehacer la escena de la final en el video.
+
+**Torneo: las reglas de la calibración calzan con `!calibracion` (`torneo.js` en `ultimo-round`)**
+- Decían que había que ganarle al bot en los niveles 3, 6 y 9. El comando baja un nivel si pierdes y se pasa al ganar en 3 niveles distintos, con un solo intento. Enrique aprobó el texto nuevo.
+
+**Torneo: emparejar por skill o por ELO (`torneo.js?v=41`, `torneo/configurar.js?v=2` en `ultimo-round`; `api/_lib/torneo.js`)**
+- Lo pidió Enrique. En la administración, «Emparejar por» ya no tiene «Fuerza en el Simulador»: quedan Skill (por defecto) y ELO. Con ELO, quien no tiene ELO cuenta con su skill. El tope por pareja sigue siendo de skill.
+- Lo que quedó guardado con la fuerza pasa a skill. Las reglas públicas dicen con qué se comparan las parejas.
+
+**Torneo: los dos videos en la página (`torneo.js?v=40`, `torneo.css?v=26`, `torneos.html` y `torneo/administracion.html` en `ultimo-round`; `videos/` en `delta9quake-recursos`)**
+- Lo pidió Enrique. «Así se juega el torneo» (3:15) sale en la pestaña El torneo de `/torneos`, debajo de la inscripción. «Los servers en modo torneo» (3:00) sale en Ayuda admins, que solo ven los administradores.
+- Cada uno tiene botones para saltar a una parte. El video se baja recién cuando alguien lo pone.
+
+**Torneo: reglas del server al día y arreglo del modo torneo (`torneo.js?v=39` y `torneo/server/torneo.py` en `ultimo-round`)**
+- Lo pidió Enrique: las reglas de `/torneos` estaban desactualizadas. Las del server van ahora juntas en la caja «Reglas en el server», con ready, mano a mano, sin votaciones y salida al terminar. «Sin datos» habla de la calibración (niveles 3, 6 y 9) en vez de la prueba de 4 partidas.
+- Modo torneo: en el ensayo del lunes, un partido del Privado terminó 10-8 y no se registró. A minqlx le llegó un dato dañado, se reconectó y perdió el aviso del final. Ahora el resultado se toma también del mensaje original del juego, sin contarlo dos veces.
+- `!torneo lunes` se apaga solo si el mapa no acepta bots, en vez de pedirlos sin parar.
+
+**Torneo: 35 minutos por partido (`torneo.js?v=38` en `ultimo-round`)**
+- Lo pidió Enrique, para contar los 10 minutos de espera por si alguien se atrasa. Antes eran 25. Cambia en las reglas, el calendario y los ajustes; a los admins que tenían 25 guardado se les pasa a 35 una sola vez.
+- Con 60 jugadores y los 4 servers, los grupos parten a las 21:00, 21:35, 22:10 y 22:45. Son 15 partidos en 16 lugares: si falta un server, 3 por noche pasan al viernes de recuperación.
+
+**Torneo: aviso al celular 10 minutos antes de cada partido (`api/_lib/avisos.js`, `api/_lib/push.js`, `api/_lib/chat.js`, `api/_lib/torneo.js`, `sw.js`, `chat.js` v10; `inscripcion.js` v11, `torneo.js` v37, `torneo.css` v25 y `torneo/server/avisos_chat.py` en `ultimo-round`)**
+- Lo pidió Enrique: el que no tenía la página abierta no se enteraba de su clave. Ahora le llega «Tu partido es a las 22:15 · Multi-Mod 2», aunque la tenga cerrada. La clave no va en el aviso: se ve al tocarlo, en el chat.
+- El reloj son los 4 servers: `avisos_chat.py` le pregunta a la web y ella entrega las claves que ya tocan, con el server vacío o con gente. Con uno abierto basta y a cada jugador le llega una vez. Si ninguno contesta, sale cuando el jugador abre la página, como antes.
+- Al inscribirse, `/torneos` ofrece «Activar avisos» y manda uno de prueba. En «Inscritos reales» los admins ven quién los tiene. Al mandar una clave a mano, la página dice a quiénes no les va a sonar.
+- Si los partidos se mandan con menos de 10 minutos, las claves que ya tocan salen enseguida.
+- En Quake no sale nada de esto: ahí solo van mensajes entre personas.
+- Chat: en las claves, una «x» entre números se veía como «×». Corregido.
+
+**Torneo: pestaña «Configurar torneo» (`torneo/configurar.js`, `torneo.js?v=36`, `torneo.css?v=24` en `ultimo-round`; `api/_lib/torneo.js`)**
+- Lo pidió Enrique. Junta en una sola pestaña los ajustes del torneo de enero, que estaban en Reglas, y las fechas de sus simulaciones.
+- También se arman torneos futuros: 1v1 a 8v8, por sorteo o con clanes armados, todos contra todos, grupos o llaves, de 1 a 14 días. Trae 4 plantillas, dice si cabe en el horario y simula el torneo entero.
+- Se guardan para todos los admins (Redis `d9:torneo:configs`, máximo 40). No tocan la inscripción ni el torneo de enero.
+- Por ahora solo se preparan y simulan: la inscripción pública y los servers siguen siendo solo 2v2.
 
 **Avisos de mensajes privados con la página cerrada, y dentro de Quake (`api/_lib/push.js` y `sw.js` nuevos, `manifest.webmanifest`, `chat.js` v9, `api/_lib/chat.js`, `api/_lib/online.js`; `torneo/server/avisos_chat.py` en `ultimo-round`)**
 - Lo pidió Enrique. En «Privados» se activa «Avisarme si me escriben»: llega «kikedread quiere comunicarse contigo» al PC o al celular, con el botón Responder que abre esa conversación (`/?privado=<código>`).

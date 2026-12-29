@@ -46,7 +46,7 @@
   function renderCards(data) {
     if (!cards) return;
     lastData = data;
-    const ORDEN = ['27962', '27964', '27965', '27961', '27960', '27963'];   // Multi-Mod, Multi-Mod 2, Multi-Mod 3 (solo si está arriba), Bot Training, RA3, Privado
+    const ORDEN = ['27962', '27964', '27965', '27961', '27960', '27963'];   // Multi-Mod, Multi-Mod 2, Multi-Mod 3, Bot Training, RA3, Privado
     const pos = s => { const i = ORDEN.indexOf(String(s.address).split(':')[1]); return i < 0 ? 99 : i; };
     cards.innerHTML = [...data.servers].sort((a, b) => pos(a) - pos(b)).map(s => {
       const pct = s.maxPlayers ? Math.round(s.players / s.maxPlayers * 100) : 0;
@@ -129,10 +129,11 @@
       if (up) up.textContent = 'Actualizado ' + new Date(data.updated).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
       // sin estado en vivo: igual se listan los servidores, como apagados
-      renderBar({ servers: [{ label: 'Multi-Mod', unknown: true, list: [] }, { label: 'Multi-Mod 2', unknown: true, list: [] }, { label: 'Rocket Arena 3 · Público', unknown: true, list: [] }, { label: 'Bot Training', unknown: true, list: [] }, { label: 'Privado', locked: true, unknown: true, list: [] }] });
+      renderBar({ servers: [{ label: 'Multi-Mod', unknown: true, list: [] }, { label: 'Multi-Mod 2', unknown: true, list: [] }, { label: 'Multi-Mod 3', unknown: true, list: [] }, { label: 'Rocket Arena 3 · Público', unknown: true, list: [] }, { label: 'Bot Training', unknown: true, list: [] }, { label: 'Privado', locked: true, unknown: true, list: [] }] });
       if (cards && !cards.querySelector('.srv')) renderCards({ servers: [
         { address: '181.43.46.10:27962', host: 'delta9.servebeer.com:27962', label: 'Multi-Mod', main: true, online: false, unknown: true, name: 'Multi-Mod', list: [], connect: 'steam://connect/181.43.46.10:27962' },
         { address: '181.43.46.10:27964', host: 'delta9.servebeer.com:27964', label: 'Multi-Mod 2', online: false, unknown: true, name: 'Multi-Mod 2', list: [], connect: 'steam://connect/181.43.46.10:27964' },
+        { address: '181.43.46.10:27965', host: 'delta9.servebeer.com:27965', label: 'Multi-Mod 3', online: false, unknown: true, name: 'Multi-Mod 3', list: [], connect: 'steam://connect/181.43.46.10:27965' },
         { address: '181.43.46.10:27960', host: 'delta9.servebeer.com:27960', label: 'Rocket Arena 3 · Público', online: false, unknown: true, name: 'Rocket Arena 3 · Público', list: [], connect: 'steam://connect/181.43.46.10:27960' },
         { address: '181.43.46.10:27961', host: 'delta9.servebeer.com:27961', label: 'Bot Training', online: false, unknown: true, name: 'Bot Training', list: [], connect: 'steam://connect/181.43.46.10:27961' },
         { address: '181.43.46.10:27963', host: 'delta9.servebeer.com:27963', label: 'Privado', locked: true, online: false, unknown: true, name: 'Privado', list: [], connect: 'steam://connect/181.43.46.10:27963' }] });
