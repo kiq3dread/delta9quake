@@ -84,6 +84,8 @@ async function envia(redis, u, h, datos, ttl) {
 async function clave(redis, u, partido) {
   try { const [, hora, server] = partido.split('|'), [h] = await redis([['HGETALL', PUSH(u)]]); return await envia(redis, u, h, { tipo: 'clave', u: SISTEMA, h: hora, s: server }, 35 * 60); } catch { return 0; }
 }
+// Uno cualquiera ya armado, por ejemplo el de un server caído (caidas.js)
+async function aviso(redis, u, datos, ttl) { try { const [h] = await redis([['HGETALL', PUSH(u)]]); return await envia(redis, u, h, datos, ttl); } catch { return 0; } }
 // Uno de prueba a mis propios navegadores. → cuántos lo recibieron, o null si recién pidió otro
 async function prueba(redis, u) {
   const [libre, h] = await redis([['SET', PRUEBA(u), '1', 'NX', 'EX', 10], ['HGETALL', PUSH(u)]]);
@@ -109,4 +111,4 @@ async function delJuego(redis, ids) {
   return T.filter((x, i) => mios[i]).map((x) => ({ id: x.id, n: x.n }));
 }
 const aqui = (u) => ['SET', AQUI(u), '1', 'EX', VISTA], seFue = (redis, u) => redis([['DEL', AQUI(u)]]);
-module.exports = { PUSH, llave, cifra, permiso, valida, anota, borra, avisa, clave, prueba, delJuego, aqui, seFue };
+module.exports = { PUSH, llave, cifra, permiso, valida, anota, borra, avisa, clave, aviso, prueba, delJuego, aqui, seFue };

@@ -6,12 +6,13 @@
 // mismo puerto con NAME_TAG en el nombre del servidor (el botón Entrar usa la dirección encontrada).
 
 const { direccion } = require('./_lib/online');
+const caidas = require('./_lib/caidas');
 const HOST = 'delta9.servebeer.com';
 const FALLBACK_IP = '181.43.46.10'; // solo si falla el DNS
 const SERVERS = [
   { port: 27962, label: 'Multi-Mod', main: true },
   { port: 27964, label: 'Multi-Mod 2' }, // copia del Multi-Mod (2026-12-26)
-  { port: 27965, label: 'Multi-Mod 3', soloArriba: true }, // server del torneo (2026-12-29): se prende y se apaga, y solo sale en la lista cuando está arriba
+  { port: 27965, label: 'Multi-Mod 3' }, // server del torneo; siempre encendido desde el 2026-12-29
   { port: 27960, label: 'Rocket Arena 3 · Público' },
   { port: 27961, label: 'Bot Training' },
   { port: 27963, label: 'Privado', locked: true }, // se entra con clave: la clave nunca va aquí (la web es pública)
@@ -83,9 +84,10 @@ module.exports = async (req, res) => {
     };
   });
 
-  const visibles = servers.filter((s, i) => s.online || !SERVERS[i].soloArriba);
+  // El listado contestó bien y no aparece ninguno: ¿se cortó la luz o internet en el PC? Se les avisa a los admins (caidas.js)
+  if (!error && !found.size) await caidas.ninguno(require('./_lib/chat').redis).catch(() => {});
 
   res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=120');
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.status(200).json({ updated: new Date().toISOString(), source: 'ql.syncore.org', error, servers: visibles });
+  res.status(200).json({ updated: new Date().toISOString(), source: 'ql.syncore.org', error, servers });
 };

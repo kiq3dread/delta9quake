@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Aviso al celular de los admins si se cae un server, y el Multi-Mod 3 fijo en la lista (`api/_lib/caidas.js` nuevo, `api/_lib/push.js`, `api/_lib/chat.js`, `api/servers.js`, `sw.js`, `chat.js` v11, `live.js` v18, `livebar.js` v6; `torneo/server/avisos_chat.py` en `ultimo-round`)**
+- Lo pidió Enrique: el torneo necesita los 4 servers. Se cuidan entre ellos dentro del PC; si uno lleva 3 minutos sin contestar, les llega a los admins «Se cayó el Multi-Mod 2» y, cuando vuelve, «Volvió». Un reinicio normal demora menos y no avisa.
+- Si se caen todos (corte de luz o de internet), nadie queda para avisar: lo nota la página si alguien la tiene abierta, a los 4 minutos.
+- Queda también en el chat del admin. Hay que tener los avisos activados en «Privados». No incluye Bot Training ni Rocket Arena 3.
+- El Multi-Mod 3 queda siempre encendido (Enrique). Si se cae sale OFFLINE, en vez de desaparecer de la lista. Cerrarlo con `BAJAR.bat` no cuenta como caída.
+
 **Torneo: las semifinales también son al mejor de 3 (`torneo.js?v=45`, `inscripcion.js?v=13`, `torneo.css?v=28` y `torneo/server/torneo.py` en `ultimo-round`; `api/_lib/torneo.js`, `api/_lib/avisos.js`; video en `delta9quake-recursos`)**
 - Lo pidió Enrique. Igual que la final: hasta 3 partidos a 10 rounds, cada uno en un mapa distinto, y pasa la pareja que gana 2. Semifinales y final no repiten mapas entre ellas.
 - Cada serie tiene 60 minutos, con los 10 de espera: los 2v2 a 10 rounds de los servers duran entre 6 y 11. Las semifinales parten a las 21:00 y la final, a las 22:00 (antes 21:35).

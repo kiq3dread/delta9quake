@@ -373,7 +373,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
     atras.hidden = !dm; pestanas.hidden = dm; bloq.hidden = !dm || !logueado() || CON.u === SIS;
     if (dm) {
       cara.innerHTML = foto(CON, enLinea(CON.u)); titulo.textContent = CON.n || 'Jugador de Steam';
-      const on = enLinea(CON.u); sub.textContent = CON.u === SIS ? 'avisos del torneo · solo los ves tú' : BLOQ ? 'Bloqueado' : on ? 'en línea' : 'privado · solo lo ven ustedes dos'; sub.className = on && !BLOQ ? 'd9k-on' : '';
+      const on = enLinea(CON.u); sub.textContent = CON.u === SIS ? 'avisos automáticos · solo los ves tú' : BLOQ ? 'Bloqueado' : on ? 'en línea' : 'privado · solo lo ven ustedes dos'; sub.className = on && !BLOQ ? 'd9k-on' : '';
       if (!bloq.classList.contains('d9k-ok')) { bloq.innerHTML = BLOQUEO; bloq.setAttribute('aria-label', BLOQ ? 'Desbloquear' : 'Bloquear'); bloq.title = BLOQ ? 'Desbloquear' : 'Bloquear'; }
     } else {
       if (!cara.querySelector('.d9k-clan')) cara.innerHTML = CLAN; titulo.textContent = 'Chat Δ9';
@@ -564,7 +564,7 @@ body:has(#juego:not([hidden])) #d9chat{display:none}
   function avisoClave() {                                                         // llegó la clave de un partido: un cartel junto a la pestaña, que abre el mensaje
     const c = CONV.find(x => x.u === SIS), hay = !!(c && c.t > (leidos[SIS] || 0) && !abierto && Date.now() - c.t < 3 * 36e5); let b = raiz.querySelector('.dc9-av');
     if (!hay) { if (b) b.remove(); return; }
-    if (b) return; b = document.createElement('button'); b.type = 'button'; b.className = 'dc9-av'; b.innerHTML = '<b>Te llegó la clave de tu partido</b><span>Toca para verla</span>';
+    if (b) return; b = document.createElement('button'); b.type = 'button'; b.className = 'dc9-av'; b.innerHTML = /^Tu partido/.test(c.m) ? '<b>Te llegó la clave de tu partido</b><span>Toca para verla</span>' : `<b>${esc(c.m)}</b><span>Toca para ver más</span>`;      // a los admins también les avisa de un server caído
     b.onclick = async () => { const x = CONV.find(y => y.u === SIS); b.remove(); await abrir(); if (x) abrirDm(x); }; raiz.appendChild(b);
   }
   async function latido() {                                                       // "tengo la página abierta" y mis privados
