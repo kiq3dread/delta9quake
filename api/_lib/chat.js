@@ -21,9 +21,9 @@
 //   POST /api/peleas?chat=1 { avisos: { e, p, a } } → { avisos: true }       este navegador quiere recibirlos · { sinavisos: "<e>" } → { avisos: false }
 //   POST /api/peleas?chat=1 { chao: 1 }        → { ok }           dejé de ver la página: desde ahora me pueden avisar
 //   POST /api/peleas?chat=1 { probar: 1 }      → { probado: n }   un aviso de prueba a mis navegadores; n: a cuántos llegó
-//   POST /api/peleas?chat=juego { ids: [Steam ID], reloj, arriba, caidos } con el encabezado X-D9-Clave → { avisos: [{ id, n }], reloj, anotado }   lo pide el PC de los servers (online.js).
+//   POST /api/peleas?chat=juego { ids: [Steam ID], reloj, arriba, caidos, revivido } con el encabezado X-D9-Clave → { avisos: [{ id, n }], reloj, anotado }   lo pide el PC de los servers (online.js).
 //                                                   Con reloj: true entrega además las claves del torneo que ya tocan (avisos.js) y responde en cuántos segundos es la próxima, o null.
-//                                                   arriba: puertos de servers que se acaban de abrir o volvieron · caidos: puertos que no responden. Se les avisa a los admins (caidas.js)
+//                                                   arriba: puertos de servers que se acaban de abrir o volvieron · caidos: puertos que no responden · revivido: [puerto, cuándo se cayó] si el PC lo abrió de nuevo solo. Se les avisa a los admins (caidas.js)
 // Los privados guardan los últimos 100 de cada conversación, se borran solos tras 30 días sin mensajes y solo los pueden pedir sus dos participantes.
 // Leer el general es público, para que la respuesta quede en la caché de Vercel y no gaste la base; lo demás pide sesión.
 // Quién escribe sale de la cookie firmada, nunca de lo que manda la página. El Steam ID no se guarda ni se devuelve:
@@ -125,7 +125,7 @@ module.exports = async (req, res) => {
       if (!esDelPc(req)) return fin(403, { error: 'clave incorrecta' });
       let b; try { b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { b = null; }
       if (!configured) return fin(200, { avisos: [], reloj: null });
-      const cambios = async () => { const L = (x) => (Array.isArray(x) ? x.slice(0, 4) : []); for (const p of L(b && b.arriba)) await caidas.subio(redis, p); for (const p of L(b && b.caidos)) await caidas.cayo(redis, p); };
+      const cambios = async () => { const v = b && b.revivido; if (Array.isArray(v)) await caidas.revivio(redis, v[0], v[1]); const L = (x) => (Array.isArray(x) ? x.slice(0, 4) : []); for (const p of L(b && b.arriba)) await caidas.subio(redis, p); for (const p of L(b && b.caidos)) await caidas.cayo(redis, p); };
       const [a, reloj, anotado] = await Promise.all([push.delJuego(redis, b && b.ids), b && b.reloj ? avisos.reloj(redis, avisaClaves).catch(() => 30) : null, cambios().then(() => true, () => false)]);      // si falló, que vuelva a preguntar pronto
       return fin(200, { avisos: a, reloj, anotado });      // anotado: false = la base falló con arriba o caidos, que lo mande de nuevo
     }

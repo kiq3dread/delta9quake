@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Los servers se abren solos si se caen (`api/_lib/caidas.js`, `api/_lib/chat.js`; `torneo/server/revivir.py` nuevo y `torneo/server/avisos_chat.py` en `ultimo-round`; `reinicio.bat` de cada server en el PC)**
+- Lo pidió Enrique. Si Multi-Mod, Multi-Mod 2, Multi-Mod 3 o Privado se cierra por una falla, se abre de nuevo a los 5 segundos. Si se cae seguido espera cada vez más, hasta 5 minutos.
+- Si lo cierran a propósito (Apagar del escritorio, `BAJAR.bat` o `quit`) queda cerrado, como siempre. Lo distingue por la última línea del registro.
+- A los admins les llega «se cayó y ya volvió», y si van 3 caídas en media hora, que se está cayendo seguido. Cada caída queda en `caidas.txt`, en la carpeta del server.
+- Un server pegado (abierto, pero que no contesta) no se cierra a la fuerza: solo se avisa. No incluye Bot Training.
+- Probado con un server falso en Windows imitado, y contra el registro de la caída real del 24-12. Todavía no se ha caído uno de verdad con esto puesto.
+
 **Torneo: calibración de los jugadores sin datos (`api/_lib/torneo.js`; `torneo.js?v=46`, `inscripcion.js?v=14`, `torneo.css?v=29`, `torneos.html`, `torneo/administracion.html` y `torneo/server/calibracion.py` en `ultimo-round`)**
 - Lo pidió Enrique. Quien se inscribe sin partidas en Delta 9 ni en QuakeClub tiene que ganarle al bot en 3 niveles con `!calibracion`, en Bot Training. Es excluyente y no es `!reto`. Guía en `/torneos#calibracion`.
 - Probado en vivo por Enrique el 29-12: pasó ganando en los niveles 3, 6 y 7 (perdió 9 y 8). El cálculo sin sus datos da 226 y su skill real es 228; la fórmula del server le dio 204. Es la prueba de una sola persona. No tocó las estadísticas del bot ni `!reto`.
