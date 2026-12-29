@@ -9,6 +9,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - La página propone parejas entre los que quedaron solos, o con un suplente si no hay otra que respete el tope. Al confirmar cambian las parejas, el calendario y la tabla de `/torneos`.
 - El sorteo publicado no se modifica, así que se puede seguir comprobando con su semilla. Los cambios se muestran aparte y el último se puede deshacer.
 - Con una pareja nueva hay que descargar de nuevo el calendario para el server y mandar las claves otra vez.
+- El que no llegó sale de `inscritos` en ese calendario: al reemplazarlo en el PC de los servers, ya no puede entrar.
 
 **Torneo: «Cómo se juega» por etapas en Calendario, y ningún partido de grupos después de las 23:00 (`torneo.js` y `torneos.html` en `ultimo-round`)**
 - Lo pidió Enrique. `/torneos#calendario` explica las 6 etapas con sus fechas (inscripción, sorteo, grupos, recuperación, octavos y cuartos, semifinales y final), cuántas parejas siguen en cada una, un grupo de ejemplo, los cruces, un partido paso a paso y qué pasa si alguien no llega.
