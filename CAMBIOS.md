@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: 35 minutos por partido (`torneo.js?v=38` en `ultimo-round`)**
+- Lo pidió Enrique, para contar los 10 minutos de espera por si alguien se atrasa. Antes eran 25. Cambia en las reglas, el calendario y los ajustes; a los admins que tenían 25 guardado se les pasa a 35 una sola vez.
+- Con 60 jugadores y los 4 servers, los grupos parten a las 21:00, 21:35, 22:10 y 22:45. Son 15 partidos en 16 lugares: si falta un server, 3 por noche pasan al viernes de recuperación.
+
 **Torneo: aviso al celular 10 minutos antes de cada partido (`api/_lib/avisos.js`, `api/_lib/push.js`, `api/_lib/chat.js`, `api/_lib/torneo.js`, `sw.js`, `chat.js` v10; `inscripcion.js` v11, `torneo.js` v37, `torneo.css` v25 y `torneo/server/avisos_chat.py` en `ultimo-round`)**
 - Lo pidió Enrique: el que no tenía la página abierta no se enteraba de su clave. Ahora le llega «Tu partido es a las 22:15 · Multi-Mod 2», aunque la tenga cerrada. La clave no va en el aviso: se ve al tocarlo, en el chat.
 - El reloj son los 4 servers: `avisos_chat.py` le pregunta a la web y ella entrega las claves que ya tocan, con el server vacío o con gente. Con uno abierto basta y a cada jugador le llega una vez. Si ninguno contesta, sale cuando el jugador abre la página, como antes.
