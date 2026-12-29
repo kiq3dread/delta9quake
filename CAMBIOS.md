@@ -22,6 +22,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - El calendario y las llaves muestran cómo va la serie mientras se juega y el marcador de cada partido, con enlace a Estadísticas. El mensaje con la clave trae los 3 mapas.
 - Modo torneo: `!torneo repetir` borra solo el último partido mientras la serie sigue, y `!torneo prueba serie` y `!torneo lunes serie` juegan una serie con bots.
 - El video «Así se juega el torneo» muestra la semifinal y la final al mejor de 3.
+- Más tarde se corrigió el video (`?v=3`, 3:24): la pareja nueva sale del grupo y juega el repechaje del viernes. Cambian los tiempos de «Quiénes pasan», «Llaves» y «La final».
 - `torneo.py` quedó instalado en los 4 servers (Multi-Mod, Privado, Multi-Mod 2 y Multi-Mod 3) a las 13:18; empieza a funcionar con el reinicio de las 03:50. El anterior está en `respaldos/2026-12-29_semis`. Todavía no se ha probado en Quake Live con jugadores.
 
 **Torneo: repechaje del viernes para los que quedan sin pareja (`api/_lib/torneo.js`; `torneo.js?v=44`, `inscripcion.js?v=12` y `torneo.css` en `ultimo-round`)**
