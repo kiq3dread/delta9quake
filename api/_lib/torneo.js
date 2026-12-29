@@ -67,7 +67,7 @@ function limpiaSorteo(S) {
   if (![4, 8, 16].includes(S.llave) || !hora(c.desde) || !hora(c.hasta) || !ent(c.minutos, 10, 90) || !ent(c.topePareja, 100, 1188)) return null;
   if (!M.every((m) => m && ['G', '8', '4', '2', 'F'].includes(m.fase) && Number.isFinite(Date.parse(m.dia)) && hora(m.hora) && (m.fase !== 'G' || (ent(m.g, 0, G.length - 1) && ent(m.j, 0, 20) && ent(m.A, 0, P.length - 1) && ent(m.B, 0, P.length - 1))))) return null;
   return { t: Date.now(), semilla: S.semilla, inicio: new Date(S.inicio).toISOString(), llave: S.llave,
-    cfg: { topePareja: c.topePareja, base: c.base === 'motor' ? 'motor' : 'skill', desde: c.desde, hasta: c.hasta, minutos: c.minutos, formato: texto(c.formato, 120), servers: c.servers.map((x) => texto(x, 30)), mapas: (Array.isArray(c.mapas) ? c.mapas : []).filter((x) => /^[a-z0-9_-]{2,40}$/.test(x)).slice(0, 40) },
+    cfg: { topePareja: c.topePareja, base: c.base === 'elo' || c.base === 'motor' ? c.base : 'skill', desde: c.desde, hasta: c.hasta, minutos: c.minutos, formato: texto(c.formato, 120), servers: c.servers.map((x) => texto(x, 30)), mapas: (Array.isArray(c.mapas) ? c.mapas : []).filter((x) => /^[a-z0-9_-]{2,40}$/.test(x)).slice(0, 40) },
     jugadores: J.map((j) => ({ n: nombre(j.n), sh: j.sh, s: j.s, f: j.f })), parejas: P, grupos: G,
     partidos: M.map((m, id) => ({ id, fase: m.fase, dia: new Date(m.dia).toISOString(), hora: m.hora, srv: texto(m.srv, 30), tarde: !!m.tarde, ...(m.fase === 'G' ? { g: m.g, j: m.j, A: m.A, B: m.B } : { k: m.k | 0 }) })) };
 }

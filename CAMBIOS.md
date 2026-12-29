@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: emparejar por skill o por ELO (`torneo.js?v=41`, `torneo/configurar.js?v=2` en `ultimo-round`; `api/_lib/torneo.js`)**
+- Lo pidió Enrique. En la administración, «Emparejar por» ya no tiene «Fuerza en el Simulador»: quedan Skill (por defecto) y ELO. Con ELO, quien no tiene ELO cuenta con su skill. El tope por pareja sigue siendo de skill.
+- Lo que quedó guardado con la fuerza pasa a skill. Las reglas públicas dicen con qué se comparan las parejas.
+
 **Torneo: los dos videos en la página (`torneo.js?v=40`, `torneo.css?v=26`, `torneos.html` y `torneo/administracion.html` en `ultimo-round`; `videos/` en `delta9quake-recursos`)**
 - Lo pidió Enrique. «Así se juega el torneo» (3:15) sale en la pestaña El torneo de `/torneos`, debajo de la inscripción. «Los servers en modo torneo» (3:00) sale en Ayuda admins, que solo ven los administradores.
 - Cada uno tiene botones para saltar a una parte. El video se baja recién cuando alguien lo pone.
