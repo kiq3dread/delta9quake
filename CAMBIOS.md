@@ -4,10 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: 4 servers, se suma el Multi-Mod 3 (`torneo.js?v=33` en `ultimo-round`)**
+- Lo pidió Enrique. El calendario, la simulación, los ajustes y las reglas usan Multi-Mod, Privado, Multi-Mod 2 y Multi-Mod 3. Con 60 jugadores son 15 partidos por noche de grupos (4, 4, 4 y 3) y el último parte a las 22:15.
+- A los admins que ya tenían guardados los 3 servers de antes se les suma el cuarto una sola vez. Si alguien lo saca en Ajustes, se respeta.
+
 **Multi-Mod 3, 27965, en la lista de servers (`api/servers.js`, `live.js?v=17`, `index.html`, `stats.html`)**
 - Lo pidió Enrique. Es el server de reserva del torneo, que se prende y se apaga. Con `soloArriba: true` sale en la portada y en la barra solo mientras responde; apagado no aparece, en vez de salir como OFFLINE.
 - No hay que tocar nada al subirlo o bajarlo. Por eso no va en las listas de respaldo de `live.js` y `livebar.js` (las que se usan cuando no hay datos en vivo).
-- Sigue pendiente sumarlo en `HORARIO.servers` de `torneo.js` (`ultimo-round`) si se va a usar en el torneo.
 
 ## 2026-12-28
 
