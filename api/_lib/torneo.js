@@ -151,6 +151,19 @@ async function api(req, res) {
       await redis(['HDEL', LISTA, s.sid]); return await responde();
     }
     if (!admin) return fin(403, { error: 'Acción solo para administradores.' });
+    // Torneos futuros guardados en «Configurar torneo»: los ven y editan todos los admins. No tocan la inscripción ni el torneo en curso
+    if (accion === 'configs' || accion === 'guardarconfig' || accion === 'borrarconfig') {
+      const CONFIGS = 'd9:torneo:configs', idOk = (x) => /^[a-z0-9]{8}$/.test(x || '');
+      if (accion === 'guardarconfig') {
+        const g = c.config; if (!g || typeof g !== 'object' || Array.isArray(g) || !idOk(g.id) || typeof g.nombre !== 'string' || !g.nombre.trim()) return fin(400, { error: 'La configuración no es válida.' });
+        const v = JSON.stringify({ ...g, por: nombre(s.n), t: Date.now() }); if (v.length > 12000) return fin(413, { error: 'La configuración es demasiado larga. Acorta la lista de jugadores.' });
+        if (Number(await redis(['HLEN', CONFIGS])) >= 40 && !(await redis(['HGET', CONFIGS, g.id]))) return fin(409, { error: 'Ya hay 40 torneos guardados. Borra uno primero.' });
+        await redis(['HSET', CONFIGS, g.id, v]);
+      }
+      if (accion === 'borrarconfig') { if (!idOk(c.id)) return fin(400, { error: 'La configuración no es válida.' }); await redis(['HDEL', CONFIGS, c.id]); }
+      const p = (await redis(['HGETALL', CONFIGS])) || [], configs = []; for (let i = 1; i < p.length; i += 2) { try { configs.push(JSON.parse(p[i])); } catch { /* fila dañada: no se muestra */ } }
+      return fin(200, { configs: configs.sort((a, b) => b.t - a.t) });
+    }
     if (accion === 'cerrar') { await redis(['SET', CERRADA, '1']); return await responde(); }
     if (accion === 'abrir') { if (await leeSorteo()) return fin(409, { error: 'El sorteo ya está publicado. Quítalo antes de reabrir las inscripciones.' }); await redis(!prueba && Date.now() >= CIERRA ? ['SET', CERRADA, '0'] : ['DEL', CERRADA]); return await responde(); }
     if (accion === 'enlace' && prueba) { const v = Date.now() + 10 * 864e5; await redis(['SET', ENLACE, JSON.stringify({ c: crypto.randomBytes(8).toString('hex'), v }), 'EX', String(10 * 86400)]); return await responde(); }

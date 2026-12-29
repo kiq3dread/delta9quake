@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: pestaña «Configurar torneo» (`torneo/configurar.js`, `torneo.js?v=36`, `torneo.css?v=24` en `ultimo-round`; `api/_lib/torneo.js`)**
+- Lo pidió Enrique. Junta en una sola pestaña los ajustes del torneo de enero, que estaban en Reglas, y las fechas de sus simulaciones.
+- También se arman torneos futuros: 1v1 a 8v8, por sorteo o con clanes armados, todos contra todos, grupos o llaves, de 1 a 14 días. Trae 4 plantillas, dice si cabe en el horario y simula el torneo entero.
+- Se guardan para todos los admins (Redis `d9:torneo:configs`, máximo 40). No tocan la inscripción ni el torneo de enero.
+- Por ahora solo se preparan y simulan: la inscripción pública y los servers siguen siendo solo 2v2.
+
 **Avisos de mensajes privados con la página cerrada, y dentro de Quake (`api/_lib/push.js` y `sw.js` nuevos, `manifest.webmanifest`, `chat.js` v9, `api/_lib/chat.js`, `api/_lib/online.js`; `torneo/server/avisos_chat.py` en `ultimo-round`)**
 - Lo pidió Enrique. En «Privados» se activa «Avisarme si me escriben»: llega «kikedread quiere comunicarse contigo» al PC o al celular, con el botón Responder que abre esa conversación (`/?privado=<código>`).
 - No se hizo por Steam: Valve no permite manejar cuentas con bots, y el bot tendría que ser amigo de cada jugador.
