@@ -9,6 +9,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Si lo cierran a propósito (Apagar del escritorio, `BAJAR.bat` o `quit`) queda cerrado, como siempre. Lo distingue por la última línea del registro.
 - A los admins les llega «se cayó y ya volvió», y si van 3 caídas en media hora, que se está cayendo seguido. Cada caída queda en `caidas.txt`, en la carpeta del server.
 - Un server pegado (abierto, pero que no contesta) no se cierra a la fuerza: solo se avisa. No incluye Bot Training.
+- `Levantar` y `Reiniciar` del escritorio esperan también al Multi-Mod 3, y los tres .bat muestran si alguno se cayó en los últimos 7 días (`control\estado.ps1`). `Apagar` cierra los 5 servers, sin cambios.
 - Probado con un server falso en Windows imitado, y contra el registro de la caída real del 24-12. Todavía no se ha caído uno de verdad con esto puesto.
 
 **Torneo: calibración de los jugadores sin datos (`api/_lib/torneo.js`; `torneo.js?v=46`, `inscripcion.js?v=14`, `torneo.css?v=29`, `torneos.html`, `torneo/administracion.html` y `torneo/server/calibracion.py` en `ultimo-round`)**
