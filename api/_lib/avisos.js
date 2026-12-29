@@ -59,7 +59,7 @@ async function reloj(redis, avisa) {
     const tocan = R[i].filter((x) => x[1] <= ahora).map((x) => x[0]); if (!tocan.length) continue;
     const [ya] = await redis([['SMISMEMBER', l + AVISADOS, ...tocan]]), shs = [...new Set(tocan.filter((x, j) => !ya[j]).map((x) => x.slice(-20)))]; if (!shs.length) continue;
     const [ids, L] = await redis([['HKEYS', l], ['HMGET', l + AVISOS, ...shs]]), quien = new Map((ids || []).map((x) => [huella(x), x]));      // la lista de inscritos guarda el Steam ID; el calendario, solo la huella
-    await Promise.all(shs.map(async (sh, j) => { const sid = quien.get(sh); if (!sid || !L[j]) return; const u = codigo(sid), va = await entrega(redis, sh, u, LISTAS.map((x, n) => (n === i ? L[j] : null))); if (va) await avisa(u, va); }));
+    await Promise.all(shs.map(async (sh, j) => { const sid = quien.get(sh); if (!sid || /^0{6}/.test(sid) || !L[j]) return; /* los simulados del ensayo no tienen chat */ const u = codigo(sid), va = await entrega(redis, sh, u, LISTAS.map((x, n) => (n === i ? L[j] : null))); if (va) await avisa(u, va); }));
   }
   const t = Math.min(Infinity, ...R.flat().map((x) => x[1]).filter((x) => x > ahora));
   return t === Infinity ? null : Math.max(1, Math.ceil((t - Date.now()) / 1000));

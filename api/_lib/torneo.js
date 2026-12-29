@@ -13,6 +13,7 @@
 //   El sorteo publicado no se toca (así cualquiera lo puede repetir): los cambios van aparte y el GET los trae ya aplicados en cambios.
 //   Con sesión, el GET trae equipos: en cuántos navegadores tiene los avisos activados (push.js). A un admin (?admin=1), av: 1 en cada inscrito que los tiene.
 //   Con sesión, el GET trae partidos: solo los de quien pregunta. La clave del server va desde las 08:00 del día del partido, y no la ve nadie más.
+//   POST { accion: 'simulados', jugadores: [{n, s}] } → solo con ?prueba=1: suma jugadores simulados a la lista de prueba, para un ensayo con un solo jugador real. No reciben claves ni avisos.
 //   ?prueba=1 → una lista aparte, siempre abierta, para que los admins prueben sin tocar la real. ?prueba=<código> → la misma lista para los invitados a un ensayo, sin ser admins.
 //   POST { accion: 'enlace' } → crea ese código (sirve 10 días; el anterior deja de servir) · { accion: 'cerrarenlace' } → lo apaga. Solo admins, con ?prueba=1. El GET de un admin lo trae en enlace: { c, v: hasta cuándo }.
 // Se guarda en el Redis de siempre (KV_*), en un hash por Steam ID. El Steam ID sale solo para los admins; sh solo si el jugador ya está en el ranking.
@@ -35,6 +36,7 @@ async function redis(cmd) {
   const j = await r.json(); if (!r.ok || j.error) throw new Error('redis');
   return j.result;
 }
+const simulado = (id) => /^0{6}/.test(String(id));      // los jugadores simulados del ensayo: Steam ID falso que empieza con ceros
 const nombre = (s) => String(s || '').replace(/\^[0-9]/g, '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 32) || 'Jugador de Steam';
 
 // Partidos sorteados. El día de juego termina a las 08:00 del día siguiente (hora de Chile): un partido de las 00:30 es de la noche anterior.
@@ -148,7 +150,7 @@ async function api(req, res) {
     const t = Date.now(), cierra = prueba || cerrada === '0' ? null : CIERRA;
     return { L, cierra, estado: cerrada === '1' || (cierra && t >= cierra) ? 'cerrada' : prueba || t >= ABRE ? 'abierta' : 'antes' };
   };
-  const fila = (x) => { const sh = huella(x.id); return { n: x.n, t: x.t, ...(conocidos.has(sh) ? { sh } : {}), ...(x.s != null ? { s: x.s } : {}), ...(verAdmin ? { id: x.id, huella: sh, ...(x.cal && x.s != null ? { cal: 1 } : {}) } : {}) }; };
+  const fila = (x) => { const sh = huella(x.id); return { n: x.n, t: x.t, ...(conocidos.has(sh) ? { sh } : {}), ...(x.s != null ? { s: x.s } : {}), ...(verAdmin ? { id: x.id, huella: sh, ...(x.cal && x.s != null ? { cal: 1 } : {}), ...(x.sim ? { sim: 1 } : {}) } : {}) }; };
   // el sorteo publicado y sus resultados. sh de cada jugador: solo si ya está en el ranking
   const publico = async () => { const [S, E] = await Promise.all([leeSorteo(), leeCambios()]); if (!S) return {}; const C = aplica(S, E);
     const plano = (await redis(['HGETALL', RESULT])) || [], R = new Map(); for (let i = 0; i < plano.length; i += 2) R.set(plano[i], JSON.parse(plano[i + 1]));
@@ -198,6 +200,13 @@ async function api(req, res) {
     if (accion === 'abrir') { if (await leeSorteo()) return fin(409, { error: 'El sorteo ya está publicado. Quítalo antes de reabrir las inscripciones.' }); await redis(!prueba && Date.now() >= CIERRA ? ['SET', CERRADA, '0'] : ['DEL', CERRADA]); return await responde(); }
     if (accion === 'enlace' && prueba) { const v = Date.now() + 10 * 864e5; await redis(['SET', ENLACE, JSON.stringify({ c: crypto.randomBytes(8).toString('hex'), v }), 'EX', String(10 * 86400)]); return await responde(); }
     if (accion === 'cerrarenlace' && prueba) { await redis(['DEL', ENLACE]); return await responde(); }
+    // Ensayo con jugadores simulados (kike, 2026-12-29): solo en la lista de prueba. No tienen Steam ni chat: no les llega nada
+    if (accion === 'simulados' && prueba) {
+      const J = Array.isArray(c.jugadores) ? c.jugadores.slice(0, 40) : [], { L } = await leer(), t = Date.now();
+      if (!J.length || !J.every((j) => j && typeof j.n === 'string' && Number.isFinite(j.s) && j.s >= 0 && j.s <= 2000)) return fin(400, { error: 'Los jugadores simulados no vienen completos.' });
+      const libre = L.filter((x) => simulado(x.id)).length, filas = J.flatMap((j, i) => [String(libre + i + 1).padStart(17, '0'), JSON.stringify({ n: 'Sim ' + nombre(j.n).slice(0, 27), t: t + i, s: Math.round(j.s), sim: 1 })]);
+      await redis(['HSET', LISTA, ...filas]); return await responde();
+    }
     if (accion === 'vaciar' && prueba) { await redis(['DEL', LISTA, CERRADA, PARTIDOS, SORTEO, RESULT, MANO, CAMBIOS, AVISOS, AVISADOS, RELOJ]); return await responde(); }
     if (accion === 'sorteo') {
       const S = limpiaSorteo(c.sorteo); if (!S) return fin(400, { error: 'El sorteo no viene completo. Sortea de nuevo o recarga la página.' });
@@ -255,7 +264,7 @@ async function api(req, res) {
       const p = limpiaPartidos([c.partido]); if (!p) return fin(400, { error: 'El partido no viene completo. Recarga la página.' });
       const m = p[0], x = avisos.texto(m), quien = new Map((await leer()).L.map((y) => [huella(y.id), y.id])), enviados = [], faltan = [], sinAviso = [];
       for (const j of [...m.rojo, ...m.azul]) {
-        const id = quien.get(j.sh); if (!id) { faltan.push(j.n); continue; }
+        const id = quien.get(j.sh); if (id && simulado(id)) continue; if (!id) { faltan.push(j.n); continue; }      // a los simulados del ensayo no se les manda nada
         const u = avisos.codigo(id); await tubo([...avisos.mensaje(u, x), ['SADD', AVISADOS, avisos.partido(m) + '|' + j.sh], ['EXPIRE', AVISADOS, avisos.DIAS30]]); enviados.push(j.n);
         if (!await push.clave(tubo, u, avisos.partido(m))) sinAviso.push(j.n);
       }
