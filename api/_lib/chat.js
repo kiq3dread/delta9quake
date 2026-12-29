@@ -20,7 +20,9 @@
 // Avisos de privados con la página cerrada, y dentro de Quake (push.js):
 //   POST /api/peleas?chat=1 { avisos: { e, p, a } } → { avisos: true }       este navegador quiere recibirlos · { sinavisos: "<e>" } → { avisos: false }
 //   POST /api/peleas?chat=1 { chao: 1 }        → { ok }           dejé de ver la página: desde ahora me pueden avisar
-//   POST /api/peleas?chat=juego { ids: [Steam ID] } con el encabezado X-D9-Clave → { avisos: [{ id, n }] }   lo pide el PC de los servers (online.js)
+//   POST /api/peleas?chat=1 { probar: 1 }      → { probado: n }   un aviso de prueba a mis navegadores; n: a cuántos llegó
+//   POST /api/peleas?chat=juego { ids: [Steam ID], reloj } con el encabezado X-D9-Clave → { avisos: [{ id, n }], reloj }   lo pide el PC de los servers (online.js).
+//                                                   Con reloj: true entrega además las claves del torneo que ya tocan (avisos.js) y responde en cuántos segundos es la próxima, o null
 // Los privados guardan los últimos 100 de cada conversación, se borran solos tras 30 días sin mensajes y solo los pueden pedir sus dos participantes.
 // Leer el general es público, para que la respuesta quede en la caché de Vercel y no gaste la base; lo demás pide sesión.
 // Quién escribe sale de la cookie firmada, nunca de lo que manda la página. El Steam ID no se guarda ni se devuelve:
@@ -57,6 +59,7 @@ async function redis(cmds) {                       // varios comandos en una sol
     return j.map((x) => x.result);
   } finally { clearTimeout(t); }
 }
+const avisaClaves = (u, va) => Promise.all(va.map((k) => push.clave(redis, u, k)));      // al celular o al PC, además del chat
 const lee = (x) => { try { return JSON.parse(x); } catch { return null; } };
 const avatar = (a) => (/^https:\/\/[a-z0-9.-]+\.steamstatic\.com\/[\w./-]+$/i.test(String(a || '')) ? a : null);
 function perfil(s, u, clan) {                      // cómo se ve alguien en el chat: el nombre del ranking si juega aquí, si no el de Steam
@@ -118,7 +121,9 @@ module.exports = async (req, res) => {
     if (new URL(req.url, 'http://x').searchParams.get('chat') === 'juego') {      // el PC de los servers: ¿a alguno de los que juegan le escribieron?
       if (!esDelPc(req)) return fin(403, { error: 'clave incorrecta' });
       let b; try { b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { b = null; }
-      return fin(200, { avisos: configured ? await push.delJuego(redis, b && b.ids) : [] });
+      if (!configured) return fin(200, { avisos: [], reloj: null });
+      const [a, reloj] = await Promise.all([push.delJuego(redis, b && b.ids), b && b.reloj ? avisos.reloj(redis, avisaClaves).catch(() => 30) : null]);      // si falló, que vuelva a preguntar pronto
+      return fin(200, { avisos: a, reloj });
     }
     if (req.headers.origin !== origin(req)) return fin(403, { error: 'origen no permitido' });   // solo desde nuestra página
     let c; try { c = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { c = null; }
@@ -138,7 +143,8 @@ module.exports = async (req, res) => {
     if (c && c.hola) {                               // estoy en la página: aparezco en Conectados (salvo oculto) y veo mis privados
       const yo = perfil(s, u, clan);
       let [, , h, , ...lotes] = await redis([['HSET', PERFIL, u, JSON.stringify(yo)], c.oculto ? ['ZREM', VIVOS, u] : ['ZADD', VIVOS, Date.now(), u], ['HGETALL', ULT(u)], push.aqui(u), ...avisos.pide(huella(s.sid))]);
-      if (await avisos.entrega(redis, huella(s.sid), u, lotes)) [h] = await redis([['HGETALL', ULT(u)]]);      // le tocaba la clave de su partido
+      const va = await avisos.entrega(redis, huella(s.sid), u, lotes);
+      if (va) [[h]] = await Promise.all([redis([['HGETALL', ULT(u)]]), avisaClaves(u, va)]);      // le tocaba la clave de su partido
       const conv = pares(h).map(([k, v]) => ({ ...lee(v), u: k })).filter((x) => esCodigo(x.u) && x.t).sort((a, b) => b.t - a.t).slice(0, 30);
       return fin(200, { yo, conv });
     }
@@ -146,6 +152,8 @@ module.exports = async (req, res) => {
     if (c && c.chao) { await push.seFue(redis, u); return fin(200, { ok: true }); }
     if (c && c.avisos) return (await push.anota(redis, u, c.avisos)) ? fin(200, { avisos: true }) : fin(400, { error: 'Este navegador no entregó una dirección de avisos válida' });
     if (c && c.sinavisos) { await push.borra(redis, u, c.sinavisos); return fin(200, { avisos: false }); }
+
+    if (c && c.probar) { const n = await push.prueba(redis, u); return n === null ? fin(429, { error: 'Espera unos segundos para probar de nuevo' }) : fin(200, { probado: n }); }
 
     if (c && c.bloquear !== undefined) {
       if (!esCodigo(c.bloquear) || c.bloquear === u || c.bloquear === avisos.SISTEMA) return fin(400, { error: 'No se encontró a esa persona' });
@@ -193,3 +201,4 @@ module.exports = async (req, res) => {
     return fin(200, { mensaje });
   } catch { return fin(502, { configured, error: 'El chat no responde, intenta de nuevo' }); }
 };
+module.exports.redis = redis;      // también lo usa torneo.js, para varios comandos en una sola llamada

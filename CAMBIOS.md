@@ -4,6 +4,14 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: aviso al celular 10 minutos antes de cada partido (`api/_lib/avisos.js`, `api/_lib/push.js`, `api/_lib/chat.js`, `api/_lib/torneo.js`, `sw.js`, `chat.js` v10; `inscripcion.js` v11, `torneo.js` v37, `torneo.css` v25 y `torneo/server/avisos_chat.py` en `ultimo-round`)**
+- Lo pidió Enrique: el que no tenía la página abierta no se enteraba de su clave. Ahora le llega «Tu partido es a las 22:15 · Multi-Mod 2», aunque la tenga cerrada. La clave no va en el aviso: se ve al tocarlo, en el chat.
+- El reloj son los 4 servers: `avisos_chat.py` le pregunta a la web y ella entrega las claves que ya tocan, con el server vacío o con gente. Con uno abierto basta y a cada jugador le llega una vez. Si ninguno contesta, sale cuando el jugador abre la página, como antes.
+- Al inscribirse, `/torneos` ofrece «Activar avisos» y manda uno de prueba. En «Inscritos reales» los admins ven quién los tiene. Al mandar una clave a mano, la página dice a quiénes no les va a sonar.
+- Si los partidos se mandan con menos de 10 minutos, las claves que ya tocan salen enseguida.
+- En Quake no sale nada de esto: ahí solo van mensajes entre personas.
+- Chat: en las claves, una «x» entre números se veía como «×». Corregido.
+
 **Torneo: pestaña «Configurar torneo» (`torneo/configurar.js`, `torneo.js?v=36`, `torneo.css?v=24` en `ultimo-round`; `api/_lib/torneo.js`)**
 - Lo pidió Enrique. Junta en una sola pestaña los ajustes del torneo de enero, que estaban en Reglas, y las fechas de sus simulaciones.
 - También se arman torneos futuros: 1v1 a 8v8, por sorteo o con clanes armados, todos contra todos, grupos o llaves, de 1 a 14 días. Trae 4 plantillas, dice si cabe en el horario y simula el torneo entero.
