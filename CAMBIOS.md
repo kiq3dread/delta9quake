@@ -8,7 +8,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - `stats.json` se había quedado con 7 integrantes desde el 7-12: QuakeClub ahora manda el `steamId` dentro de `player` y ya no manda `joinedAt`, así que el publicador descartaba a todos y usaba la lista guardada.
 - Ahora lee los dos formatos y saca la fecha de ingreso del id de QuakeClub (`member_<milisegundos>`). Entraron Telito, vldcl, sone! y gordadomina: 11 miembros, también en la portada.
 - Si la respuesta viene sin integrantes, el publicador lo avisa. Respaldo: `armar_web.py.respaldo_2026-12-30-miembros` en `delta9-web`.
-- Telito, vldcl, sone! y gordadomina agregados a `DELTA9_MIEMBROS` (Vercel): ya pueden usar el Entrenador y los personajes exclusivos. Esa lista sigue siendo a mano.
+- Telito, vldcl, sone!, gordadomina y RickySkull agregados a `DELTA9_MIEMBROS` (Vercel): ya pueden usar el Entrenador y los personajes exclusivos. Esa lista sigue siendo a mano.
 
 **Menú de Steam: los accesos al torneo vuelven a funcionar en todas las páginas (`sesion.js?v=8` en `index.html`, `stats.html`, `bot.html`, `coach.html` y, en `ultimo-round`, el Simulador y las páginas del torneo; `torneo.js?v=52`)**
 - Lo pidió Enrique. Esas páginas seguían cargando el menú anterior desde la memoria del navegador, con los accesos de antes de separar el simulador. Ahora todas muestran «Administrar el torneo», «Simulador del torneo» y «Ayuda admins».
