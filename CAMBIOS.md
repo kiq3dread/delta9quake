@@ -4,6 +4,12 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: «Partir», todo con un botón (`api/_lib/torneo.js`; `torneo.js?v=50`, `inscripcion.js?v=18`, `torneo.css?v=31` y `torneo/server/torneo.py` en `ultimo-round`)**
+- Lo pidió Enrique («tiene que ser más simple»). Es la primera pestaña de la administración: un botón cierra la lista, completa el ensayo con simulados si faltan, sortea, publica, manda el calendario y las claves, y enciende los 4 servers. Otro botón los apaga.
+- Muestra qué hace cada server y los partidos de esa noche. Si uno no se juega, se elige ahí quién lo gana y el server sigue con el próximo.
+- Los servers apagados preguntan cada 30 segundos si hay una orden (uno solo de los 4). `!torneo on` y `!torneo off` siguen sirviendo.
+- Un `torneo.py` nuevo se recarga solo cuando no hay una partida en juego. Ya no hay que escribir `!reload torneo`.
+
 **Torneo: el calendario llega solo a los servers y los resultados vuelven solos (`api/_lib/calendario.js` nuevo, `api/_lib/torneo.js`; `torneo.js?v=49`, `inscripcion.js?v=17` y `torneo/server/torneo.py` en `ultimo-round`)**
 - Lo pidió Enrique en el ensayo: había que descargar `calendario.json`, copiarlo al PC y repetirlo en cada fase. Ahora la administración lo sube al publicar el sorteo y los servers lo bajan al escribir `!torneo on` y cada 30 segundos.
 - Los servers mandan los partidos que cierran, también los W.O. y los puestos a mano. La web calcula quién pasa, llena los cruces (repechaje incluido) y programa las claves de los jugadores, aunque la administración esté cerrada.

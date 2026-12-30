@@ -16,6 +16,7 @@
 //   POST { accion: 'simulados', jugadores: [{n, s}] } → solo con ?prueba=1: suma jugadores simulados a la lista de prueba, para un ensayo con un solo jugador real. No reciben claves ni avisos.
 //   POST { accion: 'calendario', calendario, firma } → el calendario para los servers, con las claves (calendario.js). Lo sube sola la administración. Solo admins. El GET de un admin lo trae en servers: { t, semilla, firma, claves, visto: cuándo lo bajó un server }
 //   POST { accion: 'pc', puerto, sorteo, resultados: [{id, a, b, ra, rb, wo, det, f}], tengo } con X-D9-Clave → lo usan los servers (torneo.py): dejan los partidos que cerraron y reciben { v, calendario (null si ya tienen ese) } de la última lista publicada, la real o la de prueba
+//   POST { accion: 'orden', encendido } → enciende o apaga el modo torneo en los 4 servers. Solo admins. Apagados preguntan cada 30 segundos con { accion: 'pc', solo: 'orden' }. El GET de un admin trae maquinas: { orden, estados: { puerto: { t, on, p: partido } } }
 //   El GET trae pc: los resultados que cerraron los servers. Manda el de un admin, después el de los servers y después el de Estadísticas.
 //   ?prueba=1 → una lista aparte, siempre abierta, para que los admins prueben sin tocar la real. ?prueba=<código> → la misma lista para los invitados a un ensayo, sin ser admins.
 //   POST { accion: 'enlace' } → crea ese código (sirve 10 días; el anterior deja de servir) · { accion: 'cerrarenlace' } → lo apaga. Solo admins, con ?prueba=1. El GET de un admin lo trae en enlace: { c, v: hasta cuándo }.
@@ -32,7 +33,7 @@ const avisos = require('./avisos');
 const push = require('./push');
 const cal = require('./calendario');
 const { esDelPc } = require('./online');
-const ACTIVA = 'd9:torneo:activa', VISTO = 'd9:torneo:visto', LISTAS = { real: 'd9:torneo:1', prueba: 'd9:torneo:prueba' };      // de qué lista leen los servers: la última que se publicó
+const ACTIVA = 'd9:torneo:activa', VISTO = 'd9:torneo:visto', ORDEN = 'd9:torneo:orden', ESTADOS = 'd9:torneo:estados', LISTAS = { real: 'd9:torneo:1', prueba: 'd9:torneo:prueba' };      // de qué lista leen los servers: la última que se publicó
 const { redis: tubo } = require('./chat');      // varios comandos en una sola llamada
 
 async function redis(cmd) {
@@ -155,12 +156,15 @@ async function delPc(req, fin) {
   if (!esDelPc(req)) return fin(403, { error: 'clave incorrecta' });
   let c; try { c = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { c = null; }
   if (!c || !Number.isInteger(c.puerto)) return fin(400, { error: 'Falta el puerto.' });
-  const activa = LISTAS[await redis(['GET', ACTIVA])]; if (!activa) return fin(200, { v: null, calendario: null });
-  const [s, e] = await tubo([['GET', activa + ':sorteo'], ['LRANGE', activa + ':cambios', '0', '-1']]), S = s && JSON.parse(s); if (!S) return fin(200, { v: null, calendario: null });
+  if (c.solo === 'orden') { const o = await redis(['GET', ORDEN]); return fin(200, { orden: o ? JSON.parse(o) : null }); }
+  const ent = (x) => (Number.isInteger(x) && x > 0 && x < 500 ? x : null), est = c.estado && typeof c.estado === 'object' ? [['HSET', ESTADOS, String(c.puerto), JSON.stringify({ t: Date.now(), on: c.estado.on === true, p: ent(c.estado.p), j: c.estado.j === true })]] : [];
+  const [oo, act] = await tubo([['GET', ORDEN], ['GET', ACTIVA], ...est]), orden = oo ? JSON.parse(oo) : null;
+  const activa = LISTAS[act]; if (!activa) return fin(200, { v: null, calendario: null, orden });
+  const [s, e] = await tubo([['GET', activa + ':sorteo'], ['LRANGE', activa + ':cambios', '0', '-1']]), S = s && JSON.parse(s); if (!S) return fin(200, { v: null, calendario: null, orden });
   const guarda = [['SET', VISTO, JSON.stringify({ t: Date.now(), semilla: S.semilla })]];      // la fila de este server se reemplaza entera: si un admin borró un resultado con !torneo repetir, aquí también se borra
   if (c.sorteo === S.semilla && Array.isArray(c.resultados)) guarda.push(['HSET', activa + ':pc', String(c.puerto), JSON.stringify(cal.filas(c.resultados, S, aplica(S, (e || []).map((x) => JSON.parse(x)))))]);
   const x = await alDia(activa, guarda); await avisos.reloj(tubo, (u, va) => Promise.all(va.map((k) => push.clave(tubo, u, k)))).catch(() => {});      // si se definió un cruce a última hora, la clave sale en el momento
-  return fin(200, x ? { v: x.v, calendario: c.tengo === x.v ? null : { ...x.c, generado: new Date().toISOString() } } : { v: null, calendario: null });
+  return fin(200, x ? { v: x.v, orden, calendario: c.tengo === x.v ? null : { ...x.c, generado: new Date().toISOString() } } : { v: null, calendario: null, orden });
 }
 
 async function api(req, res) {
@@ -199,8 +203,9 @@ async function api(req, res) {
     const cambios = E.length ? { ini: C.ini, extra: C.jugadores.slice(S.jugadores.length).map(ver), parejas: C.P, rep: C.rep, corte: C.corte, lista: E.map((e) => ({ k: e.k, t: e.t, ...(e.k === FALTA ? { j: e.j, m: e.m } : { p: e.p, q: e.q, s: e.s, e: e.e }), ...(verAdmin ? { por: e.por } : {}) })) } : null;
     return { sorteo: { ...S, jugadores: S.jugadores.map((j) => conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f }) }, resultados: [...R.values()].sort((x, y) => Date.parse(x.f) - Date.parse(y.f)), mano, pc, ...(verAdmin ? { servers } : {}), cambios, afuera: yo >= 0 && C.quienes.has(yo), solo: yo >= 0 && !!C.corte && Date.now() < C.corte && C.P.some((x) => x.solo === yo), miPareja: mio < 0 ? null : mio, sirven: (p) => (E.length ? vigentes(p, C) : p) }; };
   const responde = async () => { const [{ L, estado, cierra }, guardado, { sirven, ...sorteo }, enlace, equipos] = await Promise.all([leer(), s ? redis(['GET', PARTIDOS]) : null, publico(), prueba && verAdmin ? leeEnlace() : null, s && !verAdmin ? redis(['HLEN', push.PUSH(avisos.codigo(s.sid))]) : 0]), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
+    const maq = verAdmin ? await tubo([['GET', ORDEN], ['HGETALL', ESTADOS]]) : null, maquinas = maq && { orden: maq[0] ? JSON.parse(maq[0]) : null, estados: pares(maq[1]) };
     const conAviso = verAdmin && L.length ? await tubo(L.map((x) => ['EXISTS', push.PUSH(avisos.codigo(x.id))])) : [];      // los admins ven quién tiene los avisos activados
-    return fin(200, { ahora: Date.now(), abre: ABRE, cierra, estado, cupos: CUPOS, prueba, sesion: s ? { n: nombre(s.n), sh: huella(s.sid), admin } : null, yo: k < 0 ? null : k, inscritos: L.map((x, i) => (conAviso[i] ? { ...fila(x), av: 1 } : fila(x))), equipos: equipos || 0, ...(prueba && verAdmin ? { enlace } : {}), ...sorteo,
+    return fin(200, { ahora: Date.now(), abre: ABRE, cierra, estado, cupos: CUPOS, prueba, sesion: s ? { n: nombre(s.n), sh: huella(s.sid), admin } : null, yo: k < 0 ? null : k, inscritos: L.map((x, i) => (conAviso[i] ? { ...fila(x), av: 1 } : fila(x))), equipos: equipos || 0, ...(prueba && verAdmin ? { enlace } : {}), ...(verAdmin ? { maquinas } : {}), ...sorteo,
       ...(guardado ? { partidos: sorteo.afuera ? [] : misPartidos(guardado, huella(s.sid), sirven), ...(verAdmin ? { mandados: JSON.parse(guardado).t } : {}) } : {}) }); };
   try {
     if (req.method === 'GET') return await responde();
@@ -255,6 +260,13 @@ async function api(req, res) {
       await redis(['SET', SORTEO, JSON.stringify(S)]); return await responde();
     }
     if (accion === 'borrarsorteo') { await redis(['DEL', SORTEO, RESULT, MANO, CAMBIOS, PC, CALENDARIO, CALV, PARTIDOS, AVISOS, RELOJ]); return await responde(); }
+    if (accion === 'orden') {
+      if (c.encendido === true) {      // solo si esta noche hay algo que jugar: si no, los servers quedarían cerrados para todos
+        const g = await redis(['GET', CALENDARIO]), hoy = noche(); if (!g || !JSON.parse(g).c.partidos.some((m) => m.fecha === hoy)) return fin(409, { error: 'Esta noche no hay partidos en el calendario publicado.' });
+        await redis(['SET', ACTIVA, prueba ? 'prueba' : 'real']);
+      }
+      await redis(['SET', ORDEN, JSON.stringify({ noche: noche(), encendido: c.encendido === true, por: nombre(s.n), hora: Date.now() / 1000 })]); return await responde();
+    }
     if (accion === 'calendario') {
       const S = await leeSorteo(); if (!S) return fin(409, { error: 'Primero publica el sorteo.' });
       const v = await redis(['GET', CALENDARIO]), g = v ? JSON.parse(v) : null, x = cal.limpia(c.calendario, S, g && g.c); if (!x) return fin(400, { error: 'El calendario no viene completo. Recarga la página.' });
