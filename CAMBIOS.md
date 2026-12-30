@@ -2,13 +2,18 @@
 
 Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aquí.
 
-## 2026-12-29
+## 2026-12-30
 
-**Torneo: «Partir», todo con un botón (`api/_lib/torneo.js`; `torneo.js?v=50`, `inscripcion.js?v=18`, `torneo.css?v=31` y `torneo/server/torneo.py` en `ultimo-round`)**
-- Lo pidió Enrique («tiene que ser más simple»). Es la primera pestaña de la administración: un botón cierra la lista, completa el ensayo con simulados si faltan, sortea, publica, manda el calendario y las claves, y enciende los 4 servers. Otro botón los apaga.
-- Muestra qué hace cada server y los partidos de esa noche. Si uno no se juega, se elige ahí quién lo gana y el server sigue con el próximo.
-- Los servers apagados preguntan cada 30 segundos si hay una orden (uno solo de los 4). `!torneo on` y `!torneo off` siguen sirviendo.
+**Torneo: administración nueva, el simulador en su propia página y todo se maneja desde la web (`api/_lib/torneo.js`, `api/_lib/calendario.js`, `api/jugar.js`, `vercel.json`, `sesion.js?v=7`; en `ultimo-round`: `torneo/noche.js` y `torneo/simulador.html` nuevos, `torneo.js?v=51`, `inscripcion.js?v=19`, `torneo/configurar.js?v=3`, `torneo.css?v=32` y `torneo/server/torneo.py`)**
+- Lo pidió Enrique: separar el simulador, dejar la administración limpia, más rápida y automática, y no depender de comandos en el juego. Las reglas, los horarios y los cruces del torneo no cambian.
+- `/torneo/administracion` queda con 6 pestañas: Torneo, Inscritos, Resultados, Calendario y claves, Configurar y Ayuda. El simulador se fue a `/torneo/simulador` (solo admins): guarda lo suyo aparte y nunca le habla a la API ni a los servers. La simulación que alguien tuviera guardada pasa sola.
+- **Torneo** es la sala de control. Un botón sortea, publica, manda el calendario y las claves, y enciende los servers. Después muestra los 4 en vivo: partido, marcador, quién falta y cuánto queda de espera. Cada comando `!torneo` es un botón: llamar, +5 minutos, no llegó, gana, marcador, repetir, pausar, seguir, cortar, cambiar mapa, sacar a alguien, mandar un mensaje y ver la clave. Los comandos quedan de respaldo.
+- Los botones dejan el comando en la web (acción `mando`), el server lo recoge en unos 4 segundos y contesta cómo le fue. Un comando que nadie recogió en 2 minutos ya no vale.
+- **Automático:** cada noche con partidos, los 4 servers se encienden solos 15 minutos antes del primero y se apagan 10 minutos después del último. Se saca con una casilla, y lo que ordena un admin manda.
 - Un `torneo.py` nuevo se recarga solo cuando no hay una partida en juego. Ya no hay que escribir `!reload torneo`.
+- **Arreglo:** si alguien no llegaba en octavos, cuartos, semifinal o final, la página metía a otra pareja y rehacía los cruces. Ahora esa pareja pierde por W.O. y el rival pasa, como dicen las reglas.
+
+## 2026-12-29
 
 **Torneo: el calendario llega solo a los servers y los resultados vuelven solos (`api/_lib/calendario.js` nuevo, `api/_lib/torneo.js`; `torneo.js?v=49`, `inscripcion.js?v=17` y `torneo/server/torneo.py` en `ultimo-round`)**
 - Lo pidió Enrique en el ensayo: había que descargar `calendario.json`, copiarlo al PC y repetirlo en cada fase. Ahora la administración lo sube al publicar el sorteo y los servers lo bajan al escribir `!torneo on` y cada 30 segundos.

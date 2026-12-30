@@ -18,9 +18,9 @@
   let p = null;
   // Opciones del menú para los admins del torneo (me.torneo, de /api/steam/me). La página se abre solo con su sesión: esto es nada más el acceso.
   const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const torneo = me => !me || !me.torneo ? '' : [['configuracion', 'Configuración del torneo', '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'],
-    ['simulaciones', 'Simulación', '<path d="M7 4l13 8-13 8z"/>'], ['ayuda', 'Ayuda admins', '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.7M12 16.8v.2"/>']]
-    .map(([h, t, d]) => `<a href="/torneo/administracion#${h}" role="menuitem">${ico(d)}${t}</a>`).join('');
+  const torneo = me => !me || !me.torneo ? '' : [['administracion', 'Administrar el torneo', '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'],
+    ['simulador', 'Simulador del torneo', '<path d="M7 4l13 8-13 8z"/>'], ['administracion#ayuda', 'Ayuda admins', '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.7M12 16.8v.2"/>']]
+    .map(([h, t, d]) => `<a href="/torneo/${h}" role="menuitem">${ico(d)}${t}</a>`).join('');
   window.D9SES = {torneo, recuerda, yo: otra => p = otra || !p ? pregunta() : p};
   document.addEventListener('click', e => {
     if (!e.target.closest) return;

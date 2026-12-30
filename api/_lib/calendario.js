@@ -18,12 +18,14 @@ function estado(S, C, { mano = {}, pc = {}, resultados = [], ahora = Date.now() 
   const llena = () => {
     if (M.some((m) => m.fase === 'G' && m.ra == null) || espera) return;
     const prim = M.filter((m) => m.fase === { 16: '8', 8: '4', 4: '2' }[S.llave]); if (prim[0].A != null) return;
-    const fuera = [], T1 = S.grupos.map((g, gi) => tabla(g, M.filter((m) => m.fase === 'G' && m.g === gi)).filter((x) => !P[x.id].fuera || !fuera.push(x))), cmp = (x, y) => y.g - x.g || (y.rf - y.rc) - (x.rf - x.rc) || y.rf - x.rf;
+    // la que quedó fuera antes de las llaves no entra. La que falla ya en las llaves conserva su lugar y pierde ese partido por W.O.: los cruces no se rehacen
+    const parte = Math.min(...prim.map((m) => m.ini)), salio = (id) => P[id].fuera && P[id].fuera < parte;
+    const fuera = [], T1 = S.grupos.map((g, gi) => tabla(g, M.filter((m) => m.fase === 'G' && m.g === gi)).filter((x) => !salio(x.id) || !fuera.push(x))), cmp = (x, y) => y.g - x.g || (y.rf - y.rc) - (x.rf - x.rc) || y.rf - x.rf;
     const cl = []; for (let pos = 0; T1.some((t) => t[pos]); pos++) cl.push(...T1.map((t) => t[pos]).filter(Boolean).sort(cmp));
     const n = P.filter((x) => x.nueva).length, R = M.filter(esR), uno = R.length === 1 && R[0].uno ? R[0] : null, corta = S.llave - (n >= 4 ? 2 : n ? 1 : 0);
     if (uno && uno.B == null && uno.ra == null) { if (cl[corta]) uno.B = cl[corta].id; else { uno.ra = 10; uno.rb = 0; uno.wo = uno.auto = true; } }
     if (R.some((m) => m.ra == null)) return;
-    const TR = [...new Set(R.map((m) => m.g))].sort().map((g) => { const L = R.filter((m) => m.g === g); return tabla([...new Set(L.flatMap((m) => [m.A, m.B]))].filter((x) => x != null), L).filter((x) => P[x.id].nueva && !P[x.id].fuera); });
+    const TR = [...new Set(R.map((m) => m.g))].sort().map((g) => { const L = R.filter((m) => m.g === g); return tabla([...new Set(L.flatMap((m) => [m.A, m.B]))].filter((x) => x != null), L).filter((x) => P[x.id].nueva && !salio(x.id)); });
     const gan = TR.map((t) => t[0]).filter((x) => x && (x.g > 0 || (!uno && x.rf > 0))), otros = uno ? [] : TR.flatMap((t) => t.slice(1));
     const pasan = [...cl.slice(0, corta), ...gan, ...cl.slice(corta), ...otros, ...fuera].slice(0, S.llave).map((x) => x.id), o = siembra(S.llave);
     prim.forEach((m, k) => { m.A = pasan[o[2 * k] - 1]; m.B = pasan[o[2 * k + 1] - 1]; });

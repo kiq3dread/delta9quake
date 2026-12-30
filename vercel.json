@@ -17,6 +17,7 @@
     { "source": "/torneos", "destination": "https://ultimo-round.vercel.app/torneos.html" },
     { "source": "/api/torneo", "destination": "/api/jugar?torneo=api" },
     { "source": "/torneo/administracion", "destination": "/api/jugar?torneo=1" },
+    { "source": "/torneo/simulador", "destination": "/api/jugar?torneo=sim" },
     { "source": "/ultimo-round/", "destination": "https://ultimo-round.vercel.app/" },
     { "source": "/ultimo-round/mapas/:path*", "destination": "https://delta9quake-recursos.vercel.app/mapas/:path*" },
     { "source": "/ultimo-round/:path*", "destination": "https://ultimo-round.vercel.app/:path*" }
