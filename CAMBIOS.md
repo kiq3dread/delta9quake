@@ -10,6 +10,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Si la respuesta viene sin integrantes, el publicador lo avisa. Respaldo: `armar_web.py.respaldo_2026-12-30-miembros` en `delta9-web`.
 - Telito, vldcl, sone! y gordadomina agregados a `DELTA9_MIEMBROS` (Vercel): ya pueden usar el Entrenador y los personajes exclusivos. Esa lista sigue siendo a mano.
 
+**Menú de Steam: los accesos al torneo vuelven a funcionar en todas las páginas (`sesion.js?v=8` en `index.html`, `stats.html`, `bot.html`, `coach.html` y, en `ultimo-round`, el Simulador y las páginas del torneo; `torneo.js?v=52`)**
+- Lo pidió Enrique. Esas páginas seguían cargando el menú anterior desde la memoria del navegador, con los accesos de antes de separar el simulador. Ahora todas muestran «Administrar el torneo», «Simulador del torneo» y «Ayuda admins».
+- El acceso antiguo (`/torneo/administracion#simulaciones`) lleva al simulador, también si ya se está en la administración.
+- Si cambia `sesion.js`, hay que subir su `?v=` en todas esas páginas, de los dos repos.
+
 **Torneo: administración nueva, el simulador en su propia página y todo se maneja desde la web (`api/_lib/torneo.js`, `api/_lib/calendario.js`, `api/jugar.js`, `vercel.json`, `sesion.js?v=7`; en `ultimo-round`: `torneo/noche.js` y `torneo/simulador.html` nuevos, `torneo.js?v=51`, `inscripcion.js?v=19`, `torneo/configurar.js?v=3`, `torneo.css?v=32` y `torneo/server/torneo.py`)**
 - Lo pidió Enrique: separar el simulador, dejar la administración limpia, más rápida y automática, y no depender de comandos en el juego. Las reglas, los horarios y los cruces del torneo no cambian.
 - `/torneo/administracion` queda con 6 pestañas: Torneo, Inscritos, Resultados, Calendario y claves, Configurar y Ayuda. El simulador se fue a `/torneo/simulador` (solo admins): guarda lo suyo aparte y nunca le habla a la API ni a los servers. La simulación que alguien tuviera guardada pasa sola.
@@ -18,7 +23,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - **Automático:** cada noche con partidos, los 4 servers se encienden solos 15 minutos antes del primero y se apagan 10 minutos después del último. Se saca con una casilla, y lo que ordena un admin manda.
 - El modo torneo solo se enciende en las fechas que tienen partidos en el calendario, del torneo o de un ensayo. La página ya lo exigía; ahora también `!torneo on` en el juego.
 - Un `torneo.py` nuevo se recarga solo cuando no hay una partida en juego. Ya no hay que escribir `!reload torneo`.
-- `torneo.py` quedó instalado y cargado en los 4 servers a las 03:20, y la página les contesta. El anterior está en `respaldos/2026-12-30_sala_de_control`. Falta un ensayo con los servers de verdad.
+- `torneo.py` quedó instalado y cargado en los 4 servers a las 03:20, y a las 03:28 la versión que solo se enciende en las fechas del calendario. La página les contesta. Las anteriores están en `respaldos/2026-12-30_sala_de_control` y `respaldos/2026-12-30_solo_fechas`. Falta un ensayo con los servers de verdad.
 - **Arreglo:** si alguien no llegaba en octavos, cuartos, semifinal o final, la página metía a otra pareja y rehacía los cruces. Ahora esa pareja pierde por W.O. y el rival pasa, como dicen las reglas.
 
 ## 2026-12-29
