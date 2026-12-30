@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:53:15Z",
+ "updated": "2026-12-30T23:24:36Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -8872,11 +8872,11 @@
      "games": 344
     },
     "bot": {
-     "elo": 897.91935901183,
-     "rango": 6,
-     "partidas": 6,
-     "ganadas": 6,
-     "nivelMax": 6
+     "elo": 914.9163860198785,
+     "rango": 7,
+     "partidas": 7,
+     "ganadas": 7,
+     "nivelMax": 7
     }
    },
    "modes": {
@@ -36451,11 +36451,11 @@
    "clan": "^2『^0Δ9^2』",
    "elo": 1450,
    "bot": {
-    "elo": 897.91935901183,
-    "rango": 6,
-    "partidas": 6,
-    "ganadas": 6,
-    "nivelMax": 6
+    "elo": 914.9163860198785,
+    "rango": 7,
+    "partidas": 7,
+    "ganadas": 7,
+    "nivelMax": 7
    }
   },
   {
@@ -36622,20 +36622,22 @@
     "deaths": 37,
     "dmgPerRound": 290,
     "acc": 38.7,
-    "nivelMax": 6,
-    "rank": 6,
-    "rankName": "Soldado II",
-    "elo": 898,
+    "nivelMax": 7,
+    "rank": 7,
+    "rankName": "Veterano I",
+    "elo": 915,
     "legend": false,
     "badges": [
      "electricista",
-     "francotirador"
+     "francotirador",
+     "impresionante"
     ],
     "badgeData": {
      "electricista": "55% de tu DMG con LG, 42% de punteria",
-     "francotirador": "35% de tu DMG con rail, 40% de punteria"
+     "francotirador": "35% de tu DMG con rail, 40% de punteria",
+     "impresionante": "8 Impressive"
     },
-    "badgeLast": "francotirador"
+    "badgeLast": "impresionante"
    },
    {
     "id": 73,
@@ -36772,7 +36774,7 @@
     "scoreBlue": 10,
     "bots": 1,
     "duration": 357,
-    "level": 10,
+    "level": 7,
     "quit": null,
     "players": [
      {
@@ -37016,12 +37018,12 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 10,
-    "levelSrc": "servidor",
+    "level": 7,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
-    "badge": null,
-    "badgeData": null,
+    "badge": "impresionante",
+    "badgeData": "8 Impressive",
     "scoreBot": 3,
     "scoreHum": 10,
     "scoreRed": 3,
