@@ -12,7 +12,7 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - Si la web no contesta, los servers siguen con el último calendario. «Descargar calendario (respaldo)» queda para esos casos.
 
 **Modo torneo: los cupos se liberan cuando alguien se va (`torneo/server/torneo.py` en `ultimo-round`)**
-- Con el modo encendido, el server expulsaba cada segundo a quien ya se había desconectado, y así su cupo no se liberaba. Apareció en el ensayo de esta noche. Falta instalarlo en los 4 servers.
+- Con el modo encendido, el server expulsaba cada segundo a quien ya se había desconectado, y así su cupo no se liberaba. Apareció en el ensayo de esta noche. Instalado en los 4 servers a las 21:43 (sin la conexión con la página, que falta instalar).
 
 **Torneo: los mensajes dicen el server con su nombre del modo torneo (`api/_lib/avisos.js`, `api/_lib/push.js`; `torneo.js?v=48` e `inscripcion.js?v=16` en `ultimo-round`)**
 - Lo pidió Enrique. El mensaje con la clave, el aviso al celular, «Copiar mensaje» y «Tus partidos» dicen «Modo Torneo Server 4 (Privado)»: 1 Multi-Mod, 2 Multi-Mod 2, 3 Multi-Mod 3 y 4 Privado, igual que en la lista del juego.
