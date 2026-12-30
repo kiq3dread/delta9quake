@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:04:04Z",
+ "updated": "2026-12-30T03:11:43Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -19813,10 +19813,10 @@
      "games": 3
     },
     "bot": {
-     "elo": 818.9316980423455,
-     "rango": 0,
-     "partidas": 2,
-     "ganadas": 2,
+     "elo": 835.2045559797971,
+     "rango": 4,
+     "partidas": 3,
+     "ganadas": 3,
      "nivelMax": 5
     }
    },
@@ -19931,7 +19931,7 @@
      }
     }
    },
-   "lastPlayed": "2026-12-30T03:04:01Z",
+   "lastPlayed": "2026-12-30T03:11:40Z",
    "favMode": "ca",
    "style": {
     "matches": 23,
@@ -36497,7 +36497,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 29,
+  "matches": 30,
   "players": [
    {
     "id": 61,
@@ -36569,17 +36569,17 @@
     "id": 73,
     "name": "vldcl",
     "sh": "4633b464b453f9d11fbf",
-    "matches": 3,
+    "matches": 4,
     "wins": 3,
-    "losses": 0,
-    "kills": 30,
-    "deaths": 20,
-    "dmgPerRound": 288,
-    "acc": 32.5,
+    "losses": 1,
+    "kills": 39,
+    "deaths": 26,
+    "dmgPerRound": 330,
+    "acc": 33.9,
     "nivelMax": 5,
-    "rank": 0,
-    "rankName": "Sin rango",
-    "elo": 819,
+    "rank": 4,
+    "rankName": "Aprendiz II",
+    "elo": 835,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -36668,13 +36668,39 @@
   ],
   "recent": [
    {
+    "date": "2026-12-30T03:11:40Z",
+    "map": "thunderstruck",
+    "scoreRed": 6,
+    "scoreBlue": -999,
+    "bots": 1,
+    "duration": 375,
+    "level": 10,
+    "quit": [
+     "vldcl"
+    ],
+    "players": [
+     {
+      "id": 73,
+      "name": "vldcl",
+      "sh": "4633b464b453f9d11fbf",
+      "kills": 9,
+      "deaths": 6,
+      "dmg": 4038,
+      "dmgTaken": 3847,
+      "acc": 37.0,
+      "quit": true,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2026-12-30T03:04:01Z",
     "map": "thunderstruck",
     "scoreRed": 3,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 330,
-    "level": 10,
+    "level": 5,
     "quit": null,
     "players": [
      {
@@ -36884,33 +36910,68 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-26T03:31:53Z",
-    "map": "thunderstruck",
-    "scoreRed": 5,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 363,
-    "level": 6,
-    "quit": null,
-    "players": [
-     {
-      "id": 33,
-      "name": "kikedread",
-      "sh": "8fc3b30c653723c0fa39",
-      "kills": 10,
-      "deaths": 5,
-      "dmg": 4332,
-      "dmgTaken": 3118,
-      "acc": 52.0,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 30,
+    "date": "2026-12-30T03:11:40Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 6,
+    "scoreHum": -999,
+    "scoreRed": -999,
+    "scoreBlue": 6,
+    "botsRed": 0,
+    "botsBlue": 1,
+    "duration": 375,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 73,
+      "name": "vldcl",
+      "sh": "4633b464b453f9d11fbf",
+      "kills": 9,
+      "deaths": 6,
+      "dmg": 4038,
+      "dmgTaken": 3847,
+      "acc": 37.0,
+      "pts": 49,
+      "quit": true,
+      "team": 1,
+      "won": false,
+      "medals": {
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 2
+      },
+      "w": {
+       "lg": [
+        36.8,
+        7,
+        3144
+       ],
+       "rg": [
+        42.9,
+        0,
+        720
+       ],
+       "rl": [
+        75.0,
+        2,
+        174
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 29,
     "date": "2026-12-30T03:04:01Z",
@@ -36918,8 +36979,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 10,
-    "levelSrc": "servidor",
+    "level": 5,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
