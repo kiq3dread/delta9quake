@@ -577,6 +577,39 @@
 </section>
 
 <main class="wrap">
+  <!-- Aviso de la app (Enrique, 2026-12-30): los del clan tienen que instalarla. Se esconde sola si ya está instalada. -->
+  <section class="app-av" id="appAv" hidden aria-labelledby="appAvT">
+    <img src="img/thc-emblem-menu.webp" alt="" class="app-av-i">
+    <div class="app-av-x">
+      <h2 id="appAvT">Instala la app de Delta9 Quake</h2>
+      <p>Los miembros del clan THC Δ9 tienen que tenerla. Ahí te llegan el chat, las claves del torneo y tus stats, aunque tengas la página cerrada.</p>
+      <p class="app-av-ios" id="appAvIos" hidden>En iPhone: toca <b>Compartir</b> y después <b>«Agregar a inicio»</b>.</p>
+    </div>
+    <button type="button" class="btn primary" id="appAvB">Instalar app</button>
+  </section>
+  <style>
+  .app-av{display:flex;align-items:center;gap:1rem;margin:1.2rem 0;padding:1rem 1.2rem;border:1px solid var(--accent2);border-radius:12px;background:linear-gradient(90deg,rgba(255,176,32,.10),rgba(222,52,36,.08))}
+  .app-av[hidden]{display:none}
+  .app-av-i{width:56px;height:56px;flex:none}
+  .app-av-x{flex:1;min-width:0}.app-av h2{margin:0 0 .3rem;font-size:1.15rem}.app-av p{margin:0;color:var(--muted)}.app-av .app-av-ios{margin-top:.4rem;color:var(--fg)}
+  .app-av .btn{flex:none;white-space:nowrap}
+  @media (max-width:640px){.app-av{flex-wrap:wrap}.app-av .btn{width:100%;text-align:center}}
+  </style>
+  <script>
+  (function () {
+    var av = document.getElementById('appAv'), b = document.getElementById('appAvB'), ios = /iphone|ipad|ipod/i.test(navigator.userAgent), pedido = null;
+    var instalada = function () { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; };
+    if (instalada()) return;
+    av.hidden = false;
+    if (ios) { document.getElementById('appAvIos').hidden = false; b.hidden = true; }
+    addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; });
+    addEventListener('appinstalled', function () { av.hidden = true; });
+    b.addEventListener('click', function () {
+      if (pedido) { pedido.prompt(); pedido.userChoice.then(function (r) { if (r.outcome === 'accepted') av.hidden = true; pedido = null; }); }
+      else b.textContent = 'Usa «Instalar» en el menú del navegador';
+    });
+  })();
+  </script>
   <!-- Torneo 2v2. data-abre y data-cierra: cuándo abren y cierran las inscripciones; data-parte: cuándo empieza el torneo (hora de Chile). El botón lleva a /torneos. -->
   <section class="tcr" id="torneo" aria-labelledby="tcr-t" data-abre="2027-01-04T00:00:00-03:00" data-cierra="2027-01-10T21:00:00-03:00" data-parte="2027-01-11T21:00:00-03:00">
     <div class="tcr-x">
