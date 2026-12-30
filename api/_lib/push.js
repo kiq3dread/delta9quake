@@ -14,7 +14,7 @@
 //   d9:chat:avisado:<para>:<de>  texto   ya se le avisó de esa persona en los últimos 10 minutos
 //   d9:chat:juego        hash    <para>:<de> → { t, n }          lo que falta mostrar dentro de Quake; se borra solo a los 10 minutos
 const crypto = require('crypto');
-const { codigo, SISTEMA } = require('./avisos');
+const { codigo, SISTEMA, enTorneo } = require('./avisos');
 
 const PUSH = (u) => 'd9:chat:push:' + u, AQUI = (u) => 'd9:chat:aqui:' + u, AVISADO = (para, de) => `d9:chat:avisado:${para}:${de}`, PRUEBA = (u) => 'd9:chat:avisoprueba:' + u, JUEGO = 'd9:chat:juego';
 const CADA = 600, VISTA = 150, DIAS180 = 180 * 86400, NAVEGADORES = 5, SITIO = 'https://www.delta9quake.com';
@@ -82,7 +82,7 @@ async function envia(redis, u, h, datos, ttl) {
 }
 // partido: la identidad que usa avisos.js, fecha|hora|server|clave. De ahí salen solo la hora y el server. → a cuántos navegadores llegó
 async function clave(redis, u, partido) {
-  try { const [, hora, server] = partido.split('|'), [h] = await redis([['HGETALL', PUSH(u)]]); return await envia(redis, u, h, { tipo: 'clave', u: SISTEMA, h: hora, s: server }, 35 * 60); } catch { return 0; }
+  try { const [, hora, server] = partido.split('|'), [h] = await redis([['HGETALL', PUSH(u)]]); return await envia(redis, u, h, { tipo: 'clave', u: SISTEMA, h: hora, s: enTorneo(server) }, 35 * 60); } catch { return 0; }
 }
 // Uno cualquiera ya armado, por ejemplo el de un server caído (caidas.js)
 async function aviso(redis, u, datos, ttl) { try { const [h] = await redis([['HGETALL', PUSH(u)]]); return await envia(redis, u, h, datos, ttl); } catch { return 0; } }

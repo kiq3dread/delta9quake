@@ -21,10 +21,13 @@ function horaMs(fecha, hora) {
   const h = Date.parse(`${fecha}T${hora}:00Z`) + (hora < '08' ? 864e5 : 0);
   return h + (h - Date.parse(new Date(h).toLocaleString('sv-SE', { timeZone: 'America/Santiago' }).replace(' ', 'T') + 'Z'));
 }
+// En modo torneo el server cambia de nombre en la lista del juego (torneo.py, numero_server): los mensajes dicen ese (Enrique, 2026-12-29). El mismo mapa está en torneo.js e inscripcion.js de ultimo-round
+const NUMERO = { 'Multi-Mod': 1, 'Multi-Mod 1': 1, 'Multi-Mod 2': 2, 'Multi-Mod 3': 3, Privado: 4 };
+const enTorneo = (s) => (NUMERO[s] ? `Modo Torneo Server ${NUMERO[s]}` : s);
 const partido = (m) => [m.fecha, m.hora, m.server, m.clave].join('|');
 function texto(m) {
   const dia = new Date(horaMs(m.fecha, m.hora)).toLocaleDateString('es-CL', { timeZone: 'America/Santiago', weekday: 'long', day: 'numeric', month: 'long' }), par = (P) => P.map((j) => j.n).join(' + ');
-  return `Tu partido del torneo: ${dia}, ${m.hora}\n${m.server} · ${m.fase}${m.mapas ? ' al mejor de 3 · mapas ' + m.mapas.join(', ') : m.mapa ? ' · mapa ' + m.mapa : ''}\n${par(m.rojo)} contra ${par(m.azul)}\n\nPara entrar, en la consola del juego:\n/password ${m.clave}${m.puerto ? `\n/connect ${HOST}:${m.puerto}` : ''}\n\nLa clave es solo para ustedes cuatro. Funciona cuando termina el partido anterior de ese server.`;
+  return `Tu partido del torneo: ${dia}, ${m.hora}\n${NUMERO[m.server] ? `delta9quake.com | ${enTorneo(m.server)} (${m.server})` : m.server}\n${m.fase}${m.mapas ? ' al mejor de 3 · mapas ' + m.mapas.join(', ') : m.mapa ? ' · mapa ' + m.mapa : ''}\n${par(m.rojo)} contra ${par(m.azul)}\n\nPara entrar, en la consola del juego:\n/password ${m.clave}${m.puerto ? `\n/connect ${HOST}:${m.puerto}` : ''}\n\nLa clave es solo para ustedes cuatro. Funciona cuando termina el partido anterior de ese server.`;
 }
 // Lo que le toca a cada jugador, listo para guardar con HSET
 function agenda(partidos) {
@@ -64,4 +67,4 @@ async function reloj(redis, avisa) {
   const t = Math.min(Infinity, ...R.flat().map((x) => x[1]).filter((x) => x > ahora));
   return t === Infinity ? null : Math.max(1, Math.ceil((t - Date.now()) / 1000));
 }
-module.exports = { SISTEMA, AVISOS, AVISADOS, RELOJ, codigo, partido, texto, agenda, horas, mensaje, pide, entrega, reloj, DIAS30 };
+module.exports = { SISTEMA, AVISOS, AVISADOS, RELOJ, codigo, enTorneo, partido, texto, agenda, horas, mensaje, pide, entrega, reloj, DIAS30 };

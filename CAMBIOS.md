@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: los mensajes dicen el server con su nombre del modo torneo (`api/_lib/avisos.js`, `api/_lib/push.js`; `torneo.js?v=48` e `inscripcion.js?v=16` en `ultimo-round`)**
+- Lo pidió Enrique. El mensaje con la clave, el aviso al celular, «Copiar mensaje» y «Tus partidos» dicen «Modo Torneo Server 4 (Privado)»: 1 Multi-Mod, 2 Multi-Mod 2, 3 Multi-Mod 3 y 4 Privado, igual que en la lista del juego.
+- Los mensajes que ya estaban programados quedan con el texto anterior hasta que se aprieta otra vez «Mandar a los jugadores».
+- `torneo.py` que enciende y apaga los 4 servers juntos quedó instalado en los 4 a las 21:01. Se carga con `!reload torneo` o con el reinicio de las 03:50. El anterior está en `respaldos/2026-12-29_servers_juntos`.
+
 **Torneo: el calendario se veía roto (`torneo.js?v=47`, `inscripcion.js?v=15`, `torneo.css?v=30`, en `ultimo-round`)**
 - Lo vio Enrique en el ensayo: sin nombres y con las filas fuera del cuadro. La guía de calibración usaba la misma clase que el calendario (`.cal`) y le cambiaba el diseño. Ahora la guía usa `.nivcal`.
 
