@@ -4,6 +4,10 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-30
 
+**Torneo: el modo torneo queda manual desde la página (`api/_lib/torneo.js`)**
+- Lo pidió Enrique: «dejemos manual el modo torneo desde la página, apagado y encendido». Los 4 servers ya no se encienden ni se apagan solos las noches de torneo: se encienden y se apagan con el botón de la sala de control.
+- La casilla «Encender y apagar solos cada noche» viene sin marcar. Si un admin la marca, vuelve lo automático.
+
 **Miembros: la lista del clan volvió a actualizarse sola (`armar_web.py`, en el PC del clan)**
 - `stats.json` se había quedado con 7 integrantes desde el 7-12: QuakeClub ahora manda el `steamId` dentro de `player` y ya no manda `joinedAt`, así que el publicador descartaba a todos y usaba la lista guardada.
 - Ahora lee los dos formatos y saca la fecha de ingreso del id de QuakeClub (`member_<milisegundos>`). Entraron Telito, vldcl, sone! y gordadomina: 11 miembros, también en la portada.

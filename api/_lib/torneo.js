@@ -158,18 +158,18 @@ async function alDia(LISTA, guarda = []) {
 const jug = (p) => p.jugadores.map((j) => ({ n: j.nombre, sh: j.sh })), manda = (m) => ({ fecha: m.fecha, hora: m.hora, server: m.server, puerto: m.puerto || PUERTOS[m.server] || null, fase: m.fase, clave: m.clave, mapa: m.mapa, ...(m.mapas ? { mapas: m.mapas } : {}), rojo: jug(m.rojo), azul: jug(m.azul) });
 const PUERTOS = { 'Multi-Mod': 27962, 'Multi-Mod 1': 27962, 'Multi-Mod 2': 27964, 'Multi-Mod 3': 27965, Privado: 27963 };
 // Automático (Enrique, 2026-12-30: «que sea más rápida y automática»): cada noche con partidos, los 4 servers se encienden solos 15 minutos antes del primero
-// y se apagan solos 10 minutos después del último. Un admin lo saca con { accion: 'auto', si: false }, y lo que ordena a mano manda siempre.
+// y se apagan solos 10 minutos después del último. Viene apagado (Enrique, 2026-12-30: «dejemos manual el modo torneo desde la página»): un admin lo prende con { accion: 'auto', si: true }, y lo que ordena a mano manda siempre.
 const ANTES = 15 * 60e3, DESPUES = 10 * 60e3, SOLO = 'la pagina', lee = (x) => (x ? JSON.parse(x) : null), ponOrden = (o) => ['SET', ORDEN, JSON.stringify(o)];
 async function encendido() {      // → { orden, mira, hoy: si esta noche se juega }
   const [o, auto, real, prueba, mira] = await redis(['MGET', ORDEN, AUTO, NOCHES('real'), NOCHES('prueba'), MIRA]), N = noche(); let orden = lee(o);
   const cual = lee(real)?.[N] ? 'real' : 'prueba', ini = lee(cual === 'real' ? real : prueba)?.[N];
-  if (auto !== '0' && !(orden && orden.noche === N)) {
+  if (auto === '1' && !(orden && orden.noche === N)) {
     if (ini && Date.now() >= ini - ANTES) { orden = { noche: N, encendido: true, por: SOLO, solo: true, hora: Date.now() / 1000 }; await tubo([ponOrden(orden), ['SET', ACTIVA, cual]]); }
   }
   return { orden, mira: !!mira, hoy: !!ini };
 }
 async function apagado(orden, auto, x) {      // x: alDia() · → la orden, con el apagado si ya se jugó todo lo de esta noche
-  if (!x || auto === '0' || !orden || !orden.encendido || orden.fijo || orden.noche !== noche()) return orden;
+  if (!x || auto !== '1' || !orden || !orden.encendido || orden.fijo || orden.noche !== noche()) return orden;
   const H = x.c.partidos.flatMap((m, i) => (m.fecha === orden.noche ? [x.M[i]] : [])), fin = H.length > 0 && H.every((m) => m && m.ra != null); let o = orden;
   if (!fin && !orden.fin) return orden;
   if (!fin) { o = { ...orden }; delete o.fin; } else if (!orden.fin) o = { ...orden, fin: Date.now() }; else if (Date.now() - orden.fin >= DESPUES) o = { noche: orden.noche, encendido: false, por: SOLO, solo: true, hora: Date.now() / 1000 }; else return orden;
@@ -248,7 +248,7 @@ async function api(req, res) {
     return { sorteo: { ...S, jugadores: S.jugadores.map((j) => conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f }) }, resultados: [...R.values()].sort((x, y) => Date.parse(x.f) - Date.parse(y.f)), mano, pc, ...(verAdmin ? { servers } : {}), cambios, afuera: yo >= 0 && C.quienes.has(yo), solo: yo >= 0 && !!C.corte && Date.now() < C.corte && C.P.some((x) => x.solo === yo), miPareja: mio < 0 ? null : mio, sirven: (p) => (E.length ? vigentes(p, C) : p) }; };
   // cómo está cada server. Con esto, además, los servers saben que un admin está mirando y preguntan más seguido
   const maquinas = async () => { const avisa = Date.now() - mirando > 15e3; if (avisa) mirando = Date.now();
-    const [[o, auto, v, activa], est] = await tubo([['MGET', ORDEN, AUTO, CALV, ACTIVA], ['HGETALL', ESTADOS], ...(avisa ? [['SET', MIRA, '1', 'EX', '60']] : [])]); return { v: v || null, maquinas: { orden: lee(o), auto: auto !== '0', activa: activa || null, estados: pares(est) } }; };
+    const [[o, auto, v, activa], est] = await tubo([['MGET', ORDEN, AUTO, CALV, ACTIVA], ['HGETALL', ESTADOS], ...(avisa ? [['SET', MIRA, '1', 'EX', '60']] : [])]); return { v: v || null, maquinas: { orden: lee(o), auto: auto === '1', activa: activa || null, estados: pares(est) } }; };
   const responde = async () => { const [{ L, estado, cierra }, guardado, { sirven, ...sorteo }, enlace, equipos] = await Promise.all([leer(), s ? redis(['GET', PARTIDOS]) : null, publico(), prueba && verAdmin ? leeEnlace() : null, s && !verAdmin ? redis(['HLEN', push.PUSH(avisos.codigo(s.sid))]) : 0]), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
     const maq = verAdmin ? await maquinas() : null;
     const conAviso = verAdmin && L.length ? await tubo(L.map((x) => ['EXISTS', push.PUSH(avisos.codigo(x.id))])) : [];      // los admins ven quién tiene los avisos activados
