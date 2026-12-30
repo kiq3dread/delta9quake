@@ -16,7 +16,9 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 - **Torneo** es la sala de control. Un botón sortea, publica, manda el calendario y las claves, y enciende los servers. Después muestra los 4 en vivo: partido, marcador, quién falta y cuánto queda de espera. Cada comando `!torneo` es un botón: llamar, +5 minutos, no llegó, gana, marcador, repetir, pausar, seguir, cortar, cambiar mapa, sacar a alguien, mandar un mensaje y ver la clave. Los comandos quedan de respaldo.
 - Los botones dejan el comando en la web (acción `mando`), el server lo recoge en unos 4 segundos y contesta cómo le fue. Un comando que nadie recogió en 2 minutos ya no vale.
 - **Automático:** cada noche con partidos, los 4 servers se encienden solos 15 minutos antes del primero y se apagan 10 minutos después del último. Se saca con una casilla, y lo que ordena un admin manda.
+- El modo torneo solo se enciende en las fechas que tienen partidos en el calendario, del torneo o de un ensayo. La página ya lo exigía; ahora también `!torneo on` en el juego.
 - Un `torneo.py` nuevo se recarga solo cuando no hay una partida en juego. Ya no hay que escribir `!reload torneo`.
+- `torneo.py` quedó instalado y cargado en los 4 servers a las 03:20, y la página les contesta. El anterior está en `respaldos/2026-12-30_sala_de_control`. Falta un ensayo con los servers de verdad.
 - **Arreglo:** si alguien no llegaba en octavos, cuartos, semifinal o final, la página metía a otra pareja y rehacía los cruces. Ahora esa pareja pierde por W.O. y el rival pasa, como dicen las reglas.
 
 ## 2026-12-29
