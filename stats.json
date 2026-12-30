@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:26:06Z",
+ "updated": "2026-12-30T02:47:51Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -19925,7 +19925,7 @@
      }
     }
    },
-   "lastPlayed": "2026-12-19T05:30:03Z",
+   "lastPlayed": "2026-12-30T02:47:47Z",
    "favMode": "ca",
    "style": {
     "matches": 23,
@@ -36491,7 +36491,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 26,
+  "matches": 27,
   "players": [
    {
     "id": 61,
@@ -36600,6 +36600,26 @@
     "badgeLast": null
    },
    {
+    "id": 73,
+    "name": "vldcl",
+    "sh": "4633b464b453f9d11fbf",
+    "matches": 1,
+    "wins": 1,
+    "losses": 0,
+    "kills": 10,
+    "deaths": 9,
+    "dmgPerRound": 277,
+    "acc": 36.2,
+    "nivelMax": null,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": null,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
+   },
+   {
     "id": 24,
     "name": "Hitokiri",
     "sh": "299fbc3ec1da42442980",
@@ -36641,6 +36661,30 @@
    }
   ],
   "recent": [
+   {
+    "date": "2026-12-30T02:47:47Z",
+    "map": "thunderstruck",
+    "scoreRed": 9,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 499,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 73,
+      "name": "vldcl",
+      "sh": "4633b464b453f9d11fbf",
+      "kills": 10,
+      "deaths": 9,
+      "dmg": 5259,
+      "dmgTaken": 4622,
+      "acc": 36.2,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
    {
     "date": "2026-12-27T23:00:55Z",
     "map": "thunderstruck",
@@ -36858,33 +36902,79 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-25T04:44:07Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 5,
-    "bots": 1,
-    "duration": 372,
-    "level": null,
-    "quit": null,
-    "players": [
-     {
-      "id": 33,
-      "name": "kikedread",
-      "sh": "8fc3b30c653723c0fa39",
-      "kills": 5,
-      "deaths": 10,
-      "dmg": 3336,
-      "dmgTaken": 4084,
-      "acc": 39.3,
-      "quit": null,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 27,
+    "date": "2026-12-30T02:47:47Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 9,
+    "scoreHum": 10,
+    "scoreRed": 10,
+    "scoreBlue": 9,
+    "botsRed": 0,
+    "botsBlue": 1,
+    "duration": 499,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 73,
+      "name": "vldcl",
+      "sh": "4633b464b453f9d11fbf",
+      "kills": 10,
+      "deaths": 9,
+      "dmg": 5259,
+      "dmgTaken": 4622,
+      "acc": 36.2,
+      "pts": 60,
+      "quit": null,
+      "team": 1,
+      "won": true,
+      "medals": {
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 5,
+       "REVENGE": 2
+      },
+      "w": {
+       "lg": [
+        36.0,
+        3,
+        1500
+       ],
+       "mg": [
+        22.9,
+        1,
+        40
+       ],
+       "rg": [
+        47.1,
+        5,
+        1920
+       ],
+       "rl": [
+        56.9,
+        1,
+        1754
+       ],
+       "sg": [
+        15.0,
+        0,
+        45
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 24,
     "date": "2026-12-27T23:00:55Z",
