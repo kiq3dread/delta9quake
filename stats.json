@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T16:51:57Z",
+ "updated": "2026-12-30T18:26:12Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -697,10 +697,10 @@
      "qcGames": 764,
      "sk": {
       "rounds": 1628,
-      "dmg": 396319.3,
+      "dmg": 396308.9,
       "kills": 922.8,
       "deaths": 1018.6,
-      "dmgTaken": 412402.7,
+      "dmgTaken": 412405.7,
       "wins": 56.11,
       "losses": 50.89,
       "acc": 26.7,
@@ -736,6 +736,23 @@
        }
       }
      }
+    },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
     },
     "ctf": {
      "matches": 0,
@@ -789,23 +806,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -962,23 +962,6 @@
       }
      }
     },
-    "tdm": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -1031,6 +1014,23 @@
      "qcGames": 0
     },
     "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -1214,10 +1214,10 @@
      "qcGames": 747,
      "sk": {
       "rounds": 1677,
-      "dmg": 524514.1,
+      "dmg": 524512.0,
       "kills": 1313.1,
       "deaths": 1003.8,
-      "dmgTaken": 417933.9,
+      "dmgTaken": 417933.6,
       "wins": 64.48,
       "losses": 44.52,
       "acc": 39.9,
@@ -1399,12 +1399,12 @@
      "qcGames": 1628,
      "sk": {
       "rounds": 1592,
-      "dmg": 372854.9,
-      "kills": 775.7,
+      "dmg": 372850.1,
+      "kills": 775.6,
       "deaths": 1049.4,
-      "dmgTaken": 409998.4,
-      "wins": 55.97,
-      "losses": 46.03,
+      "dmgTaken": 409996.8,
+      "wins": 55.98,
+      "losses": 46.02,
       "acc": 34.9,
       "medals": {
        "IMPRESSIVE": 584.4,
@@ -1715,12 +1715,12 @@
    "sh": "9585a9bd709c781db328",
    "country": "cl",
    "clan": "^1w4r |",
-   "elo": 1586,
+   "elo": 1588,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1586,
-     "games": 1491
+     "ca": 1588,
+     "games": 1493
     },
     "bot": null
    },
@@ -1762,8 +1762,8 @@
        "kills": 0
       }
      },
-     "elo": 1586,
-     "qcGames": 1491,
+     "elo": 1588,
+     "qcGames": 1493,
      "sk": {
       "rounds": 1544,
       "dmg": 432481.0,
@@ -2266,12 +2266,12 @@
      "qcGames": 143,
      "sk": {
       "rounds": 900,
-      "dmg": 139438.2,
-      "kills": 306.8,
+      "dmg": 139435.4,
+      "kills": 306.7,
       "deaths": 598.1,
-      "dmgTaken": 227393.0,
-      "wins": 14.7,
-      "losses": 47.3,
+      "dmgTaken": 227392.1,
+      "wins": 14.71,
+      "losses": 47.29,
       "acc": 14.2,
       "medals": {
        "IMPRESSIVE": 92.3,
@@ -2463,10 +2463,10 @@
      },
      "sk": {
       "rounds": 1532,
-      "dmg": 265738.6,
+      "dmg": 265735.1,
       "kills": 455.8,
       "deaths": 1109.1,
-      "dmgTaken": 407129.5,
+      "dmgTaken": 407131.0,
       "wins": 34.92,
       "losses": 69.08,
       "acc": 33.1,
@@ -2584,23 +2584,6 @@
      "elo": 1425,
      "qcGames": 3
     },
-    "tdm": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -2619,6 +2602,23 @@
      "qcGames": 0
     },
     "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -2733,12 +2733,12 @@
    "sh": "e28388836c7521e628e6",
    "country": "cl",
    "clan": null,
-   "elo": 1625,
+   "elo": 1616,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1625,
-     "games": 715
+     "ca": 1616,
+     "games": 717
     },
     "bot": null
    },
@@ -2794,8 +2794,8 @@
        "kills": 5
       }
      },
-     "elo": 1625,
-     "qcGames": 715,
+     "elo": 1616,
+     "qcGames": 717,
      "mov": {
       "r": 1,
       "v": 189,
@@ -2811,8 +2811,8 @@
       "kills": 972.4,
       "deaths": 1097.7,
       "dmgTaken": 430566.5,
-      "wins": 55.63,
-      "losses": 54.37,
+      "wins": 55.65,
+      "losses": 54.35,
       "acc": 32.1,
       "medals": {
        "IMPRESSIVE": 677.0,
@@ -2860,6 +2860,23 @@
      "elo": 1500,
      "qcGames": 3
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "duel": {
      "matches": 0,
      "wins": 0,
@@ -2895,23 +2912,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -3109,10 +3109,10 @@
      },
      "sk": {
       "rounds": 1868,
-      "dmg": 543932.4,
+      "dmg": 543930.3,
       "kills": 1269.3,
       "deaths": 1229.6,
-      "dmgTaken": 487036.4,
+      "dmgTaken": 487036.1,
       "wins": 71.8,
       "losses": 49.2,
       "acc": 45.4,
@@ -3348,23 +3348,6 @@
       }
      }
     },
-    "tdm": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -3417,6 +3400,23 @@
      "qcGames": 0
     },
     "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -3565,10 +3565,10 @@
      "qcGames": 1312,
      "sk": {
       "rounds": 1628,
-      "dmg": 551734.8,
+      "dmg": 551725.0,
       "kills": 1324.5,
       "deaths": 968.3,
-      "dmgTaken": 414496.9,
+      "dmgTaken": 414496.7,
       "wins": 52.53,
       "losses": 52.47,
       "acc": 40.8,
@@ -4018,10 +4018,10 @@
      "qcGames": 1561,
      "sk": {
       "rounds": 1536,
-      "dmg": 483880.1,
+      "dmg": 483873.0,
       "kills": 1162.6,
       "deaths": 932.5,
-      "dmgTaken": 385172.8,
+      "dmgTaken": 385173.6,
       "wins": 39.56,
       "losses": 64.44,
       "acc": 44.3,
@@ -4181,10 +4181,10 @@
      "qcGames": 1772,
      "sk": {
       "rounds": 1576,
-      "dmg": 560237.3,
+      "dmg": 560237.7,
       "kills": 1569.9,
       "deaths": 871.4,
-      "dmgTaken": 392287.7,
+      "dmgTaken": 392287.5,
       "wins": 47.54,
       "losses": 53.46,
       "acc": 38.0,
@@ -4428,12 +4428,12 @@
      },
      "sk": {
       "rounds": 2131,
-      "dmg": 484021.7,
+      "dmg": 484018.2,
       "kills": 1106.5,
       "deaths": 1327.6,
-      "dmgTaken": 529750.6,
-      "wins": 69.6,
-      "losses": 76.4,
+      "dmgTaken": 529752.1,
+      "wins": 69.59,
+      "losses": 76.41,
       "acc": 30.5,
       "medals": {
        "IMPRESSIVE": 388.8,
@@ -5295,7 +5295,7 @@
      },
      "sk": {
       "rounds": 1678,
-      "dmg": 598982.5,
+      "dmg": 598982.4,
       "kills": 1618.1,
       "deaths": 893.6,
       "dmgTaken": 411905.6,
@@ -6300,10 +6300,10 @@
      "qcGames": 724,
      "sk": {
       "rounds": 1599,
-      "dmg": 396795.2,
+      "dmg": 396792.4,
       "kills": 920.6,
       "deaths": 1012.9,
-      "dmgTaken": 401302.9,
+      "dmgTaken": 401301.9,
       "wins": 50.37,
       "losses": 59.63,
       "acc": 40.1,
@@ -6806,12 +6806,12 @@
      },
      "sk": {
       "rounds": 1896,
-      "dmg": 440171.8,
-      "kills": 941.7,
+      "dmg": 440159.0,
+      "kills": 941.6,
       "deaths": 1186.1,
-      "dmgTaken": 476181.1,
-      "wins": 61.01,
-      "losses": 63.99,
+      "dmgTaken": 476186.4,
+      "wins": 61.0,
+      "losses": 64.0,
       "acc": 32.9,
       "medals": {
        "IMPRESSIVE": 336.7,
@@ -7553,10 +7553,10 @@
      "qcGames": 389,
      "sk": {
       "rounds": 1676,
-      "dmg": 527114.4,
+      "dmg": 527110.3,
       "kills": 1431.8,
       "deaths": 948.5,
-      "dmgTaken": 418556.5,
+      "dmgTaken": 418555.1,
       "wins": 53.5,
       "losses": 52.5,
       "acc": 36.0,
@@ -7932,10 +7932,10 @@
      "qcGames": 562,
      "sk": {
       "rounds": 1393,
-      "dmg": 362241.1,
+      "dmg": 362240.2,
       "kills": 960.0,
       "deaths": 750.8,
-      "dmgTaken": 323449.4,
+      "dmgTaken": 323449.1,
       "wins": 52.91,
       "losses": 49.09,
       "acc": 32.1,
@@ -8434,12 +8434,12 @@
      },
      "sk": {
       "rounds": 2457,
-      "dmg": 677056.2,
-      "kills": 1679.5,
-      "deaths": 1521.6,
-      "dmgTaken": 620752.1,
-      "wins": 84.26,
-      "losses": 74.74,
+      "dmg": 677041.5,
+      "kills": 1679.4,
+      "deaths": 1521.7,
+      "dmgTaken": 620758.7,
+      "wins": 84.25,
+      "losses": 74.75,
       "acc": 36.1,
       "medals": {
        "IMPRESSIVE": 404.5,
@@ -8954,10 +8954,10 @@
      },
      "sk": {
       "rounds": 3015,
-      "dmg": 693359.0,
+      "dmg": 693351.4,
       "kills": 1532.5,
       "deaths": 1874.5,
-      "dmgTaken": 757738.0,
+      "dmgTaken": 757738.2,
       "wins": 109.42,
       "losses": 93.58,
       "acc": 34.7,
@@ -9358,10 +9358,10 @@
      },
      "sk": {
       "rounds": 1847,
-      "dmg": 627181.1,
+      "dmg": 627176.1,
       "kills": 1567.7,
       "deaths": 1136.8,
-      "dmgTaken": 466171.3,
+      "dmgTaken": 466172.4,
       "wins": 54.37,
       "losses": 64.63,
       "acc": 40.3,
@@ -9863,10 +9863,10 @@
      "qcGames": 4587,
      "sk": {
       "rounds": 1568,
-      "dmg": 374576.4,
+      "dmg": 374576.7,
       "kills": 662.4,
       "deaths": 1113.4,
-      "dmgTaken": 410903.1,
+      "dmgTaken": 410902.9,
       "wins": 54.21,
       "losses": 47.79,
       "acc": 33.7,
@@ -11484,12 +11484,12 @@
      },
      "sk": {
       "rounds": 3178,
-      "dmg": 782664.5,
-      "kills": 1668.9,
-      "deaths": 2088.6,
-      "dmgTaken": 826521.7,
-      "wins": 131.27,
-      "losses": 83.73,
+      "dmg": 782642.7,
+      "kills": 1668.8,
+      "deaths": 2088.7,
+      "dmgTaken": 826527.8,
+      "wins": 131.26,
+      "losses": 83.74,
       "acc": 31.7,
       "medals": {
        "IMPRESSIVE": 549.4,
@@ -11803,10 +11803,10 @@
      "qcGames": 1299,
      "sk": {
       "rounds": 1696,
-      "dmg": 490195.9,
+      "dmg": 490189.6,
       "kills": 1158.6,
       "deaths": 1078.5,
-      "dmgTaken": 433398.6,
+      "dmgTaken": 433396.9,
       "wins": 57.37,
       "losses": 55.63,
       "acc": 37.8,
@@ -12001,12 +12001,12 @@
      },
      "sk": {
       "rounds": 1886,
-      "dmg": 594982.6,
-      "kills": 1557.9,
+      "dmg": 594973.5,
+      "kills": 1557.8,
       "deaths": 1059.3,
-      "dmgTaken": 459417.5,
-      "wins": 62.39,
-      "losses": 59.61,
+      "dmgTaken": 459421.1,
+      "wins": 62.38,
+      "losses": 59.62,
       "acc": 38.6,
       "medals": {
        "IMPRESSIVE": 786.4,
@@ -12413,10 +12413,10 @@
      "qcGames": 1820,
      "sk": {
       "rounds": 1880,
-      "dmg": 652146.6,
+      "dmg": 652133.1,
       "kills": 1710.6,
       "deaths": 974.7,
-      "dmgTaken": 457789.0,
+      "dmgTaken": 457792.0,
       "wins": 46.1,
       "losses": 70.9,
       "acc": 41.9,
@@ -12572,10 +12572,10 @@
      "qcGames": 400,
      "sk": {
       "rounds": 1425,
-      "dmg": 315930.2,
+      "dmg": 315930.4,
       "kills": 682.8,
       "deaths": 929.6,
-      "dmgTaken": 364661.9,
+      "dmgTaken": 364662.0,
       "wins": 36.54,
       "losses": 64.46,
       "acc": 31.5,
@@ -12800,12 +12800,12 @@
      },
      "sk": {
       "rounds": 2512,
-      "dmg": 650607.4,
-      "kills": 1382.3,
+      "dmg": 650601.4,
+      "kills": 1382.2,
       "deaths": 1735.7,
-      "dmgTaken": 666247.3,
-      "wins": 76.47,
-      "losses": 88.53,
+      "dmgTaken": 666248.1,
+      "wins": 76.46,
+      "losses": 88.54,
       "acc": 37.8,
       "medals": {
        "IMPRESSIVE": 795.7,
@@ -13683,10 +13683,10 @@
      },
      "sk": {
       "rounds": 1658,
-      "dmg": 605165.4,
-      "kills": 1511.5,
+      "dmg": 605159.5,
+      "kills": 1511.4,
       "deaths": 876.9,
-      "dmgTaken": 396768.7,
+      "dmgTaken": 396771.3,
       "wins": 54.0,
       "losses": 51.0,
       "acc": 46.8,
@@ -14274,10 +14274,10 @@
      "qcGames": 853,
      "sk": {
       "rounds": 1537,
-      "dmg": 447735.5,
+      "dmg": 447735.9,
       "kills": 1177.2,
       "deaths": 940.3,
-      "dmgTaken": 389178.7,
+      "dmgTaken": 389178.5,
       "wins": 46.81,
       "losses": 54.19,
       "acc": 26.2,
@@ -14818,10 +14818,10 @@
      "qcGames": 1361,
      "sk": {
       "rounds": 1722,
-      "dmg": 535484.5,
+      "dmg": 535484.2,
       "kills": 1349.7,
       "deaths": 987.1,
-      "dmgTaken": 425860.3,
+      "dmgTaken": 425860.2,
       "wins": 56.32,
       "losses": 53.68,
       "acc": 39.4,
@@ -15163,12 +15163,12 @@
    "sh": "f06a4788dcf9f53190ce",
    "country": "cl",
    "clan": "^1w4r |",
-   "elo": 2171,
+   "elo": 2168,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2171,
-     "games": 1283
+     "ca": 2168,
+     "games": 1285
     },
     "bot": null
    },
@@ -15215,8 +15215,8 @@
        "kills": 0
       }
      },
-     "elo": 2171,
-     "qcGames": 1283,
+     "elo": 2168,
+     "qcGames": 1285,
      "sk": {
       "rounds": 1543,
       "dmg": 487666.6,
@@ -15402,10 +15402,10 @@
      "qcGames": 206,
      "sk": {
       "rounds": 1608,
-      "dmg": 516011.4,
+      "dmg": 516002.8,
       "kills": 1234.2,
       "deaths": 898.9,
-      "dmgTaken": 387920.4,
+      "dmgTaken": 387923.8,
       "wins": 50.59,
       "losses": 54.41,
       "acc": 35.8,
@@ -16966,12 +16966,12 @@
      "qcGames": 975,
      "sk": {
       "rounds": 1572,
-      "dmg": 448680.1,
+      "dmg": 448671.8,
       "kills": 1132.6,
       "deaths": 942.3,
-      "dmgTaken": 393774.2,
-      "wins": 49.83,
-      "losses": 54.17,
+      "dmgTaken": 393771.4,
+      "wins": 49.84,
+      "losses": 54.16,
       "acc": 35.1,
       "medals": {
        "IMPRESSIVE": 705.4,
@@ -17483,10 +17483,10 @@
      "qcGames": 855,
      "sk": {
       "rounds": 1592,
-      "dmg": 629863.1,
+      "dmg": 629863.5,
       "kills": 1720.9,
       "deaths": 820.3,
-      "dmgTaken": 389754.6,
+      "dmgTaken": 389754.5,
       "wins": 56.6,
       "losses": 45.4,
       "acc": 55.1,
@@ -18325,12 +18325,12 @@
      "qcGames": 1681,
      "sk": {
       "rounds": 1639,
-      "dmg": 605171.9,
+      "dmg": 605164.6,
       "kills": 1738.1,
       "deaths": 907.7,
-      "dmgTaken": 408888.3,
-      "wins": 44.11,
-      "losses": 60.89,
+      "dmgTaken": 408890.1,
+      "wins": 44.1,
+      "losses": 60.9,
       "acc": 36.7,
       "medals": {
        "IMPRESSIVE": 353.0,
@@ -20468,12 +20468,12 @@
      },
      "sk": {
       "rounds": 2506,
-      "dmg": 572190.7,
-      "kills": 1098.5,
+      "dmg": 572168.0,
+      "kills": 1098.4,
       "deaths": 1716.0,
-      "dmgTaken": 650448.4,
-      "wins": 70.57,
-      "losses": 98.43,
+      "dmgTaken": 650455.4,
+      "wins": 70.56,
+      "losses": 98.44,
       "acc": 33.2,
       "medals": {
        "IMPRESSIVE": 404.6,
@@ -20808,6 +20808,23 @@
      "elo": 1591,
      "qcGames": 9
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -20843,23 +20860,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -21166,12 +21166,12 @@
      "qcGames": 1306,
      "sk": {
       "rounds": 1608,
-      "dmg": 387080.4,
+      "dmg": 387072.1,
       "kills": 951.2,
       "deaths": 1036.6,
-      "dmgTaken": 408935.1,
-      "wins": 57.35,
-      "losses": 46.65,
+      "dmgTaken": 408932.3,
+      "wins": 57.36,
+      "losses": 46.64,
       "acc": 33.3,
       "medals": {
        "IMPRESSIVE": 289.5,
@@ -21938,10 +21938,10 @@
      },
      "sk": {
       "rounds": 1678,
-      "dmg": 449645.2,
+      "dmg": 449643.3,
       "kills": 916.5,
       "deaths": 1153.6,
-      "dmgTaken": 433840.5,
+      "dmgTaken": 433839.8,
       "wins": 59.84,
       "losses": 47.16,
       "acc": 39.8,
@@ -22143,10 +22143,10 @@
      },
      "sk": {
       "rounds": 1606,
-      "dmg": 330259.7,
+      "dmg": 330258.8,
       "kills": 637.0,
       "deaths": 1061.0,
-      "dmgTaken": 410963.7,
+      "dmgTaken": 410963.3,
       "wins": 45.56,
       "losses": 56.44,
       "acc": 27.8,
@@ -22425,10 +22425,10 @@
      "qcGames": 1480,
      "sk": {
       "rounds": 1559,
-      "dmg": 381834.7,
+      "dmg": 381832.2,
       "kills": 735.7,
-      "deaths": 1070.1,
-      "dmgTaken": 406226.7,
+      "deaths": 1070.2,
+      "dmgTaken": 406227.8,
       "wins": 53.21,
       "losses": 48.79,
       "acc": 28.3,
