@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:57:55Z",
+ "updated": "2026-12-30T04:24:36Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -19813,11 +19813,11 @@
      "games": 3
     },
     "bot": {
-     "elo": 853.8844118913989,
-     "rango": 5,
-     "partidas": 5,
-     "ganadas": 5,
-     "nivelMax": 5
+     "elo": 867.3982816513058,
+     "rango": 6,
+     "partidas": 6,
+     "ganadas": 6,
+     "nivelMax": 6
     }
    },
    "modes": {
@@ -36556,18 +36556,20 @@
     "deaths": 46,
     "dmgPerRound": 312,
     "acc": 34.6,
-    "nivelMax": 5,
-    "rank": 5,
-    "rankName": "Soldado I",
-    "elo": 854,
+    "nivelMax": 6,
+    "rank": 6,
+    "rankName": "Soldado II",
+    "elo": 867,
     "legend": false,
     "badges": [
-     "electricista"
+     "electricista",
+     "francotirador"
     ],
     "badgeData": {
-     "electricista": "59% de tu DMG con LG, 40% de punteria"
+     "electricista": "59% de tu DMG con LG, 40% de punteria",
+     "francotirador": "56% de tu DMG con rail, 68% de punteria"
     },
-    "badgeLast": "electricista"
+    "badgeLast": "francotirador"
    },
    {
     "id": 75,
@@ -36678,7 +36680,7 @@
     "scoreBlue": 10,
     "bots": 1,
     "duration": 377,
-    "level": 10,
+    "level": 6,
     "quit": null,
     "players": [
      {
@@ -36924,12 +36926,12 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 10,
-    "levelSrc": "servidor",
+    "level": 6,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
-    "badge": null,
-    "badgeData": null,
+    "badge": "francotirador",
+    "badgeData": "56% de tu DMG con rail, 68% de punteria",
     "scoreBot": 5,
     "scoreHum": 10,
     "scoreRed": 5,
