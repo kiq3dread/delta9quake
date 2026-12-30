@@ -14,6 +14,9 @@
 //   Con sesión, el GET trae equipos: en cuántos navegadores tiene los avisos activados (push.js). A un admin (?admin=1), av: 1 en cada inscrito que los tiene.
 //   Con sesión, el GET trae partidos: solo los de quien pregunta. La clave del server va desde las 08:00 del día del partido, y no la ve nadie más.
 //   POST { accion: 'simulados', jugadores: [{n, s}] } → solo con ?prueba=1: suma jugadores simulados a la lista de prueba, para un ensayo con un solo jugador real. No reciben claves ni avisos.
+//   POST { accion: 'calendario', calendario, firma } → el calendario para los servers, con las claves (calendario.js). Lo sube sola la administración. Solo admins. El GET de un admin lo trae en servers: { t, semilla, firma, claves, visto: cuándo lo bajó un server }
+//   POST { accion: 'pc', puerto, sorteo, resultados: [{id, a, b, ra, rb, wo, det, f}], tengo } con X-D9-Clave → lo usan los servers (torneo.py): dejan los partidos que cerraron y reciben { v, calendario (null si ya tienen ese) } de la última lista publicada, la real o la de prueba
+//   El GET trae pc: los resultados que cerraron los servers. Manda el de un admin, después el de los servers y después el de Estadísticas.
 //   ?prueba=1 → una lista aparte, siempre abierta, para que los admins prueben sin tocar la real. ?prueba=<código> → la misma lista para los invitados a un ensayo, sin ser admins.
 //   POST { accion: 'enlace' } → crea ese código (sirve 10 días; el anterior deja de servir) · { accion: 'cerrarenlace' } → lo apaga. Solo admins, con ?prueba=1. El GET de un admin lo trae en enlace: { c, v: hasta cuándo }.
 // Se guarda en el Redis de siempre (KV_*), en un hash por Steam ID. El Steam ID sale solo para los admins; sh solo si el jugador ya está en el ranking.
@@ -27,6 +30,9 @@ const ABRE = Date.parse('2027-01-04T00:00:00-03:00'), CIERRA = Date.parse('2027-
 const { huella, esAdmin } = require('./admins');
 const avisos = require('./avisos');
 const push = require('./push');
+const cal = require('./calendario');
+const { esDelPc } = require('./online');
+const ACTIVA = 'd9:torneo:activa', VISTO = 'd9:torneo:visto', LISTAS = { real: 'd9:torneo:1', prueba: 'd9:torneo:prueba' };      // de qué lista leen los servers: la última que se publicó
 const { redis: tubo } = require('./chat');      // varios comandos en una sola llamada
 
 async function redis(cmd) {
@@ -127,8 +133,39 @@ function vigentes(p, C) {
   return p.filter((m) => V.has(par(m.rojo.map((j) => j.sh))) && V.has(par(m.azul.map((j) => j.sh))));
 }
 
+// Pone al día el calendario de los servers y las claves programadas de los jugadores, si algo cambió. → { v, c: el calendario que leen los servers } o null si no hay
+const pares = (plano) => { const o = {}; for (let i = 0; i < (plano || []).length; i += 2) { try { o[plano[i]] = JSON.parse(plano[i + 1]); } catch { /* fila dañada */ } } return o; };
+async function alDia(LISTA, guarda = []) {
+  const K = (x) => LISTA + ':' + x, r = (await tubo([...guarda, ['GET', K('sorteo')], ['GET', K('calendario')], ['LRANGE', K('cambios'), '0', '-1'], ['HGETALL', K('resultados')], ['HGETALL', K('mano')], ['HGETALL', K('pc')], ['GET', K('calendario:v')]])).slice(guarda.length);
+  const S = r[0] && JSON.parse(r[0]), g = r[1] && JSON.parse(r[1]); if (!S || !g || g.c.sorteo !== S.semilla) return null;
+  const E = (r[2] || []).map((x) => JSON.parse(x)), C = aplica(S, E), R = pares(r[3]), nuevos = buscaResultados(S, C).filter((x) => !R[x.id]);
+  if (nuevos.length) { await redis(['HSET', K('resultados'), ...nuevos.flatMap((x) => [String(x.id), JSON.stringify(x)])]); nuevos.forEach((x) => { R[x.id] = x; }); }
+  if (cal.repechaje(g.c, S, C)) await redis(['SET', K('calendario'), JSON.stringify(g)]);
+  const M = cal.estado(S, C, { mano: pares(r[4]), pc: cal.dePC(r[5], S.semilla), resultados: Object.values(R).sort((x, y) => Date.parse(x.f) - Date.parse(y.f)) }), c = cal.arma(g.c, C, M), v = cal.version(c);
+  if (v !== r[6]) {
+    const jug = (p) => p.jugadores.map((j) => ({ n: j.nombre, sh: j.sh })), L = c.partidos.map((m, i) => ({ ...m, ya: M[i] && M[i].ra != null })).filter((m) => m.rojo && m.azul), manda = (m) => ({ fecha: m.fecha, hora: m.hora, server: m.server, puerto: m.puerto || PUERTOS[m.server] || null, fase: m.fase, clave: m.clave, mapa: m.mapa, ...(m.mapas ? { mapas: m.mapas } : {}), rojo: jug(m.rojo), azul: jug(m.azul) });
+    const todos = L.length ? limpiaPartidos(L.map(manda)) : [], faltan = L.length && L.some((m) => !m.ya) ? limpiaPartidos(L.filter((m) => !m.ya).map(manda)) : [], A = avisos.agenda(vigentes(faltan || [], C)), KA = LISTA + avisos.AVISOS, KR = LISTA + avisos.RELOJ;
+    await tubo([['SET', K('calendario:v'), v], ...(todos ? [['SET', K('partidos'), JSON.stringify({ t: Date.now(), p: todos })], ['DEL', KA, KR], ...(A.length ? [['HSET', KA, ...A], ['ZADD', KR, ...avisos.horas(vigentes(faltan, C))]] : [])] : [])]);
+  }
+  return { v, c };
+}
+const PUERTOS = { 'Multi-Mod': 27962, 'Multi-Mod 1': 27962, 'Multi-Mod 2': 27964, 'Multi-Mod 3': 27965, Privado: 27963 };
+// Lo que piden los servers. Sin sesión: con la clave del PC
+async function delPc(req, fin) {
+  if (!esDelPc(req)) return fin(403, { error: 'clave incorrecta' });
+  let c; try { c = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { c = null; }
+  if (!c || !Number.isInteger(c.puerto)) return fin(400, { error: 'Falta el puerto.' });
+  const activa = LISTAS[await redis(['GET', ACTIVA])]; if (!activa) return fin(200, { v: null, calendario: null });
+  const [s, e] = await tubo([['GET', activa + ':sorteo'], ['LRANGE', activa + ':cambios', '0', '-1']]), S = s && JSON.parse(s); if (!S) return fin(200, { v: null, calendario: null });
+  const guarda = [['SET', VISTO, JSON.stringify({ t: Date.now(), semilla: S.semilla })]];      // la fila de este server se reemplaza entera: si un admin borró un resultado con !torneo repetir, aquí también se borra
+  if (c.sorteo === S.semilla && Array.isArray(c.resultados)) guarda.push(['HSET', activa + ':pc', String(c.puerto), JSON.stringify(cal.filas(c.resultados, S, aplica(S, (e || []).map((x) => JSON.parse(x)))))]);
+  const x = await alDia(activa, guarda); await avisos.reloj(tubo, (u, va) => Promise.all(va.map((k) => push.clave(tubo, u, k)))).catch(() => {});      // si se definió un cruce a última hora, la clave sale en el momento
+  return fin(200, x ? { v: x.v, calendario: c.tengo === x.v ? null : { ...x.c, generado: new Date().toISOString() } } : { v: null, calendario: null });
+}
+
 async function api(req, res) {
   const fin = (code, obj) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'private, no-store'); res.end(JSON.stringify(obj)); };
+  if (req.method === 'POST' && req.headers['x-d9-clave']) { try { return await delPc(req, fin); } catch { return fin(502, { error: 'No se pudo guardar o leer.' }); } }
   const q = new URL(req.url, 'http://x').searchParams, s = readSession(req), admin = esAdmin(s);
   const pide = q.get('prueba') || '', prueba = !!pide, verAdmin = q.get('admin') === '1', ENLACE = 'd9:torneo:prueba:enlace';
   const leeEnlace = async () => { const v = await redis(['GET', ENLACE]), e = v ? JSON.parse(v) : null; return e && e.v > Date.now() ? e : null; };
@@ -138,7 +175,7 @@ async function api(req, res) {
     let e; try { e = await leeEnlace(); } catch { return fin(502, { error: 'No se pudo guardar o leer. Intenta de nuevo.' }); }
     if (!e || e.c !== pide) return fin(403, { error: 'Este enlace de ensayo ya no sirve. Pídele uno nuevo a un admin.' });
   }
-  const LISTA = prueba ? 'd9:torneo:prueba' : 'd9:torneo:1', CERRADA = LISTA + ':cerrada', PARTIDOS = LISTA + ':partidos', SORTEO = LISTA + ':sorteo', RESULT = LISTA + ':resultados', MANO = LISTA + ':mano', CAMBIOS = LISTA + ':cambios', AVISOS = LISTA + avisos.AVISOS, AVISADOS = LISTA + avisos.AVISADOS, RELOJ = LISTA + avisos.RELOJ;
+  const LISTA = prueba ? 'd9:torneo:prueba' : 'd9:torneo:1', CERRADA = LISTA + ':cerrada', PARTIDOS = LISTA + ':partidos', SORTEO = LISTA + ':sorteo', RESULT = LISTA + ':resultados', MANO = LISTA + ':mano', CAMBIOS = LISTA + ':cambios', PC = LISTA + ':pc', CALENDARIO = LISTA + ':calendario', CALV = LISTA + ':calendario:v', AVISOS = LISTA + avisos.AVISOS, AVISADOS = LISTA + avisos.AVISADOS, RELOJ = LISTA + avisos.RELOJ;
   const agenda = async (p) => { const A = avisos.agenda(p); await tubo([['DEL', AVISOS, RELOJ], ...(A.length ? [['HSET', AVISOS, ...A], ['ZADD', RELOJ, ...avisos.horas(p)]] : [])]); };      // a quién le toca cada clave por el chat, y a qué hora
   const leeCambios = async () => ((await redis(['LRANGE', CAMBIOS, '0', '-1'])) || []).map((x) => JSON.parse(x));
   const leeSorteo = async () => { const v = await redis(['GET', SORTEO]); return v ? JSON.parse(v) : null; };
@@ -156,9 +193,11 @@ async function api(req, res) {
     const plano = (await redis(['HGETALL', RESULT])) || [], R = new Map(); for (let i = 0; i < plano.length; i += 2) R.set(plano[i], JSON.parse(plano[i + 1]));
     const nuevos = buscaResultados(S, C).filter((r) => !R.has(String(r.id))); if (nuevos.length) { await redis(['HSET', RESULT, ...nuevos.flatMap((r) => [String(r.id), JSON.stringify(r)])]); nuevos.forEach((r) => R.set(String(r.id), r)); }
     const pm = (await redis(['HGETALL', MANO])) || [], mano = {}; for (let i = 0; i < pm.length; i += 2) { const { por, ...x } = JSON.parse(pm[i + 1]); mano[pm[i]] = verAdmin ? { ...x, por } : x; }
+    const [pp, cg, vi] = await tubo([['HGETALL', PC], ...(verAdmin ? [['GET', CALENDARIO], ['GET', VISTO]] : [])]), pc = cal.dePC(pp, S.semilla), g = cg && JSON.parse(cg), visto = vi && JSON.parse(vi);
+    const servers = g && g.c.sorteo === S.semilla ? { t: g.t, semilla: S.semilla, firma: g.firma, claves: g.c.partidos.map((m) => m.clave), visto: visto && visto.semilla === S.semilla ? visto.t : null } : null;
     const yo = s ? C.jugadores.findIndex((j) => j.sh === huella(s.sid)) : -1, mio = yo < 0 || C.quienes.has(yo) ? -1 : C.P.findIndex((x) => x.fuera == null && x.p.includes(yo)), ver = (j) => verAdmin || conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f };
     const cambios = E.length ? { ini: C.ini, extra: C.jugadores.slice(S.jugadores.length).map(ver), parejas: C.P, rep: C.rep, corte: C.corte, lista: E.map((e) => ({ k: e.k, t: e.t, ...(e.k === FALTA ? { j: e.j, m: e.m } : { p: e.p, q: e.q, s: e.s, e: e.e }), ...(verAdmin ? { por: e.por } : {}) })) } : null;
-    return { sorteo: { ...S, jugadores: S.jugadores.map((j) => conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f }) }, resultados: [...R.values()].sort((x, y) => Date.parse(x.f) - Date.parse(y.f)), mano, cambios, afuera: yo >= 0 && C.quienes.has(yo), solo: yo >= 0 && !!C.corte && Date.now() < C.corte && C.P.some((x) => x.solo === yo), miPareja: mio < 0 ? null : mio, sirven: (p) => (E.length ? vigentes(p, C) : p) }; };
+    return { sorteo: { ...S, jugadores: S.jugadores.map((j) => conocidos.has(j.sh) ? j : { n: j.n, s: j.s, f: j.f }) }, resultados: [...R.values()].sort((x, y) => Date.parse(x.f) - Date.parse(y.f)), mano, pc, ...(verAdmin ? { servers } : {}), cambios, afuera: yo >= 0 && C.quienes.has(yo), solo: yo >= 0 && !!C.corte && Date.now() < C.corte && C.P.some((x) => x.solo === yo), miPareja: mio < 0 ? null : mio, sirven: (p) => (E.length ? vigentes(p, C) : p) }; };
   const responde = async () => { const [{ L, estado, cierra }, guardado, { sirven, ...sorteo }, enlace, equipos] = await Promise.all([leer(), s ? redis(['GET', PARTIDOS]) : null, publico(), prueba && verAdmin ? leeEnlace() : null, s && !verAdmin ? redis(['HLEN', push.PUSH(avisos.codigo(s.sid))]) : 0]), k = s ? L.findIndex((x) => x.id === s.sid) : -1;
     const conAviso = verAdmin && L.length ? await tubo(L.map((x) => ['EXISTS', push.PUSH(avisos.codigo(x.id))])) : [];      // los admins ven quién tiene los avisos activados
     return fin(200, { ahora: Date.now(), abre: ABRE, cierra, estado, cupos: CUPOS, prueba, sesion: s ? { n: nombre(s.n), sh: huella(s.sid), admin } : null, yo: k < 0 ? null : k, inscritos: L.map((x, i) => (conAviso[i] ? { ...fila(x), av: 1 } : fila(x))), equipos: equipos || 0, ...(prueba && verAdmin ? { enlace } : {}), ...sorteo,
@@ -207,23 +246,29 @@ async function api(req, res) {
       const libre = L.filter((x) => simulado(x.id)).length, filas = J.flatMap((j, i) => [String(libre + i + 1).padStart(17, '0'), JSON.stringify({ n: 'Sim ' + nombre(j.n).slice(0, 27), t: t + i, s: Math.round(j.s), sim: 1 })]);
       await redis(['HSET', LISTA, ...filas]); return await responde();
     }
-    if (accion === 'vaciar' && prueba) { await redis(['DEL', LISTA, CERRADA, PARTIDOS, SORTEO, RESULT, MANO, CAMBIOS, AVISOS, AVISADOS, RELOJ]); return await responde(); }
+    if (accion === 'vaciar' && prueba) { await redis(['DEL', LISTA, CERRADA, PARTIDOS, SORTEO, RESULT, MANO, CAMBIOS, PC, CALENDARIO, CALV, AVISOS, AVISADOS, RELOJ]); return await responde(); }
     if (accion === 'sorteo') {
       const S = limpiaSorteo(c.sorteo); if (!S) return fin(400, { error: 'El sorteo no viene completo. Sortea de nuevo o recarga la página.' });
       const { L, estado } = await leer(); if (estado !== 'cerrada') return fin(409, { error: 'Cierra las inscripciones antes de publicar el sorteo.' });
       const ins = new Set(L.map((x) => huella(x.id))); if (new Set(S.jugadores.map((j) => j.sh)).size !== S.jugadores.length || !S.jugadores.every((j) => ins.has(j.sh))) return fin(409, { error: 'El sorteo tiene jugadores que no están en esta lista. Lleva la lista al sorteo otra vez.' });
-      const antes = await leeSorteo(); if (antes && antes.semilla === S.semilla) { S.t = antes.t; if (JSON.stringify([antes.jugadores.map((j) => j.sh), antes.parejas, antes.grupos]) !== JSON.stringify([S.jugadores.map((j) => j.sh), S.parejas, S.grupos])) return fin(409, { error: 'Este sorteo no es igual al publicado, aunque tenga la misma semilla. Quítalo de /torneos antes de publicar este.' }); } else if (prueba ? new Date(S.inicio).toLocaleDateString('en-CA', { timeZone: 'America/Santiago' }) < noche() : Date.parse(S.inicio) < Date.now()) return fin(409, { error: 'La fecha de inicio ya pasó. Cámbiala en Ajustes y sortea otra vez.' }); else await redis(['DEL', RESULT, MANO, CAMBIOS, ...(antes ? [PARTIDOS, AVISOS, RELOJ] : [])]);      // las claves del sorteo anterior ya no sirven
+      const antes = await leeSorteo(); if (antes && antes.semilla === S.semilla) { S.t = antes.t; if (JSON.stringify([antes.jugadores.map((j) => j.sh), antes.parejas, antes.grupos]) !== JSON.stringify([S.jugadores.map((j) => j.sh), S.parejas, S.grupos])) return fin(409, { error: 'Este sorteo no es igual al publicado, aunque tenga la misma semilla. Quítalo de /torneos antes de publicar este.' }); } else if (prueba ? new Date(S.inicio).toLocaleDateString('en-CA', { timeZone: 'America/Santiago' }) < noche() : Date.parse(S.inicio) < Date.now()) return fin(409, { error: 'La fecha de inicio ya pasó. Cámbiala en Ajustes y sortea otra vez.' }); else await redis(['DEL', RESULT, MANO, CAMBIOS, PC, CALENDARIO, CALV, ...(antes ? [PARTIDOS, AVISOS, RELOJ] : [])]);      // las claves del sorteo anterior ya no sirven
       await redis(['SET', SORTEO, JSON.stringify(S)]); return await responde();
     }
-    if (accion === 'borrarsorteo') { await redis(['DEL', SORTEO, RESULT, MANO, CAMBIOS, PARTIDOS, AVISOS, RELOJ]); return await responde(); }
+    if (accion === 'borrarsorteo') { await redis(['DEL', SORTEO, RESULT, MANO, CAMBIOS, PC, CALENDARIO, CALV, PARTIDOS, AVISOS, RELOJ]); return await responde(); }
+    if (accion === 'calendario') {
+      const S = await leeSorteo(); if (!S) return fin(409, { error: 'Primero publica el sorteo.' });
+      const v = await redis(['GET', CALENDARIO]), g = v ? JSON.parse(v) : null, x = cal.limpia(c.calendario, S, g && g.c); if (!x) return fin(400, { error: 'El calendario no viene completo. Recarga la página.' });
+      await redis(['SET', CALENDARIO, JSON.stringify({ t: Date.now(), firma: texto(c.firma, 40), por: nombre(s.n), c: x })]); await redis(['SET', ACTIVA, prueba ? 'prueba' : 'real']);
+      await alDia(LISTA); await avisos.reloj(tubo, (u, va) => Promise.all(va.map((k) => push.clave(tubo, u, k)))).catch(() => {}); return await responde();
+    }
     if (accion === 'resultado' || accion === 'quitarresultado') {
       const S = await leeSorteo(), C = S && aplica(S, await leeCambios()), m = S && Number.isInteger(c.id) ? [...S.partidos, ...C.rep][c.id] : null; if (!m) return fin(404, { error: 'Ese partido no está en el sorteo publicado.' });
-      if (accion === 'quitarresultado') { await redis(['HDEL', MANO, String(c.id)]); return await responde(); }
+      if (accion === 'quitarresultado') { await redis(['HDEL', MANO, String(c.id)]); await alDia(LISTA); return await responde(); }
       const par = (x) => Number.isInteger(x) && x >= 0 && x < C.P.length, grupo = m.fase === 'G' || m.fase === 'R', r = (x) => Number.isInteger(x) && x >= 0 && x <= 30;
       if (!par(c.a) || !par(c.b) || c.a === c.b || (grupo && (m.A !== c.a || (m.B != null && m.B !== c.b)))) return fin(400, { error: 'Las parejas no son las de ese partido. Actualiza la página.' });
       if (!r(c.ra) || !r(c.rb) || (c.ra === c.rb && !(c.wo === true && c.ra === 0 && grupo))) return fin(400, { error: 'El marcador no sirve: tiene que ganar una pareja.' });
       if (['2', 'F'].includes(m.fase) && (Math.max(c.ra, c.rb) !== 2 || Math.min(c.ra, c.rb) > 1)) return fin(400, { error: 'Es una serie al mejor de 3: el marcador es 2-0 o 2-1.' });
-      await redis(['HSET', MANO, String(c.id), JSON.stringify({ a: c.a, b: c.b, ra: c.ra, rb: c.rb, wo: c.wo === true, t: Date.now(), por: nombre(s.n) })]); return await responde();
+      await redis(['HSET', MANO, String(c.id), JSON.stringify({ a: c.a, b: c.b, ra: c.ra, rb: c.rb, wo: c.wo === true, t: Date.now(), por: nombre(s.n) })]); await alDia(LISTA); return await responde();
     }
     if (accion === FALTA || accion === NUEVA || accion === 'deshacer') {
       const S = await leeSorteo(); if (!S) return fin(409, { error: 'Todavía no hay un sorteo publicado.' });
@@ -233,7 +278,7 @@ async function api(req, res) {
       if (accion === 'deshacer') {
         const u = E[E.length - 1]; if (!u) return await responde();
         if (u.k === NUEVA && cerrado) return fin(409, { error: 'El repechaje quedó fijo el viernes a las 18:00: esa pareja ya no se puede deshacer.' });
-        await redis(['RPOP', CAMBIOS]); await claves(E.slice(0, -1)); return await responde();
+        await redis(['RPOP', CAMBIOS]); await claves(E.slice(0, -1)); await alDia(LISTA); return await responde();
       }
       if (accion === FALTA) {
         const i = ent(c.j, jugadores.length) ? P.findIndex((x) => (x.fuera == null || (x.solo === c.j && x.m === c.m)) && x.p.includes(c.j)) : -1, M = [...S.partidos, ...rep], m = ent(c.m, M.length) ? M[c.m] : null;
@@ -253,7 +298,7 @@ async function api(req, res) {
           e = { k: NUEVA, p: c.p, q: null, s: P[c.p].solo, e: usado >= 0 ? usado : jugadores.length, ...(usado >= 0 ? {} : { x: { n: nombre(x.n), sh: x.sh, s: x.s, f: x.f } }) };
         }
       }
-      e = { ...e, t, por: nombre(s.n) }; await redis(['RPUSH', CAMBIOS, JSON.stringify(e)]); if (e.k === FALTA) await claves([...E, e]);
+      e = { ...e, t, por: nombre(s.n) }; await redis(['RPUSH', CAMBIOS, JSON.stringify(e)]); if (e.k === FALTA) await claves([...E, e]); await alDia(LISTA);
       return await responde();
     }
     if (accion === 'partidos') {

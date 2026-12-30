@@ -4,6 +4,13 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-29
 
+**Torneo: el calendario llega solo a los servers y los resultados vuelven solos (`api/_lib/calendario.js` nuevo, `api/_lib/torneo.js`; `torneo.js?v=49`, `inscripcion.js?v=17` y `torneo/server/torneo.py` en `ultimo-round`)**
+- Lo pidió Enrique en el ensayo: había que descargar `calendario.json`, copiarlo al PC y repetirlo en cada fase. Ahora la administración lo sube al publicar el sorteo y los servers lo bajan al escribir `!torneo on` y cada 30 segundos.
+- Los servers mandan los partidos que cierran, también los W.O. y los puestos a mano. La web calcula quién pasa, llena los cruces (repechaje incluido) y programa las claves de los jugadores, aunque la administración esté cerrada.
+- Manda el resultado de un admin, después el del server y después el de Estadísticas. `!torneo repetir` también lo borra de la página.
+- Las claves de un sorteo ya no cambian, aunque se publique de nuevo o se abra en otro navegador. No salen en la respuesta pública.
+- Si la web no contesta, los servers siguen con el último calendario. «Descargar calendario (respaldo)» queda para esos casos.
+
 **Modo torneo: los cupos se liberan cuando alguien se va (`torneo/server/torneo.py` en `ultimo-round`)**
 - Con el modo encendido, el server expulsaba cada segundo a quien ya se había desconectado, y así su cupo no se liberaba. Apareció en el ensayo de esta noche. Falta instalarlo en los 4 servers.
 
