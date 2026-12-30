@@ -4,6 +4,11 @@ Lo más nuevo arriba. Los commits automáticos de `stats.json` no se anotan aqu�
 
 ## 2026-12-30
 
+**Miembros: la lista del clan volvió a actualizarse sola (`armar_web.py`, en el PC del clan)**
+- `stats.json` se había quedado con 7 integrantes desde el 7-12: QuakeClub ahora manda el `steamId` dentro de `player` y ya no manda `joinedAt`, así que el publicador descartaba a todos y usaba la lista guardada.
+- Ahora lee los dos formatos y saca la fecha de ingreso del id de QuakeClub (`member_<milisegundos>`). Entraron Telito, vldcl, sone! y gordadomina: 11 miembros, también en la portada.
+- Si la respuesta viene sin integrantes, el publicador lo avisa. Respaldo: `armar_web.py.respaldo_2026-12-30-miembros` en `delta9-web`.
+
 **Torneo: administración nueva, el simulador en su propia página y todo se maneja desde la web (`api/_lib/torneo.js`, `api/_lib/calendario.js`, `api/jugar.js`, `vercel.json`, `sesion.js?v=7`; en `ultimo-round`: `torneo/noche.js` y `torneo/simulador.html` nuevos, `torneo.js?v=51`, `inscripcion.js?v=19`, `torneo/configurar.js?v=3`, `torneo.css?v=32` y `torneo/server/torneo.py`)**
 - Lo pidió Enrique: separar el simulador, dejar la administración limpia, más rápida y automática, y no depender de comandos en el juego. Las reglas, los horarios y los cruces del torneo no cambian.
 - `/torneo/administracion` queda con 6 pestañas: Torneo, Inscritos, Resultados, Calendario y claves, Configurar y Ayuda. El simulador se fue a `/torneo/simulador` (solo admins): guarda lo suyo aparte y nunca le habla a la API ni a los servers. La simulación que alguien tuviera guardada pasa sola.
