@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:36:09Z",
+ "updated": "2026-12-31T16:49:34Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -2744,11 +2744,11 @@
      "games": 731
     },
     "bot": {
-     "elo": 892.7987981543052,
-     "rango": 7,
-     "partidas": 6,
-     "ganadas": 4,
-     "nivelMax": 7
+     "elo": 906.8678710989557,
+     "rango": 8,
+     "partidas": 7,
+     "ganadas": 5,
+     "nivelMax": 8
     }
    },
    "modes": {
@@ -2942,7 +2942,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-31T16:36:06Z",
+   "lastPlayed": "2026-12-31T16:49:30Z",
    "favMode": "ca",
    "aliases": [
     "alk4pone"
@@ -39446,7 +39446,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 45,
+  "matches": 46,
   "players": [
    {
     "id": 61,
@@ -39467,6 +39467,32 @@
     "badges": [],
     "badgeData": {},
     "badgeLast": null
+   },
+   {
+    "id": 12,
+    "name": "Ar3Z",
+    "sh": "e28388836c7521e628e6",
+    "matches": 8,
+    "wins": 6,
+    "losses": 2,
+    "kills": 70,
+    "deaths": 43,
+    "dmgPerRound": 274,
+    "acc": 41.5,
+    "nivelMax": 8,
+    "rank": 8,
+    "rankName": "Veterano II",
+    "elo": 907,
+    "legend": false,
+    "badges": [
+     "impresionante",
+     "todoterreno"
+    ],
+    "badgeData": {
+     "impresionante": "7 Impressive",
+     "todoterreno": "LG 25%, rail 49%, cohete 27%"
+    },
+    "badgeLast": "todoterreno"
    },
    {
     "id": 33,
@@ -39493,30 +39519,6 @@
      "electricista": "55% de tu DMG con LG, 42% de punteria",
      "francotirador": "35% de tu DMG con rail, 40% de punteria",
      "impresionante": "8 Impressive"
-    },
-    "badgeLast": "impresionante"
-   },
-   {
-    "id": 12,
-    "name": "Ar3Z",
-    "sh": "e28388836c7521e628e6",
-    "matches": 7,
-    "wins": 5,
-    "losses": 2,
-    "kills": 60,
-    "deaths": 34,
-    "dmgPerRound": 272,
-    "acc": 41.7,
-    "nivelMax": 7,
-    "rank": 7,
-    "rankName": "Veterano I",
-    "elo": 893,
-    "legend": false,
-    "badges": [
-     "impresionante"
-    ],
-    "badgeData": {
-     "impresionante": "7 Impressive"
     },
     "badgeLast": "impresionante"
    },
@@ -39669,13 +39671,37 @@
   ],
   "recent": [
    {
+    "date": "2026-12-31T16:49:30Z",
+    "map": "thunderstruck",
+    "scoreRed": 9,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 475,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 12,
+      "name": "Ar3Z",
+      "sh": "e28388836c7521e628e6",
+      "kills": 10,
+      "deaths": 9,
+      "dmg": 5314,
+      "dmgTaken": 4593,
+      "acc": 39.8,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-31T16:36:06Z",
     "map": "thunderstruck",
     "scoreRed": 6,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 377,
-    "level": 10,
+    "level": 8,
     "quit": null,
     "players": [
      {
@@ -39883,36 +39909,12 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-31T12:26:10Z",
-    "map": "thunderstruck",
-    "scoreRed": 4,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 403,
-    "level": 5,
-    "quit": null,
-    "players": [
-     {
-      "id": 103,
-      "name": "Foxer",
-      "sh": "d981507dd7dbf7925c2a",
-      "kills": 10,
-      "deaths": 4,
-      "dmg": 4091,
-      "dmgTaken": 3345,
-      "acc": 26.0,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
    {
-    "n": 45,
-    "date": "2026-12-31T16:36:06Z",
+    "n": 46,
+    "date": "2026-12-31T16:49:30Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
     "mode": "ca",
@@ -39923,6 +39925,70 @@
     "rankUp": null,
     "badge": null,
     "badgeData": null,
+    "scoreBot": 9,
+    "scoreHum": 10,
+    "scoreRed": 9,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 475,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 12,
+      "name": "Ar3Z",
+      "sh": "e28388836c7521e628e6",
+      "kills": 10,
+      "deaths": 9,
+      "dmg": 5314,
+      "dmgTaken": 4593,
+      "acc": 39.8,
+      "pts": 60,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 2,
+       "IMPRESSIVE": 11
+      },
+      "w": {
+       "lg": [
+        35.2,
+        1,
+        612
+       ],
+       "rg": [
+        50.0,
+        8,
+        3280
+       ],
+       "rl": [
+        73.7,
+        0,
+        1382
+       ],
+       "sg": [
+        20.0,
+        1,
+        40
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "n": 45,
+    "date": "2026-12-31T16:36:06Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 8,
+    "levelSrc": "registro",
+    "exam": false,
+    "rankUp": null,
+    "badge": "todoterreno",
+    "badgeData": "LG 25%, rail 49%, cohete 27%",
     "scoreBot": 6,
     "scoreHum": 10,
     "scoreRed": 6,
