@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:49:34Z",
+ "updated": "2026-12-31T17:01:53Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -2744,11 +2744,11 @@
      "games": 731
     },
     "bot": {
-     "elo": 906.8678710989557,
+     "elo": 918.7142156777961,
      "rango": 8,
-     "partidas": 7,
-     "ganadas": 5,
-     "nivelMax": 8
+     "partidas": 8,
+     "ganadas": 6,
+     "nivelMax": 9
     }
    },
    "modes": {
@@ -8714,7 +8714,7 @@
      "qcGames": 2
     }
    },
-   "lastPlayed": "2026-11-30T22:21:00Z",
+   "lastPlayed": "2026-12-31T17:01:50Z",
    "favMode": "ca",
    "style": {
     "matches": 1,
@@ -39446,7 +39446,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 46,
+  "matches": 47,
   "players": [
    {
     "id": 61,
@@ -39479,10 +39479,10 @@
     "deaths": 43,
     "dmgPerRound": 274,
     "acc": 41.5,
-    "nivelMax": 8,
+    "nivelMax": 9,
     "rank": 8,
     "rankName": "Veterano II",
-    "elo": 907,
+    "elo": 919,
     "legend": false,
     "badges": [
      "impresionante",
@@ -39667,9 +39667,55 @@
     "badges": [],
     "badgeData": {},
     "badgeLast": null
+   },
+   {
+    "id": 29,
+    "name": "José Luis L.",
+    "sh": "58d5e76316acbdc3ef8f",
+    "matches": 1,
+    "wins": 0,
+    "losses": 1,
+    "kills": 8,
+    "deaths": 9,
+    "dmgPerRound": 521,
+    "acc": 33.2,
+    "nivelMax": null,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": null,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
    }
   ],
   "recent": [
+   {
+    "date": "2026-12-31T17:01:50Z",
+    "map": "thunderstruck",
+    "scoreRed": 9,
+    "scoreBlue": -999,
+    "bots": 1,
+    "duration": 568,
+    "level": 10,
+    "quit": [
+     "José Luis L."
+    ],
+    "players": [
+     {
+      "id": 29,
+      "name": "José Luis L.",
+      "sh": "58d5e76316acbdc3ef8f",
+      "kills": 8,
+      "deaths": 9,
+      "dmg": 4691,
+      "dmgTaken": 4368,
+      "acc": 33.2,
+      "quit": true,
+      "won": false
+     }
+    ]
+   },
    {
     "date": "2026-12-31T16:49:30Z",
     "map": "thunderstruck",
@@ -39677,7 +39723,7 @@
     "scoreBlue": 10,
     "bots": 1,
     "duration": 475,
-    "level": 10,
+    "level": 9,
     "quit": null,
     "players": [
      {
@@ -39885,33 +39931,75 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-31T12:35:00Z",
-    "map": "thunderstruck",
-    "scoreRed": 7,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 472,
-    "level": 5,
-    "quit": null,
-    "players": [
-     {
-      "id": 103,
-      "name": "Foxer",
-      "sh": "d981507dd7dbf7925c2a",
-      "kills": 10,
-      "deaths": 7,
-      "dmg": 5032,
-      "dmgTaken": 4641,
-      "acc": 31.0,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 47,
+    "date": "2026-12-31T17:01:50Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 9,
+    "scoreHum": -999,
+    "scoreRed": 9,
+    "scoreBlue": -999,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 568,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 29,
+      "name": "José Luis L.",
+      "sh": "58d5e76316acbdc3ef8f",
+      "kills": 8,
+      "deaths": 9,
+      "dmg": 4691,
+      "dmgTaken": 4368,
+      "acc": 33.2,
+      "pts": 54,
+      "quit": true,
+      "team": 2,
+      "won": false,
+      "medals": {
+       "ACCURACY": 1,
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 11,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        33.0,
+        7,
+        876
+       ],
+       "rg": [
+        52.9,
+        0,
+        2960
+       ],
+       "rl": [
+        43.1,
+        1,
+        855
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 46,
     "date": "2026-12-31T16:49:30Z",
@@ -39919,8 +40007,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 10,
-    "levelSrc": "servidor",
+    "level": 9,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
