@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:25:45Z",
+ "updated": "2026-12-31T09:24:39Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -5799,6 +5799,23 @@
      "elo": 1500,
      "qcGames": 5
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -5834,23 +5851,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -6282,10 +6282,10 @@
      },
      "sk": {
       "rounds": 1698,
-      "dmg": 433491.5,
-      "kills": 928.5,
+      "dmg": 433494.6,
+      "kills": 928.6,
       "deaths": 1064.4,
-      "dmgTaken": 432973.9,
+      "dmgTaken": 432972.5,
       "wins": 57.97,
       "losses": 56.03,
       "acc": 35.9,
@@ -8718,10 +8718,10 @@
      },
      "sk": {
       "rounds": 2612,
-      "dmg": 722667.5,
+      "dmg": 722670.6,
       "kills": 1772.9,
       "deaths": 1627.6,
-      "dmgTaken": 661801.6,
+      "dmgTaken": 661800.2,
       "wins": 90.48,
       "losses": 77.52,
       "acc": 35.9,
@@ -9238,10 +9238,10 @@
      },
      "sk": {
       "rounds": 3190,
-      "dmg": 739659.0,
+      "dmg": 739662.3,
       "kills": 1648.4,
       "deaths": 2001.0,
-      "dmgTaken": 805030.0,
+      "dmgTaken": 805028.6,
       "wins": 112.83,
       "losses": 101.17,
       "acc": 34.6,
@@ -9881,12 +9881,12 @@
    "sh": "d1cffd57f4bdfdf4a530",
    "country": "cl",
    "clan": "^0m^2D^0h^2^",
-   "elo": 1652,
+   "elo": 1640,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1652,
-     "games": 1053
+     "ca": 1640,
+     "games": 1057
     },
     "bot": null
    },
@@ -9936,8 +9936,8 @@
        "kills": 5
       }
      },
-     "elo": 1652,
-     "qcGames": 1053,
+     "elo": 1640,
+     "qcGames": 1057,
      "mov": {
       "r": 47,
       "v": 267,
@@ -9949,10 +9949,10 @@
      },
      "sk": {
       "rounds": 1470,
-      "dmg": 390348.4,
+      "dmg": 390360.0,
       "kills": 908.6,
       "deaths": 902.7,
-      "dmgTaken": 372077.9,
+      "dmgTaken": 372081.8,
       "wins": 46.65,
       "losses": 48.35,
       "acc": 34.8,
@@ -12007,10 +12007,10 @@
      },
      "sk": {
       "rounds": 3244,
-      "dmg": 803224.4,
+      "dmg": 803227.6,
       "kills": 1727.9,
       "deaths": 2133.9,
-      "dmgTaken": 844225.5,
+      "dmgTaken": 844224.1,
       "wins": 133.31,
       "losses": 85.69,
       "acc": 31.7,
@@ -16672,12 +16672,12 @@
    "sh": "72ec64eca75ec47b85a0",
    "country": "cl",
    "clan": "^0m^2D^0h^2^",
-   "elo": 2069,
+   "elo": 2088,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 2069,
-     "games": 532
+     "ca": 2088,
+     "games": 534
     },
     "bot": null
    },
@@ -16723,8 +16723,8 @@
        "kills": 0
       }
      },
-     "elo": 2069,
-     "qcGames": 532,
+     "elo": 2088,
+     "qcGames": 534,
      "mov": {
       "r": 47,
       "v": 294,
@@ -16736,10 +16736,10 @@
      },
      "sk": {
       "rounds": 679,
-      "dmg": 191465.4,
+      "dmg": 191453.0,
       "kills": 461.6,
       "deaths": 448.8,
-      "dmgTaken": 178892.3,
+      "dmgTaken": 178888.1,
       "wins": 22.42,
       "losses": 23.58,
       "acc": 29.8,
@@ -20829,12 +20829,12 @@
    "sh": "c4c92bbb36693c870822",
    "country": "cl",
    "clan": null,
-   "elo": 1629,
+   "elo": 1625,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1629,
-     "games": 1319
+     "ca": 1625,
+     "games": 1323
     },
     "bot": null
    },
@@ -20879,8 +20879,8 @@
        "kills": 0
       }
      },
-     "elo": 1629,
-     "qcGames": 1319,
+     "elo": 1625,
+     "qcGames": 1323,
      "mov": {
       "r": 47,
       "v": 278,
@@ -20892,10 +20892,10 @@
      },
      "sk": {
       "rounds": 1610,
-      "dmg": 425277.7,
+      "dmg": 425283.1,
       "kills": 809.6,
       "deaths": 1101.6,
-      "dmgTaken": 422534.1,
+      "dmgTaken": 422535.9,
       "wins": 51.43,
       "losses": 51.57,
       "acc": 37.2,
@@ -23813,10 +23813,10 @@
      },
      "sk": {
       "rounds": 1598,
-      "dmg": 426234.5,
+      "dmg": 426236.8,
       "kills": 973.0,
       "deaths": 1039.4,
-      "dmgTaken": 412027.9,
+      "dmgTaken": 412028.7,
       "wins": 54.91,
       "losses": 51.09,
       "acc": 36.5,
