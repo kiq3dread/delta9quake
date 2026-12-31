@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:26:42Z",
+ "updated": "2026-12-31T21:21:14Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -2942,7 +2942,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-31T16:49:30Z",
+   "lastPlayed": "2026-12-31T21:21:10Z",
    "favMode": "ca",
    "aliases": [
     "alk4pone"
@@ -39845,7 +39845,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 47,
+  "matches": 48,
   "players": [
    {
     "id": 61,
@@ -39871,13 +39871,13 @@
     "id": 12,
     "name": "Ar3Z",
     "sh": "e28388836c7521e628e6",
-    "matches": 8,
+    "matches": 9,
     "wins": 6,
-    "losses": 2,
-    "kills": 70,
-    "deaths": 43,
-    "dmgPerRound": 274,
-    "acc": 41.5,
+    "losses": 3,
+    "kills": 78,
+    "deaths": 53,
+    "dmgPerRound": 269,
+    "acc": 41.6,
     "nivelMax": 9,
     "rank": 8,
     "rankName": "Veterano II",
@@ -40089,6 +40089,30 @@
    }
   ],
   "recent": [
+   {
+    "date": "2026-12-31T21:21:10Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": 8,
+    "bots": 1,
+    "duration": 427,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 12,
+      "name": "Ar3Z",
+      "sh": "e28388836c7521e628e6",
+      "kills": 8,
+      "deaths": 10,
+      "dmg": 4370,
+      "dmgTaken": 4582,
+      "acc": 43.0,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
    {
     "date": "2026-12-31T17:01:50Z",
     "map": "thunderstruck",
@@ -40306,33 +40330,71 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-31T13:18:13Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 1,
-    "bots": 1,
-    "duration": 245,
-    "level": 12,
-    "quit": null,
-    "players": [
-     {
-      "id": 103,
-      "name": "Foxer",
-      "sh": "d981507dd7dbf7925c2a",
-      "kills": 1,
-      "deaths": 10,
-      "dmg": 1946,
-      "dmgTaken": 3058,
-      "acc": 33.7,
-      "quit": null,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 48,
+    "date": "2026-12-31T21:21:10Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 10,
+    "scoreHum": 8,
+    "scoreRed": 10,
+    "scoreBlue": 8,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 427,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 12,
+      "name": "Ar3Z",
+      "sh": "e28388836c7521e628e6",
+      "kills": 8,
+      "deaths": 10,
+      "dmg": 4370,
+      "dmgTaken": 4582,
+      "acc": 43.0,
+      "pts": 50,
+      "quit": null,
+      "team": 2,
+      "won": false,
+      "medals": {
+       "ACCURACY": 3,
+       "FIRSTFRAG": 1,
+       "HEADSHOT": 1,
+       "IMPRESSIVE": 11,
+       "REVENGE": 1
+      },
+      "w": {
+       "lg": [
+        40.2,
+        1,
+        564
+       ],
+       "rg": [
+        47.1,
+        6,
+        3200
+       ],
+       "rl": [
+        56.5,
+        1,
+        606
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 47,
     "date": "2026-12-31T17:01:50Z",
