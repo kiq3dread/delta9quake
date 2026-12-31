@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:15:52Z",
+ "updated": "2026-12-31T16:22:51Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -2942,7 +2942,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-31T16:11:53Z",
+   "lastPlayed": "2026-12-31T16:22:48Z",
    "favMode": "ca",
    "aliases": [
     "alk4pone"
@@ -15517,6 +15517,15 @@
      },
      "elo": 1869,
      "qcGames": 1573,
+     "mov": {
+      "r": 10,
+      "v": 261,
+      "s": 14.7,
+      "e": 11,
+      "q": 100.0,
+      "p": 72.7,
+      "f": 14.7
+     },
      "sk": {
       "rounds": 824,
       "dmg": 240101.1,
@@ -17575,13 +17584,13 @@
      "elo": 1663,
      "qcGames": 2845,
      "mov": {
-      "r": 30,
-      "v": 282,
-      "s": 9.2,
-      "e": 80,
-      "q": 51.9,
-      "p": 66.2,
-      "f": 9.2
+      "r": 40,
+      "v": 278,
+      "s": 8.2,
+      "e": 91,
+      "q": 57.1,
+      "p": 61.5,
+      "f": 8.0
      },
      "sk": {
       "rounds": 1766,
@@ -39437,7 +39446,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 42,
+  "matches": 43,
   "players": [
    {
     "id": 61,
@@ -39514,6 +39523,26 @@
     "badgeLast": "francotirador"
    },
    {
+    "id": 12,
+    "name": "Ar3Z",
+    "sh": "e28388836c7521e628e6",
+    "matches": 5,
+    "wins": 3,
+    "losses": 2,
+    "kills": 40,
+    "deaths": 24,
+    "dmgPerRound": 267,
+    "acc": 40.9,
+    "nivelMax": 5,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": 862,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
+   },
+   {
     "id": 75,
     "name": "yisus",
     "sh": "c60af8ef96792f35035e",
@@ -39528,26 +39557,6 @@
     "rank": 4,
     "rankName": "Aprendiz II",
     "elo": 867,
-    "legend": false,
-    "badges": [],
-    "badgeData": {},
-    "badgeLast": null
-   },
-   {
-    "id": 12,
-    "name": "Ar3Z",
-    "sh": "e28388836c7521e628e6",
-    "matches": 4,
-    "wins": 2,
-    "losses": 2,
-    "kills": 30,
-    "deaths": 21,
-    "dmgPerRound": 257,
-    "acc": 40.7,
-    "nivelMax": 5,
-    "rank": 0,
-    "rankName": "Sin rango",
-    "elo": 862,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -39655,6 +39664,30 @@
    }
   ],
   "recent": [
+   {
+    "date": "2026-12-31T16:22:48Z",
+    "map": "thunderstruck",
+    "scoreRed": 3,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 276,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 12,
+      "name": "Ar3Z",
+      "sh": "e28388836c7521e628e6",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 4009,
+      "dmgTaken": 2894,
+      "acc": 41.8,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
    {
     "date": "2026-12-31T15:41:29Z",
     "map": "thunderstruck",
@@ -39870,33 +39903,74 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-30T03:49:09Z",
-    "map": "thunderstruck",
-    "scoreRed": 6,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 350,
-    "level": 5,
-    "quit": null,
-    "players": [
-     {
-      "id": 73,
-      "name": "vldcl",
-      "sh": "4633b464b453f9d11fbf",
-      "kills": 10,
-      "deaths": 6,
-      "dmg": 4479,
-      "dmgTaken": 3907,
-      "acc": 40.8,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 43,
+    "date": "2026-12-31T16:22:48Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 3,
+    "scoreHum": 10,
+    "scoreRed": 3,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 276,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 12,
+      "name": "Ar3Z",
+      "sh": "e28388836c7521e628e6",
+      "kills": 10,
+      "deaths": 3,
+      "dmg": 4009,
+      "dmgTaken": 2894,
+      "acc": 41.8,
+      "pts": 48,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 2,
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 1
+      },
+      "w": {
+       "lg": [
+        40.1,
+        7,
+        1614
+       ],
+       "mg": [
+        16.7,
+        0,
+        20
+       ],
+       "rg": [
+        63.6,
+        2,
+        560
+       ],
+       "rl": [
+        76.2,
+        1,
+        1815
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 42,
     "date": "2026-12-31T15:41:29Z",
