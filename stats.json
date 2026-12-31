@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:28:23Z",
+ "updated": "2026-12-31T16:36:09Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -2744,11 +2744,11 @@
      "games": 731
     },
     "bot": {
-     "elo": 876.8794043281341,
-     "rango": 6,
-     "partidas": 5,
-     "ganadas": 3,
-     "nivelMax": 5
+     "elo": 892.7987981543052,
+     "rango": 7,
+     "partidas": 6,
+     "ganadas": 4,
+     "nivelMax": 7
     }
    },
    "modes": {
@@ -2942,7 +2942,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-31T16:28:20Z",
+   "lastPlayed": "2026-12-31T16:36:06Z",
    "favMode": "ca",
    "aliases": [
     "alk4pone"
@@ -39446,7 +39446,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 44,
+  "matches": 45,
   "players": [
    {
     "id": 61,
@@ -39497,6 +39497,30 @@
     "badgeLast": "impresionante"
    },
    {
+    "id": 12,
+    "name": "Ar3Z",
+    "sh": "e28388836c7521e628e6",
+    "matches": 7,
+    "wins": 5,
+    "losses": 2,
+    "kills": 60,
+    "deaths": 34,
+    "dmgPerRound": 272,
+    "acc": 41.7,
+    "nivelMax": 7,
+    "rank": 7,
+    "rankName": "Veterano I",
+    "elo": 893,
+    "legend": false,
+    "badges": [
+     "impresionante"
+    ],
+    "badgeData": {
+     "impresionante": "7 Impressive"
+    },
+    "badgeLast": "impresionante"
+   },
+   {
     "id": 73,
     "name": "vldcl",
     "sh": "4633b464b453f9d11fbf",
@@ -39521,26 +39545,6 @@
      "francotirador": "56% de tu DMG con rail, 68% de punteria"
     },
     "badgeLast": "francotirador"
-   },
-   {
-    "id": 12,
-    "name": "Ar3Z",
-    "sh": "e28388836c7521e628e6",
-    "matches": 6,
-    "wins": 4,
-    "losses": 2,
-    "kills": 50,
-    "deaths": 28,
-    "dmgPerRound": 271,
-    "acc": 41.5,
-    "nivelMax": 5,
-    "rank": 6,
-    "rankName": "Soldado II",
-    "elo": 877,
-    "legend": false,
-    "badges": [],
-    "badgeData": {},
-    "badgeLast": null
    },
    {
     "id": 75,
@@ -39665,13 +39669,37 @@
   ],
   "recent": [
    {
+    "date": "2026-12-31T16:36:06Z",
+    "map": "thunderstruck",
+    "scoreRed": 6,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 377,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 12,
+      "name": "Ar3Z",
+      "sh": "e28388836c7521e628e6",
+      "kills": 10,
+      "deaths": 6,
+      "dmg": 4450,
+      "dmgTaken": 3571,
+      "acc": 42.8,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2026-12-31T16:28:20Z",
     "map": "thunderstruck",
     "scoreRed": 4,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 294,
-    "level": 10,
+    "level": 7,
     "quit": null,
     "players": [
      {
@@ -39879,36 +39907,12 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-30T22:53:10Z",
-    "map": "thunderstruck",
-    "scoreRed": 3,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 357,
-    "level": 7,
-    "quit": null,
-    "players": [
-     {
-      "id": 33,
-      "name": "kikedread I&I",
-      "sh": "8fc3b30c653723c0fa39",
-      "kills": 10,
-      "deaths": 3,
-      "dmg": 4046,
-      "dmgTaken": 3174,
-      "acc": 36.5,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
    {
-    "n": 44,
-    "date": "2026-12-31T16:28:20Z",
+    "n": 45,
+    "date": "2026-12-31T16:36:06Z",
     "map": "thunderstruck",
     "server": "Entrenamiento",
     "mode": "ca",
@@ -39919,6 +39923,66 @@
     "rankUp": null,
     "badge": null,
     "badgeData": null,
+    "scoreBot": 6,
+    "scoreHum": 10,
+    "scoreRed": 6,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 377,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 12,
+      "name": "Ar3Z",
+      "sh": "e28388836c7521e628e6",
+      "kills": 10,
+      "deaths": 6,
+      "dmg": 4450,
+      "dmgTaken": 3571,
+      "acc": 42.8,
+      "pts": 53,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "FIRSTFRAG": 1,
+       "IMPRESSIVE": 10,
+       "REVENGE": 1
+      },
+      "w": {
+       "lg": [
+        40.0,
+        7,
+        1110
+       ],
+       "rg": [
+        50.9,
+        3,
+        2160
+       ],
+       "rl": [
+        68.8,
+        0,
+        1180
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "n": 44,
+    "date": "2026-12-31T16:28:20Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 7,
+    "levelSrc": "registro",
+    "exam": false,
+    "rankUp": null,
+    "badge": "impresionante",
+    "badgeData": "7 Impressive",
     "scoreBot": 4,
     "scoreHum": 10,
     "scoreRed": 4,
