@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:26:14Z",
+ "updated": "2026-12-31T12:35:03Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6141,6 +6141,189 @@
     }
    },
    "avatar": "https://avatars.fastly.steamstatic.com/ec091597e1dafeb6bafea366fbec1f03dc3cd33a_full.jpg"
+  },
+  {
+   "matches": 0,
+   "wins": 0,
+   "losses": 0,
+   "last5": [],
+   "dmgPerRound": null,
+   "kills": 0,
+   "deaths": 0,
+   "rounds": 0,
+   "dmg": 0,
+   "dmgTaken": 0,
+   "acc": null,
+   "medals": {},
+   "weapons": {},
+   "id": 103,
+   "name": "Foxer",
+   "sh": "d981507dd7dbf7925c2a",
+   "country": "cl",
+   "clan": null,
+   "elo": 1283,
+   "eloDelta": 0,
+   "ratings": {
+    "quakeclub": {
+     "ca": 1283,
+     "games": 32
+    },
+    "bot": {
+     "elo": 815.1690445098775,
+     "rango": 0,
+     "partidas": 1,
+     "ganadas": 1,
+     "nivelMax": 5
+    }
+   },
+   "modes": {
+    "ca": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1283,
+     "qcGames": 32,
+     "sk": {
+      "rounds": 351,
+      "dmg": 41947.0,
+      "kills": 61.4,
+      "deaths": 260.0,
+      "dmgTaken": 93259.8,
+      "wins": 5.99,
+      "losses": 22.01,
+      "acc": 18.2,
+      "medals": {
+       "IMPRESSIVE": 23.9,
+       "EXCELLENT": 5,
+       "COMBOKILL": 8.1
+      },
+      "weapons": {
+       "gl": {
+        "acc": 0,
+        "kills": 6
+       },
+       "rl": {
+        "acc": 29.65,
+        "kills": 33
+       },
+       "lg": {
+        "acc": 17.15,
+        "kills": 38
+       },
+       "rg": {
+        "acc": 26.65,
+        "kills": 14
+       },
+       "sg": {
+        "acc": 26.0,
+        "kills": 8
+       },
+       "pg": {
+        "acc": 0,
+        "kills": 1
+       }
+      }
+     }
+    },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "ctf": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "duel": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "ffa": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
+    "ft": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    }
+   },
+   "lastPlayed": "2026-12-31T12:35:00Z",
+   "favMode": null,
+   "avatar": "https://avatars.fastly.steamstatic.com/3adc8b885c81598d1789c0d402e8759e4fca6283_full.jpg"
   },
   {
    "matches": 14,
@@ -39452,7 +39635,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 36,
+  "matches": 37,
   "players": [
    {
     "id": 61,
@@ -39549,6 +39732,26 @@
     "badgeLast": null
    },
    {
+    "id": 103,
+    "name": "Foxer",
+    "sh": "d981507dd7dbf7925c2a",
+    "matches": 2,
+    "wins": 2,
+    "losses": 0,
+    "kills": 20,
+    "deaths": 11,
+    "dmgPerRound": 294,
+    "acc": 28.9,
+    "nivelMax": 5,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": 815,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
+   },
+   {
     "id": 96,
     "name": "Fenomenal1ty",
     "sh": "ac683218bc7222d06364",
@@ -39630,6 +39833,54 @@
    }
   ],
   "recent": [
+   {
+    "date": "2026-12-31T12:35:00Z",
+    "map": "thunderstruck",
+    "scoreRed": 7,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 472,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 103,
+      "name": "Foxer",
+      "sh": "d981507dd7dbf7925c2a",
+      "kills": 10,
+      "deaths": 7,
+      "dmg": 5032,
+      "dmgTaken": 4641,
+      "acc": 31.0,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-31T12:26:10Z",
+    "map": "thunderstruck",
+    "scoreRed": 4,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 403,
+    "level": 5,
+    "quit": null,
+    "players": [
+     {
+      "id": 103,
+      "name": "Foxer",
+      "sh": "d981507dd7dbf7925c2a",
+      "kills": 10,
+      "deaths": 4,
+      "dmg": 4091,
+      "dmgTaken": 3345,
+      "acc": 26.0,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
    {
     "date": "2026-12-30T22:53:10Z",
     "map": "thunderstruck",
@@ -39823,57 +40074,154 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-27T23:00:55Z",
-    "map": "thunderstruck",
-    "scoreRed": 8,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 497,
-    "level": 12,
-    "quit": null,
-    "players": [
-     {
-      "id": 61,
-      "name": "sg4_",
-      "sh": "24751bf8c01a223a683e",
-      "kills": 10,
-      "deaths": 8,
-      "dmg": 4972,
-      "dmgTaken": 4222,
-      "acc": 37.3,
-      "quit": null,
-      "won": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-27T15:12:32Z",
-    "map": "thunderstruck",
-    "scoreRed": 10,
-    "scoreBlue": 9,
-    "bots": 1,
-    "duration": 422,
-    "level": 12,
-    "quit": null,
-    "players": [
-     {
-      "id": 96,
-      "name": "Fenomenal1ty",
-      "sh": "ac683218bc7222d06364",
-      "kills": 9,
-      "deaths": 10,
-      "dmg": 5020,
-      "dmgTaken": 5153,
-      "acc": 45.6,
-      "quit": null,
-      "won": false
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 37,
+    "date": "2026-12-31T12:35:00Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 7,
+    "scoreHum": 10,
+    "scoreRed": 7,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 472,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 103,
+      "name": "Foxer",
+      "sh": "d981507dd7dbf7925c2a",
+      "kills": 10,
+      "deaths": 7,
+      "dmg": 5032,
+      "dmgTaken": 4641,
+      "acc": 31.0,
+      "pts": 58,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 3,
+       "HEADSHOT": 1,
+       "IMPRESSIVE": 5,
+       "REVENGE": 1
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        30.2,
+        4,
+        1080
+       ],
+       "mg": [
+        29.2,
+        0,
+        35
+       ],
+       "rg": [
+        47.5,
+        5,
+        1520
+       ],
+       "rl": [
+        62.0,
+        1,
+        2122
+       ],
+       "sg": [
+        21.2,
+        0,
+        275
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "n": 36,
+    "date": "2026-12-31T12:26:10Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 5,
+    "levelSrc": "registro",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 4,
+    "scoreHum": 10,
+    "scoreRed": 4,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 403,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 103,
+      "name": "Foxer",
+      "sh": "d981507dd7dbf7925c2a",
+      "kills": 10,
+      "deaths": 4,
+      "dmg": 4091,
+      "dmgTaken": 3345,
+      "acc": 26.0,
+      "pts": 49,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "ACCURACY": 1,
+       "IMPRESSIVE": 4
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        22.2,
+        4,
+        864
+       ],
+       "rg": [
+        50.0,
+        5,
+        1440
+       ],
+       "rl": [
+        51.5,
+        0,
+        1767
+       ],
+       "sg": [
+        25.0,
+        1,
+        20
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 35,
     "date": "2026-12-30T22:53:10Z",
