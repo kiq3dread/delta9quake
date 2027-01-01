@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:14:33Z",
+ "updated": "2027-01-01T20:20:01Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6871,7 +6871,13 @@
      "ca": 1582,
      "games": 201
     },
-    "bot": null
+    "bot": {
+     "elo": 815.1690445098775,
+     "rango": 0,
+     "partidas": 1,
+     "ganadas": 1,
+     "nivelMax": 5
+    }
    },
    "modes": {
     "ca": {
@@ -7073,7 +7079,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2027-01-01T20:14:30Z",
+   "lastPlayed": "2027-01-01T20:19:58Z",
    "favMode": "ca",
    "style": {
     "matches": 14,
@@ -39720,7 +39726,13 @@
    "verified": true,
    "clan": "^2『^0Δ9^2』",
    "elo": 1582,
-   "bot": null
+   "bot": {
+    "elo": 815.1690445098775,
+    "rango": 0,
+    "partidas": 1,
+    "ganadas": 1,
+    "nivelMax": 5
+   }
   }
  ],
  "ratingNames": {
@@ -39729,7 +39741,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 54,
+  "matches": 55,
   "players": [
    {
     "id": 61,
@@ -39852,6 +39864,26 @@
     "badgeLast": null
    },
    {
+    "id": 97,
+    "name": "gordadomina",
+    "sh": "eaa91d6ef02279d20846",
+    "matches": 3,
+    "wins": 3,
+    "losses": 0,
+    "kills": 29,
+    "deaths": 5,
+    "dmgPerRound": 307,
+    "acc": 41.2,
+    "nivelMax": 5,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": 815,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
+   },
+   {
     "id": 103,
     "name": "Foxer",
     "sh": "d981507dd7dbf7925c2a",
@@ -39906,26 +39938,6 @@
     "rank": 0,
     "rankName": "Sin rango",
     "elo": 815,
-    "legend": false,
-    "badges": [],
-    "badgeData": {},
-    "badgeLast": null
-   },
-   {
-    "id": 97,
-    "name": "gordadomina",
-    "sh": "eaa91d6ef02279d20846",
-    "matches": 2,
-    "wins": 2,
-    "losses": 0,
-    "kills": 19,
-    "deaths": 5,
-    "dmgPerRound": 299,
-    "acc": 44.0,
-    "nivelMax": null,
-    "rank": 0,
-    "rankName": "Sin rango",
-    "elo": null,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -40034,13 +40046,37 @@
   ],
   "recent": [
    {
+    "date": "2027-01-01T20:19:58Z",
+    "map": "thunderstruck",
+    "scoreRed": 0,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 289,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 97,
+      "name": "gordadomina",
+      "sh": "eaa91d6ef02279d20846",
+      "kills": 10,
+      "deaths": 0,
+      "dmg": 3266,
+      "dmgTaken": 1704,
+      "acc": 33.5,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
+   {
     "date": "2027-01-01T20:14:30Z",
     "map": "thunderstruck",
     "scoreRed": 4,
     "scoreBlue": 10,
     "bots": 1,
     "duration": 409,
-    "level": 10,
+    "level": 5,
     "quit": null,
     "players": [
      {
@@ -40262,33 +40298,80 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-31T16:36:06Z",
-    "map": "thunderstruck",
-    "scoreRed": 6,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 377,
-    "level": 8,
-    "quit": null,
-    "players": [
-     {
-      "id": 12,
-      "name": "Ar3Z",
-      "sh": "e28388836c7521e628e6",
-      "kills": 10,
-      "deaths": 6,
-      "dmg": 4450,
-      "dmgTaken": 3571,
-      "acc": 42.8,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 55,
+    "date": "2027-01-01T20:19:58Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 0,
+    "scoreHum": 10,
+    "scoreRed": 0,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 289,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 97,
+      "name": "gordadomina",
+      "sh": "eaa91d6ef02279d20846",
+      "kills": 10,
+      "deaths": 0,
+      "dmg": 3266,
+      "dmgTaken": 1704,
+      "acc": 33.5,
+      "pts": 40,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "COMBOKILL": 1,
+       "FIRSTFRAG": 1,
+       "HEADSHOT": 1,
+       "IMPRESSIVE": 8
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        29.2,
+        2,
+        414
+       ],
+       "rg": [
+        59.2,
+        7,
+        2320
+       ],
+       "rl": [
+        26.2,
+        0,
+        477
+       ],
+       "sg": [
+        55.0,
+        1,
+        55
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 54,
     "date": "2027-01-01T20:14:30Z",
@@ -40296,8 +40379,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 10,
-    "levelSrc": "servidor",
+    "level": 5,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
