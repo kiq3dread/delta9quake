@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T09:58:03Z",
+ "updated": "2027-01-01T10:02:31Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -1114,15 +1114,15 @@
      "games": null
     },
     "bot": {
-     "elo": 797.4195761069503,
+     "elo": 796.1430794655971,
      "rango": 0,
-     "partidas": 2,
+     "partidas": 3,
      "ganadas": 0,
      "nivelMax": null
     }
    },
    "modes": {},
-   "lastPlayed": "2027-01-01T09:58:00Z",
+   "lastPlayed": "2027-01-01T10:02:28Z",
    "favMode": null,
    "avatar": "https://avatars.fastly.steamstatic.com/778d7b6e5934de45a86ea289c40a53b9cdb553d7_full.jpg"
   },
@@ -39717,7 +39717,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 52,
+  "matches": 53,
   "players": [
    {
     "id": 61,
@@ -39923,17 +39923,17 @@
     "id": 108,
     "name": "?",
     "sh": "837d091dabe2b749251a",
-    "matches": 3,
+    "matches": 4,
     "wins": 0,
-    "losses": 3,
+    "losses": 4,
     "kills": 0,
-    "deaths": 30,
-    "dmgPerRound": 135,
-    "acc": 23.8,
+    "deaths": 40,
+    "dmgPerRound": 129,
+    "acc": 23.5,
     "nivelMax": null,
     "rank": 0,
     "rankName": "Sin rango",
-    "elo": 797,
+    "elo": 796,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -40022,13 +40022,37 @@
   ],
   "recent": [
    {
+    "date": "2027-01-01T10:02:28Z",
+    "map": "thunderstruck",
+    "scoreRed": 10,
+    "scoreBlue": 0,
+    "bots": 1,
+    "duration": 227,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 108,
+      "name": "?",
+      "sh": "837d091dabe2b749251a",
+      "kills": 0,
+      "deaths": 10,
+      "dmg": 1111,
+      "dmgTaken": 3000,
+      "acc": 21.9,
+      "quit": null,
+      "won": false
+     }
+    ]
+   },
+   {
     "date": "2027-01-01T09:58:00Z",
     "map": "thunderstruck",
     "scoreRed": 10,
     "scoreBlue": 0,
     "bots": 1,
     "duration": 204,
-    "level": 10,
+    "level": 12,
     "quit": null,
     "players": [
      {
@@ -40250,33 +40274,70 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-31T16:22:48Z",
-    "map": "thunderstruck",
-    "scoreRed": 3,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 276,
-    "level": 5,
-    "quit": null,
-    "players": [
-     {
-      "id": 12,
-      "name": "Ar3Z",
-      "sh": "e28388836c7521e628e6",
-      "kills": 10,
-      "deaths": 3,
-      "dmg": 4009,
-      "dmgTaken": 2894,
-      "acc": 41.8,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 53,
+    "date": "2027-01-01T10:02:28Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 10,
+    "scoreHum": 0,
+    "scoreRed": 10,
+    "scoreBlue": 0,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 227,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 108,
+      "name": "?",
+      "sh": "837d091dabe2b749251a",
+      "kills": 0,
+      "deaths": 10,
+      "dmg": 1111,
+      "dmgTaken": 3000,
+      "acc": 21.9,
+      "pts": 11,
+      "quit": null,
+      "team": 2,
+      "won": false,
+      "medals": {},
+      "w": {
+       "gl": [
+        9.1,
+        0,
+        100
+       ],
+       "lg": [
+        22.0,
+        0,
+        852
+       ],
+       "rg": [
+        0.0,
+        0,
+        0
+       ],
+       "rl": [
+        27.3,
+        0,
+        159
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 52,
     "date": "2027-01-01T09:58:00Z",
@@ -40284,8 +40345,8 @@
     "server": "Entrenamiento",
     "mode": "ca",
     "bots": 1,
-    "level": 10,
-    "levelSrc": "servidor",
+    "level": 12,
+    "levelSrc": "registro",
     "exam": false,
     "rankUp": null,
     "badge": null,
