@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:24:36Z",
+ "updated": "2027-01-01T20:14:33Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -7073,7 +7073,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2026-12-31T22:50:21Z",
+   "lastPlayed": "2027-01-01T20:14:30Z",
    "favMode": "ca",
    "style": {
     "matches": 14,
@@ -39729,7 +39729,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 53,
+  "matches": 54,
   "players": [
    {
     "id": 61,
@@ -39915,13 +39915,13 @@
     "id": 97,
     "name": "gordadomina",
     "sh": "eaa91d6ef02279d20846",
-    "matches": 1,
-    "wins": 1,
+    "matches": 2,
+    "wins": 2,
     "losses": 0,
-    "kills": 9,
-    "deaths": 1,
-    "dmgPerRound": 301,
-    "acc": 52.8,
+    "kills": 19,
+    "deaths": 5,
+    "dmgPerRound": 299,
+    "acc": 44.0,
     "nivelMax": null,
     "rank": 0,
     "rankName": "Sin rango",
@@ -40033,6 +40033,30 @@
    }
   ],
   "recent": [
+   {
+    "date": "2027-01-01T20:14:30Z",
+    "map": "thunderstruck",
+    "scoreRed": 4,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 409,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 97,
+      "name": "gordadomina",
+      "sh": "eaa91d6ef02279d20846",
+      "kills": 10,
+      "deaths": 4,
+      "dmg": 4154,
+      "dmgTaken": 2958,
+      "acc": 36.0,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
    {
     "date": "2027-01-01T10:02:28Z",
     "map": "thunderstruck",
@@ -40262,33 +40286,79 @@
       "won": true
      }
     ]
-   },
-   {
-    "date": "2026-12-31T16:28:20Z",
-    "map": "thunderstruck",
-    "scoreRed": 4,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 294,
-    "level": 7,
-    "quit": null,
-    "players": [
-     {
-      "id": 12,
-      "name": "Ar3Z",
-      "sh": "e28388836c7521e628e6",
-      "kills": 10,
-      "deaths": 4,
-      "dmg": 4033,
-      "dmgTaken": 3050,
-      "acc": 44.7,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 54,
+    "date": "2027-01-01T20:14:30Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 4,
+    "scoreHum": 10,
+    "scoreRed": 4,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 409,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 97,
+      "name": "gordadomina",
+      "sh": "eaa91d6ef02279d20846",
+      "kills": 10,
+      "deaths": 4,
+      "dmg": 4154,
+      "dmgTaken": 2958,
+      "acc": 36.0,
+      "pts": 48,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "FIRSTFRAG": 1,
+       "HEADSHOT": 2,
+       "IMPRESSIVE": 7
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        37.0,
+        2,
+        792
+       ],
+       "rg": [
+        41.3,
+        7,
+        2480
+       ],
+       "rl": [
+        35.8,
+        1,
+        877
+       ],
+       "sg": [
+        5.0,
+        0,
+        5
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 53,
     "date": "2027-01-01T10:02:28Z",
