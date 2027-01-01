@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:24:35Z",
+ "updated": "2027-01-01T20:25:12Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -7079,7 +7079,7 @@
      "qcGames": 0
     }
    },
-   "lastPlayed": "2027-01-01T20:19:58Z",
+   "lastPlayed": "2027-01-01T20:25:08Z",
    "favMode": "ca",
    "style": {
     "matches": 14,
@@ -39741,7 +39741,7 @@
  },
  "rankingNote": "Rating = ELO CA de QuakeClub. Daño, K/D y armas: partidas sin bots de los dos servidores Delta 9.",
  "botTraining": {
-  "matches": 55,
+  "matches": 56,
   "players": [
    {
     "id": 61,
@@ -39844,6 +39844,26 @@
     "badgeLast": "francotirador"
    },
    {
+    "id": 97,
+    "name": "gordadomina",
+    "sh": "eaa91d6ef02279d20846",
+    "matches": 4,
+    "wins": 4,
+    "losses": 0,
+    "kills": 39,
+    "deaths": 5,
+    "dmgPerRound": 310,
+    "acc": 41.3,
+    "nivelMax": 5,
+    "rank": 0,
+    "rankName": "Sin rango",
+    "elo": 839,
+    "legend": false,
+    "badges": [],
+    "badgeData": {},
+    "badgeLast": null
+   },
+   {
     "id": 75,
     "name": "yisus",
     "sh": "c60af8ef96792f35035e",
@@ -39858,26 +39878,6 @@
     "rank": 4,
     "rankName": "Aprendiz II",
     "elo": 867,
-    "legend": false,
-    "badges": [],
-    "badgeData": {},
-    "badgeLast": null
-   },
-   {
-    "id": 97,
-    "name": "gordadomina",
-    "sh": "eaa91d6ef02279d20846",
-    "matches": 3,
-    "wins": 3,
-    "losses": 0,
-    "kills": 29,
-    "deaths": 5,
-    "dmgPerRound": 307,
-    "acc": 41.2,
-    "nivelMax": 5,
-    "rank": 0,
-    "rankName": "Sin rango",
-    "elo": 839,
     "legend": false,
     "badges": [],
     "badgeData": {},
@@ -40045,6 +40045,30 @@
    }
   ],
   "recent": [
+   {
+    "date": "2027-01-01T20:25:08Z",
+    "map": "thunderstruck",
+    "scoreRed": 0,
+    "scoreBlue": 10,
+    "bots": 1,
+    "duration": 272,
+    "level": 10,
+    "quit": null,
+    "players": [
+     {
+      "id": 97,
+      "name": "gordadomina",
+      "sh": "eaa91d6ef02279d20846",
+      "kills": 10,
+      "deaths": 0,
+      "dmg": 3202,
+      "dmgTaken": 2050,
+      "acc": 41.5,
+      "quit": null,
+      "won": true
+     }
+    ]
+   },
    {
     "date": "2027-01-01T20:19:58Z",
     "map": "thunderstruck",
@@ -40274,33 +40298,74 @@
       "won": false
      }
     ]
-   },
-   {
-    "date": "2026-12-31T16:49:30Z",
-    "map": "thunderstruck",
-    "scoreRed": 9,
-    "scoreBlue": 10,
-    "bots": 1,
-    "duration": 475,
-    "level": 9,
-    "quit": null,
-    "players": [
-     {
-      "id": 12,
-      "name": "Ar3Z",
-      "sh": "e28388836c7521e628e6",
-      "kills": 10,
-      "deaths": 9,
-      "dmg": 5314,
-      "dmgTaken": 4593,
-      "acc": 39.8,
-      "quit": null,
-      "won": true
-     }
-    ]
    }
   ],
   "history": [
+   {
+    "n": 56,
+    "date": "2027-01-01T20:25:08Z",
+    "map": "thunderstruck",
+    "server": "Entrenamiento",
+    "mode": "ca",
+    "bots": 1,
+    "level": 10,
+    "levelSrc": "servidor",
+    "exam": false,
+    "rankUp": null,
+    "badge": null,
+    "badgeData": null,
+    "scoreBot": 0,
+    "scoreHum": 10,
+    "scoreRed": 0,
+    "scoreBlue": 10,
+    "botsRed": 1,
+    "botsBlue": 0,
+    "duration": 272,
+    "botQuit": null,
+    "players": [
+     {
+      "id": 97,
+      "name": "gordadomina",
+      "sh": "eaa91d6ef02279d20846",
+      "kills": 10,
+      "deaths": 0,
+      "dmg": 3202,
+      "dmgTaken": 2050,
+      "acc": 41.5,
+      "pts": 40,
+      "quit": null,
+      "team": 2,
+      "won": true,
+      "medals": {
+       "FIRSTFRAG": 1,
+       "HEADSHOT": 1,
+       "IMPRESSIVE": 6
+      },
+      "w": {
+       "gl": [
+        0.0,
+        0,
+        0
+       ],
+       "lg": [
+        41.5,
+        3,
+        774
+       ],
+       "rg": [
+        50.0,
+        7,
+        2000
+       ],
+       "rl": [
+        39.4,
+        0,
+        428
+       ]
+      }
+     }
+    ]
+   },
    {
     "n": 55,
     "date": "2027-01-01T20:19:58Z",
