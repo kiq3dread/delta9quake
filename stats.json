@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T04:25:51Z",
+ "updated": "2027-01-02T07:24:42Z",
  "sample": false,
  "server": {
   "name": "Delta9 // THC Multi-Mod",
@@ -6617,6 +6617,23 @@
      "elo": 1500,
      "qcGames": 5
     },
+    "tdm": {
+     "matches": 0,
+     "wins": 0,
+     "losses": 0,
+     "last5": [],
+     "dmgPerRound": null,
+     "kills": 0,
+     "deaths": 0,
+     "rounds": 0,
+     "dmg": 0,
+     "dmgTaken": 0,
+     "acc": null,
+     "medals": {},
+     "weapons": {},
+     "elo": 1500,
+     "qcGames": 0
+    },
     "ctf": {
      "matches": 0,
      "wins": 0,
@@ -6652,23 +6669,6 @@
      "qcGames": 0
     },
     "ft": {
-     "matches": 0,
-     "wins": 0,
-     "losses": 0,
-     "last5": [],
-     "dmgPerRound": null,
-     "kills": 0,
-     "deaths": 0,
-     "rounds": 0,
-     "dmg": 0,
-     "dmgTaken": 0,
-     "acc": null,
-     "medals": {},
-     "weapons": {},
-     "elo": 1500,
-     "qcGames": 0
-    },
-    "tdm": {
      "matches": 0,
      "wins": 0,
      "losses": 0,
@@ -16707,12 +16707,12 @@
    "sh": "0ccdee7b8d96728a9141",
    "country": "br",
    "clan": null,
-   "elo": 1856,
+   "elo": 0,
    "eloDelta": 0,
    "ratings": {
     "quakeclub": {
-     "ca": 1856,
-     "games": 1597
+     "ca": 0,
+     "games": 0
     },
     "bot": null
    },
@@ -16750,8 +16750,8 @@
        "kills": 2
       }
      },
-     "elo": 1856,
-     "qcGames": 1597,
+     "elo": 0,
+     "qcGames": 0,
      "mov": {
       "r": 10,
       "v": 261,
@@ -16763,12 +16763,12 @@
      },
      "sk": {
       "rounds": 1511,
-      "dmg": 446648.2,
-      "kills": 1200.7,
-      "deaths": 900.8,
-      "dmgTaken": 374413.3,
-      "wins": 54.09,
-      "losses": 47.91,
+      "dmg": 446483.4,
+      "kills": 1200.5,
+      "deaths": 900.3,
+      "dmgTaken": 374357.5,
+      "wins": 54.7,
+      "losses": 47.3,
       "acc": 45.7,
       "medals": {
        "IMPRESSIVE": 486.2,
@@ -16821,8 +16821,8 @@
      "acc": null,
      "medals": {},
      "weapons": {},
-     "elo": 1500,
-     "qcGames": 3
+     "elo": 0,
+     "qcGames": 0
     }
    },
    "lastPlayed": "2026-12-31T16:15:49Z",
@@ -18890,12 +18890,12 @@
      },
      "sk": {
       "rounds": 1756,
-      "dmg": 436048.9,
-      "kills": 976.4,
-      "deaths": 1073.3,
-      "dmgTaken": 440906.0,
-      "wins": 65.33,
-      "losses": 53.67,
+      "dmg": 435822.0,
+      "kills": 975.3,
+      "deaths": 1074.1,
+      "dmgTaken": 441005.2,
+      "wins": 64.99,
+      "losses": 54.01,
       "acc": 33.7,
       "medals": {
        "IMPRESSIVE": 300.7,
